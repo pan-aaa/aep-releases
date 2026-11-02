@@ -7,7 +7,7 @@
 
 | 人工映射 | 文件 | 大小 | SHA-256 | 包名 | versionName / versionCode |
 |---|---|---:|---|---|---|
-| EP32 target（用户已确认） | `E:\W桌面\车机项目\muwindown\HozonMultiWindow.apk` | 206,714,938 | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E381` | `com.hozonauto.multiwindow` | `3.10.25.1411.534eb14.P` / `31025` |
+| EP32 target（用户已确认） | `E:\W桌面\车机项目\muwindown\HozonMultiWindow.apk` | 206,714,938 | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E3811` | `com.hozonauto.multiwindow` | `3.10.25.1411.534eb14.P` / `31025` |
 | EP40 donor（用户已确认） | `E:\W桌面\车机项目\muwindown\com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk` | 191,450,397 | `07D5CB9B6D9F6BDB6369B449F941A2F14261D54F138B9036A64624008EE95386` | `com.hozonauto.multiwindow` | `3.08.16.1340.3421671.P` / `30816` |
 
 两个 APK 的包名相同、签名相同，但版本号分别为 3.10.25 和 3.08.16。版本号顺序不能反推车型归属；本报告按用户确认的 EP32/EP40 映射使用。

@@ -8,7 +8,7 @@
 
 | 角色 | 文件 | SHA-256 | Manifest 版本 |
 |---|---|---|---|
-| EP32 目标 | `HozonMultiWindow.apk` | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E381` | `com.hozonauto.multiwindow`, versionCode `31025`, versionName `3.10.25.1411.534eb14.P` |
+| EP32 目标 | `HozonMultiWindow.apk` | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E3811` | `com.hozonauto.multiwindow`, versionCode `31025`, versionName `3.10.25.1411.534eb14.P` |
 | EP40 donor | `com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk` | `07D5CB9B6D9F6BDB6369B449F941A2F14261D54F138B9036A64624008EE95386` | `com.hozonauto.multiwindow`, versionCode `30816`, versionName `3.08.16.1340.3421671.P` |
 
 静态工具：`7z 25.01`（归档清单/抽取）、PowerShell `Get-FileHash`、Python 3（ZIP、字符串和二进制 AXML 解析）。关键输入均可由 APK 内部路径复查。

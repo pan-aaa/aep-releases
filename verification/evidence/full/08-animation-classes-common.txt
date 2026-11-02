@@ -1,0 +1,3 @@
+Landroid/animation/AnimatorSet
+Landroid/animation/AnimatorSet$Builder
+Lcom/google/android/material/animation/AnimatorSetCompat

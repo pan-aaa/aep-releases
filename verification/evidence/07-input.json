@@ -1,0 +1,205 @@
+{
+  "domain": "07-input",
+  "title": "输入/方向盘/触控",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 38,
+      "samples": [
+        "res\\drawable\\$avd_hide_password__0.xml",
+        "res\\drawable\\$avd_hide_password__1.xml",
+        "res\\drawable\\$avd_hide_password__2.xml",
+        "res\\drawable\\$avd_show_password__0.xml",
+        "res\\drawable\\$avd_show_password__1.xml",
+        "res\\drawable\\$avd_show_password__2.xml",
+        "res\\drawable\\abc_seekbar_thumb_material.xml",
+        "res\\drawable\\abc_seekbar_tick_mark_material.xml",
+        "res\\drawable\\abc_seekbar_track_material.xml",
+        "res\\drawable\\avd_hide_password.xml",
+        "res\\drawable\\avd_show_password.xml",
+        "res\\drawable\\bg_input_disable.xml",
+        "res\\drawable\\bg_input_error.xml",
+        "res\\drawable\\bg_input_focused.xml",
+        "res\\drawable\\bg_input_normal.xml",
+        "res\\drawable\\bg_input_right.xml",
+        "res\\drawable\\bg_input_selector.xml",
+        "res\\drawable\\design_password_eye.xml",
+        "res\\drawable\\dialog_password_checkbox_selector.xml",
+        "res\\drawable\\ic_edit_input_wrong.xml",
+        "res\\drawable\\ic_icon_seekbar_pop.xml",
+        "res\\drawable\\ic_keyboard_black_24dp.xml",
+        "res\\drawable\\icon_inputbox_delete.png",
+        "res\\drawable\\left_card_phone_keyboard_number_button_press_bg.xml",
+        "res\\drawable\\material_ic_keyboard_arrow_left_black_24dp.xml",
+        "res\\drawable\\material_ic_keyboard_arrow_right_black_24dp.xml",
+        "res\\drawable\\vertical_seekbar_drawable.xml",
+        "res\\layout-ldrtl-v17\\material_textinput_timepicker.xml",
+        "res\\layout\\design_text_input_end_icon.xml",
+        "res\\layout\\design_text_input_start_icon.xml"
+      ]
+    },
+    "ep32_only": {
+      "count": 35,
+      "samples": [
+        "res\\drawable-mdpi-v4\\bg_input_disable_lassie.xml",
+        "res\\drawable-mdpi-v4\\bg_input_error_lassie.xml",
+        "res\\drawable-mdpi-v4\\bg_input_focused_lassie.xml",
+        "res\\drawable-mdpi-v4\\bg_input_normal_lassie.xml",
+        "res\\drawable-mdpi-v4\\bg_input_right_lassie.xml",
+        "res\\drawable-mdpi-v4\\bg_input_selector_lassie.xml",
+        "res\\drawable-mdpi-v4\\ic_edit_input_wrong_lassie.xml",
+        "res\\drawable-mdpi-v4\\shadow_keyboard.9.png",
+        "res\\drawable-mdpi-v4\\shadow_keyboard_lassie.9.png",
+        "res\\drawable-mdpi-v4\\shadow_keyboard_light.9.png",
+        "res\\drawable-mdpi-v4\\shadow_keyboard_light_blue.9.png",
+        "res\\drawable-night-v8\\dialog_password_checkbox_selector.xml",
+        "res\\drawable-night-v8\\ic_icon_seekbar_pop.xml",
+        "res\\drawable-night-v8\\icon_inputbox_delete.png",
+        "res\\drawable-night-v8\\left_card_phone_keyboard_number_button_press_bg.xml",
+        "res\\drawable-night-v8\\shadow_keyboard.9.png",
+        "res\\drawable-night-v8\\shadow_keyboard_lassie.9.png",
+        "res\\drawable-night-v8\\shadow_keyboard_light.9.png",
+        "res\\drawable-night-v8\\shadow_keyboard_light_blue.9.png",
+        "res\\drawable-night-v8\\vertical_seekbar_drawable.xml",
+        "res\\drawable-sw1080dp-land-v13\\ic_seekbar_thumb_platform.xml",
+        "res\\drawable-sw1600dp-v13\\ic_seekbar_thumb_platform.xml",
+        "res\\drawable\\ic_common_input_delete.xml",
+        "res\\drawable\\ic_common_input_error.xml",
+        "res\\drawable\\ic_common_input_right.xml",
+        "res\\drawable\\ic_input_clear.xml",
+        "res\\drawable\\ic_input_right.xml",
+        "res\\drawable\\ic_input_wrong.xml",
+        "res\\drawable\\ic_seekbar_thumb.xml",
+        "res\\drawable\\ic_seekbar_thumb_platform.xml"
+      ]
+    },
+    "ep40_only": {
+      "count": 122,
+      "samples": [
+        "res\\drawable\\bg_input_disable_comfort_night.xml",
+        "res\\drawable\\bg_input_disable_dream.xml",
+        "res\\drawable\\bg_input_disable_dream_night.xml",
+        "res\\drawable\\bg_input_disable_lassie.xml",
+        "res\\drawable\\bg_input_disable_lassie_night.xml",
+        "res\\drawable\\bg_input_disable_light_blue.xml",
+        "res\\drawable\\bg_input_disable_light_blue_night.xml",
+        "res\\drawable\\bg_input_disable_lite.xml",
+        "res\\drawable\\bg_input_disable_lite_lassie.xml",
+        "res\\drawable\\bg_input_disable_lite_lassie_night.xml",
+        "res\\drawable\\bg_input_disable_lite_night.xml",
+        "res\\drawable\\bg_input_error_comfort_night.xml",
+        "res\\drawable\\bg_input_error_dream.xml",
+        "res\\drawable\\bg_input_error_dream_night.xml",
+        "res\\drawable\\bg_input_error_lassie.xml",
+        "res\\drawable\\bg_input_error_lassie_night.xml",
+        "res\\drawable\\bg_input_error_light_blue.xml",
+        "res\\drawable\\bg_input_error_light_blue_night.xml",
+        "res\\drawable\\bg_input_error_lite.xml",
+        "res\\drawable\\bg_input_error_lite_lassie.xml",
+        "res\\drawable\\bg_input_error_lite_lassie_night.xml",
+        "res\\drawable\\bg_input_error_lite_night.xml",
+        "res\\drawable\\bg_input_focused_comfort_night.xml",
+        "res\\drawable\\bg_input_focused_dream.xml",
+        "res\\drawable\\bg_input_focused_dream_night.xml",
+        "res\\drawable\\bg_input_focused_lassie.xml",
+        "res\\drawable\\bg_input_focused_lassie_night.xml",
+        "res\\drawable\\bg_input_focused_light_blue.xml",
+        "res\\drawable\\bg_input_focused_light_blue_night.xml",
+        "res\\drawable\\bg_input_focused_lite.xml"
+      ]
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 13,
+      "samples": [
+        "Landroid/car/input/-$$Lambda$CarInputManager$V9NyjNRK9diB4sklxJyVfmkKhcA",
+        "Landroid/car/input/-$$Lambda$CarInputManager$eq1_zJPrGH_zWOIPVH6QRyA5718",
+        "Landroid/car/input/-$$Lambda$CarInputManager$w2AWgfKn8yjUsgAPhCShMYAMlJQ",
+        "Landroid/car/input/CarInputManager",
+        "Landroid/car/input/CarInputManager$1",
+        "Landroid/car/input/CarInputManager$CaptureRequestFlags",
+        "Landroid/car/input/CarInputManager$CarInputCaptureCallback",
+        "Landroid/car/input/CarInputManager$ICarInputCallbackImpl",
+        "Landroid/car/input/CarInputManager$InputCaptureResponseEnum",
+        "Landroid/car/input/CarInputManager$InputTypeEnum",
+        "Landroid/car/input/CarInputManager$TargetDisplayTypeEnum",
+        "Lcom/hozonauto/commonbase/widget/-$$Lambda$GesturesView$8hal2ZIGoiFLyCZc8Eueic2IKzM",
+        "Lcom/hozonauto/commonbase/widget/GesturesView"
+      ]
+    },
+    "ep32_only": {
+      "count": 3,
+      "samples": [
+        "Lcom/hozon/widget/HorizontalSeekBar",
+        "Lcom/hozon/widget/HorizontalSeekBar$1",
+        "Lcom/hozon/widget/HorizontalSeekBar$DisableTouchCallback"
+      ]
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "string_hits": {
+    "CarInputManager": {
+      "ep32": 15,
+      "ep40": 15,
+      "samples": [
+        "#Landroid/car/input/CarInputManager;",
+        "%Landroid/car/input/CarInputManager$1;",
+        "*lambda$dispatchKeyEvents$0$CarInputManager",
+        "-lambda$dispatchRotaryEvents$1$CarInputManager",
+        "1Landroid/car/input/CarInputManager$InputTypeEnum;",
+        "6lambda$dispatchOnCaptureStateChanged$2$CarInputManager",
+        "7Landroid/car/input/CarInputManager$CaptureRequestFlags;",
+        "9Landroid/car/input/CarInputManager$ICarInputCallbackImpl;",
+        "9Landroid/car/input/CarInputManager$TargetDisplayTypeEnum;",
+        ";Landroid/car/input/CarInputManager$CarInputCaptureCallback;"
+      ]
+    },
+    "InputCaptureResponseEnum": {
+      "ep32": 2,
+      "ep40": 2,
+      "samples": [
+        "<Landroid/car/input/CarInputManager$InputCaptureResponseEnum;",
+        "InputCaptureResponseEnum"
+      ]
+    },
+    "GesturesView": {
+      "ep32": 4,
+      "ep40": 4,
+      "samples": [
+        ".Lcom/hozonauto/commonbase/widget/GesturesView;",
+        "GesturesView.java",
+        "TLcom/hozonauto/commonbase/widget/-$$Lambda$GesturesView$8hal2ZIGoiFLyCZc8Eueic2IKzM;",
+        "lambda$new$0$GesturesView"
+      ]
+    },
+    "onKey": {
+      "ep32": 53,
+      "ep40": 41,
+      "samples": [
+        "!ICarProjectionKeyEventHandlerImpl",
+        "!Landroid/view/View$OnKeyListener;",
+        "\"ICarProjectionKeyEventHandler.java",
+        ")android.car.ICarProjectionKeyEventHandler",
+        "+Landroid/car/ICarProjectionKeyEventHandler;",
+        ".Lcom/hozon/utils/SearchableInfo$ActionKeyInfo;",
+        "/Landroid/content/DialogInterface$OnKeyListener;",
+        "/[Lcom/hozon/utils/SearchableInfo$ActionKeyInfo;",
+        "0Landroid/car/ICarProjectionKeyEventHandler$Stub;",
+        "0Lcom/hozon/utils/SearchableInfo$ActionKeyInfo$1;"
+      ]
+    },
+    "input_capture": {
+      "ep32": 3,
+      "ep40": 3,
+      "samples": [
+        " INPUT_CAPTURE_RESPONSE_SUCCEEDED",
+        "INPUT_CAPTURE_RESPONSE_DELAYED",
+        "INPUT_CAPTURE_RESPONSE_FAILED"
+      ]
+    }
+  }
+}

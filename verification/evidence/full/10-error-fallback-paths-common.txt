@@ -1,0 +1,13 @@
+res\color\design_error.xml
+res\color\mtrl_error.xml
+res\drawable-mdpi-v4\bg_full_screen_error_popup.png
+res\drawable-mdpi-v4\icon_pop_warning_yellow.png
+res\drawable-mdpi-v4\map_icon_ccs_error_xlarge.png
+res\drawable\belt_error.png
+res\drawable\bg_edittext_has_line_error.xml
+res\drawable\bg_input_error.xml
+res\drawable\function_color_error_default.xml
+res\drawable\function_color_error_disable.xml
+res\drawable\function_color_error_press.xml
+res\drawable\mtrl_ic_error.xml
+res\layout\left_card_full_screen_error.xml

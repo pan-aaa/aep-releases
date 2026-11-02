@@ -1,7 +1,7 @@
 ---
 wayfinder:research
 title: 多窗口桌面全模块功能清单与场景矩阵
-status: open
+status: done
 claimed_by: feature_matrix_research
 ---
 

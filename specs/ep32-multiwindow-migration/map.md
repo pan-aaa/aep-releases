@@ -18,7 +18,13 @@ status: open
 
 ## 迄今的决策（Decisions so far）
 
-（尚无已关闭工单；当前为初始绘图。）
+**2026-11-03 · 拆分迁移实施（spec 已实现至 L1）**：按 spec 完成 11 个功能域的拆分迁移决策与验证。
+逐域决策记录见 [domains/README.md](domains/README.md)（含 A/B/C/D 决策总表）；统一接缝 L1 参考实现 `seam/`（75 测试全绿）；
+L0 逐域证据 `verification/evidence/`；总验证报告 [verification/report.md](../../../verification/report.md)。
+
+- 决策要点：01/02/03/04/05/07/08/09/10/11 = **B 资源复用+EP32 接口**（核心类两包同构，donor 增量主要是主题变体与车型专属 binding，无功能缺口证据）；09 的 SensorsData 子项 = **D 不移植**；06 导航/NNP（P0）= **C 受控适配层+安全降级**（导航链 47 类零分叉、`HZ_NNP_*` 33/33 —— EP32 已打包完整链路，缺线断点必须 L2 运行时定位，禁止伪造信号）。
+- 证据链修正：EP32 SHA-256 研究记录曾截断末位（63 位），已修正为实测 64 位 `28F5...E3811`，双包哈希复核一致。
+- 验收状态：L0+L1 通过；L2（无 ADB 设备）/L3（无实车授权）全部条目按 spec 标记「待验收」。
 
 ## 尚未明确（Not yet specified）
 

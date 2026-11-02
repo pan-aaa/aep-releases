@@ -1,0 +1,214 @@
+{
+  "domain": "01-desktop-shell",
+  "title": "桌面壳/Launcher",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 33,
+      "samples": [
+        "assets\\defaultcardlist.json",
+        "assets\\dock_ep32.json",
+        "assets\\dock_ep36.json",
+        "res\\anim\\dock_card_activity_enter.xml",
+        "res\\anim\\dock_card_activity_exit.xml",
+        "res\\anim\\dock_card_anim_transition_no_action.xml",
+        "res\\anim\\dock_card_zoom_enter.xml",
+        "res\\anim\\dock_card_zoom_exit.xml",
+        "res\\drawable\\ic_launcher_background.xml",
+        "res\\drawable\\ic_launcher_music_collect_nor.xml",
+        "res\\drawable\\ic_launcher_music_collect_pressed.xml",
+        "res\\drawable\\ic_launcher_music_last_disable.xml",
+        "res\\drawable\\ic_launcher_music_last_nor.xml",
+        "res\\drawable\\ic_launcher_music_last_pressed.xml",
+        "res\\drawable\\ic_launcher_music_list_disable.xml",
+        "res\\drawable\\ic_launcher_music_list_nor.xml",
+        "res\\drawable\\ic_launcher_music_list_pressed.xml",
+        "res\\drawable\\ic_launcher_music_loading.xml",
+        "res\\drawable\\ic_launcher_music_next_disable.xml",
+        "res\\drawable\\ic_launcher_music_next_nor.xml",
+        "res\\drawable\\ic_launcher_music_next_pressed.xml",
+        "res\\drawable\\ic_launcher_music_play_disable.xml",
+        "res\\drawable\\ic_launcher_music_play_nor.xml",
+        "res\\drawable\\ic_launcher_music_play_pressed.xml",
+        "res\\drawable\\ic_launcher_music_stop_disable.xml",
+        "res\\drawable\\ic_launcher_music_stop_nor.xml",
+        "res\\drawable\\ic_launcher_music_stop_pressed.xml",
+        "res\\drawable\\ic_launcher_music_uncollect_nor.xml",
+        "res\\drawable\\ic_launcher_music_uncollect_pressed.xml",
+        "res\\layout\\dock_card_carstatus_right.xml"
+      ]
+    },
+    "ep32_only": {
+      "count": 57,
+      "samples": [
+        "res\\anim\\dock_card_activity_exit_32.xml",
+        "res\\anim\\dock_card_activity_slide_exit.xml",
+        "res\\anim\\dock_card_anim_transition_no_action_32.xml",
+        "res\\drawable-mdpi-v4\\bg_launcher_music.png",
+        "res\\drawable-mdpi-v4\\bg_launcher_music_abnormal.png",
+        "res\\drawable-mdpi-v4\\bg_launcher_music_button.png",
+        "res\\drawable-mdpi-v4\\btn_launcher_alone_nor.png",
+        "res\\drawable-mdpi-v4\\btn_launcher_alone_pressed.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_aiqutin.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_bilibili.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_cover.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_expand.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_huawei.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_huoshan.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_kradio.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_menu_aiqutin.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_menu_bluetooth.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_menu_radio.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_menu_usb.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_miniprogram.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_netease.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_open.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_qq.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_radio.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_retract.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_unexpand.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_vohico.png",
+        "res\\drawable-mdpi-v4\\ic_launcher_music_xima.png",
+        "res\\drawable-night-v8\\ic_launcher_music_last_disable.xml",
+        "res\\drawable-night-v8\\ic_launcher_music_last_nor.xml"
+      ]
+    },
+    "ep40_only": {
+      "count": 37,
+      "samples": [
+        "res\\drawable-mdpi-v4\\launcher_mask_pic.png",
+        "res\\drawable-mdpi-v4\\launcher_mask_pic_comfort_night.png",
+        "res\\drawable\\dock_card_meida_selector_bg.xml",
+        "res\\drawable\\dock_card_source_select_icon.xml",
+        "res\\drawable\\ic_launcher_music_bluetooth.png",
+        "res\\drawable\\ic_launcher_music_bluetooth_comfort_night.png",
+        "res\\drawable\\ic_launcher_music_last_disable_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_last_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_last_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_list_disable_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_list_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_list_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_loading_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_miniprogram.png",
+        "res\\drawable\\ic_launcher_music_netease.png",
+        "res\\drawable\\ic_launcher_music_next_disable_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_next_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_next_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_play_disable_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_play_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_play_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_qq.png",
+        "res\\drawable\\ic_launcher_music_radio.png",
+        "res\\drawable\\ic_launcher_music_radio_comfort_night.png",
+        "res\\drawable\\ic_launcher_music_stop_disable_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_stop_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_stop_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_uncollect_nor_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_uncollect_pressed_comfort_night.xml",
+        "res\\drawable\\ic_launcher_music_usb.png"
+      ]
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 78,
+      "samples": [
+        "Landroid/content/pm/LauncherApps",
+        "Lcom/hozon/manual/IManualDockCardDataInterface",
+        "Lcom/hozon/manual/IManualDockCardDataInterface$Default",
+        "Lcom/hozon/manual/IManualDockCardDataInterface$Stub",
+        "Lcom/hozon/manual/IManualDockCardDataInterface$Stub$Proxy",
+        "Lcom/hozonauto/EP40_Launcher/UnityPlayerActivity",
+        "Lcom/hozonauto/commonbase/anim/DockCardAnimator",
+        "Lcom/hozonauto/maplibs/navi/manager/-$$Lambda$CardShowManager$bTZyPhyShJENUWoBSNKj6XIf1_k",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager$1",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager$ICardShowListener",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager$LazyHolder",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager$SRCardExpandRunnable",
+        "Lcom/hozonauto/maplibs/navi/manager/CardShowManager$TrafficLightRunnable",
+        "Lcom/hozonauto/multiwindow/databinding/DockCardCarstatusRightBinding",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$1",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LazyHolder",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LeftCardCarInfoListener",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager$1",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$1",
+        "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$FaultStateCallBack",
+        "Lcom/hozonauto/netahome/dockcard/DockCardHelper",
+        "Lcom/hozonauto/netahome/dockcard/DockCardHelper$1",
+        "Lcom/hozonauto/netahome/dockcard/app/DockCardConfiguration",
+        "Lcom/hozonauto/netahome/dockcard/bean/DockCardItemBean",
+        "Lcom/hozonauto/netahome/dockcard/bean/DockCardItemBean$1",
+        "Lcom/hozonauto/netahome/dockcard/cardlist/DockCardAdapter"
+      ]
+    },
+    "ep32_only": {
+      "count": 15,
+      "samples": [
+        "Lcom/hozonauto/multiwindow/databinding/DockCardCarstatusRightBigBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaAiqutingBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBdBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBtBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaUsbBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMusicIconBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaCoverBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaCoverOrLyricBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaEmptyBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaTypeBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaUsbStateBinding",
+        "Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$DockCardMediaHolder$7d-o29wrcMoz1QdELeryre8DYCU",
+        "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3",
+        "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4",
+        "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5"
+      ]
+    },
+    "ep40_only": {
+      "count": 10,
+      "samples": [
+        "Lcom/hozonauto/multiwindow/databinding/DockCardCarstatusRightNormalBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBigBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaInfoLayoutBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardSourceItemLayoutBinding",
+        "Lcom/hozonauto/netahome/dockcard/databinding/DockCardTestActivityBinding",
+        "Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$DockCardMediaHolder$KoQ0LOpiQt74RllPGu6I4qRIbGA",
+        "Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$DockCardMediaHolder$SuJ3XLYh68Vy4ge3Bd78aVB0REg",
+        "Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$DockCardMediaHolder$sFTP3JNXW211G_tPBkJDGmfQNV4",
+        "Lcom/hozonauto/netahome/dockcard/test/DockCardTestActivity",
+        "Lcom/hozonauto/netahome/dockcard/test/DockCardTestApplication"
+      ]
+    }
+  },
+  "string_hits": {
+    "defaultcardlist": {
+      "ep32": 3,
+      "ep40": 3,
+      "samples": [
+        "defaultcardlist.json",
+        "mDefaultCardList",
+        "mDefaultCardList size = "
+      ]
+    },
+    "dock_ep32": {
+      "ep32": 0,
+      "ep40": 0,
+      "samples": []
+    },
+    "dock_ep40": {
+      "ep32": 0,
+      "ep40": 0,
+      "samples": []
+    },
+    "UnityPlayerActivity": {
+      "ep32": 4,
+      "ep40": 4,
+      "samples": [
+        "(Lcom/unity3d/player/UnityPlayerActivity;",
+        "1Lcom/hozonauto/EP40_Launcher/UnityPlayerActivity;",
+        "UnityPlayerActivity.java"
+      ]
+    }
+  }
+}

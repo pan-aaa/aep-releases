@@ -1,0 +1,151 @@
+{
+  "domain": "05-split-screen",
+  "title": "布局/分屏",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 85,
+      "samples": [
+        "assets\\bin\\Data\\globalgamemanagers.assets.split0",
+        "assets\\bin\\Data\\globalgamemanagers.assets.split1",
+        "assets\\bin\\Data\\globalgamemanagers.assets.split2",
+        "assets\\bin\\Data\\globalgamemanagers.assets.split3",
+        "assets\\bin\\Data\\sharedassets0.assets.split0",
+        "assets\\bin\\Data\\sharedassets0.assets.split1",
+        "assets\\bin\\Data\\sharedassets0.assets.split2",
+        "assets\\bin\\Data\\sharedassets0.assets.split3",
+        "assets\\bin\\Data\\sharedassets0.assets.split4",
+        "assets\\bin\\Data\\sharedassets0.assets.split5",
+        "assets\\bin\\Data\\sharedassets0.assets.split6",
+        "assets\\bin\\Data\\sharedassets0.assets.split7",
+        "assets\\bin\\Data\\sharedassets0.assets.split8",
+        "assets\\bin\\Data\\sharedassets1.assets.split0",
+        "assets\\bin\\Data\\sharedassets1.assets.split1",
+        "assets\\bin\\Data\\sharedassets1.assets.split10",
+        "assets\\bin\\Data\\sharedassets1.assets.split11",
+        "assets\\bin\\Data\\sharedassets1.assets.split12",
+        "assets\\bin\\Data\\sharedassets1.assets.split13",
+        "assets\\bin\\Data\\sharedassets1.assets.split14",
+        "assets\\bin\\Data\\sharedassets1.assets.split15",
+        "assets\\bin\\Data\\sharedassets1.assets.split16",
+        "assets\\bin\\Data\\sharedassets1.assets.split17",
+        "assets\\bin\\Data\\sharedassets1.assets.split18",
+        "assets\\bin\\Data\\sharedassets1.assets.split19",
+        "assets\\bin\\Data\\sharedassets1.assets.split2",
+        "assets\\bin\\Data\\sharedassets1.assets.split20",
+        "assets\\bin\\Data\\sharedassets1.assets.split21",
+        "assets\\bin\\Data\\sharedassets1.assets.split22",
+        "assets\\bin\\Data\\sharedassets1.assets.split23"
+      ]
+    },
+    "ep32_only": {
+      "count": 2,
+      "samples": [
+        "assets\\bin\\Data\\sharedassets2.assets.split25",
+        "res\\drawable-night-v8\\split_guidance_tbt_floating_bg.xml"
+      ]
+    },
+    "ep40_only": {
+      "count": 5,
+      "samples": [
+        "assets\\bin\\Data\\sharedassets4.assets.split0",
+        "assets\\bin\\Data\\sharedassets4.assets.split1",
+        "res\\drawable\\split_guidance_tbt_floating_bg_comfort_night.xml",
+        "res\\drawable\\split_guidance_tbt_floating_bg_lassie.xml",
+        "res\\drawable\\split_guidance_tbt_floating_bg_lassie_night.xml"
+      ]
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 26,
+      "samples": [
+        "Lcom/hozonauto/commonbase/split/SplitReceiver",
+        "Lcom/hozonauto/commonbase/split/SplitUtil",
+        "Lcom/hozonauto/commonbase/split/SplitUtil$ISRCarCardListener",
+        "Lcom/hozonauto/commonbase/split/SplitUtil$ISplitListener",
+        "Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView",
+        "Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$1",
+        "Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$2",
+        "Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$ICardScrollListsener",
+        "Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$ViewVisibilityChangeListener",
+        "Lcom/hozonauto/maplibs/traffic/SplitSkinTrafficLaneView",
+        "Lcom/hozonauto/multiwindow/map/nav/view/-$$Lambda$SplitConstraintLayout$7$6n1L0u05p6N54l9wwOmkwYqDBq4",
+        "Lcom/hozonauto/multiwindow/map/nav/view/-$$Lambda$SplitConstraintLayout$NxTq9TccBL-bk2E53pt_19_W648",
+        "Lcom/hozonauto/multiwindow/map/nav/view/-$$Lambda$SplitConstraintLayout$v-byeoBC9dLuCK61tKJfv3Hvl9g",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$1",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$2",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$3",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$4",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$5",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$6",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$7",
+        "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$8",
+        "Lcom/hozonauto/splitscreenservice/ISplitScreenService",
+        "Lcom/hozonauto/splitscreenservice/ISplitScreenService$Default",
+        "Lcom/hozonauto/splitscreenservice/ISplitScreenService$Stub",
+        "Lcom/hozonauto/splitscreenservice/ISplitScreenService$Stub$Proxy"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "string_hits": {
+    "ACTION_SPLIT": {
+      "ep32": 4,
+      "ep40": 4,
+      "samples": [
+        "!------- ACTION_SPLIT ----isSplit:",
+        "TRANSACTION_splitDragEnd",
+        "TRANSACTION_splitDragStart",
+        "TRANSACTION_splitDragging"
+      ]
+    },
+    "com\\.hozonauto\\.splitMode": {
+      "ep32": 2,
+      "ep40": 3,
+      "samples": [
+        "&content://com.hozonauto.splitMode/item"
+      ]
+    },
+    "SplitConstraintLayout": {
+      "ep32": 19,
+      "ep40": 20,
+      "samples": [
+        "\"lambda$new$1$SplitConstraintLayout",
+        "$lambda$run$0$SplitConstraintLayout$7",
+        "+onCreate,SplitConstraintLayout.isSmallCard=",
+        ",lambda$faultViewHide$0$SplitConstraintLayout",
+        "0refreshCard40,SplitConstraintLayout.isSmallCard=",
+        ">Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;",
+        "@Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$1;",
+        "@Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$2;",
+        "@Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$3;",
+        "@Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout$4;"
+      ]
+    },
+    "splitscreen": {
+      "ep32": 17,
+      "ep40": 15,
+      "samples": [
+        " com.hozonauto.splitscreenmanager",
+        " splitDragging,splitScreen=",
+        "&onServiceDisconnected,splitScreen=null",
+        "4com.hozonauto.splitscreenservice.ISplitScreenService",
+        "6Lcom/hozonauto/splitscreenservice/ISplitScreenService;",
+        ":com.hozonauto.splitscreenmanager.SplitScreenManagerService",
+        ";Lcom/hozonauto/splitscreenservice/ISplitScreenService$Stub;",
+        ">Lcom/hozonauto/splitscreenservice/ISplitScreenService$Default;",
+        "ALcom/hozonauto/splitscreenservice/ISplitScreenService$Stub$Proxy;",
+        "ISplitScreenService.java"
+      ]
+    }
+  }
+}

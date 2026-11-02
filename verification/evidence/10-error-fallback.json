@@ -1,0 +1,168 @@
+{
+  "domain": "10-error-fallback",
+  "title": "异常/降级",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 13,
+      "samples": [
+        "res\\color\\design_error.xml",
+        "res\\color\\mtrl_error.xml",
+        "res\\drawable-mdpi-v4\\bg_full_screen_error_popup.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_yellow.png",
+        "res\\drawable-mdpi-v4\\map_icon_ccs_error_xlarge.png",
+        "res\\drawable\\belt_error.png",
+        "res\\drawable\\bg_edittext_has_line_error.xml",
+        "res\\drawable\\bg_input_error.xml",
+        "res\\drawable\\function_color_error_default.xml",
+        "res\\drawable\\function_color_error_disable.xml",
+        "res\\drawable\\function_color_error_press.xml",
+        "res\\drawable\\mtrl_ic_error.xml",
+        "res\\layout\\left_card_full_screen_error.xml"
+      ]
+    },
+    "ep32_only": {
+      "count": 40,
+      "samples": [
+        "res\\drawable-mdpi-v4\\bg_input_error_lassie.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_default.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_default_lassie.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_default_light.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_default_light_blue.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_disable.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_disable_lassie.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_disable_light.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_disable_light_blue.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_press.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_press_lassie.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_press_light.xml",
+        "res\\drawable-mdpi-v4\\function_color_error_press_light_blue.xml",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_door_open.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_front_cover_open.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_no_lane_line.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_safety_belt.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_speed_racing_speed.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_trunk_open.png",
+        "res\\drawable-night-mdpi-v8\\icon_pop_warning_yellow.png",
+        "res\\drawable-night-v8\\belt_error.png",
+        "res\\drawable-night-v8\\bg_edittext_has_line_error.xml",
+        "res\\drawable-night-v8\\bg_full_screen_error_popup.png",
+        "res\\drawable-night-v8\\function_color_error_default.xml",
+        "res\\drawable-night-v8\\function_color_error_default_lassie.xml",
+        "res\\drawable-night-v8\\function_color_error_default_light.xml",
+        "res\\drawable-night-v8\\function_color_error_default_light_blue.xml",
+        "res\\drawable-night-v8\\function_color_error_disable.xml",
+        "res\\drawable-night-v8\\function_color_error_disable_lassie.xml",
+        "res\\drawable-night-v8\\function_color_error_disable_light.xml"
+      ]
+    },
+    "ep40_only": {
+      "count": 59,
+      "samples": [
+        "res\\drawable-mdpi-v4\\bg_full_screen_error_popup_comfort_night.png",
+        "res\\drawable-mdpi-v4\\icon_pop_warning_yellow_comfort_night.png",
+        "res\\drawable\\bg_edittext_has_line_error_comfort_night.xml",
+        "res\\drawable\\bg_edittext_has_line_error_dream.xml",
+        "res\\drawable\\bg_edittext_has_line_error_dream_night.xml",
+        "res\\drawable\\bg_edittext_has_line_error_ep36.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lassie.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lassie_night.xml",
+        "res\\drawable\\bg_edittext_has_line_error_light_blue.xml",
+        "res\\drawable\\bg_edittext_has_line_error_light_blue_night.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lite.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lite_lassie.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lite_lassie_night.xml",
+        "res\\drawable\\bg_edittext_has_line_error_lite_night.xml",
+        "res\\drawable\\bg_input_error_comfort_night.xml",
+        "res\\drawable\\bg_input_error_dream.xml",
+        "res\\drawable\\bg_input_error_dream_night.xml",
+        "res\\drawable\\bg_input_error_lassie.xml",
+        "res\\drawable\\bg_input_error_lassie_night.xml",
+        "res\\drawable\\bg_input_error_light_blue.xml",
+        "res\\drawable\\bg_input_error_light_blue_night.xml",
+        "res\\drawable\\bg_input_error_lite.xml",
+        "res\\drawable\\bg_input_error_lite_lassie.xml",
+        "res\\drawable\\bg_input_error_lite_lassie_night.xml",
+        "res\\drawable\\bg_input_error_lite_night.xml",
+        "res\\drawable\\function_color_error_default_comfort_night.xml",
+        "res\\drawable\\function_color_error_default_dream.xml",
+        "res\\drawable\\function_color_error_default_dream_night.xml",
+        "res\\drawable\\function_color_error_default_lassie.xml",
+        "res\\drawable\\function_color_error_default_lassie_night.xml"
+      ]
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 10,
+      "samples": [
+        "Landroid/os/DeadObjectException",
+        "Lcom/alibaba/android/arouter/exception/NoRouteFoundException",
+        "Lcom/hozonauto/sr/databinding/LeftCardFullScreenErrorBinding",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogConfig",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogFragmentFactory",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogFragmentFactory<",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogFragments",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogFragments$Support",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogManager",
+        "Lorg/greenrobot/eventbus/util/ErrorDialogManager$SupportManagerFragment"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "string_hits": {
+    "DeadObjectException": {
+      "ep32": 1,
+      "ep40": 1,
+      "samples": [
+        " Landroid/os/DeadObjectException;"
+      ]
+    },
+    "NoRouteFound": {
+      "ep32": 2,
+      "ep40": 2,
+      "samples": [
+        "=Lcom/alibaba/android/arouter/exception/NoRouteFoundException;",
+        "NoRouteFoundException.java"
+      ]
+    },
+    "fallback": {
+      "ep32": 62,
+      "ep40": 64,
+      "samples": [
+        "!shouldAddLinksFallbackToFramework",
+        "#/system/fonts/DroidSansFallback.ttf",
+        "(setTextAppearanceCompatWithErrorFallback",
+        "/system/etc/fallback_fonts.xml",
+        "0Unable to find acceptable protocols. isFallback=",
+        "1Landroid/graphics/Typeface$CustomFallbackBuilder;",
+        "FALLBACK",
+        "FALLBACK_ID",
+        "FallbackObserver",
+        "FallbackSubscriber"
+      ]
+    },
+    "error_dialog": {
+      "ep32": 1,
+      "ep40": 1,
+      "samples": [
+        "ERROR_DIALOG_ICON"
+      ]
+    },
+    "LeftCardFullScreenError": {
+      "ep32": 2,
+      "ep40": 2,
+      "samples": [
+        "#LeftCardFullScreenErrorBinding.java",
+        "=Lcom/hozonauto/sr/databinding/LeftCardFullScreenErrorBinding;"
+      ]
+    }
+  }
+}

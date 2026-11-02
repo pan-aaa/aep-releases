@@ -1,0 +1,12 @@
+{
+  "ep32_target": {
+    "file": "HozonMultiWindow.apk",
+    "sha256": "28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E3811",
+    "sha256_matches_research_baseline": true
+  },
+  "ep40_donor": {
+    "file": "com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk",
+    "sha256": "07D5CB9B6D9F6BDB6369B449F941A2F14261D54F138B9036A64624008EE95386",
+    "sha256_matches_research_baseline": true
+  }
+}

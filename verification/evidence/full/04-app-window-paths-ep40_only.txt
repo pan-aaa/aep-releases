@@ -1,0 +1,2 @@
+res\drawable-mdpi-v4\fullscreen_mask.png
+res\drawable-mdpi-v4\fullscreen_mask_comfort_night.png

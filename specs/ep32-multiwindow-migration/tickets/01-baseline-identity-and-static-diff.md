@@ -1,7 +1,7 @@
 ---
 wayfinder:research
 title: 双 APK 身份、版本与车型基线核验
-status: open
+status: done
 claimed_by: apk_baseline_research
 ---
 

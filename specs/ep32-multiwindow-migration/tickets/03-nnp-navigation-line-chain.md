@@ -1,7 +1,7 @@
 ﻿---
 wayfinder:research
 title: EP32 在 NNP 开启时缺失导航线的原车链路重建
-status: open
+status: done
 claimed_by: nnp_chain_research
 ---
 

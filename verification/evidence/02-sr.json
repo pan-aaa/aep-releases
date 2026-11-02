@@ -1,0 +1,114 @@
+{
+  "domain": "02-sr",
+  "title": "SR/驾驶模式",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 13,
+      "samples": [
+        "assets\\ep40_drivemode",
+        "assets\\ep40_drivemode.manifest",
+        "res\\drawable-mdpi-v4\\icon_sr_dantaban.png",
+        "res\\drawable-mdpi-v4\\icon_sr_eco.png",
+        "res\\drawable-mdpi-v4\\icon_sr_eco_v2.png",
+        "res\\drawable-mdpi-v4\\icon_sr_eco_v2_en.png",
+        "res\\drawable-mdpi-v4\\icon_sr_normal.png",
+        "res\\drawable-mdpi-v4\\icon_sr_normal_v3.png",
+        "res\\drawable-mdpi-v4\\icon_sr_normal_v3_en.png",
+        "res\\drawable-mdpi-v4\\icon_sr_sport.png",
+        "res\\drawable-mdpi-v4\\icon_sr_sport_v2.png",
+        "res\\drawable-mdpi-v4\\icon_sr_sport_v2_en.png",
+        "res\\drawable-mdpi-v4\\img_sr_mask.png"
+      ]
+    },
+    "ep32_only": {
+      "count": 5,
+      "samples": [
+        "res\\drawable-night-v8\\icon_sr_dantaban.png",
+        "res\\drawable-night-v8\\icon_sr_eco_v2.png",
+        "res\\drawable-night-v8\\icon_sr_normal_v3.png",
+        "res\\drawable-night-v8\\icon_sr_sport_v2.png",
+        "res\\drawable-night-v8\\img_sr_mask.png"
+      ]
+    },
+    "ep40_only": {
+      "count": 5,
+      "samples": [
+        "res\\drawable-mdpi-v4\\icon_sr_dantaban_comfort_night.png",
+        "res\\drawable-mdpi-v4\\icon_sr_eco_v2_comfort_night.png",
+        "res\\drawable-mdpi-v4\\icon_sr_normal_v3_comfort_night.png",
+        "res\\drawable-mdpi-v4\\icon_sr_sport_v2_comfort_night.png",
+        "res\\drawable-mdpi-v4\\img_sr_mask_comfort_night.png"
+      ]
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 16,
+      "samples": [
+        "Lcom/hozonauto/multiwindow/map/nav/view/DrivingModeImageView",
+        "Lcom/hozonauto/multiwindow/map/nav/view/DrivingModeImageView$1",
+        "Lcom/hozonauto/multiwindow/map/nav/view/DrivingModeImageView$2",
+        "Lcom/hozonauto/multiwindow/map/nav/view/DrivingModeImageView$3",
+        "Lcom/hozonauto/sr/util/SrCardSwitcher",
+        "Lcom/hozonauto/sr/util/SrEnvDebugUtil",
+        "Lcom/hozonauto/sr/util/SrEnvDebugUtil$1",
+        "Lcom/hozonauto/sr/util/SrEnvDebugUtil$OnReceiveListener",
+        "Lcom/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugReceiver",
+        "Lcom/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugUtilHolder",
+        "Lcom/hozonauto/sr/util/SrUnityHelper",
+        "Lcom/hozonauto/sr/util/SrUnityHelper$1",
+        "Lcom/hozonauto/sr/util/SrUnityHelper$2",
+        "Lcom/hozonauto/sr/util/SrUnityHelper$3",
+        "Lcom/hozonauto/sr/util/SrUnityHelper$LicenceContentObserver",
+        "Lcom/hozonauto/sr/util/SrUnityHelper$SrUnityHelperHolder"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "string_hits": {
+    "icon_sr_dantaban": {
+      "ep32": 2,
+      "ep40": 4,
+      "samples": [
+        "icon_sr_dantaban",
+        "icon_sr_dantaban_comfort_night"
+      ]
+    },
+    "drivemode": {
+      "ep32": 7,
+      "ep40": 7,
+      "samples": [
+        " fetchDriveMode:",
+        ",driveMode=",
+        "driveMode",
+        "fetchDriveMode",
+        "mIvDriveMode",
+        "setDriveMode",
+        "setDriveMode,pedalOn="
+      ]
+    },
+    "ep40_drivemode": {
+      "ep32": 0,
+      "ep40": 0,
+      "samples": []
+    },
+    "NORMAL_MODE": {
+      "ep32": 0,
+      "ep40": 0,
+      "samples": []
+    },
+    "SPORT_MODE": {
+      "ep32": 0,
+      "ep40": 0,
+      "samples": []
+    }
+  }
+}

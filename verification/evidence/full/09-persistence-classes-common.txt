@@ -1,0 +1,13 @@
+Landroid/content/SharedPreferences
+Landroid/content/SharedPreferences$Editor
+Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener
+Lcom/tencent/mmkv/MMKV
+Lcom/tencent/mmkv/MMKV$1
+Lcom/tencent/mmkv/MMKV$LibLoader
+Lcom/tencent/mmkv/MMKVContentChangeNotification
+Lcom/tencent/mmkv/MMKVContentProvider
+Lcom/tencent/mmkv/MMKVHandler
+Lcom/tencent/mmkv/MMKVLogLevel
+Lcom/tencent/mmkv/MMKVRecoverStrategic
+Lcom/tencent/mmkv/ParcelableMMKV
+Lcom/tencent/mmkv/ParcelableMMKV$1

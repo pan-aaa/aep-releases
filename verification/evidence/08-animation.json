@@ -1,0 +1,152 @@
+{
+  "domain": "08-animation",
+  "title": "动画/转场",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 23,
+      "samples": [
+        "res\\anim\\dock_card_activity_enter.xml",
+        "res\\anim\\dock_card_activity_exit.xml",
+        "res\\animator-v21\\design_appbar_state_list_animator.xml",
+        "res\\animator\\anim_switchbutton_state_list.xml",
+        "res\\animator\\design_fab_hide_motion_spec.xml",
+        "res\\animator\\design_fab_show_motion_spec.xml",
+        "res\\animator\\linear_indeterminate_line1_head_interpolator.xml",
+        "res\\animator\\linear_indeterminate_line1_tail_interpolator.xml",
+        "res\\animator\\linear_indeterminate_line2_head_interpolator.xml",
+        "res\\animator\\linear_indeterminate_line2_tail_interpolator.xml",
+        "res\\animator\\mtrl_btn_state_list_anim.xml",
+        "res\\animator\\mtrl_btn_unelevated_state_list_anim.xml",
+        "res\\animator\\mtrl_card_state_list_anim.xml",
+        "res\\animator\\mtrl_chip_state_list_anim.xml",
+        "res\\animator\\mtrl_extended_fab_change_size_collapse_motion_spec.xml",
+        "res\\animator\\mtrl_extended_fab_change_size_expand_motion_spec.xml",
+        "res\\animator\\mtrl_extended_fab_hide_motion_spec.xml",
+        "res\\animator\\mtrl_extended_fab_show_motion_spec.xml",
+        "res\\animator\\mtrl_extended_fab_state_list_animator.xml",
+        "res\\animator\\mtrl_fab_hide_motion_spec.xml",
+        "res\\animator\\mtrl_fab_show_motion_spec.xml",
+        "res\\animator\\mtrl_fab_transformation_sheet_collapse_spec.xml",
+        "res\\animator\\mtrl_fab_transformation_sheet_expand_spec.xml"
+      ]
+    },
+    "ep32_only": {
+      "count": 32,
+      "samples": [
+        "res\\anim\\dock_card_activity_exit_32.xml",
+        "res\\anim\\dock_card_activity_slide_exit.xml",
+        "res\\animator\\anim_button_state_list.xml",
+        "res\\animator\\anim_common_delete_bucket.xml",
+        "res\\animator\\anim_common_delete_lid.xml",
+        "res\\animator\\anim_dialog_bg_enter.xml",
+        "res\\animator\\anim_dialog_bg_exit.xml",
+        "res\\animator\\anim_dialog_view_enter.xml",
+        "res\\animator\\anim_dialog_view_exit.xml",
+        "res\\animator\\anim_image_button_state_list.xml",
+        "res\\animator\\anim_pop_enter_bottom.xml",
+        "res\\animator\\anim_pop_enter_top.xml",
+        "res\\animator\\anim_scale_90.xml",
+        "res\\animator\\anim_scale_90_alpha_60.xml",
+        "res\\animator\\anim_scale_95.xml",
+        "res\\animator\\anim_seek_bar_thumb.xml",
+        "res\\animator\\anim_state_list_alpha.xml",
+        "res\\animator\\anim_state_list_alpha_scale_1_1.xml",
+        "res\\animator\\anim_state_list_alpha_scale_1_2.xml",
+        "res\\animator\\anim_state_list_scale_1_1.xml",
+        "res\\animator\\anim_state_list_scale_1_2.xml",
+        "res\\animator\\anim_switch_state_list.xml",
+        "res\\animator\\anim_tablayout_item_state_list.xml",
+        "res\\animator\\anim_toast_enter.xml",
+        "res\\animator\\anim_toast_exit.xml",
+        "res\\animator\\anim_toggle_item_state_list.xml",
+        "res\\animator\\anim_view_enter_alpha.xml",
+        "res\\animator\\dropdown_dialog_view_enter.xml",
+        "res\\animator\\dropdown_dialog_view_exit.xml",
+        "res\\animator\\dropdown_dialog_view_top_center_enter.xml"
+      ]
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 3,
+      "samples": [
+        "Landroid/animation/AnimatorSet",
+        "Landroid/animation/AnimatorSet$Builder",
+        "Lcom/google/android/material/animation/AnimatorSetCompat"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "string_hits": {
+    "dock_card_activity": {
+      "ep32": 9,
+      "ep40": 2,
+      "samples": [
+        "dock_card_activity_enter",
+        "dock_card_activity_exit",
+        "dock_card_activity_exit_32",
+        "dock_card_activity_slide_exit"
+      ]
+    },
+    "toast_": {
+      "ep32": 68,
+      "ep40": 93,
+      "samples": [
+        " com_toast_bg_color_comfort_night",
+        " public_toast_margin_medium_large",
+        "\"com_toast_icon_color_comfort_night",
+        "\"com_toast_text_color_comfort_night",
+        "&com_toast_close_bg_color_comfort_night",
+        "*com_toast_close_stroke_color_comfort_night",
+        "*neutral_color_background_system_toast_lite",
+        "+neutral_color_background_system_toast_dream",
+        "+neutral_color_background_system_toast_light",
+        ",neutral_color_background_system_toast_lassie"
+      ]
+    },
+    "animator": {
+      "ep32": 344,
+      "ep40": 333,
+      "samples": [
+        " Lskin/support/design/R$animator;",
+        " getAnimatorCurrentValueOrDefault",
+        " mLoadingAnimator.isRunning(): ",
+        " removeAdditionalAnimatorProvider",
+        " setAnimatorDurationScaleProvider",
+        "!Landroid/animation/ValueAnimator;",
+        "!Landroidx/annotation/AnimatorRes;",
+        "!Lcom/hozonauto/bridge/R$animator;",
+        "!Lcom/hozonauto/widget/R$animator;",
+        "!Lorg/libpag/PAGAnimator$Listener;"
+      ]
+    },
+    "anim_": {
+      "ep32": 160,
+      "ep40": 54,
+      "samples": [
+        "#dock_card_anim_transition_no_action",
+        "#mtrl_tab_indicator_anim_duration_ms",
+        "%design_tab_indicator_anim_duration_ms",
+        "&dock_card_anim_transition_no_action_32",
+        "ANIM_DUR",
+        "ANIM_STATE_HIDING",
+        "ANIM_STATE_NONE",
+        "ANIM_STATE_SHOWING",
+        "ANIM_STYLE_CLOSE_ENTER",
+        "ANIM_STYLE_CLOSE_EXIT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "domain": "09-persistence",
+  "title": "持久化/恢复",
+  "evidence_level": "L0-static",
+  "paths": {
+    "common": {
+      "count": 1,
+      "samples": [
+        "lib\\arm64-v8a\\libmmkv.so"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 0,
+      "samples": []
+    }
+  },
+  "classes": {
+    "common": {
+      "count": 13,
+      "samples": [
+        "Landroid/content/SharedPreferences",
+        "Landroid/content/SharedPreferences$Editor",
+        "Landroid/content/SharedPreferences$OnSharedPreferenceChangeListener",
+        "Lcom/tencent/mmkv/MMKV",
+        "Lcom/tencent/mmkv/MMKV$1",
+        "Lcom/tencent/mmkv/MMKV$LibLoader",
+        "Lcom/tencent/mmkv/MMKVContentChangeNotification",
+        "Lcom/tencent/mmkv/MMKVContentProvider",
+        "Lcom/tencent/mmkv/MMKVHandler",
+        "Lcom/tencent/mmkv/MMKVLogLevel",
+        "Lcom/tencent/mmkv/MMKVRecoverStrategic",
+        "Lcom/tencent/mmkv/ParcelableMMKV",
+        "Lcom/tencent/mmkv/ParcelableMMKV$1"
+      ]
+    },
+    "ep32_only": {
+      "count": 0,
+      "samples": []
+    },
+    "ep40_only": {
+      "count": 33,
+      "samples": [
+        "Lcom/sensorsdata/analytics/android/sdk/data/adapter/PersistentDataOperation",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentAppEndData",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentAppEndData$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentDistinctId",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentDistinctId$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstDay",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstDay$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstStart",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstStart$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstTrackInstallation",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstTrackInstallation$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstTrackInstallationWithCallback",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFirstTrackInstallationWithCallback$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFlushDataState",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentFlushDataState$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentIdentity",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentIdentity$PersistentSerializer",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentIdentity$PersistentSerializer<",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentIdentity<",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentLoader",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentLoader$PersistentName",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentLoginId",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentLoginId$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentRemoteSDKConfig",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentRemoteSDKConfig$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentSuperProperties",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentSuperProperties$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentVisualConfig",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/PersistentVisualConfig$1",
+        "Lcom/sensorsdata/analytics/android/sdk/data/persistent/SharedPreferencesLoader"
+      ]
+    }
+  },
+  "string_hits": {
+    "MMKV": {
+      "ep32": 59,
+      "ep40": 59,
+      "samples": [
+        " [Lcom/tencent/mmkv/MMKVLogLevel;",
+        "!Fail to create an MMKV instance [",
+        "!Lcom/tencent/mmkv/MMKV$LibLoader;",
+        "!Lcom/tencent/mmkv/ParcelableMMKV;",
+        "\"MMKVContentChangeNotification.java",
+        "\"[Lcom/tencent/mmkv/ParcelableMMKV;",
+        "#Intentionally Not implement in MMKV",
+        "#Lcom/tencent/mmkv/ParcelableMMKV$1;",
+        "&Lcom/tencent/mmkv/MMKVContentProvider;",
+        "'Lcom/tencent/mmkv/MMKVRecoverStrategic;"
+      ]
+    },
+    "mmkv": {
+      "ep32": 59,
+      "ep40": 59,
+      "samples": [
+        " [Lcom/tencent/mmkv/MMKVLogLevel;",
+        "!Fail to create an MMKV instance [",
+        "!Lcom/tencent/mmkv/MMKV$LibLoader;",
+        "!Lcom/tencent/mmkv/ParcelableMMKV;",
+        "\"MMKVContentChangeNotification.java",
+        "\"[Lcom/tencent/mmkv/ParcelableMMKV;",
+        "#Intentionally Not implement in MMKV",
+        "#Lcom/tencent/mmkv/ParcelableMMKV$1;",
+        "&Lcom/tencent/mmkv/MMKVContentProvider;",
+        "'Lcom/tencent/mmkv/MMKVRecoverStrategic;"
+      ]
+    },
+    "SensorsData": {
+      "ep32": 1,
+      "ep40": 541,
+      "samples": [
+        " SA.SensorsDataRemoteManagerDebug",
+        " SensorsData SDK ",
+        " SensorsDataDeepLinkCallback.java",
+        " SensorsDataExceptionHandler.java",
+        " SensorsDataTrackViewOnClick.java",
+        " sensorsdata_js_visual_properties",
+        " sensorsdata_web_visual_eventName",
+        "!SA.SensorsDataSDKRemoteConfigBase",
+        "!sensorsdata_app_visual_properties",
+        "!sensorsdata_get_app_visual_config"
+      ]
+    },
+    "persistent": {
+      "ep32": 12,
+      "ep40": 82,
+      "samples": [
+        "%PersistentFirstTrackInstallation.java",
+        "*android.car.LAST_ACTIVE_PERSISTENT_USER_ID",
+        "1PersistentFirstTrackInstallationWithCallback.java",
+        "6[UnityHMI] PersistentUnitySurface, preserveContent end",
+        "7[UnityHMI] PersistentUnitySurface, hidePreservedContent",
+        "7[UnityHMI] PersistentUnitySurface, showPreservedContent",
+        "8[UnityHMI] PersistentUnitySurface, preserveContent begin",
+        "<you should call 'PersistentLoader.initLoader(Context)' first",
+        "CHANNEL_EVENT_PERSISTENT_TABLE",
+        "CHANNEL_PERSISTENT"
+      ]
+    }
+  }
+}

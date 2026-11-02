@@ -13,7 +13,7 @@
 
 | 文件 | 绝对路径 | SHA-256 | 备注 |
 |---|---|---|---|
-| `HozonMultiWindow.apk` | `E:\W桌面\车机项目\muwindown\HozonMultiWindow.apk` | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E381` | 用户确认：EP32 车机提取包；包内身份待核验 |
+| `HozonMultiWindow.apk` | `E:\W桌面\车机项目\muwindown\HozonMultiWindow.apk` | `28F517575A421F21753A8F26ACD103CBFFD86BE9DC2FA1B2B9D038AA8E3E3811` | 用户确认：EP32 车机提取包；包内身份待核验 |
 | `com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk` | `E:\W桌面\车机项目\muwindown\com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk` | `07D5CB9B6D9F6BDB6369B449F941A2F14261D54F138B9036A64624008EE95386` | 用户确认：EP40 车机提取包；包内身份待核验 |
 
 ## 已执行检查
