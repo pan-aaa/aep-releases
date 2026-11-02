@@ -6,3 +6,7 @@ $a/
 $b/
 $tmp/
 $tmp2/
+
+# Python 产物
+__pycache__/
+*.pyc
