@@ -1,0 +1,23 @@
+ManifestFileVersion: 0
+CRC: 707348648
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 60f0e0a6b16c50804b31fbbf7ba180db
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 41f5e68da31a4f6b36e45572326352d3
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP36_4WAN_\u666E\u901A\u8F66\u95E80916/Festival_noeyes/3\u7AEF\u5348/body1.mat"
+Dependencies: []

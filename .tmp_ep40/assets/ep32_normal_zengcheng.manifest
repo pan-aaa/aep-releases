@@ -1,0 +1,40 @@
+ManifestFileVersion: 0
+CRC: 1950419681
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: b61fdfd56cdbc1823c297e32aecf2a4b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 169952cd223d358a8c8c88f21845549d
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: e36c15f3aacfa4145ab174ce2a5f128a, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e1368481bba4b2e4ea6bfd19d5f96844, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e0e7836c8946c9042bf0d840b2cf8813, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: CameraConfig
+- AssemblyName: Assembly-CSharp
+  ClassName: CameraPositionConfig/AssetElement
+Assets:
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/ep32_normal_zengcheng.prefab
+Dependencies:
+- E:/0519Multi/AssetBundles/Android/ep32_normal_festival_base

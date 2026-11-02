@@ -1,0 +1,38 @@
+ManifestFileVersion: 0
+CRC: 3120974417
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 2af7460e7fcb119200c11936adbd536b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 939e20ecac0e95a3f7c5cfb3e57acb1d
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/Carpaint_huanyehei.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/glassSG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_A_SG_ao.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/Body_B_SG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/glassSG_AlbedoTransparency.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/extSG_Normal.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_A_SG_AlbedoTransparency.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_B_SG_ao.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_B_SG_AlbedoTransparency.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/Carpaint_juechengyin_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/extSG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/extSG_AlbedoTransparency.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_A_SG_MetallicSmoothness.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Materials/Body_A_SG_2D_View_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/glassSG_MetallicSmoothness.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/Body_B_SG_MetallicSmoothness.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/extSG_MetallicSmoothness.png
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Versatile/chunjie/extSG_ao.png
+Dependencies: []

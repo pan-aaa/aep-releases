@@ -1,0 +1,44 @@
+ManifestFileVersion: 0
+CRC: 1814371638
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 4ccc8a186d2675e5e152d554e23fc7c1
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 57dc87e8653374b1ed162b53184d4aa0
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 64
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4c83cf112a748ae40a17c88ba0282fa8, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4bb785838b9e6e343b7632313aff2966, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 221ddd6a66c398645954ef525296ee82, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: be2ee1b3d2c55594a8d8f921e9dd541e, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 198
+  Script: {instanceID: 0}
+- Class: 199
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/DriverMode/EP40_cyan.prefab
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/DriverMode/EP40_orange.prefab
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/DriverMode/EP40_blue.prefab
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/DriverMode/EP40_green.prefab
+Dependencies: []

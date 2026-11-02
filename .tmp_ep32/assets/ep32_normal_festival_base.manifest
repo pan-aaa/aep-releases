@@ -1,0 +1,51 @@
+ManifestFileVersion: 0
+CRC: 434766288
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 2fbcb513a72c3427b032555d8c775470
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 939e20ecac0e95a3f7c5cfb3e57acb1d
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_Metal_2.mat
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/EP32_Emission_\u8F66\u706F\u5168\u4EAE\u72B6\u600101.mat"
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_Matte_2.mat
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/S\u9634\u5F71
+  1.mat"
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/glassSG_2D_View_qian.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_SolidColor_2.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_SG_2D_View_day_nei.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/extSG_2D_View_kaqian.mat
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/EP32_Emission_\u8F66\u706F\u5168\u4EAE\u72B6\u6001_halo.mat"
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/glassSG_2D_View_hou.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Carpaint_huanyehei.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/blinn2.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Carpaint_A_Metal_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/glassSG_2D_View_top.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/extSG_2D_View_lungu.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Carpaint_juechengyin_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Carpaint_A_SolidColor_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_SG_2D_View_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Carpaint_A_Matte_day.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/glassSG_2D_View_houweideng.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/extSG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_B_SG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/glassSG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/intSG_2D_View.mat
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/EP32_Emission_\u8F66\u706F\u5168\u4EAE\u72B6\u600102.mat"
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/EP32_Albedo_\u8F66\u706F\u5173\u95ED\u72B6\u6001.mat"
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/Body_A_SG_2D_View.mat
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/extSG_2D_View_wheel.mat
+- "Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/EP32_Emission_\u8F66\u706F\u5168\u4EAE\u72B6\u600103.mat"
+- Assets/SubModules/EP40_EnvironmentSim/_Project/02.Models/EP32/Materials/CardSG_2D_View.mat
+Dependencies: []

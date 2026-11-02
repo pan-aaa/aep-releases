@@ -1,0 +1,39 @@
+ManifestFileVersion: 0
+CRC: 665057316
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 4d4838d0bbeae9b67890d67056b9e56f
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 56aa1dab8d51ed9c466e37bc146d0cc3
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: e36c15f3aacfa4145ab174ce2a5f128a, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e0e7836c8946c9042bf0d840b2cf8813, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/SubModules/settings/Assets/Hozon/VH/WangHan/Prefab/vehicle/ep36_normal_noeyebrow.prefab
+Dependencies: []

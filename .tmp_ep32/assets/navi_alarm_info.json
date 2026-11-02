@@ -1,0 +1,1631 @@
+[
+  {
+    "id": 4,
+    "alarm": {
+      "id": 4,
+      "title": "adas_alarm_info4_title",
+      "text": "adas_alarm_info4_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 5,
+    "alarm": {
+      "id": 5,
+      "title": "",
+      "text": "adas_alarm_info5",
+      "img": "nnp_icon_warn_acc_close",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "clickable": false,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 6,
+    "alarm": {
+      "id": 6,
+      "title": "",
+      "text": "adas_alarm_info6",
+      "img": "icon_pop_obstacle_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 20,
+    "alarm": {
+      "id": 20,
+      "title": "",
+      "text": "adas_alarm_info20",
+      "textSpan": {
+        "text": "adas_alarm_info20_btn",
+        "color": "#",
+        "size": 28,
+        "clickable": true,
+        "backgroundColor": "adas_bottom_alarm_right_cancell_btn_bg",
+        "backgroundColorNight": "adas_bottom_alarm_right_cancell_btn_bg_comfort_night"
+      },
+      "img": "map_nnp_icon_direction_signal_left",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 21,
+    "alarm": {
+      "id": 21,
+      "title": "",
+      "text": "adas_alarm_info21",
+      "textSpan": {
+        "text": "adas_alarm_info21_btn",
+        "color": "",
+        "size": 28,
+        "clickable": true,
+        "backgroundColor": "adas_bottom_alarm_right_sure_btn_bg",
+        "backgroundColorNight": "adas_bottom_alarm_right_sure_btn_bg"
+      },
+      "img": "",
+      "time": 5,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 22,
+    "alarm": {
+      "id": 22,
+      "title": "",
+      "text": "adas_alarm_info22",
+      "img": "icon_pop_car_coming_from_the_left_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 23,
+    "alarm": {
+      "id": 23,
+      "title": "",
+      "text": "adas_alarm_info23",
+      "img": "nnp_icon_warn_steering_wheel_right_small",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 24,
+    "alarm": {
+      "id": 24,
+      "title": "",
+      "text": "adas_alarm_info24",
+      "img": "icon_pop_brakepedal_press_blue",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 25,
+    "alarm": {
+      "id": 25,
+      "title": "",
+      "text": "adas_alarm_info25",
+      "img": "map_nnp_icon_direction_signal_left",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 26,
+    "alarm": {
+      "id": 26,
+      "title": "",
+      "text": "adas_alarm_info26",
+      "img": "adas_icon_pilot_active",
+      "imgNnp": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 27,
+    "alarm": {
+      "id": 27,
+      "title": "",
+      "text": "adas_alarm_info27",
+      "img": "map_nnp_icon_direction_signal_left",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 28,
+    "alarm": {
+      "id": 28,
+      "title": "",
+      "text": "adas_alarm_info28",
+      "img": "map_nnp_icon_direction_signal_right",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 29,
+    "alarm": {
+      "id": 29,
+      "title": "",
+      "text": "adas_alarm_info29",
+      "img": "map_nnp_icon_direction_signal_right",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 30,
+    "alarm": {
+      "id": 30,
+      "title": "",
+      "text": "adas_alarm_info30",
+      "img": "adas_icon_nnp_standby",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 31,
+    "alarm": {
+      "id": 31,
+      "title": "",
+      "text": "adas_alarm_info31",
+      "textSpan": {
+        "text": "adas_alarm_info31_btn",
+        "color": "",
+        "size": 28,
+        "clickable": true,
+        "backgroundColor": "adas_bottom_alarm_right_cancell_btn_bg",
+        "backgroundColorNight": "adas_bottom_alarm_right_cancell_btn_bg_comfort_night"
+      },
+      "img": "map_nnp_icon_direction_signal_right",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 32,
+    "alarm": {
+      "id": 32,
+      "title": "",
+      "text": "adas_alarm_info32",
+      "img": "map_nnp_icon_signal_light_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 33,
+    "alarm": {
+      "id": 33,
+      "title": "adas_alarm_info33_title",
+      "text": "adas_alarm_info33_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 34,
+    "alarm": {
+      "id": 34,
+      "title": "adas_alarm_info34_title",
+      "text": "adas_alarm_info34_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 35,
+    "alarm": {
+      "id": 35,
+      "title": "",
+      "text": "adas_alarm_info35",
+      "img": "icon_pop_take_over_the_vehicle_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 4,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 36,
+    "alarm": {
+      "id": 36,
+      "title": "",
+      "text": "adas_alarm_info36",
+      "img": "icon_pop_smart_avoid",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 37,
+    "alarm": {
+      "id": 37,
+      "title": "",
+      "text": "adas_alarm_info37",
+      "img": "adas_icon_nnp_standby",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 38,
+    "alarm": {
+      "id": 38,
+      "title": "",
+      "text": "adas_alarm_info38",
+      "img": "map_nnp_icon_pavement_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 39,
+    "alarm": {
+      "id": 39,
+      "title": "",
+      "text": "adas_alarm_info39",
+      "img": "map_nnp_icon_speed_up_left_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 40,
+    "alarm": {
+      "id": 40,
+      "title": "",
+      "text": "adas_alarm_info40",
+      "img": "adas_icon_nnp_suspend",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 41,
+    "alarm": {
+      "id": 41,
+      "title": "",
+      "text": "adas_alarm_info41",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 42,
+    "alarm": {
+      "id": 42,
+      "title": "adas_alarm_info42_title",
+      "text": "adas_alarm_info42_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 43,
+    "alarm": {
+      "id": 43,
+      "title": "adas_alarm_info43_title",
+      "text": "adas_alarm_info43_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 44,
+    "alarm": {
+      "id": 44,
+      "title": "",
+      "text": "adas_alarm_info44",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 45,
+    "alarm": {
+      "id": 45,
+      "title": "",
+      "text": "adas_alarm_info45",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 46,
+    "alarm": {
+      "id": 46,
+      "title": "adas_alarm_info46_title",
+      "text": "adas_alarm_info46_text",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 47,
+    "alarm": {
+      "id": 47,
+      "title": "",
+      "text": "adas_alarm_info47",
+      "img": "adas_icon_pilot_suspend",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "clickable": false,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 48,
+    "alarm": {
+      "id": 48,
+      "title": "",
+      "text": "adas_alarm_info48",
+      "img": "adas_icon_pilot_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 49,
+    "alarm": {
+      "id": 49,
+      "title": "",
+      "text": "adas_alarm_info49",
+      "img": "icon_pop_new_acc",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 50,
+    "alarm": {
+      "id": 50,
+      "title": "",
+      "text": "adas_alarm_info50",
+      "img": "adas_icon_nnp_standby",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 51,
+    "alarm": {
+      "id": 51,
+      "title": "",
+      "text": "adas_alarm_info51",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 52,
+    "alarm": {
+      "id": 52,
+      "title": "",
+      "text": "adas_alarm_info52",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 53,
+    "alarm": {
+      "id": 53,
+      "title": "",
+      "text": "adas_alarm_info53",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 54,
+    "alarm": {
+      "id": 54,
+      "title": "",
+      "text": "adas_alarm_info54",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 55,
+    "alarm": {
+      "id": 55,
+      "title": "",
+      "text": "adas_alarm_info55",
+      "img": "adas_icon_pilot_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "clickable": false,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 56,
+    "alarm": {
+      "id": 56,
+      "title": "",
+      "text": "adas_alarm_info56",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 57,
+    "alarm": {
+      "id": 57,
+      "title": "",
+      "text": "adas_alarm_info57",
+      "img": "map_nnp_icon_acc_on_without_shadow_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "clickable": false,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 58,
+    "alarm": {
+      "id": 58,
+      "title": "",
+      "text": "adas_alarm_info58",
+      "img": "adas_icon_pilot_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 59,
+    "alarm": {
+      "id": 59,
+      "title": "",
+      "text": "adas_alarm_info59",
+      "img": "",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 119,
+    "alarm": {
+      "id": 119,
+      "title": "",
+      "text": "adas_alarm_info119",
+      "img": "icon_pop_braking_fault_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 120,
+    "alarm": {
+      "id": 120,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 8,
+      "backgroundType": 3,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 121,
+    "alarm": {
+      "id": 121,
+      "title": "",
+      "text": "adas_alarm_info121",
+      "img": "icon_pop_door_opening_warning_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 122,
+    "alarm": {
+      "id": 122,
+      "title": "",
+      "text": "adas_alarm_info122",
+      "img": "adas_icon_pilot_standby",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "clickable": false,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 123,
+    "alarm": {
+      "id": 123,
+      "title": "",
+      "text": "adas_alarm_info123",
+      "img": "icon_pop_take_over_the_vehicle_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 124,
+    "alarm": {
+      "id": 124,
+      "title": "",
+      "text": "adas_alarm_info124",
+      "img": "icon_pop_pay_attention_to_the_road_conditions_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 126,
+    "alarm": {
+      "id": 126,
+      "title": "",
+      "text": "adas_alarm_info126",
+      "textSpan": {
+        "text": "adas_alarm_info126_btn",
+        "color": "",
+        "size": 26,
+        "clickable": true,
+        "backgroundColor": "adas_bottom_alarm_right_sure_btn_bg",
+        "backgroundColorNight": "adas_bottom_alarm_right_sure_btn_bg"
+      },
+      "img": "map_nnp_icon_toll_service_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 1
+    }
+  },
+  {
+    "id": 127,
+    "alarm": {
+      "id": 127,
+      "title": "",
+      "text": "adas_alarm_info127",
+      "img": "map_nnp_icon_direction_signal_left",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 128,
+    "alarm": {
+      "id": 128,
+      "title": "",
+      "text": "adas_alarm_info128",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 129,
+    "alarm": {
+      "id": 129,
+      "title": "",
+      "text": "adas_alarm_info129",
+      "img": "adas_nnp_icon_switch_lane",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 130,
+    "alarm": {
+      "id": 130,
+      "title": "",
+      "text": "adas_alarm_info130",
+      "img": "map_nnp_icon_take_care_xlarge",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 131,
+    "alarm": {
+      "id": 131,
+      "title": "",
+      "text": "adas_alarm_info131",
+      "img": "icon_pop_take_over_the_vehicle_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 132,
+    "alarm": {
+      "id": 132,
+      "title": "",
+      "text": "adas_alarm_info132",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 133,
+    "alarm": {
+      "id": 133,
+      "title": "",
+      "text": "adas_alarm_info133",
+      "img": "icon_pop_brakepedal_press_yellow",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 134,
+    "alarm": {
+      "id": 134,
+      "title": "",
+      "text": "adas_alarm_info134",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 135,
+    "alarm": {
+      "id": 135,
+      "title": "",
+      "text": "adas_alarm_info135",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 136,
+    "alarm": {
+      "id": 136,
+      "title": "",
+      "text": "adas_alarm_info136",
+      "img": "icon_pop_door_opening_warning_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 137,
+    "alarm": {
+      "id": 137,
+      "title": "",
+      "text": "adas_alarm_info137",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 138,
+    "alarm": {
+      "id": 138,
+      "title": "",
+      "text": "adas_alarm_info138",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 139,
+    "alarm": {
+      "id": 139,
+      "title": "",
+      "text": "adas_alarm_info139",
+      "img": "icon_pop_brakepedal_press_yellow",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 140,
+    "alarm": {
+      "id": 140,
+      "title": "",
+      "text": "adas_alarm_info140",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 141,
+    "alarm": {
+      "id": 141,
+      "title": "",
+      "text": "adas_alarm_info141",
+      "img": "icon_pop_door_opening_warning_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 142,
+    "alarm": {
+      "id": 142,
+      "title": "",
+      "text": "adas_alarm_info142",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 150,
+    "alarm": {
+      "id": 150,
+      "title": "",
+      "text": "adas_alarm_info150",
+      "img": "adas_icon_pilot_active",
+      "imgNnp": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 151,
+    "alarm": {
+      "id": 151,
+      "title": "",
+      "text": "adas_alarm_info151",
+      "img": "icon_pop_take_over_the_vehicle_big_red",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 152,
+    "alarm": {
+      "id": 152,
+      "title": "",
+      "text": "adas_alarm_info152",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 153,
+    "alarm": {
+      "id": 153,
+      "title": "",
+      "text": "adas_alarm_info153",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 157,
+    "alarm": {
+      "id": 157,
+      "title": "",
+      "text": "adas_alarm_info157",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 159,
+    "alarm": {
+      "id": 159,
+      "title": "",
+      "text": "adas_alarm_info159",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 160,
+    "alarm": {
+      "id": 160,
+      "title": "",
+      "text": "adas_alarm_info160",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 161,
+    "alarm": {
+      "id": 161,
+      "title": "",
+      "text": "adas_alarm_info161",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 162,
+    "alarm": {
+      "id": 162,
+      "title": "",
+      "text": "adas_alarm_info162",
+      "img": "adas_nnp_about_to_main_road",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 163,
+    "alarm": {
+      "id": 163,
+      "title": "",
+      "text": "adas_alarm_info163",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 164,
+    "alarm": {
+      "id": 164,
+      "title": "",
+      "text": "adas_alarm_info164",
+      "img": "adas_icon_nnp_active",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 165,
+    "alarm": {
+      "id": 165,
+      "title": "",
+      "text": "adas_alarm_info165",
+      "img": "icon_pop_take_over_the_vehicle_red",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 166,
+    "alarm": {
+      "id": 166,
+      "title": "",
+      "text": "adas_alarm_info166",
+      "img": "ic_warning",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 167,
+    "alarm": {
+      "id": 167,
+      "title": "adas_alarm_info167_title",
+      "text": "adas_alarm_info167_text",
+      "img": "icon_nnp_mrm_take_over_the_vehicle_big_red_40",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 168,
+    "alarm": {
+      "id": 168,
+      "title": "adas_alarm_info168_title",
+      "text": "adas_alarm_info168_text",
+      "img": "icon_pop_parked_big_red_40",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 169,
+    "alarm": {
+      "id": 169,
+      "title": "adas_alarm_info169_title",
+      "text": "adas_alarm_info169_text",
+      "img": "icon_pop_parking_big_red_40",
+      "time": 0,
+      "buttonType": 1,
+      "backgroundType": 2,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 170,
+    "alarm": {
+      "id": 170,
+      "title": "adas_alarm_info170_title",
+      "text": "adas_alarm_info170_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 171,
+    "alarm": {
+      "id": 171,
+      "title": "adas_alarm_info171_title",
+      "text": "adas_alarm_info171_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 172,
+    "alarm": {
+      "id": 172,
+      "title": "adas_alarm_info172_title",
+      "text": "adas_alarm_info172_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 173,
+    "alarm": {
+      "id": 173,
+      "title": "adas_alarm_info173_title",
+      "text": "adas_alarm_info173_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 174,
+    "alarm": {
+      "id": 174,
+      "title": "adas_alarm_info174_title",
+      "text": "adas_alarm_info174_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 175,
+    "alarm": {
+      "id": 175,
+      "title": "adas_alarm_info175_title",
+      "text": "adas_alarm_info175_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 176,
+    "alarm": {
+      "id": 176,
+      "title": "adas_alarm_info176_title",
+      "text": "adas_alarm_info176_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 177,
+    "alarm": {
+      "id": 177,
+      "title": "adas_alarm_info177_title",
+      "text": "adas_alarm_info177_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 178,
+    "alarm": {
+      "id": 178,
+      "title": "adas_alarm_info178_title",
+      "text": "adas_alarm_info178_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 179,
+    "alarm": {
+      "id": 179,
+      "title": "adas_alarm_info179_title",
+      "text": "adas_alarm_info179_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 180,
+    "alarm": {
+      "id": 180,
+      "title": "adas_alarm_info180_title",
+      "text": "adas_alarm_info180_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 181,
+    "alarm": {
+      "id": 181,
+      "title": "adas_alarm_info181_title",
+      "text": "adas_alarm_info181_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 182,
+    "alarm": {
+      "id": 182,
+      "title": "adas_alarm_info182_title",
+      "text": "adas_alarm_info182_text",
+      "img": "",
+      "time": 0,
+      "buttonType": 13,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 183,
+    "alarm": {
+      "id": 183,
+      "title": "",
+      "text": "adas_alarm_info183",
+      "img": "adas_nnp_self_calibration_start",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 184,
+    "alarm": {
+      "id": 184,
+      "title": "",
+      "text": "adas_alarm_info184",
+      "img": "adas_nnp_self_calibration_finish",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 185,
+    "alarm": {
+      "id": 185,
+      "title": "",
+      "text": "adas_alarm_info185",
+      "img": "adas_icon_acc_over_temp",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 186,
+    "alarm": {
+      "id": 186,
+      "title": "",
+      "text": "adas_alarm_info186",
+      "img": "adas_icon_nnp_over_temp",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 187,
+    "alarm": {
+      "id": 187,
+      "title": "",
+      "text": "adas_alarm_info187",
+      "img": "adas_icon_nnp_enter_ramp",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 1000,
+    "remind": {
+      "id": 1000,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 4,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 1001,
+    "remind": {
+      "id": 1001,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 4,
+      "backgroundType": 1,
+      "widthType": 0,
+      "speed": ""
+    }
+  },
+  {
+    "id": 1002,
+    "remind": {
+      "id": 1002,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 4,
+      "backgroundType": 1,
+      "widthType": 0,
+      "speed": ""
+    }
+  },
+  {
+    "id": 1003,
+    "remind": {
+      "id": 1003,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 5,
+      "backgroundType": 1,
+      "widthType": 0,
+      "speed": ""
+    }
+  },
+  {
+    "id": 4001,
+    "remind": {
+      "id": 4001,
+      "title": "",
+      "text": "",
+      "img": "",
+      "time": 0,
+      "buttonType": 7,
+      "backgroundType": 1,
+      "widthType": 0,
+      "speed": ""
+    }
+  },
+  {
+    "id": 194,
+    "alarm": {
+      "id": 194,
+      "title": "",
+      "text": "adas_alarm_info194",
+      "img": "icon_rcw_warning",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 195,
+    "alarm": {
+      "id": 195,
+      "title": "",
+      "text": "adas_alarm_info195",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 196,
+    "alarm": {
+      "id": 196,
+      "title": "",
+      "text": "adas_alarm_info196",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 197,
+    "alarm": {
+      "id": 197,
+      "title": "",
+      "text": "adas_alarm_info197",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 198,
+    "alarm": {
+      "id": 198,
+      "title": "",
+      "text": "adas_alarm_info198",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 199,
+    "alarm": {
+      "id": 199,
+      "title": "",
+      "text": "adas_alarm_info199",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 200,
+    "alarm": {
+      "id": 200,
+      "title": "",
+      "text": "adas_alarm_info200",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 201,
+    "alarm": {
+      "id": 201,
+      "title": "",
+      "text": "adas_alarm_info201",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 202,
+    "alarm": {
+      "id": 202,
+      "title": "",
+      "text": "adas_alarm_info202",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 203,
+    "alarm": {
+      "id": 203,
+      "title": "",
+      "text": "adas_alarm_info203",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 204,
+    "alarm": {
+      "id": 204,
+      "title": "",
+      "text": "adas_alarm_info204",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 205,
+    "alarm": {
+      "id": 205,
+      "title": "",
+      "text": "adas_alarm_info205",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 206,
+    "alarm": {
+      "id": 206,
+      "title": "",
+      "text": "adas_alarm_info206",
+      "img": "icon_pop_yellow_wheel",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 207,
+    "alarm": {
+      "id": 207,
+      "title": "",
+      "text": "adas_alarm_info207",
+      "img": "icon_pop_grey_wheel",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 208,
+    "alarm": {
+      "id": 208,
+      "title": "",
+      "text": "adas_alarm_info208",
+      "img": "icon_pop_yellow_warn",
+      "time": 3,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 209,
+    "alarm": {
+      "id": 209,
+      "title": "",
+      "text": "ep36_adas_alarm_info102",
+      "img": "icon_pop_brakepedal_press_blue",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  },
+  {
+    "id": 210,
+    "alarm": {
+      "id": 210,
+      "title": "",
+      "text": "ep36_adas_alarm_info103",
+      "img": "icon_pop_brakepedal_press_blue",
+      "time": 0,
+      "buttonType": 2,
+      "backgroundType": 1,
+      "widthType": 0
+    }
+  }
+]

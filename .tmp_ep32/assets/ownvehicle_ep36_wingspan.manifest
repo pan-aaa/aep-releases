@@ -1,0 +1,95 @@
+ManifestFileVersion: 0
+CRC: 773729143
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 057d6e906ffe07ea8db292f9ab266cb6
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 1730e635680d5fb412c560320b91166f
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 89
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4d629444ed57b59449e93fdfc49b1249, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e36c15f3aacfa4145ab174ce2a5f128a, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 85dd0926ab4887d45845023a309ec7b3, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 629a0bde2006cad499a623ab643b7a4b, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 424acf98b0b80184caecf9fe5374c0ab, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e241b6a845ed81348b658bf3b111fb8b, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3303c1b39a891bb4e809b8e186420baa, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: fb8cdcf52cdc2ed488347f56522cb695, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 57d8d6b6bd50acb428c71a2e4f02f094, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 496ab91982069c6408b186a0c386aa1d, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: bd19c2625fe0fea49891e83ec8f1e889, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: cd31ea4d574108346bc438fbc75ad0e3, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: bfb7f0cd67f28c94babd4b1f91f135ad, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: e0e7836c8946c9042bf0d840b2cf8813, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 44f040ad7a2b128418e666fd9bc9729d, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: c16967424fbf93549b84ae299f01a9e4, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3c17498afe49ba849a9f301e6ae7b287, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 223
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Assembly-CSharp
+  ClassName: HozonAssets.TurnLight/TurnLightArg
+- AssemblyName: EP40_EnvironmentSim
+  ClassName: CameraParam
+- AssemblyName: EP40_EnvironmentSim
+  ClassName: SRCameraParamConfig/AssetElement
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.FontData
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+Assets:
+- Assets/SubModules/EP40_EnvironmentSim/_Project/07.Prefabs/Vehicle/ownvehicle_ep36_wingspan.prefab
+Dependencies: []

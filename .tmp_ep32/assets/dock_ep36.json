@@ -1,0 +1,44 @@
+[
+  {
+    "appName": "home",
+    "packageName": "com.hozonauto.launcher",
+    "className": "com.hozonauto.navlbs.home.mvvm.ui.activity.MainHomeActivity",
+    "icon": "dock_home",
+    "isUsed": true
+  },
+  {
+    "appName": "system",
+    "packageName": "com.hozon.settings",
+    "className": "com.hozon.settings.MainActivity",
+    "icon": "dock_system",
+    "isUsed": true
+  },
+  {
+    "appName": "appList",
+    "packageName": "com.hozonauto.netahome",
+    "className": "com.hozon.settings.MainActivity",
+    "icon": "dock_applist",
+    "isUsed": true
+  },
+  {
+    "appName": "360°全景影像",
+    "packageName": "com.hozonauto.panoramic.avm",
+    "className": "",
+    "icon": "allapps_icon_avm_idle",
+    "isUsed": true
+  },
+  {
+    "appName": "火山车娱",
+    "packageName": "com.bytedance.byteautoservice",
+    "className": "com.bytedance.auto.lite20.uishell.ui.MainActivity",
+    "icon": "allapps_icon_mountainfire_xlarge_idle",
+    "isUsed": true
+  },
+  {
+    "appName": "腾讯视频",
+    "packageName": "com.tencent.qqlive.audiobox",
+    "className": "com.tencent.qqliveaudiobox.home.HomeActivity",
+    "icon": "allapps_icon_video_xlarge_idle",
+    "isUsed": true
+  }
+]
