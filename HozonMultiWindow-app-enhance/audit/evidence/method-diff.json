@@ -1,0 +1,465 @@
+{
+  "stock_class_count": 11095,
+  "enhanced_class_count": 11101,
+  "added_classes": [
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;",
+      "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;",
+      "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;",
+      "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;",
+      "dex": "classes2.dex"
+    }
+  ],
+  "removed_classes": [],
+  "changed_existing_class_count": 12,
+  "changed_or_added_method_count_in_existing_classes": 43,
+  "changes": [
+    {
+      "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
+      "method": "isDisable()Z",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 15,
+      "enhanced_code_units": 21
+    },
+    {
+      "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
+      "method": "setIconSpeed(Ljava/lang/String;I)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 62,
+      "enhanced_code_units": 66
+    },
+    {
+      "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
+      "method": "setIconStatusAndVisible(Ljava/lang/String;Ljava/lang/String;Z)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 77,
+      "enhanced_code_units": 94
+    },
+    {
+      "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
+      "method": "setIconVisible(Ljava/lang/String;Z)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 50,
+      "enhanced_code_units": 63
+    },
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "method": "updateNnpState(I)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 74,
+      "enhanced_code_units": 76
+    },
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "method": "updatePilotState(I)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 66,
+      "enhanced_code_units": 68
+    },
+    {
+      "class": "Lcom/hozonauto/adas/IntelligenceDrivingManager$1;",
+      "method": "onConnectCallback(Z)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 12,
+      "enhanced_code_units": 9
+    },
+    {
+      "class": "Lcom/hozonauto/adas/IntelligenceDrivingManager;",
+      "method": "onSRCarCardShow(Z)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 13,
+      "enhanced_code_units": 12
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasAccView;",
+      "method": "updateStatus()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 186,
+      "enhanced_code_units": 190
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasCcsView;",
+      "method": "updateStatus()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 193,
+      "enhanced_code_units": 194
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "initView(Landroid/content/Context;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 17,
+      "enhanced_code_units": 19
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "nnpOnState()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 50,
+      "enhanced_code_units": 55
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "nnpStandbyState()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 94,
+      "enhanced_code_units": 99
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "nnpSuspendState()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 50,
+      "enhanced_code_units": 55
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "setCurrentStatus(II)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 14,
+      "enhanced_code_units": 16
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "ssModeIcon(II)I",
+      "dex": "classes2.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 80
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "method": "ssRefresh()V",
+      "dex": "classes2.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 8
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/NavRoadSpeedLimitView;",
+      "method": "setRoadLimitSpeed(Ljava/lang/String;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 81,
+      "enhanced_code_units": 82
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "method": "initRightFaultView()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 149,
+      "enhanced_code_units": 345
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "method": "onCreate(Landroid/os/Bundle;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 741,
+      "enhanced_code_units": 744
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "method": "init(Landroid/app/Activity;Landroid/view/View;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 210,
+      "enhanced_code_units": 211
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "method": "lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 58,
+      "enhanced_code_units": 25
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "method": "refreshStatus()V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 92,
+      "enhanced_code_units": 92
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "computeBandC0AndStore()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 87
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "computeBandC123AndStore(II)V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 65
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "debugSRD()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 165
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "interpDiY(F)F",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 61
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "logSRFull()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 1406
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "makeDecisionPts()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 701
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "printDynamicObjs(ZZ)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 262,
+      "enhanced_code_units": 268
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "printLanes(ZZ)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 287,
+      "enhanced_code_units": 293
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "printSRLineObjs(ZZ)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 135,
+      "enhanced_code_units": 141
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "printStaticObjs(ZZ)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 156,
+      "enhanced_code_units": 162
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "sAppendSR(Ljava/lang/String;)V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 57
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "sCleanupSR()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 55
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "sResolveLogPath()Ljava/lang/String;",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 108
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "sSrFrameTick()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 24
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 596,
+      "enhanced_code_units": 633
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "ssLogGeom()V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 123
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "method": "v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 237
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "method": "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 169,
+      "enhanced_code_units": 174
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "method": "sendNnpStateOverride(Ljava/lang/String;)V",
+      "dex": "classes3.dex",
+      "kind": "added",
+      "stock_code_units": null,
+      "enhanced_code_units": 59
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "method": "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "dex": "classes3.dex",
+      "kind": "changed",
+      "stock_code_units": 104,
+      "enhanced_code_units": 152
+    }
+  ],
+  "field_changes": [
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "added": [
+        "sInstanceLcom/hozonauto/adas/view/AdasNnpView;"
+      ],
+      "removed": []
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "added": [
+        "sAvoidZEF",
+        "sBandC0F",
+        "sBandC1F",
+        "sBandC2F",
+        "sBandC3F",
+        "sCleanCntI",
+        "sDbgCntI",
+        "sDiNI",
+        "sDiX[F",
+        "sDiY[F",
+        "sGridHiI",
+        "sGridLoI",
+        "sHoldCntI",
+        "sLaneC0F",
+        "sLastXEF",
+        "sLastZEF",
+        "sSobHitZ",
+        "sSobXEF",
+        "sSobZEF",
+        "sSrFrameCntI",
+        "sUseDecisionInfoZ"
+      ],
+      "removed": []
+    }
+  ],
+  "added_class_methods": {
+    "Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;": [
+      "<init>(Landroid/widget/ImageView;)V",
+      "onClick(Landroid/view/View;)V"
+    ],
+    "Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;": [
+      "<init>(Landroid/widget/ImageView;)V",
+      "iconOf(Z)I",
+      "onClick(Landroid/view/View;)V"
+    ],
+    "Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;": [
+      "<init>(Landroid/widget/ImageView;)V",
+      "iconOfMode(I)I",
+      "onClick(Landroid/view/View;)V"
+    ],
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;": [
+      "<clinit>()V",
+      "<init>()V",
+      "ssLog(Ljava/lang/String;Ljava/lang/String;)V",
+      "ssLogBroadcast(Ljava/lang/String;)V",
+      "ssLogGate(Ljava/lang/String;)V",
+      "ssLogIcons(Z)V",
+      "ssLogNaming(I)V",
+      "ssLogSR(Ljava/lang/String;J)V",
+      "ssLogSwap(Z)V",
+      "ssLogSwitch(Ljava/lang/String;Z)V",
+      "ssLogSwitchInt(Ljava/lang/String;I)V"
+    ],
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;": [
+      "<init>()V",
+      "ssApplySwap()V",
+      "ssInit(Landroid/app/Activity;)V",
+      "ssModeCount()I",
+      "ssModeName(I)Ljava/lang/String;",
+      "ssNextNamingMode(Landroid/content/Context;)V",
+      "ssRefreshAdasIcons()V",
+      "ssSaveLccBand(Landroid/content/Context;Z)V",
+      "ssSaveNamingMode(Landroid/content/Context;I)V",
+      "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+      "ssSaveState(Landroid/content/Context;Z)V",
+      "onReceive(Landroid/content/Context;Landroid/content/Intent;)V"
+    ],
+    "Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;": [
+      "<init>()V",
+      "iconOf(Z)I",
+      "attachBtn(Landroid/widget/ImageView;)V",
+      "onClick(Landroid/view/View;)V"
+    ]
+  },
+  "normalization": "All 3 DEX; compare symbolic instructions; omit pool indices, absolute addresses and debug positions. Branch offsets/registers/literals remain. Not a runtime verifier."
+}

@@ -1,0 +1,8 @@
+{
+  "path": "lib/arm64-v8a/libil2cpp.so",
+  "size": 44298576,
+  "stock_sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+  "enhanced_sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+  "changed_bytes": 0,
+  "patch_groups": []
+}

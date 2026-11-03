@@ -1,0 +1,330 @@
+{
+  "stock_resource_ids": 11953,
+  "enhanced_resource_ids": 11966,
+  "stock_configured_values": 33257,
+  "enhanced_configured_values": 33270,
+  "added_ids": {
+    "0x7f070564": {
+      "name": "com.hozonauto.multiwindow:drawable/ss_acc_on",
+      "flags": "0x40000000"
+    },
+    "0x7f070565": {
+      "name": "com.hozonauto.multiwindow:drawable/ss_acc_off",
+      "flags": "0x40000000"
+    },
+    "0x7f070566": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_active",
+      "flags": "0x40000000"
+    },
+    "0x7f070567": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_standby",
+      "flags": "0x40000000"
+    },
+    "0x7f070568": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_suspend",
+      "flags": "0x40000000"
+    },
+    "0x7f070569": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_active",
+      "flags": "0x40000000"
+    },
+    "0x7f07056a": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_standby",
+      "flags": "0x40000000"
+    },
+    "0x7f07056b": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_suspend",
+      "flags": "0x40000000"
+    },
+    "0x7f07056c": {
+      "name": "com.hozonauto.multiwindow:drawable/lcc_band_on",
+      "flags": "0x40000000"
+    },
+    "0x7f07056d": {
+      "name": "com.hozonauto.multiwindow:drawable/lcc_band_off",
+      "flags": "0x40000000"
+    },
+    "0x7f07056e": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_active",
+      "flags": "0x40000000"
+    },
+    "0x7f07056f": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_standby",
+      "flags": "0x40000000"
+    },
+    "0x7f070570": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_suspend",
+      "flags": "0x40000000"
+    }
+  },
+  "removed_ids": {},
+  "renamed_ids": [
+    {
+      "id": "0x7f070000",
+      "stock": "com.hozonauto.multiwindow:drawable/$adas_alarm_blue_bg__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_adas_alarm_blue_bg__0"
+    },
+    {
+      "id": "0x7f070001",
+      "stock": "com.hozonauto.multiwindow:drawable/$adas_alarm_blue_bg_small__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_adas_alarm_blue_bg_small__0"
+    },
+    {
+      "id": "0x7f070002",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_hide_password__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_hide_password__0"
+    },
+    {
+      "id": "0x7f070003",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_hide_password__1",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_hide_password__1"
+    },
+    {
+      "id": "0x7f070004",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_hide_password__2",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_hide_password__2"
+    },
+    {
+      "id": "0x7f070005",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_show_password__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_show_password__0"
+    },
+    {
+      "id": "0x7f070006",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_show_password__1",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_show_password__1"
+    },
+    {
+      "id": "0x7f070007",
+      "stock": "com.hozonauto.multiwindow:drawable/$avd_show_password__2",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_avd_show_password__2"
+    },
+    {
+      "id": "0x7f070008",
+      "stock": "com.hozonauto.multiwindow:drawable/$battery_thermal_diffusion_bg_round_small__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_battery_thermal_diffusion_bg_round_small__0"
+    },
+    {
+      "id": "0x7f070009",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou19__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou19__0"
+    },
+    {
+      "id": "0x7f07000a",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou20__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou20__0"
+    },
+    {
+      "id": "0x7f07000b",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou4__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou4__0"
+    },
+    {
+      "id": "0x7f07000c",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou5__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou5__0"
+    },
+    {
+      "id": "0x7f07000d",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou6__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou6__0"
+    },
+    {
+      "id": "0x7f07000e",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou70__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou70__0"
+    },
+    {
+      "id": "0x7f07000f",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou71__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou71__0"
+    },
+    {
+      "id": "0x7f070010",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou7__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou7__0"
+    },
+    {
+      "id": "0x7f070011",
+      "stock": "com.hozonauto.multiwindow:drawable/$global_image_hud_sou8__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_global_image_hud_sou8__0"
+    },
+    {
+      "id": "0x7f070012",
+      "stock": "com.hozonauto.multiwindow:drawable/$guidance_float_bg__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_guidance_float_bg__0"
+    },
+    {
+      "id": "0x7f070013",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_close_window__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_close_window__0"
+    },
+    {
+      "id": "0x7f070014",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_close_window__1",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_close_window__1"
+    },
+    {
+      "id": "0x7f070015",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_file_empty__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_file_empty__0"
+    },
+    {
+      "id": "0x7f070016",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_head_portrait_default__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_head_portrait_default__0"
+    },
+    {
+      "id": "0x7f070017",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_hud_brightness_brightest__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_hud_brightness_brightest__0"
+    },
+    {
+      "id": "0x7f070018",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_loading_lassie__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_loading_lassie__0"
+    },
+    {
+      "id": "0x7f070019",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_no_data_refresh__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_no_data_refresh__0"
+    },
+    {
+      "id": "0x7f07001a",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_noresources__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_noresources__0"
+    },
+    {
+      "id": "0x7f07001b",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_notsupport__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_notsupport__0"
+    },
+    {
+      "id": "0x7f07001c",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_popup_airconditioner__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_popup_airconditioner__0"
+    },
+    {
+      "id": "0x7f07001d",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_server_error__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_server_error__0"
+    },
+    {
+      "id": "0x7f07001e",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_stepper_reduce_disable__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_stepper_reduce_disable__0"
+    },
+    {
+      "id": "0x7f07001f",
+      "stock": "com.hozonauto.multiwindow:drawable/$ic_udisk__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_ic_udisk__0"
+    },
+    {
+      "id": "0x7f070020",
+      "stock": "com.hozonauto.multiwindow:drawable/$switch_button_thumb_off_normal_svg__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_switch_button_thumb_off_normal_svg__0"
+    },
+    {
+      "id": "0x7f070021",
+      "stock": "com.hozonauto.multiwindow:drawable/$switch_button_thumb_on_normal_svg__0",
+      "enhanced": "com.hozonauto.multiwindow:drawable/ss_switch_button_thumb_on_normal_svg__0"
+    }
+  ],
+  "changed_values": [],
+  "added_configured_values": {
+    "0x7f070564|(default)": {
+      "name": "com.hozonauto.multiwindow:drawable/ss_acc_on",
+      "values": [
+        "string",
+        "(string8) \"res/drawable/ss_acc_on.png\""
+      ]
+    },
+    "0x7f070565|(default)": {
+      "name": "com.hozonauto.multiwindow:drawable/ss_acc_off",
+      "values": [
+        "string",
+        "(string8) \"res/drawable/ss_acc_off.png\""
+      ]
+    },
+    "0x7f070566|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_active",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_nca_active.xml\""
+      ]
+    },
+    "0x7f070567|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_standby",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_nca_standby.xml\""
+      ]
+    },
+    "0x7f070568|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_nca_suspend",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_nca_suspend.xml\""
+      ]
+    },
+    "0x7f070569|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_active",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_noa_active.xml\""
+      ]
+    },
+    "0x7f07056a|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_standby",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_noa_standby.xml\""
+      ]
+    },
+    "0x7f07056b|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_noa_suspend",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/adas_icon_nnp_noa_suspend.xml\""
+      ]
+    },
+    "0x7f07056c|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/lcc_band_on",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/lcc_band_on.png\""
+      ]
+    },
+    "0x7f07056d|mdpi": {
+      "name": "com.hozonauto.multiwindow:drawable/lcc_band_off",
+      "values": [
+        "string",
+        "(string8) \"res/drawable-mdpi/lcc_band_off.png\""
+      ]
+    },
+    "0x7f07056e|(default)": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_active",
+      "values": [
+        "string",
+        "(string8) \"res/drawable/adas_icon_nnp_mmp_active.xml\""
+      ]
+    },
+    "0x7f07056f|(default)": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_standby",
+      "values": [
+        "string",
+        "(string8) \"res/drawable/adas_icon_nnp_mmp_standby.xml\""
+      ]
+    },
+    "0x7f070570|(default)": {
+      "name": "com.hozonauto.multiwindow:drawable/adas_icon_nnp_mmp_suspend",
+      "values": [
+        "string",
+        "(string8) \"res/drawable/adas_icon_nnp_mmp_suspend.xml\""
+      ]
+    }
+  },
+  "removed_configured_values": {},
+  "flags_changed_count": 11953,
+  "normalization": "ID+configuration keyed. Ignore PUBLIC markers and string pool offsets; correlate $->ss_ file renames and -vNN build qualifier changes only. Names separately reported."
+}

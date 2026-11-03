@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "enhancements": [
+    {
+      "id": "com.hozonauto.multiwindow",
+      "name": "多窗口桌面",
+      "package": "com.hozonauto.multiwindow",
+      "versions": [
+        {
+          "id": "multiwindow-05.33.33-20261104-0104",
+          "apk": "out\\f66185a9ab42a377.apk",
+          "description": "V1.4.0（车机系统 05.33.33 固定映射）\n【路测控制】桌面右侧新增 4 个路测开关（ADAS 常开/换边/命名模式/LCC 车道带）与广播命令中心（swap/adas_on/adas_off/lcc_on/lcc_off/srlog_on/srlog_off/naming_next），开关状态重启保持；既有桌面部件按钮与 ADAS 常开开关联动。\n【SR 导航线（蓝束）】NNP 行车状态或路测开关组合满足时，SR 车前导航线稳定显示（四规则门控 + NNP 状态覆写信号 ADAS_SIGNAL）；变道/避让场景按车道感知末端步长保留/裁剪；未显示原因可从日志区分（没行车 vs 行车但隐藏）。\n【SystemUI ADAS 图标】ADAS 常开时无视地图全屏/连接状态强制显示 ACC/限速/CCC/NNP 等图标链；关闭时全部显式隐藏并上报明确 off 状态。\n【NNP 图标命名】NNP/NCA/NOA/MMP 四套命名三态（active/standby/suspend）循环切换，新增 13 个图标资源。\n【SR 取证落盘】SR 全量感知数据约 1Hz 写入 /sdcard/Download/sr/log/，5MB 分卷、7 天清理，广播总闸控制，与调试日志解绑。\n【统一滚动日志】上车即启用：/sdcard/Download/Mutwindown/ 下固定两份文件轮转、单份上限 10MB（10,000,000 字节），记录开关切换、广播命令、四规则门控判定、SR 落盘卷状态、几何关键参数、命名切换、换边与图标刷新，作为实车验证证据通道。\n【改动声明】本版未修改任何 native 库（libil2cpp.so 与原厂基线字节一致；EP32 参考版中的 il2cpp 引擎补丁按 2026-11-04 决策本轮不复刻，留作后续实车验证事宜）；其余改动全部为 Java 层（smali）与资源层（新增 13 个资源 ID，既有资源值零变化）；Manifest 无组件与权限变更；ROADTEST 广播为动态注册（无 Manifest 组件），沿用 EP32 现状无权限保护，量产前需加固评估。",
+          "compatibility": {
+            "allOf": [
+              {
+                "property": "ro.hozon.car.assembly.version",
+                "equals": "05.33.33"
+              },
+              {
+                "property": "ro.hozon.car.code",
+                "equals": "5"
+              }
+            ],
+            "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+            "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+          },
+          "sha256": "f66185a9ab42a3771593d2bdaec2e06882c6d530fcb1615a770cfd0e74c4cc61",
+          "filesize": 207042497,
+          "updateTime": "2026-11-04 01:04:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "path": "out\\多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep",
+      "size": 207045128,
+      "sha256": "cacaa37f6c8e72fcb089d0e0c08067a0d634809f2994187e7a2cceeccbdc542a"
+    },
+    {
+      "path": "input\\original.apk",
+      "size": 206714938,
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    },
+    {
+      "path": "out\\signed.apk",
+      "size": 207042497,
+      "sha256": "f66185a9ab42a3771593d2bdaec2e06882c6d530fcb1615a770cfd0e74c4cc61"
+    }
+  ],
+  "header_authenticated_by_official_parser": true,
+  "scope": "EP32 stock input/original.apk vs final signed APK out/signed.apk + AEP in out/; EP40 and seam model not enhancement evidence."
+}

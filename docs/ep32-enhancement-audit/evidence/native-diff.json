@@ -1,0 +1,23 @@
+{
+  "path": "lib/arm64-v8a/libil2cpp.so",
+  "size": 44298576,
+  "stock_sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+  "enhanced_sha256": "9e467f62951484806f146c6c4e6d56769a05bfc9b9fb69f5e555e665c10d7dac",
+  "changed_bytes": 5,
+  "patch_groups": [
+    {
+      "file_offset": "0x188f1c4",
+      "end": "0x188f1c8",
+      "changed_bytes": 1,
+      "stock_hex": "682a40b9",
+      "enhanced_hex": "683a40b9"
+    },
+    {
+      "file_offset": "0x188f4c8",
+      "end": "0x188f4e0",
+      "changed_bytes": 4,
+      "stock_hex": "682a40b91f05007181000054683a40b91f090071a1000054",
+      "enhanced_hex": "683a40b91f09007181000054683a40b91f09007105000014"
+    }
+  ]
+}

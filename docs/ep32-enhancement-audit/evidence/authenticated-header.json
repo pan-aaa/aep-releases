@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "enhancements": [
+    {
+      "id": "com.hozonauto.multiwindow",
+      "name": "多窗口桌面",
+      "package": "com.hozonauto.multiwindow",
+      "versions": [
+        {
+          "id": "multiwindow-05.33.33-20261014-1911",
+          "apk": "out\\ffe173290ed6f9ae.apk",
+          "description": "V1.3.1（车机系统 05.33.33 固定映射）\n【★ 本版核心】修复 SR 落盘失效（1910 遗留）：\n  根因：sAppendSR 挂在原厂 printLog 调试链上（SrUnityHelper.sendSRData → printLog(env_log 门控) → EnvironmentData$2.run → printLanes/DynamicObjs/StaticObjs/SRLineObjs → sAppendSR）。10-14 09:57 为修卡顿关闭 env_log 后整条链断，srlog_on 广播开闸也写不出文件（车2 11:04 停车窗口空实证）。\n  修复：EnvironmentData 新增 sSrFrameTick()V（实例方法，.registers 4，四寄存器全程单一类型），由 SrUnityHelper.sendSRData 每帧直调（iget-object v0=mEnvironmentData + invoke-virtual），与 env_log 彻底解绑；节流每 20 帧（~1Hz）落一次 logSRFull，避免 1910 前每帧写盘的卡顿覆辙。\n【★ 本版附带】几何门控 hide 分支补打 SRD（invoke-direct debugSRD）：消除\"没行车 vs 行车但隐藏\"诊断盲区，\"未开不显\"从此可实证；debugSRD 自带 1/20 节流 + sDiN>0 门控，不刷屏。\n【继承 1910】①VerifyError 修复（new-array 前重新 const）②卡顿双修复（logSRFull 停用 + sAppendSR 总闸 srlog_on/off）③几何门控四规则（NNP=2 无条件 / NNP=4∧第2开关 / LCC=2∧第4开关 / LCC=3∧第4∧第2）④避让保留（步长随车道感知末端）。\n【取代关系】1911 取代 1910。",
+          "compatibility": {
+            "allOf": [
+              {
+                "property": "ro.hozon.car.assembly.version",
+                "equals": "05.33.33"
+              },
+              {
+                "property": "ro.hozon.car.code",
+                "equals": "5"
+              }
+            ],
+            "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+            "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+          },
+          "sha256": "ffe173290ed6f9aedc0e8741f05e515f87370a6a2548c9b767aed50a0af95f6a",
+          "filesize": 207042497,
+          "updateTime": "2026-10-14 12:45:00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "toolchain_note": "Rebuilt with apktool 2.11.1 (bundled aapt) vs vendor-era aapt in stock/V1.3.1; all artifacts below are value-preserving re-serializations, machine-verified.",
+  "resource_value_changes": {
+    "total": 1085,
+    "color-tag": 1084,
+    "attr-mask": 1,
+    "unexplained": []
+  },
+  "xml_semantic_changes": {
+    "total": 333,
+    "color-tag": 5,
+    "alias-ref-only": 328,
+    "unexplained": []
+  },
+  "ninepatch_png": {
+    "ninepatch_reencoded": 7,
+    "note": "Same 7 nine-patch re-encodes exist in accepted V1.3.1; assertion = rebuilt APK byte-identical to accepted V1.3.1 payload on every PNG entry.",
+    "detail": [
+      {
+        "path": "res/drawable-hdpi/abc_list_focused_holo.9.png",
+        "stock_sha256": "a2f1a37af8e699320a2fadbe54eeaa6112d5a3522d57d682edf04fe97be3b47e",
+        "enhanced_sha256": "260f8f0a3552565a6e78e62525a74be24786c2ba55307dc631eccb1edb1d997c",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "260f8f0a3552565a6e78e62525a74be24786c2ba55307dc631eccb1edb1d997c"
+      },
+      {
+        "path": "res/drawable-mdpi/abc_list_focused_holo.9.png",
+        "stock_sha256": "8436624220fba246ae816a3aab379dfd7ff2a484284ab24c3af4989778705bb3",
+        "enhanced_sha256": "bfe69ed124734d18a62be10f0a426e72961554a5ce55586357b7be80cd99ee05",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "bfe69ed124734d18a62be10f0a426e72961554a5ce55586357b7be80cd99ee05"
+      },
+      {
+        "path": "res/drawable-mdpi/bg_dialog_shadow.9.png",
+        "stock_sha256": "e9fe6ca59ab662ed57c6c0ee91c7e4882e691211db359d7de83f345117e0c746",
+        "enhanced_sha256": "cea31392f9affb4d4bd369a4ad0cd936c58c6c1de7fe14b9f1159d24c4b84417",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "cea31392f9affb4d4bd369a4ad0cd936c58c6c1de7fe14b9f1159d24c4b84417"
+      },
+      {
+        "path": "res/drawable-mdpi/bg_toast_shadow.9.png",
+        "stock_sha256": "76108c932f38ae88c7ff938ce51d920953cbc48e09b427d535ed8ad8f40f2d6d",
+        "enhanced_sha256": "aa3ea34d3421789a0d37bdf8012543df5302af5b11bd7567f11f0655bc29e879",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "aa3ea34d3421789a0d37bdf8012543df5302af5b11bd7567f11f0655bc29e879"
+      },
+      {
+        "path": "res/drawable-xhdpi/abc_list_focused_holo.9.png",
+        "stock_sha256": "671d27e5a4b42111174b888d57118e05075a556d703bd54f9335202d2a416791",
+        "enhanced_sha256": "67aad2c79b817656cf098d58a07134e394d3642086f201ec149dff06fdff3c5e",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "67aad2c79b817656cf098d58a07134e394d3642086f201ec149dff06fdff3c5e"
+      },
+      {
+        "path": "res/drawable-xxhdpi/abc_list_focused_holo.9.png",
+        "stock_sha256": "8c6846f4105ef1c02107e842142e9ce60b08819296e9510b2d0c12cf4560c5e1",
+        "enhanced_sha256": "78caf9f294c67d63345567be5786298a7ba567d1ddba39ad4ac2b201ba6a6de3",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "78caf9f294c67d63345567be5786298a7ba567d1ddba39ad4ac2b201ba6a6de3"
+      },
+      {
+        "path": "res/drawable-xxhdpi/abc_menu_hardkey_panel_mtrl_mult.9.png",
+        "stock_sha256": "a8252f52638c80df119db031626198a4a8d4b32ee618e96c3a36b9b946e26894",
+        "enhanced_sha256": "cd7ffc12009eb4a4feec8c94278700780a5edbf72c80f6504119b89661652e53",
+        "identical_to_accepted_V131_payload": true,
+        "ref_sha256": "cd7ffc12009eb4a4feec8c94278700780a5edbf72c80f6504119b89661652e53"
+      }
+    ]
+  },
+  "unexplained_png": [],
+  "full_png_layer_vs_V131": {
+    "rebuilt_png_entries": 918,
+    "identical_to_V131": 918,
+    "differing": []
+  },
+  "alias_renames": 39
+}

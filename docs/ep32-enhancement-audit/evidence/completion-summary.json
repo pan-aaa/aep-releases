@@ -1,0 +1,32 @@
+{
+  "identity": [
+    {
+      "path": "多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1014-1245.aep",
+      "size": 207044600,
+      "sha256": "f7f835fd9363ab1e3d19fb0050d8bca6d191c5712666928a94c9145b9b0dced0"
+    },
+    {
+      "path": "HozonMultiWindow.apk",
+      "size": 206714938,
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    },
+    {
+      "path": ".aep-verify\\enhanced-payload.apk",
+      "size": 207042497,
+      "sha256": "ffe173290ed6f9aedc0e8741f05e515f87370a6a2548c9b767aed50a0af95f6a"
+    }
+  ],
+  "resources": {
+    "xml_compared": 1743,
+    "xml_changed": 0,
+    "added_xml": 9,
+    "renamed_paths": 39,
+    "resource_value_changes": 0,
+    "added_resource_ids": 13
+  },
+  "dex": {
+    "selected_classes": 17,
+    "selected_methods": 66,
+    "metadata_changed_classes": 66
+  }
+}

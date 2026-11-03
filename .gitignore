@@ -10,3 +10,18 @@ $tmp2/
 # Python 产物
 __pycache__/
 *.pyc
+
+# AEP 产物不入库（app-enhance 边界）
+*.aep
+
+# APK 增强工作区的可再生产物与临时目录
+HozonMultiWindow-app-enhance/.work/
+HozonMultiWindow-app-enhance/.local/
+HozonMultiWindow-app-enhance/target/
+HozonMultiWindow-app-enhance/input/
+HozonMultiWindow-app-enhance/reference/
+HozonMultiWindow-app-enhance/out/*.apk
+HozonMultiWindow-app-enhance/out/*.idsig
+
+# 审计会话临时目录（含解密载荷，不入库）
+.aep-verify/
