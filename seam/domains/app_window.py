@@ -14,9 +14,6 @@ ACTIONS = {"open", "fullscreen", "exit", "close"}
 class AppWindowMachine(DomainMachine):
     domain = "app_window"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._window = "closed"

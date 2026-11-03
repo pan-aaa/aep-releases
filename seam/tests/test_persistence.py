@@ -7,7 +7,7 @@
 import unittest
 
 from seam.core import MigrationSeam
-from seam.tests.helpers import FakeClock
+from seam.tests.helpers import make_domain_seam
 from seam.domains.persistence import StorageUnavailable, VERSION
 
 DOMAIN = "persistence"
@@ -19,7 +19,7 @@ def blob(version, data):
 
 class PersistenceTest(unittest.TestCase):
     def setUp(self):
-        self.seam = MigrationSeam(vehicle="ep32", clock_ms=FakeClock(10_000))
+        self.seam = make_domain_seam()
         self.m = self.seam._machines[DOMAIN]
 
     def test_load_current_version(self):

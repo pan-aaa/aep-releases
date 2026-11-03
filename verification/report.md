@@ -32,7 +32,7 @@
 
 ## 3. P0 导航/NNP 域专项结论
 
-- L0 证据：导航链 47 类零分叉、`HZ_NNP_*` 33/33、`INavInfoService` 6/6、`icon_pop_warning_no_lane_line` EP32 有/EP40 无 → EP32 已打包完整链路，缺线断点必须由 L2 运行时定位（见 [domains/06-nav-nnp.md](../specs/ep32-multiwindow-migration/domains/06-nav-nnp.md)）。
+- L0 证据（自 `verification/evidence/06-nav-nnp.json` 实时读取）：导航链 47 类零分叉（EP32-only 0/EP40-only 0）、`HZ_NNP_` 33/33、`INavInfoService` 6/6、`icon_pop_warning_no_lane_line` EP32 1/EP40 0 → EP32 已打包完整链路，缺线断点必须由 L2 运行时定位（见 [domains/06-nav-nnp.md](../specs/ep32-multiwindow-migration/domains/06-nav-nnp.md)）。
 - L1 门控：`seam/domains/nav_nnp.py` 10 用例覆盖正向/六类退出/过期/断链/回滚，隐藏原因全集可审计。
 - **未获 L2/L3 证据前，不提交「导航线已移植」结论（spec 其他备注）。**
 

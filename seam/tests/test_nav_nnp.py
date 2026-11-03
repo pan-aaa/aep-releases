@@ -9,7 +9,7 @@
 import unittest
 
 from seam.core import Event, MigrationSeam
-from seam.tests.helpers import FakeClock
+from seam.tests.helpers import make_domain_seam
 
 DOMAIN = "nav_nnp"
 
@@ -20,7 +20,7 @@ def ev(type_, payload, seq, ts=10_000):
 
 class NnpHarness(unittest.TestCase):
     def setUp(self):
-        self.seam = MigrationSeam(vehicle="ep32", clock_ms=FakeClock(10_000))
+        self.seam = make_domain_seam()
         self.m = self.seam._machines[DOMAIN]
 
     def feed(self, *events):

@@ -7,7 +7,7 @@ Unity 失败桌面仍可用（降级不黑屏）；卡片增删重排有界。
 import unittest
 
 from seam.core import Event, MigrationSeam
-from seam.tests.helpers import FakeClock
+from seam.tests.helpers import make_domain_seam
 
 DOMAIN = "desktop_shell"
 DEFAULT_CARDS = ["music", "nav"]
@@ -20,7 +20,7 @@ def ev(type_, payload, seq, ts=10_000):
 
 class DesktopShellTest(unittest.TestCase):
     def setUp(self):
-        self.seam = MigrationSeam(vehicle="ep32", clock_ms=FakeClock(10_000))
+        self.seam = make_domain_seam()
         self.m = self.seam._machines[DOMAIN]
 
     def feed(self, *events):

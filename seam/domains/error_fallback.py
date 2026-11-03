@@ -14,9 +14,6 @@ KNOWN_SERVICES = {"unity", "map", "car_service", "window"}
 class ErrorFallbackMachine(DomainMachine):
     domain = "error_fallback"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._errors: dict[str, str] = {}

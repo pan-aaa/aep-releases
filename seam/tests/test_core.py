@@ -10,17 +10,10 @@
 import unittest
 
 from seam.core import Event, MigrationSeam, Verdict, EventLog
+from seam.tests.helpers import FakeClock, PERMISSIVE_CAPS
 
 
-class FakeClock:
-    def __init__(self, now=10_000):
-        self.now = now
-
-    def __call__(self):
-        return self.now
-
-
-def make_seam(clock=None, capabilities=None, switches=None, log=None):
+def make_seam(clock=None, capabilities=PERMISSIVE_CAPS, switches=None, log=None):
     return MigrationSeam(
         vehicle="ep32",
         capabilities=capabilities,

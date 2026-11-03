@@ -70,7 +70,7 @@ class _LogEntry:
 
 
 class CapabilityRegistry:
-    """车型→能力 的显式配置表。未知车型/未知能力一律拒绝（安全默认）。"""
+    """车型→能力 的显式配置表。未知车型/未知能力一律拒绝（安全默认，fail-closed）。"""
 
     def __init__(self, table: Mapping[str, Mapping[str, bool]] | None = None):
         self._table = dict(table or {})
@@ -100,12 +100,20 @@ class FeatureSwitches:
 
 
 class DomainMachine:
-    """功能域状态机基类：只消费通过接缝门控的事件，输出稳定状态切片。"""
+    """功能域状态机基类：只消费通过接缝门控的事件，输出稳定状态切片。
+
+    契约：构造即进入安全初始态（子类在 reset() 中定义）；
+    reset(reason) 供接缝回滚时传入复位原因。
+    """
 
     domain: str = ""
 
     def __init__(self, ctx: "MigrationSeam"):
         self.ctx = ctx
+        self.reset()
+
+    def reset(self, reason: str | None = None) -> None:  # pragma: no cover - 子类实现
+        raise NotImplementedError
 
     def on_event(self, event: Event) -> None:  # pragma: no cover - 子类实现
         raise NotImplementedError
@@ -113,8 +121,8 @@ class DomainMachine:
     def snapshot(self) -> dict:  # pragma: no cover - 子类实现
         raise NotImplementedError
 
-    def reset(self) -> None:  # pragma: no cover - 子类实现
-        raise NotImplementedError
+
+STATE_VERSION = 1  # 接缝状态快照版本（spec：明确的状态版本与字段有效期）
 
 
 class MigrationSeam:
@@ -170,8 +178,7 @@ class MigrationSeam:
         if event.domain not in self.KNOWN_DOMAINS:
             return Verdict.UNKNOWN_DOMAIN
         if not self.capabilities.has(self.vehicle, event.domain):
-            if self._explicit_capabilities():
-                return Verdict.CAPABILITY_DENIED
+            return Verdict.CAPABILITY_DENIED  # fail-closed：未配置即拒绝（spec 安全默认）
         if not self.switches.enabled(event.domain):
             return Verdict.SWITCH_OFF
         now = self._clock()
@@ -188,9 +195,6 @@ class MigrationSeam:
         self._last_seq[event.domain] = event.seq
         return Verdict.ACCEPTED
 
-    def _explicit_capabilities(self) -> bool:
-        return bool(self.capabilities._table)
-
     def now_ms(self) -> int:
         """当前时钟（毫秒），供域状态机做新鲜度/超时判断。"""
         return self._clock()
@@ -205,6 +209,7 @@ class MigrationSeam:
                 "available": False, "reason": "not_installed",
             }
         return {
+            "state_version": STATE_VERSION,
             "vehicle": self.vehicle,
             "domains": domains,
             "rollback": dict(self._rollback),

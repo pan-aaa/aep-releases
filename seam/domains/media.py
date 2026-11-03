@@ -16,48 +16,43 @@ BUTTON_KEYS = ("play_pause", "prev", "next")
 class MediaCardMachine(DomainMachine):
     domain = "media"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
-
     def reset(self, reason: str | None = None) -> None:
         self._card_state = "unavailable"
         self._reason = reason or "no_session"
         self._track = ""
         self._buttons = {k: False for k in BUTTON_KEYS}
 
+    def _clear_content(self, card_state: str, reason: str) -> None:
+        """进入非内容态：清空曲目、禁用全部按钮（防残留）。"""
+        self._card_state = card_state
+        self._reason = reason
+        self._track = ""
+        self._buttons = {k: False for k in BUTTON_KEYS}
+
     def on_event(self, event: Event) -> None:
         if event.type == "close_card":
-            self._card_state = "closed"
-            self._reason = "closed_by_user"
-            self._track = ""
-            self._buttons = {k: False for k in BUTTON_KEYS}
+            self._clear_content("closed", "closed_by_user")
             return
         if event.type != "session":
             return
         p = event.payload
         source = p.get("source")
         alive = bool(p.get("session_alive"))
-        can = {
-            "play_pause": bool(p.get("can_pause")),
-            "prev": bool(p.get("can_prev")),
-            "next": bool(p.get("can_next")),
-        }
 
         if source not in SOURCES:
-            self._card_state, self._reason = "unavailable", "unknown_source"
-            self._track, self._buttons = "", {k: False for k in BUTTON_KEYS}
+            self._clear_content("unavailable", "unknown_source")
         elif source == "none" or not alive:
-            self._card_state, self._reason = "empty", (
-                "no_source" if source == "none" else "session_interrupted")
-            self._track, self._buttons = "", {k: False for k in BUTTON_KEYS}
+            self._clear_content("empty", "no_source" if source == "none" else "session_interrupted")
         elif not p.get("track"):
-            self._card_state, self._reason = "empty", "no_track"
-            self._track, self._buttons = "", {k: False for k in BUTTON_KEYS}
+            self._clear_content("empty", "no_track")
         else:
             self._card_state, self._reason = "content", ""
             self._track = str(p.get("track"))
-            self._buttons = can
+            self._buttons = {
+                "play_pause": bool(p.get("can_pause")),
+                "prev": bool(p.get("can_prev")),
+                "next": bool(p.get("can_next")),
+            }
 
     def snapshot(self) -> dict:
         return {

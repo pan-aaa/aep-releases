@@ -15,9 +15,6 @@ DROPPED_FRAME_BUDGET = 30      # 掉帧累计阈值
 class PerformanceMachine(DomainMachine):
     domain = "performance"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._first_frame_ms: int | None = None

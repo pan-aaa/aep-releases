@@ -18,9 +18,6 @@ class StorageUnavailable:
 class PersistenceMachine(DomainMachine):
     domain = "persistence"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._restored = False

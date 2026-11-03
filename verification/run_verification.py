@@ -109,6 +109,10 @@ def check_record(nn: str, record: str, domain: str) -> tuple[bool, list[str]]:
     for section in REQUIRED_SECTIONS:
         if section not in text:
             issues.append(f"{record} 缺少章节: {section}")
+    # 验收用例必须覆盖三类：正向/退出/异常（spec 测试决策）
+    for kw in ("正向", "退出", "异常"):
+        if kw not in text:
+            issues.append(f"{record} 验收用例缺少「{kw}」类用例")
     # 决策代码必须在 A/B/C/D 中显式出现
     if not re.search(r"决策：\*\*[ABCD]", text):
         issues.append(f"{record} 未写明 A/B/C/D 移植决策")
@@ -153,7 +157,9 @@ def main() -> int:
     lines.append("")
     lines.append("| 关卡 | 结果 | 说明 |")
     lines.append("|---|---|---|")
-    lines.append(f"| L0 静态核验 | {'✅ 通过' if l0_ok else '❌ 失败'} | 双 APK SHA-256 与研究基线一致；11 域证据 JSON 完整 |")
+    lines.append(f"| L0 静态核验 | {'✅ 通过' if l0_ok else '❌ 失败'} | "
+                 + ("双 APK SHA-256 与研究基线一致；11 域证据 JSON 完整" if l0_ok
+                    else "；".join(l0_issues) or "存在 L0 问题") + " |")
     lines.append(f"| L1 桩/模拟套件 | {'✅ 通过' if l1_ok else '❌ 失败'} | {l1['run']} 用例，失败 {l1['failures']}，错误 {l1['errors']} |")
     lines.append(f"| 域完整性审计 | {'✅ 11/11' if all_complete else '❌ 有缺失'} | 每域：证据 JSON + 状态机 + ≥3 测试 + 决策记录 |")
     lines.append("| L2 授权设备 | ⏳ 待验收 | 当前授权边界内无 ADB 设备/台架（`adb devices` 为空） |")
@@ -184,9 +190,19 @@ def main() -> int:
 
     lines.append("## 3. P0 导航/NNP 域专项结论")
     lines.append("")
-    lines.append("- L0 证据：导航链 47 类零分叉、`HZ_NNP_*` 33/33、`INavInfoService` 6/6、"
-                 "`icon_pop_warning_no_lane_line` EP32 有/EP40 无 → EP32 已打包完整链路，"
-                 "缺线断点必须由 L2 运行时定位（见 [domains/06-nav-nnp.md](../specs/ep32-multiwindow-migration/domains/06-nav-nnp.md)）。")
+    nav = json.loads((EVID / "06-nav-nnp.json").read_text(encoding="utf-8"))
+    nav_cls = nav["classes"]["common"]["count"]
+    nav_cls32 = nav["classes"]["ep32_only"]["count"]
+    nav_cls40 = nav["classes"]["ep40_only"]["count"]
+    hits = nav["string_hits"]
+    lines.append(f"- L0 证据（自 `verification/evidence/06-nav-nnp.json` 实时读取）："
+                 f"导航链 {nav_cls} 类零分叉（EP32-only {nav_cls32}/EP40-only {nav_cls40}）、"
+                 f"`HZ_NNP_` {hits['HZ_NNP_']['ep32']}/{hits['HZ_NNP_']['ep40']}、"
+                 f"`INavInfoService` {hits['INavInfoService']['ep32']}/{hits['INavInfoService']['ep40']}、"
+                 f"`icon_pop_warning_no_lane_line` EP32 {hits['icon_pop_warning_no_lane_line']['ep32']}/"
+                 f"EP40 {hits['icon_pop_warning_no_lane_line']['ep40']}"
+                 " → EP32 已打包完整链路，缺线断点必须由 L2 运行时定位"
+                 "（见 [domains/06-nav-nnp.md](../specs/ep32-multiwindow-migration/domains/06-nav-nnp.md)）。")
     lines.append("- L1 门控：`seam/domains/nav_nnp.py` 10 用例覆盖正向/六类退出/过期/断链/回滚，"
                  "隐藏原因全集可审计。")
     lines.append("- **未获 L2/L3 证据前，不提交「导航线已移植」结论（spec 其他备注）。**")

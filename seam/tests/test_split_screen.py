@@ -7,7 +7,7 @@
 import unittest
 
 from seam.core import Event, MigrationSeam
-from seam.tests.helpers import FakeClock
+from seam.tests.helpers import make_domain_seam
 
 DOMAIN = "split_screen"
 RATIO_MIN, RATIO_MAX = 0.2, 0.8
@@ -19,7 +19,7 @@ def ev(type_, payload, seq, ts=10_000):
 
 class SplitScreenTest(unittest.TestCase):
     def setUp(self):
-        self.seam = MigrationSeam(vehicle="ep32", clock_ms=FakeClock(10_000))
+        self.seam = make_domain_seam()
         self.m = self.seam._machines[DOMAIN]
 
     def feed(self, *events):

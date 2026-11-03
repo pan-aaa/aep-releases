@@ -12,9 +12,6 @@ from seam.core import DomainMachine, Event
 class AnimationMachine(DomainMachine):
     domain = "animation"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._active: list[str] = []

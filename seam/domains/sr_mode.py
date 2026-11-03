@@ -14,9 +14,6 @@ MODES = {"normal", "eco", "sport", "dantaban"}
 class SrModeMachine(DomainMachine):
     domain = "sr_mode"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._mode: str | None = None

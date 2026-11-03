@@ -7,7 +7,7 @@ end 移除；中断清空全部并记录原因；未知 id 的 end 防御性忽�
 import unittest
 
 from seam.core import Event, MigrationSeam
-from seam.tests.helpers import FakeClock
+from seam.tests.helpers import make_domain_seam
 
 DOMAIN = "animation"
 
@@ -18,7 +18,7 @@ def ev(type_, payload, seq, ts=10_000):
 
 class AnimationTest(unittest.TestCase):
     def setUp(self):
-        self.seam = MigrationSeam(vehicle="ep32", clock_ms=FakeClock(10_000))
+        self.seam = make_domain_seam()
         self.m = self.seam._machines[DOMAIN]
 
     def feed(self, *events):

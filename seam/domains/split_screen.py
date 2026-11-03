@@ -16,9 +16,6 @@ DEFAULT_RATIO = 0.5
 class SplitScreenMachine(DomainMachine):
     domain = "split_screen"
 
-    def __init__(self, ctx):
-        super().__init__(ctx)
-        self.reset()
 
     def reset(self, reason: str | None = None) -> None:
         self._mode = "single"
