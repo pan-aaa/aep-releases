@@ -14,6 +14,13 @@
 | F3 | SR 避让保留/网格裁剪/诊断 | 参照移植：`makeDecisionPts/computeBandC0AndStore/computeBandC123AndStore/interpDiY/v19GridClip/debugSRD` + 21 静态字段 + hide 分支 2 处 invoke-direct | 与参照包一致；`setEnvironmentData→makeDecisionPts` 闭合 |
 | F4 | 路测广播命令中心 | 参照移植：`roadtest` 包 5 类（RoadTestReceiver + 4 ClickListener），不进 Manifest，`MainActivity.onCreate→ssInit` 动态注册，SP `roadtest_sp`，8 命令字 | 8 命令字静态可达（onReceive 反汇编）；Manifest receiver 数 0（manifest.diff 空） |
 | F5 | 桌面开关 UI 注入 | 参照移植：`MainActivity.initRightFaultView` 程序化 4 个 50×50 图标按钮 + `WidgetButtonManager` 联动 | 与参照包一致 |
+
+### F5 按钮事实修正（2026-11-04 原型核验，`docs/prototype-roadtest-buttons.html`）
+
+- 4 个按钮位于 **SR 卡片第二页（故障卡页 `fault_root_layout`，与"忽略后排提醒"同页）**，`topMargin=560px`、`leftMargin=90/210/330/450px`——SR 卡默认显示第一页（Unity 车前视图），**需左滑卡片才可见**；SR 卡收起时不可见。
+- 第 2 个按钮类名 `SwapClickListener` 有误导：其 `onClick` 实际翻转 **`nnp_icon_on`**（NNP 暂停态色带开关：off=仅 NNP 激活态出色带（蓝）/ on=暂停态也出色带（橙）），图标用 `adas_icon_nnp_active`（蓝，矢量）/`adas_icon_nnp_suspend`（橙，PNG），点击弹对应 Toast；**onClick 内无 setBounds 调用**。
+- "换边"（`sSwapSide` 翻转 + `hozon.intent.action.setBounds` level=3）唯一触发点是广播命令 `cmd=swap`（`ssApplySwap` 全仓唯一调用点在 `onReceive`）——**桌面无换边按钮**。spec 用户故事 2"点击换边按钮"与实现不符，继承自 V1.3.1 类名；是否新增真换边按钮待用户决策（A 维持现状改文档 / B 新增按钮重走交付链）。
+- 图标实样：①`ss_acc_on/off`（蓝/灰 ACC 圆圈 PNG）②NNP 方向盘蓝/橙 ③`adas_icon_nnp_{nca,noa,mmp}_active`（矢量）④`lcc_band_on/off`（蓝/灰 LCC 圆圈 PNG）。
 | F6 | SystemUI 图标强制门控 | 参照移植：`AdasToSysUIDispatcher` 头部门控（isDisable/setIcon* 5 处）、`IntelligenceDrivingManager($1)` 无条件 `mapFullScreenOperation(true)`、`AdasAccView/AdasCcsView/NavRoadSpeedLimitView` 显式 off 上报 | 与参照包一致；关闭路径 7 类图标 + 容器隐藏 |
 | F7 | NNP 图标命名模式 | 参照移植：`AdasNnpView`（sInstance + ssModeIcon 4×3 + ssRefresh）+ 13 新资源 ID（9 adas_icon_nnp_* + ss_acc_on/off + lcc_band_on/off） | `resource-semantic-diff.json`：+13 ID、0 值变化；ssModeIcon 12 组合与参照一致 |
 | F10 | 统一滚动日志（本版新增实现） | 新写 `RoadTestLog`（`/sdcard/Download/Mutwindown/`，固定两份 `mutwindown_1.log`/`mutwindown_2.log`，单份上限 10,000,000 B，两份全满覆盖较旧者，目录内只保留两份，行格式 = 时间戳 \| 功能域标签 \| 参数键值 \| 实际输出，日志头写入轮转参数）；12 处接线见下表 | 调用图静态可达（method-diff + landing-callers）；F1 `/sdcard/Download/sr/log/` 通道行为不变 |

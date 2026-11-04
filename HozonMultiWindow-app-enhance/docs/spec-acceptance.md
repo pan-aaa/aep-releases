@@ -15,7 +15,7 @@
 | # | 故事 | 证据 | 结论 |
 |---|---|---|---|
 | 1 | 桌面 ADAS 常开开关图标点击切换 | MainActivity.initRightFaultView 注入 + AdasToggleClickListener（method-diff changes 与参照一致） | 静态接线成立 |
-| 2 | 换边按钮（setBounds 广播） | RoadTestReceiver.ssApplySwap（参照一致 + F10 日志） | 静态接线成立 |
+| 2 | 换边按钮（setBounds 广播） | **修正（2026-11-04 原型核验）**：桌面无换边按钮；换边仅广播 `cmd=swap`（ssApplySwap）。桌面第 2 按钮类名 `SwapClickListener` 实为 NNP 暂停态色带开关（翻转 nnp_icon_on）——spec 故事 2 表述与 V1.3.1 实现不符，待用户决策 A（改文档）/B（新增按钮） | 事实修正，见 docs/domains.md F5 节与 docs/prototype-roadtest-buttons.html |
 | 3 | 命名模式按钮四套循环 | NamingModeClickListener + ssNextNamingMode + ssModeIcon 4×3 | 静态接线成立 |
 | 4 | LCC 车道带开关 | LccBandClickListener + sLccBandOn 状态源 | 静态接线成立 |
 | 5 | adb 广播 8 命令 | onReceive 8 命令字逐一可达（反汇编走查） | 静态接线成立 |
