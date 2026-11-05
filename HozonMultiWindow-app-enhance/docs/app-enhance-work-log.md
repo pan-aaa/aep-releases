@@ -48,8 +48,17 @@
   - build_aep 内置全链：runtime/apktool-build/apk-sign/apk-check/aep-create/aep-check 全部"完成"；apk-check（`audit/evidence/build-v2/apk-check.log`）：allDexScanned=true、入口 BaseApplication.attachBaseContext（classes2.dex）verified、runtimeClassVerified、libaep.so ZIP_STORED+16KB、签名 verified。
   - 独立 `aep.py verify --mode structure --include-header`：headerVerified/loaderSchemaVerified=true（scope=structure-signature-only，payload 检查由 create 生成自检完成=true）；认证头解析留证 `audit/evidence/authenticated-header-v2.json`（name/description/compatibility UTF-8 无损）。
   - 重提取对账（本工程 audit/ 口径）：`check_expected.py` **24/24 PASS**（预期更新为 +RuntimeInjector（classes.dex）、+BaseApplication.attachBaseContext 修改、zip 新增仅 META-INF+lib/arm64-v8a/libaep.so）；`classify_artifacts.py` **CLEAN**（构建工具保值差异同前口径）；`native-diff`：libil2cpp.so 仍 **0 字节变化**；complete_audit 通过（20 类/81 方法 = 业务 78 + 运行库）。
-- 边界：离线构建结果；未安装、未连车、未做设备导入验证（runtimeVerified=false 如实记录）；激活码未发放——**需用户提供实际车辆 VIN（美式 HozonUtils.carVin 身份）后经 aep_license.py 签发**，VIN 不入日志。
+- 边界：离线构建结果；未安装、未连车、未做设备导入验证（runtimeVerified=false 如实记录）；激活码已发放 2 码（见下节）。
 - 关联：`metadata/entrypoints.json`（审查矩阵）；旧 v1 格式包 V1.4.0（2026-11-04）保留为历史产物（新格式加载器 hostMinVersionCode=228 起）。
+
+### 2026-11-05 08:10 Asia/Shanghai - VIN 激活码发放（2 码）
+
+- 交付方私有渠道提供 2 个车端身份（VIN 不入本日志，存 `.local/aep/vins-20261105.txt`，gitignored）。
+- 发码：`aep_license.py issue --aep out/多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep --vin <文件读取> --author-key .local/aep/author-private.pem --license-id <id> --output .local/aep/licenses/<id>.txt`；随即 `verify` 双向核验。
+- 结果：`lic-20261105-01`（VIN 掩码 LUZFGBJC****547）与 `lic-20261105-02`（VIN 掩码 LUZFGBJC****558），均 ISSUE_OK + VERIFY_OK，退出码 0；码文件 491/492 B 存 `.local/aep/licenses/`（私有目录，gitignored，不入 out/ 不打印）。
+- 绑定说明：码绑定作者公钥（`8c553b9f…`）+ enhancementId（`com.hozonauto.multiwindow`）+ VIN，**不绑定** releaseId/APK 摘要——同范围更新复用原码；换作者公钥/增强 ID/VIN 才需新码。
+- 边界：未在设备导入/输入激活码（需 L2 设备授权）；发码机访问限制由交付方自行管控。
+- 关联：构建与验证见上一节；使用说明见 `docs/spec-acceptance.md`。
 
 ### 2026-11-04 00:30 Asia/Shanghai - EP32 增强重建（spec：specs/ep32-enhancement-rebuild/spec.md）
 
