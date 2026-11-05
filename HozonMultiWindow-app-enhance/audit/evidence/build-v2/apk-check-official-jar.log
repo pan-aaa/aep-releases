@@ -1,0 +1,11 @@
+最终 APK 检查失败: DEX helper 使用 com.android.tools.smali 的 APKtool 2.12.1 API。当前 jar 不兼容；APKtool 3.x 不保证该 API，请用 --apktool-jar 指定 2.12.1。
+命令失败 (1): C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\bin\javac.exe
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+C:\Users\W\.agents\skills\app-enhance\scripts\RuntimeDex.java:17: 错误: Opcodes(int,int) 在 Opcodes 中是 private 访问控制
+                new Opcodes(28, -1), Files.readAllBytes(Paths.get(args[0])), 0);
+                ^
+C:\Users\W\.agents\skills\app-enhance\scripts\RuntimeDex.java:19: 错误: classSection 在 DexBackedDexFile 中是 private 访问控制
+        for (Object value : dex.classSection) {
+                               ^
+2 个错误
+

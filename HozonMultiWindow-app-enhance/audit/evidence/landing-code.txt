@@ -3146,6 +3146,163 @@
 0066: invoke-direct {v2}, Lcom/hozonauto/adas/view/NavRoadSpeedLimitView;.showHideRoadCamera:()V // REF
 0069: return-void
 
+## Lcom/hozonauto/commonbase/base/BaseApplication;-><init>()V [classes2.dex]
+0000: invoke-direct {v1}, Landroid/app/Application;.<init>:()V // REF
+0003: const/4 v0, #int 0 // #0
+0004: iput-boolean v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF
+0006: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->access$100(Lcom/hozonauto/commonbase/base/BaseApplication;)V [classes2.dex]
+0000: invoke-direct {v0}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInit:()V // REF
+0003: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->asynchronousInit()V [classes2.dex]
+0000: iget-boolean v0, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF
+0002: if-eqz v0, 000b // +0009
+0004: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF
+0006: iget-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF
+0008: invoke-virtual {v0, v1}, Landroid/app/Application;.unregisterReceiver:(Landroid/content/BroadcastReceiver;)V // REF
+000b: const-string v0, "Theme_zxfBaseApplication" // REF
+000d: const-string v1, "asynchronousInit start---" // REF
+000f: invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;.i:(Ljava/lang/String;Ljava/lang/String;)V // REF
+0012: invoke-virtual {v2, v2}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInitMap:(Landroid/content/Context;)V // REF
+0015: const-string v1, "asynchronousInit end---" // REF
+0017: invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;.i:(Ljava/lang/String;Ljava/lang/String;)V // REF
+001a: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->getContext()Lcom/hozonauto/commonbase/base/BaseApplication; [classes2.dex]
+0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF
+0002: return-object v0
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->themeRegisterReceiver()V [classes2.dex]
+0000: new-instance v0, Landroid/content/IntentFilter; // REF
+0002: invoke-direct {v0}, Landroid/content/IntentFilter;.<init>:()V // REF
+0005: const-string v1, "com.hozonauto.thememanager.ACTION_HOZON_THEME_CHANGED" // REF
+0007: invoke-virtual {v0, v1}, Landroid/content/IntentFilter;.addAction:(Ljava/lang/String;)V // REF
+000a: iget-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mThemeReceiver:Lcom/hozonauto/commonbase/res/theme/ThemeReceiver; // REF
+000c: if-nez v1, 0018 // +000c
+000e: new-instance v1, Lcom/hozonauto/commonbase/res/theme/ThemeReceiver; // REF
+0010: invoke-direct {v1}, Lcom/hozonauto/commonbase/res/theme/ThemeReceiver;.<init>:()V // REF
+0013: iput-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mThemeReceiver:Lcom/hozonauto/commonbase/res/theme/ThemeReceiver; // REF
+0015: invoke-virtual {v2, v1, v0}, Landroid/app/Application;.registerReceiver:(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent; // REF
+0018: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->asynchronousInitMap(Landroid/content/Context;)V [classes2.dex]
+0000: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V [classes2.dex]
+0000: invoke-super {v1, v2}, Landroid/app/Application;.attachBaseContext:(Landroid/content/Context;)V // REF
+0003: invoke-static {v2}, Lcom/netamade/aep/RuntimeInjector;.initialize:(Landroid/content/Context;)V // REF
+0006: invoke-virtual {v1}, Lcom/hozonauto/commonbase/base/BaseApplication;.initCommon:()V // REF
+0009: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+000b: if-nez v0, 0014 // +0009
+000d: new-instance v0, Lcom/hozonauto/commonbase/base/delegate/AppDelegate; // REF
+000f: invoke-direct {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppDelegate;.<init>:(Landroid/content/Context;)V // REF
+0012: iput-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+0014: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+0016: invoke-interface {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppLifecycles;.attachBaseContext:(Landroid/content/Context;)V // REF
+0019: goto 001e // +0005
+001a: move-exception v2
+001b: invoke-virtual {v2}, Ljava/lang/Exception;.printStackTrace:()V // REF
+001e: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->getAppComponent()Lcom/hozonauto/commonbase/di/component/AppComponent; [classes2.dex]
+0000: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+0002: const/4 v1, #int 1 // #1
+0003: new-array v2, v1, [Ljava/lang/Object; // REF
+0005: const-class v3, Lcom/hozonauto/commonbase/base/delegate/AppDelegate; // REF
+0007: invoke-virtual {v3}, Ljava/lang/Class;.getName:()Ljava/lang/String; // REF
+000a: move-result-object v3
+000b: const/4 v4, #int 0 // #0
+000c: aput-object v3, v2, v4
+000e: const-string v3, "%s cannot be null" // REF
+0010: invoke-static {v0, v3, v2}, Lcom/hozonauto/commonbase/utils/Preconditions;.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object; // REF
+0013: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+0015: instance-of v2, v0, Lcom/hozonauto/commonbase/base/App; // REF
+0017: const/4 v3, #int 2 // #2
+0018: new-array v3, v3, [Ljava/lang/Object; // REF
+001a: invoke-virtual {v0}, Ljava/lang/Object;.getClass:()Ljava/lang/Class; // REF
+001d: move-result-object v0
+001e: invoke-virtual {v0}, Ljava/lang/Class;.getName:()Ljava/lang/String; // REF
+0021: move-result-object v0
+0022: aput-object v0, v3, v4
+0024: const-class v0, Lcom/hozonauto/commonbase/base/App; // REF
+0026: invoke-virtual {v0}, Ljava/lang/Class;.getName:()Ljava/lang/String; // REF
+0029: move-result-object v0
+002a: aput-object v0, v3, v1
+002c: const-string v0, "%s must be implements %s" // REF
+002e: invoke-static {v2, v0, v3}, Lcom/hozonauto/commonbase/utils/Preconditions;.checkState:(ZLjava/lang/String;[Ljava/lang/Object;)V // REF
+0031: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+0033: check-cast v0, Lcom/hozonauto/commonbase/base/App; // REF
+0035: invoke-interface {v0}, Lcom/hozonauto/commonbase/base/App;.getAppComponent:()Lcom/hozonauto/commonbase/di/component/AppComponent; // REF
+0038: move-result-object v0
+0039: return-object v0
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->initCommon()V [classes2.dex]
+0000: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->onConfigurationChanged(Landroid/content/res/Configuration;)V [classes2.dex]
+0000: invoke-super {v2, v3}, Landroid/app/Application;.onConfigurationChanged:(Landroid/content/res/Configuration;)V // REF
+0003: new-instance v0, Ljava/lang/StringBuilder; // REF
+0005: invoke-direct {v0}, Ljava/lang/StringBuilder;.<init>:()V // REF
+0008: const-string v1, "onConfigurationChanged newConfig: " // REF
+000a: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // REF
+000d: invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // REF
+0010: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // REF
+0013: move-result-object v3
+0014: const-string v0, "BaseApplication" // REF
+0016: invoke-static {v0, v3}, Lcom/hozonauto/commonbase/log/LogUtils;.i:(Ljava/lang/String;Ljava/lang/String;)V // REF
+0019: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->onCreate()V [classes2.dex]
+0000: invoke-super {v4}, Landroid/app/Application;.onCreate:()V // REF
+0003: invoke-static {v4}, Lcom/hozonauto/commonbase/utils/XNContextUtils;.init:(Landroid/app/Application;)V // REF
+0006: invoke-virtual {v4}, Landroid/app/Application;.getApplicationContext:()Landroid/content/Context; // REF
+0009: move-result-object v0
+000a: invoke-virtual {v0}, Landroid/content/Context;.createDeviceProtectedStorageContext:()Landroid/content/Context; // REF
+000d: move-result-object v0
+000e: invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ProtectedSpUtils;.initContext:(Landroid/content/Context;)V // REF
+0011: sput-object v4, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF
+0013: sput-object v4, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF
+0015: invoke-direct {v4}, Lcom/hozonauto/commonbase/base/BaseApplication;.themeRegisterReceiver:()V // REF
+0018: const-string v0, "user" // REF
+001a: invoke-virtual {v4, v0}, Landroid/app/Application;.getSystemService:(Ljava/lang/String;)Ljava/lang/Object; // REF
+001d: move-result-object v0
+001e: check-cast v0, Landroid/os/UserManager; // REF
+0020: sget v1, Landroid/os/Build$VERSION;.SDK_INT:I // REF
+0022: const-string v2, "Theme_zxfBaseApplication" // REF
+0024: const/16 v3, #int 24 // #18
+0026: if-lt v1, v3, 003c // +0016
+0028: if-eqz v0, 003c // +0014
+002a: invoke-virtual {v0}, Landroid/os/UserManager;.isUserUnlocked:()Z // REF
+002d: move-result v0
+002e: if-eqz v0, 003c // +000e
+0030: const-string v0, "already can use:------- context ----" // REF
+0032: invoke-static {v2, v0}, Lcom/hozonauto/commonbase/log/LogUtils;.i:(Ljava/lang/String;Ljava/lang/String;)V // REF
+0035: const/4 v0, #int 0 // #0
+0036: iput-boolean v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF
+0038: invoke-direct {v4}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInit:()V // REF
+003b: goto 005b // +0020
+003c: const/4 v0, #int 1 // #1
+003d: iput-boolean v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF
+003f: new-instance v0, Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF
+0041: const/4 v1, #int 0 // #0
+0042: invoke-direct {v0, v4, v1}, Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver;.<init>:(Lcom/hozonauto/commonbase/base/BaseApplication;Lcom/hozonauto/commonbase/base/BaseApplication$1;)V // REF
+0045: iput-object v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF
+0047: new-instance v0, Landroid/content/IntentFilter; // REF
+0049: invoke-direct {v0}, Landroid/content/IntentFilter;.<init>:()V // REF
+004c: const-string v1, "android.intent.action.USER_UNLOCKED" // REF
+004e: invoke-virtual {v0, v1}, Landroid/content/IntentFilter;.addAction:(Ljava/lang/String;)V // REF
+0051: iget-object v1, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF
+0053: invoke-virtual {v4, v1, v0}, Landroid/app/Application;.registerReceiver:(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent; // REF
+0056: const-string v0, "waiting for:------- ACTION_USER_UNLOCKED ----" // REF
+0058: invoke-static {v2, v0}, Lcom/hozonauto/commonbase/log/LogUtils;.i:(Ljava/lang/String;Ljava/lang/String;)V // REF
+005b: return-void
+
+## Lcom/hozonauto/commonbase/base/BaseApplication;->onTerminate()V [classes2.dex]
+0000: invoke-super {v0}, Landroid/app/Application;.onTerminate:()V // REF
+0003: return-void
+
 ## Lcom/hozonauto/multiwindow/MainActivity;-><init>()V [classes2.dex]
 0000: invoke-direct {v3}, Landroidx/fragment/app/FragmentActivity;.<init>:()V // REF
 0003: const/4 v0, #int 0 // #0
@@ -10167,3 +10324,58 @@
 000b: move-result-object v1
 000c: invoke-virtual {v1}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;.reSendSRLastCan2Unity:()V // REF
 000f: return-void
+
+## Lcom/netamade/aep/RuntimeInjector;-><init>()V [classes.dex]
+0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // REF
+0003: return-void
+
+## Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V [classes.dex]
+0000: invoke-static {}, Landroid/os/Process;.is64Bit:()Z // REF
+0003: move-result v0
+0004: if-eqz v0, 0009 // +0005
+0006: sget-object v0, Landroid/os/Build;.SUPPORTED_64_BIT_ABIS:[Ljava/lang/String; // REF
+0008: goto 000b // +0003
+0009: sget-object v0, Landroid/os/Build;.SUPPORTED_32_BIT_ABIS:[Ljava/lang/String; // REF
+000b: array-length v1, v0
+000c: if-eqz v1, 003b // +002f
+000e: new-instance v1, Ljava/lang/StringBuilder; // REF
+0010: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // REF
+0013: invoke-virtual {v3}, Landroid/content/Context;.getApplicationInfo:()Landroid/content/pm/ApplicationInfo; // REF
+0016: move-result-object v2
+0017: iget-object v2, v2, Landroid/content/pm/ApplicationInfo;.sourceDir:Ljava/lang/String; // REF
+0019: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // REF
+001c: move-result-object v1
+001d: const-string v2, "!/lib/" // REF
+001f: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // REF
+0022: move-result-object v1
+0023: const/4 v2, #int 0 // #0
+0024: aget-object v0, v0, v2
+0026: invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // REF
+0029: move-result-object v0
+002a: const-string v1, "/libaep.so" // REF
+002c: invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // REF
+002f: move-result-object v0
+0030: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // REF
+0033: move-result-object v0
+0034: invoke-static {v0}, Ljava/lang/System;.load:(Ljava/lang/String;)V // REF
+0037: invoke-static {v3}, Lcom/netamade/aep/RuntimeInjector;.nativeInitialize:(Landroid/content/Context;)V // REF
+003a: return-void
+003b: new-instance v3, Ljava/lang/IllegalStateException; // REF
+003d: const-string v0, "运行环境不可用" // REF
+003f: invoke-direct {v3, v0}, Ljava/lang/IllegalStateException;.<init>:(Ljava/lang/String;)V // REF
+0042: throw v3
+0043: move-exception v3
+0044: const/16 v3, #int 173 // #ad
+0046: invoke-static {}, Landroid/os/Process;.myPid:()I // REF
+0049: move-result v0
+004a: invoke-static {v0}, Landroid/os/Process;.killProcess:(I)V // REF
+004d: invoke-static {}, Ljava/lang/Runtime;.getRuntime:()Ljava/lang/Runtime; // REF
+0050: move-result-object v0
+0051: invoke-virtual {v0, v3}, Ljava/lang/Runtime;.halt:(I)V // REF
+0054: nop // spacer
+0055: return-void
+0056: move-exception v0
+0057: invoke-static {}, Ljava/lang/Runtime;.getRuntime:()Ljava/lang/Runtime; // REF
+005a: move-result-object v1
+005b: invoke-virtual {v1, v3}, Ljava/lang/Runtime;.halt:(I)V // REF
+005e: throw v0

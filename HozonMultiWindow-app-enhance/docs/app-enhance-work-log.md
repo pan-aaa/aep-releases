@@ -23,10 +23,36 @@
 | 2026-11-04 rebuild | d8 报 Invalid output: logdex | d8 输出目录必须预先存在 | 先 `mkdir -p logdex` | d8 成功 | 已修复 |
 | 2026-11-04 rebuild | baksmali 独立 jar 无主清单属性且缺依赖 | org.smali 瘦 jar | 改用 apktool 内置 shade：`java -cp apktool.jar com.android.tools.smali.baksmali.Main` | baksmali 成功 | 已修复 |
 | 2026-11-04 rebuild | apktool b 报 aapt2 "failed to open directory"（中文路径）+ smali 语法错 | aapt2 Windows ANSI 路径无法处理 `车机项目` 中文目录；ssLogGeom 插入时误删 sCleanupSR 的 `.method` 头 | ①`subst X: E:\W桌面\车机项目` 后走 `X:\muwindown\...` 纯 ASCII 路径构建；②补回 `.method private static sCleanupSR()V` 头 | 重建中 | 已修复 |
+| 2026-11-05 v2 | aep.py create/verify 报 `ModuleNotFoundError: aep_protocol` | **技能于 2026-11-05 07:39 整体更新**：AEP 格式升级 v2（schemaVersion=2），新增 aep_protocol/aep_license/aep_runtime/build_aep/check_apk/install_runtime 脚本与运行时注入库要求 | 重读更新版 SKILL.md 与 references，改走新流程 | 新流程跑通 | 已修复 |
+| 2026-11-05 v2 | build_aep.py 的 aapt dump badging 报 "Illegal byte sequence"（subst X: 也无效） | aapt.exe（原生工具）内部按 UTF-8/ANSI 处理路径，中文真实路径必败；且 build_aep.py 对全部路径参数做 `Path.resolve()`，subst/junction/短路径均被还原为中文长路径 | 建 `C:\aep-build` 纯 ASCII 构建镜像（robocopy 全量 + input/metadata/.local 拷入），在镜像内跑 build_aep.py，产物回拷 | 构建通过 | 已修复 |
+| 2026-11-05 v2 | build_aep apk-check 失败：RuntimeDex javac 报 Opcodes 构造器/classSection 为 private | Maven Central 的 `apktool-cli-2.12.1.jar`（32.9MB，阿里云可下）与官方 GitHub 发行版 `apktool_2.12.1.jar`（25.9MB）捆绑的 smali API 不同；技能固定要求官方发行版 | 经 ghfast.top 代理下载官方 `apktool_2.12.1.jar`，RuntimeDex 编译通过后重跑 | 全链通过 | 已修复 |
+| 2026-11-05 v2 | 新 APK 证书 SHA 与前日不同（30bf7974 ≠ 7b3ed7c8） | 镜像 `.local/` 未带签名 keystore，sign_apk.py 在镜像新生成 | 旧 keystore 保留为 `.local/app-enhance-signing-v1-legacy.keystore`；新 keystore 回收为正式 `.local/app-enhance-signing.keystore`（v2 线稳定身份） | apksigner 复核 30bf7974 | 已修复 |
 
 ## 会话记录
 
+### 2026-11-05 07:40 Asia/Shanghai - AEP v2 重新出包（VIN 模式，新技能流程）
+
+- 触发：用户要求"V2 版本的包/重新出包"。发现 **app-enhance 技能已于 2026-11-05 07:39 更新**：AEP v2（schemaVersion=2）、运行时注入库强制接入、VIN 激活模式（`--activation-mode vin` + `aep_license.py` 发码）——用户最初"VIN 模式 AEP 产物包"目标在新技能中获得确切含义。
+- 授权范围：同前（离线构建/签名/AEP/静态验证；不安装、不连车、不发码——发码需用户提供实际 VIN，私有通道）。
+- 实施要点：
+  1. 运行库接入：`RuntimeInjector` 经 `install_runtime` 流程进 classes.dex；入口按技能认可的 attachBaseContext 形式接入 `com.hozonauto.commonbase.base.BaseApplication;->attachBaseContext`（framework super 之后、initCommon 业务之前；App 类无自定义 attach，继承链审查见 `metadata/entrypoints.json`）；Manifest 原包已为 `extractNativeLibs=false`，零变更。
+  2. 作者凭据：`aep_keys.py author --id muwindown --name muwindown`（一次性，`.local/aep/`，公钥指纹 `8c553b9f…efe2`）。
+  3. 元数据：`metadata/aep.json` 重写为 v2 模板格式（enhancementId=com.hozonauto.multiwindow、activationMode=vin、产品版本 V2.0.0）；entrypoints 审查矩阵同目录。
+  4. 构建：`build_aep.py`（vin 模式，apktool 官方发行版 2.12.1，arm64-v8a）——详见已处理问题表的路径缺陷与官方 jar 两条。
+  5. 构建环境：`C:\aep-build` 纯 ASCII 镜像（构建后已删除镜像内重复的作者私钥）。
+- 产物（`out/`）：
+  - APK `multiwindow-05.33.33-20261105-0752.apk`：207,665,158 B，SHA-256 `bb1fe176…4b040`，v1/v2/v3 签名+16KB 对齐（zipalign16K），证书 SHA-256 `30bf7974…ccdb0f`（v2 线新 keystore，见已处理问题表）。
+  - AEP `多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep`：207,672,090 B，SHA-256 `379ab2a9…cbfc`，**formatVersion=2，activationMode=vin**，hostMinVersionCode=228（车端加载器最低版本要求），authorKeyFingerprint `8c553b9f…`。
+  - 发行记录 `multiwindow-05.33.33-20261105-0752.json`（target ep32-2.0.0，不可覆盖）。
+- 验证：
+  - build_aep 内置全链：runtime/apktool-build/apk-sign/apk-check/aep-create/aep-check 全部"完成"；apk-check（`audit/evidence/build-v2/apk-check.log`）：allDexScanned=true、入口 BaseApplication.attachBaseContext（classes2.dex）verified、runtimeClassVerified、libaep.so ZIP_STORED+16KB、签名 verified。
+  - 独立 `aep.py verify --mode structure --include-header`：headerVerified/loaderSchemaVerified=true（scope=structure-signature-only，payload 检查由 create 生成自检完成=true）；认证头解析留证 `audit/evidence/authenticated-header-v2.json`（name/description/compatibility UTF-8 无损）。
+  - 重提取对账（本工程 audit/ 口径）：`check_expected.py` **24/24 PASS**（预期更新为 +RuntimeInjector（classes.dex）、+BaseApplication.attachBaseContext 修改、zip 新增仅 META-INF+lib/arm64-v8a/libaep.so）；`classify_artifacts.py` **CLEAN**（构建工具保值差异同前口径）；`native-diff`：libil2cpp.so 仍 **0 字节变化**；complete_audit 通过（20 类/81 方法 = 业务 78 + 运行库）。
+- 边界：离线构建结果；未安装、未连车、未做设备导入验证（runtimeVerified=false 如实记录）；激活码未发放——**需用户提供实际车辆 VIN（美式 HozonUtils.carVin 身份）后经 aep_license.py 签发**，VIN 不入日志。
+- 关联：`metadata/entrypoints.json`（审查矩阵）；旧 v1 格式包 V1.4.0（2026-11-04）保留为历史产物（新格式加载器 hostMinVersionCode=228 起）。
+
 ### 2026-11-04 00:30 Asia/Shanghai - EP32 增强重建（spec：specs/ep32-enhancement-rebuild/spec.md）
+
 
 - 授权范围：离线读取/解包/修改 smali 与资源/回编译/签名/AEP 生成与静态验证；不安装、不连设备、不连实车（L2/L3 未授权）。
 - 工作目录：`E:\W桌面\车机项目\muwindown\HozonMultiWindow-app-enhance\`（app-enhance 技能默认 WORK_ROOT；按 `input/ reference/ target/ out/ .work/ docs/` 组织）。

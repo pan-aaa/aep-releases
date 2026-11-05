@@ -32,19 +32,24 @@ ref = json.loads((OUT / "ref-method-diff.json").read_text(encoding="utf-8"))
 
 added = {x["class"]: x["dex"] for x in md["added_classes"]}
 ref_added = {x["class"] for x in ref["added_classes"]}
-expected_added = ref_added | {"Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;"}
-check("added_classes == ref 5 + RoadTestLog",
+expected_added = ref_added | {"Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+                              "Lcom/netamade/aep/RuntimeInjector;"}
+check("added_classes == ref 5 + RoadTestLog + RuntimeInjector",
       set(added) == expected_added,
       f"got {sorted(added)}")
-check("added classes all in classes2.dex", all(v == "classes2.dex" for v in added.values()), str(added))
+check("business added classes in classes2.dex, runtime in classes.dex",
+      all(v == "classes2.dex" for k, v in added.items() if "roadtest" in k)
+      and added.get("Lcom/netamade/aep/RuntimeInjector;") == "classes.dex",
+      str(added))
 check("removed_classes == 0", md["removed_classes"] == [], str(md["removed_classes"]))
 
-# Existing-class method changes = ref 42 + EnvironmentData.ssLogGeom (F10 wiring hook)
+# Existing-class method changes = ref 42 + ssLogGeom (F10) + BaseApplication.attachBaseContext (runtime entry)
 env = "Lcom/hozonauto/sr/unity/data/EnvironmentData;"
+base_app = "Lcom/hozonauto/commonbase/base/BaseApplication;"
 got_keys = {(c["class"], c["method"]) for c in md["changes"]}
 ref_keys = {(c["class"], c["method"]) for c in ref["changes"]}
-check("existing-class method change set == reference 42 + ssLogGeom()V",
-      got_keys == ref_keys | {(env, "ssLogGeom()V")},
+check("existing-class method change set == ref 42 + ssLogGeom + attachBaseContext",
+      got_keys == ref_keys | {(env, "ssLogGeom()V"), (base_app, "attachBaseContext(Landroid/content/Context;)V")},
       f"extra={sorted(got_keys - ref_keys)} missing={sorted(ref_keys - got_keys)}")
 
 # EnvironmentData added methods (kind=added inside changes) = ref 11 + ssLogGeom
@@ -154,8 +159,9 @@ check("zip: removed entries only META-INF signing files + $ -> ss_ alias renames
       len(alias_removed) + len(meta_removed) == len(removed),
       f"unexplained={sorted(set(removed) - set(alias_removed) - set(meta_removed))}")
 non_res_added = [x for x in zd["normalized_added"] if not x.startswith("res/")]
-check("zip: non-res added entries only META-INF signing files",
-      all(x.startswith("META-INF/") for x in non_res_added), str(non_res_added))
+check("zip: non-res added entries only META-INF signing files + runtime libaep.so",
+      all(x.startswith("META-INF/") or x == "lib/arm64-v8a/libaep.so" for x in non_res_added),
+      str(non_res_added))
 res_added = [x for x in zd["normalized_added"] if x.startswith("res/")]
 new13 = [x for x in res_added if "adas_icon_nnp" in x or "ss_acc_" in x or "lcc_band_" in x]
 aliases = [x for x in res_added if x not in new13 and x.rsplit("/", 1)[1].startswith("ss_")]

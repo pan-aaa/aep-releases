@@ -285,11 +285,15 @@ def dex_evidence():
 
 def identity():
     skill = Path.home() / ".agents/skills/app-enhance/scripts/aep.py"
+    import sys
+    sys.path.insert(0, str(skill.parent))
     spec = importlib.util.spec_from_file_location("official_aep", skill)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    aep = next((ROOT / "out").glob("*.aep"))
-    parsed = module.parse_package(aep)
+    aep = next((ROOT / "out").glob("*V2.0.0*.aep"))
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        parsed = module.parse_package(aep, module.Crypto(Path(td)))
     header = json.loads(parsed["header"])
     write_json("authenticated-header.json", header)
     inputs = []

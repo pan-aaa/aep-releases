@@ -872,6 +872,36 @@
 +004e: invoke-direct {v4}, Lcom/hozonauto/adas/view/NavRoadSpeedLimitView;.showHideRoadCamera:()V // REF
 +0051: return-void
 
+--- stock Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V
++++ enhanced Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V
+@@ -1,13 +1,14 @@
+ 0000: invoke-super {v1, v2}, Landroid/app/Application;.attachBaseContext:(Landroid/content/Context;)V // REF
+-0003: invoke-virtual {v1}, Lcom/hozonauto/commonbase/base/BaseApplication;.initCommon:()V // REF
+-0006: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+-0008: if-nez v0, 0011 // +0009
+-000a: new-instance v0, Lcom/hozonauto/commonbase/base/delegate/AppDelegate; // REF
+-000c: invoke-direct {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppDelegate;.<init>:(Landroid/content/Context;)V // REF
+-000f: iput-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+-0011: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
+-0013: invoke-interface {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppLifecycles;.attachBaseContext:(Landroid/content/Context;)V // REF
+-0016: goto 001b // +0005
+-0017: move-exception v2
+-0018: invoke-virtual {v2}, Ljava/lang/Exception;.printStackTrace:()V // REF
+-001b: return-void
++0003: invoke-static {v2}, Lcom/netamade/aep/RuntimeInjector;.initialize:(Landroid/content/Context;)V // REF
++0006: invoke-virtual {v1}, Lcom/hozonauto/commonbase/base/BaseApplication;.initCommon:()V // REF
++0009: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
++000b: if-nez v0, 0014 // +0009
++000d: new-instance v0, Lcom/hozonauto/commonbase/base/delegate/AppDelegate; // REF
++000f: invoke-direct {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppDelegate;.<init>:(Landroid/content/Context;)V // REF
++0012: iput-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
++0014: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF
++0016: invoke-interface {v0, v2}, Lcom/hozonauto/commonbase/base/delegate/AppLifecycles;.attachBaseContext:(Landroid/content/Context;)V // REF
++0019: goto 001e // +0005
++001a: move-exception v2
++001b: invoke-virtual {v2}, Ljava/lang/Exception;.printStackTrace:()V // REF
++001e: return-void
+
 --- stock Lcom/hozonauto/multiwindow/MainActivity;->initRightFaultView()V
 +++ enhanced Lcom/hozonauto/multiwindow/MainActivity;->initRightFaultView()V
 @@ -3,66 +3,149 @@

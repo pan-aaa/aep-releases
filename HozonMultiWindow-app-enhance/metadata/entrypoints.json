@@ -1,0 +1,26 @@
+{
+  "description": "AI 人工维护的原注册组件/进程审查矩阵（2026-11-05，对照原 APK 与最终 APK）",
+  "originalApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+  "manifestSource": "input/original.apk 实际 Manifest（apktool 解包核对）：application android:name=com.hozonauto.multiwindow.App，无任何 android:process 分进程组件，无 isolatedProcess，无 persistent；application 含 directBootAware=true + defaultToDeviceProtectedStorage=true + extractNativeLibs=false（原包已设置，无需修改）",
+  "components": [
+    {
+      "originalComponent": "com.hozonauto.multiwindow.App",
+      "type": "application",
+      "process": "默认主进程（Manifest 全部组件无 android:process）",
+      "directBootAware": true,
+      "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+      "runtimeEntry": "Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V",
+      "coverageReason": "App 无自定义 attachBaseContext 且无业务前置；唯一父类 BaseApplication 直接继承 android.app.Application，其 attachBaseContext 为全应用最早入口（Application.attachBaseContext 先于 onCreate/Provider 业务，且每个实例化 Application 的进程都会经过）——单入口覆盖全部组件与主进程；Manifest 无分进程组件，无遗漏路径",
+      "frameworkSuperEvidence": "BaseApplication.attachBaseContext 首条指令 invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V（smali_classes2 .../BaseApplication.smali #144）；initialize(p1) 插入于该 super 之后、initCommon()/AppDelegate 业务之前",
+      "hostInitializationAndCatchReviewed": true,
+      "manifestCacheAndNativeAbiReviewed": true,
+      "packageVisibilityReviewed": true,
+      "runtimeVerified": false,
+      "reviewStatus": "静态审查完成；运行时验证待设备授权（L2）"
+    }
+  ],
+  "allOriginalComponentsReviewed": true,
+  "runtimeVerified": false,
+  "abiReview": "原包 lib/ 仅 arm64-v8a（libil2cpp.so 等），与技能运行库 arm64-v8a 一致；无其他 ABI，无需暂停",
+  "notes": "插入采用技能认可的 attachBaseContext 形式：framework super 后紧接 initialize(p1)，无前置业务或分支；p1 实际为 Context（Application.attachBaseContext 参数）"
+}

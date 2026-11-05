@@ -1,11 +1,12 @@
 {
   "stock_entries": 3097,
-  "enhanced_entries": 3110,
-  "raw_added": 1590,
+  "enhanced_entries": 3111,
+  "raw_added": 1591,
   "raw_removed": 1577,
   "normalized_added": [
     "META-INF/APP-ENHA.RSA",
     "META-INF/APP-ENHA.SF",
+    "lib/arm64-v8a/libaep.so",
     "res/drawable-mdpi/adas_icon_nnp_nca_active.xml",
     "res/drawable-mdpi/adas_icon_nnp_nca_standby.xml",
     "res/drawable-mdpi/adas_icon_nnp_nca_suspend.xml",
@@ -1791,18 +1792,18 @@
       "stock_path": null,
       "enhanced_path": "META-INF/APP-ENHA.RSA",
       "stock_size": null,
-      "enhanced_size": 2166,
+      "enhanced_size": 2168,
       "stock_sha256": null,
-      "enhanced_sha256": "b48a4cf3cc33272db3138d2534a9aca357e63ce6a2351ab7fd54cf1111d8aa9b"
+      "enhanced_sha256": "57eb725cd50f47e4b7408aa836c2e8f8566dddd933b9666fd49a33381fd5111b"
     },
     {
       "normalized_path": "META-INF/APP-ENHA.SF",
       "stock_path": null,
       "enhanced_path": "META-INF/APP-ENHA.SF",
       "stock_size": null,
-      "enhanced_size": 365814,
+      "enhanced_size": 365909,
       "stock_sha256": null,
-      "enhanced_sha256": "4d542b77f7a81a12532c83fa15487dc097ed205d9509bcebd62e51d0d6d29c9f"
+      "enhanced_sha256": "259132f2dfd0f08124f539a98be36b190dada9a0cf09b3b583b04cce7c9230ed"
     },
     {
       "normalized_path": "META-INF/CERT.RSA",
@@ -1827,27 +1828,27 @@
       "stock_path": "META-INF/MANIFEST.MF",
       "enhanced_path": "META-INF/MANIFEST.MF",
       "stock_size": 369149,
-      "enhanced_size": 365687,
+      "enhanced_size": 365782,
       "stock_sha256": "f5c2cba0bbfa30ce00b9b0493ea47b1ebd5a322850b87a29dd522091fc9565e6",
-      "enhanced_sha256": "c1c908aa84c9f7490b2c37ee0a88a86d6b97947502333c89493586dc7d46553d"
+      "enhanced_sha256": "9a658791df8def8b57f34102d5a327d707cdb38f64e64ba55ee7c01a4f6a3229"
     },
     {
       "normalized_path": "classes.dex",
       "stock_path": "classes.dex",
       "enhanced_path": "classes.dex",
       "stock_size": 6978400,
-      "enhanced_size": 6988040,
+      "enhanced_size": 6988652,
       "stock_sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27",
-      "enhanced_sha256": "ebf7ce99410e2bb331c224a75ab798badcb524cf66f43fed7ed65ab45d26d9ab"
+      "enhanced_sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde"
     },
     {
       "normalized_path": "classes2.dex",
       "stock_path": "classes2.dex",
       "enhanced_path": "classes2.dex",
       "stock_size": 2016460,
-      "enhanced_size": 2025056,
+      "enhanced_size": 2025116,
       "stock_sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c",
-      "enhanced_sha256": "596d8a7e66f21c8442b942d0babfe5802bebd91cbde8728a685b350082d3edaf"
+      "enhanced_sha256": "8678dc0569e8b39c1f9cf7d72db602fbe89bcfd623736fd7a34ca8ccc9e5f8f3"
     },
     {
       "normalized_path": "classes3.dex",
@@ -1857,6 +1858,15 @@
       "enhanced_size": 5166372,
       "stock_sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592",
       "enhanced_sha256": "cddf4b969a53b5db80c2cee7e4f370cf8ac625d55f4b08801f68c007327838ec"
+    },
+    {
+      "normalized_path": "lib/arm64-v8a/libaep.so",
+      "stock_path": null,
+      "enhanced_path": "lib/arm64-v8a/libaep.so",
+      "stock_size": null,
+      "enhanced_size": 7920,
+      "stock_sha256": null,
+      "enhanced_sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b"
     },
     {
       "normalized_path": "res/anim/abc_fade_in.xml",

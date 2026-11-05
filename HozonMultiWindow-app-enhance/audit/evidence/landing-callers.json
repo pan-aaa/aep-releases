@@ -2855,6 +2855,548 @@
       "instruction": "0066: invoke-direct {v2}, Lcom/hozonauto/adas/view/NavRoadSpeedLimitView;.showHideRoadCamera:()V // REF"
     }
   ],
+  "Lcom/hozonauto/commonbase/base/BaseApplication;": [
+    {
+      "caller_class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
+      "caller_method": "init(Lcom/hozonauto/adas/AdasToSysUIDispatcher$ISystemUIConnectListener;)V",
+      "instruction": "0022: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/AdasViewManager;",
+      "caller_method": "initWindowManager()V",
+      "instruction": "0004: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/AdasViewManager;",
+      "caller_method": "showAccDistanceViewAsWindowManagerModel(Lcom/hozonauto/adas/AlarmBean;)V",
+      "instruction": "0010: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/AlarmHelper;",
+      "caller_method": "<init>()V",
+      "instruction": "0003: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/IntelligenceDrivingManager;",
+      "caller_method": "lambda$init$0$IntelligenceDrivingManager()V",
+      "instruction": "0004: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/AlarmView;",
+      "caller_method": "centerViewShow()V",
+      "instruction": "001d: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/AlarmView;",
+      "caller_method": "rightBtnShow()V",
+      "instruction": "0042: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/AlarmView;",
+      "caller_method": "setTextSizeBodySmall(Landroid/widget/TextView;)V",
+      "instruction": "0004: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/AlarmView;",
+      "caller_method": "onConfigurationChanged(Landroid/content/res/Configuration;)V",
+      "instruction": "00be: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/FullScreenAlarmView;",
+      "caller_method": "onConfigurationChanged(Landroid/content/res/Configuration;)V",
+      "instruction": "0035: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/FullScreenAlarmView;",
+      "caller_method": "setData(Lcom/hozonauto/adas/AlarmBean;)V",
+      "instruction": "000c: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/adas/view/FullScreenAlarmView;",
+      "caller_method": "setMapFullDialogData(Lcom/hozonauto/adas/AlarmBean;)V",
+      "instruction": "000a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "caller_method": "getVcData()V",
+      "instruction": "001c: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "caller_method": "sendSkinData2Unity()V",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "caller_method": "sendSkinData2Unity()V",
+      "instruction": "00c7: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "caller_method": "setDayNightMode(Z)V",
+      "instruction": "001b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/anim/DockCardAnimator;",
+      "caller_method": "<clinit>()V",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver;",
+      "caller_method": "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "instruction": "0015: invoke-static {v1}, Lcom/hozonauto/commonbase/base/BaseApplication;.access$100:(Lcom/hozonauto/commonbase/base/BaseApplication;)V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "<init>()V",
+      "instruction": "0004: iput-boolean v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "access$100(Lcom/hozonauto/commonbase/base/BaseApplication;)V",
+      "instruction": "0000: invoke-direct {v0}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInit:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "asynchronousInit()V",
+      "instruction": "0000: iget-boolean v0, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "asynchronousInit()V",
+      "instruction": "0004: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "asynchronousInit()V",
+      "instruction": "0006: iget-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "asynchronousInit()V",
+      "instruction": "0012: invoke-virtual {v2, v2}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInitMap:(Landroid/content/Context;)V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "getContext()Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "themeRegisterReceiver()V",
+      "instruction": "000a: iget-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mThemeReceiver:Lcom/hozonauto/commonbase/res/theme/ThemeReceiver; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "themeRegisterReceiver()V",
+      "instruction": "0013: iput-object v1, v2, Lcom/hozonauto/commonbase/base/BaseApplication;.mThemeReceiver:Lcom/hozonauto/commonbase/res/theme/ThemeReceiver; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "attachBaseContext(Landroid/content/Context;)V",
+      "instruction": "0006: invoke-virtual {v1}, Lcom/hozonauto/commonbase/base/BaseApplication;.initCommon:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "attachBaseContext(Landroid/content/Context;)V",
+      "instruction": "0009: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "attachBaseContext(Landroid/content/Context;)V",
+      "instruction": "0012: iput-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "attachBaseContext(Landroid/content/Context;)V",
+      "instruction": "0014: iget-object v0, v1, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "getAppComponent()Lcom/hozonauto/commonbase/di/component/AppComponent;",
+      "instruction": "0000: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "getAppComponent()Lcom/hozonauto/commonbase/di/component/AppComponent;",
+      "instruction": "0013: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "getAppComponent()Lcom/hozonauto/commonbase/di/component/AppComponent;",
+      "instruction": "0031: iget-object v0, v5, Lcom/hozonauto/commonbase/base/BaseApplication;.mAppDelegate:Lcom/hozonauto/commonbase/base/delegate/AppLifecycles; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0011: sput-object v4, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0013: sput-object v4, Lcom/hozonauto/commonbase/base/BaseApplication;.context:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0015: invoke-direct {v4}, Lcom/hozonauto/commonbase/base/BaseApplication;.themeRegisterReceiver:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0036: iput-boolean v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0038: invoke-direct {v4}, Lcom/hozonauto/commonbase/base/BaseApplication;.asynchronousInit:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "003d: iput-boolean v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mRegisterReceiver:Z // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0045: iput-object v0, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "onCreate()V",
+      "instruction": "0051: iget-object v1, v4, Lcom/hozonauto/commonbase/base/BaseApplication;.mReceiver:Lcom/hozonauto/commonbase/base/BaseApplication$UserUnlockedBroadcastReceiver; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/res/theme/ThemesUtil;",
+      "caller_method": "isNightMode()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/split/SplitUtil;",
+      "caller_method": "fetchMapFullScreenState()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/split/SplitUtil;",
+      "caller_method": "isSrBigCard()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/split/SplitUtil;",
+      "caller_method": "isSrBigIndexCard()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/split/SplitUtil;",
+      "caller_method": "isSrPrimaryShow()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/tracking/AdasTrackConfig;",
+      "caller_method": "<init>()V",
+      "instruction": "0003: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/tracking/ByteDanceDataApi;",
+      "caller_method": "getInstance()Lcom/hozonauto/commonbase/tracking/ByteDanceDataApi;",
+      "instruction": "001a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/tracking/ByteDanceDataApi;",
+      "caller_method": "uploadEvent(Ljava/lang/String;Lorg/json/JSONObject;)V",
+      "instruction": "008b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/tracking/TrackingController;",
+      "caller_method": "getSceneName(I)Ljava/lang/String;",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/tracking/TrackingController;",
+      "caller_method": "getSceneNameEP36(I)Ljava/lang/String;",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/CarConfig;",
+      "caller_method": "getVehicleType()Ljava/lang/String;",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/CarConfig;",
+      "caller_method": "getVehicleType()Ljava/lang/String;",
+      "instruction": "000f: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/CarConfig;",
+      "caller_method": "isGTR()Z",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/CarConfig;",
+      "caller_method": "isHasEyebrows()Z",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/ResUtil;",
+      "caller_method": "getResources()Landroid/content/res/Resources;",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/SystemPropertyUtils;",
+      "caller_method": "getAppPckName()Ljava/lang/String;",
+      "instruction": "0002: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/SystemPropertyUtils;",
+      "caller_method": "getAppPckName()Ljava/lang/String;",
+      "instruction": "000a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/SystemPropertyUtils;",
+      "caller_method": "getAppVersionName()Ljava/lang/String;",
+      "instruction": "0002: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/utils/SystemPropertyUtils;",
+      "caller_method": "getAppVersionName()Ljava/lang/String;",
+      "instruction": "000a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/App;",
+      "caller_method": "<init>()V",
+      "instruction": "0000: invoke-direct {v0}, Lcom/hozonauto/commonbase/base/BaseApplication;.<init>:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/App;",
+      "caller_method": "initCommon()V",
+      "instruction": "0000: invoke-super {v2}, Lcom/hozonauto/commonbase/base/BaseApplication;.initCommon:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/App;",
+      "caller_method": "onCreate()V",
+      "instruction": "0000: invoke-super {v4}, Lcom/hozonauto/commonbase/base/BaseApplication;.onCreate:()V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/App;",
+      "caller_method": "onCreate()V",
+      "instruction": "0057: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/MainActivity$4;",
+      "caller_method": "onChange(Z)V",
+      "instruction": "0016: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/MainActivity$6;",
+      "caller_method": "onSplitChange(ZLjava/lang/String;)V",
+      "instruction": "0040: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager$1;",
+      "caller_method": "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+      "instruction": "0116: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getEzeStateToast()Z",
+      "instruction": "0025: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getEzeStateToast()Z",
+      "instruction": "0054: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getEzeStateToast()Z",
+      "instruction": "0083: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "0042: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "0049: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "005a: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "0061: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "00aa: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "00b4: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "getSternDoorToast()Z",
+      "instruction": "00db: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "caller_method": "lambda$addListener$5$WidgetButtonManager(Landroid/view/View;)V",
+      "instruction": "0039: sget-object v4, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager$2;",
+      "caller_method": "run()V",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "<init>()V",
+      "instruction": "003b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "<init>()V",
+      "instruction": "004b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "<init>()V",
+      "instruction": "0056: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "<init>()V",
+      "instruction": "0076: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "addListener()V",
+      "instruction": "0017: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "addListener()V",
+      "instruction": "0027: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "addListener()V",
+      "instruction": "0039: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "addListener()V",
+      "instruction": "004a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "isLauncherFullScreen()V",
+      "instruction": "000b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "isLauncherFullScreen()V",
+      "instruction": "0037: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "onDestroy()V",
+      "instruction": "0005: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "onDestroy()V",
+      "instruction": "0018: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "caller_method": "onDestroy()V",
+      "instruction": "002b: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/multiwindow/service/PanoramicServiceManager;",
+      "caller_method": "bindAccountService(Lcom/hozonauto/multiwindow/service/PanoramicServiceManager$PanoramicCallback;)V",
+      "instruction": "0013: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/netahome/dockcard/DockCardHelper;",
+      "caller_method": "initCardData()V",
+      "instruction": "0000: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;",
+      "caller_method": "<init>(Landroid/view/View;)V",
+      "instruction": "005b: sget-object v0, Lcom/hozonauto/commonbase/base/BaseApplication;.baseApplicationInstace:Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil;",
+      "caller_method": "registerReceiver()V",
+      "instruction": "0015: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil;",
+      "caller_method": "unregisterReceiver()V",
+      "instruction": "0004: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrUnityHelper$3;",
+      "caller_method": "run()V",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "caller_method": "initVehicleType()V",
+      "instruction": "0000: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "caller_method": "initVehicleType()V",
+      "instruction": "000f: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "caller_method": "initVehicleType()V",
+      "instruction": "001d: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "caller_method": "setDayNightMode(Z)V",
+      "instruction": "0022: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper$1;",
+      "caller_method": "surfaceCreated(Landroid/view/SurfaceHolder;)V",
+      "instruction": "000a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper$1;",
+      "caller_method": "surfaceCreated(Landroid/view/SurfaceHolder;)V",
+      "instruction": "001e: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper$4;",
+      "caller_method": "run()V",
+      "instruction": "000a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "caller_method": "initUnity()V",
+      "instruction": "000c: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "caller_method": "initUnity()V",
+      "instruction": "001a: invoke-static {}, Lcom/hozonauto/commonbase/base/BaseApplication;.getContext:()Lcom/hozonauto/commonbase/base/BaseApplication; // REF"
+    }
+  ],
   "Lcom/hozonauto/multiwindow/MainActivity;": [
     {
       "caller_class": "Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;",
@@ -8713,6 +9255,18 @@
       "caller_class": "Lcom/hozonauto/sr/view/UnityViewHelper;",
       "caller_method": "unityBind()V",
       "instruction": "0039: invoke-virtual {v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;.sendTouchEnableState:(Ljava/lang/String;)V // REF"
+    }
+  ],
+  "Lcom/netamade/aep/RuntimeInjector;": [
+    {
+      "caller_class": "Lcom/netamade/aep/RuntimeInjector;",
+      "caller_method": "initialize(Landroid/content/Context;)V",
+      "instruction": "0037: invoke-static {v3}, Lcom/netamade/aep/RuntimeInjector;.nativeInitialize:(Landroid/content/Context;)V // REF"
+    },
+    {
+      "caller_class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "caller_method": "attachBaseContext(Landroid/content/Context;)V",
+      "instruction": "0003: invoke-static {v2}, Lcom/netamade/aep/RuntimeInjector;.initialize:(Landroid/content/Context;)V // REF"
     }
   ]
 }

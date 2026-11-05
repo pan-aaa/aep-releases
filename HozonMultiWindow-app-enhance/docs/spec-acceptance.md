@@ -1,14 +1,17 @@
-# spec 验收声明 — EP32 增强重建 V1.4.0（specs/ep32-enhancement-rebuild/spec.md）
+# spec 验收声明 — EP32 增强重建 V2.0.0（specs/ep32-enhancement-rebuild/spec.md）
 
-- 构建记录：`multiwindow-05.33.33-20261104-0104`（target `ep32-1.4.0`，产品版本 V1.4.0）
-- 已签名 APK：`HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261104-0104.apk`
-  SHA-256 `f66185a9ab42a3771593d2bdaec2e06882c6d530fcb1615a770cfd0e74c4cc61`，207,042,497 B，
-  apksigner `Verifies`，仅 v3 scheme true，`CN=App Enhance Signing`（公开用途证书，AEP 只要求签名有效）
-- AEP 产物包（VIN 模式离线包）：`HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep`
-  SHA-256 `cacaa37f6c8e72fcb089d0e0c08067a0d634809f2994187e7a2cceeccbdc542a`，207,045,128 B，
-  `aep.py verify`：`loaderSchemaVerified/headerVerified/payloadVerified` 全 true，exit 0
-  兼容属性 `ro.hozon.car.assembly.version=05.33.33` + `ro.hozon.car.code=5`（认证头），AEP 元数据 description 如实声明全部改动（含 native 未改动决策）
-- "VIN 模式"说明：AEP schema 的兼容绑定按系统属性（车型/车机系统）表达，loader 侧按车辆 VIN 寻址投放；本仓库工具链与 schema 无 VIN 字段，故按 AEP 离线包标准形态交付（与原 V1.3.1 同模式），文件名沿用既有命名惯例。
+> **2026-11-05 更新**：app-enhance 技能当日 07:39 更新为 AEP v2 流程（运行时注入库 + VIN 激活模式）。按新流程重新出包为 **V2.0.0（AEP formatVersion=2，activationMode=vin）**；本文件以下已按 V2.0.0 更新，V1.4.0（AEP v1 格式，2026-11-04）保留为历史产物。
+
+- 构建记录：`multiwindow-05.33.33-20261105-0752`（target `ep32-2.0.0`，产品版本 V2.0.0，构建镜像 `C:\aep-build` 纯 ASCII 路径——aapt/zipalign 原生工具的中文路径缺陷规避，见工作日志）
+- 已签名 APK：`HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261105-0752.apk`
+  SHA-256 `bb1fe176424ea8af47702a49a03214f62acd2310d5b5437a69e9720dbe14b040`，207,665,158 B，
+  apksigner v1/v2/v3 全签 + 16KB 对齐，证书 SHA-256 `30bf7974…ccdb0f`（v2 线 keystore，2026-11-05 起）
+- AEP 产物包（**VIN 模式 = 需激活包**）：`HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep`
+  SHA-256 `379ab2a973c7040a251ea5ff1c60602feda02da960d0ee30f475b346c441cbfc`，207,672,090 B，
+  `formatVersion=2`、`activationMode=vin`、`enhancementId=com.hozonauto.multiwindow`、`authorKeyFingerprint=8c553b9f…efe2`、`hostMinVersionCode=228`（车端加载器最低版本）
+  验证：build_aep 生成自检（payloadVerified=true、apkSignatureVerified=true）+ 独立 `aep.py verify --mode structure`（headerVerified/loaderSchemaVerified=true）；认证头留证 `audit/evidence/authenticated-header-v2.json`
+- **激活码状态：未发放**。VIN 模式包需按车端 `HozonUtils.carVin` 身份经 `aep_license.py issue` 签发永久激活码（绑定作者公钥 + enhancementId + VIN；同范围更新可复用原码）。实际 VIN 由交付方私有渠道提供后发放，不入日志。
+- **运行时注入（新增交付要件）**：`libaep.so`（arm64-v8a，ZIP_STORED + 16KB 对齐）+ `RuntimeInjector`（classes.dex）+ 入口接线 `BaseApplication;->attachBaseContext`（framework super 后、业务前，技能认可形式）；组件/进程/继承链审查矩阵 `metadata/entrypoints.json`；build_aep apk-check 全项通过（`audit/evidence/build-v2/`）。
 
 ## 用户故事逐条对照（24 条）
 

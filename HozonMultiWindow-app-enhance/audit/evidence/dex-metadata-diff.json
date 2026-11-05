@@ -1,6 +1,6 @@
 {
   "stock_classes": 11095,
-  "enhanced_classes": 11101,
+  "enhanced_classes": 11102,
   "changes": [
     {
       "class": "Landroid/car/drivingstate/CarDrivingStateManager;",
@@ -500,18 +500,6 @@
       "class": "Lcom/bumptech/glide/load/resource/bitmap/HardwareConfigState;",
       "changes": {
         "methods": {
-          "isHardwareConfigDisallowedByB147430447()Z": {
-            "stock": [
-              "      access        : 0x000a (PRIVATE STATIC)",
-              " catches : (none) ",
-              "[' registers : 22', ' ins : 0', ' outs : 21', ' insns size : 65 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x000a (PRIVATE STATIC)",
-              " catches : (none) ",
-              "[' registers : 22', ' ins : 0', ' outs : 2', ' insns size : 65 16-bit code units']"
-            ]
-          },
           "isHardwareConfigDisallowedByB112551574()Z": {
             "stock": [
               "      access        : 0x000a (PRIVATE STATIC)",
@@ -522,6 +510,18 @@
               "      access        : 0x000a (PRIVATE STATIC)",
               " catches : (none) ",
               "[' registers : 20', ' ins : 0', ' outs : 2', ' insns size : 77 16-bit code units']"
+            ]
+          },
+          "isHardwareConfigDisallowedByB147430447()Z": {
+            "stock": [
+              "      access        : 0x000a (PRIVATE STATIC)",
+              " catches : (none) ",
+              "[' registers : 22', ' ins : 0', ' outs : 21', ' insns size : 65 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x000a (PRIVATE STATIC)",
+              " catches : (none) ",
+              "[' registers : 22', ' ins : 0', ' outs : 2', ' insns size : 65 16-bit code units']"
             ]
           }
         }
@@ -587,28 +587,16 @@
       "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
       "changes": {
         "methods": {
-          "setIconSpeed(Ljava/lang/String;I)V": {
+          "setIconVisible(Ljava/lang/String;Z)V": {
             "stock": [
               "      access        : 0x0009 (PUBLIC STATIC)",
               " catches : (none) ",
-              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 62 16-bit code units']"
+              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 50 16-bit code units']"
             ],
             "enhanced": [
               "      access        : 0x0009 (PUBLIC STATIC)",
               " catches : (none) ",
-              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 66 16-bit code units']"
-            ]
-          },
-          "setIconStatusAndVisible(Ljava/lang/String;Ljava/lang/String;Z)V": {
-            "stock": [
-              "      access        : 0x0009 (PUBLIC STATIC)",
-              " catches : (none) ",
-              "[' registers : 6', ' ins : 3', ' outs : 3', ' insns size : 77 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0009 (PUBLIC STATIC)",
-              " catches : (none) ",
-              "[' registers : 6', ' ins : 3', ' outs : 3', ' insns size : 94 16-bit code units']"
+              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 63 16-bit code units']"
             ]
           },
           "isDisable()Z": {
@@ -623,16 +611,28 @@
               "[' registers : 1', ' ins : 0', ' outs : 0', ' insns size : 21 16-bit code units']"
             ]
           },
-          "setIconVisible(Ljava/lang/String;Z)V": {
+          "setIconStatusAndVisible(Ljava/lang/String;Ljava/lang/String;Z)V": {
             "stock": [
               "      access        : 0x0009 (PUBLIC STATIC)",
               " catches : (none) ",
-              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 50 16-bit code units']"
+              "[' registers : 6', ' ins : 3', ' outs : 3', ' insns size : 77 16-bit code units']"
             ],
             "enhanced": [
               "      access        : 0x0009 (PUBLIC STATIC)",
               " catches : (none) ",
-              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 63 16-bit code units']"
+              "[' registers : 6', ' ins : 3', ' outs : 3', ' insns size : 94 16-bit code units']"
+            ]
+          },
+          "setIconSpeed(Ljava/lang/String;I)V": {
+            "stock": [
+              "      access        : 0x0009 (PUBLIC STATIC)",
+              " catches : (none) ",
+              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 62 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0009 (PUBLIC STATIC)",
+              " catches : (none) ",
+              "[' registers : 5', ' ins : 2', ' outs : 3', ' insns size : 66 16-bit code units']"
             ]
           }
         }
@@ -642,18 +642,6 @@
       "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
       "changes": {
         "methods": {
-          "updateNnpState(I)V": {
-            "stock": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 74 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 76 16-bit code units']"
-            ]
-          },
           "updatePilotState(I)V": {
             "stock": [
               "      access        : 0x0001 (PUBLIC)",
@@ -664,6 +652,18 @@
               "      access        : 0x0001 (PUBLIC)",
               " catches : (none) ",
               "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 68 16-bit code units']"
+            ]
+          },
+          "updateNnpState(I)V": {
+            "stock": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 74 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 76 16-bit code units']"
             ]
           }
         }
@@ -762,16 +762,16 @@
           "enhanced": "-\nname          : 'sInstance'\ntype          : 'Lcom/hozonauto/adas/view/AdasNnpView;'\naccess        : 0x000a (PRIVATE STATIC)\nInstance fields   -\nname          : 'mBinding'\ntype          : 'Lcom/hozonauto/adas/databinding/NavLaneNnpViewBinding;'\naccess        : 0x0002 (PRIVATE)\nname          : 'mCurNnpStatus'\ntype          : 'I'\naccess        : 0x0002 (PRIVATE)\nname          : 'mCurPilotStatus'\ntype          : 'I'\naccess        : 0x0002 (PRIVATE)\nname          : 'mSelfCalibrationRunnable'\ntype          : 'Lcom/hozonauto/adas/view/AdasNnpView$SelfCalibrationRunnable;'\naccess        : 0x0002 (PRIVATE)\nname          : 'mStateRunnable'\ntype          : 'Lcom/hozonauto/adas/view/AdasNnpView$PilotNnpStateRunnable;'\naccess        : 0x0002 (PRIVATE)"
         },
         "methods": {
-          "initView(Landroid/content/Context;)V": {
+          "nnpSuspendState()V": {
             "stock": [
               "      access        : 0x0002 (PRIVATE)",
               " catches : (none) ",
-              "[' registers : 3', ' ins : 2', ' outs : 3', ' insns size : 17 16-bit code units']"
+              "[' registers : 4', ' ins : 1', ' outs : 3', ' insns size : 50 16-bit code units']"
             ],
             "enhanced": [
               "      access        : 0x0002 (PRIVATE)",
               " catches : (none) ",
-              "[' registers : 3', ' ins : 2', ' outs : 3', ' insns size : 19 16-bit code units']"
+              "[' registers : 5', ' ins : 1', ' outs : 3', ' insns size : 55 16-bit code units']"
             ]
           },
           "ssRefresh()V": {
@@ -794,6 +794,26 @@
               "[' registers : 6', ' ins : 1', ' outs : 3', ' insns size : 99 16-bit code units']"
             ]
           },
+          "initView(Landroid/content/Context;)V": {
+            "stock": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 3', ' ins : 2', ' outs : 3', ' insns size : 17 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 3', ' ins : 2', ' outs : 3', ' insns size : 19 16-bit code units']"
+            ]
+          },
+          "ssModeIcon(II)I": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x000a (PRIVATE STATIC)",
+              " catches : (none) ",
+              "[' registers : 4', ' ins : 2', ' outs : 0', ' insns size : 80 16-bit code units']"
+            ]
+          },
           "setCurrentStatus(II)V": {
             "stock": [
               "      access        : 0x0002 (PRIVATE)",
@@ -806,27 +826,7 @@
               "[' registers : 4', ' ins : 3', ' outs : 0', ' insns size : 16 16-bit code units']"
             ]
           },
-          "ssModeIcon(II)I": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x000a (PRIVATE STATIC)",
-              " catches : (none) ",
-              "[' registers : 4', ' ins : 2', ' outs : 0', ' insns size : 80 16-bit code units']"
-            ]
-          },
           "nnpOnState()V": {
-            "stock": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 4', ' ins : 1', ' outs : 3', ' insns size : 50 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 5', ' ins : 1', ' outs : 3', ' insns size : 55 16-bit code units']"
-            ]
-          },
-          "nnpSuspendState()V": {
             "stock": [
               "      access        : 0x0002 (PRIVATE)",
               " catches : (none) ",
@@ -855,6 +855,25 @@
               "      access        : 0x0001 (PUBLIC)",
               " catches : (none) ",
               "[' registers : 6', ' ins : 2', ' outs : 2', ' insns size : 82 16-bit code units']"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "changes": {
+        "methods": {
+          "attachBaseContext(Landroid/content/Context;)V": {
+            "stock": [
+              "      access        : 0x0004 (PROTECTED)",
+              " catches : 1 0x0006 - 0x0016 Ljava/lang/Exception; -> 0x0017 ",
+              "[' registers : 3', ' ins : 2', ' outs : 2', ' insns size : 28 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0004 (PROTECTED)",
+              " catches : 1 0x0009 - 0x0019 Ljava/lang/Exception; -> 0x001a ",
+              "[' registers : 3', ' ins : 2', ' outs : 2', ' insns size : 31 16-bit code units']"
             ]
           }
         }
@@ -920,6 +939,18 @@
       "class": "Lcom/hozonauto/multiwindow/MainActivity;",
       "changes": {
         "methods": {
+          "checkAndRequestPermission()V": {
+            "stock": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 19', ' ins : 1', ' outs : 16', ' insns size : 101 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 19', ' ins : 1', ' outs : 4', ' insns size : 101 16-bit code units']"
+            ]
+          },
           "initRightFaultView()V": {
             "stock": [
               "      access        : 0x0002 (PRIVATE)",
@@ -942,18 +973,6 @@
               "      access        : 0x0004 (PROTECTED)",
               " catches : 1 0x002c - 0x0037 Ljava/lang/Exception; -> 0x0038 ",
               "[' registers : 8', ' ins : 2', ' outs : 3', ' insns size : 744 16-bit code units']"
-            ]
-          },
-          "checkAndRequestPermission()V": {
-            "stock": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 19', ' ins : 1', ' outs : 16', ' insns size : 101 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 19', ' ins : 1', ' outs : 4', ' insns size : 101 16-bit code units']"
             ]
           }
         }
@@ -998,6 +1017,46 @@
           "enhanced": "-\nname          : 'CREATOR'\ntype          : 'Landroid/os/Parcelable$Creator;'\naccess        : 0x0019 (PUBLIC STATIC FINAL)\nvalue         : null\nname          : 'TAG'\ntype          : 'Ljava/lang/String;'\naccess        : 0x001a (PRIVATE STATIC FINAL)\nvalue         : \"EnvironmentData\"\nname          : 'sAvoidZE'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sBandC0'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sBandC1'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sBandC2'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sBandC3'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sCleanCnt'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sDbgCnt'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sDiN'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sDiX'\ntype          : '[F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sDiY'\ntype          : '[F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sGridHi'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sGridLo'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sHoldCnt'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sLaneC0'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sLastXE'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sLastZE'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sSobHit'\ntype          : 'Z'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sSobXE'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sSobZE'\ntype          : 'F'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sSrFrameCnt'\ntype          : 'I'\naccess        : 0x000a (PRIVATE STATIC)\nname          : 'sUseDecisionInfo'\ntype          : 'Z'\naccess        : 0x000a (PRIVATE STATIC)\nInstance fields   -\nname          : 'brakeLightStatus'\ntype          : '[B'\naccess        : 0x0001 (PUBLIC)\nname          : 'carLightStatus'\ntype          : '[B'\naccess        : 0x0001 (PUBLIC)\nname          : 'heading'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'height'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'id'\ntype          : '[I'\naccess        : 0x0001 (PUBLIC)\nname          : 'isHighlight'\ntype          : '[I'\naccess        : 0x0001 (PUBLIC)\nname          : 'laneColor'\ntype          : '[B'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEndX'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEndY'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEquationC0'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEquationC1'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEquationC2'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneEquationC3'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneID'\ntype          : '[B'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneLineWidth'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneStartX'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneStartY'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneState'\ntype          : '[B'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneType'\ntype          : '[B'\naccess        : 0x0002 (PRIVATE)\nname          : 'laneWidth'\ntype          : '[F'\naccess        : 0x0002 (PRIVATE)\nname          : 'length'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'n_x'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'n_y'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'n_z'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 's_id'\ntype          : '[I'\naccess        : 0x0002 (PRIVATE)\nname          : 's_type'\ntype          : '[B'\naccess        : 0x0002 (PRIVATE)\nname          : 's_x'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 's_y'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 's_z'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'timestamp'\ntype          : 'J'\naccess        : 0x0001 (PUBLIC)\nname          : 'type'\ntype          : '[B'\naccess        : 0x0001 (PUBLIC)\nname          : 'width'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'x'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'y'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)\nname          : 'z'\ntype          : '[F'\naccess        : 0x0001 (PUBLIC)"
         },
         "methods": {
+          "debugSRD()V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 12', ' ins : 1', ' outs : 2', ' insns size : 165 16-bit code units']"
+            ]
+          },
+          "printStaticObjs(ZZ)V": {
+            "stock": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 156 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 162 16-bit code units']"
+            ]
+          },
+          "sSrFrameTick()V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 5', ' ins : 1', ' outs : 1', ' insns size : 24 16-bit code units']"
+            ]
+          },
+          "printSRLineObjs(ZZ)V": {
+            "stock": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 135 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 141 16-bit code units']"
+            ]
+          },
           "v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V": {
             "stock": null,
             "enhanced": [
@@ -1014,6 +1073,22 @@
               "[' registers : 7', ' ins : 1', ' outs : 3', ' insns size : 57 16-bit code units']"
             ]
           },
+          "computeBandC123AndStore(II)V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 11', ' ins : 3', ' outs : 0', ' insns size : 65 16-bit code units']"
+            ]
+          },
+          "sResolveLogPath()Ljava/lang/String;": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x000a (PRIVATE STATIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 0', ' outs : 2', ' insns size : 108 16-bit code units']"
+            ]
+          },
           "interpDiY(F)F": {
             "stock": null,
             "enhanced": [
@@ -1022,28 +1097,20 @@
               "[' registers : 10', ' ins : 1', ' outs : 0', ' insns size : 61 16-bit code units']"
             ]
           },
+          "ssLogGeom()V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x000a (PRIVATE STATIC)",
+              " catches : 1 0x0006 - 0x0078 Ljava/lang/Throwable; -> 0x0079 ",
+              "[' registers : 8', ' ins : 0', ' outs : 2', ' insns size : 123 16-bit code units']"
+            ]
+          },
           "computeBandC0AndStore()V": {
             "stock": null,
             "enhanced": [
               "      access        : 0x0002 (PRIVATE)",
               " catches : (none) ",
               "[' registers : 15', ' ins : 1', ' outs : 3', ' insns size : 87 16-bit code units']"
-            ]
-          },
-          "makeDecisionPts()V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 16', ' ins : 1', ' outs : 2', ' insns size : 701 16-bit code units']"
-            ]
-          },
-          "debugSRD()V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 12', ' ins : 1', ' outs : 2', ' insns size : 165 16-bit code units']"
             ]
           },
           "setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V": {
@@ -1056,6 +1123,34 @@
               "      access        : 0x0001 (PUBLIC)",
               " catches : (none) ",
               "[' registers : 10', ' ins : 2', ' outs : 4', ' insns size : 633 16-bit code units']"
+            ]
+          },
+          "logSRFull()V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 16', ' ins : 1', ' outs : 3', ' insns size : 1406 16-bit code units']"
+            ]
+          },
+          "printLanes(ZZ)V": {
+            "stock": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 287 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 293 16-bit code units']"
+            ]
+          },
+          "makeDecisionPts()V": {
+            "stock": null,
+            "enhanced": [
+              "      access        : 0x0002 (PRIVATE)",
+              " catches : (none) ",
+              "[' registers : 16', ' ins : 1', ' outs : 2', ' insns size : 701 16-bit code units']"
             ]
           },
           "sCleanupSR()V": {
@@ -1077,82 +1172,6 @@
               " catches : (none) ",
               "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 268 16-bit code units']"
             ]
-          },
-          "printStaticObjs(ZZ)V": {
-            "stock": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 156 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 162 16-bit code units']"
-            ]
-          },
-          "printLanes(ZZ)V": {
-            "stock": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 287 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 293 16-bit code units']"
-            ]
-          },
-          "sSrFrameTick()V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 5', ' ins : 1', ' outs : 1', ' insns size : 24 16-bit code units']"
-            ]
-          },
-          "sResolveLogPath()Ljava/lang/String;": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x000a (PRIVATE STATIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 0', ' outs : 2', ' insns size : 108 16-bit code units']"
-            ]
-          },
-          "printSRLineObjs(ZZ)V": {
-            "stock": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 135 16-bit code units']"
-            ],
-            "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 9', ' ins : 3', ' outs : 3', ' insns size : 141 16-bit code units']"
-            ]
-          },
-          "computeBandC123AndStore(II)V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 11', ' ins : 3', ' outs : 0', ' insns size : 65 16-bit code units']"
-            ]
-          },
-          "ssLogGeom()V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x000a (PRIVATE STATIC)",
-              " catches : 1 0x0006 - 0x0078 Ljava/lang/Throwable; -> 0x0079 ",
-              "[' registers : 8', ' ins : 0', ' outs : 2', ' insns size : 123 16-bit code units']"
-            ]
-          },
-          "logSRFull()V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0002 (PRIVATE)",
-              " catches : (none) ",
-              "[' registers : 16', ' ins : 1', ' outs : 3', ' insns size : 1406 16-bit code units']"
-            ]
           }
         }
       }
@@ -1161,16 +1180,12 @@
       "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
       "changes": {
         "methods": {
-          "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V": {
-            "stock": [
-              "      access        : 0x0001 (PUBLIC)",
-              " catches : (none) ",
-              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 104 16-bit code units']"
-            ],
+          "sendNnpStateOverride(Ljava/lang/String;)V": {
+            "stock": null,
             "enhanced": [
-              "      access        : 0x0001 (PUBLIC)",
+              "      access        : 0x0009 (PUBLIC STATIC)",
               " catches : (none) ",
-              "[' registers : 7', ' ins : 2', ' outs : 3', ' insns size : 152 16-bit code units']"
+              "[' registers : 5', ' ins : 1', ' outs : 3', ' insns size : 59 16-bit code units']"
             ]
           },
           "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V": {
@@ -1185,12 +1200,16 @@
               "[' registers : 6', ' ins : 2', ' outs : 3', ' insns size : 174 16-bit code units']"
             ]
           },
-          "sendNnpStateOverride(Ljava/lang/String;)V": {
-            "stock": null,
-            "enhanced": [
-              "      access        : 0x0009 (PUBLIC STATIC)",
+          "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V": {
+            "stock": [
+              "      access        : 0x0001 (PUBLIC)",
               " catches : (none) ",
-              "[' registers : 5', ' ins : 1', ' outs : 3', ' insns size : 59 16-bit code units']"
+              "[' registers : 4', ' ins : 2', ' outs : 3', ' insns size : 104 16-bit code units']"
+            ],
+            "enhanced": [
+              "      access        : 0x0001 (PUBLIC)",
+              " catches : (none) ",
+              "[' registers : 7', ' ins : 2', ' outs : 3', ' insns size : 152 16-bit code units']"
             ]
           }
         }

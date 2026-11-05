@@ -1,9 +1,9 @@
 {
   "inputs": [
     {
-      "path": "out\\多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep",
-      "size": 207045128,
-      "sha256": "cacaa37f6c8e72fcb089d0e0c08067a0d634809f2994187e7a2cceeccbdc542a"
+      "path": "out\\多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep",
+      "size": 207672090,
+      "sha256": "379ab2a973c7040a251ea5ff1c60602feda02da960d0ee30f475b346c441cbfc"
     },
     {
       "path": "input\\original.apk",
@@ -12,8 +12,8 @@
     },
     {
       "path": "out\\signed.apk",
-      "size": 207042497,
-      "sha256": "f66185a9ab42a3771593d2bdaec2e06882c6d530fcb1615a770cfd0e74c4cc61"
+      "size": 207665158,
+      "sha256": "bb1fe176424ea8af47702a49a03214f62acd2310d5b5437a69e9720dbe14b040"
     }
   ],
   "header_authenticated_by_official_parser": true,

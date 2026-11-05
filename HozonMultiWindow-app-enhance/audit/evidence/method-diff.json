@@ -1,6 +1,6 @@
 {
   "stock_class_count": 11095,
-  "enhanced_class_count": 11101,
+  "enhanced_class_count": 11102,
   "added_classes": [
     {
       "class": "Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;",
@@ -25,11 +25,15 @@
     {
       "class": "Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;",
       "dex": "classes2.dex"
+    },
+    {
+      "class": "Lcom/netamade/aep/RuntimeInjector;",
+      "dex": "classes.dex"
     }
   ],
   "removed_classes": [],
-  "changed_existing_class_count": 12,
-  "changed_or_added_method_count_in_existing_classes": 43,
+  "changed_existing_class_count": 13,
+  "changed_or_added_method_count_in_existing_classes": 44,
   "changes": [
     {
       "class": "Lcom/hozonauto/adas/AdasToSysUIDispatcher;",
@@ -174,6 +178,14 @@
       "kind": "changed",
       "stock_code_units": 81,
       "enhanced_code_units": 82
+    },
+    {
+      "class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "method": "attachBaseContext(Landroid/content/Context;)V",
+      "dex": "classes2.dex",
+      "kind": "changed",
+      "stock_code_units": 28,
+      "enhanced_code_units": 31
     },
     {
       "class": "Lcom/hozonauto/multiwindow/MainActivity;",
@@ -459,6 +471,10 @@
       "iconOf(Z)I",
       "attachBtn(Landroid/widget/ImageView;)V",
       "onClick(Landroid/view/View;)V"
+    ],
+    "Lcom/netamade/aep/RuntimeInjector;": [
+      "<init>()V",
+      "initialize(Landroid/content/Context;)V"
     ]
   },
   "normalization": "All 3 DEX; compare symbolic instructions; omit pool indices, absolute addresses and debug positions. Branch offsets/registers/literals remain. Not a runtime verifier."
