@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <size android:height="@dimen/progress_bar_drawable_line_height" />
+            <gradient android:startColor="@color/color_progress_bar_background_disable" android:endColor="@color/color_progress_bar_background_disable" android:useLevel="true" android:angle="180.0" android:type="linear" />
+            <corners android:radius="@dimen/dp_3" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <size android:height="@dimen/progress_bar_drawable_line_height" />
+                <solid android:color="@color/color_progress_bar_background_disable" />
+                <corners android:radius="@dimen/dp_3" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

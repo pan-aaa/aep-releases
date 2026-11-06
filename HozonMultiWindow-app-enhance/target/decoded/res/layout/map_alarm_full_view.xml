@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/alarm_full_bg" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/alarm_full_bg_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/battery_thermal_diffusion_bg_right" android:layout_alignParentRight="true" />
+        <ImageView android:id="@id/alarm_full_bg_iv_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/battery_thermal_diffusion_bg_left" android:layout_alignParentLeft="true" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/alarm_center_big_rl" android:background="@drawable/adas_center_alarm_bg" android:visibility="gone" android:layout_width="@dimen/adas_alarm_full_center_big_width" android:layout_height="wrap_content" android:layout_marginTop="@dimen/adas_alarm_full_center_big_marginTop" android:layout_centerHorizontal="true">
+        <ImageView android:id="@id/alarm_full_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/adas_alarm_full_center_img_marginTon" android:layout_marginBottom="@dimen/public_margin_16" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="@dimen/font_size_10" android:textColor="@color/function_color_error_text_default" android:id="@id/alarm_full_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/alarm_full_iv" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="@dimen/font_size_10" android:textColor="@color/neutral_color_text_primary" android:id="@id/alarm_full_content" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/adas_alarm_full_center_text_marginBottom" android:layout_below="@id/alarm_full_title" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</RelativeLayout>

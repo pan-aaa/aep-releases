@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="ring" android:useLevel="false" android:innerRadius="50.0dip" android:thickness="2.0dip">
+            <solid android:width="2.0dip" android:color="@color/text_color_gray_10" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="ring" android:useLevel="true" android:innerRadius="50.0dip" android:thickness="2.0dip">
+                <solid android:width="2.0dip" android:color="@color/color_success" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

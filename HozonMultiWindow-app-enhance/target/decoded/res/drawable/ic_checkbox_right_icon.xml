@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="@dimen/dp_6" android:width="@dimen/dp_8" android:viewportWidth="8.0" android:viewportHeight="6.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/brand_color_on_brand_primary_lassie" android:pathData="M7.625,0.5557C7.4179,0.3486 7.0821,0.3486 6.875,0.5557L2.7598,4.6709L0.9389,2.8499C0.7241,2.6352 0.3759,2.6352 0.1611,2.8499C-0.0537,3.0647 -0.0537,3.4129 0.1611,3.6277L2.1055,5.5722C2.1597,5.6264 2.2224,5.6669 2.2893,5.6937C2.3122,5.7338 2.3408,5.7715 2.375,5.8057C2.5821,6.0128 2.9179,6.0128 3.125,5.8057L7.625,1.3057C7.8321,1.0986 7.8321,0.7628 7.625,0.5557Z" android:fillType="evenOdd" />
+</vector>

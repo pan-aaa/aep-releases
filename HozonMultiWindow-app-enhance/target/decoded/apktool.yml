@@ -1,0 +1,63 @@
+version: 2.11.1
+apkFileName: original.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 28
+  targetSdkVersion: 30
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 31025
+  versionName: 3.10.25.1411.534eb14.P
+sharedLibrary: false
+sparseResources: false
+compactEntries: false
+doNotCompress:
+- arsc
+- dex
+- png
+- so
+- webp
+- assets/Android
+- assets/car_setting
+- assets/ep32_normal_chundian
+- assets/ep32_normal_festival_1
+- assets/ep32_normal_festival_2
+- assets/ep32_normal_festival_3
+- assets/ep32_normal_festival_base
+- assets/ep32_normal_zengcheng
+- assets/ep36_m01_noeyebrow
+- assets/ep36_m01_noeyebrow_festival_1
+- assets/ep36_m01_noeyebrow_festival_2
+- assets/ep36_m01_noeyebrow_festival_3
+- assets/ep36_normal
+- assets/ep36_normal_festival_1
+- assets/ep36_normal_festival_2
+- assets/ep36_normal_festival_3
+- assets/ep36_normal_noeyebrow
+- assets/ep36_normal_noeyebrow_festival_1
+- assets/ep36_normal_noeyebrow_festival_2
+- assets/ep36_normal_noeyebrow_festival_3
+- assets/ep36_wingspan
+- assets/ep36_wingspan_noeyebrow
+- assets/ep40_drivemode
+- assets/ep40_normal_siqu
+- assets/ep40_normal_zengcheng
+- assets/ep40_wingspan
+- assets/ep41_normal
+- assets/ownvehicle_ep32_chundian
+- assets/ownvehicle_ep32_zengcheng
+- assets/ownvehicle_ep36_m01_noeyebrow
+- assets/ownvehicle_ep36_normal
+- assets/ownvehicle_ep36_normal_noeyebrow
+- assets/ownvehicle_ep36_wingspan
+- assets/ownvehicle_ep36_wingspan_noeyebrow
+- assets/ownvehicle_ep41
+- assets/ownvehicle_siqu
+- assets/ownvehicle_yaoshi
+- assets/ownvehicle_zengcheng

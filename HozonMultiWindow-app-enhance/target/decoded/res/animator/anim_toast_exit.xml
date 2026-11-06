@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set android:shareInterpolator="false"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator android:duration="@integer/view_animation_100" android:fromAlpha="1.0" android:toAlpha="0.0" android:valueType="floatType" android:propertyName="alpha" />
+    <objectAnimator android:duration="@integer/view_animation_100" android:valueFrom="0.0dip" android:valueTo="-99.0dip" android:valueType="floatType" android:propertyName="translationY" />
+</set>

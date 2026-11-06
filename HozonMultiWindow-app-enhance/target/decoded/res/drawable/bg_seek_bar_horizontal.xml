@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:height="@dimen/seek_bar_horizontal_height">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_seek_bar_back" />
+            <corners android:radius="@dimen/seek_bar_horizontal_radius" />
+        </shape>
+    </item>
+    <item android:gravity="center_vertical" android:id="@android:id/progress" android:height="@dimen/seek_bar_horizontal_height">
+        <layer-list>
+            <item>
+                <scale android:drawable="@drawable/bg_slider_progress" android:scaleWidth="98%" />
+            </item>
+        </layer-list>
+    </item>
+</layer-list>

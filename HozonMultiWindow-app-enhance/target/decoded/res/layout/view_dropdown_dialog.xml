@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/fl_dd_dialog" android:layout_width="@dimen/dropdown_width_large" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/fl_dropdown" android:background="@drawable/bg_hud" android:paddingTop="@dimen/dp_20" android:paddingBottom="@dimen/dp_20" android:layout_width="@dimen/dropdown_width_large" android:layout_height="wrap_content" android:minWidth="@dimen/dropdown_width_large">
+        <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center" android:id="@id/ls_dropdown" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <View android:id="@id/v_selected_indicator" android:background="@drawable/bg_item_dropdown_dialog" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/dropdown_item_height" android:layout_marginStart="@dimen/dropdown_item_padding_horizontal" android:layout_marginEnd="@dimen/dropdown_item_padding_horizontal" />
+    </FrameLayout>
+</FrameLayout>

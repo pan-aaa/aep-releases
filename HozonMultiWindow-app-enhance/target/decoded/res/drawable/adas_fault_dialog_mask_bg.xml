@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/adas_fault_dialog_bg_radius" />
+    <solid android:color="@color/adas_fault_dialog_bg_color" />
+    <size android:height="@dimen/adas_fault_dialog_bg_height" android:width="@dimen/adas_fault_dialog_bg_width" />
+</shape>

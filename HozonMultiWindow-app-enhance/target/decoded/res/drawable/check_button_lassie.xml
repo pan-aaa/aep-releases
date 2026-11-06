@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector android:constantSize="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_checked="false" android:id="@id/un_checked" android:drawable="@drawable/bg_check_button_lassie" />
+    <item android:state_enabled="false" android:state_checked="false" android:drawable="@drawable/bg_check_button_lassie" />
+    <item android:state_enabled="true" android:state_checked="true" android:id="@id/checked" android:drawable="@drawable/bg_check_button_lassie" />
+    <item android:state_enabled="false" android:state_checked="true" android:drawable="@drawable/bg_check_button_lassie" />
+    <transition android:toId="@id/checked" android:fromId="@id/un_checked">
+        <animation-list>
+            <item android:duration="0" android:drawable="@drawable/bg_check_button_lassie" />
+            <item android:duration="20" android:drawable="@drawable/bg_check_button_lassie" />
+        </animation-list>
+    </transition>
+    <transition android:drawable="@drawable/bg_check_button_lassie" android:toId="@id/un_checked" android:fromId="@id/checked" />
+</animated-selector>

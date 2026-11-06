@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list android:paddingLeft="@dimen/dp_16" android:paddingTop="@dimen/dp_14" android:paddingRight="@dimen/dp_16" android:paddingBottom="@dimen/dp_14"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/shadow_small_surface" />
+    <item android:gravity="center">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/color_toast_background" />
+            <corners android:radius="@dimen/radius_4" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/tsr_red_light" android:layout_width="22.5dip" android:layout_height="22.5dip" android:layout_marginTop="6.0dip" android:layout_centerHorizontal="true" />
+    <ImageView android:id="@id/tsr_yellow_light" android:layout_width="22.5dip" android:layout_height="22.5dip" android:layout_centerInParent="true" />
+    <ImageView android:id="@id/tsr_green_light" android:layout_width="22.5dip" android:layout_height="22.5dip" android:layout_marginBottom="6.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+</merge>

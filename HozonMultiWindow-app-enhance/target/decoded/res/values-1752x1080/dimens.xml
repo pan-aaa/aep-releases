@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="app_menu_item_distance">@dimen/dp_24</item>
+    <item type="dimen" name="body_huge">@dimen/font_size_10</item>
+    <item type="dimen" name="dialog_margin_bottom">@dimen/dp_38</item>
+    <item type="dimen" name="headline_large">@dimen/font_size_15</item>
+    <item type="dimen" name="seekbar_thumb_offset">@dimen/dp_3</item>
+    <item type="dimen" name="text_size_huge">@dimen/font_size_13</item>
+    <item type="dimen" name="text_size_large">@dimen/font_size_11</item>
+    <item type="dimen" name="text_size_medium">@dimen/font_size_10</item>
+    <item type="dimen" name="text_size_small">@dimen/font_size_8</item>
+    <item type="dimen" name="toast_margin_bottom">@dimen/dp_36</item>
+</resources>

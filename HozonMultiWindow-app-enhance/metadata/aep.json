@@ -2,14 +2,14 @@
   "offlineAepLabel": {
     "application": "多窗口桌面",
     "model": "哪吒 L（EP32）",
-    "productVersion": "V2.0.0"
+    "productVersion": "V1.3.1"
   },
   "schemaVersion": 2,
   "enhancementId": "com.hozonauto.multiwindow",
   "name": "多窗口桌面",
   "package": "com.hozonauto.multiwindow",
   "activationMode": "vin",
-  "description": "V2.0.0（车机系统 05.33.33 固定映射，取代 V1.4.0）\n【运行时】接入应用增强运行包（libaep.so + RuntimeInjector，Application attachBaseContext 最早入口，覆盖主进程）。\n【激活】VIN 模式：按车端 HozonUtils.carVin 身份发放永久激活码，绑定作者公钥与本增强 ID；同范围更新可复用原码。\n【路测控制】桌面右侧新增 4 个路测开关（ADAS 常开/NNP 色带/命名模式/LCC 车道带，位于 SR 卡片第二页故障卡区，需左滑 SR 卡片且车型配置开启故障显示时可见）与广播命令中心（swap/adas_on/adas_off/lcc_on/lcc_off/srlog_on/srlog_off/naming_next，其中换边仅经广播命令触发），开关状态重启保持；既有桌面部件按钮与 ADAS 常开开关联动。\n【SR 导航线（蓝束）】NNP 行车状态或路测开关组合满足时，SR 车前导航线稳定显示（四规则门控 + NNP 状态覆写信号 ADAS_SIGNAL）；变道/避让场景按车道感知末端步长保留/裁剪；未显示原因可从日志区分（没行车 vs 行车但隐藏）。\n【SystemUI ADAS 图标】ADAS 常开时无视地图全屏/连接状态强制显示 ACC/限速/CCC/NNP 等图标链；关闭时全部显式隐藏并上报明确 off 状态。\n【NNP 图标命名】NNP/NCA/NOA/MMP 四套命名三态（active/standby/suspend）循环切换，新增 13 个图标资源。\n【SR 取证落盘】SR 全量感知数据约 1Hz 写入 /sdcard/Download/sr/log/，5MB 分卷、7 天清理，广播总闸控制，与调试日志解绑。\n【统一滚动日志】上车即启用：/sdcard/Download/Mutwindown/ 下固定两份文件轮转、单份上限 10MB，记录开关切换、广播命令、四规则门控判定、SR 落盘卷状态、几何关键参数、命名切换、换边与图标刷新，作为实车验证证据通道。\n【改动声明】除运行时注入库（libaep.so、RuntimeInjector、BaseApplication 入口接线）外，业务改动为 Java 层（smali）与资源层（新增 13 个资源 ID，既有资源值零变化）；未修改 libil2cpp.so 等原厂 native 库（EP32 参考版中的 il2cpp 引擎补丁不复刻）；Manifest 组件与权限零变更（原包已为 extractNativeLibs=false）；ROADTEST 广播沿用动态注册现状无权限保护，量产前需加固评估。",
+  "description": "V1.3.1\n【增强修订】V2.0.3（日志命名与容量规则更新；产品版本按用户确认的车机映射为 V1.3.1）\n【共同目录与保护】F10 与 F1 写入 /storage/emulated/0/Download/zq-log/Mutwindown/。保留 canonical 规范根、子路径检查、通道文件名白名单和各自文件锁；不删除无关通道文件。路径重查不能消除检查与操作之间的替换竞态，不宣称原子防护。\n【F10】每卷上限 10,000,000 字节，最多两份新格式卷。仅创建时按当时实际本地分钟命名 mutwindown-yyyyMMdd-HHmm.log，同分钟冲突使用 -01 等序号；不按分钟自动切卷，恢复可续最新未满且能容纳本条的卷。创建前淘汰最旧受管新格式卷；旧 mutwindown_1.log/mutwindown_2.log 不重命名、不删除、不纳入新轮转，其留存额外占用空间。保留 UTF-8 有界截断、失败累计、1Hz 非递归后备与恢复摘要。\n【F1】每卷上限 10,000,000 字节，最多 5 份（受管容量最多 50,000,000 字节），按 mtime 最长保留 3 天（259,200,000 毫秒）；清理在追加时触发，不是定时到期任务。仅创建时使用实际本地秒 sr_full_log_yyyyMMdd-HHmmss.txt，同秒冲突使用 -01 等序号；既有本通道旧命名卷同计 5 份，创建前淘汰最旧卷，开关、路径保护、锁及 256KiB 单条有界保护不变。\n【业务不变】保留 V2.0.1 的归一化状态权威来源、两处 r3=3 四规则门控、色带、四按钮、开关保存、图标与命名资源、原轨迹算法和线程池。桥接返回不等于 Unity 消费 ACK，consumer/rendered 仍未知，跨线程快照非原子。\n【身份与兼容不变】沿用既有作者、增强 ID、VIN 激活模式、libaep.so 与原 BaseApplication.attachBaseContext 早期入口；同作者同增强 ID 同车原码复用。保持包名、原厂版本/摘要及兼容条件、target ep32-2.0.0，不新增组件或权限，不修改引擎。\n【验证边界】本次仅本地生成、汇编、最终 APK 重提取/运行库/签名和 AEP 生成自检及 structure 检查；不操作设备、不发布、不提交，不运行单元测试。出包不等于 ART、设备或 Unity 验收通过；多进程、磁盘故障、时间回拨、冲突耗尽、生命周期及其他车型未实测，ROADTEST 动态广播无权限保护及同步 I/O 等既有边界不变。",
   "compatibility": {
     "allOf": [
       {

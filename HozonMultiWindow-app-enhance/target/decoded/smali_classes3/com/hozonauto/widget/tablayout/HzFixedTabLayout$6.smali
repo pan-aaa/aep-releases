@@ -1,0 +1,144 @@
+.class Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;
+.super Landroid/animation/AnimatorListenerAdapter;
+.source "HzFixedTabLayout.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->onItemClick(Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;I)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+.field final synthetic val$holder:Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;
+
+
+# direct methods
+.method constructor <init>(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x8010,
+            0x1010
+        }
+        names = {
+            "this$0",
+            "val$holder"
+        }
+    .end annotation
+
+    .line 589
+    iput-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    iput-object p2, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->val$holder:Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;
+
+    invoke-direct {p0}, Landroid/animation/AnimatorListenerAdapter;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onAnimationEnd(Landroid/animation/Animator;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/MethodParameters;
+        accessFlags = {
+            0x0
+        }
+        names = {
+            "animation"
+        }
+    .end annotation
+
+    .line 592
+    invoke-super {p0, p1}, Landroid/animation/AnimatorListenerAdapter;->onAnimationEnd(Landroid/animation/Animator;)V
+
+    .line 593
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1300(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    .line 594
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1300(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {v0}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1400(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager$OnPageChangeListener;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroidx/viewpager/widget/ViewPager;->removeOnPageChangeListener(Landroidx/viewpager/widget/ViewPager$OnPageChangeListener;)V
+
+    .line 595
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1300(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->val$holder:Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;
+
+    iget v0, v0, Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;->mPosition:I
+
+    const/4 v1, 0x0
+
+    invoke-virtual {p1, v0, v1}, Landroidx/viewpager/widget/ViewPager;->setCurrentItem(IZ)V
+
+    .line 596
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1300(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {v0}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$1400(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Landroidx/viewpager/widget/ViewPager$OnPageChangeListener;
+
+    move-result-object v0
+
+    invoke-virtual {p1, v0}, Landroidx/viewpager/widget/ViewPager;->addOnPageChangeListener(Landroidx/viewpager/widget/ViewPager$OnPageChangeListener;)V
+
+    .line 598
+    :cond_0
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$700(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Lcom/hozonauto/widget/tablayout/HzPageChangeListener;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_1
+
+    .line 599
+    iget-object p1, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->this$0:Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;
+
+    invoke-static {p1}, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;->access$700(Lcom/hozonauto/widget/tablayout/HzFixedTabLayout;)Lcom/hozonauto/widget/tablayout/HzPageChangeListener;
+
+    move-result-object p1
+
+    iget-object v0, p0, Lcom/hozonauto/widget/tablayout/HzFixedTabLayout$6;->val$holder:Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;
+
+    iget v1, v0, Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;->mPosition:I
+
+    iget-boolean v0, v0, Lcom/hozonauto/widget/tablayout/HzTabAdapter$HzViewHolder;->isUserClick:Z
+
+    invoke-interface {p1, v1, v0}, Lcom/hozonauto/widget/tablayout/HzPageChangeListener;->onPageSelected(IZ)V
+
+    :cond_1
+    return-void
+.end method

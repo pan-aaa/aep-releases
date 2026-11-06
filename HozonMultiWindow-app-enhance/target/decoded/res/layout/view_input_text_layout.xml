@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="@dimen/input_text_width" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <EditText android:gravity="center_vertical" android:id="@id/et_input" android:background="@null" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" android:paddingStart="@dimen/dp_6" android:paddingEnd="@dimen/dp_6" />
+    <ImageView android:layout_gravity="end|center" android:id="@id/iv_input_visible" android:visibility="gone" android:layout_width="@dimen/right_icon_size" android:layout_height="@dimen/right_icon_size" android:src="@drawable/ic_visible_selector" android:scaleType="center" android:layout_marginEnd="@dimen/dp_21" />
+    <ImageView android:layout_gravity="end|center" android:id="@id/iv_input_clear" android:visibility="gone" android:layout_width="@dimen/right_icon_size" android:layout_height="@dimen/right_icon_size" android:src="@drawable/ic_clean_up" android:scaleType="center" android:layout_marginEnd="@dimen/dp_6" />
+</LinearLayout>

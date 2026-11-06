@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center" android:height="@dimen/progress_bar_default_thumb_width" android:width="@dimen/progress_bar_default_thumb_width">
+        <shape android:shape="oval">
+            <stroke android:width="@dimen/dp_1" android:color="@color/brand_color_brand6" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:left="@dimen/dp_1" android:top="@dimen/dp_1" android:right="@dimen/dp_1" android:bottom="@dimen/dp_1">
+        <shape android:shape="oval">
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+</layer-list>

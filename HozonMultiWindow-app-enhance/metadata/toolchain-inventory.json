@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-06T19:06:31.007+08:00",
+  "configuration": {
+    "schemaVersion": 1,
+    "python": "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "jdk": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot",
+    "sdk": "C:/Users/W/AppData/Local/Android/Sdk",
+    "buildTools": "36.1.0",
+    "androidJar": "C:/Users/W/AppData/Local/Android/Sdk/platforms/android-36.1/android.jar",
+    "toolRoot": ".tools/app-enhance",
+    "apktoolJar": ".tools/apktool/apktool-2.12.1.jar",
+    "apktoolSha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+    "cleanup": "retained"
+  },
+  "observedVersions": {
+    "at": "2026-11-06T18:04:04.207+08:00",
+    "sysExecutable": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "resolvedPython": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "pythonVersion": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+    "versions": {
+      "python": {
+        "command": [
+          "E:/WorkBuddy/resources/vendor/python/python.exe",
+          "-B",
+          "--version"
+        ],
+        "exitCode": 0,
+        "output": "Python 3.13.14\r\n"
+      },
+      "java": {
+        "command": [
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+          "-version"
+        ],
+        "exitCode": 0,
+        "output": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData\nopenjdk version \"17.0.18\" 2026-01-20 LTS\r\nOpenJDK Runtime Environment Microsoft-13106358 (build 17.0.18+8-LTS)\r\nOpenJDK 64-Bit Server VM Microsoft-13106358 (build 17.0.18+8-LTS, mixed mode, sharing)\r\n"
+      },
+      "javac": {
+        "command": [
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+          "-version"
+        ],
+        "exitCode": 0,
+        "output": "javac 17.0.18\r\nPicked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData\n"
+      },
+      "aapt": {
+        "command": [
+          "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+          "version"
+        ],
+        "exitCode": 0,
+        "output": "Android Asset Packaging Tool, v0.2-14042983\r\n"
+      },
+      "apksigner": {
+        "command": [
+          "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+          "version"
+        ],
+        "exitCode": 0,
+        "output": "0.9\r\nPicked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData\n"
+      },
+      "apktool": {
+        "command": [
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+          "-jar",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+          "--version"
+        ],
+        "exitCode": 0,
+        "output": "2.12.1\r\nPicked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261106T180402867\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData\n"
+      },
+      "sdkSourceProperties": "Pkg.UserSrc=false\nPkg.Revision=36.1.0\n#Pkg.Revision=36.1.0 rc1"
+    }
+  },
+  "migrationManifestSha256": "8a6a9c31ea76b1bb118c878a3857e93088dde9489f28e5ab2820cf537e70cc58",
+  "sourceAndLocalFiles": [
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep.py",
+      "destination": ".tools/app-enhance/scripts/aep.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep.py",
+      "sha256": "ea29e002f585cf6ce4fe80b5d850bed56ff5caaae9669d805de10826fe5e19e4",
+      "size": 15997,
+      "localSha256": "f35d880b3dc3fd1acba1e361bf6a48371a8eb2ca148bc335e955224cee6c4dfd",
+      "localSize": 16025,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/scripts/aep.py\n+++ .tools/app-enhance/scripts/aep.py\n@@ -120,7 +120,7 @@\n \n def verify_package(path, work, private_key=None, mode='auto', apksigner=None, aapt=None):\n     work.mkdir(parents=True, exist_ok=True)\n-    with tempfile.TemporaryDirectory(prefix='aep-verify-', dir=work) as temporary:\n+    with tempfile.TemporaryDirectory(prefix='aep-verify-', dir=work, delete=False) as temporary:\n         crypto = Crypto(temporary)\n         parsed = parse_package(path, crypto)\n         full = mode == 'full' or (mode == 'auto' and private_key is not None)\n@@ -174,7 +174,7 @@\n     args.work_dir.mkdir(parents=True, exist_ok=True)\n     created = False\n     try:\n-        with tempfile.TemporaryDirectory(prefix='aep-create-', dir=args.work_dir) as temporary:\n+        with tempfile.TemporaryDirectory(prefix='aep-create-', dir=args.work_dir, delete=False) as temporary:\n             crypto = Crypto(temporary)\n             crypto.public_der(public_path, 'RSA')\n             content_key = secrets.token_bytes(32)\n",
+      "assertionCounts": {
+        "upstream": 0,
+        "local": 0
+      }
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_keys.py",
+      "destination": ".tools/app-enhance/scripts/aep_keys.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_keys.py",
+      "sha256": "0cf935767c52356c324c0fc6107aa1066cfd802e4b9fad7742729a20219dd427",
+      "size": 3084,
+      "localSha256": "0cf935767c52356c324c0fc6107aa1066cfd802e4b9fad7742729a20219dd427",
+      "localSize": 3084,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_license.py",
+      "destination": ".tools/app-enhance/scripts/aep_license.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_license.py",
+      "sha256": "1c3fa1320e78e8ccb7fe1bb7a8cbcab4df390d219f8016372f3d90dc1666100b",
+      "size": 7753,
+      "localSha256": "1c3fa1320e78e8ccb7fe1bb7a8cbcab4df390d219f8016372f3d90dc1666100b",
+      "localSize": 7753,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_protocol.py",
+      "destination": ".tools/app-enhance/scripts/aep_protocol.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_protocol.py",
+      "sha256": "3f9852dbc79ad8cc7516d1a7e6217fd05b817b29225e4f5d134c64530f662652",
+      "size": 15232,
+      "localSha256": "84307ef7b4240d18d1c4e16eb63ec894a5eb538ba185a3970e369a834722a676",
+      "localSize": 15264,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/scripts/aep_protocol.py\n+++ .tools/app-enhance/scripts/aep_protocol.py\n@@ -205,7 +205,7 @@\n         self.directory = Path(directory)\n         self.classes = self.directory / 'classes'\n         self.classes.mkdir()\n-        subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.classes), str(SCRIPT_DIR / 'AepCrypto.java')], check=True)\n+        subprocess.run([os.environ['AEP_JAVAC'], '-encoding', 'UTF-8', '-d', str(self.classes), str(SCRIPT_DIR / 'AepCrypto.java')], check=True)\n         self.index = 0\n \n     def file(self, value):\n@@ -215,7 +215,7 @@\n         return path\n \n     def run(self, operation, *args, secret=None):\n-        result = subprocess.run(['java', '-cp', str(self.classes), 'AepCrypto', operation, *map(str, args)],\n+        result = subprocess.run([os.environ['AEP_JAVA'], '-cp', str(self.classes), 'AepCrypto', operation, *map(str, args)],\n                                 input=secret, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n         if result.returncode:\n             fail('密码学步骤 ' + operation + ' 失败：' + result.stderr.decode('utf-8', errors='replace').strip())\n",
+      "assertionCounts": {
+        "upstream": 0,
+        "local": 0
+      }
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_runtime.py",
+      "destination": ".tools/app-enhance/scripts/aep_runtime.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_runtime.py",
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "size": 12172,
+      "localSha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "localSize": 12172,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/AepCrypto.java",
+      "destination": ".tools/app-enhance/scripts/AepCrypto.java",
+      "upstream": ".tools/app-enhance/upstream/scripts/AepCrypto.java",
+      "sha256": "f82ebaf7848c7e15e8e30435f1b920d2f44f77c9d419bd88367726fb80268a1b",
+      "size": 9794,
+      "localSha256": "f82ebaf7848c7e15e8e30435f1b920d2f44f77c9d419bd88367726fb80268a1b",
+      "localSize": 9794,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/build_aep.py",
+      "destination": ".tools/app-enhance/scripts/build_aep.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/build_aep.py",
+      "sha256": "7e7d9a73d785de4c1cb553207123767b803bac18981f71266879743c62fb0393",
+      "size": 16193,
+      "localSha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687",
+      "localSize": 18418,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/scripts/build_aep.py\n+++ .tools/app-enhance/scripts/build_aep.py\n@@ -81,7 +81,10 @@\n def run_logged(work: Path, label: str, command):\n     log = work / (label + '.log')\n     with log.open('x', encoding='utf-8') as output:\n+        output.write(datetime.now().astimezone().isoformat(timespec='milliseconds') + ' 开始\\n')\n+        output.flush()\n         result = subprocess.run([str(arg) for arg in command], stdout=output, stderr=subprocess.STDOUT)\n+        output.write(datetime.now().astimezone().isoformat(timespec='milliseconds') + f' exitCode={result.returncode}\\n')\n     if result.returncode:\n         raise ValueError(f'{label} 失败，退出码 {result.returncode}；请查看 {log}')\n     print(label + '：完成', flush=True)\n@@ -187,7 +190,29 @@\n                 command += ['--abi', abi]\n             run_logged(work, 'runtime', command)\n             raw = work / 'unsigned.apk'\n-            run_logged(work, 'apktool-build', [java, '-jar', args.apktool_jar, 'b', decoded, '-p', args.work_dir / 'framework', '-o', raw])\n+            apktool_command = [java, '-jar', args.apktool_jar, 'b', decoded, '-p', args.work_dir / 'framework', '-o', raw]\n+            try:\n+                run_logged(work, 'apktool-build', apktool_command)\n+            except ValueError:\n+                text = (work / 'apktool-build.log').read_text(encoding='utf-8', errors='replace')\n+                manifest = decoded / 'AndroidManifest.xml'\n+                original = decoded / 'AndroidManifest.xml.orig'\n+                expected_path = str(manifest)\n+                precise_failure = (os.name == 'nt' and raw.is_file() and original.is_file()\n+                    and 'I: Built apk into: ' + str(raw) in text\n+                    and 'Could not move file: ' + str(original) in text\n+                    and 'java.nio.file.AccessDeniedException: ' + expected_path + '\\n' in text\n+                    and 'at brut.util.OS.mvfile(' in text and 'at brut.apktool.Main.main(' in text\n+                    and sha256(manifest) == sha256(original) == sha256(args.decoded / 'AndroidManifest.xml'))\n+                if not precise_failure:\n+                    raise\n+                with zipfile.ZipFile(raw) as archive:\n+                    if archive.testzip() is not None or not {'classes.dex', 'classes2.dex', 'classes3.dex', 'AndroidManifest.xml'}.issubset(archive.namelist()):\n+                        raise ValueError('收尾失败产生的 unsigned 不完整，禁止重试')\n+                write_json(work / 'apktool-retry.json', {'at': datetime.now().astimezone().isoformat(timespec='milliseconds'),\n+                    'reason': '精确 Manifest 收尾 AccessDenied；具体句柄来源未确认', 'attemptsAllowed': 1,\n+                    'sameDirectory': str(decoded), 'manifestSha256': sha256(manifest), 'firstExitCode': 1})\n+                run_logged(work, 'apktool-build-incremental', apktool_command)\n             stored = work / 'native-stored.apk'\n             store_native_libraries(raw, stored)\n             signed = work / (args.build_id + '.apk')\n@@ -257,8 +282,10 @@\n             print(f'构建未完成，工作副本和日志保留在 {work}', file=sys.stderr)\n             raise\n         finally:\n-            if succeeded:\n-                shutil.rmtree(work)\n+            write_json(work / 'cleanup-retained.json', {\n+                'at': datetime.now().astimezone().isoformat(timespec='milliseconds'),\n+                'cleanup': 'retained', 'buildSucceeded': succeeded,\n+                'reason': '构建与清理分离；默认保留本次工作副本，未执行或重试批量删除'})\n \n \n def main():\n",
+      "assertionCounts": {
+        "upstream": 0,
+        "local": 0
+      }
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/check_apk.py",
+      "destination": ".tools/app-enhance/scripts/check_apk.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/check_apk.py",
+      "sha256": "5bd94a9fecb9a600fe84bc95e825e92d03437a2adaed65a396406c2078d25c63",
+      "size": 12608,
+      "localSha256": "a91d747252336559f6d275fd1a4a9a9f9f3f8c22b1d010df0dff285c1648545f",
+      "localSize": 12665,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/scripts/check_apk.py\n+++ .tools/app-enhance/scripts/check_apk.py\n@@ -223,8 +223,10 @@\n         parser.error('--apk 必须是实际最终签名 APK 文件')\n     for entry in args.entry:\n         parse_entry(entry)\n-    with tempfile.TemporaryDirectory(prefix='aep-final-apk-') as temporary:\n-        report = check(apk, args.entry, args, Path(temporary))\n+    temporary = Path(tempfile.mkdtemp(prefix='aep-final-apk-'))\n+    report = check(apk, args.entry, args, temporary)\n+    report['cleanup'] = 'retained'\n+    report['retainedWork'] = str(temporary)\n     write_report(report, args.result)\n \n \n",
+      "assertionCounts": {
+        "upstream": 0,
+        "local": 0
+      }
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/install_runtime.py",
+      "destination": ".tools/app-enhance/scripts/install_runtime.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/install_runtime.py",
+      "sha256": "c9e8b6d27ceadbfb9db449440136dbac2ddf3bedc9c297a4448d4142311ab475",
+      "size": 2915,
+      "localSha256": "c9e8b6d27ceadbfb9db449440136dbac2ddf3bedc9c297a4448d4142311ab475",
+      "localSize": 2915,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/new_aep_record.py",
+      "destination": ".tools/app-enhance/scripts/new_aep_record.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/new_aep_record.py",
+      "sha256": "68178c984dc8055500df4c04b45d9e9a8ea6687c8ac9c520c091eeb719fb4d11",
+      "size": 2036,
+      "localSha256": "68178c984dc8055500df4c04b45d9e9a8ea6687c8ac9c520c091eeb719fb4d11",
+      "localSize": 2036,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/RuntimeDex.java",
+      "destination": ".tools/app-enhance/scripts/RuntimeDex.java",
+      "upstream": ".tools/app-enhance/upstream/scripts/RuntimeDex.java",
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+      "size": 1503,
+      "localSha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+      "localSize": 1503,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/sign_apk.py",
+      "destination": ".tools/app-enhance/scripts/sign_apk.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/sign_apk.py",
+      "sha256": "1ece438b020c4be875f91b0c636b14f20a2ba166567b68a9dae3ac3b2c36442b",
+      "size": 6752,
+      "localSha256": "2771c3ae8bbc9149e9b6524f46177dedfe48e646f813d00d1bcd3388e418b1f4",
+      "localSize": 6754,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/scripts/sign_apk.py\n+++ .tools/app-enhance/scripts/sign_apk.py\n@@ -114,7 +114,7 @@\n     if not args.alias or not args.password:\n         fail('alias 和 password 不能为空')\n \n-    keytool = shutil.which('keytool')\n+    keytool = os.environ['AEP_KEYTOOL']\n     if not keytool:\n         fail('找不到 keytool')\n     zipalign = find_tool('zipalign', args.zipalign)\n",
+      "assertionCounts": {
+        "upstream": 1,
+        "local": 1
+      }
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/aep-metadata-template.json",
+      "destination": ".tools/app-enhance/assets/aep-metadata-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/aep-metadata-template.json",
+      "sha256": "e16b38b9bde0d9c38ff3171023b327efbd092c7760ab98645fbf60ca56b092e7",
+      "size": 792,
+      "localSha256": "e16b38b9bde0d9c38ff3171023b327efbd092c7760ab98645fbf60ca56b092e7",
+      "localSize": 792,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/author-profile-template.json",
+      "destination": ".tools/app-enhance/assets/author-profile-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/author-profile-template.json",
+      "sha256": "c4c6873ff1c4958ea1c916ec1dcf9ef38ac6afbb24c4314b3f0ef7898922254a",
+      "size": 151,
+      "localSha256": "c4c6873ff1c4958ea1c916ec1dcf9ef38ac6afbb24c4314b3f0ef7898922254a",
+      "localSize": 151,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/entrypoints-template.json",
+      "destination": ".tools/app-enhance/assets/entrypoints-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/entrypoints-template.json",
+      "sha256": "cd36a8a34765358ca7c39ddb69ec8bd0aa96350f7847b3e620bdad2bbbd79c3d",
+      "size": 1326,
+      "localSha256": "cd36a8a34765358ca7c39ddb69ec8bd0aa96350f7847b3e620bdad2bbbd79c3d",
+      "localSize": 1326,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-config.json",
+      "destination": ".tools/app-enhance/assets/platform-config.json",
+      "upstream": ".tools/app-enhance/upstream/assets/platform-config.json",
+      "sha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41",
+      "size": 84,
+      "localSha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41",
+      "localSize": 84,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-public.pem",
+      "destination": ".tools/app-enhance/assets/platform-public.pem",
+      "upstream": ".tools/app-enhance/upstream/assets/platform-public.pem",
+      "sha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+      "size": 625,
+      "localSha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+      "localSize": 625,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/arm64-v8a/libaep.so",
+      "destination": ".tools/app-enhance/assets/runtime/arm64-v8a/libaep.so",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/arm64-v8a/libaep.so",
+      "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+      "size": 7920,
+      "localSha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+      "localSize": 7920,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/manifest.json",
+      "destination": ".tools/app-enhance/assets/runtime/manifest.json",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/manifest.json",
+      "sha256": "58e982151a393ab5285368138e90ee0941ef122d0acba5a51d4073bc1c587aab",
+      "size": 397,
+      "localSha256": "58e982151a393ab5285368138e90ee0941ef122d0acba5a51d4073bc1c587aab",
+      "localSize": 397,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "destination": ".tools/app-enhance/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "sha256": "a93e87c11c593eba5a0fc247e4494b7ebe4a93afd845d31f3cbaddb04749d1e2",
+      "size": 3319,
+      "localSha256": "a93e87c11c593eba5a0fc247e4494b7ebe4a93afd845d31f3cbaddb04749d1e2",
+      "localSize": 3319,
+      "changed": false
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/work-log-template.md",
+      "destination": ".tools/app-enhance/assets/work-log-template.md",
+      "upstream": ".tools/app-enhance/upstream/assets/work-log-template.md",
+      "sha256": "8f0fb4e5c669a6de27d48e15f207c559c2de1dfb9c687aa9f247f2b1de9af5da",
+      "size": 1420,
+      "localSha256": "8f0fb4e5c669a6de27d48e15f207c559c2de1dfb9c687aa9f247f2b1de9af5da",
+      "localSize": 1420,
+      "changed": false
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/apktool-official-2.12.1.jar",
+      "destination": ".tools/apktool/apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "size": 25926183,
+      "localSha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "localSize": 25926183,
+      "changed": false
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/v203-log-20261106-161000424/build_once.py",
+      "destination": "scripts/build_release.py",
+      "upstream": ".tools/app-enhance/upstream/project/build_once.py",
+      "sha256": "09feb2c12eab7028277889f97fc8aa36d73d6b37847db5c3485b65f24de8204d",
+      "size": 6226,
+      "localSha256": "be73c6168acfcea872c4a3e47c377e6f07a63e675895c2b2612b6959cb963bff",
+      "localSize": 10284,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/project/build_once.py\n+++ scripts/build_release.py\n@@ -1,23 +1,39 @@\n+\"\"\"本地唯一完整发行入口；保留原前置检查与全部 build_aep 阶段。\"\"\"\n import os, sys, json, subprocess, hashlib\n from pathlib import Path\n from datetime import datetime\n-ROOT = Path('E:/muwindown/HozonMultiWindow-app-enhance')\n-AUDIT = Path(__file__).resolve().parent\n-assert Path.cwd() == ROOT and AUDIT.parent == ROOT/'.work'\n+ROOT = Path(__file__).resolve().parent.parent\n+assert Path.cwd() == ROOT\n+assert not sys.flags.optimize, '禁止 -O，必须保留断言'\n+config = json.loads((ROOT/'metadata/local-tools.json').read_text(encoding='utf-8'))\n+assert Path(sys.executable).resolve() == Path(config['python']).resolve(), '请使用配置的固定 Python'\n+now = datetime.now().astimezone()\n+AUDIT = ROOT/'.work'/('release-'+now.strftime('%Y%m%dT%H%M%S%f')[:-3])\n+assert AUDIT.parent == ROOT/'.work'\n+AUDIT.mkdir()\n sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()\n-old = json.loads((ROOT/'.work/multiwindow-05.33.33-20261106-113532507-evidence/invocation.json').read_text(encoding='utf-8'))\n-pre = json.loads((ROOT/'.work/multiwindow-05.33.33-20261106-113532507-evidence/preflight.json').read_text(encoding='utf-8'))\n+baseline = json.loads((ROOT/'metadata/build-baseline.json').read_text(encoding='utf-8'))\n+pre = baseline['preflight']\n history = json.loads((ROOT/'out/multiwindow-05.33.33-20261106-141108834.json').read_text(encoding='utf-8'))\n+toolroot = ROOT/config['toolRoot']\n assert (ROOT/'.local/app-enhance-signing.keystore').is_file()\n assert sha(ROOT/'.local/app-enhance-signing.keystore') == pre['keystoreSha256']\n-assert sha(Path('C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-public.pem')) == pre['platformPublicKeySha256']\n-assert sha(Path('C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-config.json')) == pre['platformConfigSha256']\n-assert sha(ROOT/'.local/aep/author-profile.json') == '7074b57c5e236cb8ca81ceab622c9b9878b0f14d1980f9e587f7761d9eb89871'\n+assert sha(toolroot/'assets/platform-public.pem') == pre['platformPublicKeySha256']\n+assert sha(toolroot/'assets/platform-config.json') == pre['platformConfigSha256']\n+profile_bytes = (ROOT/'.local/aep/author-profile.json').read_bytes()\n+profile = json.loads(profile_bytes)\n+assert profile['author']['name'] == pre['authorDisplayName'] == 'Pan'\n+assert profile['author']['id'] == 'muwindown'\n+assert sha(ROOT/'.local/aep/author-profile.json') == pre['authorProfileSha256']\n+legacy_profile = profile_bytes.replace(b'\"name\": \"Pan\"', b'\"name\": \"muwindown\"')\n+assert hashlib.sha256(legacy_profile).hexdigest() == pre['legacyAuthorProfileSha256'] == '7074b57c5e236cb8ca81ceab622c9b9878b0f14d1980f9e587f7761d9eb89871', '仅允许已授权的显示名变化；公钥/id及其他字段必须保持原样'\n+assert sha(ROOT/config['apktoolJar']) == config['apktoolSha256']\n meta = json.loads((ROOT/'metadata/aep.json').read_text(encoding='utf-8'))\n assert meta['compatibility'] == pre['compatibility']\n assert meta['enhancementId'] == pre['enhancementId'] and meta['activationMode'] == 'vin'\n assert meta['offlineAepLabel']['productVersion'] == 'V1.3.1'\n assert meta['description'].splitlines()[0] == 'V1.3.1' and '【增强修订】V2.0.3' in meta['description']\n+assert sha(ROOT/'input/original.apk') == meta['compatibility']['stockApkSha256']\n dep = json.loads((ROOT/'metadata/logging-generation-dependencies.json').read_text(encoding='utf-8'))\n gen = ROOT/'.work/logging-generation-d3_e6za7'\n r = json.loads((gen/'report.json').read_text(encoding='utf-8'))\n@@ -39,36 +55,53 @@\n for i in hosts['files']:\n  for p in (ROOT/'target/decoded'/i['path'],ROOT/'patches/logging-hosts'/i['path']):\n   assert sha(p)==i['sha256']; protected[str(p)]=sha(p)\n-for p in (ROOT/hosts['snapshot']['path'],ROOT/'patches/logging-hosts/manifest.json'):\n+for p in (ROOT/hosts['snapshot']['path'],ROOT/'patches/logging-hosts/manifest.json',ROOT/'input/original.apk',ROOT/'metadata/aep.json'):\n  protected[str(p)]=sha(p)\n assert sha(ROOT/hosts['snapshot']['path'])==hosts['snapshot']['sha256']\n-for name in ('temp','java-home'): (AUDIT/name).mkdir()\n+for name in ('temp','java-home','cache','home'): (AUDIT/name).mkdir()\n env=os.environ.copy()\n for key in ('TMP','TEMP','TMPDIR'): env[key]=str(AUDIT/'temp')\n-env.update({'JAVA_HOME':pre['environment']['JAVA_HOME'],'PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Djava.io.tmpdir='+str(AUDIT/'temp')+' -Duser.home='+str(AUDIT/'java-home')+' -Dfile.encoding=UTF-8 -XX:-UsePerfData'})\n+for key in ('HOME','USERPROFILE','ANDROID_USER_HOME','ANDROID_SDK_HOME'): env[key]=str(AUDIT/'home')\n+for key in ('XDG_CACHE_HOME','LOCALAPPDATA','APPDATA','PYTHONPYCACHEPREFIX'): env[key]=str(AUDIT/'cache')\n+jdk=Path(config['jdk']); sdk=Path(config['sdk']); bt=sdk/'build-tools'/config['buildTools']\n+env.update({'JAVA_HOME':str(jdk),'ANDROID_HOME':str(sdk),'ANDROID_SDK_ROOT':str(sdk),'PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Djava.io.tmpdir='+str(AUDIT/'temp')+' -Duser.home='+str(AUDIT/'java-home')+' -Dfile.encoding=UTF-8 -XX:-UsePerfData','AEP_JAVA':str(jdk/'bin/java.exe'),'AEP_JAVAC':str(jdk/'bin/javac.exe'),'AEP_KEYTOOL':str(jdk/'bin/keytool.exe')})\n+env['PATH']=os.pathsep.join([str(jdk/'bin'),str(bt),str(Path(config['python']).parent),env.get('PATH','')])\n for key in ('_JAVA_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH'): env.pop(key,None)\n-snapshot=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/snapshot_log_methods.py'),'--check'],cwd=ROOT,env=env,capture_output=True)\n+versions={}\n+for label,command in [('python',[config['python'],'-B','--version']),('java',[env['AEP_JAVA'],'-version']),('javac',[env['AEP_JAVAC'],'-version']),('aapt',[str(bt/'aapt.exe'),'version']),('apksigner',[str(bt/'apksigner.bat'),'version']),('apktool',[env['AEP_JAVA'],'-jar',str(ROOT/config['apktoolJar']),'--version'])]:\n+ result=subprocess.run(command,cwd=ROOT,env=env,capture_output=True)\n+ versions[label]={'command':command,'exitCode':result.returncode,'output':(result.stdout+result.stderr).decode('utf-8',errors='replace')}\n+ assert result.returncode==0\n+versions['sdkSourceProperties']=(bt/'source.properties').read_text(encoding='utf-8')\n+(AUDIT/'tool-versions.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'sysExecutable':sys.executable,'resolvedPython':str(Path(sys.executable).resolve()),'pythonVersion':sys.version,'versions':versions},ensure_ascii=False,indent=2),encoding='utf-8')\n+snapshot=subprocess.run([config['python'],'-B',str(ROOT/'scripts/snapshot_log_methods.py'),'--check'],cwd=ROOT,env=env,capture_output=True)\n (AUDIT/'snapshot-check.stdout.txt').write_bytes(snapshot.stdout)\n (AUDIT/'snapshot-check.stderr.txt').write_bytes(snapshot.stderr)\n assert snapshot.returncode==0\n (AUDIT/'integration-result.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'generation':str(gen),'commands':r['commands'],'fiveClasses':checks,'protectedHashes':protected,'sixHostsAndSnapshotUnchanged':True,'snapshotExitCode':snapshot.returncode},ensure_ascii=False,indent=2),encoding='utf-8')\n now=datetime.now().astimezone()\n build_id='multiwindow-05.33.33-'+now.strftime('%Y%m%d-%H%M%S%f')[:-3]\n-command=[sys.executable,'-B']+old['command'][1:]\n-assert Path(command[2])==Path('C:/Users/W/.workbuddy/skills/app-enhance/scripts/build_aep.py')\n-command[command.index('--build-id')+1]=build_id\n-command[command.index('--build-time')+1]=now.strftime('%Y-%m-%d %H:%M:%S')\n+command=[config['python'],'-B',str(toolroot/'scripts/build_aep.py')]+baseline['command'][2:]\n+replacements={'--build-id':build_id,'--build-time':now.strftime('%Y-%m-%d %H:%M:%S'),'--target':history['target'],'--apktool-jar':str(ROOT/config['apktoolJar']),'--java':env['AEP_JAVA'],'--javac':env['AEP_JAVAC'],'--apksigner':str(bt/'apksigner.bat'),'--aapt':str(bt/'aapt.exe'),'--zipalign':str(bt/'zipalign.exe'),'--output-dir':str(ROOT/'out'),'--work-dir':str(ROOT/'.work')}\n assert history['target']=='ep32-2.0.0'\n-command[command.index('--target')+1]=history['target']\n+for flag,value in replacements.items(): command[command.index(flag)+1]=value\n+command += ['--platform-config',str(toolroot/'assets/platform-config.json')]\n before={p.name:{'size':p.stat().st_size,'mtimeNs':p.stat().st_mtime_ns} for p in (ROOT/'out').iterdir() if p.is_file()}\n-inv={'startedAt':now.isoformat(timespec='milliseconds'),'cwd':str(ROOT),'buildId':build_id,'command':command,'environment':{k:env[k] for k in pre['environment']},'outBefore':before,'identityPreflight':'既有公钥/配置/profile/keystore摘要连续；最终签名和作者配对由完整入口验证','protectedHashes':protected}\n+keys=set(pre['environment'])|{'PATH','AEP_JAVA','AEP_JAVAC','AEP_KEYTOOL','TMP','TEMP','TMPDIR','HOME','USERPROFILE','ANDROID_USER_HOME','ANDROID_SDK_HOME','XDG_CACHE_HOME','LOCALAPPDATA','APPDATA','PYTHONDONTWRITEBYTECODE','PYTHONUTF8','PYTHONPYCACHEPREFIX','JAVA_TOOL_OPTIONS'}\n+inv={'startedAt':now.isoformat(timespec='milliseconds'),'cwd':str(ROOT),'buildId':build_id,'command':command,'environment':{k:env[k] for k in keys},'outBefore':before,'identityPreflight':'既有公钥/配置/profile/keystore摘要连续；最终签名和作者配对由完整入口验证','protectedHashes':protected,'cleanup':'retained','sysExecutable':sys.executable,'resolvedPython':str(Path(sys.executable).resolve())}\n with (AUDIT/'invocation.json').open('x',encoding='utf-8') as f: json.dump(inv,f,ensure_ascii=False,indent=2)\n-print('唯一完整入口 '+build_id,flush=True)\n+print(now.isoformat(timespec='milliseconds')+' 唯一完整入口 '+build_id+' 审计 '+str(AUDIT),flush=True)\n with (AUDIT/'build-console.log').open('xb') as output:\n  result=subprocess.run(command,cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT)\n artifacts=[{'path':str(p),'sha256':sha(p),'size':p.stat().st_size} for p in (ROOT/'out').iterdir() if p.is_file() and p.name not in before]\n unchanged=all((ROOT/'out'/n).stat().st_size==i['size'] and (ROOT/'out'/n).stat().st_mtime_ns==i['mtimeNs'] for n,i in before.items())\n-report={'endedAt':datetime.now().astimezone().isoformat(timespec='milliseconds'),'buildId':build_id,'exitCode':result.returncode,'artifacts':artifacts,'historicalOutUnchanged':unchanged,'protectedHostsUnchanged':all(sha(Path(p))==v for p,v in protected.items()),'cleanupRetried':False,'entryRerun':False}\n+report={'endedAt':datetime.now().astimezone().isoformat(timespec='milliseconds'),'buildId':build_id,'exitCode':result.returncode,'artifacts':artifacts,'historicalOutUnchanged':unchanged,'protectedHostsUnchanged':all(sha(Path(p))==v for p,v in protected.items()),'cleanup':'retained','cleanupRetried':False,'entryRerun':False,'runtimeVerified':False}\n (AUDIT/'build-result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')\n print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)\n-sys.exit(result.returncode)\n+if result.returncode: sys.exit(result.returncode)\n+assert unchanged and report['protectedHostsUnchanged']\n+with (AUDIT/'verify-console.log').open('xb') as output:\n+ verified=subprocess.run([config['python'],'-B',str(ROOT/'scripts/verify_release.py'),str(AUDIT)],cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT)\n+(AUDIT/'entry-result.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'buildId':build_id,'buildExitCode':result.returncode,'finalVerificationExitCode':verified.returncode,'exitCode':verified.returncode,'cleanup':'retained','runtimeVerified':False},ensure_ascii=False,indent=2),encoding='utf-8')\n+print(datetime.now().astimezone().isoformat(timespec='milliseconds')+' 最终验证 exitCode='+str(verified.returncode)+' 审计 '+str(AUDIT),flush=True)\n+sys.exit(verified.returncode)\n",
+      "assertionCounts": {
+        "upstream": 23,
+        "local": 32
+      }
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/v203-log-20261106-161000424/verify_final.py",
+      "destination": "scripts/verify_release.py",
+      "upstream": ".tools/app-enhance/upstream/project/verify_final.py",
+      "sha256": "918acacef4251841703336c75a9e8cfe1bec0b5524bc1bf081b1716fdb53ce68",
+      "size": 12010,
+      "localSha256": "4b263264561d70ec4526bb671763582436e3ecb65e332174aafc442292d7df93",
+      "localSize": 12571,
+      "changed": true,
+      "diff": "--- .tools/app-enhance/upstream/project/verify_final.py\n+++ scripts/verify_release.py\n@@ -2,18 +2,22 @@\n from pathlib import Path\n from types import SimpleNamespace\n from datetime import datetime\n-ROOT=Path('E:/muwindown/HozonMultiWindow-app-enhance')\n-AUDIT=Path(__file__).resolve().parent\n-assert Path.cwd()==ROOT\n+ROOT=Path(__file__).resolve().parent.parent\n+AUDIT=Path(sys.argv[1]).resolve()\n+assert Path.cwd()==ROOT and AUDIT.parent==ROOT/'.work'\n+assert not sys.flags.optimize, '禁止 -O，必须保留断言'\n+config=json.loads((ROOT/'metadata/local-tools.json').read_text(encoding='utf-8'))\n+assert Path(sys.executable).resolve()==Path(config['python']).resolve()\n+toolroot=ROOT/config['toolRoot']\n+baseline=json.loads((ROOT/'metadata/build-baseline.json').read_text(encoding='utf-8'))\n sys.dont_write_bytecode=True\n sys.path.insert(0,str(ROOT/'scripts'))\n-sys.path.insert(0,'C:/Users/W/.workbuddy/skills/app-enhance/scripts')\n+sys.path.insert(0,str(toolroot/'scripts'))\n from snapshot_log_methods import parse_methods\n from aep_runtime import DexTools, canonical_smali\n from regenerate_logging import smali, closure, PREFIX, dex_types\n-old=ROOT/'.work/multiwindow-05.33.33-20261106-113532507-evidence/verify_final_dex.py'\n-node=next(n for n in ast.parse(old.read_text(encoding='utf-8')).body if isinstance(n,ast.FunctionDef) and n.name=='normalized')\n-exec(compile(ast.Module(body=[node],type_ignores=[]),str(old),'exec'))\n+node=next(n for n in ast.parse(baseline['normalizedSource']).body if isinstance(n,ast.FunctionDef) and n.name=='normalized')\n+exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'metadata/build-baseline.json'),'exec'))\n inv=json.loads((AUDIT/'invocation.json').read_text(encoding='utf-8'))\n for k,v in inv['environment'].items(): os.environ[k]=v\n record_path=ROOT/'out'/(inv['buildId']+'.json')\n@@ -22,7 +26,7 @@\n sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\n assert sha(apk)==record['sha256'] and apk.stat().st_size==record['filesize']\n w=AUDIT/'final-extracted'; w.mkdir()\n-args=SimpleNamespace(java=Path('C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe'),javac=Path('C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/javac.exe'),apktool_jar=ROOT/'.work/apktool-official-2.12.1.jar')\n+args=SimpleNamespace(java=Path(config['jdk'])/'bin/java.exe',javac=Path(config['jdk'])/'bin/javac.exe',apktool_jar=ROOT/config['apktoolJar'])\n tools=DexTools(args,w)\n classes,dexes,native={},[],[]\n with zipfile.ZipFile(apk) as z:\n@@ -68,7 +72,7 @@\n assert actual==expected and len(actual)==5 and all(classes[c][2]=='classes2.dex' for c in actual)\n collection={c:smali(classes[c][0].read_bytes()) for c in actual}\n abi=smali(classes[PREFIX+'RoadTestReceiver;'][0].read_bytes())\n-with zipfile.ZipFile('C:/Users/W/AppData/Local/Android/Sdk/platforms/android-36.1/android.jar') as z:\n+with zipfile.ZipFile(config['androidJar']) as z:\n  platform={'L'+n[:-6]+';' for n in z.namelist() if n.endswith('.class')}\n cl=closure(collection,abi,platform)\n for k in ('missing_logger_classes','unresolved_local_or_receiver_members','unresolved_external_classes'): assert not cl[k]\n@@ -114,7 +118,7 @@\n removed=set(previous['inputFilesSha256'])-set(record['inputFilesSha256'])\n allowed={str(Path(i['path']).relative_to('target/decoded')) for i in dep['generated_smali']}\n assert not removed and changed<=allowed,(changed,removed)\n-pre=json.loads((ROOT/'.work/multiwindow-05.33.33-20261106-113532507-evidence/preflight.json').read_text(encoding='utf-8'))\n+pre=baseline['preflight']\n meta=json.loads((ROOT/'metadata/aep.json').read_text(encoding='utf-8'))\n assert meta['compatibility']==pre['compatibility']\n assert meta['offlineAepLabel']['productVersion']=='V1.3.1' and meta['description'].splitlines()[0]=='V1.3.1' and '【增强修订】V2.0.3' in meta['description']\n@@ -128,13 +132,21 @@\n aep=ROOT/'out'/record['aep']['file']\n assert sha(aep)==record['aep']['sha256'] and aep.stat().st_size==record['aep']['filesize']\n assert record['aep']['payloadVerified'] and record['aep']['apkSignatureVerified']\n-command=[sys.executable,'-B','C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep.py','verify',str(aep),'--mode','structure','--include-header','--work-dir',str(AUDIT/'temp')]\n+command=[config['python'],'-B',str(toolroot/'scripts/aep.py'),'verify',str(aep),'--mode','structure','--include-header','--work-dir',str(AUDIT/'temp')]\n result=subprocess.run(command,cwd=ROOT,capture_output=True)\n (AUDIT/'aep-structure.stdout.json').write_bytes(result.stdout)\n (AUDIT/'aep-structure.stderr.txt').write_bytes(result.stderr)\n assert result.returncode==0\n structure=json.loads(result.stdout)\n assert structure['headerVerified'] and structure['loaderSchemaVerified']\n+profile_bytes=(ROOT/'.local/aep/author-profile.json').read_bytes()\n+profile=json.loads(profile_bytes)\n+assert sha(ROOT/'.local/aep/author-profile.json')==pre['authorProfileSha256']\n+assert profile['author']['name']==pre['authorDisplayName']=='Pan'\n+assert profile['author']['id']=='muwindown'\n+assert hashlib.sha256(profile_bytes.replace(b'\"name\": \"Pan\"',b'\"name\": \"muwindown\"')).hexdigest()==pre['legacyAuthorProfileSha256']\n+assert structure['metadata']['author']==profile['author']\n+assert record['aep']['authorProfileSha256']==pre['authorProfileSha256']\n assert not structure['payloadVerified'] and not structure['envelopeVerified'] and not structure['apkSignatureVerified']\n assert all((ROOT/'out'/n).stat().st_size==i['size'] and (ROOT/'out'/n).stat().st_mtime_ns==i['mtimeNs'] for n,i in inv['outBefore'].items())\n artifacts=[{'path':str(p),'size':p.stat().st_size,'sha256':sha(p)} for p in (apk,aep,record_path,ROOT/'out'/(inv['buildId']+'.aep.json'))]\n",
+      "assertionCounts": {
+        "upstream": 43,
+        "local": 51
+      }
+    }
+  ],
+  "projectScripts": [
+    {
+      "path": "scripts/build_release.py",
+      "sha256": "be73c6168acfcea872c4a3e47c377e6f07a63e675895c2b2612b6959cb963bff",
+      "size": 10284
+    },
+    {
+      "path": "scripts/migrate_app_enhance_tools.py",
+      "sha256": "6808ecdcbd1d6409f03b9ec93d38581e7fff0a989812b38844ef0bb7a548b93f",
+      "size": 5111
+    },
+    {
+      "path": "scripts/record_toolchain.py",
+      "sha256": "7e36b81ca0a252d14f83b315adb0f63fac83a6f676de021878e11ad7cf973d11",
+      "size": 5054
+    },
+    {
+      "path": "scripts/regenerate_logging.py",
+      "sha256": "54ae18e65616ee57ed8d353ba17d22be0286551440c81762f263595e002eade2",
+      "size": 22724
+    },
+    {
+      "path": "scripts/restore_log_methods.py",
+      "sha256": "51cf542d5f9758fcc823e00523f06e7b3beb8893f27519174e4a024f3158fafc",
+      "size": 10506
+    },
+    {
+      "path": "scripts/smali_overlay.py",
+      "sha256": "faef85bccc2444d801c4d275f1a7bd7c27406938020b9f87910c5d098015ace2",
+      "size": 16340
+    },
+    {
+      "path": "scripts/snapshot_log_methods.py",
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "size": 11184
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "sha256": "4b263264561d70ec4526bb671763582436e3ecb65e332174aafc442292d7df93",
+      "size": 12571
+    }
+  ],
+  "entryResult": {
+    "at": "2026-11-06T19:05:19.793+08:00",
+    "exitCode": 0,
+    "buildId": "multiwindow-05.33.33-20261106-185723972",
+    "commands": [
+      {
+        "label": "check-apk",
+        "command": [
+          "E:/WorkBuddy/resources/vendor/python/python.exe",
+          "-B",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\check_apk.py",
+          "--apk",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk",
+          "--entry",
+          "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+          "--apktool-jar",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+          "--java",
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+          "--javac",
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+          "--apksigner",
+          "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+          "--result",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\pan-release-20261106T185718025\\check-apk.json"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "new-record",
+        "command": [
+          "E:/WorkBuddy/resources/vendor/python/python.exe",
+          "-B",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\new_aep_record.py",
+          "--apk",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk",
+          "--id",
+          "multiwindow-05.33.33-20261106-185723972",
+          "--target",
+          "ep32-2.0.0",
+          "--build-time",
+          "2026-11-06 18:57:23",
+          "--output",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.json"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "aep-create",
+        "command": [
+          "E:/WorkBuddy/resources/vendor/python/python.exe",
+          "-B",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep.py",
+          "create",
+          "--apk",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk",
+          "--record",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.json",
+          "--metadata",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\aep.json",
+          "--activation-mode",
+          "vin",
+          "--output-dir",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out",
+          "--work-dir",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\pan-release-20261106T185718025\\temp",
+          "--result",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.aep.json",
+          "--apksigner",
+          "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+          "--aapt",
+          "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+          "--platform-config",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\assets\\platform-config.json"
+        ],
+        "exitCode": 0
+      },
+      {
+        "label": "aep-structure",
+        "command": [
+          "E:/WorkBuddy/resources/vendor/python/python.exe",
+          "-B",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep.py",
+          "verify",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1857.aep",
+          "--mode",
+          "structure",
+          "--include-header",
+          "--work-dir",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\pan-release-20261106T185718025\\temp"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "changes": {
+    "build_aep.py": "保留完整安装/回编译/签名/最终APK检查/发行记录/AEP生成与独立结构检查；只对完整unsigned及三份同摘要Manifest的精确收尾AccessDenied做同目录一次增量重试，第二次必须exit0；日志毫秒起止；默认cleanup retained，不重试之前删除。",
+    "check_apk.py": "所有最终APK检查保留，完整反提取目录默认保留，不自动批量删除。",
+    "aep_protocol.py": "JCA java/javac使用固定实际路径环境变量，不再依赖PATH解析。",
+    "sign_apk.py": "keytool固定实际路径；原签名与验签保持。",
+    "build_release.py": "由原build_once改造；本地配置、固定Python/JDK/SDK、来源与身份保护、五类生成/闭包/六宿主前置、历史out保护、唯一buildid、隔离cache/temp/user.home、完整构建及最终验证真实退出码。Pan完整profile新摘要及姓名回退后旧完整摘要双校验，只允许此次姓名变化，不移除身份断言。",
+    "verify_release.py": "由原verify_final改造；全部原43处断言保留并增加Pan完整profile/旧姓名回退摘要及最终包头作者校验；三DEX全反提取、五类与闭包、六宿主/业务/常量命名/原SO/证书作者身份/兼容/AEP独立检查；归一化函数迁入公开基线配置。",
+    "aep.py": "仅本地create/verify临时目录增加delete=False，默认保留生成与结构检查现场；不改变加密/签名/载荷自检/结构验证，不修改upstream或外部skill。",
+    "regenerate_logging.py": "工具常量读取metadata/local-tools.json，apktool迁移至.tools/apktool固定2.12.1；固定Python，cache/temp/user.home隔离.work，既有工具SHA门禁保持。本次复用已完成且逐字节一致的d3_e6za7五类生成证据，不重新修改或生成业务。"
+  },
+  "boundaries": {
+    "externalSkillModified": false,
+    "unitTestsRun": false,
+    "deviceOperations": false,
+    "published": false,
+    "committed": false,
+    "cleanup": "retained",
+    "runtimeVerified": false,
+    "manifestHandleRootCause": "具体占用句柄来源未确认；定向一次重试为经授权的构建恢复策略，不声称消除底层根因。"
+  }
+}

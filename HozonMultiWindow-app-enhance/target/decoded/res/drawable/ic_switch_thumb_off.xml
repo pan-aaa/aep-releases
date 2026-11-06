@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/dp_1" android:bottom="@dimen/dp_1" android:start="@dimen/dp_1">
+        <vector android:height="@dimen/dp_10" android:width="@dimen/dp_10" android:viewportWidth="10.0" android:viewportHeight="10.0">
+            <path android:fillColor="@color/switch_thumb_color" android:pathData="M5,5m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+        </vector>
+    </item>
+</layer-list>

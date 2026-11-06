@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/fl_toggle_root" android:background="@drawable/bg_toggle" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="@dimen/toggle_height_default"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/fl_toggle" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <TextView android:id="@id/tv_indicator" android:background="@drawable/bg_toggle_indicator_selector" android:layout_width="wrap_content" android:layout_height="fill_parent" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/ll_toggle" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</FrameLayout>

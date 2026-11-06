@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="abc_action_bar_home_description">Navigate home</string>
+    <string name="abc_action_bar_up_description">Navigate up</string>
+    <string name="abc_action_menu_overflow_description">More options</string>
+    <string name="abc_action_mode_done">Done</string>
+    <string name="abc_activity_chooser_view_see_all">See all</string>
+    <string name="abc_activitychooserview_choose_application">Choose an app</string>
+    <string name="abc_capital_off">OFF</string>
+    <string name="abc_capital_on">ON</string>
+    <string name="abc_menu_alt_shortcut_label">Alt+</string>
+    <string name="abc_menu_ctrl_shortcut_label">Ctrl+</string>
+    <string name="abc_menu_delete_shortcut_label">delete</string>
+    <string name="abc_menu_enter_shortcut_label">enter</string>
+    <string name="abc_menu_function_shortcut_label">Function+</string>
+    <string name="abc_menu_meta_shortcut_label">Meta+</string>
+    <string name="abc_menu_shift_shortcut_label">Shift+</string>
+    <string name="abc_menu_space_shortcut_label">space</string>
+    <string name="abc_menu_sym_shortcut_label">Sym+</string>
+    <string name="abc_prepend_shortcut_label">Menu+</string>
+    <string name="abc_search_hint">Search…</string>
+    <string name="abc_searchview_description_clear">Clear query</string>
+    <string name="abc_searchview_description_query">Search query</string>
+    <string name="abc_searchview_description_search">Search</string>
+    <string name="abc_searchview_description_submit">Submit query</string>
+    <string name="abc_searchview_description_voice">Voice search</string>
+    <string name="abc_shareactionprovider_share_with">Share with</string>
+    <string name="abc_shareactionprovider_share_with_application">Share with %s</string>
+    <string name="abc_toolbar_collapse_description">Collapse</string>
+    <string name="adas_alarm_info119">"自动紧急制动
+已启动"</string>
+    <string name="adas_alarm_info121">开门危险</string>
+    <string name="adas_alarm_info122">LCC 已退出</string>
+    <string name="adas_alarm_info123">请轻转方向盘</string>
+    <string name="adas_alarm_info124">"请关注路况
+随时做好接管准备"</string>
+    <string name="adas_alarm_info126">"即将进入收费站
+是否走ETC车道"</string>
+    <string name="adas_alarm_info126_btn">确定</string>
+    <string name="adas_alarm_info127">"前方车道合并
+将为您自动选择车道"</string>
+    <string name="adas_alarm_info128">即将避让障碍物</string>
+    <string name="adas_alarm_info129">"前方窄道
+将为您切换车道"</string>
+    <string name="adas_alarm_info130">"前方有车辆逆行
+请注意安全"</string>
+    <string name="adas_alarm_info131">"即将错过匝道
+请立即接管车辆"</string>
+    <string name="adas_alarm_info132">"车速不满足
+无法开启LCC"</string>
+    <string name="adas_alarm_info133">"制动踏板已踩下
+无法开启LCC"</string>
+    <string name="adas_alarm_info134">"无车道线
+无法开启LCC"</string>
+    <string name="adas_alarm_info135">"安全带未系
+无法开启LCC"</string>
+    <string name="adas_alarm_info136">"车门未关
+无法开启LCC"</string>
+    <string name="adas_alarm_info137">"后备箱未关
+无法开启LCC"</string>
+    <string name="adas_alarm_info138">"车速不满足
+无法开启ACC"</string>
+    <string name="adas_alarm_info139">"制动踏板已踩下
+无法开启ACC"</string>
+    <string name="adas_alarm_info140">"安全带未系
+无法开启ACC"</string>
+    <string name="adas_alarm_info141">"车门未关
+无法开启ACC"</string>
+    <string name="adas_alarm_info142">"后备箱未关
+无法开启ACC"</string>
+    <string name="adas_alarm_info150">变道已完成</string>
+    <string name="adas_alarm_info151">请立即接管车辆</string>
+    <string name="adas_alarm_info152">"巡航辅助开关未打开
+无法开启ACC"</string>
+    <string name="adas_alarm_info153">"巡航辅助开关未打开
+无法开启LCC"</string>
+    <string name="adas_alarm_info157">请注意安全</string>
+    <string name="adas_alarm_info159">"前舱盖未关
+无法开启ACC"</string>
+    <string name="adas_alarm_info160">"前舱盖未关
+无法开启LCC"</string>
+    <string name="adas_alarm_info161">高精地图受限</string>
+    <string name="adas_alarm_info162">即将汇入主路</string>
+    <string name="adas_alarm_info163">成功汇入主路</string>
+    <string name="adas_alarm_info164">成功进入匝道</string>
+    <string name="adas_alarm_info165">请手动变道</string>
+    <string name="adas_alarm_info166">已错过匝道</string>
+    <string name="adas_alarm_info167_text">请立即接管车辆</string>
+    <string name="adas_alarm_info167_title">正在靠边停车</string>
+    <string name="adas_alarm_info168_text">请立即接管车辆</string>
+    <string name="adas_alarm_info168_title">车辆已停稳</string>
+    <string name="adas_alarm_info169_text">请立即接管车辆</string>
+    <string name="adas_alarm_info169_title">正在停车</string>
+    <string name="adas_alarm_info170_text">"当前场景不满足，场景车道线数量过少
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info170_title">摄像头标定失败</string>
+    <string name="adas_alarm_info171_text">"当前场景不满足，场景直道太短
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info171_title">摄像头标定失败</string>
+    <string name="adas_alarm_info172_text">"当前场景不满足，场景动态物体过多
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info172_title">摄像头标定失败</string>
+    <string name="adas_alarm_info173_text">"当前场景不满足，场景特征过少
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info173_title">摄像头标定失败</string>
+    <string name="adas_alarm_info174_text">"当前场景不满足，场景道路不平坦
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info174_title">摄像头标定失败</string>
+    <string name="adas_alarm_info175_text">"当前场景不满足，驾驶车速过高
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info175_title">摄像头标定失败</string>
+    <string name="adas_alarm_info176_text">"当前场景不满足，驾驶车速过低
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info176_title">摄像头标定失败</string>
+    <string name="adas_alarm_info177_text">"当前场景不满足，驾驶过程频繁换向
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info177_title">摄像头标定失败</string>
+    <string name="adas_alarm_info178_text">"当前场景不满足，车道线和场景特征均不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info178_title">摄像头标定失败</string>
+    <string name="adas_alarm_info179_text">"当前场景不满足，车道线和驾驶员操作均不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info179_title">摄像头标定失败</string>
+    <string name="adas_alarm_info180_text">"当前场景不满足，场景特征和驾驶员操作不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info180_title">摄像头标定失败</string>
+    <string name="adas_alarm_info181_text">"当前场景不满足，车道线、驾驶员操作和驾驶员操作都不满足要求
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="adas_alarm_info181_title">摄像头标定失败</string>
+    <string name="adas_alarm_info182_text">"哪吒领航辅助功能开启失败
+建议您联系售后服务中心，进行专业的售后标定"</string>
+    <string name="adas_alarm_info182_title">摄像头标定失败</string>
+    <string name="adas_alarm_info183">"请驾驶车辆
+以进行摄像头标定"</string>
+    <string name="adas_alarm_info184">"摄像头标定已完成
+请锁车3分钟后再次上电"</string>
+    <string name="adas_alarm_info185">待摄像头降温后再使用ACC</string>
+    <string name="adas_alarm_info186">待摄像头降温后再使用LCC</string>
+    <string name="adas_alarm_info187">即将进入匝道</string>
+    <string name="adas_alarm_info194">"后向碰撞预警激活
+正在双闪提示后车"</string>
+    <string name="adas_alarm_info195">"车速不满足
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info196">"制动踏板已踩下
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info197">"安全带未系
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info198">"车门未关
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info199">"后备箱未关
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info20">"即将向左变道
+开启左转向灯激活"</string>
+    <string name="adas_alarm_info200">无法开启辅助驾驶</string>
+    <string name="adas_alarm_info201">请打开辅助驾驶开关后再试试吧</string>
+    <string name="adas_alarm_info202">"前舱盖未关
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info203">"恶劣天气
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info204">"ESC开关未开启
+无法开启辅助驾驶"</string>
+    <string name="adas_alarm_info205">"请等摄像头降温后
+使用辅助驾驶"</string>
+    <string name="adas_alarm_info206">您已主动控制方向</string>
+    <string name="adas_alarm_info207">请控制方向</string>
+    <string name="adas_alarm_info208">"变道危险
+请等一等"</string>
+    <string name="adas_alarm_info20_btn">取消</string>
+    <string name="adas_alarm_info21">"更新巡航速度至限速?
+下拨怀挡以确认"</string>
+    <string name="adas_alarm_info21_btn">确定</string>
+    <string name="adas_alarm_info22">注意左侧来车</string>
+    <string name="adas_alarm_info23">注意右侧来车</string>
+    <string name="adas_alarm_info24">请轻踩加速踏板起步</string>
+    <string name="adas_alarm_info25">正在向左变道</string>
+    <string name="adas_alarm_info26">变道已取消</string>
+    <string name="adas_alarm_info27">即将向左变道</string>
+    <string name="adas_alarm_info28">即将向右变道</string>
+    <string name="adas_alarm_info29">正在向右变道</string>
+    <string name="adas_alarm_info30">NNP 可开启</string>
+    <string name="adas_alarm_info31">"即将向右变道
+开启右转向灯激活"</string>
+    <string name="adas_alarm_info31_btn">取消</string>
+    <string name="adas_alarm_info32">"前方红绿灯
+请注意路况"</string>
+    <string name="adas_alarm_info33_text">请立即接管车辆</string>
+    <string name="adas_alarm_info33_title">辅助驾驶已退出</string>
+    <string name="adas_alarm_info34_text">请立即接管车辆</string>
+    <string name="adas_alarm_info34_title">辅助驾驶即将退出</string>
+    <string name="adas_alarm_info35">请轻转方向盘</string>
+    <string name="adas_alarm_info36">智慧躲避</string>
+    <string name="adas_alarm_info37">NNP 已退出</string>
+    <string name="adas_alarm_info38">"前方人行道
+请注意路况"</string>
+    <string name="adas_alarm_info39">"两侧有大车
+正在加速避让"</string>
+    <string name="adas_alarm_info40">NNP 已暂停</string>
+    <string name="adas_alarm_info41">NNP 已恢复</string>
+    <string name="adas_alarm_info42_text">请立即接管车辆</string>
+    <string name="adas_alarm_info42_title">系统受限，NNP已退出</string>
+    <string name="adas_alarm_info43_text">请立即接管车辆</string>
+    <string name="adas_alarm_info43_title">NNP已退出</string>
+    <string name="adas_alarm_info44">NNP将在500米后退出</string>
+    <string name="adas_alarm_info45">NNP将在200米后退出</string>
+    <string name="adas_alarm_info46_text">请立即接管车辆</string>
+    <string name="adas_alarm_info46_title">NNP即将退出</string>
+    <string name="adas_alarm_info47">LCC 已暂停</string>
+    <string name="adas_alarm_info48">LCC 已恢复</string>
+    <string name="adas_alarm_info49">您已主动提速</string>
+    <string name="adas_alarm_info4_text">请立即接管车辆</string>
+    <string name="adas_alarm_info4_title">NNP已退出</string>
+    <string name="adas_alarm_info5">ACC 已退出</string>
+    <string name="adas_alarm_info50">无法开启 NNP</string>
+    <string name="adas_alarm_info51">无法开启LCC</string>
+    <string name="adas_alarm_info52">ACC不可开启</string>
+    <string name="adas_alarm_info53">ACC不可开启</string>
+    <string name="adas_alarm_info54">无法开启LCC</string>
+    <string name="adas_alarm_info55">LCC 已开启</string>
+    <string name="adas_alarm_info56">NNP 已开启</string>
+    <string name="adas_alarm_info57">ACC 已开启</string>
+    <string name="adas_alarm_info58">"NNP已退出
+降级为LCC"</string>
+    <string name="adas_alarm_info59">"500米后将退出NNP
+降级为LCC"</string>
+    <string name="adas_alarm_info6">有障碍，无法起步</string>
+    <string name="adas_apa_entry">"点击进入
+代客泊车"</string>
+    <string name="adas_block_hot_limit">传感器遮挡及前视摄像头过热</string>
+    <string name="adas_calibration_again">再次标定</string>
+    <string name="adas_calibration_contract_sales_center">"哪吒领航辅助功能开启失败
+建议您联系售后服务中心，进行专业的售后标定"</string>
+    <string name="adas_calibration_failure">摄像头标定失败</string>
+    <string name="adas_calibration_know">知道了 (%ss)</string>
+    <string name="adas_calibration_ok">知道了</string>
+    <string name="adas_calibration_retry_later">稍后重试</string>
+    <string name="adas_cruise_speed_text">巡航车速</string>
+    <string name="adas_fault_block_fault_hot_limit">系统受限及前视摄像头过热</string>
+    <string name="adas_fault_btn_negative">取消</string>
+    <string name="adas_fault_btn_positive">查看详情</string>
+    <string name="adas_fault_disable">以下功能暂不可用：</string>
+    <string name="adas_fault_front_hot">前视摄像头过热</string>
+    <string name="adas_fault_know">我知道了</string>
+    <string name="adas_fault_lately_remind">稍后提醒 (%ss)</string>
+    <string name="adas_fault_notify_title">智能驾驶系统受限，请及时处理</string>
+    <string name="adas_fault_one_level_content">请查看详情并及时处理</string>
+    <string name="adas_fault_one_level_title">智能驾驶系统受限</string>
+    <string name="adas_fault_polit_useless">辅助驾驶暂不可用</string>
+    <string name="adas_fault_sensor_block_fault_ul_limit">系统受限及超声波传感器受限</string>
+    <string name="adas_fault_sensor_block_ul_limit">传感器遮挡及超声波传感器受限</string>
+    <string name="adas_fault_sensor_fault_ul_limit">系统受限及超声波传感器受限</string>
+    <string name="adas_fault_sys_normal">智能驾驶系统已恢复</string>
+    <string name="adas_fault_two_level_contact">请联系服务站</string>
+    <string name="adas_fault_two_level_handle">请查看处理</string>
+    <string name="adas_fault_two_level_sensor_title">传感器遮挡</string>
+    <string name="adas_fault_two_level_sys_title">系统受限</string>
+    <string name="adas_fault_ul_sensor_limit">超声波传感器受限</string>
+    <string name="adas_hot_sub_tip">请耐心等待降温</string>
+    <string name="adas_nnp_btn_cancell">取消</string>
+    <string name="adas_nnp_btn_sure">确定</string>
+    <string name="adas_txt_acc">ACC</string>
+    <string name="adas_txt_max">MAX</string>
+    <string name="adas_wave_block_hot_limit">传感器遮挡、超声波传感器受限及前视摄像头过热</string>
+    <string name="adas_wave_fault_block_hot_limit">系统受限、超声波传感器受限及前视摄像头过热</string>
+    <string name="adas_wave_fault_hot_limit">系统受限、超声波传感器受限及前视摄像头过热</string>
+    <string name="adas_wave_hot_limit">超声波传感器受限及前视摄像头过热</string>
+    <string name="alarm_info1">"轮胎正快速漏气
+请注意！"</string>
+    <string name="alarm_info10">制动系统故障</string>
+    <string name="alarm_info100">方向盘转角未初始化</string>
+    <string name="alarm_info101">换挡器故障请检查</string>
+    <string name="alarm_info102">陡坡缓降系统故障</string>
+    <string name="alarm_info103">胎压传感器电量低</string>
+    <string name="alarm_info104">发动机需要保养</string>
+    <string name="alarm_info105">防盗认证失败</string>
+    <string name="alarm_info106">远光灯辅助系统故障</string>
+    <string name="alarm_info107">后雾灯故障</string>
+    <string name="alarm_info108">右转向灯故障</string>
+    <string name="alarm_info109">左转向灯故障</string>
+    <string name="alarm_info11">请添加制动液</string>
+    <string name="alarm_info110">位置灯故障</string>
+    <string name="alarm_info111">日行灯故障</string>
+    <string name="alarm_info112">牵引模式已开启</string>
+    <string name="alarm_info113">"无钥匙启动
+系统故障！"</string>
+    <string name="alarm_info12">防抱死系统故障</string>
+    <string name="alarm_info13">车身稳定系统故障</string>
+    <string name="alarm_info14">"电动助力转向
+系统故障"</string>
+    <string name="alarm_info143">"车辆连续过度放电
+建议及时补电"</string>
+    <string name="alarm_info144">"车辆严重过度放电
+建议慢充补电"</string>
+    <string name="alarm_info145">"电池电芯压差较大
+建议到服务中心检测"</string>
+    <string name="alarm_info146">"智能钥匙电量低
+请到无线面板充电"</string>
+    <string name="alarm_info147">陡坡缓降已激活</string>
+    <string name="alarm_info148">"能量回收制动力
+暂时减弱"</string>
+    <string name="alarm_info149">单次连续驾驶时间过长</string>
+    <string name="alarm_info15">电机系统故障</string>
+    <string name="alarm_info154">"条件不满足
+无法开启定速巡航"</string>
+    <string name="alarm_info155">定速巡航已激活</string>
+    <string name="alarm_info156">定速巡航系统故障</string>
+    <string name="alarm_info158">蓄电池传感器故障</string>
+    <string name="alarm_info16">"请维修
+电子驻车系统"</string>
+    <string name="alarm_info17">请勿疲劳驾驶</string>
+    <string name="alarm_info18">请勿分心驾驶</string>
+    <string name="alarm_info19">电池热管理故障</string>
+    <string name="alarm_info2">"快充插座存在漏电风险
+请检修!"</string>
+    <string name="alarm_info3">你已超过设定的限速！</string>
+    <string name="alarm_info60">"请松开加速踏板
+以换入R挡"</string>
+    <string name="alarm_info61">"请踩刹车
+以换入D档"</string>
+    <string name="alarm_info62">"请踩刹车
+以换入R档"</string>
+    <string name="alarm_info63">"请踩刹车
+以换入P档"</string>
+    <string name="alarm_info64">"请踩刹车
+以换出P档"</string>
+    <string name="alarm_info65">"请降速
+以换入D档"</string>
+    <string name="alarm_info66">"请降速
+以换入R档"</string>
+    <string name="alarm_info67">"请降速
+以换入P档"</string>
+    <string name="alarm_info68">"请松开加速踏板
+以换入D挡"</string>
+    <string name="alarm_info69">车辆系统故障</string>
+    <string name="alarm_info7">请系好安全带</string>
+    <string name="alarm_info70">动力电池系统故障</string>
+    <string name="alarm_info71">轮胎压力过高</string>
+    <string name="alarm_info72">轮胎温度过高</string>
+    <string name="alarm_info73">轮胎压力过低</string>
+    <string name="alarm_info74">胎压传感器故障</string>
+    <string name="alarm_info76">发动机水温过高</string>
+    <string name="alarm_info77">安全气囊故障</string>
+    <string name="alarm_info78">"Ready已丢失
+请检查故障"</string>
+    <string name="alarm_info8">绝缘故障</string>
+    <string name="alarm_info81">"请停车检查
+电动助力转向"</string>
+    <string name="alarm_info82">"请踩刹车
+以释放电子驻车"</string>
+    <string name="alarm_info83">电子驻车已拉紧</string>
+    <string name="alarm_info84">电子驻车已释放</string>
+    <string name="alarm_info85">"自动驻车功能故障
+请踩刹车退出"</string>
+    <string name="alarm_info86">"请踩刹车
+释放自动驻车"</string>
+    <string name="alarm_info88">"等待加油时间过长
+即将退出加油"</string>
+    <string name="alarm_info9">儿童座椅状态异常</string>
+    <string name="alarm_info92">动力电池需要维护</string>
+    <string name="alarm_info93">动力电池电量低</string>
+    <string name="alarm_info94">动力电池温度低</string>
+    <string name="alarm_info96">机油压力过低</string>
+    <string name="alarm_info97">燃油不足请及时加油</string>
+    <string name="alarm_info98">车身稳定系统已关闭</string>
+    <string name="alarm_info99">"功率限制
+进入跛行模式"</string>
+    <string name="am">上午</string>
+    <string name="app_name">MultiWindow</string>
+    <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="back">Go back</string>
+    <string name="back_seat">后</string>
+    <string name="bottom_sheet_behavior">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bottomsheet_action_expand_halfway">Expand halfway</string>
+    <string name="cancel">取消</string>
+    <string name="car_abnormal">车辆发生碰撞，不允许调节座椅</string>
+    <string name="card_acc_distance_title">跟车时距</string>
+    <string name="card_acc_level">%d档</string>
+    <string name="character_counter_content_description">Characters entered %1$d of %2$d</string>
+    <string name="character_counter_overflowed_content_description">Character limit exceeded %1$d of %2$d</string>
+    <string name="character_counter_pattern">%1$d/%2$d</string>
+    <string name="chip_text">Chip text</string>
+    <string name="clear_text_end_icon_content_description">Clear text</string>
+    <string name="close">关闭</string>
+    <string name="common_google_play_services_unknown_issue">%1$s is having trouble with Google Play services. Please try again.</string>
+    <string name="communication_loss">通信丢失</string>
+    <string name="confirm">确定</string>
+    <string name="container_btn_count_down">(%ds)</string>
+    <string name="count_down_send_again">重新发送(%ds)</string>
+    <string name="date_picker_decrement_day_button">Decrease day</string>
+    <string name="date_picker_decrement_month_button">Decrease month</string>
+    <string name="date_picker_decrement_year_button">Decrease year</string>
+    <string name="date_picker_increment_day_button">Increase day</string>
+    <string name="date_picker_increment_month_button">Increase month</string>
+    <string name="date_picker_increment_year_button">Increase year</string>
+    <string name="date_picker_next_month_button">Next month</string>
+    <string name="date_picker_prev_month_button">Previous month</string>
+    <string name="day">日</string>
+    <string name="dock_card_app_name">module_dock_card</string>
+    <string name="dock_card_eco_not_sync_alert">节能模式下无法取消温区同步</string>
+    <string name="dock_card_media_aiquting_no_found">未在播放</string>
+    <string name="dock_card_media_aiquting_no_title">爱趣听</string>
+    <string name="dock_card_media_bt_connecting">蓝牙音乐连接中...</string>
+    <string name="dock_card_media_bt_disconnect">蓝牙音乐未连接</string>
+    <string name="dock_card_media_bt_title">蓝牙音乐</string>
+    <string name="dock_card_media_bt_warn">蓝牙无内容</string>
+    <string name="dock_card_media_ds_close">关闭媒体切换</string>
+    <string name="dock_card_media_ds_open">打开媒体切换</string>
+    <string name="dock_card_media_radio_no_found">暂无电台</string>
+    <string name="dock_card_media_radio_no_title">无电台</string>
+    <string name="dock_card_media_radio_note">“我要听电台”</string>
+    <string name="dock_card_media_usb_disconnect">请接入U盘</string>
+    <string name="dock_card_media_usb_note">“我要听音乐”</string>
+    <string name="dock_card_media_usb_note_no">U盘无内容</string>
+    <string name="dock_card_media_usb_title">U盘音乐</string>
+    <string name="dock_card_not_activate_alert">请先绑车激活</string>
+    <string name="dock_card_phone_bluebooth">点击连接蓝牙</string>
+    <string name="dock_card_phone_memer">通讯录</string>
+    <string name="dock_card_phone_phone">拨打电话</string>
+    <string name="dock_card_start_app_error">未安装应用</string>
+    <string name="dock_widget_compass_txt_east">东</string>
+    <string name="dock_widget_compass_txt_north">北</string>
+    <string name="dock_widget_compass_txt_south">南</string>
+    <string name="dock_widget_compass_txt_west">西</string>
+    <string name="door_lock">车控卡片_车门锁</string>
+    <string name="driving_comfort">舒适</string>
+    <string name="driving_dantaban">单踏板</string>
+    <string name="driving_eco">节能</string>
+    <string name="driving_sport">运动</string>
+    <string name="elev_cannot_reach">当前电量无法到达</string>
+    <string name="elev_remain">电量剩</string>
+    <string name="enter">进入</string>
+    <string name="ep32_adas_alarm_info10001">"自动紧急制动
+已启动"</string>
+    <string name="ep32_adas_alarm_info10002">"自动紧急制动
+已启动"</string>
+    <string name="ep32_adas_alarm_info10009">开门危险</string>
+    <string name="ep32_adas_alarm_info10014">NNP 已退出</string>
+    <string name="ep32_adas_alarm_info10014_text">请立即接管车辆</string>
+    <string name="ep32_adas_alarm_info10014_title">NNP已退出</string>
+    <string name="ep32_adas_alarm_info10015">LCC 已退出</string>
+    <string name="ep32_adas_alarm_info10016">ACC 已退出</string>
+    <string name="ep32_adas_alarm_info10018">有障碍，无法起步</string>
+    <string name="ep32_adas_alarm_info10020">"即将向左变道
+开启左转向灯激活"</string>
+    <string name="ep32_adas_alarm_info10020_btn">取消</string>
+    <string name="ep32_adas_alarm_info10021">"即将向右变道
+开启右转向灯激活"</string>
+    <string name="ep32_adas_alarm_info10021_btn">取消</string>
+    <string name="ep32_adas_alarm_info10022">"更新巡航速度至限速
+下拨怀挡以确认"</string>
+    <string name="ep32_adas_alarm_info10022_btn">5s</string>
+    <string name="ep32_adas_alarm_info10023">"更新巡航速度至限速
+下拨怀挡以确认"</string>
+    <string name="ep32_adas_alarm_info10023_btn">5s</string>
+    <string name="ep32_adas_alarm_info10024">"即将进入收费站是否走ETC车道
+请点击确认"</string>
+    <string name="ep32_adas_alarm_info10024_btn">确定</string>
+    <string name="ep32_adas_alarm_info10025">请轻踩加速踏板起步</string>
+    <string name="ep32_adas_alarm_info10026">注意左侧来车</string>
+    <string name="ep32_adas_alarm_info10027">注意右侧来车</string>
+    <string name="ep32_adas_alarm_info10028">正在向左变道</string>
+    <string name="ep32_adas_alarm_info10029">变道已取消</string>
+    <string name="ep32_adas_alarm_info10030">即将向左变道</string>
+    <string name="ep32_adas_alarm_info10031">即将向右变道</string>
+    <string name="ep32_adas_alarm_info10032">正在向右变道</string>
+    <string name="ep32_adas_alarm_info10033">NNP 可开启</string>
+    <string name="ep32_adas_alarm_info10034">"前方红绿灯
+请注意路况"</string>
+    <string name="ep32_adas_alarm_info10036_text">请立即接管车辆</string>
+    <string name="ep32_adas_alarm_info10036_title">辅助驾驶已退出</string>
+    <string name="ep32_adas_alarm_info10038">请轻转方向盘</string>
+    <string name="ep32_adas_alarm_info10039">请轻转方向盘</string>
+    <string name="ep32_adas_alarm_info10040">请保持关注路况</string>
+    <string name="ep32_adas_alarm_info10047">大车避让中</string>
+    <string name="ep32_adas_alarm_info10050">"前方人行道
+请注意路况"</string>
+    <string name="ep32_adas_alarm_info10051">"两侧有大车
+正在加速避让"</string>
+    <string name="ep32_adas_alarm_info10052">"前方车道合并
+将为您自动选择车道"</string>
+    <string name="ep32_adas_alarm_info10053_text">请接管车辆</string>
+    <string name="ep32_adas_alarm_info10053_title">前方发现障碍物</string>
+    <string name="ep32_adas_alarm_info10054">"前方窄道
+将为您切换车道"</string>
+    <string name="ep32_adas_alarm_info10055">"前方有车辆逆行
+请注意安全"</string>
+    <string name="ep32_adas_alarm_info10056">NNP 已暂停</string>
+    <string name="ep32_adas_alarm_info10057">NNP 已恢复</string>
+    <string name="ep32_adas_alarm_info10058">NNP将在500米后退出</string>
+    <string name="ep32_adas_alarm_info10059">NNP将在200米后退出</string>
+    <string name="ep32_adas_alarm_info10060">"即将错过匝道
+请立即接管车辆"</string>
+    <string name="ep32_adas_alarm_info10061">LCC 已暂停</string>
+    <string name="ep32_adas_alarm_info10062">LCC 已恢复</string>
+    <string name="ep32_adas_alarm_info10063">您已主动提速</string>
+    <string name="ep32_adas_alarm_info10065">无法开启LCC</string>
+    <string name="ep32_adas_alarm_info10067">无法开启ACC</string>
+    <string name="ep32_adas_alarm_info10068">无法开启LCC</string>
+    <string name="ep32_adas_alarm_info10069">LCC 已开启</string>
+    <string name="ep32_adas_alarm_info10070">"车速不满足
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10071">"制动踏板已踩下
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10072">"无车道线
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10073">"安全带未系
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10074">"车门未关
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10075">"后备箱未关
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10076">NNP 已开启</string>
+    <string name="ep32_adas_alarm_info10077">ACC 已开启</string>
+    <string name="ep32_adas_alarm_info10078">"NNP已退出
+降级为LCC"</string>
+    <string name="ep32_adas_alarm_info10079">"500米后将退出NNP
+降级为LCC"</string>
+    <string name="ep32_adas_alarm_info10080">"车速不满足
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10081">"制动踏板已踩下
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10082">"安全带未系
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10083">"车门未关
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10084">"后备箱未关
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10085">"开关未打开
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10088_text">请立即接管车辆</string>
+    <string name="ep32_adas_alarm_info10088_title">NNP即将退出</string>
+    <string name="ep32_adas_alarm_info10090_text">请立即接管车辆</string>
+    <string name="ep32_adas_alarm_info10090_title">辅助驾驶即将退出</string>
+    <string name="ep32_adas_alarm_info10093">前车驶离</string>
+    <string name="ep32_adas_alarm_info10095">变道已取消</string>
+    <string name="ep32_adas_alarm_info10100">无法开启 NNP</string>
+    <string name="ep32_adas_alarm_info10101">"开关未打开
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10102">前方绿灯亮起</string>
+    <string name="ep32_adas_alarm_info10106">变道已完成</string>
+    <string name="ep32_adas_alarm_info10110">请立即接管车辆</string>
+    <string name="ep32_adas_alarm_info10111">"前舱盖未关
+无法开启LCC"</string>
+    <string name="ep32_adas_alarm_info10112">"前舱盖未关
+无法开启ACC"</string>
+    <string name="ep32_adas_alarm_info10115">待摄像头降温后再使用ACC</string>
+    <string name="ep32_adas_alarm_info10116">待摄像头降温后再使用LCC</string>
+    <string name="ep32_adas_alarm_info10117">请注意安全</string>
+    <string name="ep32_adas_alarm_info10118">智慧躲避</string>
+    <string name="ep32_adas_alarm_info20004">"您已超速
+请控制车速"</string>
+    <string name="ep36_adas_alarm_info102">前车驶离</string>
+    <string name="ep36_adas_alarm_info103">前方绿灯亮起</string>
+    <string name="ep36_adas_alarm_info10_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info10_title">正在停车</string>
+    <string name="ep36_adas_alarm_info11">NNP 已退出</string>
+    <string name="ep36_adas_alarm_info267">变道已完成</string>
+    <string name="ep36_adas_alarm_info276">高精地图受限</string>
+    <string name="ep36_adas_alarm_info277">即将汇入主路</string>
+    <string name="ep36_adas_alarm_info278">成功汇入主路</string>
+    <string name="ep36_adas_alarm_info279">成功进入匝道</string>
+    <string name="ep36_adas_alarm_info280">请手动变道</string>
+    <string name="ep36_adas_alarm_info281">已错过匝道</string>
+    <string name="ep36_adas_alarm_info288">待摄像头降温后再使用ACC</string>
+    <string name="ep36_adas_alarm_info289">待摄像头降温后再使用LCC</string>
+    <string name="ep36_adas_alarm_info290_text">"当前场景不满足，场景车道线数量过少
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info290_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info291_text">"当前场景不满足，场景直道太短
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info291_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info292_text">"当前场景不满足，场景动态物体过多
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info292_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info293_text">"当前场景不满足，场景特征过少
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info293_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info294_text">"当前场景不满足，场景道路不平坦
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info294_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info295_text">"当前场景不满足，驾驶车速过高
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info295_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info296_text">"当前场景不满足，驾驶车速过低
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info296_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info297_text">"当前场景不满足，驾驶过程频繁换向
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info297_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info298_text">"当前场景不满足，车道线和场景特征均不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info298_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info299_text">"当前场景不满足，车道线和驾驶员操作均不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info299_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info300_text">"当前场景不满足，场景特征和驾驶员操作不满足
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info300_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info301_text">"当前场景不满足，车道线、驾驶员操作和驾驶员操作都不满足要求
+哪吒高速领航辅助功能开启失败，请重试"</string>
+    <string name="ep36_adas_alarm_info301_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info302_text">"哪吒领航辅助功能开启失败
+建议您联系售后服务中心，进行专业的售后标定"</string>
+    <string name="ep36_adas_alarm_info302_title">摄像头标定失败</string>
+    <string name="ep36_adas_alarm_info303">"请驾驶车辆
+以进行摄像头标定"</string>
+    <string name="ep36_adas_alarm_info304">"摄像头标定已完成
+请锁车3分钟后再次上电"</string>
+    <string name="ep36_adas_alarm_info305">即将进入匝道</string>
+    <string name="ep36_adas_alarm_info306">"后向碰撞预警激活
+正在双闪提示后车"</string>
+    <string name="ep36_adas_alarm_info35">"请关注路况
+随时做好接管准备"</string>
+    <string name="ep36_adas_alarm_info36">"即将向左变道
+开启左转向灯激活"</string>
+    <string name="ep36_adas_alarm_info36_btn">取消</string>
+    <string name="ep36_adas_alarm_info37">"即将向右变道
+开启右转向灯激活"</string>
+    <string name="ep36_adas_alarm_info37_btn">取消</string>
+    <string name="ep36_adas_alarm_info38">"更新巡航速度至限速?
+下拨怀挡以确认"</string>
+    <string name="ep36_adas_alarm_info38_btn">确定</string>
+    <string name="ep36_adas_alarm_info39">"更新巡航速度至限速?
+下拨怀挡以确认"</string>
+    <string name="ep36_adas_alarm_info39_btn">确定</string>
+    <string name="ep36_adas_alarm_info40">"即将进入收费站
+是否走ETC车道"</string>
+    <string name="ep36_adas_alarm_info40_btn">确定</string>
+    <string name="ep36_adas_alarm_info41">变道已取消</string>
+    <string name="ep36_adas_alarm_info43">注意左侧来车</string>
+    <string name="ep36_adas_alarm_info44">注意右侧来车</string>
+    <string name="ep36_adas_alarm_info45">正在向左变道</string>
+    <string name="ep36_adas_alarm_info46">变道已取消</string>
+    <string name="ep36_adas_alarm_info47">即将向左变道</string>
+    <string name="ep36_adas_alarm_info48">即将向右变道</string>
+    <string name="ep36_adas_alarm_info49">正在向右变道</string>
+    <string name="ep36_adas_alarm_info50">NNP 可开启</string>
+    <string name="ep36_adas_alarm_info51">"前方红绿灯
+请注意路况"</string>
+    <string name="ep36_adas_alarm_info52_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info52_title">辅助驾驶已退出</string>
+    <string name="ep36_adas_alarm_info53">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info54">请轻转方向盘</string>
+    <string name="ep36_adas_alarm_info55">智慧躲避</string>
+    <string name="ep36_adas_alarm_info56_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info56_title">系统受限，NNP已退出</string>
+    <string name="ep36_adas_alarm_info57">NNP 已开启</string>
+    <string name="ep36_adas_alarm_info58_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info58_title">NNP已退出</string>
+    <string name="ep36_adas_alarm_info59">无法开启 NNP</string>
+    <string name="ep36_adas_alarm_info63">无法开启 NNP</string>
+    <string name="ep36_adas_alarm_info64">"前方人行道
+请注意路况"</string>
+    <string name="ep36_adas_alarm_info65">"两侧有大车
+正在加速避让"</string>
+    <string name="ep36_adas_alarm_info66">"前方车道合并
+将为您自动选择车道"</string>
+    <string name="ep36_adas_alarm_info67">即将避让障碍物</string>
+    <string name="ep36_adas_alarm_info68">"前方窄道
+将为您切换车道"</string>
+    <string name="ep36_adas_alarm_info69">"前方有车辆逆行
+请注意安全"</string>
+    <string name="ep36_adas_alarm_info70">NNP 已暂停</string>
+    <string name="ep36_adas_alarm_info71">NNP 已恢复</string>
+    <string name="ep36_adas_alarm_info72">NNP将在500米后退出</string>
+    <string name="ep36_adas_alarm_info73">NNP将在200米后退出</string>
+    <string name="ep36_adas_alarm_info74">"即将错过匝道
+请立即接管车辆"</string>
+    <string name="ep36_adas_alarm_info75">"NNP已退出
+降级为LCC"</string>
+    <string name="ep36_adas_alarm_info76">"500米后将退出NNP
+降级为LCC"</string>
+    <string name="ep36_adas_alarm_info79_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info79_title">NNP即将退出</string>
+    <string name="ep36_adas_alarm_info8_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info8_title">正在靠边停车</string>
+    <string name="ep36_adas_alarm_info9_text">请立即接管车辆</string>
+    <string name="ep36_adas_alarm_info9_title">车辆已停稳</string>
+    <string name="error_icon_content_description">Error</string>
+    <string name="exposed_dropdown_menu_content_description">Show dropdown menu</string>
+    <string name="fab_transformation_scrim_behavior">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
+    <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
+    <string name="font_en">@string/font_family_number_en</string>
+    <string name="font_family_heavy">hozon-xih</string>
+    <string name="font_family_number_en">hozon-num</string>
+    <string name="font_family_regular">hozon-zh</string>
+    <string name="font_num">@string/font_family_number_en</string>
+    <string name="font_source_han_sans_cn">@string/font_family_regular</string>
+    <string name="fontfamilies_fzlantinghei_db_gb18030">FZLanTingHei-DB-GB18030</string>
+    <string name="fontfamilies_fzlantinghei_r_gb18030">FZLanTingHei-R-GB18030</string>
+    <string name="fontfamilies_plus_jakarta_sans">Plus Jakarta Sans</string>
+    <string name="fontweights_fzlantinghei_db_gb18030_0">Regular</string>
+    <string name="fontweights_fzlantinghei_r_gb18030_1">Regular</string>
+    <string name="fontweights_plus_jakarta_sans_2">Regular</string>
+    <string name="format_meters"><Data>%1$s</Data></string>
+    <string name="format_tips"><Data>&lt;font color=#70FFFFFF>%1$s&lt;/font>&lt;font color=#70FFFFFF>%2$s&lt;/font>&lt;font color=#006CFF>%3$s&lt;/font></Data></string>
+    <string name="front_seat">前</string>
+    <string name="fuel_tank__tip">油箱锁已开启，行车后自动闭锁</string>
+    <string name="fuel_tank_lock">车控卡片_油箱锁</string>
+    <string name="game_view_content_description">Game view</string>
+    <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
+    <string name="hidenPassword">隐藏密码</string>
+    <string name="hour">时</string>
+    <string name="hvac_power_mode_off_alter_text">功能不可用，请上高电压</string>
+    <string name="icon_content_description">Dialog Icon</string>
+    <string name="iconfont_SRS"></string>
+    <string name="iconfont_abs"></string>
+    <string name="iconfont_acc"></string>
+    <string name="iconfont_acc_failure"></string>
+    <string name="iconfont_add_brake_fluid_normal"></string>
+    <string name="iconfont_authentication_failure"></string>
+    <string name="iconfont_autohold"></string>
+    <string name="iconfont_automatic_high_beam"></string>
+    <string name="iconfont_battery_charge_status"></string>
+    <string name="iconfont_battery_overheating"></string>
+    <string name="iconfont_brake_failure"></string>
+    <string name="iconfont_brake_pedal"></string>
+    <string name="iconfont_brake_shift_d"></string>
+    <string name="iconfont_brake_shift_p"></string>
+    <string name="iconfont_brake_shift_r"></string>
+    <string name="iconfont_cancel_appointment_for_charging"></string>
+    <string name="iconfont_car_window_close"></string>
+    <string name="iconfont_cc_fault"></string>
+    <string name="iconfont_ccs"></string>
+    <string name="iconfont_child_seats_failure"></string>
+    <string name="iconfont_coolant"></string>
+    <string name="iconfont_corner_light_malfunction_l"></string>
+    <string name="iconfont_corner_light_malfunction_r"></string>
+    <string name="iconfont_daytime_running_light_fault"></string>
+    <string name="iconfont_dont_drive_tired"></string>
+    <string name="iconfont_door_unclosed"></string>
+    <string name="iconfont_downshift_d"></string>
+    <string name="iconfont_downshift_p"></string>
+    <string name="iconfont_downshift_r"></string>
+    <string name="iconfont_driving"></string>
+    <string name="iconfont_electric_motor_failure"></string>
+    <string name="iconfont_engine_failure"></string>
+    <string name="iconfont_engine_oil"></string>
+    <string name="iconfont_eps_fault"></string>
+    <string name="iconfont_esp"></string>
+    <string name="iconfont_esp_off"></string>
+    <string name="iconfont_excessive_driving_time"></string>
+    <string name="iconfont_exit_refueling"></string>
+    <string name="iconfont_external_cable_connect"></string>
+    <string name="iconfont_far_light_failure"></string>
+    <string name="iconfont_front_fog_lamp"></string>
+    <string name="iconfont_gear_malfunction"></string>
+    <string name="iconfont_high_beam"></string>
+    <string name="iconfont_high_voltage_alarm"></string>
+    <string name="iconfont_hill_descent_control"></string>
+    <string name="iconfont_hill_descent_malfunction"></string>
+    <string name="iconfont_hint"></string>
+    <string name="iconfont_intelligent_high_beam_malfunction"></string>
+    <string name="iconfont_key_undetected"></string>
+    <string name="iconfont_limited_performance_mode"></string>
+    <string name="iconfont_low_beam"></string>
+    <string name="iconfont_low_fuel"></string>
+    <string name="iconfont_low_key_battery"></string>
+    <string name="iconfont_low_power_battery_level"></string>
+    <string name="iconfont_motor_overheating"></string>
+    <string name="iconfont_near_light_failure"></string>
+    <string name="iconfont_parking_brake"></string>
+    <string name="iconfont_position_light_malfunction"></string>
+    <string name="iconfont_position_lights"></string>
+    <string name="iconfont_power_battery_fault"></string>
+    <string name="iconfont_power_battery_low"></string>
+    <string name="iconfont_power_battery_maintenance"></string>
+    <string name="iconfont_power_battery_temperature"></string>
+    <string name="iconfont_powertrain_malfunction_car"></string>
+    <string name="iconfont_powertrain_malfunction_suv"></string>
+    <string name="iconfont_put_into_n_file"></string>
+    <string name="iconfont_rear_fog_lamp"></string>
+    <string name="iconfont_rear_fog_lamp_fault"></string>
+    <string name="iconfont_safe_belt"></string>
+    <string name="iconfont_steering_wheel_angle_not_initialized"></string>
+    <string name="iconfont_the_tire_leakage"></string>
+    <string name="iconfont_tire_pressure"></string>
+    <string name="iconfont_tire_pressure_sensor_malfunction"></string>
+    <string name="iconfont_turn_lamp_failure_l"></string>
+    <string name="iconfont_turn_lamp_failure_r"></string>
+    <string name="iconfont_turn_left"></string>
+    <string name="iconfont_turn_right"></string>
+    <string name="iconfont_tyre_pressure_sensor_low_power"></string>
+    <string name="ignore_change">ignore_change</string>
+    <string name="ignore_row_reminder">忽略后排提醒</string>
+    <string name="input_content_suggest">请输入内容</string>
+    <string name="input_text_num_200">/200</string>
+    <string name="input_text_num_zero">0</string>
+    <string name="input_verification_code_suggest">请输入验证码</string>
+    <string name="item_view_role_description">Tab</string>
+    <string name="left_card_acc_distance_title">跟车距离</string>
+    <string name="left_card_adas_acc_off">ACC已退出</string>
+    <string name="left_card_adas_acc_on">ACC已开启</string>
+    <string name="left_card_adas_acc_pilot_audio1">LCC已暂停</string>
+    <string name="left_card_adas_acc_pilot_audio2">LCC已恢复</string>
+    <string name="left_card_adas_acc_pilot_audio3">LCC已退出</string>
+    <string name="left_card_adas_acc_pilot_info">LCC已开启</string>
+    <string name="left_card_adas_acc_pilot_off">有障碍，无法起步</string>
+    <string name="left_card_adas_acc_pilot_on">请轻踩加速踏板恢复ACC</string>
+    <string name="left_card_adas_alc1">即将向左变道</string>
+    <string name="left_card_adas_alc2">即将向右变道</string>
+    <string name="left_card_adas_alc3">变道已取消</string>
+    <string name="left_card_adas_dow">请勿开门，碰撞风险</string>
+    <string name="left_card_adas_fcta1">左前方碰撞风险，请注意</string>
+    <string name="left_card_adas_fcta2">右前方碰撞风险，请注意</string>
+    <string name="left_card_adas_fcw">前碰危险</string>
+    <string name="left_card_adas_lka1">请轻转方向盘</string>
+    <string name="left_card_adas_lka2">请立即接管车辆</string>
+    <string name="left_card_adas_lka3">请立即接管车辆，功能退出</string>
+    <string name="left_card_adas_nnp_audioplay1">正在靠边停车，请立即接管车辆</string>
+    <string name="left_card_adas_nnp_audioplay2">正在停车，请立即接管车辆</string>
+    <string name="left_card_adas_nnp_audioplay3">车辆已停稳，请立即接管车辆</string>
+    <string name="left_card_adas_nnp_cancle">NNP已退出</string>
+    <string name="left_card_adas_nnp_eye_off">请保持关注路况</string>
+    <string name="left_card_adas_nnp_lane">变道等待超时，已取消</string>
+    <string name="left_card_adas_nnp_lca_audioplay1">即将向左变道，请开启转向灯</string>
+    <string name="left_card_adas_nnp_lca_audioplay2">即将向右变道，请开启转向灯</string>
+    <string name="left_card_adas_nnp_light_remind">转向灯长时间未关闭</string>
+    <string name="left_card_adas_nnp_off">NNP开关已关闭</string>
+    <string name="left_card_adas_nnp_on">NNP开关已打开</string>
+    <string name="left_card_adas_nnp_reminder1">前方道路将自动开启NNP</string>
+    <string name="left_card_adas_nnp_reminder4">NNP将在500m后退出，请注意行车安全</string>
+    <string name="left_card_adas_nnp_reminder6">NNP已退出，已自动为您切换为LCC</string>
+    <string name="left_card_adas_nnp_reminder7">当前路段无法开启NNP</string>
+    <string name="left_card_adas_nnp_resume_audioplay1">NNP已暂停</string>
+    <string name="left_card_adas_nnp_resume_audioplay2">NNP已恢复</string>
+    <string name="left_card_adas_nnp_rino2">NNP已成功汇入主路</string>
+    <string name="left_card_adas_nnp_rino5">已驶离主路</string>
+    <string name="left_card_adas_nnp_rino7">已错过匝道</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay1">前方发现障碍，即将为您避让</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay2">前方有红绿灯，请注意</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay3">前方有人行道，请注意</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay4">即将进入收费站，是否走ETC通道</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay5">前方车道合并，将为您自动选择车道</string>
+    <string name="left_card_adas_nnp_scenarios_audioplay6">前方窄道，将为您切换车道</string>
+    <string name="left_card_adas_nnp_state1">NNP已开启</string>
+    <string name="left_card_adas_nnp_state2">已进入NNP可开启路段，是否开启</string>
+    <string name="left_card_adas_nnp_state3">前方500米将退出NNP，请注意行车安全</string>
+    <string name="left_card_adas_nnp_state4">前方200米将退出NNP，请注意行车安全</string>
+    <string name="left_card_adas_nnp_state5">即将退出NNP，请接管车辆</string>
+    <string name="left_card_adas_nnp_state6">NNP已退出，请接管车辆</string>
+    <string name="left_card_adas_nnp_state7">系统故障，NNP即将退出，请立即接管车辆</string>
+    <string name="left_card_adas_rcta1">左后方碰撞风险，请注意</string>
+    <string name="left_card_adas_rcta2">右后方碰撞风险，请注意</string>
+    <string name="left_card_adas_rcw">后方碰撞风险</string>
+    <string name="left_card_adas_tsr">您已超速</string>
+    <string name="left_card_app_name">module_left_card</string>
+    <string name="left_card_cacel">取消(%ss)</string>
+    <string name="left_card_call_dialing">正在呼叫中...</string>
+    <string name="left_card_comfort">COMFORT</string>
+    <string name="left_card_dis_km">km</string>
+    <string name="left_card_eco">ECO</string>
+    <string name="left_card_error_time">我知道了(%ss)</string>
+    <string name="left_card_error_time_no">我知道了</string>
+    <string name="left_card_error_time_ok">好的(%ss)</string>
+    <string name="left_card_error_time_ok_no">好的</string>
+    <string name="left_card_login_guest_mode">已进入游客模式</string>
+    <string name="left_card_login_guest_mode1">登录后，享更多个性定制功能</string>
+    <string name="left_card_login_load_custom">已为您加载个性化设置</string>
+    <string name="left_card_login_match_face_fail">人脸匹配失败</string>
+    <string name="left_card_login_match_face_fail_con">当前人脸还未绑定账号，您可以在“个人中心-个人账号”页面绑定人脸信息</string>
+    <string name="left_card_login_nomask">请保持人脸无遮挡，并看向摄像头</string>
+    <string name="left_card_login_restart_test">正在为您重新启动</string>
+    <string name="left_card_login_test_fail">人脸检测失败</string>
+    <string name="left_card_login_welcomeback">欢迎回来</string>
+    <string name="left_card_reset">重置</string>
+    <string name="left_card_retry">重试</string>
+    <string name="left_card_sport">SPORT</string>
+    <string name="left_card_testing1">人脸识别中</string>
+    <string name="left_card_testingA1">请保持人脸在摄像头范围内</string>
+    <string name="left_card_testingB1">请勿遮挡人脸</string>
+    <string name="left_card_testingC1">请勿使用非活体人脸</string>
+    <string name="left_card_testingD1">人脸图像质量不佳</string>
+    <string name="left_card_total_dis">总续航里程</string>
+    <string name="left_card_tv_watermark">工程版本，仅供测试</string>
+    <string name="luminance">Brightness</string>
+    <string name="material_clock_display_divider">:</string>
+    <string name="material_clock_toggle_content_description">Select AM or PM</string>
+    <string name="material_hour_selection">Select hour</string>
+    <string name="material_hour_suffix">"%1$s o'clock"</string>
+    <string name="material_minute_selection">Select minutes</string>
+    <string name="material_minute_suffix">%1$s minutes</string>
+    <string name="material_motion_easing_accelerated">cubic-bezier(0.4, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_decelerated">cubic-bezier(0.0, 0.0, 0.2, 1.0)</string>
+    <string name="material_motion_easing_emphasized">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="material_motion_easing_linear">cubic-bezier(0.0, 0.0, 1.0, 1.0)</string>
+    <string name="material_motion_easing_standard">cubic-bezier(0.4, 0.0, 0.2, 1.0)</string>
+    <string name="material_slider_range_end">Range end,</string>
+    <string name="material_slider_range_start">Range start,</string>
+    <string name="material_timepicker_am">AM</string>
+    <string name="material_timepicker_clock_mode_description">Switch to clock mode for the time input.</string>
+    <string name="material_timepicker_hour">Hour</string>
+    <string name="material_timepicker_minute">Minute</string>
+    <string name="material_timepicker_pm">PM</string>
+    <string name="material_timepicker_select_time">Select time</string>
+    <string name="material_timepicker_text_input_mode_description">Switch to text input mode for the time input.</string>
+    <string name="media_source_name_bili">哔哩哔哩</string>
+    <string name="media_source_name_bt">蓝牙音乐</string>
+    <string name="media_source_name_fm">FM</string>
+    <string name="media_source_name_mini_programe">小程序</string>
+    <string name="media_source_name_netease">网易云音乐</string>
+    <string name="media_source_name_qq">QQ音乐</string>
+    <string name="media_source_name_usb">USB音乐</string>
+    <string name="media_source_name_vohico">火山车娱</string>
+    <string name="media_source_name_xima">喜马拉雅</string>
+    <string name="media_source_name_yun_ting">云听</string>
+    <string name="method_call_order_exception">MethodCallOrderException setWindowType(int windowType) must call before show()</string>
+    <string name="minute">分</string>
+    <string name="month">月</string>
+    <string name="more_than_2_hours">>2小时</string>
+    <string name="mtrl_badge_numberless_content_description">New notification</string>
+    <string name="mtrl_chip_close_icon_content_description">Remove %1$s</string>
+    <string name="mtrl_exceed_max_badge_number_content_description">More than %1$d new notifications</string>
+    <string name="mtrl_exceed_max_badge_number_suffix">%1$d%2$s</string>
+    <string name="mtrl_picker_a11y_next_month">Change to next month</string>
+    <string name="mtrl_picker_a11y_prev_month">Change to previous month</string>
+    <string name="mtrl_picker_announce_current_selection">Current selection: %1$s</string>
+    <string name="mtrl_picker_cancel">@android:string/cancel</string>
+    <string name="mtrl_picker_confirm">@android:string/ok</string>
+    <string name="mtrl_picker_date_header_selected">%1$s</string>
+    <string name="mtrl_picker_date_header_title">Select Date</string>
+    <string name="mtrl_picker_date_header_unselected">Selected date</string>
+    <string name="mtrl_picker_day_of_week_column_header">Column of days: %1$s</string>
+    <string name="mtrl_picker_invalid_format">Invalid format.</string>
+    <string name="mtrl_picker_invalid_format_example">Example: %1$s</string>
+    <string name="mtrl_picker_invalid_format_use">Use: %1$s</string>
+    <string name="mtrl_picker_invalid_range">Invalid range.</string>
+    <string name="mtrl_picker_navigate_to_year_description">Navigate to year %1$s</string>
+    <string name="mtrl_picker_out_of_range">Out of range: %1$s</string>
+    <string name="mtrl_picker_range_header_only_end_selected">Start date – %1$s</string>
+    <string name="mtrl_picker_range_header_only_start_selected">%1$s – End date</string>
+    <string name="mtrl_picker_range_header_selected">%1$s – %2$s</string>
+    <string name="mtrl_picker_range_header_title">Select Range</string>
+    <string name="mtrl_picker_range_header_unselected">Start date – End date</string>
+    <string name="mtrl_picker_save">Save</string>
+    <string name="mtrl_picker_text_input_date_hint">Date</string>
+    <string name="mtrl_picker_text_input_date_range_end_hint">End date</string>
+    <string name="mtrl_picker_text_input_date_range_start_hint">Start date</string>
+    <string name="mtrl_picker_text_input_day_abbr">d</string>
+    <string name="mtrl_picker_text_input_month_abbr">m</string>
+    <string name="mtrl_picker_text_input_year_abbr">y</string>
+    <string name="mtrl_picker_toggle_to_calendar_input_mode">Switch to calendar input mode</string>
+    <string name="mtrl_picker_toggle_to_day_selection">Tap to switch to selecting a day</string>
+    <string name="mtrl_picker_toggle_to_text_input_mode">Switch to text input mode</string>
+    <string name="mtrl_picker_toggle_to_year_selection">Tap to switch to selecting a year</string>
+    <string name="nav_km">千米</string>
+    <string name="nav_m">米</string>
+    <string name="nav_now">现在</string>
+    <string name="nnp_track_scene_name01">逆向来车提醒/减速</string>
+    <string name="nnp_track_scene_name02">自动收费车道选择</string>
+    <string name="nnp_track_scene_name03">红绿灯提醒</string>
+    <string name="nnp_track_scene_name04">窄道避让</string>
+    <string name="nnp_track_scene_name05">大车主动避让</string>
+    <string name="nnp_track_scene_name06">障碍物避让</string>
+    <string name="nnp_track_scene_name07">智能车速匹配</string>
+    <string name="nnp_track_scene_name08">车道减少</string>
+    <string name="no_share_target">No screen to share</string>
+    <string name="not_activate_alert">请先绑车激活</string>
+    <string name="number_picker_decrement_button">Decrease</string>
+    <string name="number_picker_increment_button">Increase</string>
+    <string name="number_picker_increment_scroll_action">Slide up to increase and down to decrease.</string>
+    <string name="open">打开</string>
+    <string name="open_the_rear_door_toast">行驶中，请勿操作尾门</string>
+    <string name="open_the_trunk_toast">请车速降至5km/h以下或驻车后重试</string>
+    <string name="password_dialog_title">输入密码</string>
+    <string name="password_reminder">请输入密码</string>
+    <string name="password_toggle_content_description">Show password</string>
+    <string name="path_password_eye">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="path_password_eye_mask_strike_through">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_eye_mask_visible">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="path_password_strike_through">M3.27,4.27 L19.74,20.74</string>
+    <string name="pedestrian_beep">车控卡片_行人提示音</string>
+    <string name="percent">%1$s%%</string>
+    <string name="pm">下午</string>
+    <string name="public_hour">小时</string>
+    <string name="public_minutes">分钟</string>
+    <string name="rear_view_mirror">车控卡片_外后视镜调节弹窗</string>
+    <string name="remind_later_5s">稍后提醒 (5s)</string>
+    <string name="reserve_charging_time_str">日期%1$s%2$s%3$s</string>
+    <string name="rg_sg_after_meters"><Data>%1$s</Data></string>
+    <string name="search">搜索</string>
+    <string name="search_menu_title">Search</string>
+    <string name="searchview_description_delete">Delete</string>
+    <string name="searchview_description_submit">Submit query</string>
+    <string name="searchview_description_voice">Voice search</string>
+    <string name="seat_rollover">车控卡片_副驾座椅一键翻折/复位</string>
+    <string name="seat_someone">当前座椅有⼈，请在座椅⽆⼈时使⽤⼀键翻折</string>
+    <string name="send_again">重新发送</string>
+    <string name="send_verification_code">发送验证码</string>
+    <string name="showPassword">显示密码</string>
+    <string name="speed_big_15">车速⼤于15km/h，请⻋辆静⽌时使⽤⼀键翻折</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+    <string name="string_tailgate_closing">尾门关闭中</string>
+    <string name="string_tailgate_opening">尾门开启中</string>
+    <string name="string_tailgate_unlocked">尾门已解锁</string>
+    <string name="string_tailgate_unlocked_new">请手动关闭尾门</string>
+    <string name="tailgate_open_or_close">车控卡片_尾门打开/关闭</string>
+    <string name="tailgate_unlock">车控卡片_尾门解锁</string>
+    <string name="tbt_km">公里</string>
+    <string name="tbt_m">米</string>
+    <string name="tbt_now">现在</string>
+    <string name="text_bt_connecting">蓝牙连接中…</string>
+    <string name="text_bt_disconnected">蓝牙未连接</string>
+    <string name="text_close">关闭</string>
+    <string name="text_connect_bt">去连接</string>
+    <string name="text_fold">翻折</string>
+    <string name="text_lock">闭锁</string>
+    <string name="text_notice_bilibili">欢乐，就在这里</string>
+    <string name="text_notice_kradio">好听在云听</string>
+    <string name="text_notice_qq">点击开启音乐之旅</string>
+    <string name="text_notice_vohico">听头条 上车娱</string>
+    <string name="text_notice_xima">听书 听课 听博客</string>
+    <string name="text_open">开启</string>
+    <string name="text_reset">复位</string>
+    <string name="text_unknown_singer">未知歌手</string>
+    <string name="text_unknown_song">未知歌曲</string>
+    <string name="text_unlock">解锁</string>
+    <string name="text_usb_disconnected">请插入U盘</string>
+    <string name="text_usb_no_music">无可播放音乐文件</string>
+    <string name="text_usb_scanning">U盘扫描中</string>
+    <string name="textcase_none">none</string>
+    <string name="textdecoration_none">none</string>
+    <string name="time_picker_decrement_hour_button">Decrease hour</string>
+    <string name="time_picker_decrement_minute_button">Decrease minute</string>
+    <string name="time_picker_decrement_set_am_button">Set AM</string>
+    <string name="time_picker_increment_hour_button">Increase hour</string>
+    <string name="time_picker_increment_minute_button">Increase minute</string>
+    <string name="time_picker_increment_set_pm_button">Set PM</string>
+    <string name="tips_pedestrian_beep">综合考虑相关法规及行人安全，行人提示音将在下次驾驶时自动开启</string>
+    <string name="toast_central_locking_open_hold">请驻车后重试</string>
+    <string name="tts_engine_init_failed">语音地图播报服务授权失败</string>
+    <string name="turn_left">"即将向左变道
+请开启左转向灯"</string>
+    <string name="verification_code_dialog_title">输入验证码</string>
+    <string name="volume">Volume</string>
+    <string name="year">年</string>
+    <string name="zero_percent">0%</string>
+</resources>

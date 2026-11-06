@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/alarm_mask" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/alarm_full_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/battery_thermal_diffusion_bg_round" android:scaleType="fitXY" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/alarm_center_rl" android:background="@drawable/adas_center_alarm_bg" android:visibility="gone" android:layout_width="@dimen/adas_alarm_center_width" android:layout_height="@dimen/adas_alarm_center_height" android:layout_centerInParent="true">
+        <ImageView android:id="@id/alarm_center_image" android:layout_width="@dimen/adas_alarm_center_img_width" android:layout_height="@dimen/adas_alarm_center_img_height" android:layout_marginTop="@dimen/adas_alarm_center_img_marginTop" android:layout_marginBottom="@dimen/adas_alarm_center_img_marginBottom" android:layout_centerVertical="true" />
+        <TextView android:textSize="@dimen/adas_alarm_center_text_size" android:textColor="@color/adas_alarm_center_title" android:id="@id/alarm_center_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@id/alarm_image" android:layout_centerVertical="true" />
+        <TextView android:textSize="@dimen/adas_alarm_center_text_size" android:textColor="@color/neutral_color_text_primary" android:id="@id/alarm_center_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_toRightOf="@id/alarm_image" android:layout_centerVertical="true" />
+    </LinearLayout>
+    <RelativeLayout android:id="@id/alarm_bottom_rl" android:background="@drawable/adas_bottom_alarm_bg" android:paddingLeft="@dimen/px_16" android:paddingRight="@dimen/px_18" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="@dimen/px_48" android:layout_marginTop="@dimen/px_18" android:minHeight="@dimen/px_48" android:layout_alignParentTop="true" android:layout_centerHorizontal="true">
+        <ImageView android:id="@id/alarm_image" android:layout_width="@dimen/px_16" android:layout_height="@dimen/px_16" android:scaleType="fitXY" android:layout_centerVertical="true" />
+        <TextView android:textColor="@color/neutral_color_text_primary" android:gravity="center_horizontal" android:id="@id/alarm_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/px_8" android:text="即将向左变道\n请开启左转向灯" android:layout_toRightOf="@id/alarm_image" android:layout_centerVertical="true" style="@style/HozonTheme.TextAppearance.Body.Small.Regular" />
+        <TextView android:textColor="@color/neutral_color_text_primary" android:gravity="center" android:id="@id/adas_alarm_right_btn" android:background="@drawable/adas_alarm_count_down_bg" android:visibility="gone" android:layout_width="@dimen/px_12" android:layout_height="@dimen/px_12" android:layout_marginLeft="@dimen/px_8" android:layout_toRightOf="@id/alarm_text" android:layout_centerVertical="true" style="@style/HozonTheme.TextAppearance.Body.Small.Regular" />
+    </RelativeLayout>
+</merge>

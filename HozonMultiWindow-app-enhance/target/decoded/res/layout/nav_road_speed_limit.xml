@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="right" android:orientation="vertical" android:id="@id/nav_road_speed_limit_root" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/speed_limit_rl" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/public_margin_10">
+        <com.hozonauto.adas.view.SkinCompatPagView android:id="@id/speed_limit_pag" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" />
+        <TextView android:textSize="@dimen/adas_road_speed_limit_text_size01" android:textColor="@color/sign_traffic_icon" android:id="@id/nav_road_speed_limit_bg" android:background="@drawable/map_nnp_icon_speed_limit_xlarge" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" />
+        <ImageView android:id="@id/nav_road_camera" android:background="@drawable/map_camera_limit" android:visibility="gone" android:layout_width="@dimen/px_6" android:layout_height="@dimen/px_5" android:layout_marginTop="@dimen/px_4" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="@dimen/adas_road_speed_limit_text_size01" android:textColor="@color/public_black" android:id="@id/nav_road_speed_limit" android:paddingTop="@dimen/px_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/nav_road_speed_limit_top" android:includeFontPadding="false" android:layout_below="@id/nav_road_camera" android:layout_centerHorizontal="true" android:fontFamily="@font/plusjakartsans_regular" />
+    </RelativeLayout>
+    <ImageView android:id="@id/nav_road_speed_limit_remind" android:visibility="gone" android:layout_width="@dimen/adas_state_icon_size" android:layout_height="@dimen/adas_state_icon_size" android:layout_marginBottom="@dimen/public_margin_10" android:scaleType="centerCrop" />
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="bottom" android:orientation="vertical" android:id="@id/rl_root" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.hozonauto.maplibs.traffic.SplitSkinTrafficLaneView android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/rg_line_info1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:lane_image_bg="@drawable/icon_bg_road_line" app:lane_image_height="@dimen/px_20" app:lane_image_marginH="0.0dip" app:lane_image_paddingH="@dimen/px_4" app:lane_image_paddingV="@dimen/px_2" app:lane_image_width="@dimen/px_18" />
+    </LinearLayout>
+</FrameLayout>

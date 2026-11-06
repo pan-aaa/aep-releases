@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.hozonauto.commonbase.widget.HzRelativeLayout android:id="@id/dock_card_media_cover" android:background="@drawable/ic_music_cover_bg_ep32" android:layout_width="@dimen/px_71" android:layout_height="@dimen/px_63" xmlns:app="http://schemas.android.com/apk/res-auto"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.hozonauto.commonbase.widget.HzImageView android:id="@id/iv_stylus" android:layout_width="@dimen/px_26" android:layout_height="@dimen/px_52" android:src="@drawable/ic_music_stylus_ep32" android:layout_alignParentBottom="true" />
+    <com.hozonauto.commonbase.widget.HzCircleImageView android:id="@id/iv_cover" android:layout_width="@dimen/px_30" android:layout_height="@dimen/px_30" android:layout_marginTop="@dimen/px_15" android:src="@drawable/ic_music_default_cover_ep32" android:contentDescription="@string/ignore_change" android:layout_marginStart="@dimen/px_25" app:corner_radius="@dimen/px_15" />
+</com.hozonauto.commonbase.widget.HzRelativeLayout>

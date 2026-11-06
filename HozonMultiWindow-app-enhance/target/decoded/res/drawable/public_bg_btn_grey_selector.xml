@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="@dimen/adas_fault_dialog_button_radius" />
+            <solid android:color="#ffa7aab0" />
+        </shape>
+    </item>
+    <item android:state_pressed="false">
+        <shape>
+            <corners android:radius="@dimen/adas_fault_dialog_button_radius" />
+            <solid android:color="#ffe0e3ec" />
+        </shape>
+    </item>
+</selector>

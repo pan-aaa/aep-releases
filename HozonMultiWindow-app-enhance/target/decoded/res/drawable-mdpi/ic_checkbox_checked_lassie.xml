@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/dp_12" android:width="@dimen/dp_12">
+        <shape>
+            <gradient android:startColor="#ff45bcff" android:endColor="#ff8ba5ff" android:angle="315.0" android:type="linear" />
+            <corners android:radius="@dimen/dp_2" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:height="@dimen/dp_6" android:width="@dimen/dp_8" android:drawable="@drawable/ic_checkbox_right_icon_lassie" />
+</layer-list>

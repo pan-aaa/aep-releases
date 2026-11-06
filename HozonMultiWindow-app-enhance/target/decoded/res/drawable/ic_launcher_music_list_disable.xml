@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="20.0dip" android:width="20.0dip" android:viewportWidth="20.0" android:viewportHeight="20.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <path android:fillColor="@color/neutral_color_icon_tertiary" android:pathData="M14.5,13.125C14.5,14.023 13.773,14.75 12.875,14.75C11.977,14.75 11.25,14.023 11.25,13.125C11.25,12.227 11.977,11.5 12.875,11.5C13.773,11.5 14.5,12.227 14.5,13.125Z" />
+    <path android:fillColor="@color/neutral_color_icon_tertiary" android:pathData="M5,6.375C5,6.168 5.168,6 5.375,6H14.625C14.832,6 15,6.168 15,6.375C15,6.582 14.832,6.75 14.625,6.75H5.375C5.168,6.75 5,6.582 5,6.375Z" />
+    <path android:fillColor="@color/neutral_color_icon_tertiary" android:pathData="M5,10C5,9.793 5.168,9.625 5.375,9.625H11.875C12.082,9.625 12.25,9.793 12.25,10C12.25,10.207 12.082,10.375 11.875,10.375H5.375C5.168,10.375 5,10.207 5,10Z" />
+    <path android:fillColor="@color/neutral_color_icon_tertiary" android:pathData="M5,13.625C5,13.418 5.168,13.25 5.375,13.25H9.375C9.582,13.25 9.75,13.418 9.75,13.625C9.75,13.832 9.582,14 9.375,14H5.375C5.168,14 5,13.832 5,13.625Z" />
+    <path android:fillColor="@color/neutral_color_icon_tertiary" android:pathData="M16,8.875C16,8.668 15.832,8.5 15.625,8.5H14.25C13.974,8.5 13.75,8.724 13.75,9V13.25H14.5V9.375C14.5,9.306 14.556,9.25 14.625,9.25H15.625C15.832,9.25 16,9.082 16,8.875Z" />
+</vector>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.hozonauto.multiwindow.map.nav.view.ThemeConstraintLayout android:id="@id/themeconstraintlayout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.hozonauto.multiwindow.map.nav.view.SplitConstraintLayout android:id="@id/cl_sr_card" android:layout_width="@dimen/sr_card_width" android:layout_height="@dimen/sr_card_height" android:layout_alignParentTop="true" android:layout_alignParentStart="true">
+        <com.hozonauto.multiwindow.map.nav.view.CardScrollLayout android:orientation="horizontal" android:id="@id/cardScrollLayout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <FrameLayout android:layout_gravity="bottom|center|left" android:id="@id/fl_unity" android:layout_width="@dimen/sr_card_width" android:layout_height="648.0px" />
+                <FrameLayout android:id="@id/fl_unity_frame" android:background="@drawable/unity_frame_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            </FrameLayout>
+            <FrameLayout android:id="@id/fault_root_layout" android:background="@drawable/neutral_color_background_system_secondary" android:layout_width="@dimen/sr_card_width" android:layout_height="fill_parent" android:contentDescription="ignore_change" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+                <FrameLayout android:id="@id/right_fault_frame" android:visibility="visible" android:layout_width="@dimen/sr_card_width" android:layout_height="fill_parent" android:soundEffectsEnabled="false" android:contentDescription="ignore_change">
+                    <com.hozonauto.multiwindow.map.nav.fault.RightFaultView android:layout_gravity="bottom|center" android:id="@id/fault_card_view" android:layout_width="@dimen/sr_card_width" android:layout_height="fill_parent" />
+                </FrameLayout>
+                <com.hozonauto.commonbase.widget.HzHorizontalScrollView android:id="@id/space_scrollView" android:scrollbars="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="always">
+                    <View android:layout_width="wrap_content" android:layout_height="fill_parent" />
+                </com.hozonauto.commonbase.widget.HzHorizontalScrollView>
+                <com.hozonauto.widget.btn.ContainerButton android:gravity="center" android:layout_gravity="bottom|center" android:id="@id/ignore_btn" android:visibility="visible" android:layout_width="240.0dip" android:layout_height="60.0dip" android:layout_marginBottom="@dimen/px_20" app:hz_btnStyle="primary" app:hz_btnText="忽略后排提醒" />
+            </FrameLayout>
+        </com.hozonauto.multiwindow.map.nav.view.CardScrollLayout>
+        <com.hozonauto.multiwindow.map.nav.view.HzUIModeFrameLayout android:id="@id/split_float_layout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.hozonauto.maplibs.tbtfloatcard.SplitGuidanceTbtFloatingView android:layout_gravity="center|top" android:id="@id/split_float_view" android:layout_width="@dimen/px_130" android:layout_height="@dimen/px_66" android:layout_marginTop="@dimen/px_26" />
+        </com.hozonauto.multiwindow.map.nav.view.HzUIModeFrameLayout>
+        <FrameLayout android:id="@id/fl_adas" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.hozonauto.multiwindow.map.nav.view.DrivingModeImageView android:id="@id/iv_drive_mode" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/public_margin_32" app:layout_constraintEnd_toEndOf="@id/fl_unity" app:layout_constraintStart_toStartOf="@id/fl_unity" app:layout_constraintTop_toTopOf="@id/fl_unity" />
+        <ViewStub android:id="@id/vs_system_time" android:layout="@layout/multi_system_time_vs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" />
+        <View android:id="@id/main_activity_constraint" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+        <RelativeLayout android:id="@id/apa_entry_root_layout" android:visibility="gone" android:layout_width="@dimen/px_74" android:layout_height="@dimen/px_40" android:layout_marginTop="@dimen/px_84" android:layout_marginStart="@dimen/px_2" app:layout_constraintStart_toStartOf="@id/fl_unity" app:layout_constraintTop_toTopOf="@id/fl_unity">
+            <TextView android:textColor="@color/neutral_color_text_primary" android:gravity="end|center" android:id="@id/valet_park_text" android:background="@drawable/neutral_color_background_surface_tertiary" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/adas_apa_entry" android:paddingEnd="@dimen/px_8" style="@style/HozonTheme.TextAppearance.Body.Small.Regular" />
+            <ImageView android:id="@id/apa_entry_image" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:src="@drawable/adas_apa_icon" android:layout_centerVertical="true" android:contentDescription="@null" android:layout_marginStart="@dimen/px_8" />
+        </RelativeLayout>
+    </com.hozonauto.multiwindow.map.nav.view.SplitConstraintLayout>
+    <com.hozonauto.multiwindow.map.nav.view.SplitConstraintLayout android:id="@id/cl_dock_card" android:layout_width="@dimen/dock_card_bottom_card_item_width" android:layout_height="@dimen/dock_card_bottom_card_height" android:layout_marginTop="12.0dip" android:layout_below="@id/cl_sr_card" android:layout_alignParentStart="true">
+        <FrameLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <androidx.viewpager2.widget.ViewPager2 android:id="@id/dock_card_viewpager" android:layout_width="fill_parent" android:layout_height="fill_parent" android:contentDescription="@string/ignore_change" />
+            <com.hozonauto.multiwindow.map.nav.view.IndicatorView android:id="@id/indicator_view" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <com.hozonauto.multiwindow.map.nav.view.HandlerCenterView android:id="@id/handlerView" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <LinearLayout android:id="@id/widgetContainerLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/CompasswidgetContainerLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/RacewidgetContainerLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <LinearLayout android:id="@id/mediaContainerLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip">
+                <View android:id="@id/mediaNotActiveView" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            </LinearLayout>
+            <FrameLayout android:id="@id/vcWidgetButtonLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip">
+                <include android:id="@id/include_bottom_icon" android:visibility="gone" layout="@layout/include_bottom_icon" />
+            </FrameLayout>
+            <FrameLayout android:id="@id/tbtSmallCardLayout" android:visibility="visible" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/tbtBigCardLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/faultBigCardLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/mediaCardSrollLayoutId" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/raceCardSrollLayoutId" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <FrameLayout android:id="@id/compassCardSrollLayoutId" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <com.hozonauto.multiwindow.map.nav.view.CardScrollLayout android:id="@id/dockCardScrollLayout" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <TextView android:id="@id/srMask" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <TextView android:id="@id/dockCardMask" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+            <com.hozonauto.commonbase.widget.HzImageView android:id="@id/not_active_cover_view" android:background="@drawable/neutral_color_background_system_secondary" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/ic_not_active_cover" android:scaleType="center" />
+        </FrameLayout>
+    </com.hozonauto.multiwindow.map.nav.view.SplitConstraintLayout>
+</com.hozonauto.multiwindow.map.nav.view.ThemeConstraintLayout>

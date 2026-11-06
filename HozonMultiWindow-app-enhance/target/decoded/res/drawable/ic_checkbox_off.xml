@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle" android:useLevel="true">
+            <size android:height="@dimen/dp_12" android:width="@dimen/dp_12" />
+            <solid android:color="@color/neutral_color_background_surface_secondary" />
+            <stroke android:width="@dimen/dp_0.4" android:color="@color/neutral_color_stoke_secondary" />
+            <corners android:radius="@dimen/dp_2" />
+        </shape>
+    </item>
+</layer-list>

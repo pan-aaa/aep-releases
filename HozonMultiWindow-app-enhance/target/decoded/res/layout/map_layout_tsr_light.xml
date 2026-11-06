@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/tsr_light_left" android:background="@drawable/adas_traffic_lights_left_no_signal" android:layout_width="@dimen/px_18" android:layout_height="@dimen/px_18" android:layout_marginHorizontal="@dimen/px_1" />
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/tsr_light_straight" android:background="@drawable/adas_traffic_lights_go_stragiht_no_signal" android:layout_width="@dimen/px_18" android:layout_height="@dimen/px_18" />
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/tsr_light_right" android:background="@drawable/adas_traffic_lights_right_no_signal" android:layout_width="@dimen/px_18" android:layout_height="@dimen/px_18" android:layout_marginHorizontal="@dimen/px_1" />
+</merge>

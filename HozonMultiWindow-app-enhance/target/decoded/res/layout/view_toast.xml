@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:background="@drawable/bg_toast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/dp_328" android:minWidth="@dimen/dp_32"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/button_small" android:textColor="@color/color_toast_text" android:ellipsize="end" android:gravity="center" android:layout_gravity="center" android:id="@id/message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" />
+</LinearLayout>

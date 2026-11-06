@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="144.0dip" android:width="144.0dip" android:viewportWidth="144.0" android:viewportHeight="144.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/ss_ic_hud_brightness_brightest__0" android:pathData="M72,55L72,89C81.389,89 89,81.389 89,72C89,62.611 81.389,55 72,55ZM72,97C58.193,97 47,85.807 47,72C47,58.193 58.193,47 72,47C85.807,47 97,58.193 97,72C97,85.807 85.807,97 72,97ZM68,21L76,21L76,38L68,38L68,21ZM105.234,33.109L110.891,38.766L98.87,50.787L93.213,45.13L105.234,33.109ZM123,68L123,76L106,76L106,68L123,68ZM110.891,105.234L105.234,110.891L93.213,98.87L98.87,93.213L110.891,105.234ZM76,123L68,123L68,106L76,106L76,123ZM38.766,110.891L33.109,105.234L45.13,93.213L50.787,98.87L38.766,110.891ZM21,76L21,68L38,68L38,76L21,76ZM33.109,38.766L38.766,33.109L50.787,45.13L45.13,50.787L33.109,38.766Z" android:strokeColor="#00000000" android:strokeWidth="1.0" android:strokeAlpha="0.4" android:fillAlpha="0.4" android:fillType="evenOdd" />
+</vector>

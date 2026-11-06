@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/dp_12" android:width="@dimen/dp_22">
+        <shape>
+            <solid android:color="@color/neutral_color_icon_tertiary_lassie" />
+            <corners android:radius="@dimen/dp_2" />
+        </shape>
+    </item>
+</layer-list>

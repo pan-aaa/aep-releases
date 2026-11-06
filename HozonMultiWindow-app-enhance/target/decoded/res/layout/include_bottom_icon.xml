@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_car_lock" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_stern_door" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_rearview_mirror" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_fuel_tank" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_seat" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/iv_pedestrian_beep" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="0.0dip" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,177 @@
+{
+  "at": "2026-11-06T17:59:22.432+08:00",
+  "copyOnly": true,
+  "externalSourceReadOnly": true,
+  "items": [
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep.py",
+      "destination": ".tools/app-enhance/scripts/aep.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep.py",
+      "sha256": "ea29e002f585cf6ce4fe80b5d850bed56ff5caaae9669d805de10826fe5e19e4",
+      "size": 15997
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_keys.py",
+      "destination": ".tools/app-enhance/scripts/aep_keys.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_keys.py",
+      "sha256": "0cf935767c52356c324c0fc6107aa1066cfd802e4b9fad7742729a20219dd427",
+      "size": 3084
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_license.py",
+      "destination": ".tools/app-enhance/scripts/aep_license.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_license.py",
+      "sha256": "1c3fa1320e78e8ccb7fe1bb7a8cbcab4df390d219f8016372f3d90dc1666100b",
+      "size": 7753
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_protocol.py",
+      "destination": ".tools/app-enhance/scripts/aep_protocol.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_protocol.py",
+      "sha256": "3f9852dbc79ad8cc7516d1a7e6217fd05b817b29225e4f5d134c64530f662652",
+      "size": 15232
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/aep_runtime.py",
+      "destination": ".tools/app-enhance/scripts/aep_runtime.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/aep_runtime.py",
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "size": 12172
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/AepCrypto.java",
+      "destination": ".tools/app-enhance/scripts/AepCrypto.java",
+      "upstream": ".tools/app-enhance/upstream/scripts/AepCrypto.java",
+      "sha256": "f82ebaf7848c7e15e8e30435f1b920d2f44f77c9d419bd88367726fb80268a1b",
+      "size": 9794
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/build_aep.py",
+      "destination": ".tools/app-enhance/scripts/build_aep.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/build_aep.py",
+      "sha256": "7e7d9a73d785de4c1cb553207123767b803bac18981f71266879743c62fb0393",
+      "size": 16193
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/check_apk.py",
+      "destination": ".tools/app-enhance/scripts/check_apk.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/check_apk.py",
+      "sha256": "5bd94a9fecb9a600fe84bc95e825e92d03437a2adaed65a396406c2078d25c63",
+      "size": 12608
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/install_runtime.py",
+      "destination": ".tools/app-enhance/scripts/install_runtime.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/install_runtime.py",
+      "sha256": "c9e8b6d27ceadbfb9db449440136dbac2ddf3bedc9c297a4448d4142311ab475",
+      "size": 2915
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/new_aep_record.py",
+      "destination": ".tools/app-enhance/scripts/new_aep_record.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/new_aep_record.py",
+      "sha256": "68178c984dc8055500df4c04b45d9e9a8ea6687c8ac9c520c091eeb719fb4d11",
+      "size": 2036
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/RuntimeDex.java",
+      "destination": ".tools/app-enhance/scripts/RuntimeDex.java",
+      "upstream": ".tools/app-enhance/upstream/scripts/RuntimeDex.java",
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+      "size": 1503
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/scripts/sign_apk.py",
+      "destination": ".tools/app-enhance/scripts/sign_apk.py",
+      "upstream": ".tools/app-enhance/upstream/scripts/sign_apk.py",
+      "sha256": "1ece438b020c4be875f91b0c636b14f20a2ba166567b68a9dae3ac3b2c36442b",
+      "size": 6752
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/aep-metadata-template.json",
+      "destination": ".tools/app-enhance/assets/aep-metadata-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/aep-metadata-template.json",
+      "sha256": "e16b38b9bde0d9c38ff3171023b327efbd092c7760ab98645fbf60ca56b092e7",
+      "size": 792
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/author-profile-template.json",
+      "destination": ".tools/app-enhance/assets/author-profile-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/author-profile-template.json",
+      "sha256": "c4c6873ff1c4958ea1c916ec1dcf9ef38ac6afbb24c4314b3f0ef7898922254a",
+      "size": 151
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/entrypoints-template.json",
+      "destination": ".tools/app-enhance/assets/entrypoints-template.json",
+      "upstream": ".tools/app-enhance/upstream/assets/entrypoints-template.json",
+      "sha256": "cd36a8a34765358ca7c39ddb69ec8bd0aa96350f7847b3e620bdad2bbbd79c3d",
+      "size": 1326
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-config.json",
+      "destination": ".tools/app-enhance/assets/platform-config.json",
+      "upstream": ".tools/app-enhance/upstream/assets/platform-config.json",
+      "sha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41",
+      "size": 84
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/platform-public.pem",
+      "destination": ".tools/app-enhance/assets/platform-public.pem",
+      "upstream": ".tools/app-enhance/upstream/assets/platform-public.pem",
+      "sha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+      "size": 625
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/arm64-v8a/libaep.so",
+      "destination": ".tools/app-enhance/assets/runtime/arm64-v8a/libaep.so",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/arm64-v8a/libaep.so",
+      "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+      "size": 7920
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/manifest.json",
+      "destination": ".tools/app-enhance/assets/runtime/manifest.json",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/manifest.json",
+      "sha256": "58e982151a393ab5285368138e90ee0941ef122d0acba5a51d4073bc1c587aab",
+      "size": 397
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "destination": ".tools/app-enhance/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "upstream": ".tools/app-enhance/upstream/assets/runtime/smali/com/netamade/aep/RuntimeInjector.smali",
+      "sha256": "a93e87c11c593eba5a0fc247e4494b7ebe4a93afd845d31f3cbaddb04749d1e2",
+      "size": 3319
+    },
+    {
+      "source": "C:/Users/W/.workbuddy/skills/app-enhance/assets/work-log-template.md",
+      "destination": ".tools/app-enhance/assets/work-log-template.md",
+      "upstream": ".tools/app-enhance/upstream/assets/work-log-template.md",
+      "sha256": "8f0fb4e5c669a6de27d48e15f207c559c2de1dfb9c687aa9f247f2b1de9af5da",
+      "size": 1420
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/apktool-official-2.12.1.jar",
+      "destination": ".tools/apktool/apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "size": 25926183
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/v203-log-20261106-161000424/build_once.py",
+      "destination": "scripts/build_release.py",
+      "upstream": ".tools/app-enhance/upstream/project/build_once.py",
+      "sha256": "09feb2c12eab7028277889f97fc8aa36d73d6b37847db5c3485b65f24de8204d",
+      "size": 6226
+    },
+    {
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/.work/v203-log-20261106-161000424/verify_final.py",
+      "destination": "scripts/verify_release.py",
+      "upstream": ".tools/app-enhance/upstream/project/verify_final.py",
+      "sha256": "918acacef4251841703336c75a9e8cfe1bec0b5524bc1bf081b1716fdb53ce68",
+      "size": 12010
+    }
+  ],
+  "skipped": [],
+  "pythonActualVersion": "3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]",
+  "cleanup": "retained"
+}

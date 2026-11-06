@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="adas_block_hot_limit">Sensors blocked and front view camera overheating</string>
+    <string name="adas_calibration_again">Calibrate again</string>
+    <string name="adas_calibration_contract_sales_center">"Failed to turn on NETA LCC
+we suggest you contact the after-sales service center for professional after-sales calibration"</string>
+    <string name="adas_calibration_failure">Camera calibration failed</string>
+    <string name="adas_calibration_know">OK (%ss)</string>
+    <string name="adas_calibration_ok">OK</string>
+    <string name="adas_calibration_retry_later">Try again later</string>
+    <string name="adas_fault_block_fault_hot_limit">System restricted and front view camera overheating</string>
+    <string name="adas_fault_btn_negative">Cancel</string>
+    <string name="adas_fault_btn_positive">View details</string>
+    <string name="adas_fault_disable">The following features are temporarily unavailable:</string>
+    <string name="adas_fault_front_hot">Front view camera overheating</string>
+    <string name="adas_fault_know">OK</string>
+    <string name="adas_fault_lately_remind">Remind me later (%ss)</string>
+    <string name="adas_fault_notify_title">LCC limited, please deal it in time</string>
+    <string name="adas_fault_one_level_content">Please check the details and handle it promptly</string>
+    <string name="adas_fault_one_level_title">NETA LCC system restricted</string>
+    <string name="adas_fault_polit_useless">LCC is temporarily available</string>
+    <string name="adas_fault_sensor_block_fault_ul_limit">System restricted and ultrasonic sensors restricted</string>
+    <string name="adas_fault_sensor_block_ul_limit">Sensors blocked and ultrasonic sensors restricted</string>
+    <string name="adas_fault_sensor_fault_ul_limit">System restricted and ultrasonic sensors restricted</string>
+    <string name="adas_fault_sys_normal">NETA LCC system has recovered</string>
+    <string name="adas_fault_two_level_contact">Please contact the service station</string>
+    <string name="adas_fault_two_level_handle">Please check and process</string>
+    <string name="adas_fault_two_level_sensor_title">Sensor covered</string>
+    <string name="adas_fault_two_level_sys_title">System restricted</string>
+    <string name="adas_fault_ul_sensor_limit">Ultrasonic sensors restricted</string>
+    <string name="adas_hot_sub_tip">Please wait for the temperature to drop</string>
+    <string name="adas_nnp_btn_cancell">Cancel</string>
+    <string name="adas_nnp_btn_sure">OK</string>
+    <string name="adas_wave_block_hot_limit">Sensors blocked, ultrasonic sensors restricted and front view camera overheating</string>
+    <string name="adas_wave_fault_block_hot_limit">System restricted, ultrasonic sensors restricted and front view camera overheating</string>
+    <string name="adas_wave_fault_hot_limit">System restricted, ultrasonic sensors restricted and front view camera overheating</string>
+    <string name="adas_wave_hot_limit">Ultrasonic sensors restricted and front view camera overheating</string>
+    <string name="alarm_info1">The tire is leaking rapidly, please be aware!</string>
+    <string name="alarm_info10">Brake system fault</string>
+    <string name="alarm_info100">Steering wheel angle not initialized</string>
+    <string name="alarm_info101">"Gear fault
+ please check the shifter"</string>
+    <string name="alarm_info102">HDC fault</string>
+    <string name="alarm_info103">Tire pressure sensor low power</string>
+    <string name="alarm_info104">Engine requires maintenance</string>
+    <string name="alarm_info105">Anti-theft authentication failed</string>
+    <string name="alarm_info106">High beam assist system failure</string>
+    <string name="alarm_info107">Rear fog light fault</string>
+    <string name="alarm_info108">Right corner light fault</string>
+    <string name="alarm_info109">Left corner light fault</string>
+    <string name="alarm_info11">Please add brake fluid</string>
+    <string name="alarm_info110">Position light fault</string>
+    <string name="alarm_info111">Daytime running light fault</string>
+    <string name="alarm_info112">Traction mode is activated</string>
+    <string name="alarm_info113">Keyless start system fault</string>
+    <string name="alarm_info12">ABS failure</string>
+    <string name="alarm_info13">ESP fault</string>
+    <string name="alarm_info14">Electronic power steering failure</string>
+    <string name="alarm_info143">"Vehicle continuously over-discharged
+ timely recharging is recommended"</string>
+    <string name="alarm_info144">"Vehicle severely over-discharged
+ slow charging is recommended"</string>
+    <string name="alarm_info145">"The voltage difference of the battery cells is large
+ it is recommended to test at the service center"</string>
+    <string name="alarm_info146">"Smart key low power
+ please charge it at the wireless panel"</string>
+    <string name="alarm_info147">HDC activated</string>
+    <string name="alarm_info148">Energy recovery braking power temporarily reduced</string>
+    <string name="alarm_info149">Excessive continuous driving time in a single session</string>
+    <string name="alarm_info15">Electric power steering fault</string>
+    <string name="alarm_info154">The conditions are not met to turn on the cruise control</string>
+    <string name="alarm_info155">Cruise control activated</string>
+    <string name="alarm_info156">TSR fault</string>
+    <string name="alarm_info158">Battery sensor fault</string>
+    <string name="alarm_info16">Repair electronic parking system</string>
+    <string name="alarm_info17">No fatigue driving</string>
+    <string name="alarm_info18">No distracted driving</string>
+    <string name="alarm_info19">Battery thermal management fault</string>
+    <string name="alarm_info2">Fast charging socket has leakage risk, inspect!</string>
+    <string name="alarm_info3">"You've exceeded set speed limit!"</string>
+    <string name="alarm_info60">"Please release the accelerator pedal 
+to shift to R gear"</string>
+    <string name="alarm_info61">"Please step on the brake pedal 
+to shift to D gear"</string>
+    <string name="alarm_info62">"Please step on the brake pedal 
+to shift to R gear"</string>
+    <string name="alarm_info63">"Please step on the brake pedal 
+to shift to P gear"</string>
+    <string name="alarm_info64">"Please step on the brake pedal 
+to shift out of P gear"</string>
+    <string name="alarm_info65">Please slow down to shift to D gear</string>
+    <string name="alarm_info66">Please slow down to shift to R gear</string>
+    <string name="alarm_info67">Please slow down to shift to P gear</string>
+    <string name="alarm_info68">"Please release the accelerator pedal 
+to shift to D gear"</string>
+    <string name="alarm_info69">Vehicle system fault</string>
+    <string name="alarm_info7">Please fasten your seat belt</string>
+    <string name="alarm_info70">Power battery system fault</string>
+    <string name="alarm_info71">Tire pressure too high</string>
+    <string name="alarm_info72">Tire temperature too high</string>
+    <string name="alarm_info73">Tire pressure too low</string>
+    <string name="alarm_info74">Tire pressure sensor fault</string>
+    <string name="alarm_info76">Engine coolant temperature is too high</string>
+    <string name="alarm_info77">Airbag fault</string>
+    <string name="alarm_info78">Ready is missing, please check the fault</string>
+    <string name="alarm_info8">Insulation fault</string>
+    <string name="alarm_info81">Please stop and check the electric power steering</string>
+    <string name="alarm_info82">Press brake to release electronic parking</string>
+    <string name="alarm_info83">EPB applied</string>
+    <string name="alarm_info84">EPB released</string>
+    <string name="alarm_info85">Auto parking function failure, press brake to exit</string>
+    <string name="alarm_info86">Press brake to release auto parking</string>
+    <string name="alarm_info88">"Waiting too long to refuel
+ about to quit refueling"</string>
+    <string name="alarm_info9">Abnormal status of child seat</string>
+    <string name="alarm_info92">Power battery needs maintenance</string>
+    <string name="alarm_info93">Power battery low power</string>
+    <string name="alarm_info94">Power battery low temperature</string>
+    <string name="alarm_info96">Oil pressure too low</string>
+    <string name="alarm_info97">"Insufficient fuel
+ please refuel in time"</string>
+    <string name="alarm_info98">Vehicle stability system turned off</string>
+    <string name="alarm_info99">"Power restricted
+ entering limp mode"</string>
+    <string name="am">AM</string>
+    <string name="back">Back</string>
+    <string name="car_abnormal">车辆发生碰撞，不允许调节座椅</string>
+    <string name="card_acc_distance_title">Car-following time interval</string>
+    <string name="card_acc_level">%dgear</string>
+    <string name="day">Date</string>
+    <string name="dock_card_start_app_error">App not installed</string>
+    <string name="door_lock">车控卡片_车门锁</string>
+    <string name="driving_comfort">COMFORT</string>
+    <string name="driving_dantaban">E-Pedel</string>
+    <string name="driving_eco">ECO</string>
+    <string name="driving_sport">SPORT</string>
+    <string name="enter">Enter</string>
+    <string name="format_meters"><Data>%1$s</Data></string>
+    <string name="fuel_tank__tip">油箱锁已开启，行车后自动闭锁</string>
+    <string name="fuel_tank_lock">车控卡片_油箱锁</string>
+    <string name="hour">Hr</string>
+    <string name="ignore_row_reminder">Ignore back row reminder</string>
+    <string name="left_card_acc_distance_title">Car-following distance</string>
+    <string name="luminance">Brightness</string>
+    <string name="minute">Min</string>
+    <string name="month">Month</string>
+    <string name="more_than_2_hours">>2 hr</string>
+    <string name="nav_km">km</string>
+    <string name="nav_m">Meters</string>
+    <string name="nav_now">Present</string>
+    <string name="open_the_rear_door_toast">行驶中，请勿操作尾门</string>
+    <string name="open_the_trunk_toast">请车速降至5km/h以下或驻车后重试</string>
+    <string name="pedestrian_beep">车控卡片_行人提示音</string>
+    <string name="pm">PM</string>
+    <string name="public_hour">hr</string>
+    <string name="public_minutes">min</string>
+    <string name="rear_view_mirror">车控卡片_外后视镜调节弹窗</string>
+    <string name="remind_later_5s">Remind me later (5s)</string>
+    <string name="search">Search</string>
+    <string name="searchview_description_delete">Delete</string>
+    <string name="searchview_description_voice">Voice search</string>
+    <string name="seat_rollover">车控卡片_副驾座椅一键翻折/复位</string>
+    <string name="seat_someone">当前座椅有⼈，请在座椅⽆⼈时使⽤⼀键翻折</string>
+    <string name="speed_big_15">车速⼤于15km/h，请⻋辆静⽌时使⽤⼀键翻折</string>
+    <string name="string_tailgate_closing">尾门关闭中</string>
+    <string name="string_tailgate_opening">尾门开启中</string>
+    <string name="string_tailgate_unlocked">尾门已解锁</string>
+    <string name="string_tailgate_unlocked_new">请手动关闭尾门</string>
+    <string name="tailgate_open_or_close">车控卡片_尾门打开/关闭</string>
+    <string name="tailgate_unlock">车控卡片_尾门解锁</string>
+    <string name="text_close">关闭</string>
+    <string name="text_fold">翻折</string>
+    <string name="text_lock">闭锁</string>
+    <string name="text_open">开启</string>
+    <string name="text_reset">复位</string>
+    <string name="text_unlock">解锁</string>
+    <string name="tips_pedestrian_beep">综合考虑相关法规及行人安全，行人提示音将在下次驾驶时自动开启</string>
+    <string name="toast_central_locking_open_hold">请驻车后重试</string>
+    <string name="tts_engine_init_failed">Voice map broadcast service authorization failed</string>
+    <string name="turn_left">"About to change lanes to the left
+please turn left"</string>
+    <string name="volume">Volume</string>
+    <string name="year">Year</string>
+</resources>

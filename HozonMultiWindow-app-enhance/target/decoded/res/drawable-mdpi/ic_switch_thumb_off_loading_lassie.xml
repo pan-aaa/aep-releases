@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center" android:drawable="@drawable/ic_switch_thumb_off_lassie" />
+    <item android:gravity="center_vertical" android:height="@dimen/dp_8" android:width="@dimen/dp_8" android:drawable="@drawable/ic_loading_lassie" android:start="@dimen/dp_2" />
+</layer-list>

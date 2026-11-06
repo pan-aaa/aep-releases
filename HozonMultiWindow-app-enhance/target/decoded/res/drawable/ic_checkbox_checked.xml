@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/dp_12" android:width="@dimen/dp_12">
+        <shape>
+            <solid android:color="@color/brand_color_brand6" />
+            <corners android:radius="@dimen/dp_2" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:height="@dimen/dp_6" android:width="@dimen/dp_8" android:drawable="@drawable/ic_checkbox_right_icon" />
+</layer-list>

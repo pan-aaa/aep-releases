@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector android:constantSize="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="true" android:id="@id/press">
+        <layer-list>
+            <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                <shape android:shape="oval">
+                    <solid android:color="@color/color_bg_press" />
+                    <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                    <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_enabled="true" android:id="@id/un_press">
+        <layer-list>
+            <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                <shape android:shape="oval">
+                    <solid android:color="@color/color_bg_press_0" />
+                    <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                    <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                <shape android:shape="oval">
+                    <solid android:color="@color/color_bg_press_0" />
+                    <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                    <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <transition android:toId="@id/press" android:fromId="@id/un_press">
+        <animation-list>
+            <item android:duration="@integer/view_animation_short">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+        </animation-list>
+    </transition>
+    <transition android:toId="@id/un_press" android:fromId="@id/press">
+        <animation-list>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_8" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_7" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_6" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_5" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_4" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_3" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_2" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_1" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item android:duration="10">
+                <layer-list>
+                    <item android:top="@dimen/dp_2" android:bottom="@dimen/dp_2" android:start="@dimen/dp_2" android:end="@dimen/dp_2">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/color_bg_press_0" />
+                            <size android:height="@dimen/icon_background_size" android:width="@dimen/icon_background_size" />
+                            <padding android:left="@dimen/dp_4" android:top="@dimen/dp_4" android:right="@dimen/dp_4" android:bottom="@dimen/dp_4" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+        </animation-list>
+    </transition>
+</animated-selector>

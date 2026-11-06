@@ -87,3 +87,207 @@
   - 工具链考古记录：颜色类型标签 0x1d→0x1c 为 apktool 2.10/2.11 解码信息丢失（参照包由本仓不可复得的工具链变体构建），已按保值差异声明口径处理，详见 `docs/spec-acceptance.md`。
 - 未完成：设备/实车验证（L2/L3）未授权未执行。
 - 关联功能记录：本目录 `docs/domains.md`（功能域实现与验收）、`docs/spec-acceptance.md`（spec 逐条验收声明）、`docs/baseline-and-seams.md`（工单 00 交付物）、`audit/`（脚本与 evidence/）。
+
+### 2026-11-05 15:59:29.000 +08:00 - 当前工作区构建目录与授权边界调整
+
+- 目标：将今后的构建环境根目录切换到当前工程，不再使用工作区外构建镜像；同步交接约定及项目记忆。
+- 授权：用户明确允许在 `E:\muwindown` 内执行构建、对账、Git、文档等项目操作；任何工作区外操作均须事前获得明确批准。旧 `C:\aep-build` 例外撤销，本次不访问、不迁移、不删除旧镜像。
+- 当前 WORK_ROOT：`E:\muwindown\HozonMultiWindow-app-enhance`；输入、源码、元数据、凭据、临时文件与产物均使用工程内对应目录。原始输入、参考基线及已发布记录仍保持不可覆盖约束。
+- 会话开始 Git：`main`，`git status --short --branch` 显示干净。版本基线沿用现有 V2.0.0 交接记录；本次不修改 APK、AEP、签名身份、作者身份，不重新计算发布摘要。
+- 工具：已执行 Git 状态检查及工程内路径检索；未调用 Java、Python、apktool、Android build-tools 或外部服务，未安装工具。
+- 初步检查：受版本管理的工程配置中未发现独立构建入口；旧路径出现在历史日志/交接及不可覆盖的发行记录中。历史发行记录保留原始路径以维持可追溯性，不作全局替换。
+- 验证边界：本次为构建位置与授权规则调整，不代表已重新构建、对账或实车验证；后续首次构建需先确认工程内工具/凭据齐备、AEP v2 工具链兼容，缺失时不得自行从工作区外取回。
+- 完成：交接文档已更新当前工作区、构建根目录及撤销镜像例外；规则固化至 `.workbuddy/memory/MEMORY.md`（仓库根目录下）并追加当日日志。历史发行记录和原构建证据未改写；未发现需调整旧镜像路径的现行受版本管理构建脚本。
+
+### 2026-11-05 17:53:02.000 +08:00 - 全功能静态审计与实车清单
+
+- 用户确认：源码与现有V2.0.0成品证据核验，重点四按钮与两色带问题；仅调查和文档，不修改业务代码、不出包、不连接设备、不安装、不发码。
+- 开始状态：main；前序文档与记忆改动保留，另有用户新增交接文档未触碰。输入版本沿用V2.0.0发行记录，未重写任何发行摘要。
+- 方法：两个只读调查分支分别追踪按钮/状态/Unity边界和其余功能；协调者复读NNP映射/回写、日志append、清理与网格分支；原spec位于仓库根specs而非工程子目录。
+- 工具：Git状态/差异检查，文件读取/检索。PowerShell内置摘要与ZIP检查尝试被安全检查在Add-Type处阻止，未绕过，未取得本轮APK重提取结果。未调用Java、apktool、Python、ADB或外部服务。
+- 结论与证据：见 `docs/functional-roadtest-20261105.md`。左二存在NNP状态域混写；右一存在激活/暂停组合条件但渲染不可静态证实；另有几何、日志保留及ADAS关闭保持的确定反例。
+- 交付：测试手册含静态证据表、广播速查、36项主测试（T01–T13、B01–B08、G01–G06、L01–L09，共36项）及12组合命名子检查、结果回填模板、安全边界；本地地图与工单记录执行范围。
+- 未完成：最终APK本轮逐方法对照受限，沿用历史证据但不计本轮通过；未做ART/设备/Unity/实际文件写入验证，runtimeVerified=false。不修改历史PASS记录冒充覆盖业务语义。
+
+### 2026-11-05 19:42:32.000 +08:00 - 日志容量修复与状态诊断实施准备
+
+- 用户授权日志修复及状态诊断：F10固定两卷各10,000,000B；F1单卷5,000,000B、总100,000,000B、最长7天；不增加低空间停写阈值，不更改其他业务逻辑，不出包、不连接设备。
+- 补充：记录动作时的真实状态、状态来源、判断、结果与未知边界，不仅记录调用了什么；统一毫秒时间戳。覆盖时长等实际车端日志返回后测算。
+- 已读取现有Java源 `.work/logsrc/com/hozonauto/multiwindow/roadtest/RoadTestLog.java`，确认时间格式为yyyy-MM-dd HH:mm:ss.SSS、轮转只append且会删除目录其他条目的根因；源码生成类须改Java后重新生成，不能只改产出smali。
+- Git状态保留前序文档与用户文件；本轮尚未修改产品代码。下一步先失败验证，再修复并验证；JDK/Android工具在工作区外，按授权约定须先请求本会话限定使用许可，输出、缓存和测试文件限定工程.work目录。无需安装或下载。
+- 2026-11-05 19:47:37.000 +08:00 用户批准本会话限定使用现有JDK17/Android build-tools；Java17.0.18实测可用，未修改安装目录。并行任务遇429/524，检查未产生代码变更，转为协调者直接实施。
+- 2026-11-05 19:59:01.486 +08:00 隔离失败验证：原日志源码仅重定向目录和缩小常量至512B，运行30条中文记录及超长记录后两卷为11120/2082B，bounded=false，unrelatedPreserved=false。验证全部在.work/log-verification；无车端/真实用户文件参与。首次验证脚本局部变量java遮蔽包名导致编译错误，重命名sourceFile后才获得上述有效失败。
+- 2026-11-05 20:03:52.112 +08:00 新权威源码target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java修复F10写前UTF-8预算、旧卷截断、无关文件保护和超长记录有界截断；同一隔离验证两卷510/424B，bounded=true，unrelatedPreserved=true。此结果仅覆盖这些场景，不代表并发、多进程、I/O异常、迁移全覆盖。
+- JDK --release 8编译及D8 --min-api 28生成独立DEX通过，未包含编译桩类。官方apktool JAR的baksmali.Main没有main入口，javap确认实际API后用工程内Disassemble.java调用Baksmali.disassembleDexFile成功；输出仅在.work/log-verification。未触碰被拦截的历史APK读取。
+- 当前阶段：新Java与独立DEX已有F10基础修复，尚未替换宿主smali；F1容量/七天清理、独立时间节流、状态诊断和全面验证仍未完成，不作完成声明。
+- 2026-11-05 20:47:23.198 +08:00 继续实施：新增target/java/.../SrLogStore.java，有界UTF-8记录、F1严格命名文件管理、写前单卷/总量预算、7天淘汰、文件锁及异常隔离；隔离缩小512B/2048B连续60次写入通过，逐次检查单卷与总量、过期测试文件清除、无关备注保留。该验证尚未覆盖多进程/磁盘故障/超长输入及所有历史命名迁移，不能声明完整通过。
+- F10 Java补充开关动作对应状态快照、source/observed_at、pending/returned/consumer=unknown区分；gate/srfile改用System.nanoTime单调1Hz。发现并修正并发残留修改造成旧计数字段引用编译问题，当前两个Java源--release 8编译通过；20:40:17.910的F10容量复查仍通过510/424B且保留备注。
+- .gitignore原先忽略整个target，已仅放行target/java权威源码，仍忽略decoded及构建产物。注意所有新增Java尚未接入宿主；F1现有两条直接写入路径未替换，新增状态来源方法也未接线，当前APK不受影响。接下来必须完成宿主接线、生成全部内部类smali、寄存器/异常区间审查和DEX验证，再报告完成。
+- 2026-11-05 20:51:43.000 +08:00 继续接线：EnvironmentData.logSRFull删除直接FileOutputStream/PrintWriter，所有分段输出改SrLogStore.append并清空StringBuilder防累计重复；采集异常catch后限频记录，不中断后续SR；sAppendSR改走同一存储，sSrFrameTick采样改ssTick单调时间。旧清理/路径方法暂留但不再处于这两条写入链。
+- 新日志Java及SrLogStore$1内部类完成D8与API反汇编并接入smali_classes2；首次命令双引号导致$1展开丢失，D8重复类失败，改单引号完整路径后成功，无桩类入DEX。DrivingStatusHelper增加NNP原始/Pilot归一化来源日志，AdasNnpView增加归一化回写日志；不更改原业务状态映射。
+- 当前未决：宿主smali修改后尚未完成独立汇编检查；apktool JAR中尝试的Smali API类不存在，需要核实真实汇编入口，不能视为通过。F1单条数组序列化上界、其他print链节流、geom采样、Unity/SR前置及ADAS生命周期来源等诊断仍需补齐；多进程/磁盘失败测试待执行，未出包。
+
+### 2026-11-05 21:42:55.664 +08:00 - 日志序列化上界与调试入口采样
+
+- 补录此前宿主验证：通过官方JAR的SmaliBuilder/DexBuilder API完成classes2/classes3完整分区汇编；geom改独立1Hz，sendSRData补未初始化/null输入跳过原因。只证明汇编，不证明ART或实车运行。
+- 当前EnvironmentData.logSRFull的30处数组遍历经源码结构检查先失败（30处裸array-length、无保护），随后统一调用日志专用sLogArrayLimit(Object,StringBuilder)：每字段最多记录256项，输出count/recorded/truncated；null记录missing=true且该字段循环零次，不修改业务数组。源码接线检查通过；这不是大数组/null运行行为测试，也不称完整TDD。
+- printLog投递前增加独立env_print_sample单调1Hz：先确认旧入口无门控，再检查门控位于Runnable创建之前。只能限制投递速率，不能证明队列绝不积压。
+- printStaticObjs原检查动态id而遍历s_id，已最小更正为检查s_id；修改前后源码断言分别失败/通过。关联数组判空、长度一致性和异步混帧问题仍待处理。
+- 21:41:58.457 +08:00全量classes3汇编退出0、stderr空；其后单行s_id修正于21:43:18.141 +08:00再次全量汇编退出0、stderr空。首次重启汇编因Assemble.class缺失失败，重新编译现有Assemble.java后成功，未更换或下载工具。
+- 未完成：旧四个print明细循环的上界/关联数组保护、完整状态来源/回执、锁竞争与I/O诊断、并发/故障场景、可重建补丁纳管；未出APK/AEP，未访问被拦截历史APK，未安装或连接设备，runtimeVerified=false。
+
+### 2026-11-05 22:49:04.186 +08:00 - 并行日志修改集成
+
+- 用户要求多agent并行；按文件独占分工完成旧打印链、状态来源和F1存储诊断。一个存储分支遇并发额度失败，未计产出；后续独立分支完成修改，协调者读取实际文件并统一生成。
+- EnvironmentData四个print入口改共享有界序列化：最多扫描256行、文本预算16384字符，捕获数组引用，逐字段记录真实长度、null/short和截断统计；输出atomicFrame=false。保持明细字段顺序/过滤/浮点格式，不改业务数组；仅普通异常隔离，不承诺VM错误或跨字段同帧。
+- RoadTestLog保留Pilot/NNP raw/normalized四路最近值/来源/时间，未观测明确unknown；值变化即时、相同值1Hz；gate比较排除观察时间避免逐帧误判变化。DrivingStatusHelper补Pilot raw，RoadTestReceiver公共返回点补结果接线，明确effect_applied/rendered未知。
+- SrLogStore补锁竞争累计/限频摘要、清理文件与字节累计/失败回执、创建最多32次冲突、目录/追加/删除canonical检查；容量与七天规则不变、不加低空间停写阈值。F10自身写失败仍不可见，不能称全链诊断完成。
+- Java --release 8编译、D8 --min-api 28、API反汇编成功；当时仅集成RoadTestLog、RoadTestLog$StateObservation、SrLogStore、SrLogStore$1四类（后于2026-11-06发现漏合成类RoadTestLog$1，已改全五类；不能视为当时闭包完整），确认编译桩RoadTestReceiver未入生成DEX。完整classes2在22:48:41.767、classes3在22:49:04.186汇编退出0，stderr空。
+- 未新增/运行单元测试；本轮源码/编译/DEX证据不等于运行验证。剩余F10错误可观测、SR暂停/生命周期/帧关联诊断、故障并发验证、补丁纳管及手册修复状态更新，runtimeVerified=false；不出包不设备操作。
+
+### 2026-11-06 07:40:31.486 +08:00 - 故障后备与SR状态最终离线集成
+
+- F10新增失败/锁竞争累计、阶段分类、毫秒时间戳1Hz非递归android.util.Log.w后备；恢复记录预留UTF-8预算附累计摘要，完整资源关闭后确认已报告。经现有SDK android-36.1/android.jar编译、D8及反汇编成功，当时仍仅接入四个生成类（后续已纠正为全五类，见08:30:55.520记录），无编译桩混入。
+- SrUnityHelper及$2已补回调入口、paused/current_sr_false/allowed前置原因、初始化/销毁/setter状态和Unity发送调用正常返回；固定键1Hz，consumer=unknown/frame_link=none。独立审查发现纯日志方法缺异常边界，已对sObserveSR增加Throwable捕获，保护区不包含业务逻辑。
+- 最新完整classes2于07:39:34.940、classes3于07:40:31.486汇编退出0且stderr空。此前后台任务记录失效未计为成功，以本次实际输出为准。汇编不等于ART类型验证或运行验证。
+- scripts/snapshot_log_methods.py与metadata/logging-method-snapshot.json已保存6宿主44完整方法和SHA256；新增显式--refresh后刷新并--check通过。快照apply_ready=false，不含可信preimage/完整字段骨架/依赖，不能宣称可独立自动重建APK；文件仍未提交。
+- functional-roadtest-20261105.md追加新源码修复状态，保留旧包审计风险；新包尚未生成，实车结果未填。git diff --check通过。
+- 仍未完成：多进程/锁竞争/磁盘故障及恢复等运行验证、严格同帧关联、完整可回放构建补丁。同步文件I/O和类监视器仍可能等待，不能宣称完全不影响SR时序。没有扩展到异步队列架构或业务算法，不出APK/AEP、不设备操作，runtimeVerified=false。
+
+### 2026-11-06 08:30:55.520 +08:00 - 完整生成闭包及宿主受控恢复
+
+- scripts/restore_log_methods.py和patches/logging-hosts保存六个当前完整宿主、manifest；metadata/logging-generation-dependencies.json保存Java/工具摘要、ABI桩、生成步骤。restore只向显式独立副本创建缺失文件，已有异版、链接、真实target拒绝；matching副本复核6宿主44方法通过。首次误用不存在的decoded子目录被拒，查实际目录后用matching成功，零覆盖。
+- scripts/regenerate_logging.py在全新.work输出分离ABI桩、递归收集全部Java编译class、D8、反汇编、内部/宿主引用核验；两次生成的5 class/1 DEX/5 smali共11产物逐字节一致，独立报告保存于.work/logging-generation-qhzt5zl2。
+- 纠正前序“四类已完整”说法：旧产物方法描述符实际引用RoadTestLog$1，但手工D8输入遗漏。全新生成含五类、日志内部引用无缺项；协调者接入全部五类，更新依赖清单及脚本期望集合。08:30:55.520完整classes2汇编退出0、stderr空；原先仅汇编成功不能证明引用类完整。未读取历史APK，不能据此断言旧发行APK缺类。
+- 旧隔离探针不计当前并发/恢复通过：LogBehaviorProbe仍使用SrFileLog旧名，另缺Android Log编译/运行依赖；未重跑。另一个恢复分支曾报告3项行为测试，协调者未将其计为产品验证；后续不新增/运行单元测试。
+- 本轮无APK/AEP、无设备、无Git提交。受控恢复仅覆盖保存的当前宿主和日志生成链，不构成原厂增量补丁或完整独立APK工程。Android Logcat/权限/多进程/磁盘满及恢复/同步I/O性能仍无运行证据；/sdcard别名、硬链接和检查操作竞态保护边界需目标环境验证，runtimeVerified=false。
+
+### 2026-11-06 09:18:56.577 +08:00 - 日志修复版出包前置核对
+
+- 用户要求出包并进行实车验证，进入构建阶段；本次仍仅日志修复，不修左二/右一色带业务。沿用当前WORK_ROOT、既有作者身份、增强ID及VIN模式，不覆盖历史发行。
+- 核对唯一完整入口build_aep.py及签名流程；原APK、decoded、既有keystore、作者私钥/profile、官方apktool、已获准JDK17及Android build-tools均存在。凭据只核对存在性，未打印内容。
+- 前置阻塞：当前skill/assets/platform-config.json指向platform-public.pem，但该公钥不存在；工程文件名检索及.local精确范围核对亦未发现平台配置/公钥。未运行完整构建，未生成新APK/AEP；不自行生成替代平台公钥，不访问旧镜像，已请用户提供原文件或具体路径。
+- 当前metadata/aep.json仍是V2.0.0旧发行说明，正式构建前需以准确日志修复说明准备新发行，不延用“导航线稳定显示”等未经实车证明的表述。独立只读审查另发现patches/logging-hosts/manifest.json说明仍称四类，实际生成依赖清单为五类；尚未修改，该文字不作为类集合依据。
+- 实车连接/驻车及手动导入或ADB操作范围尚待用户确认；未执行adb devices、网络连接、安装、导入或广播，runtimeVerified=false。
+
+### 2026-11-06 11:28:42.806 +08:00 - task42 五类生成与六宿主最终离线集成
+
+- 本次授权仅继续源码集成和静态汇编；禁止单元测试、设备、历史APK读取、轨迹算法/线程池改造、出包及提交。已先加载app-enhance、核对task42/task50与真实文件；当前无Java/Python构建进程，生成与最终汇编另行核对输入未并发变化。没有覆盖前序RoadTestLog.java已同步的新source与r3=3。
+- 核实Helper在回调前发布normalized sNnpState、View仅更新本地状态不反写、EnvironmentData和SrUnityHelper的r3均为3，ssLogDecisionPts具固定键1Hz/Throwable隔离；轨迹计算和线程池未改。override已有初始化skip/null skip/桥接返回，consumer=unknown/rendered=unknown/unity_ack=none，非消费ACK。补缺仅将sendSRData两个直接日志skip分支复用已有sObserveSR的1Hz/Throwable隔离，并补发送返回unity_ack=none/rendered=unknown；业务调用不纳入日志catch。
+- 阅读scripts/regenerate_logging.py和metadata/logging-generation-dependencies.json输入校验；先更新RoadTestLog源SHA/大小，再刷新6宿主47完整方法、patches/logging-hosts六份完整源码与manifest摘要；restore说明不再硬编码44方法。旧四类记录已补漏项纠正，不改历史事实。
+- 全新生成：.work/logging-generation-q2b34gvc/report.json。获准JDK17/SDK只读，工具SHA验证后javac --release 8、D8 --min-api 28、官方apktool API28反汇编，11条命令全部exit=0。审查5类无增删，仅RoadTestLog.smali变化（新source/枚举/r3/开关边界和调试行号）；其余4类字节一致，已将全部5类显式集成target/decoded/smali_classes2并更新generated_smali摘要。更新后清单再次在全新.work/logging-generation-fov7kgyf生成，全部5类与target逐字节一致，11条命令全部exit=0。
+- 引用闭包：两轮new_closure缺失日志类/未解析本地及receiver成员/外部类、DEX类型、6宿主到日志成员均为空，编译ABI桩未入生成DEX。边界仅日志及直接宿主成员，不声称全工程OEM/JNI闭包或ART通过。
+- 使用既有.work/log-verification/Assemble.java（复制至本轮.work/driver，未改其API28逻辑）编译exit=0。最终留证.work/logging-generation-q2b34gvc/integration-report.json：Assemble classes2与classes3各exit=0、stderr=0；snapshot --check exit=0（6宿主47方法）；restore --decoded .work/logging-generation-q2b34gvc/host-check --check exit=0、零写入，未对真实target恢复。首次误将patches/logging-hosts作为check目标被脚本路径保护拒绝，未写入，随后按允许的.work独立副本执行；该拒绝属校验脚本路径规则，不是工具权限拒绝。
+- 最终classes2：772类，2,037,324B，SHA256 5bc6ae6bee31af2c277e0b157527e978f89e89dea737f7f76131b761d81bf9af；classes3：4831类，5,170,152B，SHA256 7de31c08339c778f3360ddcfafea20d41a9e29c927ed3ddd6c2913378b254286。两分区无重复类，5日志类均在classes2，5605个去重监控文件摘要未变。git diff --check exit=0，仅既有LF/CRLF提示；以上编译/DEX/日志/校验副本输出均在.work，未修改外部安装目录。
+- AEP历史阻塞保留：09:18记录的平台公钥缺失当时未解决。本轮11:26只读存在性核对发现技能assets/platform-public.pem已出现（625B，LastWriteTime=2026-11-06 10:01:12）；未读取正文、未复制、未验证来源/真实性/有效性，不能继续断言当前文件缺失，也不据此启动出包。若未来获准出包须重新核实。
+- 完成范围是本轮源码/生成/快照/完整分区汇编；未新增运行单测、未读旧APK、无APK/AEP、无签名/设备/提交。runtimeVerified=false。右一LCC真实颜色、Unity消费、下一有效SR帧刷新、跨线程非原子快照/严格同帧、同步I/O性能、多进程及磁盘故障恢复仍需后续授权与设备证据；不宣称色带实车已生效。
+
+### 2026-11-06 12:58:48.751 +08:00 - 车1只读验收补记
+
+- 用户已手动上传并人工确认色带和四开关生效。只读连接10.66.40.10:35555成功，系统05.33.33/code5/API30/ARM64；shell既有uid0，未执行提权。系统目标APK SHA256=bc70e8dc2fce38fffac6bf9b9161e315b55c2ad05e70a33f7b5aa54a351f2231，与V2.0.1一致。
+- 12:56:11.678至12:58:12.459窗口首尾PID均21713，目标过滤Logcat无观察到FATAL EXCEPTION/Fatal signal；实际仅26秒有26条输出，窗口非全系统崩溃/ANR证明。maps未见具名libaep（存在APK直接映射），不能推断未加载。
+- F10两卷不存在，Logcat反复lock_path_redirect（末次累计7443）；readlink确认/sdcard->/storage/emulated/0。源码getCanonicalFile与getAbsoluteFile比较把合法根路径别名当重定向，在锁创建前拒写，已取得运行证据。F1没有本通道sr_full_log，只有非本通道crash_ring/lyric_ring文件，未读取或处理；F1目录保护同类静态风险，开关未知不能宣称运行根因已确认。
+- 未改设备状态、未重新导入/广播/重启。两分钟摘要留.work/car1-readonly-20261106-1255.json。日志落盘未通过，不能计算容量覆盖时长；用户视觉确认与本轮自动核验分开记录，runtimeVerified不泛化true。
+
+### 2026-11-06 12:08:27.851 +08:00 - task41 V2.0.1 全链检查及真实收尾阻塞
+
+- 用户明确沿用已有出包授权继续task41，含task42业务及日志修复；WORK_ROOT=E:/muwindown/HozonMultiWindow-app-enhance。先加载app-enhance并读取SOP/aep/signing/metadata/smali。JDK17/SDK只读执行沿用本会话批准，不安装下载、不写外部、不访问旧镜像；未执行单元测试、设备、提交、发布或历史APK读取。
+- 元数据已更新V2.0.1：归一化NNP权威状态、View不反写、两处业务r3=3、日志容量/保留/后备/边界说明，移除“稳定显示”断言；enhancementId=com.hozonauto.multiwindow、VIN模式、包名、compatibility与原厂约束保持不变。仅末尾空白在构建后清除，JSON语义及构建快照metadataSha256一致性已核对。
+- 平台公钥实际为合法RSA-3072 SPKI PEM，配置用途是AEP内容密钥RSA-OAEP封装，并非作者签名或VIN发码。公钥SHA256=0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f，配置SHA256=728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41，均与历史发行JSON一致；这证明连续性，不新增独立来源认证。作者profile摘要与历史一致，作者id=muwindown，指纹8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2；公私钥配对签名核对通过，未打印私钥/VIN/激活码。既有keystore存在且证书SHA256=30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f，与历史一致，无身份重建。
+- build-id=multiwindow-05.33.33-20261106-113532507，取真实系统时间2026-11-06T11:35:32.507+08:00；target=ep32-2.0.0，读取out/multiwindow-05.33.33-20261105-0752.json（不读取旧APK），不按新标签改变稳定target。
+- 唯一完整入口C:/Users/W/.workbuddy/skills/app-enhance/scripts/build_aep.py，从WORK_ROOT后台运行，参数为--decoded target/decoded --original-apk input/original.apk --metadata metadata/aep.json --build-id上述ID --build-time "2026-11-06 11:35:32" --target ep32-2.0.0 --activation-mode vin --runtime-entry "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V" --apktool-jar .work/apktool-official-2.12.1.jar --abi arm64-v8a，并显式传入已批准java/javac/apksigner/aapt/zipalign和工程out/.work绝对路径。完整命令及环境保存在.work/multiwindow-05.33.33-20261106-113532507-evidence/invocation.json。TMP/TEMP/TMPDIR、java.io.tmpdir、user.home限定工程.work，禁用Python字节码与JVM perfdata写入；skill保持只读。
+- 运行库安装、apktool2.12.1回编译、16KB对齐/签名/验签、最终APK runtime检查、AEP create生成自检、structure独立检查六阶段均完成；最终三DEX=5503/772/4831类，allDexScanned=true，RuntimeInjector位于classes.dex，BaseApplication早期入口位于classes2.dex、在framework super后/宿主初始化前/宿主catch外。libaep.so摘要及JNI/ARM64/ELF与ZIP16KB/ZIP_STORED检查通过。机器报告allOriginalComponentsReviewed=false，不伪改为true；人工入口范围沿用metadata/entrypoints.json，非本轮实车证明。
+- create：headerVerified/loaderSchemaVerified/payloadVerified/apkSignatureVerified=true、envelopeVerified=false、scope=author-create-self-check；structure：headerVerified/loaderSchemaVerified=true，payload/envelope/apkSignature=false、scope=structure-signature-only。未执行full信封私钥解密检查。
+- 真实阻塞：完整入口finally清理.work/aep-build-q4tyrrfx时触发[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED]，count=10017、threshold=50；后台KILTXO最终exit=1（开始11:36:05，结束约12:02:06）。安全拒绝发生于六阶段完成、四个out文件独占创建和日志复制之后，不是编译/签名/载荷校验失败。已加载systematic-debugging读取完整日志定位，未重试清理、不换工具、不改skill、不绕过门禁，保留工作副本及安全拒绝。task41仍in_progress，task52跟踪收尾阻塞；不得记作整条命令退出0。
+- 最终out产物（新文件，不覆盖历史；历史文件大小/mtime未变）：
+  - APK：out/multiwindow-05.33.33-20261106-113532507.apk，207038470B，SHA256=bc70e8dc2fce38fffac6bf9b9161e315b55c2ad05e70a33f7b5aa54a351f2231。
+  - AEP：out/多窗口桌面-哪吒 L（EP32）-V2.0.1-2026-1106-1135.aep，207045595B，SHA256=5be47621807ec326ef6b3b999e3660a7130b3f92bf496a1e7c04375a1025ac47。
+  - record：out/multiwindow-05.33.33-20261106-113532507.json，2141731B，SHA256=c8ef3491f06a99dffbd72ec81e1df36a776370e7e1fe92c347420c2c459d461e。
+  - create结果：out/multiwindow-05.33.33-20261106-113532507.aep.json，1228B，SHA256=4c16083fecb780b28b3b794f2f576fafe0aaf6c4182aca7d6385dab7389bcd29。
+- 最终DEX证据：复用check_apk.py实际最终签名APK反汇编临时输出，在清理前保存五日志类+六宿主+BaseApplication/App共13类至.work/multiwindow-05.33.33-20261106-113532507-evidence/final-apk-smali，不以源码代替最终载荷。API为同一官方apktool2.12.1/Opcodes(28,-1)，原始输出保留；比较使用技能canonical_smali，补寄存器声明等价换算、同址标签按指令边界归一、仅return后switch payload前不可执行对齐nop归一；指令/寄存器/常量/分支/异常范围不忽略。13类176方法与构建输入一致，122条日志方法引用均解析。两业务及日志r3=3、Helper在callBackState前发布normalized sNnpState、View无反写，证据已检查。首次预检误读profile.publicKey（实际author.publicKey），另一次取证脚本误写回调名/Windows路径键，均定位为本轮核对脚本假设错误；只修核对脚本，未改产品或检查门禁，最终exit=0。
+- 12:07:53.749+08:00最终核对报告：.work/multiwindow-05.33.33-20261106-113532507-evidence/final-dex-verification.json；最终out APK ZIP全条目CRC可读、APK/AEP/record摘要大小与记录一致，保存DEX摘要与最终out一致，五日志类齐全（含RoadTestLog$1），原厂SO逐项SHA保持不变，全部当前smali仍与构建记录输入摘要一致。classes2 SHA=7a7c35c6815d084144d9692f15a1f314dd68dfac1cdef9fa1110e08729ba985e，classes3 SHA=82bb152ef822e14e62703df2957075de996c0212df5360022b1ab2d718668c7c。检查日志位于.work/multiwindow-05.33.33-20261106-113532507-logs，完整入口日志/返回码位于同ID-evidence。
+- git diff --check最终exit=0，仅既有LF/CRLF提示；保留原有.gitignore/交接/用户文件改动，未提交。runtimeVerified=false；蓝束稳定显示、LCC实际颜色、Unity消费ACK、下一有效帧刷新、ART、磁盘故障恢复/多进程/同步I/O性能/非原子快照/严格同帧均未验证。不将本轮离线检查写作实车通过。
+
+### 2026-11-06 12:27:47.303 +08:00 - task53 车1广播导入验收：连接层阻塞，广播零次
+
+- 用户确认车辆驻车P挡，明确仅授权车1 `10.66.40.10:35555` 连接、V2.0.1 AEP导入启用、必要日志采集与必要目标桌面重启；禁止卸载/pm clear/整机重启/改车属性/行驶/解除旧增强/直接mount或umount/adb root/安装美式，不自动重发、不猜激活码、不清理既有构建安全拒绝现场。已加载app-enhance，完整读取device-validation.md与SOP，保留既有工作区修改。
+- 使用用户本次批准的既有 `C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe`，实测ADB 1.0.41、37.0.0-14910828；没有安装工具。12:26:34.163由系统时间建立 `.work/device-validation-20261106-122634-163`。执行进程TEMP/TMP/TMPDIR、ANDROID_USER_HOME/ANDROID_SDK_HOME/HOME/USERPROFILE均临时指向该目录，不写永久环境、不修改外部安装目录或既有ADB服务配置。所有非connect ADB命令显式 `-s 10.66.40.10:35555`。
+- 实际执行：`adb -s <车1> version`；仅一次 `adb connect 10.66.40.10:35555` 返回cannot connect、TCP错误10060连接超时；随后get-state和shell id均返回device not found。PowerShell组合执行不能将version或最后命令的状态误认为连接成功，以逐条实际报错为准。
+- 已加载systematic-debugging，先读错误再做单次只读边界诊断：12:27:41.614对同一IP/端口进行一次TCP连接检查，5000ms超时；未扫描其他地址，未修改路由/防火墙/车辆配置，未尝试替代端口或升级权限。证据只定位到连接层不可达/未响应，不能区分车辆监听、网络或防火墙根因。
+- 12:27:47.303本地Get-FileHash完成：本次AEP SHA256=`5be47621807ec326ef6b3b999e3660a7130b3f92bf496a1e7c04375a1025ac47`；最终APK SHA256=`bc70e8dc2fce38fffac6bf9b9161e315b55c2ad05e70a33f7b5aa54a351f2231`，均匹配用户期望。未改源文件。
+- 设备基线全部未取得：不能确认系统05.33.33/car.code=5/ABI、目标包及美式版本和运行能力、当前ROOT、当前APK SHA及挂载。备份未执行：设备不可达而非已证实权限不足；没有覆盖input，也未导出无关私有数据。设备不可达，未启动MAIN监听、不能确认其他导入是否存在，未push，广播发送次数=0，没有本次路径、开始或成功/失败终态；不是AEP增强失败结论。
+- 未重启目标，未检查原入口、实际挂载最终SHA、2分钟PID/崩溃、车端日志写入和新诊断；崩溃计数未知不能记0。色带/Unity/行车条件均未验证，runtimeVerified=false。原增强和源文件未主动改动，但远端状态因不可达不能确认。未读取或输出VIN/激活码，未触碰构建清理安全拒绝。
+- 本轮结果证据：`.work/device-validation-20261106-122634-163/result.json`。task53保持in_progress；task54跟踪指定端点可达性阻塞。等待用户确认电脑至该端点可达后，才可继续基线、受限备份、先监听、唯一路径推送/摘要核对及仅一次无码广播；不转为其他车辆或自动重发。
+
+### 2026-11-06 15:07:07.246 +08:00 - V2.0.2 两路统一新目录、重新出包及车1单次导入验收
+
+- 按最新授权，两路统一 `/storage/emulated/0/Download/zq-log/Mutwindown/`。协调者已修改两Java DIR，本轮仅补目录注释、准确metadata和依赖摘要；不删canonical保护，不改业务/容量/作者/增强ID/VIN模式/compat。metadata明确新目录，不再称本次为别名算法修复，不承诺Unity显示或全场景通过。
+- `.work/logging-generation-ilcbwxee/report.json` 全新Java→全部5 class→D8→5 smali，类集合无增删、ABI桩不入DEX、日志及receiver/外部/宿主成员闭包无未解析。全部五类显式集成；严格逐字节替换比对证明仅RoadTestLog和SrLogStore的DIR字段及写入方法路径常量变化，其余三类字节相同。六宿主/47方法快照SHA未变，`snapshot_log_methods.py --check`通过；依赖和patches说明已同步，未伪刷新宿主。集成证据 `.work/v202-zq-log-20261106-140816109/integration-result.json`。
+- 14:11:08.834真实系统时间生成build-id `multiwindow-05.33.33-20261106-141108834`；target从13:09历史发行JSON读取 `ep32-2.0.0`，未读取历史APK。既有平台公钥/配置/profile摘要连续、keystore存在；最终作者指纹和APK证书保持。唯一完整入口为只读skill `build_aep.py`，由WORK_ROOT执行，全部temp/cache在工程.work，既有JDK17/SDK只读，不安装下载或修改skill，out历史大小/mtime未变。
+- runtime/apktool-build/apk-sign/apk-check/aep-create/aep-check六阶段完成；create载荷与APK签名自检true、envelope=false，structure仅结构/头签名检查通过。完整入口14:39:16.359真实exit1：finally删除 `.work/aep-build-ymceo0tp` 触发SAFE_DELETE_BULK_CONFIRM_REQUIRED（10017/50）。未重试清理、不绕过，旧拒绝现场同样保留；task41/52/61保持收尾阻塞，不能称整链exit0。
+- 新成品均在out，独占创建不覆盖：
+  - APK `multiwindow-05.33.33-20261106-141108834.apk`：207038470B，SHA256 `6353b939b9855133f38999cecde71a7327817f2bf8238ee92afa7a4f468bec52`。
+  - AEP `多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1411.aep`：207044864B，SHA256 `c9aeceeda8663e49758d9dbd878b270a154852fcdf2e33e7a3744e9be5b80fcf`。
+  - record `multiwindow-05.33.33-20261106-141108834.json`：2141659B，SHA256 `be7ac25aecc13f0c42c639716665395713dbc2c89b2516ca6843ee8fe18f89af`。
+  - create结果 `multiwindow-05.33.33-20261106-141108834.aep.json`：1228B，SHA256 `7dc7664043297ca4ab697a6b1c1f14533921e24e61c0143a23f3528f128e1a31`。
+- 14:59:43.310独立最终APK核验通过，证据 `.work/v202-zq-log-20261106-140816109/final-verification.json`、`final-extracted/`：三个真实DEX全部提取反汇编（5503/772/4831类），保存DEX摘要对应最终APK；五日志类、六宿主全方法指令/寄存器/分支/异常等价，新目录在两日志类DIR与写入方法中均确认，无旧/sdcard路径，canonical保护保留。Helper先发布normalized再回调、View不反写、两处r3=3不变，SO/作者/签名/兼容不变。首次核对脚本漏导入canonical_smali报NameError，仅补导入并复用已保存本次全DEX输出（逐DEX摘要和class_defs集合重新核对），没有重复大反汇编或降低检查。
+- 本次设备基线先只读确认：车1 `10.66.40.10:35555`，05.33.33/code5/API30，已有shell uid0未提权；实际当前已是13:55导入的旧目录V2.0.2 SHA `c6f7e53b7110da2f70d0d884055ee68c1254ec77040d316e999bab2f031a8360`、PID6943，而非更早V2.0.1。旧包/旧广播脚本未重跑。MAIN监听存活，近期开始/终态链无未结束导入；该观察不冒充内部锁证明。
+- 唯一新远端 `/data/local/tmp/aep-v202-zq-log-20261106-150028710.aep` 先确认不存在，push后SHA与新AEP完全一致；15:03:17.133仅一次无码IMPORT_AEP广播，delete_after_success=false，复用既有凭证，无重发。开始日志epoch1793948596.205匹配唯一源；终态epoch1793948604.858：`【车机增强】【AEP广播】增强成功`，本机收到时间15:03:26.467+08:00。系统 `/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk` SHA为新APK `6353b939…bec52`，目标挂载表对应新摘要；控制器正常升级内部记录旧挂载切换，本轮未另发解除或直接mount命令。进程自然换为12699，无手动重启。
+- 新目录导入前无本通道文件；F10 `mutwindown_1.log` 在15:03:28.315为5355B，15:05:29.932为68481B，增长63126B；新目录canonical与配置相同。实际行有毫秒时间戳，state/sr_callback/sr_gate/初始化等新诊断，保留consumer=unknown、snapshot=non_atomic；观察中paused=true、current_sr=false，不声称Unity消费或发送业务已跑通。
+- 两分钟窗口15:03:28.748至15:05:29.638，120.891秒、25次PID采样均12699；目标PID及目标事件过滤未观察Java fatal/native fatal/am_crash/am_anr，非全系统故障穷尽证明。F1原状态从新F10读为srlog=false，本轮未发送任何F1开/关命令，无sr_full_log文件，F1实际写入未测，不把两类静态目录核验说成F1运行通过。
+- 设备证据同审计目录 `car1-result.json`、`main-listener.sanitized.json`、`target-faults.sanitized.json`、F10脱敏首尾采样及单次发送marker；保留新增强及远端AEP，未删旧日志/清数据/卸载/整机重启/车辆属性写入/提权/直接挂载。无单测、历史APK/旧镜像读取、提交或发布。最后git diff --check通过；同步I/O、TOCTOU、多进程/磁盘故障/轮转及7天保留、色带人工复验、行驶/Unity消费仍未覆盖。
+
+### 2026-11-06 19:06:31.085 +08:00 - 专用工具本地化、V2.0.3来源验证与Pan最终发行
+
+- 授权与范围：继续已授权离线构建交付，工作根目录 `E:/muwindown/HozonMultiWindow-app-enhance`；原件/reference/宿主/凭据/历史out保护，保留所有旧失败和中断现场。不运行单元测试，不进行设备/推车/安装/发布/提交，不修改外部skill。
+- 工具迁移已生效：专用scripts/assets（运行库/平台公钥/公开配置）位于 `ROOT/.tools/app-enhance`，原始只读来源副本在其upstream；apktool `ROOT/.tools/apktool/apktool-2.12.1.jar`，SHA256 `66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa`。Python固定 `E:/WorkBuddy/resources/vendor/python/python.exe`（3.13.14）；JDK17 `C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot`、SDK `C:/Users/W/AppData/Local/Android/Sdk` build-tools36.1.0仍外部只读。未迁移Python/JDK/SDK，未改永久PATH；子进程temp/cache/home限制ROOT/.work。
+- 长期入口：`scripts/build_release.py` 和 `scripts/verify_release.py`，从ROOT运行、读 `metadata/local-tools.json`；前置身份和保护条件保留，完整build_aep六阶段保留。此前本地适配仅对精确Manifest收尾AccessDenied、完整unsigned及同摘要Manifest允许一次同目录增量重试，具体占用根因未确认，不声称根治。完整工作副本默认cleanup retained。新加本地aep.py create/verify `delete=False`，保留其临时目录，不改变加密/签名/载荷自检/结构验证逻辑，upstream和外部skill保持原样。
+- 来源发行 `multiwindow-05.33.33-20261106-180404674`：`.work/release-20261106T180402867/build-result.json` 18:28:50.606 exit0，runtime/apktool-build-incremental/apk-sign/apk-check/aep-create/aep-check六阶段真实完成。来源APK 207054854B，SHA256 `2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac`。旧AEP 207061836B，SHA `97a5070e31bf537aa782316842f1a456ca3aca9fc97b9396bed8e3904eef6fd5`，其作者显示名仍muwindown，仅作历史基线。
+- 来源独立验证：真实读取 `.work/verify-20261106T183614985/final-verification.json`，18:48:18.060 exit0、structure exit0，三DEX5503/772/4831类、五日志类/闭包、六宿主/早期入口、两日志路径/命名/容量/三天规则、业务保留、原SO和签名/身份兼容通过。第一次额外verify中断留下final-extracted只是中断现场，不能解释为包坏；不删除或覆盖该现场。
+- 作者用户指定为Pan：`.local/aep/author-profile.json`仅name由muwindown变Pan，id=muwindown、公钥、contact/homepage/activationMode等保持。新profile SHA256 `2cba9f5fb32ab6a9e59af805ff99bcff74472033f5dc507ed67af6cc9974383b`；精确回退姓名后SHA恢复原完整基线 `7074b57c5e236cb8ca81ceab622c9b9878b0f14d1980f9e587f7761d9eb89871`。build_release.py改为新profile摘要、Pan/id及回退旧摘要三重身份门禁，metadata/build-baseline.json同步；verify_release.py增加profile/包头作者完整比对，未直接删除原断言。
+- 已读取技能references/aep.md并按支持的已有最终签名APK分步流程执行。新build-id `multiwindow-05.33.33-20261106-185723972`，记录时间18:57:23，完成19:05:19.793；独占复制来源已签名APK为新同ID APK，逐字节SHA完全一致，未重新编译或重签，不假称本轮重新完成apktool。发行record明确sourceBuildId/sourceRecord/sourceFinalVerification及继承检查，旧发行不覆盖。
+- 本轮真实命令（完整参数在审计command.json）：固定Python `check_apk.py` → `new_aep_record.py` → `aep.py create --activation-mode vin` → `aep.py verify --mode structure --include-header`，四项及整体均exit0。check_apk重新反提取全部三DEX、运行组件/early entry/16KB/证书，通过且各DEX摘要/类数与来源最终验证一致。create真实载荷解密自检和APK签名验证通过（payloadVerified=true、apkSignatureVerified=true、envelopeVerified=false）；structure的header/schema=true，payload/envelope/apkSignature=false，范围仅结构与头签名，不伪称full。
+- 新包真实头 `author.name=Pan`、`author.id=muwindown`，完整公钥保持，指纹 `8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2`；enhancementId=com.hozonauto.multiwindow、vin模式、target ep32-2.0.0、V1.3.1标签/增强V2.0.3、原厂兼容条件保持，APK证书 `30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f`不变。未读取/打印完整VIN或激活码，普通同范围更新原码复用。
+- 最终交付（均ROOT/out）：
+  - `多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1857.aep`：207061828B，SHA256 `24e3f17b825e386c1319d837ebd392ae4a38ab9d33418072c0df2170b29649f3`。
+  - `multiwindow-05.33.33-20261106-185723972.apk`：207054854B，SHA256 `2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac`。
+  - `multiwindow-05.33.33-20261106-185723972.json`：2142938B，SHA256 `edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f`。
+  - `multiwindow-05.33.33-20261106-185723972.aep.json`：1228B，SHA256 `0a3cc72b6966e805133a4e64fb3d6b51fe760c2b01b63f485bf1d08efcfcba76`。
+- 审计 `.work/pan-release-20261106T185718025/`：invocation.json、四步command/stdout/stderr、check-apk.json、final-verification.json、entry-result.json，整体exit0、cleanup=retained；生成/结构/DEX反提取临时目录同样保留。历史out大小/mtime与受保护宿主摘要不变，旧失败断言和清理安全拒绝未被绕过。
+- `scripts/record_toolchain.py`已更新变化说明；19:06:31.007刷新 `metadata/toolchain-inventory.json` exit0，24项原始/本地SHA、diff与断言数量留证，inventory SHA `1448b32bd4fa2b982d547a2472b01459d3ac97a4ec443c4bcef8130efc0b6610`。外部skillModified=false，公钥/运行库/配置/JAR来源副本摘要连续。版本清单复用18:04已观测原始证据，不冒充本次重查版本。
+- 验证边界：本轮仅离线最终APK/AEP检查，不等于ART/设备/Unity/全组件多进程/轮转/磁盘恢复/时间回拨/冲突耗尽/生命周期/同步I/O性能验收；TOCTOU、跨线程非原子快照等既有风险保留。未单测、设备/实车/推车安装发布提交、AEP full信封解密，runtimeVerified=false。长期记忆已明确Pan及新默认工具路径。
+
+
+## 2026-11-06T19:27:48.656+08:00 - ?1 Pan V2.0.3?????????
+
+- ???????1???????????serial 10.66.40.10:35555???05.33.33???code5??????????????/data/local/tmp/aep-v203-pan-20261106-192201686.aep?19:25:01.125?????????
+- ??APK SHA?6353b939b9855133f38999cecde71a7327817f2bf8238ee92afa7a4f468bec52??2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac??185723972??APK?????PID10421?30323??force-stop?120.62?25?PID?30323?????Java/native fatal?am_crash/am_anr?0????????
+- F10??mutwindown-20261106-1925.log?1198???67751B??????????????????????F1??????????????????F1???10MB??/??/????/3???????SR???frame?gate reason=paused?initialized=false/current_sr=false????Unity????????
+- ??.work/car1-v203-20261106T192201427/car1-result.json???MAIN/??/F10?????????????/??/????/????/??mount??????????????????
+
+### 2026-11-06T19:45:22.703+08:00 - 车1扩展驻车验收与原值恢复
+
+- 本条补充可读记录，保留上一条既有编码损坏现场。沿用用户自主驻车验收及临时应用页面/日志开关授权，先加载app-enhance、device-validation及Android UI技能；黑屏/唤醒未生效先加载systematic-debugging取电源、显示、活动边界证据，不改代码、不出包、不运行单元测试。
+- 证据目录按真实系统毫秒创建：`.work/car1-extended-20261106T193407211/`。固定Python `E:/WorkBuddy/resources/vendor/python/python.exe`，ADB为已授权SDK/platform-tools/adb.exe，每条显式`-s 10.66.40.10:35555`。只读既有uid0身份，未执行root或提权；系统05.33.33/code5/API30/ARM64保持。
+- 本次未push、未发送IMPORT_AEP，保留19:25已成功导入的Pan V1.3.1/增强V2.0.3/build185723972。系统实际APK与本地最终APK SHA256均为`2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac`；本地三DEX摘要与此前最终APK反汇编证据一致。四轮目标PID和开关前PID均30323；只读缓存/有界窗口未见目标Java/native fatal或am_crash/am_anr，非全系统或全部时间无异常保证。
+- 原逻辑前台为user0 MainActivity/task77008/ActivityRecord cdea666，但不可见，截图全黑；PowerManager明确Asleep，Display OFF。只发一次KEYCODE_WAKEUP，退出0但未唤醒；按Manifest原MAIN/LAUNCHER请求MainActivity，投递同一既有实例。19:38:09.180记录setUnityPaused=false，但后续仍paused=true/current_sr=false/initialized=false，未见init_finished或allowed。失败仅指本次唤醒目标未达成，不能据此确证SR产品故障；未扩大车辆电源、车辆属性或绕过休眠操作。
+- 精读RoadTestReceiver后确认ROADTEST为动态注册，cmd=srlog_on/off只切应用内存字段；缺cmd路径只记当前静态快照并ignored_missing_command，不执行开关。19:39:19.661精确当前回执srlog=false；19:39:20.665临时开启后true。开启前无F1真实日志，避免触发既有容量/过期淘汰；约32秒自然观察（末20秒有界Logcat）后仍无sr_full_log文件，SR gate关闭且写链在gate及初始化之后，所以秒名/内容/增长记条件不足，不记I/O失败、不伪造帧。finally发送srlog_off，19:39:52.994独立空命令回执false；lcc=true/nnpIcon=true/adas=true/naming=0/swap=false前后保持。
+- F10真实文件mutwindown-20261106-1925.log：19:35:13为321149B，19:40:49为504414B，19:42:21为552010B，分钟名、毫秒行时间、诊断实际写出。直接exec-out采集554162B正文，优先于shell可能截断/空行的尾部；从19:25起本通道1005条callback/1004条gate，未见F10失败恢复摘要、lock_contention/lock_busy/lock_path_redirect/sr_error/sr_lock；目标Logcat未见RoadTestLog后备警告。仅证明自然窗口未观察到，不代表主动故障注入、竞争及恢复通过。
+- 静态规则复核：F10每卷10000000B/最多2份；F1每卷10000000B/最多5份/秒级文件名及同秒序号/AGE259200000ms（3天mtime），清理在append内，不是独立后台定时保证。未制造容量/过期文件、未删除车端真实日志、未调时钟；运行轮转/淘汰及覆盖时长留自然观察。
+- 恢复核验：末态仍同一MainActivity/task77008、Asleep/OFF、PID30323、同APK SHA、F1=false，未有待用户代为恢复的本轮开关。无清数据、卸载、force-stop关键进程、整机重启、直接mount、车辆属性/时间写入、驾驶/辅助驾驶触发；无关日志未读。
+- 合并结果矩阵：7通过、1失败（唤醒尝试）、4条件不足、2人工确认。报告`.work/car1-extended-20261106T193407211/acceptance-report.html`，机器结果`extended-result.json`，另有commands.jsonl、f1-result.json、static-evidence.json、前后状态/截图、F10及目标日志脱敏证据。
+- 一次性人工清单：正常驻车由原车合法方式亮屏后目视真实SR页/加载/四钮可达和卡片恢复；SR已初始化且当前页自然放行时补F1秒名/内容/增长及原值恢复；自然积累复核轮转/3天mtime及覆盖时长；确需动态颜色/激活暂停/轨迹障碍才由乘员在合法安全环境观察，驾驶中不ADB。范围非全覆盖，未证Unity消费ACK、严格同帧、故障注入、多进程/长期I/O性能、冷启动/整机重启及全部车型。
+
+
+## 2026-11-06T20:10:24.672+08:00 - ?1??????SR?F1??
+
+- ????????????????Pan??PID30323?20:06???initialized=true/paused=false/current_sr=true?gate=allowed?ENVIRONMENT_DATA????returned?unity_ack=none/rendered=unknown??????????
+- 20:09:11.615?F1??false????F1?????srlog_on???sr_full_log_20261106-200915.txt?403B???48492B???1500B???????20???????RoadTestLog???fatal?20:09:38.559?????????srlog=false??????PID??????????????????????????
+- ????/????????????/??/????/3??????????????normalized nnp=2???????????????????????????????????????ADB/?????.work/car1-lit-20261106T2009116140800/result.json?
+
+
+## 2026-11-06T20:13:23.896+08:00 - ???????????????
+
+- ?????????????????????????????????????Pan V1.3.1/??V2.0.3 build185723972??????SHA????????SR???/????/?????F10?F1?????F1????????????????????????
+- ??????ADB???/???????????????????????????10MB???F10??/F1????????F1??3?mtime????????????/???????????????????????????????/??????F1??????????????????????????????
+- ????Pan????????ID/??/??ID????????????/?????????????/????/?????????

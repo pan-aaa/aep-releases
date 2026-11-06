@@ -17,7 +17,21 @@ __pycache__/
 # APK 增强工作区的可再生产物与临时目录
 HozonMultiWindow-app-enhance/.work/
 HozonMultiWindow-app-enhance/.local/
-HozonMultiWindow-app-enhance/target/
+HozonMultiWindow-app-enhance/target/*
+!HozonMultiWindow-app-enhance/target/java/
+!HozonMultiWindow-app-enhance/target/decoded/
+HozonMultiWindow-app-enhance/target/decoded/*
+!HozonMultiWindow-app-enhance/target/decoded/AndroidManifest.xml
+!HozonMultiWindow-app-enhance/target/decoded/apktool.yml
+!HozonMultiWindow-app-enhance/target/decoded/smali/
+!HozonMultiWindow-app-enhance/target/decoded/smali_classes2/
+!HozonMultiWindow-app-enhance/target/decoded/smali_classes3/
+!HozonMultiWindow-app-enhance/target/decoded/res/
+HozonMultiWindow-app-enhance/target/decoded/res/**
+!HozonMultiWindow-app-enhance/target/decoded/res/**/
+!HozonMultiWindow-app-enhance/target/decoded/res/**/*.xml
+!HozonMultiWindow-app-enhance/target/decoded/res/**/*.png
+!HozonMultiWindow-app-enhance/target/decoded/res/**/*.webp
 HozonMultiWindow-app-enhance/input/
 HozonMultiWindow-app-enhance/reference/
 HozonMultiWindow-app-enhance/out/*.apk
@@ -25,3 +39,15 @@ HozonMultiWindow-app-enhance/out/*.idsig
 
 # 审计会话临时目录（含解密载荷，不入库）
 .aep-verify/
+
+# 本地凭据、工具、会话记忆与发行记录仅原地保留
+.local/
+.work/
+.tools/
+.workbuddy/
+HozonMultiWindow-app-enhance/out/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem

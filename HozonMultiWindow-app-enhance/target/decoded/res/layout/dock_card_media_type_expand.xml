@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.hozonauto.commonbase.widget.HzLinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/dock_card_cl_type_expand" android:background="@drawable/neutral_color_background_surface_quaternary" android:padding="@dimen/px_1" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="@dimen/px_16"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_vertical" android:id="@id/dock_card_type_rv" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="fill_parent" />
+    <com.hozonauto.commonbase.widget.HzImageView android:id="@id/dock_card_iv_arrow_close" android:layout_width="@dimen/px_14" android:layout_height="@dimen/px_14" android:src="@drawable/ic_music_expand_nor_ep32" />
+</com.hozonauto.commonbase.widget.HzLinearLayout>

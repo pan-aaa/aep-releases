@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:height="@dimen/dp_12" android:width="@dimen/dp_1" android:drawable="@drawable/brand_color_brand_default_lassie" />
+</layer-list>

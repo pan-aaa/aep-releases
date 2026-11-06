@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/cl_main" android:background="@drawable/left_card_popup_bg_first_grade" android:layout_width="610.0dip" android:layout_height="258.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/iv_alarm_breakdown" android:layout_width="216.0dip" android:layout_height="146.0dip" android:layout_marginTop="46.0dip" android:layout_marginStart="40.0dip" />
+    <TextView android:textSize="36.0sp" android:textColor="@color/color_left_card_instrument_fault" android:gravity="center" android:id="@id/tv_alarm_content" android:layout_width="304.0dip" android:layout_height="fill_parent" android:layout_marginTop="47.0dip" android:layout_marginBottom="67.0dip" android:lineSpacingExtra="-8.0dip" android:layout_marginEnd="50.0dip" android:layout_toEndOf="@id/iv_alarm_breakdown" />
+    <ImageView android:id="@id/iv_cancel_popup" android:layout_width="80.0dip" android:layout_height="80.0dip" android:layout_marginTop="10.0dip" android:src="@drawable/icon_popup_close" android:layout_marginStart="20.0dip" />
+</RelativeLayout>
