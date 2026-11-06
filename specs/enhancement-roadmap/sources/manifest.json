@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-11-06T23:31:02.756+08:00",
+  "sourceWorktree": "C:\\Users\\W\\WorkBuddy\\Worktrees\\muwindown\\main-b59b4972",
+  "sourceCommit": "8171d4b9a827af82726e81c6384e5a7bb77a6089",
+  "uncommittedDocuments": true,
+  "byteIdenticalCopies": [
+    {
+      "original": "docs/经验交接差异报告-20261105.md",
+      "local": "sources/main-b59b4972/docs/经验交接差异报告-20261105.md",
+      "sha256": "757a83ff5f42dfbc8f98135fd71b8451714417725512ee618506f184189d4f81",
+      "bytes": 52994
+    },
+    {
+      "original": "docs/最新差异与合并方案-20261106.md",
+      "local": "sources/main-b59b4972/docs/最新差异与合并方案-20261106.md",
+      "sha256": "abbc89182f55212076801d1c0b7dade32c285880c1a368a805038af58ddf6033",
+      "bytes": 14802
+    },
+    {
+      "original": "docs/验证执行清单-20261106.md",
+      "local": "sources/main-b59b4972/docs/验证执行清单-20261106.md",
+      "sha256": "af0dfea731c9b55dde0257e766c09dd0b95c321034a500ecff16a6da1a6dc1d9",
+      "bytes": 17077
+    },
+    {
+      "original": "specs/experience-gap-analysis/map.md",
+      "local": "sources/main-b59b4972/specs/experience-gap-analysis/map.md",
+      "sha256": "fdfb960b85b3a1e5726cecd7540fa7fdc8bdf0bdfd0cf2228a6249ba9e134aee",
+      "bytes": 2311
+    },
+    {
+      "original": "specs/experience-gap-analysis/tickets/01-reliability-acceptance.md",
+      "local": "sources/main-b59b4972/specs/experience-gap-analysis/tickets/01-reliability-acceptance.md",
+      "sha256": "e01be0965da481a209ecd961ca86ba1514b76d1f89274b527ebd186bcd4c9a66",
+      "bytes": 1046
+    },
+    {
+      "original": "specs/experience-gap-analysis/tickets/02-exclusive-feature-scope.md",
+      "local": "sources/main-b59b4972/specs/experience-gap-analysis/tickets/02-exclusive-feature-scope.md",
+      "sha256": "e5b0da6e2f1a942161d742ba6ac93fe93a2c11d97637560c6e25e86088ec3602",
+      "bytes": 962
+    },
+    {
+      "original": "specs/experience-gap-analysis/tickets/03-release-gate-scope.md",
+      "local": "sources/main-b59b4972/specs/experience-gap-analysis/tickets/03-release-gate-scope.md",
+      "sha256": "d92129b0543d32678005e30c6e368d6be4e8f3e2c9f4f66354fc37bae310a38e",
+      "bytes": 855
+    }
+  ]
+}

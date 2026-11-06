@@ -1,0 +1,304 @@
+{
+  "checkedAt": "2026-11-06T23:31:53.921+08:00",
+  "baselineCommit": "cf6dc7a0c9440863e3b775ac75037086b561ce33",
+  "buildId": "multiwindow-05.33.33-20261106-185723972",
+  "apkSha256": "2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac",
+  "dexFromFinalApkMatchSavedExtraction": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "03c250d13141e88c50974de96bdb9743d96a3765a52c52c871f5ef9e4c576952",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "82bb152ef822e14e62703df2957075de996c0212df5360022b1ab2d718668c7c",
+      "classes": 4831
+    }
+  ],
+  "methodComparisons": [
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "sha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "cachedFinalSha256": "b1a31e1f716c694e4672dd75a0ee01fc34f7d943d38d024b7df6b8fe27779785",
+      "allMethodsCompared": 31,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "sSrFrameTick()V",
+          "start": 4589,
+          "end": 4620
+        },
+        {
+          "method": "logSRFull()V",
+          "start": 937,
+          "end": 2471
+        },
+        {
+          "method": "setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+          "start": 4622,
+          "end": 5370
+        },
+        {
+          "method": "makeDecisionPts()V",
+          "start": 2473,
+          "end": 3286
+        },
+        {
+          "method": "v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V",
+          "start": 3657,
+          "end": 3928
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "sha256": "195c86d52034dfe56d1f196c8b8570d9f05afd1810a4262fc779712e7baea692",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "cachedFinalSha256": "063be7250b8546eff152c64831d7ed44dec3576d179524e3976f326fedb547ad",
+      "allMethodsCompared": 32,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+          "start": 1550,
+          "end": 1746
+        },
+        {
+          "method": "sendNnpStateOverride(Ljava/lang/String;)V",
+          "start": 571,
+          "end": 641
+        },
+        {
+          "method": "canSendData2Unity()Z",
+          "start": 766,
+          "end": 795
+        },
+        {
+          "method": "setTbtStatus(Z)V",
+          "start": 1933,
+          "end": 1969
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "sha256": "72f339dd8b0fe7eac0b9f388672e5bb266cc6d6b7341583ecd8031e314d95da9",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "cachedFinalSha256": "30e3a9087df9562b9b3135bcca10cd11f6e3f3c61ad96fb3ce4e7be8e18289f2",
+      "allMethodsCompared": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+          "start": 51,
+          "end": 82
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "sha256": "6fed7c689c413dce047caa768fd4dc0aed9911d45858b182f21f9b3931c1d53f",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "cachedFinalSha256": "472996b14d5749510ff34dd48ab4e4aa72d1b61723e32c9b151783707b91f7b8",
+      "allMethodsCompared": 75,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "initRightFaultView()V",
+          "start": 1038,
+          "end": 1366
+        },
+        {
+          "method": "onDestroy()V",
+          "start": 3622,
+          "end": 3785
+        },
+        {
+          "method": "lambda$initRightFaultView$8$MainActivity(Lcom/hozonauto/multiwindow/map/nav/fault/RightFaultView;Z)V",
+          "start": 2311,
+          "end": 2391
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "sha256": "926cbb105bfcd89fd73be165b133c186ebbbf64198d859b20f61e41486522f9f",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "cachedFinalSha256": "bdebba18860b531961089df3d3c023d43019a4d98f9d74c27f0608c6348879de",
+      "allMethodsCompared": 12,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "ssInit(Landroid/app/Activity;)V",
+          "start": 84,
+          "end": 204
+        },
+        {
+          "method": "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+          "start": 479,
+          "end": 638
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/commonbase/carservice/connect/CarServiceConnection.smali",
+      "sha256": "efd0729579b574c7059f1c9d392dea3718c886012db584dec84bbe9200c034d3",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes2/com/hozonauto/commonbase/carservice/connect/CarServiceConnection.smali",
+      "cachedFinalSha256": "292771c562643eafa8a2744b52ce697b15ff84286030399791787865c5d501cd",
+      "allMethodsCompared": 18,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "getCarSpeed()F",
+          "start": 299,
+          "end": 318
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali",
+      "sha256": "25dacfb05142fa378999d8d88f41a327f8542c0c8491671024d962b3c63e691d",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali",
+      "cachedFinalSha256": "69f839eb832b442afa3f9f8a2db9a366fca76388bae911b444f1a717a6138d5e",
+      "allMethodsCompared": 28,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "getCarSpeed()F",
+          "start": 1169,
+          "end": 1192
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/adas/IntelligenceDrivingManager$4.smali",
+      "sha256": "a33b3151979fed22cfaa97ffe6201016b70ed63e88e32061499b519b18cbe74d",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes2/com/hozonauto/adas/IntelligenceDrivingManager$4.smali",
+      "cachedFinalSha256": "fba118e418aaf36ef58af0c9dfe495847eb8e74873c43698b53ddb40e1ed266c",
+      "allMethodsCompared": 5,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+          "start": 38,
+          "end": 182
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+      "sha256": "944c2a11701662119106fb444b6a4ffbd8efc4ac2b4258d2ba5e9f81f99e0841",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+      "cachedFinalSha256": "e6cd8b78e232f6a00009cada5061615b0f362512cb056ff38ed91b764637bcb0",
+      "allMethodsCompared": 17,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": [
+        {
+          "method": "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+          "start": 545,
+          "end": 650
+        }
+      ]
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali/ap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct.smali",
+      "sha256": "ae7952a28726cfdb632d079e670f809ea1672e5f01e5c2b3618361407f74727b",
+      "cachedFinal": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-extracted/classes/ap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct.smali",
+      "cachedFinalSha256": "ae7952a28726cfdb632d079e670f809ea1672e5f01e5c2b3618361407f74727b",
+      "allMethodsCompared": 0,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true,
+      "locations": []
+    }
+  ],
+  "otherInspectedFiles": [
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "e9c50d6a86e7838c9fe3ed09d8a935135714d2961628c28dcbfb2671cbbd0134"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/res/layout/activity_main.xml",
+      "sha256": "fec8dabb8b1b20aab01670053a73ff26599581f70ae15bb97cc30c9c1871c0bc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/res/layout/dock_card_carstatus_right.xml",
+      "sha256": "e04e2bc4942b01d2280a09c11a1d71ae924dee09843a7d5d70b92e0c9a17e1e6"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/res/values/dimens.xml",
+      "sha256": "4c10a986b0c5fb04dd97f6833af7290e760b97bd301b05d7de70f794653224a3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/scripts/build_release.py",
+      "sha256": "be73c6168acfcea872c4a3e47c377e6f07a63e675895c2b2612b6959cb963bff"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/scripts/verify_release.py",
+      "sha256": "4b263264561d70ec4526bb671763582436e3ecb65e332174aafc442292d7df93"
+    }
+  ],
+  "snapshotCheck": {
+    "exitCode": 0,
+    "stdout": "校验通过：6 个宿主，47 个完整方法；所有整文件 SHA256 一致"
+  },
+  "historicalEvidence": [
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/pan-release-20261106T185718025/final-verification.json",
+      "sha256": "f7d5cfaff8e4d56672294839e010c15572cbad7e26129699b7b51336ddc899d5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985/final-verification.json",
+      "sha256": "3c23af1172aa0fb9777c8cfe3f5903badefa5e7764345afea80c2f65286cb9f6"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v203-20261106T192201427/car1-result.json",
+      "sha256": "d0f09a563bd2f55515e52722e0a51524cd059ca677122c8e538e70ca992f0ef5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lit-20261106T2009116140800/result.json",
+      "sha256": "2ac45f163e2c450747056afa454308a6c06b51be7edad4a3c6221c27dfc61b0b"
+    }
+  ],
+  "historicalCarSummary": {
+    "buildId": "multiwindow-05.33.33-20261106-185723972",
+    "afterApkSha256": "2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac",
+    "observationElapsedS": 120.62,
+    "f10NewDirectoryChecks": {
+      "filesExist": true,
+      "grewDuringObservation": true,
+      "millisecondTimestampObserved": true,
+      "newDiagnosticsObserved": true,
+      "canonicalPath": "/storage/emulated/0/Download/zq-log/Mutwindown"
+    },
+    "crashObservation": {
+      "javaFatalMarkers": 0,
+      "nativeFatalMarkers": 0,
+      "targetAmCrash": 0,
+      "targetAmAnr": 0,
+      "scope": "两分钟初始目标PID过滤及目标事件；不穷尽debuggerd独立PID或所有系统故障"
+    }
+  },
+  "historicalF1Summary": {
+    "startedAt": "2026-11-06T20:09:11.615+08:00",
+    "endedAt": "2026-11-06T20:09:38.675+08:00",
+    "originalSrlog": false,
+    "restored": true,
+    "sampleBytesObserved": 1500,
+    "newSecondNamedFiles": [
+      {
+        "size": 48492,
+        "path": "/storage/emulated/0/Download/zq-log/Mutwindown/sr_full_log_20261106-200915.txt"
+      }
+    ]
+  },
+  "boundary": "Fresh read-only APK/DEX digest and current-to-cached-disassembly method comparison. Historical disassembly reused; no fresh disassembly, build, AEP check, unit test or device action. XML is current source evidence, not runtime geometry."
+}
