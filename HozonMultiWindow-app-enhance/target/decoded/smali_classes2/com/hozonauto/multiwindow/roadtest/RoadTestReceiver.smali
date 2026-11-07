@@ -381,6 +381,14 @@
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogSwitch(Ljava/lang/String;Z)V
 
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;->iconOf(Z)I
+
+    move-result v1
+
+    const/4 v0, 0x3
+
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->setIcon(II)V
+
     return-void
 .end method
 
@@ -410,6 +418,14 @@
     const-string v0, "naming_mode"
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogSwitchInt(Ljava/lang/String;I)V
+
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;->iconOfMode(I)I
+
+    move-result v1
+
+    const/4 v0, 0x2
+
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->setIcon(II)V
 
     return-void
 .end method
@@ -441,6 +457,14 @@
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogSwitch(Ljava/lang/String;Z)V
 
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->iconOf(Z)I
+
+    move-result v1
+
+    const/4 v0, 0x1
+
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->setIcon(II)V
+
     return-void
 .end method
 
@@ -470,6 +494,20 @@
     const-string v0, "adas_always_on"
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogSwitch(Ljava/lang/String;Z)V
+
+    if-eqz p1, :ss_shortcut_adas_off
+
+    const v1, 0x7f070564
+
+    goto :ss_shortcut_adas_apply
+
+    :ss_shortcut_adas_off
+    const v1, 0x7f070565
+
+    :ss_shortcut_adas_apply
+    const/4 v0, 0x0
+
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->setIcon(II)V
 
     return-void
 .end method

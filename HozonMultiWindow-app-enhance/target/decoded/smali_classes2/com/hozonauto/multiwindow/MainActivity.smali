@@ -1073,9 +1073,23 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
+    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+
+    if-eqz v1, :ss_adas_initial_off
+
     const v1, 0x7f070564
 
+    goto :ss_adas_initial_apply
+
+    :ss_adas_initial_off
+    const v1, 0x7f070565
+
+    :ss_adas_initial_apply
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
 
     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;
 
@@ -1118,6 +1132,10 @@
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
 
     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;
 
@@ -1163,6 +1181,10 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
+    const/4 v1, 0x2
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+
     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;
 
     invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;-><init>(Landroid/widget/ImageView;)V
@@ -1204,6 +1226,10 @@
     move-result v1
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x3
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
 
     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;
 
@@ -3629,6 +3655,8 @@
     .locals 3
 
     .line 1236
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->release(Landroid/app/Activity;)V
+
     invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->detach(Landroid/app/Activity;)V
 
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onDestroy()V

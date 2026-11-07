@@ -3,7 +3,8 @@
   "dexPartition": "smali_classes3",
   "minApi": 28,
   "packagePrefixes": [
-    "com/hozonauto/multiwindow/collection/"
+    "com/hozonauto/multiwindow/collection/",
+    "com/hozonauto/multiwindow/ui/"
   ],
   "compileOnlyStubs": []
 }

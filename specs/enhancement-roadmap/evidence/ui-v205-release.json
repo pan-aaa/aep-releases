@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-07T12:46:27.122533+08:00",
+  "buildId": "multiwindow-05.33.33-20261107-122326148",
+  "productVersion": "V1.3.1",
+  "enhancementRevision": "V2.0.5",
+  "scope": "Preserve collection and add four-shortcut icon synchronization.",
+  "deliveryStatus": "static-package-verified; long-running-device-rollout-held-pending-G05-review",
+  "entry": {
+    "at": "2026-11-07T12:40:35.425+08:00",
+    "buildId": "multiwindow-05.33.33-20261107-122326148",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "exitCode": 0,
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T122255725",
+  "finalVerification": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T122255725\\final-verification.json",
+    "sha256": "9b4a4abdf79a974a081675a5e606c53a1fba1d2f410ea6bbb423484eb9c5f26c",
+    "bytes": 47352
+  },
+  "stableHandoff": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ui-state-20261107\\stable-handoff.json",
+    "sha256": "8fc5dcc43cd57a52c756ba03a742c0f3f29f66b6755b1efd9b2f8d3c72b8818d",
+    "bytes": 2419
+  },
+  "frozenProductionInputsMatched": 10,
+  "generationReport": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-35wbj58q\\report.json",
+    "sha256": "0412b2a3f5a7a10ef65b72f3855a94b9d174af7770cf12c59e62552891116cbe",
+    "bytes": 40739
+  },
+  "generationSourceCount": 5,
+  "generationClassCount": 9,
+  "generationCommandExitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.apk",
+      "size": 207071238,
+      "sha256": "818634375d7c1d4e15b984876bd4890f74647a2188c625be8127fd5188fc3fc5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep",
+      "size": 207078178,
+      "sha256": "1a88630ab751f21d089001fe2bae2ae2c5f466c1645bb6ca5b10436f9b8e81dd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.json",
+      "size": 2143190,
+      "sha256": "bbc3c250b18a2811477a0e6eba4dff824d3c1b0b4439a2320a2ffe927ab98a2d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.aep.json",
+      "size": 1228,
+      "sha256": "8af6a47f7774b8bd5d50e84ca534c61c4fcfb41592b0ffbf58dc939eb25d8a3d"
+    }
+  ],
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "60cbcf98c42086c6a5cb852d7d795c9f9c77bbd98d42be250970cf2fa7028fae",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "d0221cdc9b068071624ed8d3c27aa91a559ad9e24a87ae422eacb21663d757a4",
+      "classes": 4840
+    }
+  ],
+  "comparisonBaseline": "multiwindow-05.33.33-20261106-185723972",
+  "allDexDifferencesFromPrevious": [
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "methods": [
+        "updateNnpState(I)V",
+        "updatePilotState(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "methods": [
+        "initRightFaultView()V",
+        "onCreate(Landroid/os/Bundle;)V",
+        "onDestroy()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "methods": [
+        "ssSaveLccBand(Landroid/content/Context;Z)V",
+        "ssSaveNamingMode(Landroid/content/Context;I)V",
+        "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+        "ssSaveState(Landroid/content/Context;Z)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "methods": [
+        "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "methods": [
+        "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    }
+  ],
+  "finalFeatureClasses": [
+    "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+    "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+    "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;"
+  ],
+  "finalArchiveChanges": [],
+  "staticCounts": {
+    "methods": 97,
+    "invoke": 969,
+    "booleanFields": 124,
+    "wideOperands": 367,
+    "localMembers": 310
+  },
+  "staticErrorCount": 0,
+  "inheritedMemberDiagnosticCount": 34,
+  "nativeLibrariesUnchanged": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "identityAndCompatibilityUnchanged": true,
+  "historicalSixHostSnapshotsUnchanged": true,
+  "loggingConstantsAndNamingVerified": true,
+  "historicalOutUnchanged": true,
+  "buildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "aepCreate": {
+    "headerVerified": true,
+    "payloadVerified": true,
+    "envelopeVerified": false,
+    "apkSignatureVerified": true,
+    "verificationScope": "author-create-self-check"
+  },
+  "independentStructure": {
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "verificationScope": "structure-signature-only"
+  },
+  "deltaFromFrozenCollection": {
+    "buildId": "multiwindow-05.33.33-20261107-111940565",
+    "newJavaClasses": 1,
+    "changedHostClasses": 2,
+    "changedHostMethods": 6,
+    "unchangedCollectionGeneratedClasses": 8,
+    "basis": "mainline source and preflight; not an independent final-APK delta review"
+  },
+  "independentFinalReview": {
+    "status": "incomplete-platform-block",
+    "completed": "103 input records; 10 frozen digests matched",
+    "notCompleted": "independent source/generated/host and final APK/AEP review"
+  },
+  "newUnresolvedFinding": {
+    "id": "G05",
+    "source": "geometry-lcc/GEOMETRY-CONTRACT.md (interrupted draft)",
+    "finding": "Diagnostic reads s_x[0] and s_type[0] after null checks without length checks.",
+    "status": "mainline saw exact reads; full trigger/impact and corrective release not completed",
+    "affects": [
+      "frozen V2.0.4 geometry",
+      "unchanged V2.0.5 geometry"
+    ],
+    "decision": "Preserve successful package checks; hold recommendation to begin long-running device collection pending review."
+  },
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "deviceActionsRun": false
+}

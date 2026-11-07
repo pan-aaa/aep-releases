@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-07T12:46:27.122533+08:00",
+  "status": "static-investigation-integrated",
+  "buildId": "multiwindow-05.33.33-20261107-111940565",
+  "report": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\RESULT.md",
+    "sha256": "2d272b54f94ced3f66d6dc94fbcb5279a9a52543c2f782705a70efe643da498f",
+    "bytes": 26001
+  },
+  "manifest": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\manifest.json",
+    "sha256": "59e456b9cfe67c3639ca75a93929254af3959af30834d8d4a864566537141d63",
+    "bytes": 588880
+  },
+  "manifestValidation": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\manifest-validation.json",
+    "sha256": "8b1b64033bcf930de01e323eeb02bad039c3a04899ba5a82b60292e5dfe219bf",
+    "bytes": 243
+  },
+  "verification": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\verification.json",
+    "sha256": "676f586c802aae367ad75c1c6be856672102241023e78d7f5c71ed371fc06c2e",
+    "bytes": 180667
+  },
+  "recordedVerification": {
+    "at": "2026-11-07T12:13:19.656557+08:00",
+    "source_records": 762,
+    "external_records": 5,
+    "snapshot_mismatches": [],
+    "live_drift": [],
+    "strict_equal_methods": 3800,
+    "reviewed_equivalent_methods": 4,
+    "unresolved_method_differences": [],
+    "missing_command_logs": [],
+    "recorded_command_failures": [
+      {
+        "index": 6,
+        "args": [
+          "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+          "-encoding",
+          "UTF-8",
+          "--release",
+          "8",
+          "-cp",
+          "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+          "-d",
+          "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\driver",
+          "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\DexEvidence.java"
+        ],
+        "exit_code": 1,
+        "output": "commands\\compile-driver.txt"
+      }
+    ]
+  },
+  "manifestCheckedFilesByProducer": 2255,
+  "mainlineScope": "Read complete report/candidate; matched key report and manifest digests. Did not repeat 2255-file producer verification.",
+  "decisions": {
+    "ticket05": "open: ROM permission/tool identities and external swap consumer unknown",
+    "ticket06": "closed: static investigation and three-option assessment only",
+    "iconFix": "V2.0.5 mainline package verified; independent review interrupted"
+  },
+  "runtimeVerified": false,
+  "deviceActionsRun": false
+}

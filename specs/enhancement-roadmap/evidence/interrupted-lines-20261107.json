@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-07T12:46:27.122533+08:00",
+  "platformError": "This request was blocked by our safety systems. Reason: Potentially unintended activity.",
+  "specificDeniedAction": null,
+  "retriedOrRedelegated": false,
+  "geometry": {
+    "status": "interrupted-incomplete",
+    "finalResultExists": false,
+    "reportedComparedClasses": 28,
+    "reportedComparedMethods": 281,
+    "reportedMatrixRows": 100,
+    "files": [
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\GEOMETRY-CONTRACT.md",
+        "sha256": "650764b2d7b69c3b4ea54a8fe207f9e2656b263c25e3fad260fbcbdb36b4cf45",
+        "bytes": 13186
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\EVIDENCE-INDEX.md",
+        "sha256": "47ab43aed1f2e82890bbb855fa5a4d884e5921ce14bc8eabca9949e20792622a",
+        "bytes": 17227
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\ORIGINAL-CURRENT.md",
+        "sha256": "bec8f6c9eaba73b6ff4c9e38e4150cee255867ff8359402708ae4980b1572636",
+        "bytes": 2676
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\FINAL-SOURCE-COMPARE.json",
+        "sha256": "7af75926581ca20eecc63b49a0214b7992772ba700f48d021fea7ec14002e1bd",
+        "bytes": 18882
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\STATE-GATE-MATRIX.json",
+        "sha256": "fc423e4643d9ceb8c2e0c4f27cb02e54187b0e8a9f5c1719be25f3844fd1937a",
+        "bytes": 26509
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\STATE-GATE-MATRIX.csv",
+        "sha256": "b439728ed96964d8d79523ebf50d6e6e742f7aabea58f766b32d0575ae6bb902",
+        "bytes": 4881
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\ARTIFACT-BINDING.json",
+        "sha256": "8e5e47f223b93ead69207afc588ae3b116e69620c53f557d3d3fea828da4d3eb",
+        "bytes": 49961
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\INPUT-MANIFEST.json",
+        "sha256": "aee861b7762336009e41b15eafc64abbcb284f6412fc327a12af4b4e5f00f910",
+        "bytes": 21511
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\ORIGINAL-METHOD-COMPARE.json",
+        "sha256": "0bdc2623fbf81d69d1cceaf236e6a855b6b1f40b04a31a460a806ce2df549d8a",
+        "bytes": 111626
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\HISTORICAL-DEVICE.json",
+        "sha256": "2eb052771217de7b3e69fa17e3a47da6293c2e9cd52a2d38ff36612463b2ad4c",
+        "bytes": 1648
+      }
+    ],
+    "snapshots": [
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\interrupted-20261107\\GEOMETRY-CONTRACT.md",
+        "sha256": "650764b2d7b69c3b4ea54a8fe207f9e2656b263c25e3fad260fbcbdb36b4cf45",
+        "bytes": 13186
+      },
+      {
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\interrupted-20261107\\ORIGINAL-CURRENT.md",
+        "sha256": "bec8f6c9eaba73b6ff4c9e38e4150cee255867ff8359402708ae4980b1572636",
+        "bytes": 2676
+      }
+    ],
+    "boundary": "Preserved existing draft and records only; no resumed investigation or final review. Tickets 07/11/12 remain open."
+  },
+  "independentV205": {
+    "status": "interrupted-incomplete",
+    "manifest": {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\inputs\\20261107T123455452677\\manifest.json",
+      "sha256": "df34d29e823661760f2539751b4ad34b74b1f352258095814e140ae5957f8a31",
+      "bytes": 65122
+    },
+    "fileRecords": 103,
+    "frozenInputsMatched": 10,
+    "missing": [],
+    "unstable": [],
+    "sourceAndFinalReviewCompleted": false
+  },
+  "mainline": {
+    "existingReleaseEntryCompleted": true,
+    "independentPassClaimed": false,
+    "newProductionChangesAfterHandoff": false,
+    "deviceActionsRun": false
+  }
+}

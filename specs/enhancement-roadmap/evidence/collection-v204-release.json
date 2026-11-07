@@ -4,7 +4,7 @@
   "productVersion": "V1.3.1",
   "enhancementRevision": "V2.0.4",
   "scope": "Collection package only; lyrics and later work deferred by scheduling.",
-  "deliveryStatus": "ready-for-initial-device-acceptance",
+  "deliveryStatus": "hold-pending-G05-review; completed-static-release-evidence-retained",
   "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T111852811",
   "originalBuildAuditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T111852811",
   "recovery": null,
@@ -272,5 +272,13 @@
   "runtimeVerified": false,
   "unitTestsRun": false,
   "independentFinalReview": "Resumed under latest user scheduling; only its completed report can establish an independent pass.",
-  "deviceAcceptance": "Not performed: import/mount, actual button layout, sample readback, stop, persistence/reboot and storage behavior remain unverified."
+  "deviceAcceptance": "Not performed: import/mount, actual button layout, sample readback, stop, persistence/reboot and storage behavior remain unverified.",
+  "initialDeliveryStatus": "ready-for-initial-device-acceptance",
+  "laterAssessment": {
+    "at": "2026-11-07 after 12:40 +08:00",
+    "source": "research/09-interrupted-static-status.md",
+    "finding": "G05 empty-array diagnostic read reported in interrupted geometry draft; mainline saw unguarded element-zero reads; full trigger and impact review incomplete.",
+    "decision": "Pause recommendation to begin long-running collection; do not rewrite historical build or independent-review success as failure.",
+    "runtimeVerified": false
+  }
 }
