@@ -226,9 +226,10 @@
     "basis": "mainline source and preflight; not an independent final-APK delta review"
   },
   "independentFinalReview": {
-    "status": "incomplete-platform-block",
+    "status": "resumed-after-explicit-user-authorization; review-pending",
     "completed": "103 input records; 10 frozen digests matched",
-    "notCompleted": "independent source/generated/host and final APK/AEP review"
+    "notCompleted": "independent source/generated/host and final APK/AEP review",
+    "platformBlockHistory": "Original turn interrupted after input capture; retained in interrupted-lines-20261107.json"
   },
   "newUnresolvedFinding": {
     "id": "G05",

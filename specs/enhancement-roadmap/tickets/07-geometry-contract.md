@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by: coordinator（阶段材料已归档，独立调查被平台拦截未完成）
+Claimed by: coordinator（阶段已归档；原独立线按用户恢复授权接续，终审待完成）
 ---
 # 核实几何缺口与Unity输出契约
 
@@ -17,6 +17,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 输出已证实缺陷、非缺陷及不确定项，逐方法最小修复建议与输入—输出—渲染证据计划；保持状态归一化和日志成果。此工单不修改算法，不授权实车注入。
 
 ## 2026-11-07 阶段归档
+
+后续用户明确授权尝试一次恢复，原几何/LCC线已active且成功执行工具；下述拦截为历史，当前结果待出，G05和open状态保持。
 
 独立线已保存28类281方法对账、OEM差异和几何合同草稿，但12:35左右被平台安全系统拦截，未有最终RESULT与完整终审。主线按协调要求仅归档现有材料，不补跑该调查。[阶段状态](../research/09-interrupted-static-status.md)及[原字节草稿](../sources/interrupted-20261107/GEOMETRY-CONTRACT.md)保留G01—G09、坐标/缺口/失效未知和输入来源。
 

@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by: coordinator（阶段矩阵已归档，终审未完成）
+Claimed by: coordinator（阶段矩阵已归档；原独立线已恢复，终审未完成）
 ---
 # 确定状态显示与Unity消费的证据覆盖
 
@@ -18,6 +18,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 每场景标通过/不通过/未验证/阻塞/不适用并附依据，未出现状态记未覆盖。不重复整轮装车，不宣称全车型长期稳定。与LCC共存调查共享证据但不互代。
 
 ## 2026-11-07 阶段归档
+
+后续用户明确授权尝试一次恢复，原几何/LCC线已active且成功执行工具；下述拦截为历史，尚未完成终审或运行验收。
 
 已有100组合STATE-GATE-MATRIX公式枚举及28类281方法对账记录，normalized暂停态3保持；它们不是产品执行、真实状态或画面验收。独立线被平台安全系统拦截，最终RESULT及完整证据矩阵终审未完成，详情见[阶段状态](../research/09-interrupted-static-status.md)。主线只归档，不续跑被阻断调查，工单保持open。
 

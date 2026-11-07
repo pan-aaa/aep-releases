@@ -94,5 +94,16 @@
     "independentPassClaimed": false,
     "newProductionChangesAfterHandoff": false,
     "deviceActionsRun": false
+  },
+  "recoveryUpdate": {
+    "userInstruction": "需要你重试尝试一下，是否能恢复",
+    "action": "Coordinator resumed each original thread once within original scope.",
+    "geometryStatus": "active; tool call succeeded",
+    "independentV205Status": "active; tool call succeeded",
+    "geometryCursor": "5588b065-19f4-41a2-90a9-455b1b78170e:27",
+    "independentCursor": "61a8c1a0-cce7-441a-9e65-e880fc271ef0:35",
+    "completeReview": false,
+    "retryPolicy": "Stop if blocked again; no continuous retries or redelegation.",
+    "historyNote": "All preceding interruption/no-retry fields describe the pre-authorization checkpoint."
   }
 }
