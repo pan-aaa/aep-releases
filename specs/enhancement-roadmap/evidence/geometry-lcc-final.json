@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "completed-static-investigation-after-authorized-resume",
+  "frozenBuildId": "multiwindow-05.33.33-20261107-111940565",
+  "producerDeliveryCheck": {
+    "at": "2026-11-07T13:04:49.077521+08:00",
+    "kind": "document_and_evidence_integrity_not_product_test",
+    "requiredFiles": 11,
+    "localLinksChecked": 72,
+    "frozenClasses": 28,
+    "methodsMatched": 281,
+    "formulaRows": 100,
+    "frozenCopiesMatch": true,
+    "liveChanges": 8,
+    "errors": []
+  },
+  "producerManifest": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\manifest.json",
+    "sha256": "9b3a130c096e06ee13c688b3a8b492de122d6b9791dd721625b08783ed540d60",
+    "bytes": 29144
+  },
+  "snapshots": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\RESULT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\RESULT.md",
+      "sha256": "4ff7b047c4da9819eaaa4a69570f76e23c6f9e62d69549753f953ef6710094b9",
+      "bytes": 8903
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\GEOMETRY-CONTRACT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\GEOMETRY-CONTRACT.md",
+      "sha256": "dcb7360e54594a2a1f08d6d78cb91b8b31673d4743490b5ce66d9bae8383babf",
+      "bytes": 15785
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\LCC-STATE-EVIDENCE.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\LCC-STATE-EVIDENCE.md",
+      "sha256": "1cf64dedf14b6fe8077b5b3a6c157db3bade4fa42a0216c881aae02b6a7ab69e",
+      "bytes": 14099
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\UI-STATE-MATRIX.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\UI-STATE-MATRIX.md",
+      "sha256": "231b62e00b634657a12d69577477a6065f90b0bc4f1b3e80a406e301dbc11c6d",
+      "bytes": 7000
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\STATE-GATE-MATRIX.csv",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\STATE-GATE-MATRIX.csv",
+      "sha256": "b439728ed96964d8d79523ebf50d6e6e742f7aabea58f766b32d0575ae6bb902",
+      "bytes": 4881
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\STATE-GATE-MATRIX.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\STATE-GATE-MATRIX.json",
+      "sha256": "fc423e4643d9ceb8c2e0c4f27cb02e54187b0e8a9f5c1719be25f3844fd1937a",
+      "bytes": 26509
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\ORIGINAL-CURRENT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\ORIGINAL-CURRENT.md",
+      "sha256": "bec8f6c9eaba73b6ff4c9e38e4150cee255867ff8359402708ae4980b1572636",
+      "bytes": 2676
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\LIVE-DRIFT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\LIVE-DRIFT.md",
+      "sha256": "2b859bdd103f91174337d8eeee1332999f3c0ef3001adc40e626eccd6588216f",
+      "bytes": 3674
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\DELIVERY-CHECK.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\geometry-lcc-20261107\\DELIVERY-CHECK.json",
+      "sha256": "e52ce24329feaec129768215d4b9a06e7b50254b20c138731aa60e11fb04062d",
+      "bytes": 306
+    }
+  ],
+  "mainlineScope": "Read complete reports and matched manifest digest; copied exact final reports. Did not rerun producer full investigation or 155-file verification.",
+  "keyDecisions": {
+    "G05": "confirmed conditional diagnostic bounds defect; minimal candidate prepared, not yet applied",
+    "geometry": "four historical implementation defects confirmed; coordinates/segmentation/failure contract incomplete",
+    "ui": "static matrix complete; actual scenarios unverified",
+    "lcc": "coexistence contract insufficient; no proven interference or independence"
+  },
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "g05FollowUp": {
+    "evidence": "g05-v206-release.json",
+    "status": "minimal diagnostic guard delivered in V2.0.6; frozen geometry investigation and remaining contracts unchanged"
+  }
+}

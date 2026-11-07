@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-11-07T13:46:24.875541+08:00",
+  "buildId": "multiwindow-05.33.33-20261107-132746239",
+  "enhancementRevision": "V2.0.6",
+  "productVersion": "V1.3.1",
+  "scope": "Preserve collection and V2.0.5 icons; add only two diagnostic array-length guards in one host method.",
+  "deliveryStatus": "static-and-independent-final-review-passed; ready-for-initial-device-acceptance",
+  "entry": {
+    "at": "2026-11-07T13:45:46.146+08:00",
+    "buildId": "multiwindow-05.33.33-20261107-132746239",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "exitCode": 0,
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T132722926",
+  "finalVerification": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T132722926\\final-verification.json",
+    "sha256": "7b9ccc974486836684f9d121f88e96517026c91d8a59ebe571d185fd03470926",
+    "bytes": 47927
+  },
+  "stableHandoff": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\g05-20261107\\stable-handoff.json",
+    "sha256": "d3d414d706efc31b313b7ece76c77f9c18c5ab5016067afa54d7dd87c1019089",
+    "bytes": 2350
+  },
+  "frozenInputsMatched": 9,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk",
+      "size": 207071238,
+      "sha256": "e453b1e25f8ea1695b6e6111a958185be16dfa7787bb2f7ad2c7921ab1af89a0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep",
+      "size": 207078465,
+      "sha256": "0c518a1ddc448a9671bf7bdd88bdbadb16fb00328ec679031b07e068d9c1dd30"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.json",
+      "size": 2143190,
+      "sha256": "8312a94bcb5fc69f682575b4ae3dcda8f7831ad337452f2c1eec72c280341db2"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.aep.json",
+      "size": 1228,
+      "sha256": "a6d11d87778fe77c6465f30cf84f9b9e8215e8845f6d3e5a70fa30b935ff35d1"
+    }
+  ],
+  "generationReusedUnchanged": {
+    "report": ".work/feature-generation-35wbj58q/report.json",
+    "sha256": "0412b2a3f5a7a10ef65b72f3855a94b9d174af7770cf12c59e62552891116cbe"
+  },
+  "featureSourceCount": 5,
+  "generatedClassCount": 9,
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "60cbcf98c42086c6a5cb852d7d795c9f9c77bbd98d42be250970cf2fa7028fae",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "10eee6fa1e779151e5d3a10c8d922fbb9a009c716dbf767e8bad6e2cf291504e",
+      "classes": 4840
+    }
+  ],
+  "comparisonBaseline": "multiwindow-05.33.33-20261106-185723972",
+  "allDexDifferencesFromPrevious": [
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "methods": [
+        "updateNnpState(I)V",
+        "updatePilotState(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "methods": [
+        "initRightFaultView()V",
+        "onCreate(Landroid/os/Bundle;)V",
+        "onDestroy()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "methods": [
+        "ssSaveLccBand(Landroid/content/Context;Z)V",
+        "ssSaveNamingMode(Landroid/content/Context;I)V",
+        "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+        "ssSaveState(Landroid/content/Context;Z)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "methods": [
+        "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "methods": [
+        "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "methods": [
+        "makeDecisionPts()V"
+      ]
+    }
+  ],
+  "finalFeatureClasses": [
+    "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+    "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+    "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;"
+  ],
+  "finalArchiveChanges": [],
+  "staticCounts": {
+    "methods": 98,
+    "invoke": 1004,
+    "booleanFields": 129,
+    "wideOperands": 367,
+    "localMembers": 318
+  },
+  "staticErrors": 0,
+  "inheritedMemberDiagnostics": 34,
+  "nativeLibrariesUnchanged": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "identityAndCompatibilityUnchanged": true,
+  "historicalSixHostSnapshotsUnchanged": true,
+  "loggingConstantsAndNamingVerified": true,
+  "historicalOutUnchanged": true,
+  "buildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "aepCreate": {
+    "headerVerified": true,
+    "payloadVerified": true,
+    "envelopeVerified": false,
+    "apkSignatureVerified": true,
+    "verificationScope": "author-create-self-check"
+  },
+  "independentStructure": {
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "verificationScope": "structure-signature-only"
+  },
+  "g05": {
+    "candidateReview": "g05-independent-review.json",
+    "sourceSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+    "scope": "Only diagnostic element-zero reads protected; no broader geometry fix.",
+    "status": "exact three-instruction change independently confirmed in final signed APK; runtime unverified"
+  },
+  "independentFinalReview": {
+    "summary": "g05-v206-independent.json",
+    "status": "completed-and-sealed; exact-G05-increment-and-package-consistency-passed",
+    "seal": {
+      "status": "passed",
+      "verifiedAt": "2026-11-07T13:51:43.521389+08:00",
+      "buildId": "multiwindow-05.33.33-20261107-132746239",
+      "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\OUTPUT-MANIFEST.json",
+      "manifestSha256": "efa23733a0a161ca63c9ea7ecaea3d70d2f67aa8e280ff5bee26718c36cb67e3",
+      "fileCount": 4974,
+      "totalBytes": 83300657,
+      "failures": [],
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\seal_outputs.py"
+      ],
+      "scope": "Only new g05-v206 output tree rehashed; no product execution or old delivery mutation."
+    }
+  },
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "deviceActionsRun": false,
+  "remaining": "Actual UI/import/ART, sample quality/stop/persistence, storage failures/performance, geometry contracts, Unity consumers and LCC coexistence unverified."
+}

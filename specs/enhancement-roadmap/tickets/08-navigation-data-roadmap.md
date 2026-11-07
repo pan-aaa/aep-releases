@@ -33,3 +33,7 @@ Blocked by: 01 确认本会话范围与采集交互边界
 已实现现有 SR 数值白名单输入、同次输出、状态观察、门控健康、来源原始时间及本地单调时间；辅助 decision/目标字段缺失可辨，核心字段和来源时间质量决定有效性。worker重叠、输入变化、门控代际变化及旧回执均不得恢复“进行中”。仍明确 input_atomic=false、Unity无ACK、坐标/来源时间单位未定。
 
 首版采用 1 Hz、16 KiB 样本、4条队列、5×10 MB 等工程预算；容量峰值仅约49分钟，不保证连续三天。实现、最终发行和短样本待验收项见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)。完整研究保持open；本轮未上车采集。1119采集包[独立静态/离线验收](../evidence/collection-v204-independent.json)已完成；来源单位、真实数值质量、Unity消费者及LCC完整显示链继续按数据路线推进。
+
+## 当前采集交付
+
+V2.0.6 build132746239完整构建与独立最终验收完成，G05诊断空组防护已闭环；见[最新包说明](../../../HozonMultiWindow-app-enhance/docs/collection-v206-package.md)。采集协议/预算不变，可安排首次驻车样本验收；尚未装车或积累真实数据。5×10MB峰值约49分钟，分批回收全部卷，3天只表示追加时年龄上限。完整数据研究继续open。

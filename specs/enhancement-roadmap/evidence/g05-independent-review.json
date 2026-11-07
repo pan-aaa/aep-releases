@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-approved-for-exact-integration",
+  "beforeSha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+  "candidateSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+  "producerManifestSha256": "10c9658f42fcbc27f610a543bef27e678367b2ecf2e5275b4caca6d9b9aa3e05",
+  "producerDeliveryCheck": {
+    "at": "2026-11-07T13:20:08.068260+08:00",
+    "requiredFiles": 10,
+    "localLinks": 11,
+    "candidateScopedOnly": true,
+    "parentSealUnmodified": true,
+    "errors": [],
+    "boundary": "evidence integrity check, not unit tests or device acceptance"
+  },
+  "snapshots": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\RESULT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\RESULT.md",
+      "sha256": "f904cba24191cbb71a90c7fe7a9f6ca26612facd0f442c39741a83f8c5878d24",
+      "bytes": 5655
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\PATH-AND-REGISTER-REVIEW.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\PATH-AND-REGISTER-REVIEW.md",
+      "sha256": "9260c5802d04bde31f70ca68eb6e02d48dc706b6a9e835fc8961cd9468406c26",
+      "bytes": 7839
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\ASSEMBLY-ROUNDTRIP.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\ASSEMBLY-ROUNDTRIP.json",
+      "sha256": "ccdba469f696b23a6397006b5e1c2eab88a2c24433590c098190d3c3d9ead753",
+      "bytes": 1029
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\CONTROL-FLOW-CHECK.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\CONTROL-FLOW-CHECK.json",
+      "sha256": "59c92e6d51aa32d54c9cf330a720bc932cfa72373c05e8f1d548ea820ecfd13a",
+      "bytes": 509
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\INDEPENDENT-STATIC-CHECKS.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\INDEPENDENT-STATIC-CHECKS.json",
+      "sha256": "45347925797b3ae3e070ab2e04c8ef8e7ba904064254c3f2420beba6a6c5765a",
+      "bytes": 447
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\g05-review\\DELIVERY-CHECK.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-review-20261107\\DELIVERY-CHECK.json",
+      "sha256": "528fef9df934e82eba5d78e256197a132d3fc58f15b6f5f6e8bde75e4f8c5a61",
+      "bytes": 257
+    }
+  ],
+  "confirmedIncrementalFindings": 0,
+  "staticErrors": 0,
+  "unchangedOtherMethods": 30,
+  "changedMethods": 1,
+  "addedInstructions": 3,
+  "assemblyRoundtripMethods": 31,
+  "parentSealFilesPreserved": 155,
+  "candidateDeliveryFiles": 40,
+  "mainlineScope": "Read complete reports and matched manifest digest; copied key original bytes. Final APK verification still required.",
+  "unitTestsRun": false,
+  "runtimeVerified": false
+}

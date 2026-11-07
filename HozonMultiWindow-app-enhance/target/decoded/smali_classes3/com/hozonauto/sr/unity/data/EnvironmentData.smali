@@ -3127,6 +3127,8 @@
 
     invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
+    if-lez v5, :cond_18
+
     const/4 v5, 0x0
 
     aget v6, v4, v5
@@ -3140,6 +3142,10 @@
     iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
 
     if-eqz v4, :cond_18
+
+    array-length v5, v4
+
+    if-lez v5, :cond_18
 
     const/4 v5, 0x0
 

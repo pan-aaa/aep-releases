@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-07T13:20:08.068260+08:00",
+  "requiredFiles": 10,
+  "localLinks": 11,
+  "candidateScopedOnly": true,
+  "parentSealUnmodified": true,
+  "errors": [],
+  "boundary": "evidence integrity check, not unit tests or device acceptance"
+}

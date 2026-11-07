@@ -1,0 +1,23 @@
+{
+  "kind": "static_structure_and_manual_dataflow_support_not_product_execution",
+  "guardCandidateLines": [
+    3130,
+    3148
+  ],
+  "cond18CandidateLine": 3160,
+  "cond18FirstV5Instruction": "const-string v5, \"SR\"",
+  "tailByteIdenticalAfterCond18": true,
+  "allLocalBranchLabelsResolve": true,
+  "protectedStateRegisters": [
+    "v1",
+    "v2",
+    "v3",
+    "v11",
+    "v12",
+    "v13"
+  ],
+  "newInstructionsWriteRegisters": [
+    "v5"
+  ],
+  "newOutputFieldOrArrayWrites": 0
+}

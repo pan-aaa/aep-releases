@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-07T13:14:43.051729+08:00",
+  "guardBefore": {
+    "frozenInputsMatched": 10,
+    "snapshotFiles": 103,
+    "nonDocumentationDrift": [],
+    "entry": {
+      "at": "2026-11-07T12:40:35.425+08:00",
+      "buildId": "multiwindow-05.33.33-20261107-122326148",
+      "buildExitCode": 0,
+      "finalVerificationExitCode": 0,
+      "exitCode": 0,
+      "cleanup": "retained",
+      "runtimeVerified": false
+    }
+  },
+  "guardAfter": {
+    "frozenInputsMatched": 10,
+    "snapshotFiles": 103,
+    "nonDocumentationDrift": [],
+    "entry": {
+      "at": "2026-11-07T12:40:35.425+08:00",
+      "buildId": "multiwindow-05.33.33-20261107-122326148",
+      "buildExitCode": 0,
+      "finalVerificationExitCode": 0,
+      "exitCode": 0,
+      "cleanup": "retained",
+      "runtimeVerified": false
+    }
+  },
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.apk",
+      "size": 207071238,
+      "sha256": "818634375d7c1d4e15b984876bd4890f74647a2188c625be8127fd5188fc3fc5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep",
+      "size": 207078178,
+      "sha256": "1a88630ab751f21d089001fe2bae2ae2c5f466c1645bb6ca5b10436f9b8e81dd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.json",
+      "size": 2143190,
+      "sha256": "bbc3c250b18a2811477a0e6eba4dff824d3c1b0b4439a2320a2ffe927ab98a2d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.aep.json",
+      "size": 1228,
+      "sha256": "8af6a47f7774b8bd5d50e84ca534c61c4fcfb41592b0ffbf58dc939eb25d8a3d"
+    }
+  ],
+  "previousSealedManifestSha256": "28e539b5aa6d6da2e3ce8b7a50a34498023ca2008d87e36578fcab4a34fa0afe",
+  "previousKeyReportsUnchanged": [
+    {
+      "path": "CHECKPOINT.md",
+      "size": 2282,
+      "sha256": "45ae9db3b76f18c226e82e8585b8714f6d85f4d42b56663c34092373924caee5"
+    },
+    {
+      "path": "COMMAND-EXIT-CODES.json",
+      "size": 11815,
+      "sha256": "44fa6f2bad9af81bdff3f6400461ba32730b8b3c442dab2b8739c0c2d33db045"
+    },
+    {
+      "path": "RESULT.md",
+      "size": 16655,
+      "sha256": "1aab258f7677a71ce47dff5ae13401df277166220cfff0acfd58850bedda4f7b"
+    },
+    {
+      "path": "SOURCE-REVIEW.md",
+      "size": 9627,
+      "sha256": "3d32330e5706b85a318eaa7257c46b8307e18a86409327379602abeefa262604"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "source-contract.json",
+      "sha256": "fb0ddca61ce0bccea1149d32fae280465d471f6cc44597616f80473cea83d460"
+    },
+    {
+      "path": "collection-artifact-comparison.json",
+      "sha256": "6bb2d1aea2607462dca7a5edf07ab4d7f4f61957404a6c13946fb6b2f1295cb6"
+    },
+    {
+      "path": "SOURCE-REVIEW.md",
+      "sha256": "32b5880b1b653eab3f01726614c2273c6b952ec5d1fcb649786e2322f0b095d9"
+    },
+    {
+      "path": "artifact-check/multiwindow-05.33.33-20261107-122326148/final-stage.json",
+      "sha256": "6254ba1f4914138f101a5c018ea1e8951808cc43fefe68a28517a0777223dc2f"
+    },
+    {
+      "path": "artifact-check/multiwindow-05.33.33-20261107-122326148/compare-stage.json",
+      "sha256": "836fe119cc3ccec04c77411544cc9ee65df5d81650dfb5feca926baff4b71860"
+    },
+    {
+      "path": "artifact-check/multiwindow-05.33.33-20261107-122326148/reflection-abi.json",
+      "sha256": "62efbe552e0bf1f1f7c9b433ffdd5808f21ee5ff3f5f0cab8558b18c56a55990"
+    }
+  ],
+  "documentationDrift": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\collection-package.md",
+      "originalSha256": "1030a80f4f13fa952e8816a10551b00c9746d3667aa87b68af6caaeedb22e65c",
+      "currentSha256": "e81c41b52725d13bd618d98fdb115f9a4ff9e786ac1a1f71c16266aec201c272"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\08-broadcast-ui-integration.md",
+      "originalSha256": "e14c93448fc231c3babfc9ce04e087f7350131a192a05a0e21ba1aebe6dc1b7a",
+      "currentSha256": "fd82b6c4e585327ab795f3399dd8bce8ecdec87371e852e6b4e1690b397125d2"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "buildId": "multiwindow-05.33.33-20261107-132746239",
+  "stageExitCodes": [
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\capture_inputs.py"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "inputs/manifest.json"
+      ],
+      "provenance": "Observed completed tool output before this finalizer."
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\check_source_and_cache.py"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "source-contract.json",
+        "cache-integrity.json"
+      ],
+      "provenance": "Observed completed tool output before this finalizer."
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\prepare_artifact_tool.py"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "artifact-tool-provenance.json"
+      ],
+      "provenance": "Observed completed tool output before this finalizer."
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\verify_artifact.py",
+        "final",
+        "--build-id",
+        "multiwindow-05.33.33-20261107-132746239"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "artifact-check/multiwindow-05.33.33-20261107-132746239/final-stage.json"
+      ],
+      "provenance": "Observed completed tool output before this finalizer."
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\compare_final_package.py"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "package-comparison.json",
+        "final-static-checks.json"
+      ],
+      "provenance": "Observed completed tool output before this finalizer."
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\finalize_reports.py"
+      ],
+      "exitCode": 0,
+      "evidence": [
+        "RESULT.md",
+        "final-input-check.json",
+        "completed-inputs/manifest.json"
+      ],
+      "provenance": "Observed successful completion in previous separate tool invocation."
+    }
+  ],
+  "artifactNestedCommands": [
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-version"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-version"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\tools-final-134622253364\\dex-helper",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\tools-final-134622253364\\dex-helper",
+        "RuntimeDex",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\final\\classes3.dex",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\final\\classes3"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-jar",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\apksigner.jar",
+        "verify",
+        "--verbose",
+        "--print-certs",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\zipalign.exe",
+        "-c",
+        "-P",
+        "16",
+        "4",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "badging",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk",
+        "AndroidManifest.xml"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep.py",
+        "verify",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep",
+        "--mode",
+        "structure",
+        "--include-header",
+        "--work-dir",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\aep-work"
+      ],
+      "cwd": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239",
+      "exitCode": 0
+    }
+  ],
+  "initialEntryProbe": {
+    "exitCode": 1,
+    "meaning": "entry-result.json absent while build was running; expected incomplete stage, no verification started."
+  },
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "scope": "Actual observed command outcomes, with raw nested stdout/stderr retained; no fabricated timing."
+}

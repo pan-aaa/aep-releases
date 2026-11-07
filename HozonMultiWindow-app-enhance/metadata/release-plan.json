@@ -9,7 +9,7 @@
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.5",
+  "enhancementRevision": "V2.0.6",
   "loggingGeneration": {
     "directory": ".work/logging-generation-d3_e6za7",
     "reportSha256": "2d5794d011fe60b927d56f1b7a8edf274ebed3fb0604fe65b3383527f44cd6c4"
@@ -138,6 +138,21 @@
       "path": "smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
       "beforeSha256": null,
       "afterSha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "beforeSha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+      "afterSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "beforeFile": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "methods": [
+        {
+          "signature": "makeDecisionPts()V",
+          "beforeSha256": "c703eb011488320890d2d5b7d9ac2cc07475804a98b4298364c5e5e2e5bdd252",
+          "afterSha256": "846cf35f7909ad2530c7f77f6b73cceadb3c4555a2c429de9d7334eba3ca6081"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "1022377880815c77605d864453ee5461a1edcb0d9c05c22822b7d2a32da24a1f",
+      "outsideMethodsAfterSha256": "1022377880815c77605d864453ee5461a1edcb0d9c05c22822b7d2a32da24a1f"
     },
     {
       "path": "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",

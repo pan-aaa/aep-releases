@@ -4,7 +4,7 @@
   "productVersion": "V1.3.1",
   "enhancementRevision": "V2.0.4",
   "scope": "Collection package only; lyrics and later work deferred by scheduling.",
-  "deliveryStatus": "hold-pending-G05-review; completed-static-release-evidence-retained",
+  "deliveryStatus": "superseded-by-V2.0.6; old-build-retains-confirmed-G05; historical-static-results-preserved",
   "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T111852811",
   "originalBuildAuditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T111852811",
   "recovery": null,
@@ -280,5 +280,10 @@
     "finding": "G05 empty-array diagnostic read reported in interrupted geometry draft; mainline saw unguarded element-zero reads; full trigger and impact review incomplete.",
     "decision": "Pause recommendation to begin long-running collection; do not rewrite historical build or independent-review success as failure.",
     "runtimeVerified": false
+  },
+  "supersededBy": {
+    "buildId": "multiwindow-05.33.33-20261107-132746239",
+    "evidence": "g05-v206-release.json",
+    "reason": "G05 diagnostic bounds guard; new package independently verified; device acceptance pending"
   }
 }

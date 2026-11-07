@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "buildId": "multiwindow-05.33.33-20261107-122326148",
+  "status": "completed-and-sealed; icon-increment-and-package-consistency-passed",
+  "completedAt": "2026-11-07T13:14:43.062071+08:00",
+  "seal": {
+    "status": "passed",
+    "verifiedAt": "2026-11-07T13:15:40.056508+08:00",
+    "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\OUTPUT-MANIFEST.json",
+    "manifestSha256": "1ac73a86bf2b6f822587c420161a3b0e5225817a21bb11cc52499c7aeaa8a2e2",
+    "fileCount": 5847,
+    "totalBytes": 101893358,
+    "failures": [],
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\seal_outputs.py"
+    ],
+    "scope": "Only ui-v205 delivered files rehashed; no product execution or prior-tree mutation."
+  },
+  "snapshots": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\RESULT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\RESULT.md",
+      "bytes": 7873,
+      "sha256": "67b21bb5edf8f43c20249d20c0c493410194d79ecbe73c944f06128e4102b157"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\SOURCE-REVIEW.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\SOURCE-REVIEW.md",
+      "bytes": 7573,
+      "sha256": "32b5880b1b653eab3f01726614c2273c6b952ec5d1fcb649786e2322f0b095d9"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\OUTPUT-VERIFY.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\OUTPUT-VERIFY.json",
+      "bytes": 683,
+      "sha256": "f601633d1ef81127c93558f13cb4e91ed2f5a381e24d1f7849187729a847f656"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\collection-artifact-comparison.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\collection-artifact-comparison.json",
+      "bytes": 4676,
+      "sha256": "6bb2d1aea2607462dca7a5edf07ab4d7f4f61957404a6c13946fb6b2f1295cb6"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\supplemental-inputs\\provenance.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\supplemental-inputs\\provenance.json",
+      "sha256": "d5e9d02482c6d9436012687a0b9ad067505bb2c4db82007d26061b2cfe4272c1",
+      "bytes": 4444
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\COMMAND-EXIT-CODES.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\COMMAND-EXIT-CODES.json",
+      "sha256": "7ceeed032f93b388d9fee1548a857082d971f20b58a98c5ca9303c084c6c10b4",
+      "bytes": 13584
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\ui-v205\\final-input-check.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\ui-v205-independent-20261107\\final-input-check.json",
+      "sha256": "ff2ef2494acc160af4e53283069ac008199478e365a0aa4ce35af1830e9f8d9b",
+      "bytes": 4269
+    }
+  ],
+  "deltaFromCollection": {
+    "newClasses": 1,
+    "changedHostClasses": 2,
+    "changedMethods": 6,
+    "preservedOriginalClasses": 11114,
+    "unchangedOriginalClassSemantics": 11112,
+    "collectionClassesUnchanged": 8,
+    "archiveChanges": 0
+  },
+  "standardsFindingsWithinIconScope": 0,
+  "specFindingsWithinIconScope": 0,
+  "remainingOverallRestriction": "G05 remains present in this frozen build; no long-running rollout recommendation.",
+  "mainlineScope": "Read full final reports and matched seal digest; did not repeat independent 5847-file rehash.",
+  "runtimeVerified": false,
+  "unitTestsRun": false
+}

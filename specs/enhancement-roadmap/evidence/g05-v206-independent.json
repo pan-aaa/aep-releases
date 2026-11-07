@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "buildId": "multiwindow-05.33.33-20261107-132746239",
+  "previousBuildId": "multiwindow-05.33.33-20261107-122326148",
+  "status": "completed-and-sealed; exact-G05-increment-and-package-consistency-passed",
+  "completedAt": "2026-11-07T13:50:21.002919+08:00",
+  "seal": {
+    "status": "passed",
+    "verifiedAt": "2026-11-07T13:51:43.521389+08:00",
+    "buildId": "multiwindow-05.33.33-20261107-132746239",
+    "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\OUTPUT-MANIFEST.json",
+    "manifestSha256": "efa23733a0a161ca63c9ea7ecaea3d70d2f67aa8e280ff5bee26718c36cb67e3",
+    "fileCount": 4974,
+    "totalBytes": 83300657,
+    "failures": [],
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\seal_outputs.py"
+    ],
+    "scope": "Only new g05-v206 output tree rehashed; no product execution or old delivery mutation."
+  },
+  "snapshots": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\RESULT.md",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\RESULT.md",
+      "sha256": "30c070df3f564693555c77b39d572fff19dc6ad8b0c0cb720d13078ca1bd9c42",
+      "bytes": 9093
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\OUTPUT-VERIFY.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\OUTPUT-VERIFY.json",
+      "sha256": "da2a2f029acee07bf90bd83baf6a897ddebc0eeaedd3e785c659840c8894a882",
+      "bytes": 744
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\source-contract.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\source-contract.json",
+      "sha256": "3cc4b6789d2fce6f311db60a8d66fa496b9af49fc8c5b8a02ecb4c141e88e42f",
+      "bytes": 6388
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\cache-integrity.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\cache-integrity.json",
+      "sha256": "a2dbad552c17c0b949a0c1523eddccaa801cba13e0756d10821627b8e9bff28c",
+      "bytes": 2610
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\package-comparison.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\package-comparison.json",
+      "sha256": "d10d11950e2bb63e734a905159eec51c6d7dc7b5493886121262efca947089b7",
+      "bytes": 8802
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\final-static-checks.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\final-static-checks.json",
+      "sha256": "45347925797b3ae3e070ab2e04c8ef8e7ba904064254c3f2420beba6a6c5765a",
+      "bytes": 447
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\final-input-check.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\final-input-check.json",
+      "sha256": "2acbc8d29d312349644c643746d1a7cc4c4662a0aa1976377a848ecd417a3366",
+      "bytes": 1948
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\COMMAND-EXIT-CODES.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\COMMAND-EXIT-CODES.json",
+      "sha256": "1d3bb6dfba4c10e1a158ce345cfea5d64ece21850f47976232eb34a0f248d8a0",
+      "bytes": 8534
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\final-stage.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\final-stage.json",
+      "sha256": "e5c162494db4c3a40de91ac56592af0093a113f748737375b6f0265a4c545ac4",
+      "bytes": 2000
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\independent-structure.json",
+      "snapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\sources\\g05-v206-independent-20261107\\artifact-check\\multiwindow-05.33.33-20261107-132746239\\independent-structure.json",
+      "sha256": "24b34d944016344309fbaa7d19010f82c5c6285fc408811c0e9ccbdcfe812373",
+      "bytes": 4822
+    }
+  ],
+  "delta": {
+    "classes": 11115,
+    "unchangedClasses": 11114,
+    "changedHostClasses": 1,
+    "changedMethods": 1,
+    "addedInstructions": 3,
+    "featureClassesUnchanged": 9,
+    "archiveChanges": 0
+  },
+  "independentIncrementalFindings": 0,
+  "mainlineReview": {
+    "standardsFindings": 0,
+    "specFindings": 0,
+    "evidence": "../research/10-g05-diagnostic-guard.md",
+    "scope": "mainline two-axis review, separately supported by independent candidate and final-package checks"
+  },
+  "G05": "Closed for the two diagnostic empty-array reads in the reviewed source and this final DEX only.",
+  "boundary": "Other geometry defects, full ART/platform behavior, device triggers, Unity/rendering and long-term collection remain unverified.",
+  "conversationTermination": {
+    "status": "failed-after-successful-sealing-command",
+    "httpStatus": 429,
+    "requestId": "4b0d45e6-a3cd-4479-aad5-567954b3df63",
+    "sealingCommandExitCode": 0,
+    "observedToolId": "exec-f85701ce-c3f8-461b-b0bb-82f8a4b333f9",
+    "effect": "No final chat message; complete report and successful seal exist. No verification rerun required."
+  },
+  "mainlineScope": "Read complete final report and comparison; verified manifest digest and key report bytes; copied 10 original-byte reports. Did not repeat all 4974-file validation.",
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "deviceActionsRun": false,
+  "rawDiffArchive": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\g05-v206\\EnvironmentData.incremental.diff",
+    "sha256": "d5ffdf80d20fd8f1137ae75a1932044e3fa0abee3862c891438b5a037f6e7d8d",
+    "note": "Sealed original includes CRCRLF patch payload; retained at original path, not duplicated in Git. Source/package reports retain the exact three instructions."
+  }
+}

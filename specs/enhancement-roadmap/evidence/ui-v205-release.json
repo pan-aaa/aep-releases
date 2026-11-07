@@ -5,7 +5,7 @@
   "productVersion": "V1.3.1",
   "enhancementRevision": "V2.0.5",
   "scope": "Preserve collection and add four-shortcut icon synchronization.",
-  "deliveryStatus": "static-package-verified; long-running-device-rollout-held-pending-G05-review",
+  "deliveryStatus": "superseded-by-V2.0.6; old-build-retains-confirmed-G05; historical-static-results-preserved",
   "entry": {
     "at": "2026-11-07T12:40:35.425+08:00",
     "buildId": "multiwindow-05.33.33-20261107-122326148",
@@ -223,13 +223,13 @@
     "changedHostClasses": 2,
     "changedHostMethods": 6,
     "unchangedCollectionGeneratedClasses": 8,
-    "basis": "mainline source and preflight; not an independent final-APK delta review"
+    "basis": "Independent final APK comparison completed; see ui-v205-independent.json"
   },
   "independentFinalReview": {
-    "status": "resumed-after-explicit-user-authorization; review-pending",
-    "completed": "103 input records; 10 frozen digests matched",
-    "notCompleted": "independent source/generated/host and final APK/AEP review",
-    "platformBlockHistory": "Original turn interrupted after input capture; retained in interrupted-lines-20261107.json"
+    "status": "completed-and-sealed; icon-and-package-scope-passed",
+    "evidence": "ui-v205-independent.json",
+    "g05RestrictionRemains": true,
+    "previousInterruptionRetained": true
   },
   "newUnresolvedFinding": {
     "id": "G05",
@@ -244,5 +244,10 @@
   },
   "runtimeVerified": false,
   "unitTestsRun": false,
-  "deviceActionsRun": false
+  "deviceActionsRun": false,
+  "supersededBy": {
+    "buildId": "multiwindow-05.33.33-20261107-132746239",
+    "evidence": "g05-v206-release.json",
+    "reason": "G05 diagnostic bounds guard; new package independently verified; device acceptance pending"
+  }
 }
