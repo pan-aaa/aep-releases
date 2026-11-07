@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-07T11:57:15.634600+08:00",
+  "scope": "Primary static integration assessment; no production installation or business-code execution",
+  "candidateDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics",
+  "candidateManifestSha256": "e9ab9549b69988f567fc2e6777d6d735522cb495760eac758c73e58035e1d0ec",
+  "verifier": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\verify_delivery.py",
+    "sha256": "d866ffc0307ae37306418a2301944dc3630f780d4342bcc2a969731ac8fbb8ad",
+    "exitCode": 1,
+    "failure": "Input drift: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\plan.md",
+    "executionNote": "All original statements up to the first failed input assertion executed; final write to candidate-owned receipt was disabled. No validation assertion was changed."
+  },
+  "supplementalAudit": {
+    "status": "code-and-artifact-inputs-match-with-two-documented-plan-drifts",
+    "checks": 11423,
+    "groups": {
+      "delivery-artifact": {
+        "checked": 200,
+        "matched": 200
+      },
+      "compile-input": {
+        "checked": 96,
+        "matched": 94
+      },
+      "host-abi": {
+        "checked": 11113,
+        "matched": 11113
+      },
+      "host-input": {
+        "checked": 14,
+        "matched": 14
+      }
+    },
+    "hostMethods": 14,
+    "hostClasses": 4,
+    "methodHashesAndRegisterDeclarationsMatch": true,
+    "onlyListedMethodsInHostCandidates": true,
+    "documentationDrifts": [
+      {
+        "group": "compile-input",
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\plan.md",
+        "expected": "d129f7cfad2fc7c46f2c2929c53c77d66b4b576da225a0de8222b7eeeed54079",
+        "actual": "eb7d6b9e6b649f7b18a5a9165c30ccfeaf06f0f3e7962a52e812e599e8024566",
+        "passed": false,
+        "originalSnapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\inputs\\20261107T112524349911\\specs\\enhancement-roadmap\\parallel-20261107\\plan.md",
+        "diff": "--- E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\inputs\\20261107T112524349911\\specs\\enhancement-roadmap\\parallel-20261107\\plan.md\n+++ E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\plan.md\n@@ -6,7 +6,7 @@\n \n 2026-11-07 用户报告账户并发超限并要求协调。已核实几何/LCC会话曾报错 `Concurrency limit exceeded for user, please retry later`。用户先要求保留歌词并行，最新明确要求“调度不算，可三路任务进行”。本轮因此按三条任务安排；这是用户要求的调度上限，不把它表述为已确认的平台固定额度。本节覆盖下文五线同时启动、旧双线限制及自动恢复安排；原文件归属与交付要求仍有效。\n \n-- 同时最多 **3 条后台任务线**：原采集包主线、歌词开发、采集包独立验收。本协调会话不计入三路，仅负责调度，不另开执行代理。不再创建新会话或子代理。\n+- 同时最多 **3 条后台任务线**。本协调会话不计入三路，仅负责调度，不另开执行代理。不再创建新会话或子代理。实际执行名单以 `threads.json` 与 `MONITOR.md` 最新记录为准：歌词候选于11:46交付后，名额已轮换给广播/UI，当前为主线、独立验收、广播/UI。\n - 原会话优先完成 V2.0.4 采集包修复、生成、构建、自检和交付；歌词从现有进度继续在独占候选目录开发；独立验收先固定源码摘要复核，最终核验采用主线确认完成且摘要稳定的同次产物。三线不相互修改输入。\n - 歌词最近被中断，本轮从已有候选和命令记录恢复。独立验收的暂停指令已撤销，从其83项输入快照与检查点续做。广播/UI保持检查点暂停状态。\n - 几何/LCC已经限流失败，保留历史与文件，暂不重试。\n@@ -84,6 +84,14 @@\n \n ## 同步方式\n \n+用户已明确要求本协调会话持续检查其他会话的进展、阻塞并按名额派发后续任务。本批任务采用当前会话内 `wait_threads` 事件等待和间隔检查；不建立周期自动化。每次只恢复实际停下的任务，已运行任务不重复派发相同工作。\n+\n+- 检查本轮已运行任务的最新状态、错误和交付文件；完成后核对交付路径、来源摘要、验证终态及未决项。\n+- 调度不计入用户指定的三路任务上限；最多同时三条执行线，不再生成额外子代理。\n+- 429或并发错误后保留现场，错开恢复，不批量重试；同一任务连续失败时记录退避与阻塞原因，避免把重试当进展。\n+- 名额空出后按依赖恢复排队线；同一生产目录始终由原主线唯一写入。候选验收及文档核验可以并行，最终源码集成与发行串行。\n+- 仅汇报有意义的进展、失败、发现及需要用户决定的事项；不得在没有运行/等待机制时宣称仍在后台监控。\n+\n 各工作线在自己的 `RESULT.md` 记录明确状态、修改路径、输入与输出摘要、实际命令和退出码、剩余事项。原会话使用 `wait_threads` 组合等待交付，再读取报告；不使用周期自动化，也不要求工作线反复发送跨会话消息。若发现发布阻塞，尽早写入本线报告并在该会话说明。\n \n 本轮协调会话维护本文件与 `threads.json`；其他会话只读。原会话的版本化构建产物和各工作线的候选报告是最终集成依据。\n"
+      },
+      {
+        "group": "compile-input",
+        "path": "E:\\muwindown\\specs\\enhancement-roadmap\\implementation-plan.md",
+        "expected": "baf2f2562cdec859b111ee467777a72611811fb52ee3f904a0cab9730d364242",
+        "actual": "44c0cc146bcdb6331a86a58db8e53c1323b1854a5773cfbdcacc8a5b02110c06",
+        "passed": false,
+        "originalSnapshot": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\inputs\\20261107T112524349911\\specs\\enhancement-roadmap\\implementation-plan.md",
+        "diff": "--- E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\inputs\\20261107T112524349911\\specs\\enhancement-roadmap\\implementation-plan.md\n+++ E:\\muwindown\\specs\\enhancement-roadmap\\implementation-plan.md\n@@ -64,3 +64,4 @@\n - 2026-11-07 后续调度：用户要求“歌词是个大任务保留并行”，因此同时仅保留采集出包与歌词独立候选两线；其他线保持排队。不再启动子代理或新会话。本轮仍先交付采集包，歌词后续按方法串行集成。\n - 2026-11-07 最新调度：“调度不算，可三路任务进行”，采集、歌词与独立验收三线获准；广播/UI和几何/LCC继续排队。采集包已有最终脚本核验，独立验收尚未完成，不等待该线或歌词才交付现有包。\n - 2026-11-07 后续独立验收确认快照配额在complete前释放的并发缺口。1034候选虽有脚本核验通过记录，仍撤销交付资格；协调者修复并重新生成，完整发行111940565构建中。Task 5的原勾选只保留旧候选历史，不代表新候选已通过；新终态待补。\n+- 2026-11-07 最终采集终态：111940565完整入口于11:44:19正常退出0，修复后的三DEX及AEP等全部主线检查通过，证据归档；Task 5本次采集切片据此完成，独立会话终审与后续歌词/地图范围仍保留。\n"
+      }
+    ],
+    "fullAuditPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-integration-20261107\\input-audit.json",
+    "fullAuditSha256": "33ec397e0c3d2628776fe8f76ca7d8cdd1457d750cc07d16d4645307058737fe"
+  },
+  "authoritativeSources": [
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9",
+      "bytes": 6109
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "sha256": "4e49e17ce64bd476c04676de210e68a424891db3f60fc6985060c61e7f8d8430",
+      "bytes": 10790
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "sha256": "668d862ad41ff282ff34d8fbe2ef2f14460aba9a13072012bb48abb77bcee827",
+      "bytes": 3719
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "sha256": "fada13ed7ea7b0854c377a93ff328b7dbd958dcce013384aee9797dcf7574e73",
+      "bytes": 17451
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "sha256": "5233889976ff579e6bd21d2919e621655f0b19d700b84fc98acbb1f1ca97eec9",
+      "bytes": 5561
+    }
+  ],
+  "nativeInterfaceEvidence": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\of\\mediaserver\\hz\\IAudioSourceInfoCallbackInterface.smali",
+      "sha256": "caa4652a2163f2d6d2eca29bd3a3fc51442a023e3f165f692cfaec915c3f7bf9"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\of\\mediaserver\\hz\\IAudioSourceInfoCallbackInterface$Stub.smali",
+      "sha256": "50ac7d2207906c8a183ee3397e6b3a229ff476567fcf266ded67131699370286"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$5.smali",
+      "sha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9"
+    }
+  ],
+  "decision": {
+    "productionIntegration": "blocked",
+    "reason": "Untyped OEM callback identity/ordering and external provider authorization/transport do not yet meet the unchanged specification. Compilation is insufficient to resolve them.",
+    "unchangedCollectionBuildId": "multiwindow-05.33.33-20261107-111940565"
+  },
+  "unitTestsRun": false,
+  "deviceActionsRun": false,
+  "productionInstalled": false
+}

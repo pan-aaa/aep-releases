@@ -37,4 +37,4 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 最终采集候选更新
 
-1034候选被后续快照配额P2替代。已修复并由独立源码复核关闭；当前111940565唯一完整构建入口于2026-11-07 11:44:19正常退出0，构建与最终全DEX/AEP核验均0。路径及摘要见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)与[证据](../evidence/collection-v204-release.json)。独立会话最终包审查和设备行为尚未完成，工单继续open跟进。
+1034候选被后续快照配额P2替代。已修复并由独立源码复核关闭；当前111940565唯一完整构建入口于2026-11-07 11:44:19正常退出0，构建与最终全DEX/AEP核验均0。路径及摘要见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)与[证据](../evidence/collection-v204-release.json)。独立会话已完成同一包的静态/离线终审，见[独立摘要](../evidence/collection-v204-independent.json)，无未关闭的已确认发行阻塞。真实按钮、重启、停止与短样本仍未验证，工单继续open。

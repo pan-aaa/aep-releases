@@ -1,6 +1,6 @@
 ---
 tags: [wayfinder:task]
-Status: open
+Status: closed
 Claimed by: coordinator（实现与发行）；parallel-20261107/verification（独立验收）
 ---
 # 确定构建参数化与最终DEX门禁改进
@@ -25,4 +25,6 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 最终采集候选更新
 
-1034候选被后续快照配额P2替代。已修复并由独立源码复核关闭；当前111940565唯一完整构建入口于2026-11-07 11:44:19正常退出0，构建与最终全DEX/AEP核验均0。路径及摘要见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)与[证据](../evidence/collection-v204-release.json)。独立会话最终包审查和设备行为尚未完成，工单继续open跟进。
+1034候选被后续快照配额P2替代。已修复并由独立源码复核关闭；当前111940565唯一完整构建入口于2026-11-07 11:44:19正常退出0，构建与最终全DEX/AEP核验均0。路径及摘要见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)与[证据](../evidence/collection-v204-release.json)。
+
+2026-11-07 独立终审完成：同一1119包的全部DEX、源码/生成/成品、允许改动、旧日志、原SO、签名/对齐、运行库入口及AEP结构通过；配额P2已在最终DEX关闭，见[独立摘要](../evidence/collection-v204-independent.json)。本工单的构建参数化与最终门禁实施范围闭环，状态改为closed。ART、实际导入及各功能运行仍未验证，分别随功能工单推进，不把工具工单关闭解释成实车通过。

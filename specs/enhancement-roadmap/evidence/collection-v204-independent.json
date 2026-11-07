@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-07T12:02:34.512164+08:00",
+  "buildId": "multiwindow-05.33.33-20261107-111940565",
+  "status": "passed-static-and-offline",
+  "confirmedOpenReleaseBlockers": 0,
+  "sourceReview": "snapshot-quota-P2-closed-in-source-generated-and-final-dex",
+  "finalClasses": 11114,
+  "previousClasses": 11106,
+  "newClasses": 8,
+  "hostClassesChanged": 4,
+  "hostMethodsChanged": 7,
+  "archiveChanges": [],
+  "originalNativeUnchanged": 9,
+  "staticCounts": {
+    "methods": 85,
+    "invoke": 908,
+    "booleanFields": 123,
+    "wideOperands": 358,
+    "localMembers": 286
+  },
+  "staticErrors": [],
+  "aepIndependentScope": "structure-signature-only",
+  "artifactsStable": true,
+  "independentEvidenceSeal": {
+    "status": "passed",
+    "verifiedAt": "2026-11-07T11:59:02.876832+08:00",
+    "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\OUTPUT-MANIFEST.json",
+    "manifestSha256": "28e539b5aa6d6da2e3ce8b7a50a34498023ca2008d87e36578fcab4a34fa0afe",
+    "fileCount": 21977,
+    "totalBytes": 285603580,
+    "failures": [],
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\seal_outputs.py"
+    ],
+    "scope": "All non-excluded local delivered files rehashed; no product behavior executed."
+  },
+  "evidence": [
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\RESULT.md",
+      "sha256": "1aab258f7677a71ce47dff5ae13401df277166220cfff0acfd58850bedda4f7b",
+      "bytes": 16655
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\SOURCE-REVIEW.md",
+      "sha256": "3d32330e5706b85a318eaa7257c46b8307e18a86409327379602abeefa262604",
+      "bytes": 9627
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\OUTPUT-MANIFEST.json",
+      "sha256": "28e539b5aa6d6da2e3ce8b7a50a34498023ca2008d87e36578fcab4a34fa0afe",
+      "bytes": 6025990
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\OUTPUT-VERIFY.json",
+      "sha256": "2431c7aa6aa7646120b4fa8a6b8e511bd8f91bc46b6236f8972eb0da767d2d28",
+      "bytes": 661
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\COMMAND-EXIT-CODES.json",
+      "sha256": "44fa6f2bad9af81bdff3f6400461ba32730b8b3c442dab2b8739c0c2d33db045",
+      "bytes": 11815
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\current-contract.json",
+      "sha256": "afae8c128161ec96e756a086e2ac1ecd1b3bfc7a277cce30f321a103c31846c2",
+      "bytes": 21657
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\final-inputs\\manifest.json",
+      "sha256": "5133d981b090fad59cf247556db3aa09dbbc48577a5f40d4cb065fafe0839769",
+      "bytes": 37011
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\artifact-check\\multiwindow-05.33.33-20261107-111940565\\final-stage.json",
+      "sha256": "de37e6f593b70039d934cd5d0f2cd89f176e330314c67664759ca70af4e13368",
+      "bytes": 2000
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\artifact-check\\multiwindow-05.33.33-20261107-111940565\\compare-stage.json",
+      "sha256": "f2b1c074ec48de8d015276805e6c14ecfa20fad3584652c9491dbae85b256c88",
+      "bytes": 15723
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\artifact-check\\multiwindow-05.33.33-20261107-111940565\\reflection-abi.json",
+      "sha256": "30b8e2772bfceb1b404d54df1b28bbfe79b94ab874e699b891b7b1ab0d3ba3fa",
+      "bytes": 31915
+    }
+  ],
+  "integrationNote": "Primary read final reports and matched output-manifest digest. Independent line performed the 21977-file rehash; primary did not repeat full verification.",
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "deviceActionsRun": false
+}
