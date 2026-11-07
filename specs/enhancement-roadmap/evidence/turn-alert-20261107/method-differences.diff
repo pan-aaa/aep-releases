@@ -1,0 +1,3264 @@
+--- oem/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
++++ old_ref/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
+@@ -1,5 +1,5 @@
+ .method private initRightFaultView()V
+-    .registers 5
++    .locals 4
+ 
+     const v0, 0x7f090138
+ 
+@@ -12,6 +12,172 @@
+ 
+     iput-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+ 
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x5a
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    const v1, 0x7f070564
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0xd2
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->iconOf(Z)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;
++
++    invoke-direct {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;-><init>()V
++
++    invoke-virtual {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->attachBtn(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x14a
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;->iconOfMode(I)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x1c2
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;->iconOf(Z)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
+     const v0, 0x7f090137
+ 
+     .line 952
+@@ -28,7 +194,7 @@
+ 
+     const/4 v2, 0x0
+ 
+-    if-eqz v1, :cond_86
++    if-eqz v1, :cond_2
+ 
+     .line 954
+     new-instance v1, Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;
+@@ -63,7 +229,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_4a
++    if-eqz v1, :cond_0
+ 
+     .line 960
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+@@ -83,7 +249,7 @@
+     iput v3, v1, Landroid/widget/FrameLayout$LayoutParams;->height:I
+ 
+     .line 964
+-    :cond_4a
++    :cond_0
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+ 
+     new-instance v3, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;
+@@ -97,7 +263,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_5f
++    if-eqz v1, :cond_1
+ 
+     .line 970
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+@@ -105,7 +271,7 @@
+     invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V
+ 
+     .line 972
+-    :cond_5f
++    :cond_1
+     new-instance v1, Lcom/hozonauto/multiwindow/MainActivity$11;
+ 
+     invoke-direct {v1, p0}, Lcom/hozonauto/multiwindow/MainActivity$11;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+@@ -141,10 +307,10 @@
+ 
+     invoke-virtual {v0, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    goto :goto_94
++    goto :goto_0
+ 
+     .line 1023
+-    :cond_86
++    :cond_2
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+ 
+     const/16 v1, 0x8
+@@ -158,6 +324,6 @@
+ 
+     invoke-virtual {v0, v2}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    :goto_94
++    :goto_0
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
++++ old_ref/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
+@@ -1,5 +1,5 @@
+ .method protected onCreate(Landroid/os/Bundle;)V
+-    .registers 8
++    .locals 6
+     .annotation build Landroid/annotation/SuppressLint;
+         value = {
+             "ClickableViewAccessibility"
+@@ -9,6 +9,8 @@
+     .line 221
+     invoke-super {p0, p1}, Landroidx/fragment/app/FragmentActivity;->onCreate(Landroid/os/Bundle;)V
+ 
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssInit(Landroid/app/Activity;)V
++
+     const p1, 0x7f0c001e
+ 
+     .line 222
+@@ -47,7 +49,7 @@
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->registerPrimaryShowingReceiver()V
+ 
+     .line 228
+-    :try_start_29
++    :try_start_0
+     invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object p1
+@@ -57,19 +59,19 @@
+     sget v1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+ 
+     invoke-static {p1, v0, v1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    :try_end_34
+-    .catch Ljava/lang/Exception; {:try_start_29 .. :try_end_34} :catch_35
+-
+-    goto :goto_39
+-
+-    :catch_35
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    goto :goto_0
++
++    :catch_0
+     move-exception p1
+ 
+     .line 230
+     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     .line 232
+-    :goto_39
++    :goto_0
+     new-instance p1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+@@ -226,7 +228,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_f1
++    if-eqz p1, :cond_0
+ 
+     const p1, 0x7f090188
+ 
+@@ -249,7 +251,7 @@
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;)V
+ 
+     .line 267
+-    :cond_f1
++    :cond_0
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->splitFloatView:Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;
+ 
+     invoke-virtual {p1, p0}, Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;->init(Landroid/content/Context;)V
+@@ -506,22 +508,22 @@
+ 
+     const/4 v3, 0x0
+ 
+-    if-eqz p1, :cond_1fb
++    if-eqz p1, :cond_1
+ 
+     .line 309
+     invoke-virtual {p1}, Landroid/os/UserManager;->isUserUnlocked()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_1fb
++    if-eqz p1, :cond_1
+ 
+     .line 310
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->addWidget()V
+ 
+-    goto :goto_213
++    goto :goto_1
+ 
+     .line 312
+-    :cond_1fb
++    :cond_1
+     iput-boolean v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->mRegisterReceiver:Z
+ 
+     .line 313
+@@ -547,12 +549,12 @@
+     invoke-virtual {p0, v4, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+     .line 319
+-    :goto_213
++    :goto_1
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_236
++    if-eqz p1, :cond_2
+ 
+     .line 320
+     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+@@ -583,7 +585,7 @@
+ 
+     invoke-virtual {p1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+ 
+-    :cond_236
++    :cond_2
+     const-string p1, "onCreate"
+ 
+     .line 324
+@@ -625,7 +627,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_289
++    if-eqz p1, :cond_5
+ 
+     .line 334
+     invoke-static {}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->getInstance()Lcom/hozonauto/maplibs/navi/manager/CardShowManager;
+@@ -638,16 +640,16 @@
+ 
+     const/4 v5, 0x0
+ 
+-    if-eq v3, v4, :cond_26d
++    if-eq v3, v4, :cond_3
+ 
+     move v3, v1
+ 
+-    goto :goto_26e
+-
+-    :cond_26d
++    goto :goto_2
++
++    :cond_3
+     move v3, v5
+ 
+-    :goto_26e
++    :goto_2
+     iget-object v4, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+ 
+     check-cast v4, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;
+@@ -656,14 +658,14 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_279
+-
+-    goto :goto_27a
+-
+-    :cond_279
++    if-nez v4, :cond_4
++
++    goto :goto_3
++
++    :cond_4
+     move v1, v5
+ 
+-    :goto_27a
++    :goto_3
+     invoke-virtual {p1, v3, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateSRCardExpandStatus(ZZ)V
+ 
+     .line 335
+@@ -677,7 +679,7 @@
+ 
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout$ICardScrollChangeListener;)V
+ 
+-    :cond_289
++    :cond_5
+     const p1, 0x7f090079
+ 
+     .line 346
+@@ -719,7 +721,7 @@
+ 
+     move-result p1
+ 
+-    if-nez p1, :cond_2c0
++    if-nez p1, :cond_6
+ 
+     const-string p1, "SystemPropertyUtils.isOrin() is false, hide apa entry\uff01\uff01\uff01"
+ 
+@@ -729,19 +731,19 @@
+     .line 354
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->apa_entry_root_layout:Landroid/widget/RelativeLayout;
+ 
+-    if-eqz p1, :cond_2c0
++    if-eqz p1, :cond_6
+ 
+     const/4 v0, 0x4
+ 
+     invoke-virtual {p1, v0}, Landroid/widget/RelativeLayout;->setVisibility(I)V
+ 
+     .line 356
+-    :cond_2c0
++    :cond_6
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_2e4
++    if-eqz p1, :cond_7
+ 
+     .line 357
+     new-instance p1, Lcom/hozonauto/multiwindow/ActiveStateChangedReceiver;
+@@ -771,6 +773,6 @@
+ 
+     invoke-virtual {p0, v0, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+-    :cond_2e4
++    :cond_7
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
++++ v203/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
+@@ -12,6 +12,172 @@
+ 
+     iput-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+ 
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x5a
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    const v1, 0x7f070564
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0xd2
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->iconOf(Z)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;
++
++    invoke-direct {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;-><init>()V
++
++    invoke-virtual {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->attachBtn(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x14a
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;->iconOfMode(I)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
++    new-instance v0, Landroid/widget/ImageView;
++
++    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v1
++
++    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++
++    const/16 v2, 0x32
++
++    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    const/16 v2, 0x1c2
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
++
++    const/16 v2, 0x230
++
++    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
++
++    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;->iconOf(Z)I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;
++
++    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;-><init>(Landroid/widget/ImageView;)V
++
++    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
++
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
++
+     const v0, 0x7f090137
+ 
+     .line 952
+@@ -28,7 +194,7 @@
+ 
+     const/4 v2, 0x0
+ 
+-    if-eqz v1, :cond_86
++    if-eqz v1, :cond_14a
+ 
+     .line 954
+     new-instance v1, Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;
+@@ -63,7 +229,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_4a
++    if-eqz v1, :cond_10e
+ 
+     .line 960
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+@@ -83,7 +249,7 @@
+     iput v3, v1, Landroid/widget/FrameLayout$LayoutParams;->height:I
+ 
+     .line 964
+-    :cond_4a
++    :cond_10e
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+ 
+     new-instance v3, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;
+@@ -97,7 +263,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_5f
++    if-eqz v1, :cond_123
+ 
+     .line 970
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+@@ -105,7 +271,7 @@
+     invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V
+ 
+     .line 972
+-    :cond_5f
++    :cond_123
+     new-instance v1, Lcom/hozonauto/multiwindow/MainActivity$11;
+ 
+     invoke-direct {v1, p0}, Lcom/hozonauto/multiwindow/MainActivity$11;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+@@ -141,10 +307,10 @@
+ 
+     invoke-virtual {v0, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    goto :goto_94
++    goto :goto_158
+ 
+     .line 1023
+-    :cond_86
++    :cond_14a
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+ 
+     const/16 v1, 0x8
+@@ -158,6 +324,6 @@
+ 
+     invoke-virtual {v0, v2}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    :goto_94
++    :goto_158
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
++++ v203/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
+@@ -9,6 +9,8 @@
+     .line 221
+     invoke-super {p0, p1}, Landroidx/fragment/app/FragmentActivity;->onCreate(Landroid/os/Bundle;)V
+ 
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssInit(Landroid/app/Activity;)V
++
+     const p1, 0x7f0c001e
+ 
+     .line 222
+@@ -47,7 +49,7 @@
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->registerPrimaryShowingReceiver()V
+ 
+     .line 228
+-    :try_start_29
++    :try_start_2c
+     invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object p1
+@@ -57,19 +59,19 @@
+     sget v1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+ 
+     invoke-static {p1, v0, v1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    :try_end_34
+-    .catch Ljava/lang/Exception; {:try_start_29 .. :try_end_34} :catch_35
+-
+-    goto :goto_39
+-
+-    :catch_35
++    :try_end_37
++    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_37} :catch_38
++
++    goto :goto_3c
++
++    :catch_38
+     move-exception p1
+ 
+     .line 230
+     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     .line 232
+-    :goto_39
++    :goto_3c
+     new-instance p1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+@@ -226,7 +228,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_f1
++    if-eqz p1, :cond_f4
+ 
+     const p1, 0x7f090188
+ 
+@@ -249,7 +251,7 @@
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;)V
+ 
+     .line 267
+-    :cond_f1
++    :cond_f4
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->splitFloatView:Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;
+ 
+     invoke-virtual {p1, p0}, Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;->init(Landroid/content/Context;)V
+@@ -506,22 +508,22 @@
+ 
+     const/4 v3, 0x0
+ 
+-    if-eqz p1, :cond_1fb
++    if-eqz p1, :cond_1fe
+ 
+     .line 309
+     invoke-virtual {p1}, Landroid/os/UserManager;->isUserUnlocked()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_1fb
++    if-eqz p1, :cond_1fe
+ 
+     .line 310
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->addWidget()V
+ 
+-    goto :goto_213
++    goto :goto_216
+ 
+     .line 312
+-    :cond_1fb
++    :cond_1fe
+     iput-boolean v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->mRegisterReceiver:Z
+ 
+     .line 313
+@@ -547,12 +549,12 @@
+     invoke-virtual {p0, v4, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+     .line 319
+-    :goto_213
++    :goto_216
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_236
++    if-eqz p1, :cond_239
+ 
+     .line 320
+     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+@@ -583,7 +585,7 @@
+ 
+     invoke-virtual {p1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+ 
+-    :cond_236
++    :cond_239
+     const-string p1, "onCreate"
+ 
+     .line 324
+@@ -625,7 +627,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_289
++    if-eqz p1, :cond_28c
+ 
+     .line 334
+     invoke-static {}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->getInstance()Lcom/hozonauto/maplibs/navi/manager/CardShowManager;
+@@ -638,16 +640,16 @@
+ 
+     const/4 v5, 0x0
+ 
+-    if-eq v3, v4, :cond_26d
++    if-eq v3, v4, :cond_270
+ 
+     move v3, v1
+ 
+-    goto :goto_26e
+-
+-    :cond_26d
++    goto :goto_271
++
++    :cond_270
+     move v3, v5
+ 
+-    :goto_26e
++    :goto_271
+     iget-object v4, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+ 
+     check-cast v4, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;
+@@ -656,14 +658,14 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_279
+-
+-    goto :goto_27a
+-
+-    :cond_279
++    if-nez v4, :cond_27c
++
++    goto :goto_27d
++
++    :cond_27c
+     move v1, v5
+ 
+-    :goto_27a
++    :goto_27d
+     invoke-virtual {p1, v3, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateSRCardExpandStatus(ZZ)V
+ 
+     .line 335
+@@ -677,7 +679,7 @@
+ 
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout$ICardScrollChangeListener;)V
+ 
+-    :cond_289
++    :cond_28c
+     const p1, 0x7f090079
+ 
+     .line 346
+@@ -719,7 +721,7 @@
+ 
+     move-result p1
+ 
+-    if-nez p1, :cond_2c0
++    if-nez p1, :cond_2c3
+ 
+     const-string p1, "SystemPropertyUtils.isOrin() is false, hide apa entry\uff01\uff01\uff01"
+ 
+@@ -729,19 +731,19 @@
+     .line 354
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->apa_entry_root_layout:Landroid/widget/RelativeLayout;
+ 
+-    if-eqz p1, :cond_2c0
++    if-eqz p1, :cond_2c3
+ 
+     const/4 v0, 0x4
+ 
+     invoke-virtual {p1, v0}, Landroid/widget/RelativeLayout;->setVisibility(I)V
+ 
+     .line 356
+-    :cond_2c0
++    :cond_2c3
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_2e4
++    if-eqz p1, :cond_2e7
+ 
+     .line 357
+     new-instance p1, Lcom/hozonauto/multiwindow/ActiveStateChangedReceiver;
+@@ -771,6 +773,6 @@
+ 
+     invoke-virtual {p0, v0, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+-    :cond_2e4
++    :cond_2e7
+     return-void
+ .end method
+--- v203/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
++++ v206/com/hozonauto/multiwindow/MainActivity->initRightFaultView()V
+@@ -36,10 +36,24 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+ 
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
++
++    if-eqz v1, :cond_2e
++
+     const v1, 0x7f070564
+ 
++    goto :goto_31
++
++    :cond_2e
++    const v1, 0x7f070565
++
++    :goto_31
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+ 
++    const/4 v1, 0x0
++
++    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
++
+     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;
+ 
+     invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;-><init>(Landroid/widget/ImageView;)V
+@@ -82,6 +96,10 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+ 
++    const/4 v1, 0x1
++
++    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
++
+     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;
+ 
+     invoke-direct {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;-><init>()V
+@@ -126,6 +144,10 @@
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+ 
++    const/4 v1, 0x2
++
++    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
++
+     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;
+ 
+     invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;-><init>(Landroid/widget/ImageView;)V
+@@ -167,6 +189,10 @@
+     move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
++
++    const/4 v1, 0x3
++
++    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+ 
+     new-instance v1, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;
+ 
+@@ -194,7 +220,7 @@
+ 
+     const/4 v2, 0x0
+ 
+-    if-eqz v1, :cond_14a
++    if-eqz v1, :cond_162
+ 
+     .line 954
+     new-instance v1, Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;
+@@ -229,7 +255,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_10e
++    if-eqz v1, :cond_126
+ 
+     .line 960
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+@@ -249,7 +275,7 @@
+     iput v3, v1, Landroid/widget/FrameLayout$LayoutParams;->height:I
+ 
+     .line 964
+-    :cond_10e
++    :cond_126
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+ 
+     new-instance v3, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;
+@@ -263,7 +289,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_123
++    if-eqz v1, :cond_13b
+ 
+     .line 970
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+@@ -271,7 +297,7 @@
+     invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V
+ 
+     .line 972
+-    :cond_123
++    :cond_13b
+     new-instance v1, Lcom/hozonauto/multiwindow/MainActivity$11;
+ 
+     invoke-direct {v1, p0}, Lcom/hozonauto/multiwindow/MainActivity$11;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+@@ -307,10 +333,10 @@
+ 
+     invoke-virtual {v0, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    goto :goto_158
++    goto :goto_170
+ 
+     .line 1023
+-    :cond_14a
++    :cond_162
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+ 
+     const/16 v1, 0x8
+@@ -324,6 +350,10 @@
+ 
+     invoke-virtual {v0, v2}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+ 
+-    :goto_158
++    :goto_170
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
++
++    invoke-static {p0, v0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->bind(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
++
+     return-void
+ .end method
+--- v203/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
++++ v206/com/hozonauto/multiwindow/MainActivity->onCreate(Landroid/os/Bundle;)V
+@@ -11,6 +11,8 @@
+ 
+     invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssInit(Landroid/app/Activity;)V
+ 
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->initialize(Landroid/content/Context;)V
++
+     const p1, 0x7f0c001e
+ 
+     .line 222
+@@ -49,7 +51,7 @@
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->registerPrimaryShowingReceiver()V
+ 
+     .line 228
+-    :try_start_2c
++    :try_start_2f
+     invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object p1
+@@ -59,19 +61,19 @@
+     sget v1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+ 
+     invoke-static {p1, v0, v1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+-    :try_end_37
+-    .catch Ljava/lang/Exception; {:try_start_2c .. :try_end_37} :catch_38
+-
+-    goto :goto_3c
+-
+-    :catch_38
++    :try_end_3a
++    .catch Ljava/lang/Exception; {:try_start_2f .. :try_end_3a} :catch_3b
++
++    goto :goto_3f
++
++    :catch_3b
+     move-exception p1
+ 
+     .line 230
+     invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     .line 232
+-    :goto_3c
++    :goto_3f
+     new-instance p1, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+@@ -228,7 +230,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_f4
++    if-eqz p1, :cond_f7
+ 
+     const p1, 0x7f090188
+ 
+@@ -251,7 +253,7 @@
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;)V
+ 
+     .line 267
+-    :cond_f4
++    :cond_f7
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->splitFloatView:Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;
+ 
+     invoke-virtual {p1, p0}, Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;->init(Landroid/content/Context;)V
+@@ -508,22 +510,22 @@
+ 
+     const/4 v3, 0x0
+ 
+-    if-eqz p1, :cond_1fe
++    if-eqz p1, :cond_201
+ 
+     .line 309
+     invoke-virtual {p1}, Landroid/os/UserManager;->isUserUnlocked()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_1fe
++    if-eqz p1, :cond_201
+ 
+     .line 310
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->addWidget()V
+ 
+-    goto :goto_216
++    goto :goto_219
+ 
+     .line 312
+-    :cond_1fe
++    :cond_201
+     iput-boolean v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->mRegisterReceiver:Z
+ 
+     .line 313
+@@ -549,12 +551,12 @@
+     invoke-virtual {p0, v4, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+     .line 319
+-    :goto_216
++    :goto_219
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_239
++    if-eqz p1, :cond_23c
+ 
+     .line 320
+     invoke-static {p0}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+@@ -585,7 +587,7 @@
+ 
+     invoke-virtual {p1, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+ 
+-    :cond_239
++    :cond_23c
+     const-string p1, "onCreate"
+ 
+     .line 324
+@@ -627,7 +629,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_28c
++    if-eqz p1, :cond_28f
+ 
+     .line 334
+     invoke-static {}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->getInstance()Lcom/hozonauto/maplibs/navi/manager/CardShowManager;
+@@ -640,16 +642,16 @@
+ 
+     const/4 v5, 0x0
+ 
+-    if-eq v3, v4, :cond_270
++    if-eq v3, v4, :cond_273
+ 
+     move v3, v1
+ 
+-    goto :goto_271
+-
+-    :cond_270
++    goto :goto_274
++
++    :cond_273
+     move v3, v5
+ 
+-    :goto_271
++    :goto_274
+     iget-object v4, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+ 
+     check-cast v4, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;
+@@ -658,14 +660,14 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_27c
+-
+-    goto :goto_27d
+-
+-    :cond_27c
++    if-nez v4, :cond_27f
++
++    goto :goto_280
++
++    :cond_27f
+     move v1, v5
+ 
+-    :goto_27d
++    :goto_280
+     invoke-virtual {p1, v3, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateSRCardExpandStatus(ZZ)V
+ 
+     .line 335
+@@ -679,7 +681,7 @@
+ 
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->setCardScrollChangeListener(Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout$ICardScrollChangeListener;)V
+ 
+-    :cond_28c
++    :cond_28f
+     const p1, 0x7f090079
+ 
+     .line 346
+@@ -721,7 +723,7 @@
+ 
+     move-result p1
+ 
+-    if-nez p1, :cond_2c3
++    if-nez p1, :cond_2c6
+ 
+     const-string p1, "SystemPropertyUtils.isOrin() is false, hide apa entry\uff01\uff01\uff01"
+ 
+@@ -731,19 +733,19 @@
+     .line 354
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->apa_entry_root_layout:Landroid/widget/RelativeLayout;
+ 
+-    if-eqz p1, :cond_2c3
++    if-eqz p1, :cond_2c6
+ 
+     const/4 v0, 0x4
+ 
+     invoke-virtual {p1, v0}, Landroid/widget/RelativeLayout;->setVisibility(I)V
+ 
+     .line 356
+-    :cond_2c3
++    :cond_2c6
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_2e7
++    if-eqz p1, :cond_2ea
+ 
+     .line 357
+     new-instance p1, Lcom/hozonauto/multiwindow/ActiveStateChangedReceiver;
+@@ -773,6 +775,6 @@
+ 
+     invoke-virtual {p0, v0, p1}, Landroid/app/Activity;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+ 
+-    :cond_2e7
++    :cond_2ea
+     return-void
+ .end method
+--- v203/com/hozonauto/multiwindow/MainActivity->onDestroy()V
++++ v206/com/hozonauto/multiwindow/MainActivity->onDestroy()V
+@@ -2,18 +2,22 @@
+     .registers 4
+ 
+     .line 1236
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->release(Landroid/app/Activity;)V
++
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->detach(Landroid/app/Activity;)V
++
+     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onDestroy()V
+ 
+     .line 1237
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->mWidgetButtonManager:Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;
+ 
+-    if-eqz v0, :cond_a
++    if-eqz v0, :cond_10
+ 
+     .line 1238
+     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->onDestroyView()V
+ 
+     .line 1240
+-    :cond_a
++    :cond_10
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/MainActivity;->unRegisterScreenDisplayReceiver()V
+ 
+     .line 1241
+@@ -92,7 +96,7 @@
+     .line 1250
+     iget-boolean v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->mRegisterReceiver:Z
+ 
+-    if-eqz v1, :cond_63
++    if-eqz v1, :cond_69
+ 
+     const/4 v1, 0x0
+ 
+@@ -105,19 +109,19 @@
+     invoke-virtual {p0, v1}, Landroid/app/Activity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 1254
+-    :cond_63
++    :cond_69
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp36()Z
+ 
+     .line 1257
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->mSplitStateReceiver:Lcom/hozonauto/commonbase/split/SplitReceiver;
+ 
+-    if-eqz v1, :cond_6d
++    if-eqz v1, :cond_73
+ 
+     .line 1258
+     invoke-virtual {p0, v1}, Landroid/app/Activity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 1260
+-    :cond_6d
++    :cond_73
+     invoke-static {}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->getInstance()Lcom/hozonauto/sr/util/SrEnvDebugUtil;
+ 
+     move-result-object v1
+@@ -130,28 +134,28 @@
+     invoke-virtual {p0, v1}, Landroid/app/Activity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+ 
+     .line 1263
+-    :try_start_79
++    :try_start_7f
+     invoke-static {}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->getInstance()Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;
+ 
+     move-result-object v1
+ 
+     invoke-virtual {v1, v0}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->setApaCanSignalListener(Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V
+-    :try_end_80
+-    .catch Ljava/lang/Exception; {:try_start_79 .. :try_end_80} :catch_81
++    :try_end_86
++    .catch Ljava/lang/Exception; {:try_start_7f .. :try_end_86} :catch_87
+ 
+-    goto :goto_85
++    goto :goto_8b
+ 
+-    :catch_81
++    :catch_87
+     move-exception v1
+ 
+     .line 1265
+     invoke-virtual {v1}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     .line 1268
+-    :goto_85
++    :goto_8b
+     iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->activeStateChangedReceiver:Lcom/hozonauto/multiwindow/ActiveStateChangedReceiver;
+ 
+-    if-eqz v1, :cond_8e
++    if-eqz v1, :cond_94
+ 
+     .line 1269
+     invoke-virtual {p0, v1}, Landroid/app/Activity;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+@@ -159,6 +163,6 @@
+     .line 1270
+     iput-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->activeStateChangedReceiver:Lcom/hozonauto/multiwindow/ActiveStateChangedReceiver;
+ 
+-    :cond_8e
++    :cond_94
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->init(Landroid/app/Activity;Landroid/view/View;)V
++++ old_ref/com/hozonauto/multiwindow/manager/WidgetButtonManager->init(Landroid/app/Activity;Landroid/view/View;)V
+@@ -1,5 +1,5 @@
+ .method public init(Landroid/app/Activity;Landroid/view/View;)V
+-    .registers 5
++    .locals 2
+ 
+     .line 65
+     iput-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContext:Landroid/content/Context;
+@@ -7,7 +7,7 @@
+     .line 66
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->initHandler()V
+ 
+-    if-eqz p2, :cond_d1
++    if-eqz p2, :cond_6
+ 
+     const p1, 0x7f090199
+ 
+@@ -108,41 +108,41 @@
+ 
+     const/4 v1, 0x0
+ 
+-    if-eqz p2, :cond_74
+-
+-    if-eqz p1, :cond_70
++    if-eqz p2, :cond_1
++
++    if-eqz p1, :cond_0
+ 
+     move p1, v0
+ 
+-    goto :goto_71
+-
+-    :cond_70
++    goto :goto_0
++
++    :cond_0
+     move p1, v1
+ 
+     .line 79
+-    :goto_71
++    :goto_0
+     invoke-virtual {p2, p1}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
+     .line 81
+-    :cond_74
++    :cond_1
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSeat:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_82
++    if-eqz p1, :cond_2
+ 
+     .line 82
+-    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp36()Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_7f
+-
+     move v0, v1
+ 
+-    :cond_7f
+     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
++    :cond_2
++    iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivCarLock:Landroidx/appcompat/widget/AppCompatImageView;
++
++    if-eqz p1, :cond_3
++
++    invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setVisibility(I)V
++
+     .line 85
+-    :cond_82
++    :cond_3
+     invoke-static {}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->getInstance()Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+ 
+     move-result-object p1
+@@ -162,33 +162,33 @@
+     .line 89
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivCarLock:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSternDoor:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivRearviewMirror:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivFuelTank:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSeat:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivPedestrianBeep:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_4
+ 
+     .line 90
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->addListener()V
+ 
+     .line 92
+-    :cond_ad
++    :cond_4
+     invoke-static {}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->getInstance()Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+ 
+     move-result-object p1
+@@ -200,7 +200,7 @@
+     .line 94
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+-    if-nez p1, :cond_c4
++    if-nez p1, :cond_5
+ 
+     .line 95
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
+@@ -214,7 +214,7 @@
+     iput-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+     .line 97
+-    :cond_c4
++    :cond_5
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+     const-string p2, "android.car.HOZON_AVAS_MODE"
+@@ -227,6 +227,6 @@
+ 
+     invoke-virtual {p1, p2, v1, v0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+ 
+-    :cond_d1
++    :cond_6
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
++++ old_ref/com/hozonauto/multiwindow/manager/WidgetButtonManager->lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
+@@ -1,75 +1,25 @@
+ .method public synthetic lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
+-    .registers 6
++    .locals 3
+ 
+     const-string p1, "WidgetButtonManager"
+ 
+-    const-string v0, "-\u5ea7\u6905\u6298\u53e0-"
++    const-string v0, "-ADAS icon toggle-"
+ 
+-    .line 202
+     invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    .line 203
+-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->getEzeStateToast()Z
++    sget-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    move-result p1
++    xor-int/lit8 v0, v0, 0x1
+ 
+-    if-nez p1, :cond_e
++    sput-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    return-void
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContext:Landroid/content/Context;
+ 
+-    :cond_e
+-    const p1, 0x7f0f0342
++    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssSaveState(Landroid/content/Context;Z)V
+ 
+-    .line 206
+-    iget v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
++    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->refreshStatus()V
+ 
+-    const/4 v1, 0x1
+-
+-    if-ne v0, v1, :cond_1a
+-
+-    const v0, 0x7f0f0356
+-
+-    goto :goto_1d
+-
+-    :cond_1a
+-    const v0, 0x7f0f035e
+-
+-    :goto_1d
+-    invoke-direct {p0, p1, v0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->clickBurialPoint(II)V
+-
+-    const p1, 0x25400f60
+-
+-    .line 208
+-    iget v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    const/4 v2, 0x0
+-
+-    if-ne v0, v1, :cond_2a
+-
+-    move v0, v1
+-
+-    goto :goto_2b
+-
+-    :cond_2a
+-    move v0, v2
+-
+-    :goto_2b
+-    const/4 v3, 0x4
+-
+-    invoke-direct {p0, p1, v0, v3}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->delayUpdate(III)V
+-
+-    .line 209
+-    iget p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    if-ne p1, v1, :cond_34
+-
+-    move v1, v2
+-
+-    :cond_34
+-    iput v1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    .line 210
+-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->refreshStatus()V
++    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssRefreshAdasIcons()V
+ 
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->refreshStatus()V
++++ old_ref/com/hozonauto/multiwindow/manager/WidgetButtonManager->refreshStatus()V
+@@ -1,107 +1,107 @@
+ .method private refreshStatus()V
+-    .registers 4
++    .locals 3
+ 
+     .line 149
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivCarLock:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz v0, :cond_12
++    if-eqz v0, :cond_1
+ 
+     iget v1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->centerLockOn:I
+ 
+-    if-nez v1, :cond_c
++    if-nez v1, :cond_0
+ 
+     const v1, 0x7f0703d3
+ 
+-    goto :goto_f
++    goto :goto_0
+ 
+-    :cond_c
++    :cond_0
+     const v1, 0x7f0703d4
+ 
+-    :goto_f
++    :goto_0
+     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
+ 
+     .line 150
+-    :cond_12
++    :cond_1
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSternDoor:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+     const/4 v1, 0x1
+ 
+-    if-eqz v0, :cond_25
++    if-eqz v0, :cond_3
+ 
+     iget v2, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->rearDoorOn:I
+ 
+-    if-ne v2, v1, :cond_1f
++    if-ne v2, v1, :cond_2
+ 
+     const v2, 0x7f07041d
+ 
+-    goto :goto_22
++    goto :goto_1
+ 
+-    :cond_1f
++    :cond_2
+     const v2, 0x7f07041c
+ 
+-    :goto_22
++    :goto_1
+     invoke-virtual {v0, v2}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
+ 
+     .line 151
+-    :cond_25
++    :cond_3
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivFuelTank:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz v0, :cond_37
++    if-eqz v0, :cond_5
+ 
+     iget v2, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->oilCapLockOn:I
+ 
+-    if-ne v2, v1, :cond_31
++    if-ne v2, v1, :cond_4
+ 
+     const v2, 0x7f0703da
+ 
+-    goto :goto_34
++    goto :goto_2
+ 
+-    :cond_31
++    :cond_4
+     const v2, 0x7f0703d9
+ 
+-    :goto_34
++    :goto_2
+     invoke-virtual {v0, v2}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
+ 
+     .line 152
+-    :cond_37
++    :cond_5
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivPedestrianBeep:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz v0, :cond_49
++    if-eqz v0, :cond_7
+ 
+     iget v2, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->avasMode:I
+ 
+-    if-nez v2, :cond_43
++    if-nez v2, :cond_6
+ 
+     const v2, 0x7f0703e3
+ 
+-    goto :goto_46
++    goto :goto_3
+ 
+-    :cond_43
++    :cond_6
+     const v2, 0x7f0703e4
+ 
+-    :goto_46
++    :goto_3
+     invoke-virtual {v0, v2}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
+ 
+     .line 153
+-    :cond_49
++    :cond_7
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSeat:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz v0, :cond_5b
++    if-eqz v0, :cond_9
+ 
+-    iget v2, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
++    sget-boolean v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    if-ne v2, v1, :cond_55
++    if-eqz v2, :cond_8
+ 
+     const v1, 0x7f07040e
+ 
+-    goto :goto_58
++    goto :goto_4
+ 
+-    :cond_55
++    :cond_8
+     const v1, 0x7f07040f
+ 
+-    :goto_58
++    :goto_4
+     invoke-virtual {v0, v1}, Landroidx/appcompat/widget/AppCompatImageView;->setImageResource(I)V
+ 
+-    :cond_5b
++    :cond_9
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->init(Landroid/app/Activity;Landroid/view/View;)V
++++ v203/com/hozonauto/multiwindow/manager/WidgetButtonManager->init(Landroid/app/Activity;Landroid/view/View;)V
+@@ -7,7 +7,7 @@
+     .line 66
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->initHandler()V
+ 
+-    if-eqz p2, :cond_d1
++    if-eqz p2, :cond_d2
+ 
+     const p1, 0x7f090199
+ 
+@@ -127,22 +127,22 @@
+     :cond_74
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSeat:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_82
++    if-eqz p1, :cond_7c
+ 
+     .line 82
+-    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp36()Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_7f
+-
+     move v0, v1
+ 
+-    :cond_7f
+     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setVisibility(I)V
+ 
++    :cond_7c
++    iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivCarLock:Landroidx/appcompat/widget/AppCompatImageView;
++
++    if-eqz p1, :cond_83
++
++    invoke-virtual {p1, v1}, Landroid/widget/ImageView;->setVisibility(I)V
++
+     .line 85
+-    :cond_82
++    :cond_83
+     invoke-static {}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->getInstance()Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+ 
+     move-result-object p1
+@@ -162,33 +162,33 @@
+     .line 89
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivCarLock:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSternDoor:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivRearviewMirror:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivFuelTank:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivSeat:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->ivPedestrianBeep:Landroidx/appcompat/widget/AppCompatImageView;
+ 
+-    if-eqz p1, :cond_ad
++    if-eqz p1, :cond_ae
+ 
+     .line 90
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->addListener()V
+ 
+     .line 92
+-    :cond_ad
++    :cond_ae
+     invoke-static {}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->getInstance()Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+ 
+     move-result-object p1
+@@ -200,7 +200,7 @@
+     .line 94
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+-    if-nez p1, :cond_c4
++    if-nez p1, :cond_c5
+ 
+     .line 95
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
+@@ -214,7 +214,7 @@
+     iput-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+     .line 97
+-    :cond_c4
++    :cond_c5
+     iget-object p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContentResolver:Landroid/content/ContentResolver;
+ 
+     const-string p2, "android.car.HOZON_AVAS_MODE"
+@@ -227,6 +227,6 @@
+ 
+     invoke-virtual {p1, p2, v1, v0}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+ 
+-    :cond_d1
++    :cond_d2
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
++++ v203/com/hozonauto/multiwindow/manager/WidgetButtonManager->lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
+@@ -1,75 +1,25 @@
+ .method public synthetic lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V
+-    .registers 6
++    .registers 5
+ 
+     const-string p1, "WidgetButtonManager"
+ 
+-    const-string v0, "-\u5ea7\u6905\u6298\u53e0-"
++    const-string v0, "-ADAS icon toggle-"
+ 
+-    .line 202
+     invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    .line 203
+-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->getEzeStateToast()Z
++    sget-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    move-result p1
++    xor-int/lit8 v0, v0, 0x1
+ 
+-    if-nez p1, :cond_e
++    sput-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    return-void
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->mContext:Landroid/content/Context;
+ 
+-    :cond_e
+-    const p1, 0x7f0f0342
++    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssSaveState(Landroid/content/Context;Z)V
+ 
+-    .line 206
+-    iget v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
++    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->refreshStatus()V
+ 
+-    const/4 v1, 0x1
+-
+-    if-ne v0, v1, :cond_1a
+-
+-    const v0, 0x7f0f0356
+-
+-    goto :goto_1d
+-
+-    :cond_1a
+-    const v0, 0x7f0f035e
+-
+-    :goto_1d
+-    invoke-direct {p0, p1, v0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->clickBurialPoint(II)V
+-
+-    const p1, 0x25400f60
+-
+-    .line 208
+-    iget v0, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    const/4 v2, 0x0
+-
+-    if-ne v0, v1, :cond_2a
+-
+-    move v0, v1
+-
+-    goto :goto_2b
+-
+-    :cond_2a
+-    move v0, v2
+-
+-    :goto_2b
+-    const/4 v3, 0x4
+-
+-    invoke-direct {p0, p1, v0, v3}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->delayUpdate(III)V
+-
+-    .line 209
+-    iget p1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    if-ne p1, v1, :cond_34
+-
+-    move v1, v2
+-
+-    :cond_34
+-    iput v1, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
+-
+-    .line 210
+-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->refreshStatus()V
++    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssRefreshAdasIcons()V
+ 
+     return-void
+ .end method
+--- oem/com/hozonauto/multiwindow/manager/WidgetButtonManager->refreshStatus()V
++++ v203/com/hozonauto/multiwindow/manager/WidgetButtonManager->refreshStatus()V
+@@ -88,9 +88,9 @@
+ 
+     if-eqz v0, :cond_5b
+ 
+-    iget v2, p0, Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;->seatDoorOn:I
++    sget-boolean v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+ 
+-    if-ne v2, v1, :cond_55
++    if-eqz v2, :cond_55
+ 
+     const v1, 0x7f07040e
+ 
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V
++++ old_ref/com/hozonauto/sr/util/SrUnityHelper->sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V
+@@ -1,25 +1,29 @@
+ .method public sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V
+-    .registers 6
++    .locals 4
+ 
+     .line 316
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_7
++    if-nez v0, :cond_0
+ 
+     return-void
+ 
+     .line 319
+-    :cond_7
++    :cond_0
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getPropertyId()I
+ 
+     move-result v0
+ 
++    const v1, 0x21400844
++
++    if-eq v0, v1, :cond_4
++
+     .line 320
+     iget-object v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->carPortIdList:Ljava/util/ArrayList;
+ 
+-    if-eqz v1, :cond_52
++    if-eqz v1, :cond_1
+ 
+     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+@@ -29,7 +33,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_52
++    if-eqz v1, :cond_1
+ 
+     .line 321
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+@@ -85,10 +89,10 @@
+     .line 324
+     invoke-virtual {p0, v0, p1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendCarPortToUnity(B[F)V
+ 
+-    goto :goto_a8
++    goto :goto_1
+ 
+     .line 326
+-    :cond_52
++    :cond_1
+     new-instance v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;
+ 
+     invoke-direct {v1}, Lcom/hozonauto/sr/unity/data/CarAdasValue;-><init>()V
+@@ -98,7 +102,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_68
++    if-eqz v2, :cond_2
+ 
+     .line 328
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+@@ -111,22 +115,22 @@
+ 
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+-    goto :goto_7c
++    goto :goto_0
+ 
+-    :cond_68
++    :cond_2
+     const v2, 0x2140064e
+ 
+-    if-ne v0, v2, :cond_72
++    if-ne v0, v2, :cond_3
+ 
+     const-string v0, "1"
+ 
+     .line 331
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+-    goto :goto_7c
++    goto :goto_0
+ 
+     .line 333
+-    :cond_72
++    :cond_3
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+ 
+     move-result-object v0
+@@ -138,7 +142,7 @@
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+     .line 336
+-    :goto_7c
++    :goto_0
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getTimestamp()J
+ 
+     move-result-wide v2
+@@ -188,6 +192,7 @@
+ 
+     invoke-virtual {v0, v1, p1}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+ 
+-    :goto_a8
++    :cond_4
++    :goto_1
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendNnpStateOverride(Ljava/lang/String;)V
++++ old_ref/com/hozonauto/sr/util/SrUnityHelper->sendNnpStateOverride(Ljava/lang/String;)V
+@@ -0,0 +1,58 @@
++.method public static sendNnpStateOverride(Ljava/lang/String;)V
++    .locals 4
++
++    invoke-static {}, Lcom/hozonauto/sr/util/SrUnityHelper;->getInstance()Lcom/hozonauto/sr/util/SrUnityHelper;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    if-eqz p0, :cond_0
++
++    new-instance v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;
++
++    invoke-direct {v0}, Lcom/hozonauto/sr/unity/data/CarAdasValue;-><init>()V
++
++    iput-object p0, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v1
++
++    iput-wide v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mTimestamp:J
++
++    const v1, 0x21400844
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mPropertyId:I
++
++    const/4 v1, 0x0
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mAreaId:I
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mStatus:I
++
++    new-instance v1, Lcom/hozonauto/bridge/bean/CarMapData;
++
++    invoke-direct {v1}, Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V
++
++    const-string v2, "ADAS_SIGNAL"
++
++    iput-object v2, v1, Lcom/hozonauto/bridge/bean/CarMapData;->action:Ljava/lang/String;
++
++    iput-object v0, v1, Lcom/hozonauto/bridge/bean/CarMapData;->canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;
++
++    invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
++
++    move-result-object v2
++
++    const-string v3, "SR"
++
++    invoke-virtual {v2, v3, v1}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
++
++    :cond_0
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++++ old_ref/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+@@ -1,25 +1,25 @@
+ .method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+-    .registers 4
++    .locals 5
+ 
+     .line 491
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_7
++    if-nez v0, :cond_0
+ 
+     return-void
+ 
+-    :cond_7
+-    if-nez p1, :cond_a
++    :cond_0
++    if-nez p1, :cond_1
+ 
+     return-void
+ 
+     .line 497
+-    :cond_a
++    :cond_1
+     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ 
+-    if-nez v0, :cond_1c
++    if-nez v0, :cond_2
+ 
+     .line 498
+     new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;
+@@ -36,10 +36,14 @@
+     invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 501
+-    :cond_1c
++    :cond_2
+     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ 
+     invoke-virtual {v0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++
++    iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
++
++    invoke-virtual {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V
+ 
+     .line 502
+     invoke-static {}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->getInstance()Lcom/hozonauto/sr/util/SrEnvDebugUtil;
+@@ -50,7 +54,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_40
++    if-eqz p1, :cond_3
+ 
+     .line 503
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+@@ -74,10 +78,10 @@
+     invoke-virtual {p1, v0, v1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V
+ 
+     .line 505
+-    :cond_40
++    :cond_3
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+-    if-nez p1, :cond_52
++    if-nez p1, :cond_4
+ 
+     .line 506
+     new-instance p1, Lcom/hozonauto/bridge/bean/CarMapData;
+@@ -94,7 +98,7 @@
+     invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 509
+-    :cond_52
++    :cond_4
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+     const-string v0, "ENVIRONMENT_DATA"
+@@ -117,5 +121,63 @@
+ 
+     invoke-virtual {p1, v1, v0}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+ 
++    .line 513
++    sget v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sPilotState:I
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
++
++    sget v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpState:I
++
++    sget-boolean v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
++
++    const/4 v4, 0x2
++
++    if-ne v2, v4, :cond_5
++
++    goto :goto_0
++
++    :cond_5
++    if-ne v0, v4, :cond_6
++
++    if-eqz v1, :cond_6
++
++    goto :goto_0
++
++    :cond_6
++    const/4 v4, 0x4
++
++    if-ne v2, v4, :cond_7
++
++    if-eqz v3, :cond_7
++
++    goto :goto_0
++
++    :cond_7
++    const/4 v4, 0x3
++
++    if-ne v0, v4, :cond_8
++
++    if-eqz v1, :cond_8
++
++    if-eqz v3, :cond_8
++
++    goto :goto_0
++
++    :cond_8
++    goto :goto_1
++
++    :goto_0
++    const-string v4, "2"
++
++    invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
++
++    goto :goto_2
++
++    :goto_1
++    const-string v4, "0"
++
++    invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
++
++    :goto_2
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->canSendData2Unity()Z
++++ v203/com/hozonauto/sr/util/SrUnityHelper->canSendData2Unity()Z
+@@ -1,22 +1,30 @@
+ .method public canSendData2Unity()Z
+-    .registers 2
++    .registers 4
++
++    const/4 v2, -0x1
+ 
+     .line 487
+     iget-boolean v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mIsUnityPaused:Z
+ 
+-    if-nez v0, :cond_a
++    move v1, v0
++
++    if-nez v0, :cond_d
+ 
+     iget-boolean v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mCurrSrStatus:Z
+ 
+-    if-eqz v0, :cond_a
++    move v2, v0
++
++    if-eqz v0, :cond_d
+ 
+     const/4 v0, 0x1
+ 
+-    goto :goto_b
++    goto :goto_e
+ 
+-    :cond_a
++    :cond_d
+     const/4 v0, 0x0
+ 
+-    :goto_b
++    :goto_e
++    invoke-direct {p0, v1, v2}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSRGate(ZI)V
++
+     return v0
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->handleUnityReceiveMessage(Ljava/lang/String;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->handleUnityReceiveMessage(Ljava/lang/String;)V
+@@ -42,7 +42,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_db
++    if-eqz v2, :cond_e2
+ 
+     const/4 v2, -0x1
+ 
+@@ -57,7 +57,7 @@
+ 
+     const/4 v6, 0x1
+ 
+-    sparse-switch v3, :sswitch_data_dc
++    sparse-switch v3, :sswitch_data_e4
+ 
+     goto :goto_5c
+ 
+@@ -113,7 +113,7 @@
+ 
+     :cond_5c
+     :goto_5c
+-    if-eqz v2, :cond_ba
++    if-eqz v2, :cond_c1
+ 
+     const-string v1, "1"
+ 
+@@ -123,7 +123,7 @@
+ 
+     if-eq v2, v4, :cond_68
+ 
+-    goto/16 :goto_db
++    goto/16 :goto_e2
+ 
+     .line 225
+     :cond_68
+@@ -133,7 +133,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_db
++    if-eqz p1, :cond_e2
+ 
+     iget-object p1, v0, Lcom/hozonauto/bridge/bean/CarSettingData;->value:Ljava/lang/String;
+ 
+@@ -141,14 +141,14 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_db
++    if-eqz p1, :cond_e2
+ 
+     .line 226
+     sget-object p1, Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$b0Wr-F5coVH0M4Rn85cH3Nm7CfM;->INSTANCE:Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$b0Wr-F5coVH0M4Rn85cH3Nm7CfM;
+ 
+     invoke-static {p1}, Lcom/hozonauto/commonbase/task/TaskProxy;->post(Ljava/lang/Runnable;)V
+ 
+-    goto :goto_db
++    goto :goto_e2
+ 
+     .line 221
+     :cond_7e
+@@ -163,7 +163,7 @@
+     .line 222
+     invoke-static {p1}, Lcom/hozonauto/sr/util/BuriedPointUtils;->buildSRPointData(Lcom/hozonauto/sr/bean/BuriedPointData;)V
+ 
+-    goto :goto_db
++    goto :goto_e2
+ 
+     .line 207
+     :cond_8a
+@@ -173,7 +173,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_db
++    if-eqz p1, :cond_e2
+ 
+     iget-object p1, v0, Lcom/hozonauto/bridge/bean/CarSettingData;->value:Ljava/lang/String;
+ 
+@@ -181,7 +181,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_db
++    if-eqz p1, :cond_e2
+ 
+     .line 208
+     invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
+@@ -193,6 +193,12 @@
+     .line 209
+     iput-boolean v6, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->isUnityInitFinished:Z
+ 
++    const-string v1, "sr_init_finished"
++
++    const-string v2, "source=handleUnityReceiveMessage phase=LOADING_STATE_1_applied"
++
++    invoke-direct {p0, v1, v2}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
+     .line 210
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->setLicensePlate()V
+ 
+@@ -215,10 +221,10 @@
+ 
+     invoke-static {p1}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
+ 
+-    goto :goto_db
++    goto :goto_e2
+ 
+     .line 200
+-    :cond_ba
++    :cond_c1
+     iget-object p1, v0, Lcom/hozonauto/bridge/bean/CarSettingData;->value:Ljava/lang/String;
+ 
+     .line 201
+@@ -255,11 +261,13 @@
+ 
+     invoke-virtual {v0, p1}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->setAdasIds([I)V
+ 
+-    :cond_db
+-    :goto_db
++    :cond_e2
++    :goto_e2
+     return-void
+ 
+-    :sswitch_data_dc
++    nop
++
++    :sswitch_data_e4
+     .sparse-switch
+         -0x6960ef51 -> :sswitch_53
+         -0x59b88a66 -> :sswitch_49
+--- oem/com/hozonauto/sr/util/SrUnityHelper->init()V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->init()V
+@@ -1,5 +1,11 @@
+ .method public init()V
+     .registers 3
++
++    const-string v0, "sr_init_enter"
++
++    const-string v1, "source=init phase=entry"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 116
+     invoke-static {}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->getInstance()Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;
+@@ -29,5 +35,11 @@
+ 
+     invoke-virtual {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->initADASService(Lcom/hozonauto/commonbase/carservice/adas/ADASListener;)V
+ 
++    const-string v0, "sr_init_returned"
++
++    const-string v1, "source=init phase=returned"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->onDestroy()V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->onDestroy()V
+@@ -1,10 +1,16 @@
+ .method public onDestroy()V
+     .registers 3
++
++    const-string v0, "sr_destroy_enter"
++
++    const-string v1, "source=onDestroy phase=entry"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 160
+     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->licenceContentObserver:Lcom/hozonauto/sr/util/SrUnityHelper$LicenceContentObserver;
+ 
+-    if-eqz v0, :cond_1b
++    if-eqz v0, :cond_22
+ 
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
+ 
+@@ -14,7 +20,7 @@
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_1b
++    if-eqz v0, :cond_22
+ 
+     .line 161
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
+@@ -30,7 +36,7 @@
+     invoke-virtual {v0, v1}, Landroid/content/ContentResolver;->unregisterContentObserver(Landroid/database/ContentObserver;)V
+ 
+     .line 163
+-    :cond_1b
++    :cond_22
+     invoke-static {}, Lcom/hozonauto/commonbase/carservice/adas/ADASService;->getInstance()Lcom/hozonauto/commonbase/carservice/adas/ADASService;
+ 
+     move-result-object v0
+@@ -44,5 +50,11 @@
+ 
+     invoke-virtual {v0}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->onDestroy()V
+ 
++    const-string v0, "sr_destroy_returned"
++
++    const-string v1, "source=onDestroy phase=returned initialized_not_reset_by_original_method=true"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
+@@ -0,0 +1,50 @@
++.method private static sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
++    .registers 5
++
++    :try_start_0
++    const-string v0, "nnp_override_boundary"
++
++    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_2b
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    const-string v1, "source=SrUnityHelper.sendNnpStateOverride boundary=MultiWindowDataManager.sendData2Unity target=SR action=ADAS_SIGNAL property=0x21400844 value="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v1, " result="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v1, " consumer=unknown rendered=unknown unity_ack=none frame_link=none"
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "nnp_override_boundary"
++
++    invoke-static {v2, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_2b
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_2b} :catch_2c
++
++    :cond_2b
++    return-void
++
++    :catch_2c
++    move-exception v0
++
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+@@ -0,0 +1,70 @@
++.method private sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++    .registers 7
++
++    :try_start_0
++    invoke-static {p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_44
++
++    new-instance v0, Ljava/lang/StringBuilder;
++
++    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
++
++    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    const-string v1, " observed_initialized="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    iget-boolean v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->isUnityInitFinished:Z
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    const-string v1, " observed_paused="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    iget-boolean v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mIsUnityPaused:Z
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    const-string v1, " observed_current_sr="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    iget-boolean v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mCurrSrStatus:Z
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
++
++    const-string v1, " observation_elapsed_ms="
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++
++    move-result-wide v2
++
++    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
++
++    const-string v1, " snapshot=non_atomic frame_link=none consumer=unknown"
++
++    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {p1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_44
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_44} :catch_45
++
++    :cond_44
++    return-void
++
++    :catch_45
++    move-exception v0
++
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sObserveSRCallback(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sObserveSRCallback(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+@@ -0,0 +1,19 @@
++.method sObserveSRCallback(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++    .registers 4
++
++    const-string v0, "sr_callback"
++
++    if-eqz p1, :cond_7
++
++    const-string v1, "source=ADASListener.getData phase=entry frame=present"
++
++    goto :goto_9
++
++    :cond_7
++    const-string v1, "source=ADASListener.getData phase=entry frame=null"
++
++    :goto_9
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sObserveSRGate(ZI)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sObserveSRGate(ZI)V
+@@ -0,0 +1,26 @@
++.method private sObserveSRGate(ZI)V
++    .registers 5
++
++    const-string v0, "sr_gate"
++
++    if-eqz p1, :cond_7
++
++    const-string v1, "source=canSendData2Unity gate=false reason=paused paused_used=true current_sr_used=not_read"
++
++    goto :goto_e
++
++    :cond_7
++    if-nez p2, :cond_c
++
++    const-string v1, "source=canSendData2Unity gate=false reason=current_sr_false paused_used=false current_sr_used=false"
++
++    goto :goto_e
++
++    :cond_c
++    const-string v1, "source=canSendData2Unity gate=true reason=allowed paused_used=false current_sr_used=true"
++
++    :goto_e
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V
+@@ -16,10 +16,14 @@
+ 
+     move-result v0
+ 
++    const v1, 0x21400844
++
++    if-eq v0, v1, :cond_ad
++
+     .line 320
+     iget-object v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->carPortIdList:Ljava/util/ArrayList;
+ 
+-    if-eqz v1, :cond_52
++    if-eqz v1, :cond_57
+ 
+     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+@@ -29,7 +33,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_52
++    if-eqz v1, :cond_57
+ 
+     .line 321
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+@@ -85,10 +89,10 @@
+     .line 324
+     invoke-virtual {p0, v0, p1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendCarPortToUnity(B[F)V
+ 
+-    goto :goto_a8
++    goto :goto_ad
+ 
+     .line 326
+-    :cond_52
++    :cond_57
+     new-instance v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;
+ 
+     invoke-direct {v1}, Lcom/hozonauto/sr/unity/data/CarAdasValue;-><init>()V
+@@ -98,7 +102,7 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_68
++    if-eqz v2, :cond_6d
+ 
+     .line 328
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+@@ -111,22 +115,22 @@
+ 
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+-    goto :goto_7c
++    goto :goto_81
+ 
+-    :cond_68
++    :cond_6d
+     const v2, 0x2140064e
+ 
+-    if-ne v0, v2, :cond_72
++    if-ne v0, v2, :cond_77
+ 
+     const-string v0, "1"
+ 
+     .line 331
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+-    goto :goto_7c
++    goto :goto_81
+ 
+     .line 333
+-    :cond_72
++    :cond_77
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getValue()Ljava/lang/Object;
+ 
+     move-result-object v0
+@@ -138,7 +142,7 @@
+     iput-object v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+ 
+     .line 336
+-    :goto_7c
++    :goto_81
+     invoke-virtual {p1}, Landroid/car/hardware/CarPropertyValue;->getTimestamp()J
+ 
+     move-result-wide v2
+@@ -188,6 +192,7 @@
+ 
+     invoke-virtual {v0, v1, p1}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+ 
+-    :goto_a8
++    :cond_ad
++    :goto_ad
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendNnpStateOverride(Ljava/lang/String;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sendNnpStateOverride(Ljava/lang/String;)V
+@@ -0,0 +1,77 @@
++.method public static sendNnpStateOverride(Ljava/lang/String;)V
++    .registers 5
++
++    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogGate(Ljava/lang/String;)V
++
++    invoke-static {}, Lcom/hozonauto/sr/util/SrUnityHelper;->getInstance()Lcom/hozonauto/sr/util/SrUnityHelper;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_40
++
++    if-eqz p0, :cond_46
++
++    new-instance v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;
++
++    invoke-direct {v0}, Lcom/hozonauto/sr/unity/data/CarAdasValue;-><init>()V
++
++    iput-object p0, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
++
++    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
++
++    move-result-wide v1
++
++    iput-wide v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mTimestamp:J
++
++    const v1, 0x21400844
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mPropertyId:I
++
++    const/4 v1, 0x0
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mAreaId:I
++
++    iput v1, v0, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mStatus:I
++
++    new-instance v1, Lcom/hozonauto/bridge/bean/CarMapData;
++
++    invoke-direct {v1}, Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V
++
++    const-string v2, "ADAS_SIGNAL"
++
++    iput-object v2, v1, Lcom/hozonauto/bridge/bean/CarMapData;->action:Ljava/lang/String;
++
++    iput-object v0, v1, Lcom/hozonauto/bridge/bean/CarMapData;->canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;
++
++    invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
++
++    move-result-object v2
++
++    const-string v3, "SR"
++
++    invoke-virtual {v2, v3, v1}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
++
++    const-string v0, "returned"
++
++    invoke-static {v0, p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++
++    :cond_40
++    const-string v0, "skipped_uninitialized"
++
++    invoke-static {v0, p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++
++    :cond_46
++    const-string v0, "skipped_null_value"
++
++    invoke-static {v0, p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++.end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+@@ -1,25 +1,43 @@
+ .method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+-    .registers 4
++    .registers 7
++
++    const-string v0, "sr_worker_enter"
++
++    const-string v1, "source=sendSRData phase=entry"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 491
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_7
++    if-nez v0, :cond_15
++
++    const-string v0, "sr_skip_uninitialized"
++
++    const-string v1, "source=sendSRData initialized=false result=skipped unity_ack=none"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+ 
+-    :cond_7
+-    if-nez p1, :cond_a
++    :cond_15
++    if-nez p1, :cond_1f
++
++    const-string v0, "sr_skip_null"
++
++    const-string v1, "source=sendSRData initialized=true frame=null result=skipped unity_ack=none"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+ 
+     .line 497
+-    :cond_a
+-    iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+-
+-    if-nez v0, :cond_1c
++    :cond_1f
++    iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
++
++    if-nez v0, :cond_31
+ 
+     .line 498
+     new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;
+@@ -36,10 +54,14 @@
+     invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 501
+-    :cond_1c
++    :cond_31
+     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ 
+     invoke-virtual {v0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++
++    iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
++
++    invoke-virtual {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V
+ 
+     .line 502
+     invoke-static {}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->getInstance()Lcom/hozonauto/sr/util/SrEnvDebugUtil;
+@@ -50,7 +72,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_40
++    if-eqz p1, :cond_5a
+ 
+     .line 503
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+@@ -74,10 +96,10 @@
+     invoke-virtual {p1, v0, v1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V
+ 
+     .line 505
+-    :cond_40
++    :cond_5a
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+-    if-nez p1, :cond_52
++    if-nez p1, :cond_6c
+ 
+     .line 506
+     new-instance p1, Lcom/hozonauto/bridge/bean/CarMapData;
+@@ -94,7 +116,7 @@
+     invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 509
+-    :cond_52
++    :cond_6c
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+     const-string v0, "ENVIRONMENT_DATA"
+@@ -117,5 +139,69 @@
+ 
+     invoke-virtual {p1, v1, v0}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+ 
++    const-string v0, "sr_send_returned"
++
++    const-string v1, "source=sendSRData boundary=MultiWindowDataManager.sendData2Unity action=ENVIRONMENT_DATA result=returned unity_ack=none rendered=unknown"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
++
++    .line 513
++    sget v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sPilotState:I
++
++    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
++
++    sget v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpState:I
++
++    sget-boolean v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
++
++    const/4 v4, 0x2
++
++    if-ne v2, v4, :cond_94
++
++    goto :goto_a8
++
++    :cond_94
++    if-ne v0, v4, :cond_99
++
++    if-eqz v1, :cond_99
++
++    goto :goto_a8
++
++    :cond_99
++    const/4 v4, 0x3
++
++    if-ne v2, v4, :cond_9f
++
++    if-eqz v3, :cond_9f
++
++    goto :goto_a8
++
++    :cond_9f
++    const/4 v4, 0x3
++
++    if-ne v0, v4, :cond_a7
++
++    if-eqz v1, :cond_a7
++
++    if-eqz v3, :cond_a7
++
++    goto :goto_a8
++
++    :cond_a7
++    goto :goto_ae
++
++    :goto_a8
++    const-string v4, "2"
++
++    invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
++
++    goto :goto_b3
++
++    :goto_ae
++    const-string v4, "0"
++
++    invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
++
++    :goto_b3
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->setCurrSrStatus(Z)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->setCurrSrStatus(Z)V
+@@ -1,15 +1,21 @@
+ .method public setCurrSrStatus(Z)V
+-    .registers 2
++    .registers 4
+ 
+     .line 476
+     iput-boolean p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mCurrSrStatus:Z
++
++    const-string v0, "sr_current_status"
++
++    const-string v1, "source=setCurrSrStatus phase=applied"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 477
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->canSendData2Unity()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_f
++    if-eqz p1, :cond_16
+ 
+     .line 478
+     invoke-static {}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->getInstance()Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;
+@@ -18,6 +24,6 @@
+ 
+     invoke-virtual {p1}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->reSendSRLastCan2Unity()V
+ 
+-    :cond_f
++    :cond_16
+     return-void
+ .end method
+--- oem/com/hozonauto/sr/util/SrUnityHelper->setUnityPaused(Z)V
++++ v203/com/hozonauto/sr/util/SrUnityHelper->setUnityPaused(Z)V
+@@ -1,15 +1,21 @@
+ .method public setUnityPaused(Z)V
+-    .registers 2
++    .registers 4
+ 
+     .line 469
+     iput-boolean p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mIsUnityPaused:Z
++
++    const-string v0, "sr_pause_status"
++
++    const-string v1, "source=setUnityPaused phase=applied"
++
++    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 470
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->canSendData2Unity()Z
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_f
++    if-eqz p1, :cond_16
+ 
+     .line 471
+     invoke-static {}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->getInstance()Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;
+@@ -18,6 +24,6 @@
+ 
+     invoke-virtual {p1}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->reSendSRLastCan2Unity()V
+ 
+-    :cond_f
++    :cond_16
+     return-void
+ .end method
+--- v203/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
++++ v206/com/hozonauto/sr/util/SrUnityHelper->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+@@ -59,6 +59,8 @@
+ 
+     invoke-virtual {v0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+ 
++    invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->captureOutput(Ljava/lang/Object;)V
++
+     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ 
+     invoke-virtual {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V
+@@ -72,7 +74,7 @@
+ 
+     move-result p1
+ 
+-    if-eqz p1, :cond_5a
++    if-eqz p1, :cond_5d
+ 
+     .line 503
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+@@ -96,10 +98,10 @@
+     invoke-virtual {p1, v0, v1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V
+ 
+     .line 505
+-    :cond_5a
++    :cond_5d
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+-    if-nez p1, :cond_6c
++    if-nez p1, :cond_6f
+ 
+     .line 506
+     new-instance p1, Lcom/hozonauto/bridge/bean/CarMapData;
+@@ -116,7 +118,7 @@
+     invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 509
+-    :cond_6c
++    :cond_6f
+     iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ 
+     const-string v0, "ENVIRONMENT_DATA"
+@@ -139,6 +141,8 @@
+ 
+     invoke-virtual {p1, v1, v0}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+ 
++    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->sendReturned()V
++
+     const-string v0, "sr_send_returned"
+ 
+     const-string v1, "source=sendSRData boundary=MultiWindowDataManager.sendData2Unity action=ENVIRONMENT_DATA result=returned unity_ack=none rendered=unknown"
+@@ -156,52 +160,54 @@
+ 
+     const/4 v4, 0x2
+ 
+-    if-ne v2, v4, :cond_94
+-
+-    goto :goto_a8
+-
+-    :cond_94
+-    if-ne v0, v4, :cond_99
+-
+-    if-eqz v1, :cond_99
+-
+-    goto :goto_a8
+-
+-    :cond_99
+-    const/4 v4, 0x3
+-
+-    if-ne v2, v4, :cond_9f
+-
+-    if-eqz v3, :cond_9f
+-
+-    goto :goto_a8
++    if-ne v2, v4, :cond_9a
++
++    goto :goto_ae
++
++    :cond_9a
++    if-ne v0, v4, :cond_9f
++
++    if-eqz v1, :cond_9f
++
++    goto :goto_ae
+ 
+     :cond_9f
+     const/4 v4, 0x3
+ 
+-    if-ne v0, v4, :cond_a7
+-
+-    if-eqz v1, :cond_a7
+-
+-    if-eqz v3, :cond_a7
+-
+-    goto :goto_a8
+-
+-    :cond_a7
+-    goto :goto_ae
+-
+-    :goto_a8
++    if-ne v2, v4, :cond_a5
++
++    if-eqz v3, :cond_a5
++
++    goto :goto_ae
++
++    :cond_a5
++    const/4 v4, 0x3
++
++    if-ne v0, v4, :cond_ad
++
++    if-eqz v1, :cond_ad
++
++    if-eqz v3, :cond_ad
++
++    goto :goto_ae
++
++    :cond_ad
++    goto :goto_b4
++
++    :goto_ae
+     const-string v4, "2"
+ 
+     invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
+ 
+-    goto :goto_b3
+-
+-    :goto_ae
++    goto :goto_b9
++
++    :goto_b4
+     const-string v4, "0"
+ 
+     invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
+ 
+-    :goto_b3
++    :goto_b9
++    invoke-static {v4}, Lcom/hozonauto/multiwindow/collection/NavCollector;->overrideReturned(Ljava/lang/String;)V
++
+     return-void
+ .end method

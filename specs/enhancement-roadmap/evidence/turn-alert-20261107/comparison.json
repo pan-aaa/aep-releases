@@ -1,0 +1,1827 @@
+{
+  "at": "2026-11-07T22:58:14.802637+08:00",
+  "work": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614",
+  "scope": {
+    "classes2": [
+      "com/hozonauto/libs/carmanager/CarServiceHelper",
+      "com/hozonauto/libs/carmanager/CarServiceHelper$1",
+      "com/hozonauto/libs/carmanager/CarServiceHelper$2",
+      "com/hozonauto/libs/carmanager/CarServiceHelper$3",
+      "com/hozonauto/libs/carmanager/CarServiceHelper$4",
+      "com/hozonauto/commonbase/carservice/connect/CarServiceConnection",
+      "com/hozonauto/commonbase/carservice/connect/CarServiceConnection$1",
+      "com/hozonauto/multiwindow/MainActivity",
+      "com/hozonauto/multiwindow/MainActivity$6",
+      "com/hozonauto/multiwindow/MainActivity$10",
+      "com/hozonauto/multiwindow/manager/WidgetButtonManager",
+      "com/hozonauto/multiwindow/map/nav/fault/FullScreenManager",
+      "com/hozonauto/multiwindow/map/nav/fault/FullScreenManager$2",
+      "com/hozonauto/multiwindow/map/nav/fault/FullScreenManager$6",
+      "com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager",
+      "com/hozonauto/multiwindow/map/nav/view/CardScrollLayout",
+      "com/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout",
+      "com/hozonauto/bridge/bean/manager/MultiWindowDataManager",
+      "com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2"
+    ],
+    "classes3": [
+      "com/hozonauto/sr/util/SrUnityHelper",
+      "com/hozonauto/sr/util/SrUnityHelper$1",
+      "com/hozonauto/sr/util/SrCardSwitcher",
+      "com/hozonauto/sr/util/LooperUnityThread",
+      "com/hozonauto/sr/util/LooperUnityThread$1",
+      "com/hozonauto/sr/view/LeftCardWarnViewHelper",
+      "com/hozonauto/sr/view/UnityViewHelper"
+    ]
+  },
+  "tools": {
+    "java": "Picked up JAVA_TOOL_OPTIONS:  -Dfile.encoding=UTF-8",
+    "javac": "Picked up JAVA_TOOL_OPTIONS:  -Dfile.encoding=UTF-8",
+    "apktoolJar": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar"
+  },
+  "apks": {
+    "oem": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+      "size": 206714938,
+      "dex": [
+        {
+          "name": "classes2.dex",
+          "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c",
+          "classes": 762
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592",
+          "classes": 4831
+        }
+      ]
+    },
+    "v203": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk",
+      "sha256": "2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac",
+      "size": 207054854,
+      "dex": [
+        {
+          "name": "classes2.dex",
+          "sha256": "03c250d13141e88c50974de96bdb9743d96a3765a52c52c871f5ef9e4c576952",
+          "classes": 772
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "82bb152ef822e14e62703df2957075de996c0212df5360022b1ab2d718668c7c",
+          "classes": 4831
+        }
+      ]
+    },
+    "v206": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk",
+      "sha256": "e453b1e25f8ea1695b6e6111a958185be16dfa7787bb2f7ad2c7921ab1af89a0",
+      "size": 207071238,
+      "dex": [
+        {
+          "name": "classes2.dex",
+          "sha256": "60cbcf98c42086c6a5cb852d7d795c9f9c77bbd98d42be250970cf2fa7028fae",
+          "classes": 772
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "10eee6fa1e779151e5d3a10c8d922fbb9a009c716dbf767e8bad6e2cf291504e",
+          "classes": 4840
+        }
+      ]
+    },
+    "v207": {
+      "path": "E:\\muwindown-builds\\native-lyrics-historical-20261107\\out\\multiwindow-05.33.33-20261107-165913849.apk",
+      "sha256": "55029b943dfa4938ac5ea701f2b29a5d10d71116b74055c0f148df09097a8dab",
+      "size": 207104006,
+      "dex": [
+        {
+          "name": "classes2.dex",
+          "sha256": "60cbcf98c42086c6a5cb852d7d795c9f9c77bbd98d42be250970cf2fa7028fae",
+          "classes": 772
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "5ed1895ad0f91ecd344aacb2e2698347e2cb90cd080963e112c456b35a2fcedb",
+          "classes": 4856
+        }
+      ]
+    }
+  },
+  "classes": [
+    {
+      "owner": "Lcom/hozonauto/libs/carmanager/CarServiceHelper;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "69f839eb832b442afa3f9f8a2db9a366fca76388bae911b444f1a717a6138d5e",
+          "methodCount": 28
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "69f839eb832b442afa3f9f8a2db9a366fca76388bae911b444f1a717a6138d5e",
+          "methodCount": 28
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "69f839eb832b442afa3f9f8a2db9a366fca76388bae911b444f1a717a6138d5e",
+          "methodCount": 28
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "69f839eb832b442afa3f9f8a2db9a366fca76388bae911b444f1a717a6138d5e",
+          "methodCount": 28
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "25dacfb05142fa378999d8d88f41a327f8542c0c8491671024d962b3c63e691d",
+          "methodCount": 28
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+          "sha256": "25dacfb05142fa378999d8d88f41a327f8542c0c8491671024d962b3c63e691d",
+          "methodCount": 28
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$1;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "24e3b6136da27ec32ae3845fcc8cf5994906ec3dee903fefb3d799a05dea24a6",
+          "methodCount": 5
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "24e3b6136da27ec32ae3845fcc8cf5994906ec3dee903fefb3d799a05dea24a6",
+          "methodCount": 5
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "24e3b6136da27ec32ae3845fcc8cf5994906ec3dee903fefb3d799a05dea24a6",
+          "methodCount": 5
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "24e3b6136da27ec32ae3845fcc8cf5994906ec3dee903fefb3d799a05dea24a6",
+          "methodCount": 5
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "3f5d9edb55b5e422512542c218be683154115f3a20b12f49d586b8b7b6cf7fa8",
+          "methodCount": 5
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$1.smali",
+          "sha256": "3f5d9edb55b5e422512542c218be683154115f3a20b12f49d586b8b7b6cf7fa8",
+          "methodCount": 5
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$2;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "6fcd36fe6cd541966f13a06a37a1fb0d71aa85a509bb592154d783f659e287d5",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "6fcd36fe6cd541966f13a06a37a1fb0d71aa85a509bb592154d783f659e287d5",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "6fcd36fe6cd541966f13a06a37a1fb0d71aa85a509bb592154d783f659e287d5",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "6fcd36fe6cd541966f13a06a37a1fb0d71aa85a509bb592154d783f659e287d5",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "aff5f251588c5aabf032bf4060319283a8cdd6e22f2c33d59f52d83e11c71446",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$2.smali",
+          "sha256": "aff5f251588c5aabf032bf4060319283a8cdd6e22f2c33d59f52d83e11c71446",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$3;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "4f991b7352b0ff36521fd9762f684746ef74812458a8f0cf9d96bbc144792e6b",
+          "methodCount": 3
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "4f991b7352b0ff36521fd9762f684746ef74812458a8f0cf9d96bbc144792e6b",
+          "methodCount": 3
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "4f991b7352b0ff36521fd9762f684746ef74812458a8f0cf9d96bbc144792e6b",
+          "methodCount": 3
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "4f991b7352b0ff36521fd9762f684746ef74812458a8f0cf9d96bbc144792e6b",
+          "methodCount": 3
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "3b608be6dda1b833482fd2eba343fb331b902bf3a8715503d3c02bc000d1c2f6",
+          "methodCount": 3
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+          "sha256": "3b608be6dda1b833482fd2eba343fb331b902bf3a8715503d3c02bc000d1c2f6",
+          "methodCount": 3
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$4;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "3a9d986b7edfe0365eae7a74361bd56dd614e4fffcbbb85f95a36dde1c5f44e6",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "3a9d986b7edfe0365eae7a74361bd56dd614e4fffcbbb85f95a36dde1c5f44e6",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "3a9d986b7edfe0365eae7a74361bd56dd614e4fffcbbb85f95a36dde1c5f44e6",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "3a9d986b7edfe0365eae7a74361bd56dd614e4fffcbbb85f95a36dde1c5f44e6",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "c531d88552b917821cdd07e48f3e1458e3d9ab00e61dd8d7669490a25bdb6260",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$4.smali",
+          "sha256": "c531d88552b917821cdd07e48f3e1458e3d9ab00e61dd8d7669490a25bdb6260",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "292771c562643eafa8a2744b52ce697b15ff84286030399791787865c5d501cd",
+          "methodCount": 18
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "292771c562643eafa8a2744b52ce697b15ff84286030399791787865c5d501cd",
+          "methodCount": 18
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "292771c562643eafa8a2744b52ce697b15ff84286030399791787865c5d501cd",
+          "methodCount": 18
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "292771c562643eafa8a2744b52ce697b15ff84286030399791787865c5d501cd",
+          "methodCount": 18
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "efd0729579b574c7059f1c9d392dea3718c886012db584dec84bbe9200c034d3",
+          "methodCount": 18
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection.smali",
+          "sha256": "efd0729579b574c7059f1c9d392dea3718c886012db584dec84bbe9200c034d3",
+          "methodCount": 18
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection$1;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "4cb1c95faf432bf18d5df78da4297d33c050f12e1e9f92826d609d49e0dad179",
+          "methodCount": 5
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "4cb1c95faf432bf18d5df78da4297d33c050f12e1e9f92826d609d49e0dad179",
+          "methodCount": 5
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "4cb1c95faf432bf18d5df78da4297d33c050f12e1e9f92826d609d49e0dad179",
+          "methodCount": 5
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "4cb1c95faf432bf18d5df78da4297d33c050f12e1e9f92826d609d49e0dad179",
+          "methodCount": 5
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "36d63ec4d8f5046e5eaeef4d3eec30cf82f95df57c6139834de4846a344f09ee",
+          "methodCount": 5
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\commonbase\\carservice\\connect\\CarServiceConnection$1.smali",
+          "sha256": "36d63ec4d8f5046e5eaeef4d3eec30cf82f95df57c6139834de4846a344f09ee",
+          "methodCount": 5
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "e69f3b0594b9359f5cb2ccce21f2442cd110462cd1662ec7494bacc4da9be1b4",
+          "methodCount": 75
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "472996b14d5749510ff34dd48ab4e4aa72d1b61723e32c9b151783707b91f7b8",
+          "methodCount": 75
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "33e5990963bd847a27424daa3fc8f787b382083b557d1ef12ae853aced81052e",
+          "methodCount": 75
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "33e5990963bd847a27424daa3fc8f787b382083b557d1ef12ae853aced81052e",
+          "methodCount": 75
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+          "methodCount": 75
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+          "sha256": "6fed7c689c413dce047caa768fd4dc0aed9911d45858b182f21f9b3931c1d53f",
+          "methodCount": 75
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "initRightFaultView()V",
+            "onCreate(Landroid/os/Bundle;)V"
+          ]
+        },
+        "oem_to_v203": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "initRightFaultView()V",
+            "onCreate(Landroid/os/Bundle;)V"
+          ]
+        },
+        "v203_to_v206": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "initRightFaultView()V",
+            "onCreate(Landroid/os/Bundle;)V",
+            "onDestroy()V"
+          ]
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/MainActivity$6;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "39ca666dba24d277af1244ac068755b94713effed217f1f5eb299e280d64740c",
+          "methodCount": 3
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "39ca666dba24d277af1244ac068755b94713effed217f1f5eb299e280d64740c",
+          "methodCount": 3
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "39ca666dba24d277af1244ac068755b94713effed217f1f5eb299e280d64740c",
+          "methodCount": 3
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "39ca666dba24d277af1244ac068755b94713effed217f1f5eb299e280d64740c",
+          "methodCount": 3
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "feb11cb3d1037906b4c95cd8aee845fd845c0e8414aaff5001e0f3ec8f6f9caa",
+          "methodCount": 3
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$6.smali",
+          "sha256": "feb11cb3d1037906b4c95cd8aee845fd845c0e8414aaff5001e0f3ec8f6f9caa",
+          "methodCount": 3
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/MainActivity$10;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "e81eda19d005dcab4485ad642f01cf880f17e6f0496d3aa3891b503793e1fa3b",
+          "methodCount": 3
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "e81eda19d005dcab4485ad642f01cf880f17e6f0496d3aa3891b503793e1fa3b",
+          "methodCount": 3
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "e81eda19d005dcab4485ad642f01cf880f17e6f0496d3aa3891b503793e1fa3b",
+          "methodCount": 3
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "e81eda19d005dcab4485ad642f01cf880f17e6f0496d3aa3891b503793e1fa3b",
+          "methodCount": 3
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "88f3cf9682814b3c79a357b263eeddabee3dd7c27f8b01a275fb52948b997ad8",
+          "methodCount": 3
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+          "sha256": "88f3cf9682814b3c79a357b263eeddabee3dd7c27f8b01a275fb52948b997ad8",
+          "methodCount": 3
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "79fda58fb5ef8b0df2d4d849f28d801d0a8600436ec2249aa98cf9b34efa39b6",
+          "methodCount": 34
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "0f8a7ea5b56ec3342635d4104d45102f5de175d5105fc732782bb300de461a24",
+          "methodCount": 34
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "0f8a7ea5b56ec3342635d4104d45102f5de175d5105fc732782bb300de461a24",
+          "methodCount": 34
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "0f8a7ea5b56ec3342635d4104d45102f5de175d5105fc732782bb300de461a24",
+          "methodCount": 34
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "7233da560908687bafa9a1ecf8fb77fa369a9c8e1393ee32550c02131c8a22af",
+          "methodCount": 34
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\manager\\WidgetButtonManager.smali",
+          "sha256": "7233da560908687bafa9a1ecf8fb77fa369a9c8e1393ee32550c02131c8a22af",
+          "methodCount": 34
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "init(Landroid/app/Activity;Landroid/view/View;)V",
+            "lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V",
+            "refreshStatus()V"
+          ]
+        },
+        "oem_to_v203": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "init(Landroid/app/Activity;Landroid/view/View;)V",
+            "lambda$addListener$4$WidgetButtonManager(Landroid/view/View;)V",
+            "refreshStatus()V"
+          ]
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "8a3113c67263e2b0d3fbda2c3b809c8e9a5c5e7fa60e5202faba01a473a21963",
+          "methodCount": 29
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "8a3113c67263e2b0d3fbda2c3b809c8e9a5c5e7fa60e5202faba01a473a21963",
+          "methodCount": 29
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "8a3113c67263e2b0d3fbda2c3b809c8e9a5c5e7fa60e5202faba01a473a21963",
+          "methodCount": 29
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "8a3113c67263e2b0d3fbda2c3b809c8e9a5c5e7fa60e5202faba01a473a21963",
+          "methodCount": 29
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "f7b110959d4e5a2e8b98cf7b5d9e1fc4680fcd9365f3795ea15595cca16c48c3",
+          "methodCount": 29
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager.smali",
+          "sha256": "f7b110959d4e5a2e8b98cf7b5d9e1fc4680fcd9365f3795ea15595cca16c48c3",
+          "methodCount": 29
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager$2;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "34f1e76ee20679e1fc40b3d7f7580a5f1f6aae013ead004fa2a1c96bdb4aa4ae",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "34f1e76ee20679e1fc40b3d7f7580a5f1f6aae013ead004fa2a1c96bdb4aa4ae",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "34f1e76ee20679e1fc40b3d7f7580a5f1f6aae013ead004fa2a1c96bdb4aa4ae",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "34f1e76ee20679e1fc40b3d7f7580a5f1f6aae013ead004fa2a1c96bdb4aa4ae",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "19af5f3a81793b73f2114022b6396a3ca3aa9ba4e4e1d9a848daca4f05c8b8ff",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$2.smali",
+          "sha256": "19af5f3a81793b73f2114022b6396a3ca3aa9ba4e4e1d9a848daca4f05c8b8ff",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager$6;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "cbc845c4c1c0c55da59ae63ab35ed022e211db8ea95e20ac3bbe68cfbd4e57d3",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "cbc845c4c1c0c55da59ae63ab35ed022e211db8ea95e20ac3bbe68cfbd4e57d3",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "cbc845c4c1c0c55da59ae63ab35ed022e211db8ea95e20ac3bbe68cfbd4e57d3",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "cbc845c4c1c0c55da59ae63ab35ed022e211db8ea95e20ac3bbe68cfbd4e57d3",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "e332346e4a06f22f5192d7101ee739a00ad59b20b0b7f47ef1ea4c7c9a88add5",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\FullScreenManager$6.smali",
+          "sha256": "e332346e4a06f22f5192d7101ee739a00ad59b20b0b7f47ef1ea4c7c9a88add5",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "0f4ffcbe87ce1d54612e780bf6f941e605278be04b486ae5cd8ec3ef12277028",
+          "methodCount": 10
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "0f4ffcbe87ce1d54612e780bf6f941e605278be04b486ae5cd8ec3ef12277028",
+          "methodCount": 10
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "0f4ffcbe87ce1d54612e780bf6f941e605278be04b486ae5cd8ec3ef12277028",
+          "methodCount": 10
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "0f4ffcbe87ce1d54612e780bf6f941e605278be04b486ae5cd8ec3ef12277028",
+          "methodCount": 10
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "3b7da5f814591e181780a8bd9bd30d3ba602bd19bde99e83d1cc7ae3f0032d2a",
+          "methodCount": 10
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+          "sha256": "3b7da5f814591e181780a8bd9bd30d3ba602bd19bde99e83d1cc7ae3f0032d2a",
+          "methodCount": 10
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f",
+          "methodCount": 33
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f",
+          "methodCount": 33
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f",
+          "methodCount": 33
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f",
+          "methodCount": 33
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717",
+          "methodCount": 33
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+          "sha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717",
+          "methodCount": 33
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "f0546ca34310e6eb6f6d66c3fadaae2113a3d00b5002dbfb738298a739cfd124",
+          "methodCount": 28
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "f0546ca34310e6eb6f6d66c3fadaae2113a3d00b5002dbfb738298a739cfd124",
+          "methodCount": 28
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "f0546ca34310e6eb6f6d66c3fadaae2113a3d00b5002dbfb738298a739cfd124",
+          "methodCount": 28
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "f0546ca34310e6eb6f6d66c3fadaae2113a3d00b5002dbfb738298a739cfd124",
+          "methodCount": 28
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "5b027504fed9e3efd0f202896fc54c37921753e9eb25e55a306c59d98ab115db",
+          "methodCount": 28
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+          "sha256": "5b027504fed9e3efd0f202896fc54c37921753e9eb25e55a306c59d98ab115db",
+          "methodCount": 28
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "f6e1a46f24ace91232a105b79e303995358abec367e7ff7d0164b643718a5895",
+          "methodCount": 16
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "f6e1a46f24ace91232a105b79e303995358abec367e7ff7d0164b643718a5895",
+          "methodCount": 16
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "f6e1a46f24ace91232a105b79e303995358abec367e7ff7d0164b643718a5895",
+          "methodCount": 16
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "f6e1a46f24ace91232a105b79e303995358abec367e7ff7d0164b643718a5895",
+          "methodCount": 16
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+          "methodCount": 16
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+          "sha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+          "methodCount": 16
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;",
+      "dex": "classes2",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "6cab1b057a13bdfed8a91986af49d24c202869ff0b6afe56a0cf33391494569b",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "6cab1b057a13bdfed8a91986af49d24c202869ff0b6afe56a0cf33391494569b",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "6cab1b057a13bdfed8a91986af49d24c202869ff0b6afe56a0cf33391494569b",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "6cab1b057a13bdfed8a91986af49d24c202869ff0b6afe56a0cf33391494569b",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "e4cf1b80286ae5ebb84b7566667745d5f6c0b3e0a7217cfdb8bfee25632a29e9",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+          "sha256": "e4cf1b80286ae5ebb84b7566667745d5f6c0b3e0a7217cfdb8bfee25632a29e9",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "7193bd6d0aeb3ce937a7e89dd3b643e5209c29088ce239a4b29db7a2748abc65",
+          "methodCount": 27
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "063be7250b8546eff152c64831d7ed44dec3576d179524e3976f326fedb547ad",
+          "methodCount": 32
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "bf5e76588c3bf5be8d641a9414db722db853bc1f23667f675d6b5459cc333ffa",
+          "methodCount": 32
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "bf5e76588c3bf5be8d641a9414db722db853bc1f23667f675d6b5459cc333ffa",
+          "methodCount": 32
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "021cbd0aa451926fc9c5f8e4142e029f8d9a46a16f9ed10607032c08abf386b7",
+          "methodCount": 32
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+          "sha256": "6dbc9eba4436254863d1da1a958ff3309a334e04fc9d5208daee378bc3e4b3e1",
+          "methodCount": 28
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+            "sendNnpStateOverride(Ljava/lang/String;)V",
+            "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+          ]
+        },
+        "oem_to_v203": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "canSendData2Unity()Z",
+            "handleUnityReceiveMessage(Ljava/lang/String;)V",
+            "init()V",
+            "onDestroy()V",
+            "sObserveNnpOverride(Ljava/lang/String;Ljava/lang/String;)V",
+            "sObserveSR(Ljava/lang/String;Ljava/lang/String;)V",
+            "sObserveSRCallback(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+            "sObserveSRGate(ZI)V",
+            "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+            "sendNnpStateOverride(Ljava/lang/String;)V",
+            "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+            "setCurrSrStatus(Z)V",
+            "setUnityPaused(Z)V"
+          ]
+        },
+        "v203_to_v206": {
+          "equal": false,
+          "outsideMethodsEqual": true,
+          "changedMethods": [
+            "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+          ]
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/SrUnityHelper$1;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "69f53e556d2b10d61fa9e5f8fd00b717cfd7b63809a19c790286c73d4c1c9dd0",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "69f53e556d2b10d61fa9e5f8fd00b717cfd7b63809a19c790286c73d4c1c9dd0",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "69f53e556d2b10d61fa9e5f8fd00b717cfd7b63809a19c790286c73d4c1c9dd0",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "69f53e556d2b10d61fa9e5f8fd00b717cfd7b63809a19c790286c73d4c1c9dd0",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "163ed818857e2ca4bd461b413ab0df2b71527edfc4449e2f5c4c54765619b888",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$1.smali",
+          "sha256": "163ed818857e2ca4bd461b413ab0df2b71527edfc4449e2f5c4c54765619b888",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/SrCardSwitcher;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "fa183f43dc2f9e277e37ac4870e26f9b8691b2079c0f96adeed5a74f0f6c9028",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "fa183f43dc2f9e277e37ac4870e26f9b8691b2079c0f96adeed5a74f0f6c9028",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "fa183f43dc2f9e277e37ac4870e26f9b8691b2079c0f96adeed5a74f0f6c9028",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "fa183f43dc2f9e277e37ac4870e26f9b8691b2079c0f96adeed5a74f0f6c9028",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "50d770803d447c06f5699557bcec66e97921f27d2d4398d3303cc89468de2f47",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+          "sha256": "50d770803d447c06f5699557bcec66e97921f27d2d4398d3303cc89468de2f47",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/LooperUnityThread;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "38c2d6de9563d13890bdf352e6baee460724455096412595c6d5759b757ccb28",
+          "methodCount": 7
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "38c2d6de9563d13890bdf352e6baee460724455096412595c6d5759b757ccb28",
+          "methodCount": 7
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "38c2d6de9563d13890bdf352e6baee460724455096412595c6d5759b757ccb28",
+          "methodCount": 7
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "38c2d6de9563d13890bdf352e6baee460724455096412595c6d5759b757ccb28",
+          "methodCount": 7
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "7c620aa9bfcbdb04c329242728e2814098e76ee148d5c7b95868feb7e56a2079",
+          "methodCount": 7
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+          "sha256": "7c620aa9bfcbdb04c329242728e2814098e76ee148d5c7b95868feb7e56a2079",
+          "methodCount": 7
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/LooperUnityThread$1;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "f4c97ecb62a1db50c39d8bf4d6c37f4ae006afcee76765e6ce245e0cf7cef894",
+          "methodCount": 2
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "f4c97ecb62a1db50c39d8bf4d6c37f4ae006afcee76765e6ce245e0cf7cef894",
+          "methodCount": 2
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "f4c97ecb62a1db50c39d8bf4d6c37f4ae006afcee76765e6ce245e0cf7cef894",
+          "methodCount": 2
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "f4c97ecb62a1db50c39d8bf4d6c37f4ae006afcee76765e6ce245e0cf7cef894",
+          "methodCount": 2
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "5002644c6ae07df76269cea6b790c4530dab7696615b192ca96814fcafaa513c",
+          "methodCount": 2
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+          "sha256": "5002644c6ae07df76269cea6b790c4530dab7696615b192ca96814fcafaa513c",
+          "methodCount": 2
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "e6cd8b78e232f6a00009cada5061615b0f362512cb056ff38ed91b764637bcb0",
+          "methodCount": 17
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "e6cd8b78e232f6a00009cada5061615b0f362512cb056ff38ed91b764637bcb0",
+          "methodCount": 17
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "e6cd8b78e232f6a00009cada5061615b0f362512cb056ff38ed91b764637bcb0",
+          "methodCount": 17
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "e6cd8b78e232f6a00009cada5061615b0f362512cb056ff38ed91b764637bcb0",
+          "methodCount": 17
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "944c2a11701662119106fb444b6a4ffbd8efc4ac2b4258d2ba5e9f81f99e0841",
+          "methodCount": 17
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+          "sha256": "944c2a11701662119106fb444b6a4ffbd8efc4ac2b4258d2ba5e9f81f99e0841",
+          "methodCount": 17
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "dex": "classes3",
+      "versions": {
+        "oem": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\oem\\classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1",
+          "methodCount": 25
+        },
+        "v203": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v203\\classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1",
+          "methodCount": 25
+        },
+        "v206": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v206\\classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1",
+          "methodCount": 25
+        },
+        "v207": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\turn-alert-20261107T225813890614\\v207\\classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1",
+          "methodCount": 25
+        },
+        "target": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "51f5817e80c16cafa15110e6f5209b4adb5469459267e39f1d1b105251d239ca",
+          "methodCount": 25
+        },
+        "old_ref": {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\ref-decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+          "sha256": "51f5817e80c16cafa15110e6f5209b4adb5469459267e39f1d1b105251d239ca",
+          "methodCount": 25
+        }
+      },
+      "comparisons": {
+        "oem_to_old_ref": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "oem_to_v203": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v203_to_v206": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_v207": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        },
+        "v206_to_target": {
+          "equal": true,
+          "outsideMethodsEqual": true,
+          "changedMethods": []
+        }
+      }
+    }
+  ],
+  "boundary": "Static method comparison only; no device access, unit tests, ART execution or consumer/render verification.",
+  "classCount": 26,
+  "targetMethodCount": 387,
+  "summary": {
+    "oem_to_old_ref": {
+      "changedClasses": [
+        "Lcom/hozonauto/multiwindow/MainActivity;",
+        "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+        "Lcom/hozonauto/sr/util/SrUnityHelper;"
+      ],
+      "changedMethods": 8
+    },
+    "oem_to_v203": {
+      "changedClasses": [
+        "Lcom/hozonauto/multiwindow/MainActivity;",
+        "Lcom/hozonauto/multiwindow/manager/WidgetButtonManager;",
+        "Lcom/hozonauto/sr/util/SrUnityHelper;"
+      ],
+      "changedMethods": 18
+    },
+    "v203_to_v206": {
+      "changedClasses": [
+        "Lcom/hozonauto/multiwindow/MainActivity;",
+        "Lcom/hozonauto/sr/util/SrUnityHelper;"
+      ],
+      "changedMethods": 4
+    },
+    "v206_to_v207": {
+      "changedClasses": [],
+      "changedMethods": 0
+    },
+    "v206_to_target": {
+      "changedClasses": [],
+      "changedMethods": 0
+    }
+  },
+  "diffSha256": "d67b5327bb5cd712f70b0b2b05eaceda148eead5e9c500420bb661b113900362",
+  "scriptSha256": "fb9aa34ef4b6e6d784844ea3f04957cd16eda3b27531cd590815953de88c727b"
+}

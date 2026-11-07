@@ -43,6 +43,8 @@ tags:
 
 ## 当前推进点（2026-11-07）
 
+- 用户新增自然转弯无提示反馈，确认侧视画面、盲区声光告警、车模周边提示三类都查。新增[工单13](tickets/13-turn-blindspot-paths.md)及[分支调查](research/14-turn-blindspot-paths.md)：从四个 APK 新提取相关 DEX，对比26类、当前387方法；LCA分支条件可达，但显示门控在实时切卡前，另有故障卡优先条件，均来自原厂。V2.0.7在本范围与V2.0.6一致；没有实际事件证据，不能认定此次根因或运行通过。旧 `.work/ref-decoded` 在本范围3类8方法不同于原APK，不作纯OEM基线。13保持open，本轮没有设备操作或生产代码修改。
+
 - 严格歌词主线新增[共用集成候选](../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/integration/README.md)和[网易请求源头补丁](../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/netease/README.md)：共用35类、网易五类及各宿主精确方法编译/ABI/隔离汇编通过，未接生产。QQ候选已交付，共用包装接缝已合并；两源仍缺可信播放实例的状态/位置及合法端点，10保持open。[独立经验试用V2.0.7](../../HozonMultiWindow-app-enhance/docs/historical-lyrics-v207-package.md)已在另一副本构建并完成该线离线验收；主线复核入口终态及成品摘要，仍可能串词、未实车验收，不与严格主线混称。
 
 - 用户已确认歌词保持严格防串词，并授权连接指定车机调查网易、QQ、汽水、风火轮。已完成[四音源及原车媒体服务取证](research/12-lyrics-device-interfaces.md)：五包验签、十六DEX定点分析、二十一份方法原字节证据；QQ带ID查询入口与权限检查已定位，网易/风火轮发布前的身份重新绑定缺口已定位，汽水当前仅确认可选标题替换路径。随后设备断连，远端摘要复核未完成；没有安装、启用采集或播放操作。10继续open，生产与V2.0.6保持；下方“未设备操作”描述为此前阶段状态。
