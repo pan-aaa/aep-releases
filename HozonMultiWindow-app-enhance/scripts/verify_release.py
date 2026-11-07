@@ -16,9 +16,14 @@ sys.path.insert(0,str(toolroot/'scripts'))
 from snapshot_log_methods import parse_methods
 from aep_runtime import DexTools, canonical_smali
 from regenerate_logging import smali, closure, PREFIX, dex_types
+from release_contract import (load_plan,located,verify_versions,check_changes,check_historical_hosts,
+                              check_feature_generation,canonical_class,verify_archive_changes,file_map)
+from smali_static_checks import definition,check
 node=next(n for n in ast.parse(baseline['normalizedSource']).body if isinstance(n,ast.FunctionDef) and n.name=='normalized')
 exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'metadata/build-baseline.json'),'exec'))
 inv=json.loads((AUDIT/'invocation.json').read_text(encoding='utf-8'))
+plan_path,plan,previous=load_plan(inv['releasePlan'])
+assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==inv['releasePlanSha256']
 for k,v in inv['environment'].items(): os.environ[k]=v
 record_path=ROOT/'out'/(inv['buildId']+'.json')
 record=json.loads(record_path.read_text(encoding='utf-8'))
@@ -57,6 +62,10 @@ dep=json.loads((ROOT/'metadata/logging-generation-dependencies.json').read_text(
 hosts=json.loads((ROOT/'patches/logging-hosts/manifest.json').read_text(encoding='utf-8'))
 paths=[ROOT/i['path'] for i in dep['generated_smali']]+[ROOT/'target/decoded'/i['path'] for i in hosts['files']]
 paths += [ROOT/'target/decoded/smali_classes2/com/hozonauto/commonbase/base/BaseApplication.smali',ROOT/'target/decoded/smali_classes2/com/hozonauto/multiwindow/App.smali']
+features=check_feature_generation(plan)
+paths += [located(i['path']) for i in features['generated']]
+paths += [ROOT/'target/decoded'/i['path'] for i in plan['allowedChanges'] if i['path'].endswith('.smali')]
+paths=list(dict.fromkeys(paths))
 comparisons=[]
 for path in paths:
  owner,source=parse_methods(path.read_bytes()); final_path,final,dex=classes[owner]
@@ -66,6 +75,7 @@ for path in paths:
  source_fields=[s for s in canonical_smali(path.read_text(encoding='utf-8')).splitlines() if s.startswith('.field ')]
  final_fields=[s for s in canonical_smali(final_path.read_text(encoding='utf-8')).splitlines() if s.startswith('.field ')]
  assert sorted(source_fields)==sorted(final_fields),owner
+ assert canonical_class(path.read_bytes(),normalized,canonical_smali)==canonical_class(final_path.read_bytes(),normalized,canonical_smali),owner
  comparisons.append({'class':owner,'dex':dex,'final':str(final_path),'methods':len(source),'instructionsBranchesRegistersExceptionsAndFieldsMatch':True})
 expected={smali((ROOT/i['path']).read_bytes())['owner'] for i in dep['generated_smali']}
 actual={c for c in classes if c.startswith((PREFIX+'RoadTestLog',PREFIX+'SrLogStore'))}
@@ -82,7 +92,7 @@ for h in hosts['files']:
  for target,member in parsed['member_references']:
   if target.startswith((PREFIX+'RoadTestLog',PREFIX+'SrLogStore')):
    assert target in collection
-   definition=collection[target]; assert member in (definition['methods'] if '(' in member else definition['fields'])
+   logger_definition=collection[target]; assert member in (logger_definition['methods'] if '(' in member else logger_definition['fields'])
    refs.append({'from':h['class'],'target':target,'member':member})
 roots=[]
 newroot='/storage/emulated/0/Download/zq-log/Mutwindown'
@@ -113,15 +123,56 @@ assert not re.search(r'sput[^\n]*->sNnpState:I',classes['Lcom/hozonauto/adas/vie
 for owner,signature in [('Lcom/hozonauto/sr/unity/data/EnvironmentData;','makeDecisionPts()V'),('Lcom/hozonauto/sr/util/SrUnityHelper;','sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V')]:
  assert re.search(r'const/4 v4, 0x3\s+if-ne v2, v4,',classes[owner][1][signature]['text'])
 assert re.search(r'const/4 v5, 0x3\s+if-ne v1, v5,',classes[PREFIX+'RoadTestLog;'][1]['ssLogGate(Ljava/lang/String;)V']['text'])
-previous=json.loads((ROOT/'out/multiwindow-05.33.33-20261106-141108834.json').read_text(encoding='utf-8'))
-changed={k for k,v in record['inputFilesSha256'].items() if previous['inputFilesSha256'].get(k)!=v}
-removed=set(previous['inputFilesSha256'])-set(record['inputFilesSha256'])
-allowed={str(Path(i['path']).relative_to('target/decoded')) for i in dep['generated_smali']}
-assert not removed and changed<=allowed,(changed,removed)
+changed=check_changes(plan,previous,file_map(record))
+historical_protected,host_overlays=check_historical_hosts(plan)
+assert all(sha(Path(path))==expected for path,expected in historical_protected.items())
+feature_owners={i['class'] for i in features['generated']}
+assert feature_owners<=classes.keys() and all(classes[c][2]=='classes3.dex' for c in feature_owners)
+# Read the previous signed APK anew using exactly the same API/opcodes/options.
+previous_apk=ROOT/'out'/previous['apk']
+assert sha(previous_apk)==previous['sha256'] and previous_apk.stat().st_size==previous['filesize']
+previous_root=AUDIT/'previous-extracted'; previous_root.mkdir()
+old_classes={}
+with zipfile.ZipFile(previous_apk) as archive:
+ assert archive.testzip() is None
+ for name in archive.namelist():
+  if re.fullmatch(r'classes\d*\.dex',name):
+   path=previous_root/name; path.write_bytes(archive.read(name)); output=previous_root/path.stem
+   count=tools.disassemble(path,output); files=list(output.rglob('*.smali'))
+   defined,_=dex_types(path); assert count==len(files)==len(defined)
+   for p in files:
+    owner,_=parse_methods(p.read_bytes()); assert owner not in old_classes
+    old_classes[owner]=(p,name)
+allowed_owners={parse_methods((ROOT/'target/decoded'/i['path']).read_bytes())[0]:i for i in plan['allowedChanges'] if i['path'].endswith('.smali')}
+assert not old_classes.keys()-classes.keys(), 'Previous classes were removed'
+assert classes.keys()-old_classes.keys()==feature_owners-old_classes.keys(), 'Unexpected added final class'
+final_differences=[]
+for owner,(old_path,old_dex) in old_classes.items():
+ final_path,_,final_dex=classes[owner]
+ assert old_dex==final_dex, ('DEX partition moved',owner)
+ old_c=canonical_class(old_path.read_bytes(),normalized,canonical_smali)
+ new_c=canonical_class(final_path.read_bytes(),normalized,canonical_smali)
+ if old_c!=new_c:
+  assert owner in allowed_owners, ('Unexpected final class change',owner)
+  entry=allowed_owners[owner]
+  expected_methods={i['signature'] for i in entry['methods']}
+  actual_methods={s for s in old_c[2].keys()|new_c[2].keys() if old_c[2].get(s)!=new_c[2].get(s)}
+  assert actual_methods<=expected_methods, ('Unexpected final method change',owner,actual_methods-expected_methods)
+  preimage=located(entry['beforeFile'])
+  assert canonical_class(preimage.read_bytes(),normalized,canonical_smali)==old_c, ('Preimage differs from previous signed DEX',owner)
+  final_differences.append({'class':owner,'methods':sorted(actual_methods)})
+archive_changes=verify_archive_changes(plan,previous_apk,apk)
+all_definitions={owner:definition(item[0].read_bytes()) for owner,item in classes.items()}
+checked={owner:None for owner in feature_owners}
+for owner,entry in allowed_owners.items():
+ if entry['beforeSha256'] is not None: checked[owner]={m['signature'] for m in entry['methods']}
+final_static=check(all_definitions,checked)
+assert not final_static['errors'],final_static['errors']
+(AUDIT/'final-feature-static-checks.json').write_text(json.dumps(final_static,ensure_ascii=False,indent=2),encoding='utf-8')
 pre=baseline['preflight']
 meta=json.loads((ROOT/'metadata/aep.json').read_text(encoding='utf-8'))
 assert meta['compatibility']==pre['compatibility']
-assert meta['offlineAepLabel']['productVersion']=='V1.3.1' and meta['description'].splitlines()[0]=='V1.3.1' and '【增强修订】V2.0.3' in meta['description']
+verify_versions(plan,meta)
 assert record['aep']['authorKeyFingerprint']==pre['authorKeyFingerprint']
 assert record['runtime']['signature']['certificateSha256']==[pre['certificateSha256']]
 assert record['target']=='ep32-2.0.0' and record['aep']['activationMode']=='vin' and record['aep']['enhancementId']==pre['enhancementId']
@@ -132,7 +183,7 @@ assert all(sha(Path(p))==v for p,v in inv['protectedHashes'].items())
 aep=ROOT/'out'/record['aep']['file']
 assert sha(aep)==record['aep']['sha256'] and aep.stat().st_size==record['aep']['filesize']
 assert record['aep']['payloadVerified'] and record['aep']['apkSignatureVerified']
-command=[config['python'],'-B',str(toolroot/'scripts/aep.py'),'verify',str(aep),'--mode','structure','--include-header','--work-dir',str(AUDIT/'temp')]
+command=[config['python'],'-X','utf8','-B',str(toolroot/'scripts/aep.py'),'verify',str(aep),'--mode','structure','--include-header','--work-dir',str(AUDIT/'temp')]
 result=subprocess.run(command,cwd=ROOT,capture_output=True)
 (AUDIT/'aep-structure.stdout.json').write_bytes(result.stdout)
 (AUDIT/'aep-structure.stderr.txt').write_bytes(result.stderr)
@@ -150,6 +201,6 @@ assert record['aep']['authorProfileSha256']==pre['authorProfileSha256']
 assert not structure['payloadVerified'] and not structure['envelopeVerified'] and not structure['apkSignatureVerified']
 assert all((ROOT/'out'/n).stat().st_size==i['size'] and (ROOT/'out'/n).stat().st_mtime_ns==i['mtimeNs'] for n,i in inv['outBefore'].items())
 artifacts=[{'path':str(p),'size':p.stat().st_size,'sha256':sha(p)} for p in (apk,aep,record_path,ROOT/'out'/(inv['buildId']+'.aep.json'))]
-report={'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'exitCode':0,'finalApk':str(apk),'sha256':sha(apk),'size':apk.stat().st_size,'allDexExtracted':dexes,'comparisons':comparisons,'bothCanonicalRootsInFinalApk':roots,'fiveLoggerClasses':sorted(actual),'finalLoggerClosure':cl,'hostToLoggerReferences':refs,'loggingConstantsAndNamingVerified':True,'businessV201Preserved':True,'inputsChangedSincePreviousOnlyAllowedLoggers':sorted(changed),'nativeLibrariesUnchanged':native,'identityAndCompatibilityUnchanged':True,'sixHostsAndSnapshotUnchanged':True,'buildChecks':record['checks'],'runtime':record['runtime'],'aepCreate':record['aep'],'independentStructureExitCode':result.returncode,'independentStructure':structure,'historicalOutUnchanged':True,'artifacts':artifacts,'runtimeVerified':False,'boundary':'仅静态生成/编译/最终APK/签名/运行库及AEP检查；未运行单元测试、ART/设备/Unity/轮转/多进程/磁盘故障/时间回拨/冲突耗尽/生命周期/同步I/O性能、AEP full信封解密。未推车安装发布提交；路径替换竞态及跨线程非原子快照仍存在。'}
+report={'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'exitCode':0,'finalApk':str(apk),'sha256':sha(apk),'size':apk.stat().st_size,'allDexExtracted':dexes,'comparisons':comparisons,'bothCanonicalRootsInFinalApk':roots,'fiveLoggerClasses':sorted(actual),'finalLoggerClosure':cl,'hostToLoggerReferences':refs,'loggingConstantsAndNamingVerified':True,'businessV201Preserved':True,'exactAllowedInputChanges':sorted(changed),'previousRelease':previous['id'],'finalFeatureClasses':sorted(feature_owners),'allDexDifferencesFromPrevious':final_differences,'finalArchiveChanges':archive_changes,'finalFeatureStaticChecks':final_static,'nativeLibrariesUnchanged':native,'identityAndCompatibilityUnchanged':True,'historicalSixHostSnapshotsUnchanged':True,'authorizedHostOverlays':host_overlays,'buildChecks':record['checks'],'runtime':record['runtime'],'aepCreate':record['aep'],'independentStructureExitCode':result.returncode,'independentStructure':structure,'historicalOutUnchanged':True,'artifacts':artifacts,'runtimeVerified':False,'boundary':'仅静态生成/编译/最终APK/签名/运行库及AEP检查；未运行单元测试、ART/设备/Unity/轮转/多进程/磁盘故障/时间回拨/冲突耗尽/生命周期/同步I/O性能、AEP full信封解密。未推车安装发布提交；路径替换竞态及跨线程非原子快照仍存在。'}
 (AUDIT/'final-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print(json.dumps({k:report[k] for k in ('at','exitCode','allDexExtracted','loggingConstantsAndNamingVerified','businessV201Preserved','inputsChangedSincePreviousOnlyAllowedLoggers','identityAndCompatibilityUnchanged','sixHostsAndSnapshotUnchanged','buildChecks','independentStructureExitCode','artifacts','runtimeVerified')},ensure_ascii=False,indent=2),flush=True)
+print(json.dumps({k:report[k] for k in ('at','exitCode','allDexExtracted','loggingConstantsAndNamingVerified','businessV201Preserved','exactAllowedInputChanges','identityAndCompatibilityUnchanged','historicalSixHostSnapshotsUnchanged','buildChecks','independentStructureExitCode','artifacts','runtimeVerified')},ensure_ascii=False,indent=2),flush=True)

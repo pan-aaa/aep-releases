@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "dexPartition": "smali_classes3",
+  "minApi": 28,
+  "packagePrefixes": [
+    "com/hozonauto/multiwindow/collection/"
+  ],
+  "compileOnlyStubs": []
+}

@@ -1600,6 +1600,8 @@
 
     invoke-virtual {v0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
 
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->captureOutput(Ljava/lang/Object;)V
+
     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
 
     invoke-virtual {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V
@@ -1680,6 +1682,8 @@
 
     invoke-virtual {p1, v1, v0}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
 
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->sendReturned()V
+
     const-string v0, "sr_send_returned"
     const-string v1, "source=sendSRData boundary=MultiWindowDataManager.sendData2Unity action=ENVIRONMENT_DATA result=returned unity_ack=none rendered=unknown"
     invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
@@ -1742,6 +1746,8 @@
     invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
 
     :goto_2
+    invoke-static {v4}, Lcom/hozonauto/multiwindow/collection/NavCollector;->overrideReturned(Ljava/lang/String;)V
+
     return-void
 .end method
 

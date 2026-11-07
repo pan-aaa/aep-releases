@@ -667,6 +667,8 @@
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssState(Ljava/lang/String;I)V
 
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeState(Ljava/lang/String;I)V
+
     .line 129
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -740,6 +742,8 @@
 
     invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssState(Ljava/lang/String;I)V
 
+    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeState(Ljava/lang/String;I)V
+
     invoke-virtual {p0, p1, v0}, Lcom/hozonauto/adas/DrivingStatusHelper;->callBackState(II)V
 
     .line 150
@@ -765,6 +769,8 @@
     const-string v0, "DrivingStatusHelper.updatePilotState.raw"
 
     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssState(Ljava/lang/String;I)V
+
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeState(Ljava/lang/String;I)V
 
     .line 105
     new-instance v0, Ljava/lang/StringBuilder;
@@ -850,6 +856,8 @@
     const-string v1, "DrivingStatusHelper.updatePilotState.normalized"
 
     invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssState(Ljava/lang/String;I)V
+
+    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeState(Ljava/lang/String;I)V
 
     invoke-virtual {p0, p1, v0}, Lcom/hozonauto/adas/DrivingStatusHelper;->callBackState(II)V
 

@@ -49,7 +49,7 @@
 
 # virtual methods
 .method public getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
-    .locals 2
+    .locals 4
 
     .line 136
     invoke-static {}, Lcom/hozonauto/sr/util/SrUnityHelper;->getInstance()Lcom/hozonauto/sr/util/SrUnityHelper;
@@ -61,6 +61,12 @@
     invoke-virtual {v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->canSendData2Unity()Z
 
     move-result v0
+
+    iget-object v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper$2;->this$0:Lcom/hozonauto/sr/util/SrUnityHelper;
+
+    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeGate(Ljava/lang/Object;Z)J
+
+    move-result-wide v2
 
     if-nez v0, :cond_0
 
@@ -75,6 +81,10 @@
     new-instance v1, Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$2$t51go0dknp6KE2Qf4VUzDxllK5o;
 
     invoke-direct {v1, p1}, Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$2$t51go0dknp6KE2Qf4VUzDxllK5o;-><init>(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+
+    invoke-static {v1, p1, v2, v3}, Lcom/hozonauto/multiwindow/collection/NavCollector;->wrap(Ljava/lang/Runnable;Ljava/lang/Object;J)Ljava/lang/Runnable;
+
+    move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 

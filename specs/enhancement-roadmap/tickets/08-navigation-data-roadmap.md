@@ -27,3 +27,9 @@ Blocked by: 01 确认本会话范围与采集交互边界
 首版字段盘点、接缝、时间关联、缺项及分批质量门槛已写入[首版采集数据契约](../research/02-collection-data-contract.md)，当前源码/最终DEX的只读对账见[证据](../evidence/collection-baseline.json)。F1主采样当前是一秒单调节流，其他print追加另计；源timestamp单位未知；车速现有回调可作为候选，但getter没有有效性/时间；转向角读取链与真实导航路线未证实。TBT_STATUS只按UI可见状态记录。
 
 首版资源预算已给出推导与代价，交[09契约草案](../research/03-collection-control-contract.md)决定。当前未建立采集器、未开启采集。完整几何、真实LCC共存及候选算法研究保持open，不成为首版代码实施必须整单关闭的依赖。
+
+## 2026-11-07 首版实施
+
+已实现现有 SR 数值白名单输入、同次输出、状态观察、门控健康、来源原始时间及本地单调时间；辅助 decision/目标字段缺失可辨，核心字段和来源时间质量决定有效性。worker重叠、输入变化、门控代际变化及旧回执均不得恢复“进行中”。仍明确 input_atomic=false、Unity无ACK、坐标/来源时间单位未定。
+
+首版采用 1 Hz、16 KiB 样本、4条队列、5×10 MB 等工程预算；容量峰值仅约49分钟，不保证连续三天。实现、最终发行和短样本待验收项见[交付记录](../../../HozonMultiWindow-app-enhance/docs/collection-package.md)。完整研究保持open；本轮未上车采集。独立验收由 parallel-20261107/verification 交付，协调者统一整合。

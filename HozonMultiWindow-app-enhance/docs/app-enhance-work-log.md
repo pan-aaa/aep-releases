@@ -302,3 +302,43 @@
 - 本轮取证脚本首次在保存报告时失败：子进程默认GBK输出、父进程按UTF-8读取，导致UnicodeDecodeError及stdout为空。按systematic-debugging验证子进程编码为gbk、显式-X utf8为utf-8；只修改临时脚本子进程编码并核对已有归档后接续，重新执行退出0。未修改产品/校验断言、未删除失败现场。
 - 业务Java/smali/资源、metadata、原件/reference、工具链及历史发行不变。无新增/运行单元测试；本轮纯文档无类型检查对象。完成前另做Markdown链接/来源SHA/当前diff检查及code-review双轴审查，结果记录在路线图研究目录；未执行的构建/设备/持久化/UI/资源故障边界一律不称通过。
 - 本轮code-review双轴完成：Standards 0硬性违规/0坏味道，Spec 0项发现；报告 `specs/enhancement-roadmap/research/04-review-and-verification.md`。7份源快照与Git暂存blob摘要均相符；本地Markdown链接、JSON、差异空白检查通过。结论仅覆盖本轮文档和只读证据。
+
+
+## 2026-11-07T10:41:37+08:00 - V2.0.4 独立长期采集实施与发行过程
+
+- 用户已授权按 enhancement-roadmap/map.md、spec.md 和 implement 实施，随后明确采集先出包，后续地图工单后置。本轮使用 implement、app-enhance、系统化排查、code-review 和完成前验证；不新增或运行单元测试。implement 要求提交当前 main；未推送、未发布、未执行本版 ADB/装车/实际采集。
+- 新增 collection 四份 Java：NavCollector、NavSnapshot、NavLogStore、NavCollectionButton。独立偏好首次关闭；四态与成功落盘回执、generation/门控许可/停止复制和写入屏障、一条写线程、1Hz/16KiB/4条队列/5×10MB、追加3天清理及100/150MB低空间迟滞。采集已有SR白名单和同次输出，不添加车辆订阅、VIN、账号、位置或路线，不上传。完整契约与限制见 docs/collection-package.md。
+- 宿主仅 MainActivity 三方法、DrivingStatusHelper 两方法、SrUnityHelper 与 SrUnityHelper$2 各一方法；新增八类置于classes3。原五日志类、六宿主历史快照、原厂SO、Manifest/资源、身份/证书/兼容条件、normalized暂停态3、原导航算法与LCC语义保留。
+- 发行参数与精确差异合同改为 metadata/release-plan.json；新增受控全闭包生成、寄存器/布尔/invoke宽值/成员静态门禁，最终签名APK重新读取所有DEX及上一发行、所有非DEX载荷并核对原SO。不得自动更新允许清单掩盖差异。源码与修改方法已逐项审查，工具仍不证明完整ART数据流、反射实际运行或UI效果。
+- 双轴审查发现的并发共享输出、停止复制边界、辅助字段缺失、父触摸矩形、门控旧回执以及交错callback许可归属问题已修正。最后一项通过 observeGate 返回同次long许可、getData局部宽寄存器传递给wrap解决；开关与入口/门控失效推进epoch。原executor与Runnable异常语义保留。规格轴最后增量独立复核0未决；规范轴因用户收紧并发中断，协调者按同一发现复核，未伪称独立终审通过。
+- 09:56首次完整构建中断，只留下runtime阶段完成；用户报告安全系统Potentially unintended activity，现场未记录更具体触发项，未绕过控制。10:18第二次构建因已证实callback交错缺陷由协调者停止本人构建进程及已核对子进程；保留 .work/release-20261107T095604933 与 release-20261107T101843926，后者有coordinator-interruption.json。
+- 修复后固定Python执行 regenerate_features.py --install 退出0：.work/feature-generation-uqkpx0rx/report.json，SHA256 55dc1905db524e72b70fb082a0c2b722c5584935c83c5540ec335372b9244924。四Java/八生成类、全部8命令退出0、无编译桩混入/未解析类型，输入未变。发行前85方法/902调用/123布尔字段/358宽操作数检查0错误；34继承诊断均为已核对的Android View/TextView成员。
+- 当前唯一完整入口脚本 scripts/build_release.py 正在构建 multiwindow-05.33.33-20261107-103420406，审计 .work/release-20261107T103323557；最终包终态、路径、大小与SHA在完成后追加，不用已完成编译/签名阶段冒充整包通过。
+- 用户要求多会话并行后遇到账户Concurrency limit exceeded；最新调度仅保留本采集线与歌词独立候选线，其他三线暂停/失败排队，禁止再派子代理。本线活跃规范复核代理已停止；歌词不进入本次生产生成目录。全局map/tickets已记文件归属，后续获名额串行验收/集成。
+
+- 10:43完整打包六阶段完成，原build-result为exitCode0、历史out与保护输入不变。其后verify_release全DEX后处理期间工具宿主会话失效；10:53重新检查原session37892已缺失，本机无原build_release/verify_release/对应Java进程，原目录无entry-result/final-verification，不能宣称原完整入口正常退出。
+- 按同产物恢复核验：.work/recover-collection-verification.py先核对同次四产物大小/SHA，复制原invocation与build-result原字节至 .work/release-verify-recovery-20261107T105419879，再调用原 scripts/verify_release.py。没有重新构建/签包，没有改校验器或允许范围；原现场保留。恢复entry将明确entryKind=recovered-final-verification、originalCompleteEntryExitCode=null，最终结果另记。
+- 只读检查已暂停独立验收线RESULT/CHECKPOINT：该线仅完成83项输入快照，没有完整源码或最终包通过结论，没有新的已确认代码缺陷；继续保持排队，未唤醒。暂存20份源码/生成类/元数据的Git blob原字节与工作区一致，防止换行归一化破坏摘要。文档链接检查首次临时正则多写括号而失败，修正临时读取命令后35项链接存在检查通过；未改产品代码或验证断言。
+
+### 2026-11-07T11:09:20+08:00 - V2.0.4采集包交付终态
+- build-id `multiwindow-05.33.33-20261107-103420406`；产品V1.3.1/增强V2.0.4，原构建exit0；恢复原验证器最终exit0，at=2026-11-07T11:07:45.694+08:00。原完整入口后处理被宿主中断，退出码未知，恢复记录明确标注；未重新构建。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-103420406.apk`：207071238字节，SHA256 `288c12a9a424cde237066dfc4c6327551ebc23f199547e1c10113c28c0a1ade0`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep`：207077778字节，SHA256 `5b763aab0a3f5c37e37a8ab05330357c538b658bd9263f50efccb0c7f340e6eb`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-103420406.json`：2143039字节，SHA256 `4eff783c46b0bd8205db69a41bb4938becb7bbf3693423b92e1f4bb227dd5ce3`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-103420406.aep.json`：1228字节，SHA256 `4b3c7d41f1684a8c4fd406c92752acea0c5fd158bd3f9fce6a5cc410a56edeea`。
+- 三DEX11114类，原类全部保留且分区不变；仅八新增采集类及四宿主七方法变化，源/生成/最终DEX一致。非DEX/签名外ZIP载荷零差异；原SO、身份/兼容条件、旧日志与历史快照通过。最终85方法静态检查0错误。AEP create载荷/签名自检与独立structure通过；未执行full信封解密或设备运行。
+- 摘要证据 `specs/enhancement-roadmap/evidence/collection-v204-release.json`；完整恢复审计 `.work/release-verify-recovery-20261107T105419879/`。交付说明列首次上车入口、真实样本、停止和持久化检查。独立验收会话及规范轴最后独立增量仍有调度停止边界，已提出缺陷已修复且规格轴复核通过。
+- 本轮交付只完成采集切片与必要发行链；歌词及后续静态地图工单未称完成，完整目标保持。按最新调度采集版交付后结束本轮，不自行唤醒排队线。
+- 最后调度更新：用户明确“调度不算，可三路任务进行”，采集、歌词与独立验收三线获准，其他线仍排队。本采集版文件与最终通过状态已公开在collection-package.md，不等待独立会话终态才给出文件；后续实际验收结论另行追加。
+
+- 后续独立验收发现快照预算P2，协调者复核成立：monitored.run在complete编码/入队前减少outstandingCaptures，调度间隙可留下额外未完成快照。原1034包脚本核验通过事实保留，但撤销其上车交付资格，摘要另存collection-v204-1034-superseded.json。仅修改NavCollector，将配额释放移至complete后的finally，覆盖active=false、成功、提前返回和失败路径，原Runnable异常继续传播。重新生成ey_v2t9k报告SHA dba7835e7357a8082ea2c6afba68e7cb4ef731fc18e57e0876b1c508d5e59666，8命令退出0、8类、静态0错误；两个生成类变化仅为finally路径与对应synthetic accessor/行号。宿主未再修改，待新完整构建。
+
+### 2026-11-07T11:44:19+08:00 - 修复快照配额后的最终采集交付
+
+- 最终有效build-id `multiwindow-05.33.33-20261107-111940565`，原唯一完整入口正常exit0，buildExitCode/finalVerificationExitCode均0；审计 `.work/release-20261107T111852811/`。旧1034候选保留被替代证据，不上车。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-111940565.apk`：207071238字节；SHA256 `7e239ecc32fc8160b6706aa97d9baaee0a3c46747baa964237aedc4eeb45bc2b`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1119.aep`：207077779字节；SHA256 `657d9b53dfc8f6886b3329851ff8c1e3f3c0fbf6aee132033ab664cb91578697`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-111940565.json`：2143039字节；SHA256 `2c065ed85099e23211c8287fdefdc31db5a01a5dac0523d7fb8823f7fd54199b`。
+- `E:\muwindown\HozonMultiWindow-app-enhance\out\multiwindow-05.33.33-20261107-111940565.aep.json`：1228字节；SHA256 `cb92f6c2a77a86405fc2fa621887aeb4c6ef08e07ecb160ad522190437b22fe8`。
+- 三DEX11114类，85相关方法/908调用静态0错误，八新类及四宿主七方法精确对账；原类分区、资源/Manifest/其他非签名载荷、原SO、身份/证书/兼容、旧日志与历史快照保留。AEP create/structure各自范围通过，未执行full/设备/单元测试。产物与源摘要再次直接核对一致。
+- 独立源码验收已关闭配额P2，生成合同通过，成品终审尚在进行；LCC状态/车道/输出部分覆盖，valid不证明几何意义，send_returned不证明异步完成，Unity蓝线/光圈/完整ADAS_SIGNAL未采，已写明。歌词候选及调度目录不纳入本次提交；完整路线图目标未完成。

@@ -1362,6 +1362,10 @@
     invoke-virtual {v0, v2}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
 
     :goto_0
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-static {p0, v0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->bind(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
+
     return-void
 .end method
 
@@ -2853,6 +2857,8 @@
 
     invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssInit(Landroid/app/Activity;)V
 
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->initialize(Landroid/content/Context;)V
+
     const p1, 0x7f0c001e
 
     .line 222
@@ -3623,6 +3629,8 @@
     .locals 3
 
     .line 1236
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->detach(Landroid/app/Activity;)V
+
     invoke-super {p0}, Landroidx/fragment/app/FragmentActivity;->onDestroy()V
 
     .line 1237

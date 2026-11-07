@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by:
+Claimed by: parallel-20261107/lyrics（独立候选，coordinator按方法集成）
 ---
 # 接收历史歌词材料并确定多音源迁移范围
 
@@ -11,6 +11,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 如何复用历史歌词引擎，并为主流音源及第三方自研软件提供可扩展接入？
 
 ## 材料与调查
+
+2026-11-07：用户已提供 `HozonMultiWindow-app-enhance/docs/歌词增强引擎迁移交接材料.md`。按[本轮分工](../parallel-20261107/plan.md)核对材料并开发候选；历史 fixdisk/extlyric11、smali 数值和黑屏问题须独立核查。候选不进入当前采集版，后续修订按已批准实施计划集成。下文“正在获取”保留为早期状态。
 用户正另行获取历史工程。需工程/提交及未提交差异，或最终APK与摘要；extlyric11只是候选，不视为稳定金样。核查McLyricEngine、SmallLyricView、LyricRingLog及实际依赖，Java权威源和生成脚本，MediaManager、DockCardMediaHolder、初始化/销毁接线、布局资源及权限。先从代码找效果，截图非前置必需；遮挡/黑屏等需画面时再补。
 盘点网易、QQ、USB、蓝牙的实际支持，不照搬sourceType；新增主流音源逐个确认公开可用数据。分级：有歌词可同步；只有曲目信息正常回退；愿意适配的自研软件走统一协议。不保证所有软件都能取到词，不读取私有缓存或绕权限。
 

@@ -1,10 +1,16 @@
 """本地唯一完整发行入口；保留原前置检查与全部 build_aep 阶段。"""
-import os, sys, json, subprocess, hashlib
+import os, sys, json, subprocess, hashlib, argparse
 from pathlib import Path
 from datetime import datetime
 ROOT = Path(__file__).resolve().parent.parent
 assert Path.cwd() == ROOT
 assert not sys.flags.optimize, '禁止 -O，必须保留断言'
+from release_contract import (load_plan, located, verify_versions, check_changes,
+                              check_historical_hosts, check_feature_generation)
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--plan',default='metadata/release-plan.json')
+cli=parser.parse_args()
+plan_path,plan,history=load_plan(cli.plan)
 config = json.loads((ROOT/'metadata/local-tools.json').read_text(encoding='utf-8'))
 assert Path(sys.executable).resolve() == Path(config['python']).resolve(), '请使用配置的固定 Python'
 now = datetime.now().astimezone()
@@ -14,7 +20,6 @@ AUDIT.mkdir()
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 baseline = json.loads((ROOT/'metadata/build-baseline.json').read_text(encoding='utf-8'))
 pre = baseline['preflight']
-history = json.loads((ROOT/'out/multiwindow-05.33.33-20261106-141108834.json').read_text(encoding='utf-8'))
 toolroot = ROOT/config['toolRoot']
 assert (ROOT/'.local/app-enhance-signing.keystore').is_file()
 assert sha(ROOT/'.local/app-enhance-signing.keystore') == pre['keystoreSha256']
@@ -31,11 +36,11 @@ assert sha(ROOT/config['apktoolJar']) == config['apktoolSha256']
 meta = json.loads((ROOT/'metadata/aep.json').read_text(encoding='utf-8'))
 assert meta['compatibility'] == pre['compatibility']
 assert meta['enhancementId'] == pre['enhancementId'] and meta['activationMode'] == 'vin'
-assert meta['offlineAepLabel']['productVersion'] == 'V1.3.1'
-assert meta['description'].splitlines()[0] == 'V1.3.1' and '【增强修订】V2.0.3' in meta['description']
+verify_versions(plan,meta)
 assert sha(ROOT/'input/original.apk') == meta['compatibility']['stockApkSha256']
 dep = json.loads((ROOT/'metadata/logging-generation-dependencies.json').read_text(encoding='utf-8'))
-gen = ROOT/'.work/logging-generation-d3_e6za7'
+gen = located(plan['loggingGeneration']['directory'])
+assert sha(gen/'report.json') == plan['loggingGeneration']['reportSha256']
 r = json.loads((gen/'report.json').read_text(encoding='utf-8'))
 assert len(r['dex_classes']) == 5 and all(c['exit_code'] == 0 for c in r['commands'])
 assert r['inputs_unchanged'] and not r['stub_in_dex']
@@ -50,14 +55,18 @@ for i in dep['generated_smali']:
  p=ROOT/i['path']; generated=gen/'smali/classes'/p.relative_to(ROOT/'target/decoded/smali_classes2')
  assert sha(p)==i['sha256'] and p.read_bytes()==generated.read_bytes()
  checks.append({'path':i['path'],'sha256':sha(p),'generatedByteEqual':True})
-hosts=json.loads((ROOT/'patches/logging-hosts/manifest.json').read_text(encoding='utf-8'))
-protected={}
-for i in hosts['files']:
- for p in (ROOT/'target/decoded'/i['path'],ROOT/'patches/logging-hosts'/i['path']):
-  assert sha(p)==i['sha256']; protected[str(p)]=sha(p)
-for p in (ROOT/hosts['snapshot']['path'],ROOT/'patches/logging-hosts/manifest.json',ROOT/'input/original.apk',ROOT/'metadata/aep.json'):
+changed=check_changes(plan,history)
+feature_generation=check_feature_generation(plan)
+protected,host_overlays=check_historical_hosts(plan)
+for p in (ROOT/'input/original.apk',ROOT/'metadata/aep.json',plan_path,ROOT/'metadata/local-tools.json',located(plan['featureGeneration']['report']),gen/'report.json'):
  protected[str(p)]=sha(p)
-assert sha(ROOT/hosts['snapshot']['path'])==hosts['snapshot']['sha256']
+for p in list((ROOT/'scripts').glob('*.py'))+[ROOT/'metadata/build-baseline.json',ROOT/'metadata/logging-generation-dependencies.json']:
+ protected[str(p)]=sha(p)
+# Protect every build input and authoritative feature source against concurrent edits.
+for i in feature_generation['sources']+feature_generation['generated']:
+ p=located(i['path']); protected[str(p)]=sha(p)
+for p in (ROOT/'target/decoded').rglob('*'):
+ if p.is_file() and not any(x in {'build','dist','__pycache__'} for x in p.relative_to(ROOT/'target/decoded').parts): protected[str(p)]=sha(p)
 for name in ('temp','java-home','cache','home'): (AUDIT/name).mkdir()
 env=os.environ.copy()
 for key in ('TMP','TEMP','TMPDIR'): env[key]=str(AUDIT/'temp')
@@ -74,21 +83,30 @@ for label,command in [('python',[config['python'],'-B','--version']),('java',[en
  assert result.returncode==0
 versions['sdkSourceProperties']=(bt/'source.properties').read_text(encoding='utf-8')
 (AUDIT/'tool-versions.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'sysExecutable':sys.executable,'resolvedPython':str(Path(sys.executable).resolve()),'pythonVersion':sys.version,'versions':versions},ensure_ascii=False,indent=2),encoding='utf-8')
-snapshot=subprocess.run([config['python'],'-B',str(ROOT/'scripts/snapshot_log_methods.py'),'--check'],cwd=ROOT,env=env,capture_output=True)
-(AUDIT/'snapshot-check.stdout.txt').write_bytes(snapshot.stdout)
-(AUDIT/'snapshot-check.stderr.txt').write_bytes(snapshot.stderr)
-assert snapshot.returncode==0
-(AUDIT/'integration-result.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'generation':str(gen),'commands':r['commands'],'fiveClasses':checks,'protectedHashes':protected,'sixHostsAndSnapshotUnchanged':True,'snapshotExitCode':snapshot.returncode},ensure_ascii=False,indent=2),encoding='utf-8')
+from smali_static_checks import definition,check
+static_collection={}
+for directory in (ROOT/'target/decoded').glob('smali*'):
+ if directory.is_dir():
+  for p in directory.rglob('*.smali'):
+   item=definition(p.read_bytes()); assert item['owner'] not in static_collection; static_collection[item['owner']]=item
+checked={i['class']:None for i in feature_generation['generated']}
+for i in plan['allowedChanges']:
+ if i['path'].endswith('.smali') and i['beforeSha256'] is not None:
+  item=definition((ROOT/'target/decoded'/i['path']).read_bytes()); checked[item['owner']]={m['signature'] for m in i['methods']}
+static_result=check(static_collection,checked)
+(AUDIT/'static-checks.json').write_text(json.dumps(static_result,ensure_ascii=False,indent=2),encoding='utf-8')
+assert not static_result['errors'], '静态检查失败，见 static-checks.json'
+(AUDIT/'integration-result.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'generation':str(gen),'featureGeneration':plan['featureGeneration'],'commands':r['commands'],'fiveClasses':checks,'protectedHashes':protected,'historicalSixHostSnapshotsUnchanged':True,'authorizedHostOverlays':host_overlays,'exactAllowedInputChanges':changed,'staticChecks':static_result},ensure_ascii=False,indent=2),encoding='utf-8')
 now=datetime.now().astimezone()
 build_id='multiwindow-05.33.33-'+now.strftime('%Y%m%d-%H%M%S%f')[:-3]
-command=[config['python'],'-B',str(toolroot/'scripts/build_aep.py')]+baseline['command'][2:]
+command=[config['python'],'-X','utf8','-B',str(toolroot/'scripts/build_aep.py')]+baseline['command'][2:]
 replacements={'--build-id':build_id,'--build-time':now.strftime('%Y-%m-%d %H:%M:%S'),'--target':history['target'],'--apktool-jar':str(ROOT/config['apktoolJar']),'--java':env['AEP_JAVA'],'--javac':env['AEP_JAVAC'],'--apksigner':str(bt/'apksigner.bat'),'--aapt':str(bt/'aapt.exe'),'--zipalign':str(bt/'zipalign.exe'),'--output-dir':str(ROOT/'out'),'--work-dir':str(ROOT/'.work')}
 assert history['target']=='ep32-2.0.0'
 for flag,value in replacements.items(): command[command.index(flag)+1]=value
 command += ['--platform-config',str(toolroot/'assets/platform-config.json')]
 before={p.name:{'size':p.stat().st_size,'mtimeNs':p.stat().st_mtime_ns} for p in (ROOT/'out').iterdir() if p.is_file()}
 keys=set(pre['environment'])|{'PATH','AEP_JAVA','AEP_JAVAC','AEP_KEYTOOL','TMP','TEMP','TMPDIR','HOME','USERPROFILE','ANDROID_USER_HOME','ANDROID_SDK_HOME','XDG_CACHE_HOME','LOCALAPPDATA','APPDATA','PYTHONDONTWRITEBYTECODE','PYTHONUTF8','PYTHONPYCACHEPREFIX','JAVA_TOOL_OPTIONS'}
-inv={'startedAt':now.isoformat(timespec='milliseconds'),'cwd':str(ROOT),'buildId':build_id,'command':command,'environment':{k:env[k] for k in keys},'outBefore':before,'identityPreflight':'既有公钥/配置/profile/keystore摘要连续；最终签名和作者配对由完整入口验证','protectedHashes':protected,'cleanup':'retained','sysExecutable':sys.executable,'resolvedPython':str(Path(sys.executable).resolve())}
+inv={'startedAt':now.isoformat(timespec='milliseconds'),'cwd':str(ROOT),'buildId':build_id,'releasePlan':cli.plan,'releasePlanSha256':sha(plan_path),'command':command,'environment':{k:env[k] for k in keys},'outBefore':before,'identityPreflight':'既有公钥/配置/profile/keystore摘要连续；最终签名和作者配对由完整入口验证','protectedHashes':protected,'cleanup':'retained','sysExecutable':sys.executable,'resolvedPython':str(Path(sys.executable).resolve())}
 with (AUDIT/'invocation.json').open('x',encoding='utf-8') as f: json.dump(inv,f,ensure_ascii=False,indent=2)
 print(now.isoformat(timespec='milliseconds')+' 唯一完整入口 '+build_id+' 审计 '+str(AUDIT),flush=True)
 with (AUDIT/'build-console.log').open('xb') as output:
@@ -101,7 +119,7 @@ print(json.dumps(report,ensure_ascii=False,indent=2),flush=True)
 if result.returncode: sys.exit(result.returncode)
 assert unchanged and report['protectedHostsUnchanged']
 with (AUDIT/'verify-console.log').open('xb') as output:
- verified=subprocess.run([config['python'],'-B',str(ROOT/'scripts/verify_release.py'),str(AUDIT)],cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT)
+ verified=subprocess.run([config['python'],'-X','utf8','-B',str(ROOT/'scripts/verify_release.py'),str(AUDIT)],cwd=ROOT,env=env,stdout=output,stderr=subprocess.STDOUT)
 (AUDIT/'entry-result.json').write_text(json.dumps({'at':datetime.now().astimezone().isoformat(timespec='milliseconds'),'buildId':build_id,'buildExitCode':result.returncode,'finalVerificationExitCode':verified.returncode,'exitCode':verified.returncode,'cleanup':'retained','runtimeVerified':False},ensure_ascii=False,indent=2),encoding='utf-8')
 print(datetime.now().astimezone().isoformat(timespec='milliseconds')+' 最终验证 exitCode='+str(verified.returncode)+' 审计 '+str(AUDIT),flush=True)
 sys.exit(verified.returncode)

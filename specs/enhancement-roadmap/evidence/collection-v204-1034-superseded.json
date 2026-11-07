@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "buildId": "multiwindow-05.33.33-20261107-103420406",
+  "productVersion": "V1.3.1",
+  "enhancementRevision": "V2.0.4",
+  "scope": "Collection package only; lyrics and later work deferred by scheduling.",
+  "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-verify-recovery-20261107T105419879",
+  "originalBuildAuditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T103323557",
+  "recovery": {
+    "at": "2026-11-07T10:54:19.879+08:00",
+    "kind": "same-artifact-final-verification-recovery",
+    "sourceAudit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T103323557",
+    "audit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-verify-recovery-20261107T105419879",
+    "buildId": "multiwindow-05.33.33-20261107-103420406",
+    "reason": "Execution handle stale/missing; OS inspection confirmed original build and verifier absent; original final verification had no terminal record.",
+    "originalCompleteEntryExitCode": null,
+    "originalBuildExitCode": 0,
+    "artifactsRehashedUnchanged": true,
+    "sourcePreserved": true,
+    "rebuilt": false
+  },
+  "entry": {
+    "at": "2026-11-07T11:07:45.694+08:00",
+    "entryKind": "recovered-final-verification",
+    "buildId": "multiwindow-05.33.33-20261107-103420406",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "exitCode": 0,
+    "originalCompleteEntryExitCode": null,
+    "sourceAudit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261107T103323557",
+    "rebuilt": false,
+    "runtimeVerified": false,
+    "cleanup": "retained"
+  },
+  "finalVerificationSha256": "eedca8148cdb9d91ebdd1e9134ee2c268858c499ed74237eb52caac3c315f5a5",
+  "releasePlanSha256": "0af91cb2a6f7beec7477093b2867e1f2b186169fddb646803e32b6f5d8df5707",
+  "generation": {
+    "report": ".work/feature-generation-uqkpx0rx/report.json",
+    "sha256": "55dc1905db524e72b70fb082a0c2b722c5584935c83c5540ec335372b9244924",
+    "sources": [
+      {
+        "path": "target/java/com/hozonauto/multiwindow/collection/NavCollectionButton.java",
+        "sha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+      },
+      {
+        "path": "target/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+        "sha256": "6ffd65d04a2de5ab53e063ad4e7c70a093d78668a6b68b0813340ffd2a8eff92"
+      },
+      {
+        "path": "target/java/com/hozonauto/multiwindow/collection/NavLogStore.java",
+        "sha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb"
+      },
+      {
+        "path": "target/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+        "sha256": "c9e8b96c248689213ed16ff816a516da81a65276243262e728368effbc5f1323"
+      }
+    ],
+    "generated": [
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+        "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+        "sha256": "67d93ab7ad510385af9e8731435e406356585e3d17e6e5c12eef80e51eeec761"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+        "sha256": "9c2a66cb4607f0e3f24364ac7240e2753877382e82604ad051d1442a9e25fe7d"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+        "sha256": "3e1f8995e05c01b63bce2c65353c5f22d0d0b149e1d1bc9392723aed19461e42"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavCollector.smali",
+        "sha256": "8ae2103efb654eedf8474c81accc4e243a324cae22db164ffe77babd6c9cd058"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+        "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+        "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+        "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+        "generatedPath": ".work/feature-generation-uqkpx0rx/smali/classes/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+        "sha256": "0c1b5351ad5625b708c4e717324c113c7ea92f1d9924c9585709b772dc45b8b6"
+      }
+    ],
+    "staticCounts": {
+      "methods": 78,
+      "invoke": 640,
+      "booleanFields": 116,
+      "wideOperands": 357,
+      "localMembers": 141
+    },
+    "commandExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.apk",
+      "size": 207071238,
+      "sha256": "288c12a9a424cde237066dfc4c6327551ebc23f199547e1c10113c28c0a1ade0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep",
+      "size": 207077778,
+      "sha256": "5b763aab0a3f5c37e37a8ab05330357c538b658bd9263f50efccb0c7f340e6eb"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.json",
+      "size": 2143039,
+      "sha256": "4eff783c46b0bd8205db69a41bb4938becb7bbf3693423b92e1f4bb227dd5ce3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.aep.json",
+      "size": 1228,
+      "sha256": "4b3c7d41f1684a8c4fd406c92752acea0c5fd158bd3f9fce6a5cc410a56edeea"
+    }
+  ],
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "e5e7333c3bcd4a5b6e6ce057b82c7d17b310af402ef00442507de5e3b42f18be",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "29976e42ea4a08d69d4c772e4f23786c672c5ba5341a9d7a4a16c577cad72a30",
+      "classes": 4839
+    }
+  ],
+  "allDexDifferencesFromPrevious": [
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "methods": [
+        "updateNnpState(I)V",
+        "updatePilotState(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "methods": [
+        "initRightFaultView()V",
+        "onCreate(Landroid/os/Bundle;)V",
+        "onDestroy()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "methods": [
+        "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "methods": [
+        "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    }
+  ],
+  "finalFeatureClasses": [
+    "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+    "Lcom/hozonauto/multiwindow/collection/NavSnapshot;"
+  ],
+  "finalArchiveChanges": [],
+  "staticCounts": {
+    "methods": 85,
+    "invoke": 902,
+    "booleanFields": 123,
+    "wideOperands": 358,
+    "localMembers": 280
+  },
+  "staticErrorCount": 0,
+  "inheritedMemberDiagnosticCount": 34,
+  "nativeLibrariesUnchanged": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "identityAndCompatibilityUnchanged": true,
+  "historicalSixHostSnapshotsUnchanged": true,
+  "loggingConstantsAndNamingVerified": true,
+  "buildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "aepCreate": {
+    "headerVerified": true,
+    "payloadVerified": true,
+    "envelopeVerified": false,
+    "apkSignatureVerified": true,
+    "verificationScope": "author-create-self-check"
+  },
+  "independentStructure": {
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "verificationScope": "structure-signature-only"
+  },
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "independentFinalReview": "Resumed by latest user scheduling after pause; not yet complete. No independent final-pass claim.",
+  "deviceAcceptance": "Not performed: import/mount, actual button layout, sample readback, stop, persistence/reboot and storage behavior remain unverified.",
+  "deliveryStatus": "superseded-not-for-vehicle-delivery",
+  "supersededReason": "Independent review confirmed snapshot reservation released before complete; pending snapshot count could exceed four. Fixed in source, rebuilding."
+}

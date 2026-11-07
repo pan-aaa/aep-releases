@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by:
+Claimed by: parallel-20261107/geometry-lcc（只写独立报告，coordinator集成）
 ---
 # 确定状态显示与Unity消费的证据覆盖
 

@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by:
+Claimed by: parallel-20261107/broadcast-ui（只写独立报告，coordinator集成）
 ---
 # 核实广播权限边界与换边功能去留
 

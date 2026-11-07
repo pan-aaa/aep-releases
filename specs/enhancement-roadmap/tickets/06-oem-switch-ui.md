@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by:
+Claimed by: parallel-20261107/broadcast-ui（只写独立报告，coordinator集成）
 ---
 # 核实原厂开关显隐并评估自定义按钮动态复刻
 

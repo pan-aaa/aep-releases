@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:grilling]
 Status: open
-Claimed by:
+Claimed by: parallel-20261107/verification（只写独立报告，coordinator集成）
 ---
 # 确定日志边界可靠性与隔离验证契约
 
