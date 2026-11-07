@@ -1,0 +1,10 @@
+--- c(Ljava/lang/String;)V before
++++ c(Ljava/lang/String;)V after
+@@ -1,5 +1,7 @@
+ .method private final c(Ljava/lang/String;)V
+     .registers 11
++
++    invoke-static {p0}, Lcom/netamade/lyrics/NeteaseLyricBridge;->taskStarted(Ljava/lang/Object;)V
+ 
+     .line 1
+     sget-object v0, Lve/i;->a:Lve/i;

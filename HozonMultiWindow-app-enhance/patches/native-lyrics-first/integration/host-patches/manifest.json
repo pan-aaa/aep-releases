@@ -1,0 +1,24 @@
+{
+  "baseline": "2939e0b0d99334368c82d1f9c7c44cd49fc16671285a00c1fc625362a6fc24be",
+  "candidateSha256": "da40b7f7f406daa50afa8249dcca6f577d124be45e9ce8f8e91a9faae98db3c7",
+  "methods": [
+    {
+      "method": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "beforeSha256": "1440831ce69189bb80edf0fc96e9bdd464002ec7ea7f6931d7cafc2bb19cb483",
+      "afterSha256": "4a7a4e5dd78a95ae0eeecca4b56b772caa4a6fd1235ea1761da42b57b6305bc0",
+      "before": "host-patches/0/before.smali",
+      "after": "host-patches/0/after.smali"
+    },
+    {
+      "method": "onMediaSourceChanged(I)V",
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "beforeSha256": "babaa82f65bf24130713b145b0f9bdb909c221f135326de22bd53be151d121aa",
+      "afterSha256": "342e68f8e4a44eb4dc0130354b516234347935b8bc05d405a48f1ab6f4cb2692",
+      "before": "host-patches/1/before.smali",
+      "after": "host-patches/1/after.smali"
+    }
+  ],
+  "productionModified": false,
+  "localsChanged": false
+}

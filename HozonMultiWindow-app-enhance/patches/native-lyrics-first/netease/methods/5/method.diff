@@ -1,0 +1,11 @@
+--- a()V before
++++ a()V after
+@@ -89,6 +89,8 @@
+     .line 43
+     .line 44
+     if-eqz v2, :cond_6c
++
++    invoke-static {p0}, Lcom/netamade/lyrics/NeteaseLyricBridge;->taskStarted(Ljava/lang/Object;)V
+ 
+     .line 45
+     .line 46

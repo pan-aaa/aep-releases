@@ -1,0 +1,11 @@
+--- fourteen-method-candidate
++++ strict-integration
+@@ -6,7 +6,7 @@
+         }
+     .end annotation
+ 
+-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeIngress()V
++    invoke-static/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeMetadataIngress(Ljava/lang/Object;)V
+     move-object/from16 v0, p0
+ 
+     move-object/from16 v1, p1

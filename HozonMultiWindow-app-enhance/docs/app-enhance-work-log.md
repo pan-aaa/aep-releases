@@ -376,3 +376,23 @@
 - 独立最终终审完成并封存，见specs/enhancement-roadmap/evidence/g05-v206-independent.json。相对1223包仅EnvironmentData一个方法三指令，其他11114类语义保持，九生成类不变；主线规范/规格增量均0项问题。主线读取完整报告，核对关键证据和封存摘要，归档小报告原字节，没有重复整线验证。G05发行阻塞闭环，可安排首次驻车设备验收，不称长期运行或全部算法通过。
 - 最新说明docs/collection-v206-package.md列包SHA、四态、持久/停止、目录、短样本验收与全部卷回收。5×10MB峰值约49分钟，3天仅追加时年龄上限。本轮未ADB、安装、真实采集、广播/重启、车辆动作、上传、推送、发布或单元测试。按implement将本轮生产及精确文档提交当前main；out/.work、parallel大目录及用户歌词材料不纳入。
 - 独立线13:51:43完成4974项封存，seal_outputs.py真实exit0，清单SHA efa23733a0a161ca63c9ea7ecaea3d70d2f67aa8e280ff5bee26718c36cb67e3；随后最终聊天回复遇429限流。主线核对原命令回执及正式报告摘要，保留会话错误记录，不把成功封存改记失败，也未重跑验收。
+
+### 2026-11-07 歌词严格路线与四音源只读取证
+
+- 用户选择保持严格防串词，授权连接 `10.66.40.10:35555` 查网易、QQ、汽水、风火轮；此项更新此前无设备授权的阶段边界。主线执行只读包信息、媒体会话及已安装APK拉取，未启动/播放/广播/安装、提权或读取私有缓存。
+- 本地证据目录 `.work/lyrics-device-20261107T141239/`。网易6.2.81、QQ3.16.0.2、汽水1.1.35、风火轮3.2.101-car、原车MediaServer1.1.77；五包apksigner验签exit0，十六DEX定点分析、二十一方法片段归档。包/DEX/证书摘要与限制见 `specs/enhancement-roadmap/evidence/lyrics-device-interfaces.json`，结论见同地图 `research/12-lyrics-device-interfaces.md`。
+- QQ按歌曲ID查询的上游入口和OpenID权限检查已定位；网易异步加载检查后跨主线程丢弃原ID、风火轮整词消息缺ID而发布当前元数据，均不足以直接宣称严格防串词。汽水仅确认蓝牙歌词标题替换路径；其完整供词能力继续调查。
+- 远端SHA复核时设备已不在ADB列表；重连10060超时。保留拉取/本地验签事实，远端摘要记未验证，不能把缺设备解释成摘要不一致。检查器首次CLI/编译错误均先按真实API定位；原QQ检查handle缺失且进程终止后从未完成DEX续做，未重启完整发行或修改任何门禁。
+- 当前生产基线仍为78a1d3f的V2.0.6采集包；本次没有新的APK/AEP、没有歌词生产接入、没有单元测试或实际采集。当前新增仅调查证据/决定记录，继续完整地图目标。
+
+### 2026-11-07 严格歌词共用增量与网易请求源头补丁
+
+- 按已确认严格路线续做，原 common/historical/strict 七份输入及十四方法原字节保留。新增 integration 九Java：共用生命周期、Session ingress、HzMediaInfo不可变快照、QQ原两源及QqNativeAdapterBinding；语义合并QQ两处失效hook。源头EndpointProvider仍明确未接，没有默认成功返回。
+- 最新 .work/strict-lifecycle-j8r75o_o/report.json：SHA256 1b127999160a0d53360eb3a1a4a8f5143bcfcb0fb8b56fae0f13f4f8ef357673；35类、192方法、1236调用、四宿主十四方法编译/ABI/汇编通过，5命令均0。首轮gy77xqil在三项旧宿主ABI摘要变化处失败，已证明对应78a1d3f中V2.0.5/V2.0.6已提交原文，精确登记旧/新/提交blob摘要后再验证；原失败报告保留。
+- 网易 patches/native-lyrics-first/netease：1 Java/5类，三宿主六方法；h0原入参创建播放代次、stop/reset失效、vc.j.t请求包装、真实loader网络/缓存起点确认，MediaSession发送仅含请求身份的结果事件。共享旧任务不确认，getId不一致不供词，未提供虚假进度/播放态。stub对安装DEX公开ABI验证且未进DEX。
+- .work/netease-request-x9yhp6eh/report.json：SHA256 01c8c2c8993bd2b03071b9e2c9e774b6237d9a5bfef951409884445e6bd7caf5；28方法、224调用门禁及六方法隔离汇编通过，6命令均0。准备脚本CRLF及非唯一move-result匹配失败后按实际字节/调用点修正，未删断言。原厂SO、播放器安装件、权限、凭据均未修改。
+- 深入已有DEX定位到j0.N的hash+bitrate进度、匿名t0/s0和无身份状态队列，及NCMAudioPlayer分离native getter、先改Java数据源再调用native和预加载路径。无原子实例快照证据，不将当前ID轮询写成严格适配。仍缺网易可靠状态/进度及合法接收/重发、QQ授权/用户会话选择/同实例采样、最终生产/设备验收。工单10保持open。
+- 主线串行code-review规范轴0待修、规格轴3未完成，见patches/native-lyrics-first/INCREMENTAL-REVIEW.md，非独立终审。已回写地图与接缝，报告原字节归档。新增独立经验试用包获准在另一副本使用V2.0.7；主线不改其文件，严格版后续使用不冲突修订。
+- 本轮无单元测试、业务执行、设备写入、安装、播放、采集启用、远端推送或发布。主线target/metadata/out保持冻结1327，候选不能当作可用严格歌词包；本地实现按implement提交当前main。
+- 提交前复核共用/网易报告及701项输入摘要一致；按已有实车观察纠正桌面媒体会话权限说明，不能因Manifest未单列权限判为缺权。共用接缝时态及九源生产步骤同步；调查快照增补Git原字节规则。风火轮sendBroadcast辅助方法实为显式服务投递，补存原方法与来源摘要并纠正研究称呼，不改原二十一方法索引。
+- 独立经验V2.0.7已生成165913849包，17:11:35完整入口、构建、最终核验均0。主线复算APK SHA256 55029b943dfa4938ac5ea701f2b29a5d10d71116b74055c0f148df09097a8dab、AEP SHA256 8756d5096fde656476e9dcb41d6d7272deb8fefa7c3843ab2b3ebb27390026ec，并保存docs/historical-lyrics-v207-package.md索引；未重复构建/完整终审，保留可能串词、未实车验收及工具增量待回收状态。

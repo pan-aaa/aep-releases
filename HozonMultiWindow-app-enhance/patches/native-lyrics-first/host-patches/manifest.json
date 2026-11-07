@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "install": false,
+  "instruction": "Compare current file and method hashes; re-review drift; apply each method, never overwrite whole host.",
+  "methods": [
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": "mediaInfoChanged(I)V",
+      "inputFileSha256": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102",
+      "beforeMethodSha256Lf": "3d5f3ad7cd1fbab5e8ff64596fce8568002356dfe3ada03d2fb3c37ce961622b",
+      "afterMethodSha256Lf": "32e06bc75840d5d5a7d6a0f2f76aa9c5200ade0f012e8f068af91fab397bd61c",
+      "before": "host-patches/00/before.smali",
+      "after": "host-patches/00/after.smali",
+      "diff": "host-patches/00/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": "removeMediaInfo(I)V",
+      "inputFileSha256": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102",
+      "beforeMethodSha256Lf": "df4cb1ef87bf441f0680e107ba1030905b66a11e24f3dfb24a6aa5f46a11e296",
+      "afterMethodSha256Lf": "16d45434e94f5bfccb33f11e908f3205d6413c7162bbc89a485076d60362fcb1",
+      "before": "host-patches/01/before.smali",
+      "after": "host-patches/01/after.smali",
+      "diff": "host-patches/01/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": "mediaProgressChanged(I)V",
+      "inputFileSha256": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102",
+      "beforeMethodSha256Lf": "3d98b7e5b059413cebffb83bf698e518c93a176201589cfd0d6330c828e8fcde",
+      "afterMethodSha256Lf": "b3e8db19ee225ff61c5f728b45443c13a2202992f4e6c42de13c9fbaea8efa02",
+      "before": "host-patches/02/before.smali",
+      "after": "host-patches/02/after.smali",
+      "diff": "host-patches/02/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": "setCurrentMode(I)V",
+      "inputFileSha256": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102",
+      "beforeMethodSha256Lf": "48d6f00e2a18aef37f90a1a5b46bdfb5c359e82c4b7ab0f306f53f876546aec9",
+      "afterMethodSha256Lf": "9047e4c5af52a775ba79d505724b3124986d5295d3243161194526f467f46bf0",
+      "before": "host-patches/03/before.smali",
+      "after": "host-patches/03/after.smali",
+      "diff": "host-patches/03/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": "updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "inputFileSha256": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41",
+      "beforeMethodSha256Lf": "4f557b013ffb5223430e7a34a3c0629622c7f503cc17636d8d529f892247f89d",
+      "afterMethodSha256Lf": "b16d854bb030a4997c29723e46b78029822cfe7106d9cc08e47e2408c2fe03b5",
+      "before": "host-patches/04/before.smali",
+      "after": "host-patches/04/after.smali",
+      "diff": "host-patches/04/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": "updateLyric(ILjava/util/List;)V",
+      "inputFileSha256": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41",
+      "beforeMethodSha256Lf": "fbd54285518b672c871c7600eed7da55b05da0dec45f3339a554f44bb0020a0f",
+      "afterMethodSha256Lf": "9344cff15daec46fd2b5fc64671ef26f1578ce9561c75a9b1566d211ce7fc8b8",
+      "before": "host-patches/05/before.smali",
+      "after": "host-patches/05/after.smali",
+      "diff": "host-patches/05/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": "onMusicCardSizeChanged(Z)V",
+      "inputFileSha256": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41",
+      "beforeMethodSha256Lf": "372076bd132db395235ad3b40cc806ba51168aef8b21e90660642de1da53ad53",
+      "afterMethodSha256Lf": "3d78353401f2e82bf1fb2eff84b2151b78097270ad8d0693febb20834466fc3b",
+      "before": "host-patches/06/before.smali",
+      "after": "host-patches/06/after.smali",
+      "diff": "host-patches/06/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": "<init>(Landroid/view/View;)V",
+      "inputFileSha256": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41",
+      "beforeMethodSha256Lf": "d717a47e6caf6b8e3b4fac51c85d798e8b9504bdb7677e04a298fcc4e0765351",
+      "afterMethodSha256Lf": "c2003ef50a1dc4fc78712c1b0fd969c49ecd9a7cb5cb3305c2461535e1d8cdd7",
+      "before": "host-patches/07/before.smali",
+      "after": "host-patches/07/after.smali",
+      "diff": "host-patches/07/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": "onPlayStateChanged(IZ)V",
+      "inputFileSha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+      "beforeMethodSha256Lf": "1dc2850147d2f192689dc98b702292fd616e4ce3a6ba856f9e917900850e8a70",
+      "afterMethodSha256Lf": "dfe5914fec1172cd1d35f41fecd4906b937154b180012aff7b0f213dfc01124a",
+      "before": "host-patches/08/before.smali",
+      "after": "host-patches/08/after.smali",
+      "diff": "host-patches/08/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": "onLyricChanged(ILjava/util/List;)V",
+      "inputFileSha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+      "beforeMethodSha256Lf": "fc941225fbd6383e540d4864e0c1b60362f07195a89c624900fa841765dfade4",
+      "afterMethodSha256Lf": "1772ed477c6ecd0cce53ece31454b1be8a2948ca7686f3e983db3b692c642880",
+      "before": "host-patches/09/before.smali",
+      "after": "host-patches/09/after.smali",
+      "diff": "host-patches/09/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+      "inputFileSha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+      "beforeMethodSha256Lf": "48b503c3112fe9f4833d3b0c51f5d3c8cf3c1de66f8ea37a0d6f7628ed43e2f1",
+      "afterMethodSha256Lf": "fc56c74b516944c9abeeb2e9f9e549dc314522104c2bf6c0a44dca2eab57bf3f",
+      "before": "host-patches/10/before.smali",
+      "after": "host-patches/10/after.smali",
+      "diff": "host-patches/10/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": "onMediaSourceChanged(I)V",
+      "inputFileSha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+      "beforeMethodSha256Lf": "9c7b5e031f05edb65768eac93b94bd60ba719d42003f01d7e1cd44f1773e4939",
+      "afterMethodSha256Lf": "1286087ec1e8e80713a655e58e8c9de833a228695c551853998ccb52fb95e383",
+      "before": "host-patches/11/before.smali",
+      "after": "host-patches/11/after.smali",
+      "diff": "host-patches/11/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": "onProgressChanged(I)V",
+      "inputFileSha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+      "beforeMethodSha256Lf": "184c8ba2aeaf195def2faf8009115b9fb27c456efbbd04c756acea91ff04fc80",
+      "afterMethodSha256Lf": "679c87e9a608b14dda45be0f2b6a3ec43822596fa024a75e60cdc4b7eb7b133a",
+      "before": "host-patches/12/before.smali",
+      "after": "host-patches/12/after.smali",
+      "diff": "host-patches/12/method.diff"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "method": "controlMediaPosition(II)V",
+      "inputFileSha256": "622a7bf97d8c6c047eab8105688338fb67714f3fcc23cd1819eff834443ee176",
+      "beforeMethodSha256Lf": "bb65be30bfe48e8c54f4593d5d2a02e336e50609bc1d41b89c2dc6ae4f677df9",
+      "afterMethodSha256Lf": "373087e685373c54e9f0155a828e285b2bacd4a83133310bb057aeac46954b0c",
+      "before": "host-patches/13/before.smali",
+      "after": "host-patches/13/after.smali",
+      "diff": "host-patches/13/method.diff"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onMediaSourceChanged(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onMediaSourceChanged(I)V
+@@ -7,6 +7,7 @@
+     .end annotation
+ 
+     .line 665
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeIngress()V
+     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$CH69r2AFfR-hWVuzwa0gzlMxF84;
+ 
+     invoke-direct {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$CH69r2AFfR-hWVuzwa0gzlMxF84;-><init>(I)V

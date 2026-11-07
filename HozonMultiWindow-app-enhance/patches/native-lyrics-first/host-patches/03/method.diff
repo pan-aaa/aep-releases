@@ -1,0 +1,10 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#setCurrentMode(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#setCurrentMode(I)V
+@@ -2,6 +2,7 @@
+     .locals 4
+ 
+     .line 161
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onSourceChanged(I)V
+     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mCurrentMode:Ljava/lang/Integer;
+ 
+     monitor-enter v0

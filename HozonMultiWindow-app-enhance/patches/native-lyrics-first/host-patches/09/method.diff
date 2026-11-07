@@ -1,0 +1,15 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onLyricChanged(ILjava/util/List;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onLyricChanged(ILjava/util/List;)V
+@@ -50,11 +50,7 @@
+     invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->removeCallbacks(Ljava/lang/Runnable;)V
+ 
+     .line 502
+-    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$1PUKd8CzBgGBle7dK1TulUobHaU;
+-
+-    invoke-direct {v0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$1PUKd8CzBgGBle7dK1TulUobHaU;-><init>(ILjava/util/List;)V
+-
+-    invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
++    invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->queueNativeLyric(ILjava/util/List;)V
+ 
+     return-void
+ .end method

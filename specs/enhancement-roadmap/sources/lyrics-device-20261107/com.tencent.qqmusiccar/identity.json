@@ -1,0 +1,44 @@
+{
+  "package": "com.tencent.qqmusiccar",
+  "versionCode": 3160002,
+  "versionName": "3.16.0.2",
+  "installedApkPath": "/data/app/~~TuauDXh_fmZLiEQEQJtoBg==/com.tencent.qqmusiccar-Qpo3dMcHTEqgs7BSWqLtJQ==/base.apk",
+  "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\base.apk",
+  "size": 66847498,
+  "sha256": "8222d618343825bad4911ba0df11ce5c1c79e3de368d98a044c5d174869f6c15",
+  "signerSha256": "bf3db8c6cbbf11104eb62fc20e9dfb27b37445d84bdb529241ed498b0044fa1e",
+  "signatureVerificationExit": 0,
+  "pullExit": 0,
+  "dexes": [
+    {
+      "name": "classes.dex",
+      "sha256": "d2e780d377b930605e950d88b3c20db0278e0ef12bdbccbfa77fcd9ae3f70a02",
+      "result": "classes=11014 selected=290"
+    },
+    {
+      "name": "classes2.dex",
+      "sha256": "7439af6aaabaa5f187c4f99bcf870a09b334b509d70ff76d794b1c327b6095c0",
+      "result": "classes=10320 selected=4116"
+    },
+    {
+      "name": "classes3.dex",
+      "sha256": "01d9eedff8dc279d2a6fbc50eeffcf2ce0f8c8185e8d1d1d30a5be120f70fce3",
+      "result": "classes=6209 selected=1166"
+    },
+    {
+      "name": "classes4.dex",
+      "sha256": "ead806801d14962acaed83036fa0ff07b22041018d77e62d94876b71b73f045b",
+      "result": "classes=9183 selected=1315"
+    },
+    {
+      "name": "classes5.dex",
+      "sha256": "21b5c8f58689963d0244f089143b763038157b1446bf4e5ae51d58bb7e278802",
+      "result": "classes=9375 selected=698"
+    },
+    {
+      "name": "classes6.dex",
+      "sha256": "569655fdeabaa573de3928b0b97f2dc7d6c77ba387e3147f7560f869f8d5bf21",
+      "result": "classes=2045 selected=0"
+    }
+  ]
+}

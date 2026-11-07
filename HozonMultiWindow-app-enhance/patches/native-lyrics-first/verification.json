@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "productionInputsUnchanged": 5,
+  "hosts": 4,
+  "methods": 14,
+  "javaFilesAcrossTwoProfiles": 7,
+  "productionModified": false,
+  "apkBuilt": false,
+  "scope": "exact production preparation; no application execution"
+}

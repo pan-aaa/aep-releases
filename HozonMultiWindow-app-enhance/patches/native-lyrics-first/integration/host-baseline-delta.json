@@ -1,0 +1,24 @@
+{
+  "commit": "78a1d3f7f74b84a525a44961a1117b5d6a600ce0",
+  "reason": "V2.0.5 icon synchronization and V2.0.6 G05 collector corrections committed after original lyric candidate compilation",
+  "files": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+      "sealedSha256": "6a1b92deb35cebb670537c58c398bb9b891178a6b203c40383550dd240613840",
+      "currentSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+      "committedBlobSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestReceiver.smali",
+      "sealedSha256": "926cbb105bfcd89fd73be165b133c186ebbbf64198d859b20f61e41486522f9f",
+      "currentSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1",
+      "committedBlobSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "sealedSha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+      "currentSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "committedBlobSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d"
+    }
+  ]
+}

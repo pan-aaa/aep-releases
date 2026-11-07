@@ -1,0 +1,471 @@
+{
+  "schema": "lyrics-device-interface-evidence-v1",
+  "createdAt": "2026-11-07T14:48:06.375902+08:00",
+  "observationStartedAt": "2026-11-07T14:12:39.199416+08:00",
+  "authorization": "用户选择严格防串词，并授权连接指定车机寻找网易、QQ、汽水和风火轮的接口。只读包信息、媒体会话、APK拉取与本地分析。",
+  "serial": "10.66.40.10:35555",
+  "localEvidenceRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239",
+  "baselineCommit": "78a1d3f7f74b84a525a44961a1117b5d6a600ce0",
+  "productionChanged": false,
+  "deviceOperations": {
+    "install": false,
+    "broadcast": false,
+    "launchOrPlayback": false,
+    "privateAppDataRead": false,
+    "rootOrEscalation": false
+  },
+  "deviceHashRecheck": {
+    "status": "未验证",
+    "reason": "复核时ADB设备已不在列表；重新连接超时10060。没有取得远端摘要，先前deviceHashMatches=False是缺设备导致，不能解释成文件摘要不一致。"
+  },
+  "consoleObservations": {
+    "boundary": "以下来自成功ADB命令的会话工具输出，未保存原始dump文件；不是复取的运行证据。",
+    "api": 30,
+    "abiList": "arm64-v8a,armeabi-v7a,armeabi",
+    "hostUid": 1000,
+    "hostGrantedPermissions": [
+      "android.permission.MEDIA_CONTENT_CONTROL",
+      "android.permission.INTERACT_ACROSS_USERS",
+      "android.permission.INTERACT_ACROSS_USERS_FULL"
+    ],
+    "musicSessions": [
+      {
+        "package": "com.netease.cloudmusic.iot",
+        "userId": 0,
+        "state": null,
+        "metadataPresent": false
+      },
+      {
+        "package": "com.tencent.qqmusiccar",
+        "userId": 0,
+        "state": 0,
+        "metadataSize": 11
+      },
+      {
+        "package": "com.tencent.qqmusiccar",
+        "userId": 10,
+        "state": 0,
+        "metadataPresent": false
+      },
+      {
+        "package": "com.fenghuolun.audio.player",
+        "userId": 0,
+        "state": 2,
+        "metadataSize": 5
+      }
+    ],
+    "lunaSessionSeen": false,
+    "meaning": "瞬时会话列表；active不等于正在播放，不证明歌词字段、同步、切歌或任一视觉效果。"
+  },
+  "packages": [
+    {
+      "package": "com.netease.cloudmusic.iot",
+      "versionCode": 6002081,
+      "versionName": "6.2.81",
+      "installedApkPath": "/data/app/~~yVz93eG3qWdtHWG5b1SdWQ==/com.netease.cloudmusic.iot-ZLPVKB12S25VWinWToKPug==/base.apk",
+      "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\base.apk",
+      "size": 74347825,
+      "sha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121",
+      "signerSha256": "54254d2be09daef48dedc2b4a4f497d153e14ed9d70814fc9c360ee9240827f7",
+      "signatureVerificationExit": 0,
+      "pullExit": 0,
+      "dexes": [
+        {
+          "name": "classes.dex",
+          "sha256": "628abc0096af1e5011929ed4c44cc9fe055f7f53158edc8fdef3a255127eee0e",
+          "result": "classes=9317 selected=1"
+        },
+        {
+          "name": "classes2.dex",
+          "sha256": "7c8bdd6479e5eee0026fab47fd51342355bbb549188eab57f13e6c4b28686c5b",
+          "result": "classes=8375 selected=145"
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "0ed3aeec2c86d78ea22d0d3c3e52a30989625abc8a822b9778330bae192f1cff",
+          "result": "classes=8410 selected=45"
+        }
+      ]
+    },
+    {
+      "package": "com.tencent.qqmusiccar",
+      "versionCode": 3160002,
+      "versionName": "3.16.0.2",
+      "installedApkPath": "/data/app/~~TuauDXh_fmZLiEQEQJtoBg==/com.tencent.qqmusiccar-Qpo3dMcHTEqgs7BSWqLtJQ==/base.apk",
+      "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\base.apk",
+      "size": 66847498,
+      "sha256": "8222d618343825bad4911ba0df11ce5c1c79e3de368d98a044c5d174869f6c15",
+      "signerSha256": "bf3db8c6cbbf11104eb62fc20e9dfb27b37445d84bdb529241ed498b0044fa1e",
+      "signatureVerificationExit": 0,
+      "pullExit": 0,
+      "dexes": [
+        {
+          "name": "classes.dex",
+          "sha256": "d2e780d377b930605e950d88b3c20db0278e0ef12bdbccbfa77fcd9ae3f70a02",
+          "result": "classes=11014 selected=290"
+        },
+        {
+          "name": "classes2.dex",
+          "sha256": "7439af6aaabaa5f187c4f99bcf870a09b334b509d70ff76d794b1c327b6095c0",
+          "result": "classes=10320 selected=4116"
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "01d9eedff8dc279d2a6fbc50eeffcf2ce0f8c8185e8d1d1d30a5be120f70fce3",
+          "result": "classes=6209 selected=1166"
+        },
+        {
+          "name": "classes4.dex",
+          "sha256": "ead806801d14962acaed83036fa0ff07b22041018d77e62d94876b71b73f045b",
+          "result": "classes=9183 selected=1315"
+        },
+        {
+          "name": "classes5.dex",
+          "sha256": "21b5c8f58689963d0244f089143b763038157b1446bf4e5ae51d58bb7e278802",
+          "result": "classes=9375 selected=698"
+        },
+        {
+          "name": "classes6.dex",
+          "sha256": "569655fdeabaa573de3928b0b97f2dc7d6c77ba387e3147f7560f869f8d5bf21",
+          "result": "classes=2045 selected=0"
+        }
+      ]
+    },
+    {
+      "package": "com.luna.music.car",
+      "versionCode": 101035,
+      "versionName": "1.1.35",
+      "installedApkPath": "/data/app/~~abJGpStIOS6LUZIlivfADQ==/com.luna.music.car-scXszqb_yvFORdtfn0O9UA==/base.apk",
+      "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.luna.music.car\\base.apk",
+      "size": 43224339,
+      "sha256": "80ace36e3963c31f6f1b3046e939de34ffece923feb6a02c2995cea30b0fe24c",
+      "signerSha256": "0456117a562ec5251548638f3acfdcde89ab352fd0446ba188294f72a9b4d72a",
+      "signatureVerificationExit": 0,
+      "pullExit": 0,
+      "dexes": [
+        {
+          "name": "classes.dex",
+          "sha256": "4f1fc13a9f253b4a8872f9f0cd5a4e6e7ed417aee56060cc0fc5871bba65c206",
+          "result": "classes=9848 selected=26"
+        },
+        {
+          "name": "classes2.dex",
+          "sha256": "ce67d5e4e06453e89b62ce13434f75beb7fa2b7c8522ac474d819b69d7ce1205",
+          "result": "classes=70 selected=0"
+        },
+        {
+          "name": "classes3.dex",
+          "sha256": "c2adec3bee5eb5f4537f32fe1c6ad4e6418c8f3cab42d548c7cc3892ed9390d2",
+          "result": "classes=10347 selected=466"
+        },
+        {
+          "name": "classes4.dex",
+          "sha256": "4318aa1532dbece81c964801f038fddca45acc51219d03b281ad5e11251fc640",
+          "result": "classes=5338 selected=5"
+        }
+      ]
+    },
+    {
+      "package": "com.fenghuolun.audio.player",
+      "versionCode": 331003,
+      "versionName": "3.2.101-car",
+      "installedApkPath": "/data/app/~~xbHoOwsyxdL_Khtf6sPOPw==/com.fenghuolun.audio.player-75TxSsvEjBUW41_iiS7Idw==/base.apk",
+      "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\base.apk",
+      "size": 31759091,
+      "sha256": "bf5c08898584da00f5b8ee5c286d21e98db3e8547afb0caf069473f2ff89629a",
+      "signerSha256": "4bfcd17697aa2325a65270e609520fa7b1976e748c7433a47cf307cbeb8d042c",
+      "signatureVerificationExit": 0,
+      "pullExit": 0,
+      "dexes": [
+        {
+          "name": "classes.dex",
+          "sha256": "5669ab8a773ae2f88abeeaa3e0bcd6f0a23b21d5436b1c4b33bb62c195902320",
+          "result": "classes=8209 selected=15"
+        },
+        {
+          "name": "classes2.dex",
+          "sha256": "aacc681422076f2b1ee6df0c958d3a594d278d734c8d7c38f7d64636e7937e89",
+          "result": "classes=5832 selected=142"
+        }
+      ]
+    },
+    {
+      "package": "of.mediaserver.hz",
+      "versionCode": 10177,
+      "versionName": "1.1.77",
+      "installedApkPath": "/system/priv-app/MediaServer/MediaServer.apk",
+      "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\of.mediaserver.hz\\base.apk",
+      "size": 6950929,
+      "sha256": "05bffe93f1abb05fa4f954d80b88cca01dbbea882aec8c60c04fbbf9e20f686c",
+      "signerSha256": "3a125d88fdefe160d3a3486530e6959dea1f02c4d7f0e824080e030cf5448139",
+      "signatureVerificationExit": 0,
+      "pullExit": 0,
+      "dexes": [
+        {
+          "name": "classes.dex",
+          "sha256": "976b067f909b4a13e3e5d8624185d9061e55ee595fca50c151c22f5cee2f5049",
+          "result": "classes=5514 selected=322"
+        }
+      ]
+    }
+  ],
+  "methodEvidence": [
+    {
+      "key": "oem-qq-request-callback",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\of.mediaserver.hz\\smali\\classes\\of\\mediaserver\\hz\\qqmusic\\QPlayControl$7.smali",
+      "sourceSha256": "d9605eda09f1ee854afaab1ae72c124e5be0338cfb16cd9676979139e3f77e52",
+      "method": ".method public onReturn(Landroid/os/Bundle;)V",
+      "sourceLine": 49,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/oem-qq-request-callback.smali",
+      "sha256": "825fc3835a32f9fe8aea8a7df8a7dabffc014f2bfb56cb111f36778df5236b2c",
+      "size": 5895
+    },
+    {
+      "key": "oem-native-lyric-forward",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\of.mediaserver.hz\\smali\\classes\\of\\mediaserver\\hz\\service\\MediaService$1.smali",
+      "sourceSha256": "9cdbda1c60034205be80dcb06854a077fae3f4d65f25bb2973703de08e389e2b",
+      "method": ".method public declared-synchronized onLyricListChanged(ILjava/util/List;)V",
+      "sourceLine": 1176,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/oem-native-lyric-forward.smali",
+      "sha256": "849b96d76c43b4048d851ff2d727064697896d711d2f0f5cedde591e050bca31",
+      "size": 6728
+    },
+    {
+      "key": "qq-api-bind",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\api-smali\\classes3\\com\\tencent\\qqmusiccar\\third\\api\\QQMusicApiService.smali",
+      "sourceSha256": "aed4706f1150beb6e552105d14b2a629709a7947340fd3f5d86e8067bfd6c166",
+      "method": ".method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;",
+      "sourceLine": 370,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/qq-api-bind.smali",
+      "sha256": "548de2584986a9e01a866b842b64ffc71e50d2764030341866bfad0c24f8326e",
+      "size": 2016
+    },
+    {
+      "key": "qq-api-permission",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\api-smali\\classes3\\com\\tencent\\qqmusiccar\\third\\api\\QQMusicApiImpl.smali",
+      "sourceSha256": "c8fbb61d31f34dc2abcfbbd049c0296997dab820656745384ec4fa19f7115445",
+      "method": ".method private final j()Z",
+      "sourceLine": 500,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/qq-api-permission-1.smali",
+      "sha256": "3ab7179219dd36ab010189369693c1b6c591317c69fc9dc50190ae11eec3b736",
+      "size": 10279
+    },
+    {
+      "key": "qq-api-permission",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\api-smali\\classes3\\com\\tencent\\qqmusiccar\\third\\api\\QQMusicApiImpl.smali",
+      "sourceSha256": "c8fbb61d31f34dc2abcfbbd049c0296997dab820656745384ec4fa19f7115445",
+      "method": ".method private final m(Ljava/lang/String;Landroid/os/Bundle;Lcom/tencent/qqmusic/third/api/contract/IQQMusicApiCallback;)Landroid/os/Bundle;",
+      "sourceLine": 1438,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/qq-api-permission-2.smali",
+      "sha256": "c8f12c05ed7d6a2d21571c06fdf7d97d336437f8be2ad0123475d40bb897f151",
+      "size": 20140
+    },
+    {
+      "key": "qq-lyric-lookup",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\api-smali\\classes3\\com\\tencent\\qqmusiccar\\third\\api\\apiImpl\\OpenApiMethodsImpl$DefaultImpls.smali",
+      "sourceSha256": "c875bad091b16793466826346cf66086b5511e10a81d886a3ed63276504899c9",
+      "method": ".method public static g(Lcom/tencent/qqmusiccar/third/api/apiImpl/OpenApiMethodsImpl;JLcom/tencent/qqmusic/third/api/contract/IQQMusicApiCallback;)V",
+      "sourceLine": 2296,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/qq-lyric-lookup-1.smali",
+      "sha256": "eaebd6c072b987326f0ea7726b3c58f3693e415634911c4f7c93baae407143ff",
+      "size": 3458
+    },
+    {
+      "key": "qq-lyric-lookup",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.tencent.qqmusiccar\\api-smali\\classes3\\com\\tencent\\qqmusiccar\\third\\api\\apiImpl\\OpenApiMethodsImpl$DefaultImpls.smali",
+      "sourceSha256": "c875bad091b16793466826346cf66086b5511e10a81d886a3ed63276504899c9",
+      "method": ".method public static h(Lcom/tencent/qqmusiccar/third/api/apiImpl/OpenApiMethodsImpl;Ljava/lang/String;Lcom/tencent/qqmusic/third/api/contract/IQQMusicApiCallback;)V",
+      "sourceLine": 2444,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/qq-lyric-lookup-2.smali",
+      "sha256": "21a06ebfa644515d6161618d9507582f90c84b40311a731140466d4d742ef477",
+      "size": 5197
+    },
+    {
+      "key": "netease-lyric-publish",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\g.smali",
+      "sourceSha256": "636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961",
+      "method": ".method private final L(Ljava/lang/Integer;Ljava/lang/String;)V",
+      "sourceLine": 1386,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-lyric-publish-1.smali",
+      "sha256": "3e8e01190440c51d7ffc9f4c3e87cce8be4ae965d1227ec42273625350eb0e37",
+      "size": 4911
+    },
+    {
+      "key": "netease-lyric-publish",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\g.smali",
+      "sourceSha256": "636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961",
+      "method": ".method public final U()V",
+      "sourceLine": 7419,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-lyric-publish-2.smali",
+      "sha256": "e6592d32a68d09785eb94d20e68c7975db6def1ceb6a640e39ec3507a5d885e8",
+      "size": 4982
+    },
+    {
+      "key": "netease-lyric-listener",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\g$e.smali",
+      "sourceSha256": "596bdfb7f3a66a36b0484aad4b590965dbe4c34c2806308ea53d1ed441688641",
+      "method": ".method public a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)V",
+      "sourceLine": 64,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-lyric-listener-1.smali",
+      "sha256": "307282e943e2c3028cf66af574d21a00534bf3f744734991df056c98e452945e",
+      "size": 6753
+    },
+    {
+      "key": "netease-lyric-listener",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\g$e.smali",
+      "sourceSha256": "596bdfb7f3a66a36b0484aad4b590965dbe4c34c2806308ea53d1ed441688641",
+      "method": ".method public b(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V",
+      "sourceLine": 420,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-lyric-listener-2.smali",
+      "sha256": "0f39be75103db259297cdda9fa540cc3286ba0e1aedac9ece1b9a2267ec5f8d0",
+      "size": 10059
+    },
+    {
+      "key": "netease-async-load",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\j.smali",
+      "sourceSha256": "c8c1c7b0b1c1b9ce7d3f00744ba0bd49a0ea841d554329b51bfa6f7d1578b4fc",
+      "method": ".method private final p(Lkotlin/jvm/functions/Function0;)V",
+      "sourceLine": 1332,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-async-load-1.smali",
+      "sha256": "27d950da25464ac115d26edad7c7c231ec66f77d7617836b79d63462218d64fa",
+      "size": 648
+    },
+    {
+      "key": "netease-async-load",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\j.smali",
+      "sourceSha256": "c8c1c7b0b1c1b9ce7d3f00744ba0bd49a0ea841d554329b51bfa6f7d1578b4fc",
+      "method": ".method public c(Ljava/lang/String;Lcom/netease/cloudmusic/player/lyric/bean/LyricInfo;)V",
+      "sourceLine": 2336,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-async-load-2.smali",
+      "sha256": "4a76014da853d7aebe80b5e0cc29d5d4b9cceacd94e1ba32c5a63b56806459d3",
+      "size": 8634
+    },
+    {
+      "key": "netease-main-queue",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\com\\netease\\cloudmusic\\common\\e.smali",
+      "sourceSha256": "0e306b5296f2b6ec9c9a7318d3600c2fab90f77c28a4382e167a738747d4ec80",
+      "method": ".method public static d(Ljava/lang/Runnable;)V",
+      "sourceLine": 126,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-main-queue.smali",
+      "sha256": "308d5c674cf36b2605af613068cbb7e8bfd690a74d456c444d29e58af280a9f1",
+      "size": 339
+    },
+    {
+      "key": "netease-queued-callback",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\vc\\j$h.smali",
+      "sourceSha256": "c1f2a68e1afa2bb4fceb6751df6f2e254b29213527ba9ff8db8ff4806703c3d9",
+      "method": ".method public final invoke()V",
+      "sourceLine": 90,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-queued-callback.smali",
+      "sha256": "c1b2c0d23027665f4b207d6694c62b092ecbd8a04fb8ac3131607248f34c722d",
+      "size": 564
+    },
+    {
+      "key": "netease-default-directive",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\com\\netease\\cloudmusic\\iot\\common\\CarCommonServer.smali",
+      "sourceSha256": "7fe3d026f8c56ff83eddfd76c49c0dc90b4c9d8f7b5b68b5d2618c11bc83f896",
+      "method": ".method public sendDirective(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/Object;",
+      "sourceLine": 233,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/netease-default-directive.smali",
+      "sha256": "5431339fa5ea89bf586ca7841d9c857049904c0312f1849056b32ec53b770be1",
+      "size": 690
+    },
+    {
+      "key": "luna-metadata",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.luna.music.car\\smali\\classes3\\com\\luna\\player\\impl\\remotecontrol\\CoreRemoteControl.smali",
+      "sourceSha256": "e6a95a3d7d0032680198b112ed85a349f41b8383b14927d1b70024ec2d964331",
+      "method": ".method public update(Lcom/luna/player/api/remotecontrol/RemoteControlContext;Landroid/support/v4/media/MediaMetadataCompat$Builder;)Landroid/support/v4/media/MediaMetadataCompat$Builder;",
+      "sourceLine": 474,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/luna-metadata.smali",
+      "sha256": "da632a4f66776b3a4f44412ffa1871c2f334942ae59f09977249400f63adb531",
+      "size": 8045
+    },
+    {
+      "key": "fenghuolun-metadata",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\smali\\classes2\\com\\fenghuolun\\audio\\player\\service\\MusicMediaService$Companion.smali",
+      "sourceSha256": "74bdf8bc392da83074dacbe86101a30538ae383e072c1938798fb20ad79ff285",
+      "method": ".method public final updateMediaSessionMetadata(Landroid/support/v4/media/session/MediaSessionCompat;Z)V",
+      "sourceLine": 2687,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/fenghuolun-metadata.smali",
+      "sha256": "ec781bf15db8e38978791c1e02d0f062a36ba80612fc5c03ad586e911daa6f39",
+      "size": 22606
+    },
+    {
+      "key": "fenghuolun-bridge",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\smali\\classes2\\com\\fenghuolun\\audio\\player\\floatwindow\\FloatBridgeService.smali",
+      "sourceSha256": "1fb9a41cfb8cb7ef756f8497ffc676714069b79c5ea88d0632ece9eaa3bc9919",
+      "method": ".method private final handleCommand(Landroid/content/Intent;)V",
+      "sourceLine": 1523,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/fenghuolun-bridge-1.smali",
+      "sha256": "309de3f88264b7d322c20b6aa1dd9af48111478150498c1d7af3949bf635900f",
+      "size": 49597
+    },
+    {
+      "key": "fenghuolun-bridge",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\smali\\classes2\\com\\fenghuolun\\audio\\player\\floatwindow\\FloatBridgeService.smali",
+      "sourceSha256": "1fb9a41cfb8cb7ef756f8497ffc676714069b79c5ea88d0632ece9eaa3bc9919",
+      "method": ".method private final registerCommandReceiver()V",
+      "sourceLine": 3756,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/fenghuolun-bridge-2.smali",
+      "sha256": "d1b02e55446d4877df684d1ea2ae187efa351ac23ff8951e0caeee503abf92a8",
+      "size": 5499
+    },
+    {
+      "key": "fenghuolun-react-lyric",
+      "sourcePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\smali\\classes2\\com\\fenghuolun\\audio\\player\\floatwindow\\FloatWindowModule.smali",
+      "sourceSha256": "33cbdb9e98237aeb6c1b99b090b65c98860e07e6dd58abf4f8a87622210f986d",
+      "method": ".method public final updateLyricFull(Ljava/lang/String;)V",
+      "sourceLine": 13880,
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/fenghuolun-react-lyric.smali",
+      "sha256": "1f8583e5c2ed0fc4eb833ddf3cd1323d0a45b76aefde3316cccf34364900a3d3",
+      "size": 1086
+    }
+  ],
+  "tools": [
+    {
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/InspectMediaDex.java",
+      "sha256": "8d2b17ee3fe6b993785261885e9c4907506de6628192b619cceee3ee0b94f581"
+    },
+    {
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/inspect_apks.py",
+      "sha256": "e466649958ae596ef919954ab94c654413512f08e3395a96528b3a6a7efe1e86"
+    },
+    {
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/read_methods.py",
+      "sha256": "e4b8fe604c7169e521ca9c0292ecb462dc40374a96ff01c3b9098e973384ea99"
+    },
+    {
+      "archive": "specs/enhancement-roadmap/sources/lyrics-device-20261107/archive_evidence.py",
+      "sha256": "bcc250ea2a158a7ec9cd112fa7ccb65ed2ad09beff0f9513fcda62bd1c07a462"
+    }
+  ],
+  "limitations": [
+    "关键词选择反汇编不是所有代码/动态加载/native审计",
+    "QQ含SwordProxy动态替换入口，离线DEX不是当前运行分支证明",
+    "没有实际调用歌词API或注册监听",
+    "未取得各播放器的运行歌词样本",
+    "没有单元测试、设备注入或压力测试"
+  ],
+  "toolFailures": [
+    {
+      "step": "baksmali CLI",
+      "reason": "官方2.12.1内嵌Main无静态main入口",
+      "resolution": "改用工程已有公开dexlib2/baksmali API，只读编译检查器"
+    },
+    {
+      "step": "检查器首次编译",
+      "reason": "ClassDef未提供getMethods且Iterable没有泛型",
+      "resolution": "javap确认真实API后分别遍历direct/virtual方法并显式转换，编译exit0"
+    },
+    {
+      "step": "QQ及后续APK检查进程",
+      "reason": "续接时原handle缺失且系统无该Java/Python进程；仅前四DEX有完整终态",
+      "resolution": "复用完整DEX终态，从QQ第五DEX续做，五包16DEX均有inspection.json"
+    },
+    {
+      "step": "远端SHA复核",
+      "reason": "设备不在ADB列表、重连10060",
+      "resolution": "记为未验证；已拉取APK验签全部exit0，未声称远端SHA一致"
+    }
+  ]
+}

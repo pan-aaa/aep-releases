@@ -1,0 +1,16 @@
+{
+  "report": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\qq-native-adapter\\verify-0dl81emt\\report.json",
+  "sha256": "42262d5018c0ef74f452a09a125485b59238052924f465563933490b329c5ed8",
+  "files": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\qq-native-adapter\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter.java",
+      "destination": "java/com/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter.java",
+      "sha256": "e201628fd28838f0238e90ced2b7e52f43087d9f8f3636620b00e0db777a4e29"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\qq-native-adapter\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire.java",
+      "destination": "java/com/hozonauto/netahome/dockcard/media/QqLyricWire.java",
+      "sha256": "00c30c59bc23f2f961167ac715a60c70011fac118c8fdf99002e54a8018f4e33"
+    }
+  ]
+}

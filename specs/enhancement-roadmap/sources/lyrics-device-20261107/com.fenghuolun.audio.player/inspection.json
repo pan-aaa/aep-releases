@@ -1,0 +1,17 @@
+{
+  "package": "com.fenghuolun.audio.player",
+  "apkSha256": "bf5c08898584da00f5b8ee5c286d21e98db3e8547afb0caf069473f2ff89629a",
+  "apkSize": 31759091,
+  "dexes": [
+    {
+      "name": "classes.dex",
+      "sha256": "5669ab8a773ae2f88abeeaa3e0bcd6f0a23b21d5436b1c4b33bb62c195902320",
+      "result": "classes=8209 selected=15"
+    },
+    {
+      "name": "classes2.dex",
+      "sha256": "aacc681422076f2b1ee6df0c958d3a594d278d734c8d7c38f7d64636e7937e89",
+      "result": "classes=5832 selected=142"
+    }
+  ]
+}

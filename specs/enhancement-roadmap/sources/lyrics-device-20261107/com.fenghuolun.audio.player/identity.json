@@ -1,0 +1,24 @@
+{
+  "package": "com.fenghuolun.audio.player",
+  "versionCode": 331003,
+  "versionName": "3.2.101-car",
+  "installedApkPath": "/data/app/~~xbHoOwsyxdL_Khtf6sPOPw==/com.fenghuolun.audio.player-75TxSsvEjBUW41_iiS7Idw==/base.apk",
+  "localApkPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.fenghuolun.audio.player\\base.apk",
+  "size": 31759091,
+  "sha256": "bf5c08898584da00f5b8ee5c286d21e98db3e8547afb0caf069473f2ff89629a",
+  "signerSha256": "4bfcd17697aa2325a65270e609520fa7b1976e748c7433a47cf307cbeb8d042c",
+  "signatureVerificationExit": 0,
+  "pullExit": 0,
+  "dexes": [
+    {
+      "name": "classes.dex",
+      "sha256": "5669ab8a773ae2f88abeeaa3e0bcd6f0a23b21d5436b1c4b33bb62c195902320",
+      "result": "classes=8209 selected=15"
+    },
+    {
+      "name": "classes2.dex",
+      "sha256": "aacc681422076f2b1ee6df0c958d3a594d278d734c8d7c38f7d64636e7937e89",
+      "result": "classes=5832 selected=142"
+    }
+  ]
+}

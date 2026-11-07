@@ -1,0 +1,108 @@
+{
+  "status": "local-candidate-only",
+  "package": "com.netease.cloudmusic.iot",
+  "versionName": "6.2.81",
+  "versionCode": 6002081,
+  "apkSha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121",
+  "signerSha256": "54254d2be09daef48dedc2b4a4f497d153e14ed9d70814fc9c360ee9240827f7",
+  "methodsChanged": 6,
+  "hosts": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\observer-smali\\classes2\\wi\\j0.smali",
+      "sourceSha256": "94ccddaed6e6e1651af5c812a4e21431521bdc00bd231edb16bb4c0b1311bb4e",
+      "candidateSha256": "e669bc2510389dc9a07e291c119746d273b856ae82e101af00aafea1a9a02d05",
+      "methods": [
+        {
+          "signature": "h0(Lcom/netease/cloudmusic/player/IAudioInfo;Lcom/netease/cloudmusic/player/IAudioInfo;ZI)V",
+          "before": "methods/0/before.smali",
+          "after": "methods/0/after.smali",
+          "beforeSha256": "2da63b036da1a5a1609d043547dd865fa4d23fcb5f8cc52c00683d27d526a1d5",
+          "afterSha256": "0fbed60ae6a0c3c681b5b6bb9ebe8ad23ae505ae4d57627b1da291f8e1f06d71"
+        },
+        {
+          "signature": "j(Z)V",
+          "before": "methods/1/before.smali",
+          "after": "methods/1/after.smali",
+          "beforeSha256": "0195f9f5b23f9c1b29ef88879e6caec2e5a110ebd06c6a6d577974f6cad522bb",
+          "afterSha256": "707633e83784a46733d4b33eedb4ea72e42774785e4fdf3f612be44d633a715f"
+        },
+        {
+          "signature": "reset()V",
+          "before": "methods/2/before.smali",
+          "after": "methods/2/after.smali",
+          "beforeSha256": "a28ae18746d2b4ae8f8f9a44943da2605f4b6fec792ffb892f3824578157ab06",
+          "afterSha256": "b55b55355f9bed2c349f0f15dc23674985303b8042a53097f15624c795f2e4b5"
+        }
+      ],
+      "dex": "classes2.dex"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\smali\\classes2\\vc\\j.smali",
+      "sourceSha256": "c8c1c7b0b1c1b9ce7d3f00744ba0bd49a0ea841d554329b51bfa6f7d1578b4fc",
+      "candidateSha256": "176b61f728a34bb543c39ff931894ec03f489efb9035e3d3ecb3555afa707c82",
+      "methods": [
+        {
+          "signature": "t(Ljava/lang/String;)V",
+          "before": "methods/3/before.smali",
+          "after": "methods/3/after.smali",
+          "beforeSha256": "ad2cbc399340c885cea953bf66dcc9e83f5fa3fa395b326d61bc2ccecd18b70c",
+          "afterSha256": "3e9ba5bae533abc9c7d113188aded4ac35485d97bf4e52e9ed3fd8ef5179e000"
+        }
+      ],
+      "dex": "classes2.dex"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\ui\\a$a.smali",
+      "sourceSha256": "113d1b601595470dc6228dd3a6ca7b265974e930df4f37103422df98b43e89f7",
+      "candidateSha256": "f20de2c8990680f1271970b28d2ba1dc56acaafee3efdb480027fe11286e2a63",
+      "methods": [
+        {
+          "signature": "c(Ljava/lang/String;)V",
+          "before": "methods/4/before.smali",
+          "after": "methods/4/after.smali",
+          "beforeSha256": "8252bbe638a92e1737467dc7eaea2e30fc1125528ed29c7b6d246efbc8a549fc",
+          "afterSha256": "1df35aed7c95e35c4bdd83d0101762f75132f22e74a3d862098684bd5e89fc59"
+        },
+        {
+          "signature": "a()V",
+          "before": "methods/5/before.smali",
+          "after": "methods/5/after.smali",
+          "beforeSha256": "44c81d8d50a4d42f261e08dbbc988b06e85c707e198c95e580349d97709076d5",
+          "afterSha256": "acdc9d41ec007cf77061e592dfb7bdf40c38af66ea111c18ac31472485a68e11"
+        }
+      ],
+      "dex": "classes2.dex"
+    }
+  ],
+  "compileOnlyStubs": [
+    {
+      "stub": "stubs/ui/c.java",
+      "host": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\ui\\c.smali",
+      "hostSha256": "14d58827f44224ddd51e763bc4365dfc3c6f74db15ba314a3aa2ae2d1614732d"
+    },
+    {
+      "stub": "stubs/com/netease/cloudmusic/player/IAudioInfo.java",
+      "host": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\native-player-smali\\classes2\\com\\netease\\cloudmusic\\player\\IAudioInfo.smali",
+      "hostSha256": "68218a519caa136f919a29156d16fd5344ff97d213a2371b0252fcefdd5d9de1"
+    },
+    {
+      "stub": "stubs/com/netease/cloudmusic/player/lyric/bean/LyricInfo.java",
+      "host": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\bridge-abi-smali\\classes2\\com\\netease\\cloudmusic\\player\\lyric\\bean\\LyricInfo.smali",
+      "hostSha256": "2062e509182c53aa1bd27ca121616fd538802b2ad6b202fd21d8417f45f37677"
+    },
+    {
+      "stub": "stubs/vc/g.java",
+      "host": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\vc\\g.smali",
+      "hostSha256": "636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961"
+    },
+    {
+      "stub": "stubs/android/support/v4/media/session/MediaSessionCompat.java",
+      "host": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\bridge-abi-smali\\classes1\\android\\support\\v4\\media\\session\\MediaSessionCompat.smali",
+      "hostSha256": "ec7c7198359d8bb6716629d2a2fdf5847607063f33c97420f3f47ecadcc46508"
+    }
+  ],
+  "installed": false,
+  "playerApkBuilt": false,
+  "positionStateImplemented": false,
+  "productionIntegrated": false
+}
