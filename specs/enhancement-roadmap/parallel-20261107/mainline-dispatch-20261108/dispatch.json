@@ -1,0 +1,74 @@
+{
+  "at": "2026-11-08T21:44:13.150749+08:00",
+  "coordinatorThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "authority": "用户：那后边由你按照计划目标调度吧，安排其他会话干活",
+  "maxActiveWorkers": 3,
+  "allowNewThreads": false,
+  "allowSubagents": false,
+  "productionOwner": "mainline",
+  "productionBaseline": "V2.0.11 / 064e4f3",
+  "workers": [
+    {
+      "threadId": "01a1b3d0-c0ca-78b0-9173-cc1e631579d6",
+      "title": "歌词模块并行开发",
+      "task": "网易严格源端同实例状态/位置与桌面合同候选，已交付接收侧Sampler待审",
+      "directory": "lyrics/netease-strict-clock-20261108",
+      "observed": "completed; verification-03 passed; source reader/transport still missing"
+    },
+    {
+      "threadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
+      "title": "原经验歌词试用包",
+      "task": "优先车2网易选项缺失只读取证；QQ严格端点检查点保留排队",
+      "directory": "verification/car2-netease-source-20261108",
+      "observed": "active, CHECKPOINT exists; full car2 address supplied"
+    },
+    {
+      "threadId": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
+      "title": "几何与 LCC 显示链核验",
+      "task": "七目标绑定已接收；继续action分派、字段键/搬运和间接目标，只读原OEM二进制",
+      "directory": "geometry-lcc/unity-receiver-contract-20261108",
+      "observed": "prior turn completed; 102 mainline receipt checks passed; follow-up sent"
+    }
+  ],
+  "queue": [
+    {
+      "task": "补齐独立制品存储与后续更新下载方案调研",
+      "state": "queued_next_available_worker",
+      "authority": "原调度未完成事项，主线已接管后续计划调度；用户本次提醒核查",
+      "scope": "原调度只有对象存储/GitHub Releases方向性建议，未见独立调研会话或落地；复核单包容量、国内车机下载、私有访问、版本索引、签名/摘要、费用与回滚。只形成一手资料报告及可实施方案，不创建云资源/账号、不上传或发布。",
+      "execution": "现有三条工作线结束后复用可靠现有会话，不新增聊天或挤占当前并发"
+    },
+    {
+      "threadId": "01a1b3d0-da86-7840-a753-934f8b12edea",
+      "title": "采集包独立验收",
+      "task": "已派发：Unity证据接收及网易Sampler独立规范/规格审查，占释放的第三工作名额"
+    },
+    {
+      "threadId": "01a1b3d0-c86f-7142-a37a-e6c906a382ff",
+      "title": "广播与原厂开关核验",
+      "task": "广播生命周期/换边消费者可静态落实切片，等名额"
+    },
+    {
+      "threadId": "01a1bae4-15a6-7811-8a67-d5bc7e401f45",
+      "title": "车模智驾蓝绿灯可行性",
+      "task": "依赖Unity消费者新证据后继续，不重复首轮研究"
+    }
+  ],
+  "builder": {
+    "threadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
+    "status": "V211 completed; current priority car2 read-only diagnosis; no build assigned"
+  },
+  "deviceOperationsAuthorizedByThisDispatch": true,
+  "note": "候选交付后由主线逐方法复核集成；不以消息送达或compile代替实际实现/运行。",
+  "updatedAt": "2026-11-08T21:53:21.132992+08:00",
+  "supersededWorker": {
+    "threadId": "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
+    "reason": "two terminal replies repeated historical summary with no task commands; reassigned, no third retry"
+  },
+  "deviceReadScope": {
+    "serial": "10.66.10.10:35555",
+    "authority": "用户报告车2缺网易选项并要求直接拉取已有诊断，已补齐端口",
+    "allowed": "connect, target existing logs/pull, package/version/user/install public information, relevant settings read only",
+    "excluded": "car1, installs/imports, restart, playback, source switching, broadcasts, enabling collection, settings writes"
+  }
+}

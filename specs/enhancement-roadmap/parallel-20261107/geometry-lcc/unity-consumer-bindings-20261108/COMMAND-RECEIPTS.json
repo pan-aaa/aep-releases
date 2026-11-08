@@ -1,0 +1,25 @@
+{
+  "scope": "Actual local command outcomes, including parser failures. Tool chunk IDs are receipt anchors, not timestamps. Python uses E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B. No unit tests or full build.",
+  "commands": [
+    {"chunk":"2519dc","command":"read current spec/map/V211","exitCode":0},
+    {"chunk":"0c4b22","command":"read exact V211/map; list prior research","exitCode":0},
+    {"chunk":"c88eab","command":"bounded local tool and file inventory","exitCode":0},
+    {"chunk":"82a76f","command":"read prior metadata parser/report","exitCode":0},
+    {"chunk":"a4a526","command":"read prior resource bindings/format evidence","exitCode":0},
+    {"chunk":"2150cb","command":"Python module availability and bounded rg tool search","exitCode":1,"meaning":"rg no matching tool files; absent optional native parsers, not product failure"},
+    {"chunk":"e5276b","command":"python -X utf8 -B probe.py","exitCode":0},
+    {"chunk":"4dc8fc","command":"python -X utf8 -B probe_modules.py","exitCode":0},
+    {"chunk":"fa0936","command":"python -X utf8 -B probe_registration.py","exitCode":0},
+    {"chunk":"b57bff","command":"installed objdump -i","exitCode":0,"meaning":"installed target formats x86 only; not an AArch64 disassembler"},
+    {"chunk":"40c681","command":"python -X utf8 -B export_bindings.py (initial)","exitCode":1,"meaning":"byval registration check excluded primitive kind codes; no output success claimed"},
+    {"chunk":"66ef62","command":"inspect all 6295 native byval records and exact primitive exceptions","exitCode":0},
+    {"chunk":"e18db7","command":"python -X utf8 -B export_bindings.py (primitive rule corrected)","exitCode":0},
+    {"chunk":"904ac9","command":"python -X utf8 -B analyze_bindings.py","exitCode":0},
+    {"chunk":"11f0b0","command":"python -X utf8 -B analyze_bindings.py (receiver extension)","exitCode":1,"meaning":"null generic module entry reached int(None); retained null RVA and explicitly skipped body in corrected parser"},
+    {"chunk":"324f78","command":"python -X utf8 -B analyze_bindings.py (null handling corrected)","exitCode":0},
+    {"chunk":"001f53","command":"read direct call/DTO/receiver summaries","exitCode":0},
+    {"chunk":"7a297c","command":"read value-type/signature/reset instruction evidence","exitCode":0},
+    {"chunk":"382678","command":"python -X utf8 -B analyze_bindings.py (final export)","exitCode":0,"meaning":"7 methods,26 types,6295 byval types,9 host snapshots;14 immediate BL/B edges bound"},
+    {"chunk":"5d2b1c","command":"python -X utf8 -B verify_and_seal.py","exitCode":0,"meaning":"77 structure/source/byte/artifact checks passed;56 output files indexed;2026-11-08T22:02:46+08:00"}
+  ]
+}

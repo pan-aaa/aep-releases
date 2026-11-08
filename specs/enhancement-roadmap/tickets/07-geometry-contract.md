@@ -18,6 +18,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 2026-11-07 调查终态与历史
 
+2026-11-08新增：七个Unity目标方法已绑定metadata token与真实ELF入口，主线102项完整性/输入/原始字节检查通过，见[接收记录](../research/16-unity-method-binding-receipt.md)。坐标、缺口与失效合同仍不足，继续接收action与字段搬运定点调查；不修改算法，工单保持open。
+
 最新状态：恢复后的完整调查与摘要已交付，[正式集成](../research/11-geometry-lcc-integration.md)保留冻结包及live漂移。四类历史实现缺陷和G05触发条件静态确认，未执行产品/设备；G05诊断长度保护已独立审阅、应用并在V2.0.6最终包闭环，见[交付证据](../evidence/g05-v206-release.json)。坐标/分段/失效合同仍不足，工单open。
 
 ### 12:35中断时的历史记录

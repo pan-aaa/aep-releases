@@ -19,6 +19,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 2026-11-07 调查终态与历史
 
+2026-11-08新增：SP_Pilot/SP_NNP与ADAS.PILOT已按程序集、token和ELF地址区分，ResetPilotLane到RemoveColor的直接调用有原始字节证据，见[主线接收](../research/16-unity-method-binding-receipt.md)。虚调用目标、材质恢复及颜色仲裁未证，不能据此宣布共存实现；继续定点追踪接收合同，工单保持open。
+
 最新状态：恢复后完整LCC调查与共存矩阵已交付，[正式集成](../research/11-geometry-lcc-integration.md)采纳原NNP过滤/0或2替代与依赖Unity订阅的PILOT链。蓝线/光圈/色带的消费优先级和画面仍未知，结论契约不足，工单open；没有共存或native修复。
 
 V2.0.6采集包与G05最小防护已通过完整构建及独立最终核验，见[最新包说明](../../../HozonMultiWindow-app-enhance/docs/collection-v206-package.md)；这不覆盖本工单尚缺的实际状态/Unity消费/画面。

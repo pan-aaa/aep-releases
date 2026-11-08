@@ -1,0 +1,405 @@
+{
+  "metadataVersion": 27,
+  "typeCount": 6295,
+  "methodCount": 36813,
+  "fieldCount": 28621,
+  "parameterCount": 41275,
+  "imageCount": 54,
+  "assemblyCount": 54,
+  "allMetadataDeclarationsOwnedExactlyOnce": true,
+  "metadataRegistration": {
+    "va": "0x28bd110",
+    "typesCount": 29768,
+    "typesPointer": "0x27d8e38",
+    "fieldOffsets": "0x2a29a40",
+    "sizes": "0x2a0f6d8"
+  },
+  "allByvalNativeTypesMatchMetadata": 6295,
+  "modules": [
+    {
+      "image": {
+        "index": 40,
+        "name": "EnvironmentSim.dll",
+        "assemblyIndex": 40,
+        "typeStart": 4612,
+        "typeCount": 132
+      },
+      "moduleVa": "0x28ba750",
+      "nameVa": "0x20fad9c",
+      "methodCount": 587,
+      "pointerTableVa": "0x2a46998",
+      "executableOrNullPointers": 587,
+      "nullPointers": 144
+    },
+    {
+      "image": {
+        "index": 45,
+        "name": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "typeStart": 4802,
+        "typeCount": 151
+      },
+      "moduleVa": "0x28b98f0",
+      "nameVa": "0x20fad97",
+      "methodCount": 750,
+      "pointerTableVa": "0x2a42bd8",
+      "executableOrNullPointers": 750,
+      "nullPointers": 25
+    },
+    {
+      "image": {
+        "index": 36,
+        "name": "MultiWindow.dll",
+        "assemblyIndex": 36,
+        "typeStart": 4265,
+        "typeCount": 57
+      },
+      "moduleVa": "0x28bba90",
+      "nameVa": "0x2102d21",
+      "methodCount": 190,
+      "pointerTableVa": "0x2a4a488",
+      "executableOrNullPointers": 190,
+      "nullPointers": 27
+    },
+    {
+      "image": {
+        "index": 43,
+        "name": "UnityAndroid.dll",
+        "assemblyIndex": 43,
+        "typeStart": 4784,
+        "typeCount": 5
+      },
+      "moduleVa": "0x28bcc88",
+      "nameVa": "0x216d060",
+      "methodCount": 25,
+      "pointerTableVa": "0x2a4dff8",
+      "executableOrNullPointers": 25,
+      "nullPointers": 14
+    },
+    {
+      "image": {
+        "index": 46,
+        "name": "EnvironmentSim.Test.dll",
+        "assemblyIndex": 46,
+        "typeStart": 4953,
+        "typeCount": 30
+      },
+      "moduleVa": "0x28bc068",
+      "nameVa": "0x210538f",
+      "methodCount": 131,
+      "pointerTableVa": "0x2a4bc80",
+      "executableOrNullPointers": 131,
+      "nullPointers": 1
+    },
+    {
+      "image": {
+        "index": 53,
+        "name": "Assembly-CSharp.dll",
+        "assemblyIndex": 53,
+        "typeStart": 5819,
+        "typeCount": 476
+      },
+      "moduleVa": "0x28afc20",
+      "nameVa": "0x20d5106",
+      "methodCount": 2555,
+      "pointerTableVa": "0x2a0a348",
+      "executableOrNullPointers": 2555,
+      "nullPointers": 77
+    }
+  ],
+  "elf": {
+    "class": 64,
+    "endian": "little",
+    "machine": 183,
+    "type": "ET_DYN",
+    "sections": [
+      {
+        "name": "",
+        "type": 0,
+        "flags": 0,
+        "va": 0,
+        "offset": 0,
+        "size": 0,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".note.gnu.build-id",
+        "type": 7,
+        "flags": 2,
+        "va": 512,
+        "offset": 512,
+        "size": 36,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".hash",
+        "type": 5,
+        "flags": 2,
+        "va": 552,
+        "offset": 552,
+        "size": 18048,
+        "link": 3,
+        "entsize": 4
+      },
+      {
+        "name": ".dynsym",
+        "type": 11,
+        "flags": 2,
+        "va": 18600,
+        "offset": 18600,
+        "size": 58968,
+        "link": 4,
+        "entsize": 24
+      },
+      {
+        "name": ".dynstr",
+        "type": 3,
+        "flags": 2,
+        "va": 77568,
+        "offset": 77568,
+        "size": 105386,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".gnu.version",
+        "type": 1879048191,
+        "flags": 2,
+        "va": 182954,
+        "offset": 182954,
+        "size": 4914,
+        "link": 3,
+        "entsize": 2
+      },
+      {
+        "name": ".gnu.version_r",
+        "type": 1879048190,
+        "flags": 2,
+        "va": 187872,
+        "offset": 187872,
+        "size": 96,
+        "link": 4,
+        "entsize": 0
+      },
+      {
+        "name": ".rela.dyn",
+        "type": 4,
+        "flags": 2,
+        "va": 187968,
+        "offset": 187968,
+        "size": 6996192,
+        "link": 3,
+        "entsize": 24
+      },
+      {
+        "name": ".rela.plt",
+        "type": 4,
+        "flags": 66,
+        "va": 7184160,
+        "offset": 7184160,
+        "size": 12264,
+        "link": 3,
+        "entsize": 24
+      },
+      {
+        "name": ".plt",
+        "type": 1,
+        "flags": 6,
+        "va": 7196432,
+        "offset": 7196432,
+        "size": 8208,
+        "link": 0,
+        "entsize": 16
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": 6,
+        "va": 7204640,
+        "offset": 7204640,
+        "size": 3180816,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": "il2cpp",
+        "type": 1,
+        "flags": 6,
+        "va": 10385456,
+        "offset": 10385456,
+        "size": 21596344,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": 2,
+        "va": 31981808,
+        "offset": 31981808,
+        "size": 3104781,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".eh_frame_hdr",
+        "type": 1,
+        "flags": 2,
+        "va": 35086592,
+        "offset": 35086592,
+        "size": 1088332,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".eh_frame",
+        "type": 1,
+        "flags": 2,
+        "va": 36174928,
+        "offset": 36174928,
+        "size": 4381080,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".gcc_except_table",
+        "type": 1,
+        "flags": 2,
+        "va": 40556008,
+        "offset": 40556008,
+        "size": 451284,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".note.android.ident",
+        "type": 7,
+        "flags": 2,
+        "va": 41007292,
+        "offset": 41007292,
+        "size": 152,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".init_array",
+        "type": 14,
+        "flags": 3,
+        "va": 41075912,
+        "offset": 41010376,
+        "size": 72,
+        "link": 0,
+        "entsize": 8
+      },
+      {
+        "name": ".fini_array",
+        "type": 15,
+        "flags": 3,
+        "va": 41075984,
+        "offset": 41010448,
+        "size": 16,
+        "link": 0,
+        "entsize": 8
+      },
+      {
+        "name": ".data.rel.ro",
+        "type": 1,
+        "flags": 3,
+        "va": 41076000,
+        "offset": 41010464,
+        "size": 1667064,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".dynamic",
+        "type": 6,
+        "flags": 3,
+        "va": 42743064,
+        "offset": 42677528,
+        "size": 480,
+        "link": 4,
+        "entsize": 16
+      },
+      {
+        "name": ".got",
+        "type": 1,
+        "flags": 3,
+        "va": 42743544,
+        "offset": 42678008,
+        "size": 207088,
+        "link": 0,
+        "entsize": 8
+      },
+      {
+        "name": ".got.plt",
+        "type": 1,
+        "flags": 3,
+        "va": 42950632,
+        "offset": 42885096,
+        "size": 4112,
+        "link": 0,
+        "entsize": 8
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": 3,
+        "va": 42954744,
+        "offset": 42889208,
+        "size": 1406968,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".bss",
+        "type": 8,
+        "flags": 3,
+        "va": 44361712,
+        "offset": 44296176,
+        "size": 2230952,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".comment",
+        "type": 1,
+        "flags": 48,
+        "va": 0,
+        "offset": 44296176,
+        "size": 302,
+        "link": 0,
+        "entsize": 1
+      },
+      {
+        "name": ".gnu_debuglink",
+        "type": 1,
+        "flags": 0,
+        "va": 0,
+        "offset": 44296478,
+        "size": 24,
+        "link": 0,
+        "entsize": 0
+      },
+      {
+        "name": ".shstrtab",
+        "type": 3,
+        "flags": 0,
+        "va": 0,
+        "offset": 44296502,
+        "size": 278,
+        "link": 0,
+        "entsize": 0
+      }
+    ],
+    "relocationKinds": {
+      "1027": 289805,
+      "257": 1550,
+      "1025": 153,
+      "1026": 511
+    },
+    "rvaDefinition": "ELF virtual address at preferred image base0, not runtime address; file offsets separately derived through PT_LOAD"
+  }
+}

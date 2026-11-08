@@ -474,3 +474,10 @@
 - 接收脚本初版照搬旧收据字段matchesBuildRecord与外部父类必须空的假设，分别按真实路径/大小/摘要集合精确相等及固定SDK逐项解析纠正；不改产品或发行门禁。最终报告70项继承成员全部解析到Android公开实例声明，逐项结果与SDK摘要留档；不声称最终报告原本0未解析。此前组合106类0未解析仍为独立事实。
 - 成品说明docs/diagnostics-v211-package.md；VIN及稳定身份保持，未装车/启用采集/播放/注入/单元测试/推送/发布。13仍open，诊断出包不等于盲区修复或全地图完成。
 - 调度最新回合仍failed，idle状态不能证明恢复；已完整备份原rollout，源不改。工具缺少单会话compact入口，Computer Use初始化重置仍失败；当前codex.exe生成协议有thread/compact/start，但本地proxy默认控制socket不可达、目录不存在。未另起服务或修改SQLite/rollout/provider，未新建聊天。详见docs/coordinator-recovery-status.md。
+
+## 2026-11-08 Unity七目标入口接收与后续派发
+
+- 主线接收unity-consumer-bindings-20261108：102项封存输出摘要、当前输入、metadata token、真实ELF重定位/可执行地址、七段原始方法字节和九宿主快照检查通过。接收脚本与收据见specs/enhancement-roadmap/evidence/receive-unity-bindings-20261108.py及unity-bindings-20261108-receipt.json。原交付不改；接收时地图摘要匹配，随后仅更新地图进度，因此未来复跑会正确报告地图输入漂移。
+- 七入口解决名称到方法体地址的定位，未独立证明全部解码语义；action分派、字段键、ADASSignal搬运、虚调用、坐标阈值、材质仲裁与画面仍缺证。07/12保持open，原几何会话已获新目录定点接续任务；无生产/原厂SO/发行输入变更，不为报告重出包。
+- 车2只读复查2026-11-08 22:03:39 CST，当前user0，System.netease_cloudmusic_installed仍null。现有F10摘要没有安装标记写入记录，未确定历史writer或语音同因；用户已获ADB shell写1及回读命令，本线没有执行设置写入。车2唯一执行会话继续有界取证，不操作车1。
+- Git首次暂存自动转换换行，56项封存文件索引核对发现25项摘要不同。已为该交付目录增加.gitattributes -text并精确renormalize，第二次从Git索引原始字节重算56项全部匹配；封存文件本身没有修改。独立验收会话已获规范/规格双轴审查任务，包含本接收及网易Sampler候选，未启动新会话/代理。

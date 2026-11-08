@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-08T22:01:14.101508+08:00",
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\assets\\bin\\Data\\Managed\\Metadata\\global-metadata.dat",
+      "bytes": 4486884,
+      "sha256": "70ad57c18909ae35e66314e1ca3ed80a1404c227d7d2f228151f5bacd8bfb1b6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\lib\\arm64-v8a\\libil2cpp.so",
+      "bytes": 44298576,
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\diagnostics-v211-package.md",
+      "bytes": 2588,
+      "sha256": "5f458ec8224e74f3f325b079e4754178531facebbe6a0fb49fa2590707f9867b",
+      "snapshot": "inputs/v211-package.md"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+      "snapshot": "inputs/spec.md"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\map.md",
+      "bytes": 20699,
+      "sha256": "5b719b0b10411bec5cc15393c8753acc47c1a0a12df16d308ba39b8320a84630",
+      "snapshot": "inputs/map.md"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata_survey.py",
+      "bytes": 3266,
+      "sha256": "3f58d0d2df78d6e948400b42548a3bf6a2884f6f5d0d8393f78e51874d89ce8a",
+      "snapshot": "inputs/prior/metadata_survey.py"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata-types.json",
+      "bytes": 68653,
+      "sha256": "8de3b8314af7c0f0ad09d4b1483942c9efa4530b4d2f107660a9cbb4f8a37d6a",
+      "snapshot": "inputs/prior/metadata-types.json"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\RESULT.md",
+      "bytes": 15588,
+      "sha256": "a1f36fc32be004464a3bd6b401b0fe3a990b27e003efbe7fdef679dae62f78e5",
+      "snapshot": "inputs/prior/RESULT.md"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\LAMP-BINDINGS.json",
+      "bytes": 290213,
+      "sha256": "ea8c4d44a1006df162dbfdfbaa6fbccdddd0314c9e155e6f8cb0f20eb1b36b35",
+      "snapshot": "inputs/prior/LAMP-BINDINGS.json"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\asset-objects.json",
+      "bytes": 3673314,
+      "sha256": "59ced0daf603661f3a0c7b747be249360fd7496109f0e4d6555600a0db940888",
+      "snapshot": "inputs/prior/asset-objects.json"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\APK-SELECTED-ASSET-BINDING.json",
+      "bytes": 4123,
+      "sha256": "ca7e48aee26e90635def3798bc3d56cf34a533f14c25ba7fe5ea2222cefb1125",
+      "snapshot": "inputs/prior/APK-SELECTED-ASSET-BINDING.json"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\consumer-short-20261108\\MISSING-MATERIALS.json",
+      "bytes": 11135,
+      "sha256": "b2e989dcccf34be53ee618b052914f7e4dacc297ab7ed22cbd20f95db4714ff1",
+      "snapshot": "inputs/prior/MISSING-MATERIALS.json"
+    }
+  ],
+  "baseline": "Current V2.0.11 received per064e4f3 and current package documentation; no installed-device claim",
+  "notModified": true
+}

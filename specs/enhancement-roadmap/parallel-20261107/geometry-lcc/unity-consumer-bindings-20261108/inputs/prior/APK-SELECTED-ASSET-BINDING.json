@@ -1,0 +1,92 @@
+[
+  {
+    "apkLabel": "OEM",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "apkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "entry": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "sha256": "70ad57c18909ae35e66314e1ca3ed80a1404c227d7d2f228151f5bacd8bfb1b6",
+    "bytes": 4486884,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "OEM",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "apkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "entry": "assets/ownvehicle_ep32_chundian",
+    "sha256": "dd163c4cf71f474b5cdd7cf357abcc60b66905d035d49186f09644c0f4562048",
+    "bytes": 1281522,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "OEM",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "apkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "entry": "assets/ownvehicle_ep32_zengcheng",
+    "sha256": "9c4091438d64780b88d23b05c505d4b182444f86baab6abe429e8488454f6d69",
+    "bytes": 1353571,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "OEM",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "apkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "entry": "assets/ownvehicle_ep32_chundian.manifest",
+    "sha256": "8993c7502627b530e96e0e82a51be6a6baf2ff239aa7728118eebae59d5c5b18",
+    "bytes": 3810,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "OEM",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "apkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "entry": "assets/ownvehicle_ep32_zengcheng.manifest",
+    "sha256": "54022b78696317c8077c20ce1e9bb109565605596f8a4d10c481537527c8b7a4",
+    "bytes": 3811,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "V210",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "entry": "assets/bin/Data/Managed/Metadata/global-metadata.dat",
+    "sha256": "70ad57c18909ae35e66314e1ca3ed80a1404c227d7d2f228151f5bacd8bfb1b6",
+    "bytes": 4486884,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "V210",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "entry": "assets/ownvehicle_ep32_chundian",
+    "sha256": "dd163c4cf71f474b5cdd7cf357abcc60b66905d035d49186f09644c0f4562048",
+    "bytes": 1281522,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "V210",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "entry": "assets/ownvehicle_ep32_zengcheng",
+    "sha256": "9c4091438d64780b88d23b05c505d4b182444f86baab6abe429e8488454f6d69",
+    "bytes": 1353571,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "V210",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "entry": "assets/ownvehicle_ep32_chundian.manifest",
+    "sha256": "8993c7502627b530e96e0e82a51be6a6baf2ff239aa7728118eebae59d5c5b18",
+    "bytes": 3810,
+    "matchesCurrentTarget": true
+  },
+  {
+    "apkLabel": "V210",
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "entry": "assets/ownvehicle_ep32_zengcheng.manifest",
+    "sha256": "54022b78696317c8077c20ce1e9bb109565605596f8a4d10c481537527c8b7a4",
+    "bytes": 3811,
+    "matchesCurrentTarget": true
+  }
+]

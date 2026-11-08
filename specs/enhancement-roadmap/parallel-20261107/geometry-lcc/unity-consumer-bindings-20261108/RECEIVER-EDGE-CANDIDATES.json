@@ -1,0 +1,2127 @@
+{
+  "methods": [
+    {
+      "method": {
+        "methodIndex": 29305,
+        "metadataOffset": 1948616,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4832,
+        "declaringType": "Hozon.SR.SRMultiWindowAdapter",
+        "name": "OnReceiveObjData",
+        "token": "0x6000066",
+        "rid": 102,
+        "flags": "0x1e6",
+        "iflags": "0x0",
+        "slot": 9,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 1,
+          "attributes": 0,
+          "bits": "0x80010000",
+          "typePointer": "0x2926310",
+          "name": "System.Void",
+          "runtimeTypeIndex": 26663
+        },
+        "parameters": [
+          {
+            "index": 33665,
+            "name": "data",
+            "token": "0x8000023",
+            "type": {
+              "kind": 28,
+              "attributes": 0,
+              "bits": "0x1c0000",
+              "typePointer": "0x290d2a0",
+              "name": "System.Object",
+              "runtimeTypeIndex": 24276
+            }
+          }
+        ],
+        "signature": "System.Void Hozon.SR.SRMultiWindowAdapter.OnReceiveObjData(System.Object data)",
+        "rva": "0x1898d1c",
+        "fileOffset": "0x1898d1c",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 101,
+          "slotVa": "0x2a42f00",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x18995f8",
+      "windowBytes": 2268,
+      "windowSha256": "63bc7dac3597e2a52196b8c47c5893761f2003b1b1a797c03c46b49966b80af6",
+      "directCalls": [
+        {
+          "pc": "0x1898d4c",
+          "word": "0x97c3b200",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d58",
+          "word": "0x97c3b1fd",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d64",
+          "word": "0x97c3b1fa",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d70",
+          "word": "0x97c3b1f7",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d7c",
+          "word": "0x97c3b1f4",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d88",
+          "word": "0x97c3b1f1",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898d94",
+          "word": "0x97c3b1ee",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898da0",
+          "word": "0x97c3b1eb",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898dac",
+          "word": "0x97c3b1e8",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898db8",
+          "word": "0x97c3b1e5",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898dc4",
+          "word": "0x97c3b1e2",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898dd0",
+          "word": "0x97c3b1df",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ddc",
+          "word": "0x97c3b1dc",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898de8",
+          "word": "0x97c3b1d9",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898df4",
+          "word": "0x97c3b1d6",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e00",
+          "word": "0x97c3b1d3",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e0c",
+          "word": "0x97c3b1d0",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e18",
+          "word": "0x97c3b1cd",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e24",
+          "word": "0x97c3b1ca",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e30",
+          "word": "0x97c3b1c7",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e3c",
+          "word": "0x97c3b1c4",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e48",
+          "word": "0x97c3b1c1",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e54",
+          "word": "0x97c3b1be",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e60",
+          "word": "0x97c3b1bb",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e6c",
+          "word": "0x97c3b1b8",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e78",
+          "word": "0x97c3b1b5",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e84",
+          "word": "0x97c3b1b2",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e90",
+          "word": "0x97c3b1af",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898e9c",
+          "word": "0x97c3b1ac",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ea8",
+          "word": "0x97c3b1a9",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898eb4",
+          "word": "0x97c3b1a6",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ec0",
+          "word": "0x97c3b1a3",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ecc",
+          "word": "0x97c3b1a0",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ed8",
+          "word": "0x97c3b19d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898f38",
+          "word": "0x97daabba",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898f48",
+          "word": "0x9406c47d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1a4a13c",
+          "boundMethods": [
+            {
+              "methodIndex": 29953,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "<PrivateImplementationDetails>",
+              "name": "ComputeStringHash",
+              "token": "0x60002ee",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a44340",
+              "relocationKind": 1027,
+              "rva": "0x1a4a13c"
+            }
+          ]
+        },
+        {
+          "pc": "0x1898fb0",
+          "word": "0x940dc890",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x1898fd4",
+          "word": "0x97c3b18a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898fdc",
+          "word": "0x94179503",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1898ff0",
+          "word": "0x1400011c",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899460",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899048",
+          "word": "0x940dc86a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x189906c",
+          "word": "0x97daab6d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899074",
+          "word": "0x94000189",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1899698",
+          "boundMethods": [
+            {
+              "methodIndex": 29306,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "Hozon.SR.SRMultiWindowAdapter",
+              "name": "GetCanData",
+              "token": "0x6000067",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a42f08",
+              "relocationKind": 1027,
+              "rva": "0x1899698"
+            }
+          ]
+        },
+        {
+          "pc": "0x189907c",
+          "word": "0x9417976d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7ee30",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18990a4",
+          "word": "0x97c3b156",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18990ac",
+          "word": "0x941794cf",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18990d0",
+          "word": "0x1400010e",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899508",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899118",
+          "word": "0x940dc836",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x189913c",
+          "word": "0x97c3b130",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899144",
+          "word": "0x941794a9",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899158",
+          "word": "0x140000c2",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899460",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18991a0",
+          "word": "0x940dc814",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18991c4",
+          "word": "0x97c3b10e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18991cc",
+          "word": "0x94179487",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18991ec",
+          "word": "0x97daab0d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899214",
+          "word": "0x140000bd",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899508",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189922c",
+          "word": "0x940dc7f1",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899250",
+          "word": "0x97c3b0eb",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899258",
+          "word": "0x94179464",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189926c",
+          "word": "0x1400007d",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899460",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899298",
+          "word": "0x140dc7d6",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18992b0",
+          "word": "0x940dc7d0",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18992d4",
+          "word": "0x97c3b0ca",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18992dc",
+          "word": "0x94179443",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18992f0",
+          "word": "0x14000079",
+          "decoded": true,
+          "op": "b",
+          "target": "0x18994d4",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899308",
+          "word": "0x940dc7ba",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x189932c",
+          "word": "0x97daaabd",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899334",
+          "word": "0x940000b1",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x18995f8",
+          "boundMethods": [
+            {
+              "methodIndex": 29307,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "Hozon.SR.SRMultiWindowAdapter",
+              "name": "GetThemeData",
+              "token": "0x6000068",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a42f10",
+              "relocationKind": 1027,
+              "rva": "0x18995f8"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899350",
+          "word": "0x97c3b0af",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98560c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899358",
+          "word": "0x941796b6",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7ee30",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899380",
+          "word": "0x97c3b09f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899388",
+          "word": "0x94179418",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18993ac",
+          "word": "0x97edb608",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1406bcc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18993b0",
+          "word": "0x1400008b",
+          "decoded": true,
+          "op": "b",
+          "target": "0x18995dc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18993c8",
+          "word": "0x940dc78a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18993ec",
+          "word": "0x97c3b084",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18993f4",
+          "word": "0x941793fd",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899408",
+          "word": "0x14000016",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899460",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899420",
+          "word": "0x940dc774",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899444",
+          "word": "0x97c3b06e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189944c",
+          "word": "0x941793e7",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189946c",
+          "word": "0x97daaa6d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189947c",
+          "word": "0x1400001f",
+          "decoded": true,
+          "op": "b",
+          "target": "0x18994f8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899494",
+          "word": "0x940dc757",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18994b8",
+          "word": "0x97c3b051",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18994c0",
+          "word": "0x941793ca",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18994e8",
+          "word": "0x97daaa4e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189951c",
+          "word": "0x17edb5ac",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1406bcc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899534",
+          "word": "0x940dc72f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c0b1f0",
+          "boundMethods": [
+            {
+              "methodIndex": 2376,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "op_Equality",
+              "token": "0x6000949",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4a30",
+              "relocationKind": 1027,
+              "rva": "0x1c0b1f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899550",
+          "word": "0x97daaa34",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189956c",
+          "word": "0x940db13b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c05a58",
+          "boundMethods": [
+            {
+              "methodIndex": 2478,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "Concat",
+              "token": "0x60009af",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4d60",
+              "relocationKind": 1027,
+              "rva": "0x1c05a58"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899594",
+          "word": "0x97c3b01a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18995a0",
+          "word": "0x97e96ee8",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x12f5140",
+          "boundMethods": [
+            {
+              "methodIndex": 11086,
+              "assembly": "UnityEngine.CoreModule.dll",
+              "type": "UnityEngine.Debug",
+              "name": "Log",
+              "token": "0x6000133",
+              "slot": 65535,
+              "moduleVa": "0x28a9868",
+              "pointerSlotVa": "0x29fd3d8",
+              "relocationKind": 1027,
+              "rva": "0x12f5140"
+            }
+          ]
+        },
+        {
+          "pc": "0x18995c0",
+          "word": "0x97c3b00f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18995c8",
+          "word": "0x94179388",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1e7e3e8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18995d8",
+          "word": "0x17ffffa3",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1899464",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18995f4",
+          "word": "0x97c3b00b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29306,
+        "metadataOffset": 1948648,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4832,
+        "declaringType": "Hozon.SR.SRMultiWindowAdapter",
+        "name": "GetCanData",
+        "token": "0x6000067",
+        "rid": 103,
+        "flags": "0x81",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 18,
+          "attributes": 0,
+          "bits": "0x120000",
+          "typePointer": "0x2913310",
+          "name": "SR.CarPropertyValue",
+          "typeDefinitionIndex": 4870,
+          "runtimeTypeIndex": 21234
+        },
+        "parameters": [
+          {
+            "index": 33666,
+            "name": "source",
+            "token": "0x8000024",
+            "type": {
+              "kind": 18,
+              "attributes": 0,
+              "bits": "0x120000",
+              "typePointer": "0x29103a0",
+              "name": "UnityEngine.AndroidJavaObject",
+              "typeDefinitionIndex": 2906,
+              "runtimeTypeIndex": 20402
+            }
+          }
+        ],
+        "signature": "SR.CarPropertyValue Hozon.SR.SRMultiWindowAdapter.GetCanData(UnityEngine.AndroidJavaObject source)",
+        "rva": "0x1899698",
+        "fileOffset": "0x1899698",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 102,
+          "slotVa": "0x2a42f08",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x189980c",
+      "windowBytes": 372,
+      "windowSha256": "e58c7755359a235b2772d661f0db14b7eb317c65e15978dbd1e296eedb85ac04",
+      "directCalls": [
+        {
+          "pc": "0x18996c0",
+          "word": "0x97c3afa3",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18996cc",
+          "word": "0x97c3afa0",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18996d8",
+          "word": "0x97c3af9d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18996e4",
+          "word": "0x97c3af9a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18996f0",
+          "word": "0x97c3af97",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18996fc",
+          "word": "0x97c3af94",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899708",
+          "word": "0x97c3af91",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899714",
+          "word": "0x97c3af8e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899720",
+          "word": "0x97c3af8b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899738",
+          "word": "0x97c3afb8",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985618",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899744",
+          "word": "0x9406e00e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1a5177c",
+          "boundMethods": [
+            {
+              "methodIndex": 29496,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "SR.CarPropertyValue",
+              "name": ".ctor",
+              "token": "0x6000125",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a434f8",
+              "relocationKind": 1027,
+              "rva": "0x1a5177c"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899768",
+          "word": "0x97daa99e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43de0",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899788",
+          "word": "0x97daa996",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43de0",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18997a4",
+          "word": "0x97daa98f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43de0",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18997c8",
+          "word": "0x97daa98e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e00",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18997ec",
+          "word": "0x97daa98d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xf43e20",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899808",
+          "word": "0x97c3af86",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29308,
+        "metadataOffset": 1948712,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4832,
+        "declaringType": "Hozon.SR.SRMultiWindowAdapter",
+        "name": "GetEnvData",
+        "token": "0x6000069",
+        "rid": 105,
+        "flags": "0x81",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 18,
+          "attributes": 0,
+          "bits": "0x120000",
+          "typePointer": "0x2917390",
+          "name": "SR.EnvironmentData",
+          "typeDefinitionIndex": 4874,
+          "runtimeTypeIndex": 22356
+        },
+        "parameters": [
+          {
+            "index": 33668,
+            "name": "source",
+            "token": "0x8000026",
+            "type": {
+              "kind": 18,
+              "attributes": 0,
+              "bits": "0x120000",
+              "typePointer": "0x2917370",
+              "name": "MultiWindow.EnvironmentData",
+              "typeDefinitionIndex": 4312,
+              "runtimeTypeIndex": 22354
+            }
+          }
+        ],
+        "signature": "SR.EnvironmentData Hozon.SR.SRMultiWindowAdapter.GetEnvData(MultiWindow.EnvironmentData source)",
+        "rva": "0x189980c",
+        "fileOffset": "0x189980c",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 104,
+          "slotVa": "0x2a42f18",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x18999a8",
+      "windowBytes": 412,
+      "windowSha256": "bd8d271b7a8b6553bffa2c7a637968e26e8792c9e5cd13f2c99e3e915a1c7318",
+      "directCalls": [
+        {
+          "pc": "0x1899838",
+          "word": "0x97c3af45",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899844",
+          "word": "0x97c3af42",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899850",
+          "word": "0x97c3af3f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899884",
+          "word": "0x97c3af5e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x1899890",
+          "word": "0x97fbfdcc",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1798fc0",
+          "boundMethods": [
+            {
+              "methodIndex": 2861,
+              "assembly": "mscorlib.dll",
+              "type": "System.Type",
+              "name": "GetTypeFromHandle",
+              "token": "0x6000b2e",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e5958",
+              "relocationKind": 1027,
+              "rva": "0x1798fc0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18998a8",
+          "word": "0x97c3af5c",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985618",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18998b4",
+          "word": "0x9406eecf",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1a553f0",
+          "boundMethods": [
+            {
+              "methodIndex": 29553,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "SR.EnvironmentData",
+              "name": ".ctor",
+              "token": "0x600015e",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a436c0",
+              "relocationKind": 1027,
+              "rva": "0x1a553f0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18998c4",
+          "word": "0x97fc0cb7",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x179cba0",
+          "boundMethods": [
+            {
+              "methodIndex": 2773,
+              "assembly": "mscorlib.dll",
+              "type": "System.Type",
+              "name": "GetFields",
+              "token": "0x6000ad6",
+              "slot": 44,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e5698",
+              "relocationKind": 1027,
+              "rva": "0x179cba0"
+            }
+          ]
+        },
+        {
+          "pc": "0x18998fc",
+          "word": "0x9409c5fa",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1b0b0e4",
+          "boundMethods": [
+            {
+              "methodIndex": 3345,
+              "assembly": "mscorlib.dll",
+              "type": "System.Object",
+              "name": "GetType",
+              "token": "0x6000d12",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e6878",
+              "relocationKind": 1027,
+              "rva": "0x1b0b0e4"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899928",
+          "word": "0x97fc0c99",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x179cb8c",
+          "boundMethods": [
+            {
+              "methodIndex": 2772,
+              "assembly": "mscorlib.dll",
+              "type": "System.Type",
+              "name": "GetField",
+              "token": "0x6000ad5",
+              "slot": 43,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e5690",
+              "relocationKind": 1027,
+              "rva": "0x179cb8c"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899938",
+          "word": "0x97f0df5e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x14d16b0",
+          "boundMethods": [
+            {
+              "methodIndex": 4495,
+              "assembly": "mscorlib.dll",
+              "type": "System.Reflection.FieldInfo",
+              "name": "op_Inequality",
+              "token": "0x6001190",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e8c68",
+              "relocationKind": 1027,
+              "rva": "0x14d16b0"
+            }
+          ]
+        },
+        {
+          "pc": "0x189996c",
+          "word": "0x97f0ddfd",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x14d1160",
+          "boundMethods": [
+            {
+              "methodIndex": 4483,
+              "assembly": "mscorlib.dll",
+              "type": "System.Reflection.FieldInfo",
+              "name": "SetValue",
+              "token": "0x6001184",
+              "slot": 27,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e8c08",
+              "relocationKind": 1027,
+              "rva": "0x14d1160"
+            }
+          ]
+        },
+        {
+          "pc": "0x1899998",
+          "word": "0x97c3af22",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189999c",
+          "word": "0x97c3af2c",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98564c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x18999a4",
+          "word": "0x97c3af12",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855ec",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29495,
+        "metadataOffset": 1954696,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4870,
+        "declaringType": "SR.CarPropertyValue",
+        "name": "op_Implicit",
+        "token": "0x6000124",
+        "rid": 292,
+        "flags": "0x896",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 17,
+          "attributes": 0,
+          "bits": "0x80110000",
+          "typePointer": "0x290fe90",
+          "name": "Hozon.SR.Core.ADAS.ADASSignal",
+          "typeDefinitionIndex": 4720,
+          "runtimeTypeIndex": 20321
+        },
+        "parameters": [
+          {
+            "index": 33762,
+            "name": "carPropertyValue",
+            "token": "0x8000084",
+            "type": {
+              "kind": 18,
+              "attributes": 0,
+              "bits": "0x120000",
+              "typePointer": "0x2913310",
+              "name": "SR.CarPropertyValue",
+              "typeDefinitionIndex": 4870,
+              "runtimeTypeIndex": 21234
+            }
+          }
+        ],
+        "signature": "Hozon.SR.Core.ADAS.ADASSignal SR.CarPropertyValue.op_Implicit(SR.CarPropertyValue carPropertyValue)",
+        "rva": "0x1a4ba28",
+        "fileOffset": "0x1a4ba28",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 291,
+          "slotVa": "0x2a434f0",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x1a4ba64",
+      "windowBytes": 60,
+      "windowSha256": "0ead0955da943166edd1151433d016b772a242510b522328c197e1a7dd1d4db3",
+      "directCalls": [
+        {
+          "pc": "0x1a4ba4c",
+          "word": "0x94041e0b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1b53278",
+          "boundMethods": [
+            {
+              "methodIndex": 28832,
+              "assembly": "EnvironmentSim.dll",
+              "type": "Hozon.SR.Core.ADAS.ADASSignal",
+              "name": ".ctor",
+              "token": "0x60001c9",
+              "slot": 65535,
+              "moduleVa": "0x28ba750",
+              "pointerSlotVa": "0x2a477d8",
+              "relocationKind": 1027,
+              "rva": "0x1b53278"
+            }
+          ]
+        },
+        {
+          "pc": "0x1a4ba60",
+          "word": "0x97bce6f0",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29608,
+        "metadataOffset": 1958312,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4879,
+        "declaringType": "SR.SignalListener",
+        "name": "OnReceiveData",
+        "token": "0x6000195",
+        "rid": 405,
+        "flags": "0x86",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 1,
+          "attributes": 0,
+          "bits": "0x80010000",
+          "typePointer": "0x2926310",
+          "name": "System.Void",
+          "runtimeTypeIndex": 26663
+        },
+        "parameters": [
+          {
+            "index": 33853,
+            "name": "json",
+            "token": "0x80000df",
+            "type": {
+              "kind": 14,
+              "attributes": 0,
+              "bits": "0xe0000",
+              "typePointer": "0x290e130",
+              "name": "System.String",
+              "runtimeTypeIndex": 25745
+            }
+          }
+        ],
+        "signature": "System.Void SR.SignalListener.OnReceiveData(System.String json)",
+        "rva": "0x189a36c",
+        "fileOffset": "0x189a36c",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 404,
+          "slotVa": "0x2a43878",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x189a50c",
+      "windowBytes": 416,
+      "windowSha256": "c105ac75659dd3740997a26354f5a5d38bda3ad2d810e74b492026f092f7ae85",
+      "directCalls": [
+        {
+          "pc": "0x189a398",
+          "word": "0x97c3ac6d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a3a4",
+          "word": "0x97c3ac6a",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a3c0",
+          "word": "0x97cb460d",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xb6bbf4",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a3d0",
+          "word": "0x9400004f",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x189a50c",
+          "boundMethods": [
+            {
+              "methodIndex": 29609,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "SR.SignalListener",
+              "name": "ProcessData",
+              "token": "0x6000196",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a43880",
+              "relocationKind": 1027,
+              "rva": "0x189a50c"
+            }
+          ]
+        },
+        {
+          "pc": "0x189a3f4",
+          "word": "0x97d4cec1",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xdcdef8",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a408",
+          "word": "0x97c3ac86",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a40c",
+          "word": "0x14000003",
+          "decoded": true,
+          "op": "b",
+          "target": "0x189a418",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a410",
+          "word": "0x14000002",
+          "decoded": true,
+          "op": "b",
+          "target": "0x189a418",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a414",
+          "word": "0x14000001",
+          "decoded": true,
+          "op": "b",
+          "target": "0x189a418",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a428",
+          "word": "0x97b91116",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6de880",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a438",
+          "word": "0x97c3ac46",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985550",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a444",
+          "word": "0x97c3ad51",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985988",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a450",
+          "word": "0x97b90e70",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6dde10",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a474",
+          "word": "0x97c3ac37",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985550",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a480",
+          "word": "0x940dad76",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1c05a58",
+          "boundMethods": [
+            {
+              "methodIndex": 2478,
+              "assembly": "mscorlib.dll",
+              "type": "System.String",
+              "name": "Concat",
+              "token": "0x60009af",
+              "slot": 65535,
+              "moduleVa": "0x2884c98",
+              "pointerSlotVa": "0x29e4d60",
+              "relocationKind": 1027,
+              "rva": "0x1c05a58"
+            }
+          ]
+        },
+        {
+          "pc": "0x189a490",
+          "word": "0x97c3ac30",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985550",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4a4",
+          "word": "0x97c3ac2b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985550",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4b8",
+          "word": "0x97c3ac26",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985550",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4bc",
+          "word": "0x97c3ac50",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x9855fc",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4d0",
+          "word": "0x17ffdd6d",
+          "decoded": true,
+          "op": "b",
+          "target": "0x1891a84",
+          "boundMethods": [
+            {
+              "methodIndex": 29627,
+              "assembly": "EP40_EnvironmentSim.dll",
+              "type": "SR.SRLog",
+              "name": "Error",
+              "token": "0x60001a8",
+              "slot": 65535,
+              "moduleVa": "0x28b98f0",
+              "pointerSlotVa": "0x2a43910",
+              "relocationKind": 1027,
+              "rva": "0x1891a84"
+            }
+          ]
+        },
+        {
+          "pc": "0x189a4d8",
+          "word": "0x97b90c46",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6dd5f0",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4f0",
+          "word": "0x97b91054",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6de640",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4f4",
+          "word": "0x97c3ac4b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a4fc",
+          "word": "0x97b90e45",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6dde10",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a504",
+          "word": "0x97b90def",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x6ddcc0",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a508",
+          "word": "0x97bcb558",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x7c7a68",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29609,
+        "metadataOffset": 1958344,
+        "assembly": "EP40_EnvironmentSim.dll",
+        "assemblyIndex": 45,
+        "declaringTypeIndex": 4879,
+        "declaringType": "SR.SignalListener",
+        "name": "ProcessData",
+        "token": "0x6000196",
+        "rid": 406,
+        "flags": "0x81",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 1,
+          "attributes": 0,
+          "bits": "0x80010000",
+          "typePointer": "0x2926310",
+          "name": "System.Void",
+          "runtimeTypeIndex": 26663
+        },
+        "parameters": [
+          {
+            "index": 33854,
+            "name": "signalKeyValue",
+            "token": "0x80000e0",
+            "type": {
+              "kind": 18,
+              "attributes": 0,
+              "bits": "0x120000",
+              "typePointer": "0x2913310",
+              "name": "SR.CarPropertyValue",
+              "typeDefinitionIndex": 4870,
+              "runtimeTypeIndex": 21234
+            }
+          }
+        ],
+        "signature": "System.Void SR.SignalListener.ProcessData(SR.CarPropertyValue signalKeyValue)",
+        "rva": "0x189a50c",
+        "fileOffset": "0x189a50c",
+        "rvaProof": {
+          "moduleVa": "0x28b98f0",
+          "pointerTableVa": "0x2a42bd8",
+          "slotIndex": 405,
+          "slotVa": "0x2a43880",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "windowEndExclusive": "0x189a5ac",
+      "windowBytes": 160,
+      "windowSha256": "51280e8cf8ece20b077544c8d603076272d31f3e5337464dfcb9f8e2e3f01b76",
+      "directCalls": [
+        {
+          "pc": "0x189a538",
+          "word": "0x97c3ac05",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a544",
+          "word": "0x97c3ac02",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x98554c",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a574",
+          "word": "0x94136beb",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x1d75520",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a594",
+          "word": "0x97d4cb3b",
+          "decoded": true,
+          "op": "bl",
+          "target": "0xdcd280",
+          "boundMethods": []
+        },
+        {
+          "pc": "0x189a5a8",
+          "word": "0x97c3ac1e",
+          "decoded": true,
+          "op": "bl",
+          "target": "0x985620",
+          "boundMethods": []
+        }
+      ],
+      "limit": "Next registered method pointer capped4KiB; direct call evidence only. Action literal comparisons and actual Java DTO reads are not bound by this list."
+    },
+    {
+      "method": {
+        "methodIndex": 29149,
+        "metadataOffset": 1943624,
+        "assembly": "UnityAndroid.dll",
+        "assemblyIndex": 43,
+        "declaringTypeIndex": 4787,
+        "declaringType": "MessageProcessor",
+        "name": "PutInMessage",
+        "token": "0x6000018",
+        "rid": 24,
+        "flags": "0x86",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 1,
+          "attributes": 0,
+          "bits": "0x80010000",
+          "typePointer": "0x2926310",
+          "name": "System.Void",
+          "runtimeTypeIndex": 26663
+        },
+        "parameters": [
+          {
+            "index": 33597,
+            "name": "message",
+            "token": "0x8000019",
+            "type": {
+              "kind": 19,
+              "attributes": 0,
+              "bits": "0x130000",
+              "typePointer": "0x28fffc0",
+              "name": "unknown",
+              "rawData": "0x8f7",
+              "reason": "unsupported type kind; no guessed signature",
+              "runtimeTypeIndex": 2190
+            }
+          }
+        ],
+        "signature": "System.Void MessageProcessor.PutInMessage(unknown message)",
+        "rva": null,
+        "fileOffset": null,
+        "rvaProof": {
+          "moduleVa": "0x28bcc88",
+          "pointerTableVa": "0x2a4dff8",
+          "slotIndex": 23,
+          "slotVa": "0x2a4e0b0",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "limit": "Null codegen module pointer; generic/inflated entry unresolved, no body or guessed RVA."
+    },
+    {
+      "method": {
+        "methodIndex": 29150,
+        "metadataOffset": 1943656,
+        "assembly": "UnityAndroid.dll",
+        "assemblyIndex": 43,
+        "declaringTypeIndex": 4787,
+        "declaringType": "MessageProcessor",
+        "name": "DistributeMessage",
+        "token": "0x6000019",
+        "rid": 25,
+        "flags": "0x86",
+        "iflags": "0x0",
+        "slot": 65535,
+        "genericContainerIndex": -1,
+        "returnType": {
+          "kind": 1,
+          "attributes": 0,
+          "bits": "0x80010000",
+          "typePointer": "0x2926310",
+          "name": "System.Void",
+          "runtimeTypeIndex": 26663
+        },
+        "parameters": [],
+        "signature": "System.Void MessageProcessor.DistributeMessage()",
+        "rva": null,
+        "fileOffset": null,
+        "rvaProof": {
+          "moduleVa": "0x28bcc88",
+          "pointerTableVa": "0x2a4dff8",
+          "slotIndex": 24,
+          "slotVa": "0x2a4e0b8",
+          "relocationType": 1027,
+          "isElfVirtualAddressRelativeToImageBaseZero": true,
+          "runtimeLoadBase": "unknown; not read"
+        }
+      },
+      "limit": "Null codegen module pointer; generic/inflated entry unresolved, no body or guessed RVA."
+    }
+  ],
+  "specificActionReceiverProven": false
+}

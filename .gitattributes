@@ -4,3 +4,4 @@ HozonMultiWindow-app-enhance/patches/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/metadata/** -text whitespace=cr-at-eol
 specs/enhancement-roadmap/sources/lyrics-device-20261107/** -text whitespace=cr-at-eol
 specs/enhancement-roadmap/evidence/lyrics-device-interfaces.json -text whitespace=cr-at-eol
+specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-consumer-bindings-20261108/** -text whitespace=cr-at-eol

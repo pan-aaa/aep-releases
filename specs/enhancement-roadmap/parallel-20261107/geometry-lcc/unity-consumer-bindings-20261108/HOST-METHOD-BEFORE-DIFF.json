@@ -1,0 +1,114 @@
+{
+  "methods": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "sourceSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "method": ".method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "startLine": 1562,
+      "endLine": 1764,
+      "before": "host-before/SrUnityHelper--sendSRData.smali",
+      "beforeSha256": "c40bc051b271f628664bdf229d139a79f8fbe68f6f8b7509badbd8fcffe9559f",
+      "diff": "host-diff/SrUnityHelper--sendSRData.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "sourceSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "method": ".method public sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+      "startLine": 1282,
+      "endLine": 1491,
+      "before": "host-before/SrUnityHelper--sendCarPropertyValue.smali",
+      "beforeSha256": "5d479361a0192034ff74563075cd4228d50a6f2599316b45fa572b2c534e68d5",
+      "diff": "host-diff/SrUnityHelper--sendCarPropertyValue.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "sourceSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "method": ".method public handleUnityReceiveMessage(Ljava/lang/String;)V",
+      "startLine": 797,
+      "endLine": 1069,
+      "before": "host-before/SrUnityHelper--handleUnityReceiveMessage.smali",
+      "beforeSha256": "7d5b2cf72f026d48c4f5238cb087ab39214eb7e0a110456dd21cc07d88fa5698",
+      "diff": "host-diff/SrUnityHelper--handleUnityReceiveMessage.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "sourceSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "method": ".method public static sendNnpStateOverride(Ljava/lang/String;)V",
+      "startLine": 571,
+      "endLine": 641,
+      "before": "host-before/SrUnityHelper--sendNnpStateOverride.smali",
+      "beforeSha256": "58a3425466d9e9af67e06f6ac24e4487eccd48842014ca1589b7d03d304dbc99",
+      "diff": "host-diff/SrUnityHelper--sendNnpStateOverride.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "sourceSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "method": ".method public canSendData2Unity()Z",
+      "startLine": 766,
+      "endLine": 795,
+      "before": "host-before/SrUnityHelper--canSendData2Unity.smali",
+      "beforeSha256": "98a0f52868e17930db843aad9cf4747024b8598dcb49886d3bb3ffd4731ae9fc",
+      "diff": "host-diff/SrUnityHelper--canSendData2Unity.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+      "sourceSha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+      "method": ".method public sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "startLine": 581,
+      "endLine": 646,
+      "before": "host-before/MultiWindowDataManager--sendData2Unity.smali",
+      "beforeSha256": "a8101f7b9b12300184e639e43efa2a6258a4e35290e1ac196181249108b77bdc",
+      "diff": "host-diff/MultiWindowDataManager--sendData2Unity.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+      "sourceSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "method": ".method public run()V",
+      "startLine": 42,
+      "endLine": 61,
+      "before": "host-before/MultiWindowDataManager$2--run.smali",
+      "beforeSha256": "54971309e53b18e49967433644c16570082b5c6ec5a6f54d1ec947662f4ff3a1",
+      "diff": "host-diff/MultiWindowDataManager$2--run.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\unitymessage\\AndroidToUnity.smali",
+      "sourceSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "method": ".method public static SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "startLine": 42,
+      "endLine": 79,
+      "before": "host-before/AndroidToUnity--SendObjToUnity.smali",
+      "beforeSha256": "c8ce5d2164513526259f8ee2d2f41c7adbbed884f00affbec5923578af546e72",
+      "diff": "host-diff/AndroidToUnity--SendObjToUnity.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\unitymessage\\SendObjectToUnity.smali",
+      "sourceSha256": "1e59e6f2eaedce71931af7b5ca7afebfd98e8e55b050dd58595edd74cf9eedc1",
+      "method": ".method public abstract SendMsgToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "startLine": 7,
+      "endLine": 8,
+      "before": "host-before/SendObjectToUnity--SendMsgToUnity.smali",
+      "beforeSha256": "a0c18cab9e2dc99b08e8b72d9f9c0d088cca99ca05303afc1d161ec326858ada",
+      "diff": "host-diff/SendObjectToUnity--SendMsgToUnity.diff",
+      "diffBytes": 0,
+      "change": "N/A: no host changes requested or made; exact current V211 method snapshot, empty diff"
+    }
+  ],
+  "hostChanges": false,
+  "note": "Snapshots are read-only observations of current host. No original host bytes were written."
+}

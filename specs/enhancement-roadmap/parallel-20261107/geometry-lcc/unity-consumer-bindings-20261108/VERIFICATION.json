@@ -1,0 +1,393 @@
+{
+  "at": "2026-11-08T22:03:34.720969+08:00",
+  "status": "passed",
+  "exitCode": 0,
+  "checks": [
+    {
+      "check": "input stability: E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\assets\\bin\\Data\\Managed\\Metadata\\global-metadata.dat",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\lib\\arm64-v8a\\libil2cpp.so",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\diagnostics-v211-package.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/v211-package.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/spec.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/map.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata_survey.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/metadata_survey.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata-types.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/metadata-types.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\RESULT.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/RESULT.md",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\LAMP-BINDINGS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/LAMP-BINDINGS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\asset-objects.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/asset-objects.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\APK-SELECTED-ASSET-BINDING.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/APK-SELECTED-ASSET-BINDING.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "input stability: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\consumer-short-20261108\\MISSING-MATERIALS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen source: inputs/prior/MISSING-MATERIALS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "inherited OEM metadata digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "inherited OEM SO digest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact seven targets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: UpdateLanes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: ProcessNNP_State",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: ProcessPilotState",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: ProcessNNPState",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: GetNNPLine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: LaneDataValid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "method token/pointer/file mapping: ResetPilotLane",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: UpdateLanes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: ProcessNNP_State",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: ProcessPilotState",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: ProcessNNPState",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: GetNNPLine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: LaneDataValid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "body equals current SO: ResetPilotLane",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public handleUnityReceiveMessage(Ljava/lang/String;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public static sendNnpStateOverride(Ljava/lang/String;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public canSendData2Unity()Z",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public run()V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public static SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "host unchanged and exact method snapshot: .method public abstract SendMsgToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: COMMAND-RECEIPTS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: DIRECT-CALL-BINDINGS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: ELF-BINDING.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: HOST-METHOD-BEFORE-DIFF.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: INPUT-SHA256.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: NATIVE-INSTRUCTION-EVIDENCE.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: RECEIVER-EDGE-CANDIDATES.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: TARGET-BODY-WINDOWS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: TARGET-LITERALS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: TARGET-METHODS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: TARGET-TYPES.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: inputs/prior/APK-SELECTED-ASSET-BINDING.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: inputs/prior/asset-objects.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: inputs/prior/LAMP-BINDINGS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: inputs/prior/metadata-types.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "JSON readable: inputs/prior/MISSING-MATERIALS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: TARGET-METHODS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: ELF-BINDING.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: TARGET-BODY-WINDOWS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: DIRECT-CALL-BINDINGS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: NATIVE-INSTRUCTION-EVIDENCE.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: TARGET-TYPES.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: RECEIVER-EDGE-CANDIDATES.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: TARGET-LITERALS.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: HOST-METHOD-BEFORE-DIFF.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: INPUT-SHA256.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: OUTPUT-SHA256.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: VERIFICATION.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report link exists: COMMAND-RECEIPTS.json",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scope": "Structure, exact bytes, source stability and artifact completeness only; no unit tests, build or runtime validation."
+}

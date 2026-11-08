@@ -1,0 +1,425 @@
+{
+  "at": "2026-11-08T22:07:21.484168+08:00",
+  "status": "passed",
+  "scope": "Sealed evidence integrity, current inputs, metadata token, ELF relocation, executable address, raw body and unchanged host methods. Decoder semantics not independently proven.",
+  "runtimeVerified": false,
+  "checkCount": 102,
+  "checks": [
+    {
+      "name": "sealed output: analyze_bindings.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: CHECKPOINT.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: COMMAND-RECEIPTS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: DIRECT-CALL-BINDINGS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: ELF-BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: export_bindings.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/AndroidToUnity--SendObjToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/MultiWindowDataManager$2--run.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/MultiWindowDataManager--sendData2Unity.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SendObjectToUnity--SendMsgToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SrUnityHelper--canSendData2Unity.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SrUnityHelper--handleUnityReceiveMessage.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SrUnityHelper--sendCarPropertyValue.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SrUnityHelper--sendNnpStateOverride.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-before/SrUnityHelper--sendSRData.smali",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/AndroidToUnity--SendObjToUnity.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/MultiWindowDataManager$2--run.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/MultiWindowDataManager--sendData2Unity.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SendObjectToUnity--SendMsgToUnity.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SrUnityHelper--canSendData2Unity.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SrUnityHelper--handleUnityReceiveMessage.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SrUnityHelper--sendCarPropertyValue.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SrUnityHelper--sendNnpStateOverride.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: host-diff/SrUnityHelper--sendSRData.diff",
+      "passed": true
+    },
+    {
+      "name": "sealed output: HOST-METHOD-BEFORE-DIFF.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: INPUT-SHA256.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/map.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/APK-SELECTED-ASSET-BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/asset-objects.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/LAMP-BINDINGS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/metadata-types.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/metadata_survey.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/MISSING-MATERIALS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/prior/RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/spec.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: inputs/v211-package.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: local_formats.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/28679-UpdateLanes.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/28893-ProcessNNP_State.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/28932-ProcessPilotState.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/28933-ProcessNNPState.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/29552-GetNNPLine.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/29728-LaneDataValid.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: method-bodies/29884-ResetPilotLane.bin",
+      "passed": true
+    },
+    {
+      "name": "sealed output: NATIVE-INSTRUCTION-EVIDENCE.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: probe.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: probe_modules.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: probe_registration.py",
+      "passed": true
+    },
+    {
+      "name": "sealed output: RECEIVER-EDGE-CANDIDATES.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "sealed output: TARGET-BODY-WINDOWS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: TARGET-LITERALS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: TARGET-METHODS.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: TARGET-TYPES.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "sealed output: verify_and_seal.py",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\assets\\bin\\Data\\Managed\\Metadata\\global-metadata.dat",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\lib\\arm64-v8a\\libil2cpp.so",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\diagnostics-v211-package.md",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/v211-package.md",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/spec.md",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\map.md",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/map.md",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata_survey.py",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/metadata_survey.py",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\metadata-types.json",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/metadata-types.json",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\LAMP-BINDINGS.json",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/LAMP-BINDINGS.json",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\asset-objects.json",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/asset-objects.json",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\model-adas-light-feasibility-20261108\\APK-SELECTED-ASSET-BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/APK-SELECTED-ASSET-BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "current input: E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\consumer-short-20261108\\MISSING-MATERIALS.json",
+      "passed": true
+    },
+    {
+      "name": "input snapshot: inputs/prior/MISSING-MATERIALS.json",
+      "passed": true
+    },
+    {
+      "name": "seven distinct method indices",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: UpdateLanes",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: ProcessNNP_State",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: ProcessPilotState",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: ProcessNNPState",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: GetNNPLine",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: LaneDataValid",
+      "passed": true
+    },
+    {
+      "name": "metadata token and relocated executable entry: ResetPilotLane",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: UpdateLanes",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: ProcessNNP_State",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: ProcessPilotState",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: ProcessNNPState",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: GetNNPLine",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: LaneDataValid",
+      "passed": true
+    },
+    {
+      "name": "body against current SO: ResetPilotLane",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public handleUnityReceiveMessage(Ljava/lang/String;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public static sendNnpStateOverride(Ljava/lang/String;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public canSendData2Unity()Z",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public run()V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public static SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true
+    },
+    {
+      "name": "unchanged host and method: .method public abstract SendMsgToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "passed": true
+    }
+  ],
+  "remaining": [
+    "action-to-receiver dispatch",
+    "Java field keys and ADASSignal conversion",
+    "virtual targets",
+    "coordinates and float thresholds",
+    "material arbitration",
+    "runtime consumption and pixels"
+  ]
+}

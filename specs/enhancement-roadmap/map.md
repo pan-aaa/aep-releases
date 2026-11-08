@@ -43,6 +43,10 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- Unity七目标方法绑定已由主线[接收](research/16-unity-method-binding-receipt.md)，102项当前输入、重定位、原字节和宿主快照检查通过。原几何会话继续新目录定点追踪action分派、Java字段键、ADASSignal搬运与间接目标；07/12保持open，未改原厂SO或几何算法，未将静态入口认定实际消费。
+
+- 用户已授权主线接替调度，按[具体派发](parallel-20261107/mainline-dispatch-20261108/dispatch.json)安排三个现有会话推进网易严格同实例时钟、车2网易选项缺失只读取证、Unity消费者结构化绑定。QQ正式带ID端点保留检查点排队；原三方研究线连续两次复述旧结论无执行，已转交原builder。主线统一接收集成，无新会话/子代理；仅用户指定车2 10.66.10.10:35555允许目标日志/公开包/相关设置只读，未授权安装、切源或写设置。已有编译候选、公开接口和发送返回不当严格供词/消费者完成。
+
 - 最新：V2.0.11已完整发行并由主线接收，构建/最终核验/入口/前后冻结均0；四产物、V210旧成品及14578冻结输入重新核对通过，见[成品说明](../../HozonMultiWindow-app-enhance/docs/diagnostics-v211-package.md)与[收据](evidence/diagnostics-v211-release.json)。下列未启动、等待授权、待发行均为历史；工单13及实车仍开放。调度尚无成功恢复回合，记录已备份，见[恢复取证](../../HozonMultiWindow-app-enhance/docs/coordinator-recovery-status.md)。
 
 - 工单04[日志边界与隔离合同](research/13-logging-isolation-contract.md)已正式接收：两个源与五生成类保持到V210已验证成品和V211冻结，九类隔离场景及判据明确；[接收收据](evidence/logging-contract-20261108/receipt.json)通过。未执行故障场景、性能或实车试验，04保持open，不改本次冻结输入。
