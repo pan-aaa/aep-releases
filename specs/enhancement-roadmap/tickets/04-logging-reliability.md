@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:grilling]
 Status: open
-Claimed by: parallel-20261107/verification（只写独立报告，coordinator集成）
+Claimed by: 主线（已接收日志静态合同，隔离运行与性能边界待验）
 ---
 # 确定日志边界可靠性与隔离验证契约
 
@@ -23,3 +23,7 @@ UTF-8超长单条预算、冲突耗尽、时间回拨、锁争用与释放、同
 ## 2026-11-07 静态复核与剩余取证
 
 1119采集包已完成[独立源码和最终DEX验收](../evidence/collection-v204-independent.json)，F1/F10预算、受管名、旧文件保护及原有调用保留，新通道独立。后续隔离判据见[独立源码报告](../parallel-20261107/verification/SOURCE-REVIEW.md)：UTF-8边界、同秒/分钟冲突和回拨、锁争用、写失败恢复、路径竞态及I/O耗时分别验收。没有执行这些故障/压力场景；性能数字阈值仍待实际环境证据，工单保持open。
+
+## 2026-11-08 静态合同正式接收
+
+[日志边界与隔离合同](../research/13-logging-isolation-contract.md)已核对当前权威源并纳入地图：九类隔离场景列明操作边界、通过标准及原始证据要求；两个源和五生成类在V210成品与V211冻结间保持，见[接收收据](../evidence/logging-contract-20261108/receipt.json)。没有将tryLock说成整个入口无阻塞，也没有把canonical路径检查说成消除竞态；F1/F10无fd.sync，不借用导航采集的持久性保证。静态合同完成，隔离运行、性能阈值和长期观察未完成，工单保持open。

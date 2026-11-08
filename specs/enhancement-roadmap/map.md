@@ -43,6 +43,10 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- 工单04[日志边界与隔离合同](research/13-logging-isolation-contract.md)已正式接收：两个源与五生成类保持到V210已验证成品和V211冻结，九类隔离场景及判据明确；[接收收据](evidence/logging-contract-20261108/receipt.json)通过。未执行故障场景、性能或实车试验，04保持open，不改本次冻结输入。
+
+- 用户已明确授权主线直接交原builder，V211具体发行任务已发送；原“等待直接派发确认”已解除。后续以实际进程和完整终态记录，不把消息送达当作出包成功。
+
 - V211已准备完成，发行交接遇调度工具协议错误，原builder仍idle、未启动新包；已询问用户是否允许主线直接交原builder。见[交接状态](../../HozonMultiWindow-app-enhance/docs/v211-release-handoff-status.md)。此为会话派发问题，不是代码/门禁失败；保持冻结，不重跑候选或另起构建。
 
 - V2.0.11诊断增量已本地提交287ca0c并冻结7033e17，14578输入复核通过，已向调度交付真实摘要和[唯一发行交接](../../HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108/BUILD-HANDOFF.md)。正在衔接原builder；完整新包及实车尚未计通过。新增[日志读取说明](../../HozonMultiWindow-app-enhance/docs/turn-diagnostics-reading.md)说明各分支记录的证据边界，下方“待冻结”及“候选未合入”均为先前阶段记录。
