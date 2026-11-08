@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "observedAt": "2026-11-08T14:22:02.967532+08:00",
+  "work": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w",
+  "apkSha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121",
+  "tools": {
+    "java": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    "javac": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    },
+    "javap": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+      "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a"
+    },
+    "modules": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\modules",
+      "sha256": "d098b732649b2e85573855770d1d0071a3e5e2b1c9b5c07394c994d6571935ec"
+    },
+    "release": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\release",
+      "sha256": "a1affe8c2e9bd28aea7b2b44152ad1ddd934567842c5ae7f0d5aa5613b5ab0ab"
+    },
+    "ct.sym": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\ct.sym",
+      "sha256": "11e76f825fba2f6df0b1e0f854d8ff5c386ec0bb7783e8adb105b6cf00e1bc72"
+    },
+    "android": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+    },
+    "d8": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce"
+    },
+    "apktool": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    }
+  },
+  "commands": [
+    {
+      "label": "compile-inspector",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\InspectExactDex.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "extract-selected-classes",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\driver",
+        "InspectExactDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\classes2.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali",
+        "^L(af/d|hf/.*|wi/(s|l0.*));$"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "applicationExecuted": false,
+  "unitTestsRun": false,
+  "deviceAccess": false,
+  "inputs": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\source-state-20261108\\inspect_sources.py": "9f5ed3bc75aebd9e16c7f72c514de31957d046a2d32b9c4cee818fabb3e22407",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\report.json": "02de7685204c64c5ebe0da68fa799468f84623467c6885b5299a3e8d7ed9612f",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\InspectExactDex.java": "4932b9aa32bdf770cb3de887eb5dc2382c335ae1b5ea750416893a425bb4d15f",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\classes2.dex": "7c8bdd6479e5eee0026fab47fd51342355bbb549188eab57f13e6c4b28686c5b"
+  },
+  "outputs": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\af\\d.smali": "c28688681f15d796e24dd305bc428119c7b171f673ec9e1c22f15e7f4dfeb4cb",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\hf\\a$a.smali": "9b22706a1ad7ca23e04aad5a6a5861df3f574241975b6a0bc47bd59beca94c7a",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\hf\\a$b.smali": "24f7d95a90ca7b7166ba4a8e8de3a4ee9032a67be131476e0a77b8365eb5c97a",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\hf\\a.smali": "221f678d3faeaa4441d3f896d732b032afe44f8324c75dc5d1ce6a33c26ed53b",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\hf\\b.smali": "6ee2efd44d68845e8228c9f904d19cf3ad901b5d627ef2c4158a1d3d2272de50",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\index.tsv": "f6a1eead20f79459528da820348a547fe730c6d2ad31822ca3c4cc1513538f55",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\wi\\l0$a.smali": "85ad7d79b1a0fcbb16304fba173ff4ffa73f2dc16c2a375441db32bcf2c0ae2f",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\wi\\l0$b.smali": "f4ed975b94c7a5e1632e2b826ad3b070be1ccdb6f18d88a97e3a16ec491b3433",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\wi\\l0.smali": "a0165ba3d93a369aa037e0fa6d0641b771971ffb04a090e8784ca3370060669a",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\smali\\wi\\s.smali": "cfd07dc33ed09d10364b25164f6b23fef7c953c3fd569318735ef535fe66bb80"
+  }
+}

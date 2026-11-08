@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "apkSha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121",
+  "work": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w",
+  "commands": [
+    {
+      "label": "compile-calls-inventory",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\netease-source-boundary-e1q43z6w\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\source-state-20261108\\FindPlaybackCalls.java"
+      ],
+      "exitCode": 1,
+      "stdout": ""
+    }
+  ],
+  "methods": [],
+  "applicationExecuted": false,
+  "unitTestsRun": false,
+  "deviceAccess": false,
+  "inputs": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\source-state-20261108\\complete_evidence.py": "1af1ab49680828cefd2cbb092f852b63df9510c0fb42b9293d3d93547a1e8b67",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\source-state-20261108\\FindPlaybackCalls.java": "bb3d6c601dd11b74782149c2653e26f65120c7cd6b0f0232ed9cc282e90b8b22",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\InspectExactDex.java": "4932b9aa32bdf770cb3de887eb5dc2382c335ae1b5ea750416893a425bb4d15f"
+  },
+  "error": "compile-calls-inventory failed"
+}
