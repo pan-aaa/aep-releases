@@ -186,6 +186,12 @@
     .locals 5
 
     .line 137
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_route
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->open(I)Z
+    return-void
+    :sources_oem_route
     sget-object v0, Lcom/hozonauto/netahome/dockcard/cardlist/CardRouterManager;->TAG:Ljava/lang/String;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -487,6 +493,12 @@
     .locals 4
 
     .line 210
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_route
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->open(I)Z
+    return-void
+    :sources_oem_route
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/cardlist/CardBuriedPointManager;->getInstance()Lcom/hozonauto/netahome/dockcard/cardlist/CardBuriedPointManager;
 
     move-result-object v0

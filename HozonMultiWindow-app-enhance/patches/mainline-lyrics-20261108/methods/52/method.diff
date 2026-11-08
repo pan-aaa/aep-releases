@@ -1,0 +1,4 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#soundItemSelect(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#soundItemSelect(I)V
+@@ -78,0 +79 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beforeSelect(I)V

@@ -1,0 +1,11 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali#controlChangeFavState(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali#controlChangeFavState(I)V
+@@ -4,0 +5,5 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
++    move-result v0
++    if-nez v0, :sources_oem_only
++    return-void
++    :sources_oem_only
+@@ -51,0 +57,2 @@
++    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
++    move-result-object v1

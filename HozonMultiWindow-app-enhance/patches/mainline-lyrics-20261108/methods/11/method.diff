@@ -1,0 +1,8 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#getCurrentMode()I
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#getCurrentMode()I
+@@ -4,0 +5,5 @@
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->selectedExternalId()I
++    move-result v0
++    if-eqz v0, :sources_oem_mode
++    return v0
++    :sources_oem_mode

@@ -1,0 +1,18 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#updateLyric(ILjava/util/List;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#updateLyric(ILjava/util/List;)V
+@@ -11,0 +12,6 @@
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
++    move-result v0
++    if-nez v0, :sources_oem_anonymous
++    return-void
++    :sources_oem_anonymous
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
+@@ -43,0 +50,2 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
+@@ -59,0 +68,2 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
+@@ -65,0 +76,2 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++

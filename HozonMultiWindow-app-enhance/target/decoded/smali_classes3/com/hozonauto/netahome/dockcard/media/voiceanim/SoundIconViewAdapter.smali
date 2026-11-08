@@ -135,12 +135,22 @@
 
     move-result v1
 
+    invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->bindIcon(Landroid/widget/ImageView;I)Z
+    move-result v1
+    if-nez v1, :sources_icon_bound
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;->iconList:Ljava/util/List;
+    invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v1
+    check-cast v1, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;
+    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;->getMediaSource()I
+    move-result v1
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getSourceResId(I)I
 
     move-result v0
 
     invoke-virtual {p1, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
+    :sources_icon_bound
     if-nez p2, :cond_0
 
     const/high16 v0, 0x3f800000    # 1.0f

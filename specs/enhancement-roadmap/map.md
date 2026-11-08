@@ -43,6 +43,8 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- 用户要求统一主工程并先交阶段包：在 `HozonMultiWindow-app-enhance` 实际合入原经验供词、四布局及第三方音源候选，统一预留V2.0.8。生产22Java/62生成类、9宿主53方法（11共同方法语义合并），真实ABI与隔离汇编通过；2676资源条目中仅两布局变化，原9采集/图标生成类、G05/故障卡及其他14429既有文件保持。见[主工程阶段合入](../../HozonMultiWindow-app-enhance/patches/mainline-lyrics-20261108/PLAN.md)和[实测边界](../../HozonMultiWindow-app-enhance/patches/mainline-lyrics-20261108/ACCEPTANCE.md)。完整发行/新包装车尚未完成；严格11源保留候选，未知Sampler不阻塞已授权经验包；“＋添加已安装音源”另待增量。V2.0.7已有车端挂载摘要证据，旧“最新仅V2.0.3”属历史。工单10/13继续open。
+
 - 工单10继续严格原生路线：新增[网易 Session 接收与同实例重发候选](../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/integration/NETEASE-SESSION-CONTRACT.md)，桌面十一Java/50类、播放器五类/四宿主七方法完成候选编译/ABI/隔离汇编。已实现事件接收、身份/签名校验、条件绑定、失效/销毁关闭和缓存重发；真实user/token选择、源端同实例状态/位置及生产注册仍缺，没有严格新包或运行通过结论。沿用三路文件归属，不更改协调目录待投递状态，不新建/唤醒其他会话。
 
 - 用户新增自然转弯无提示反馈，确认侧视画面、盲区声光告警、车模周边提示三类都查。新增[工单13](tickets/13-turn-blindspot-paths.md)及[分支调查](research/14-turn-blindspot-paths.md)：从四个 APK 新提取相关 DEX，对比26类、当前387方法；LCA分支条件可达，但显示门控在实时切卡前，另有故障卡优先条件，均来自原厂。V2.0.7在本范围与V2.0.6一致；没有实际事件证据，不能认定此次根因或运行通过。旧 `.work/ref-decoded` 在本范围3类8方法不同于原APK，不作纯OEM基线。13保持open，本轮没有设备操作或生产代码修改。

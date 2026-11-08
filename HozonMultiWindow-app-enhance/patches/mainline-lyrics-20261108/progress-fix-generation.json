@@ -1,0 +1,29 @@
+{
+  "reason": "Preserve OEM progress for null lyric metadata under unchanged selection/ingress; provider still requires track.",
+  "generation": {
+    "report": ".work/feature-generation-xazotd1j/report.json",
+    "sha256": "712e6c7b2b9cc4ff0d6d44a5f380299349b7cf2187b0722cd0d94d41bcfd4816"
+  },
+  "changedGeneratedClasses": [
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+      "beforeSha256": "e57252eb6404a271a5ae948d2548dd989dd7bb0cd27a6d1ab0deadfdc6198238",
+      "afterSha256": "27a5de4ce8b8bd13c2ee3781de8a1180e91682715f1c9a4cc7a920813393cfe2"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+      "beforeSha256": "d6f397e218006e6368f65a18ed55a01e5376d79288a78fab6c11c26a93ff3c9b",
+      "afterSha256": "c248388f92a33e0bc6f0f4be7c9e50f30d97a5eadd45059739b797e316204617"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+      "beforeSha256": "3883fee192714a84c452346c7187b5859e42d634948e43481bafe1b7965fb44b",
+      "afterSha256": "52e6c9257a02ecbbce7f06ab3960e83caa995d807e1f9f211617850274413f5d"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "beforeSha256": "f231f9bbdaef61a7ce600d4869729cce72a904faf62069085e37117a52bf166e",
+      "afterSha256": "d045693b3174529d6b1d88a45d37c6a6807b281a193ff28a3f5da9ebd1c1313a"
+    }
+  ]
+}

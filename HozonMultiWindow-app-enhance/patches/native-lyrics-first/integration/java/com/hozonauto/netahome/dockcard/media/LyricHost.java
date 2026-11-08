@@ -15,7 +15,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
     final WeakReference<Object> holder;
     final ViewGroup root;
     final SmallLyricView view;
-    private final View expand, progress, panel, cover, coverContainer, nativeLyric, spinner, small, empty;
+    private final View expand, progress, panel, cover, coverContainer, nativeLyric, spinner, small, thumbnail, empty;
     private final Field bigField;
     private final TextView title, subtitle;
     private CharSequence oldTitle, oldSubtitle;
@@ -39,6 +39,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         nativeLyric = required("lyric_view");
         spinner = required("lyric_progress_bar");
         small = required("rl_small_content");
+        thumbnail = required("iv_small_cover");
         empty = required("dock_card_media_empty");
         title = (TextView) required("tv_music_title");
         subtitle = (TextView) required("tv_music_subtitle");
@@ -90,7 +91,8 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
                 if (metadataFallback) metadata(track, big); else restore();
                 return false;
             }
-            if (metadataMode) restore();
+            // The paired layout keeps compact metadata above the lyric region.
+            metadata(track, big);
             Rect source = box(expand), controls = box(panel);
             int top, bottom;
             if (big) {
@@ -99,22 +101,22 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
                 override(cover, View.VISIBLE);
                 Rect disk = box(cover);
                 if (disk.height() <= 0 || disk.width() <= 0) return fallback(track, big, strictNative);
-                top = Math.max(source.bottom + 9, disk.bottom + 40);
+                top = Math.max(source.bottom + 9, disk.bottom + 20);
                 bottom = Math.min(box(progress).top - 30, controls.top - 9);
             } else {
                 top = source.bottom + 9;
                 bottom = controls.top - 9;
                 if (progress.isShown()) bottom = Math.min(bottom, box(progress).top - 9);
             }
-            int left = root.getPaddingLeft() + 12, right = root.getWidth() - root.getPaddingRight() - 12;
+            int left = root.getPaddingLeft();
+            int right = Math.min(root.getWidth() - root.getPaddingRight(), left + 546);
             top = Math.max(root.getPaddingTop(), top);
             bottom = Math.min(root.getHeight() - root.getPaddingBottom(), bottom);
             int height = Math.min(big ? bottom - top : 145, bottom - top);
             if (right <= left || height < 90) return fallback(track, big, strictNative);
             override(nativeLyric, View.INVISIBLE);
             override(spinner, View.INVISIBLE);
-            // Native title/subtitle share the lyric region in both modes; preserve their layout allocation.
-            override(small, View.INVISIBLE);
+            // Title, artist and thumbnail remain visible in their compact layout.
             if (view.getLeft() != left || view.getTop() != top || view.getRight() != right
                     || view.getBottom() != top + height) view.layout(left, top, right, top + height);
             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
@@ -155,7 +157,9 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             if (!track.artist.contentEquals(subtitle.getText())) subtitle.setText(track.artist);
         }
         override(nativeLyric, View.INVISIBLE); override(spinner, View.INVISIBLE);
-        override(small, track == null ? View.INVISIBLE : View.VISIBLE);
+        int visibility = track == null ? View.INVISIBLE : View.VISIBLE;
+        override(small, visibility); override(thumbnail, visibility);
+        override(title, visibility); override(subtitle, visibility);
         if (big) { override(coverContainer, View.VISIBLE); override(cover, View.VISIBLE); }
     }
 

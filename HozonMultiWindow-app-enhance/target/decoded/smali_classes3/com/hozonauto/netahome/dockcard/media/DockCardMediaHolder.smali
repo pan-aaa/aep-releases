@@ -181,6 +181,9 @@
 
     invoke-virtual {p1, v0}, Lcom/hozonauto/commonbase/utils/FontScaleManager;->addFontScaleChangedListener(Lcom/hozonauto/commonbase/utils/FontScaleManager$FontScaleChangedListener;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->bind(Ljava/lang/Object;)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->bind(Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -2334,6 +2337,11 @@
     .locals 2
 
     .line 100
+    invoke-static {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->selectExternal(Ljava/lang/Object;II)Z
+    move-result v0
+    if-eqz v0, :sources_oem_selection
+    return-void
+    :sources_oem_selection
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2413,6 +2421,7 @@
     .locals 3
 
     .line 216
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
 
     move-result-object v0
@@ -2467,6 +2476,9 @@
 
     if-eqz p1, :cond_0
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
     return-void
 
     .line 221
@@ -2513,6 +2525,9 @@
 
     if-ne v0, p1, :cond_3
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
     return-void
 
     .line 232
@@ -2569,12 +2584,18 @@
 
     if-nez p1, :cond_5
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
     return-void
 
     .line 243
     :cond_5
     invoke-virtual {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
     return-void
 .end method
 
@@ -2732,6 +2753,12 @@
         }
     .end annotation
 
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
+    move-result v0
+    if-nez v0, :sources_oem_anonymous
+    return-void
+    :sources_oem_anonymous
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
     const/4 v0, -0x1
 
     .line 638
@@ -2764,6 +2791,8 @@
     .line 644
     invoke-static {p1, p2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
     return-void
 
     .line 647
@@ -2780,11 +2809,15 @@
     .line 651
     invoke-direct {p0, v0, p2}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->updateSmallCardByLyric(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;Z)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
     return-void
 
     .line 655
     :cond_1
     invoke-direct {p0, v0, p2}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->updateBigCardByLyric(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;Z)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
 
     return-void
 .end method
@@ -2797,6 +2830,12 @@
     .end param
 
     .line 407
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->renderExternal(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :sources_oem_view
+    return-void
+    :sources_oem_view
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getInstance()Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
     move-result-object v0
@@ -2844,6 +2883,8 @@
 
     if-nez v0, :cond_0
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
     return-void
 
     .line 415
@@ -2880,6 +2921,8 @@
 
     .line 422
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->updateEmptyView(I)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
 
     return-void
 
@@ -2920,6 +2963,8 @@
     .line 429
     :cond_4
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->updateEmptyView(I)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
 
     return-void
 
@@ -3621,6 +3666,8 @@
 
     invoke-virtual {p1, v6}, Landroid/widget/RelativeLayout;->setVisibility(I)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
     return-void
 
     .line 552
@@ -3641,6 +3688,8 @@
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;->rlMusicProgress:Landroid/widget/RelativeLayout;
 
     invoke-virtual {p1, v6}, Landroid/widget/RelativeLayout;->setVisibility(I)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
 
     return-void
 
@@ -3712,6 +3761,8 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
+
     return-void
 .end method
 
@@ -3719,6 +3770,11 @@
     .locals 3
 
     .line 615
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
+    move-result v0
+    if-nez v0, :sources_oem_anonymous
+    return-void
+    :sources_oem_anonymous
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getInstance()Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
     move-result-object v0

@@ -1,0 +1,8 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#lambda$new$0$DockCardMediaHolder(II)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#lambda$new$0$DockCardMediaHolder(II)V
+@@ -4,0 +5,5 @@
++    invoke-static {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->selectExternal(Ljava/lang/Object;II)Z
++    move-result v0
++    if-eqz v0, :sources_oem_selection
++    return-void
++    :sources_oem_selection

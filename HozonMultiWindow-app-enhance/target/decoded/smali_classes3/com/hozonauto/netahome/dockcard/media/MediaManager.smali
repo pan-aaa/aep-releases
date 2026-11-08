@@ -220,6 +220,11 @@
     .locals 2
 
     .line 155
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->selectedExternalId()I
+    move-result v0
+    if-eqz v0, :sources_oem_mode
+    return v0
+    :sources_oem_mode
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mCurrentMode:Ljava/lang/Integer;
 
     monitor-enter v0
@@ -287,6 +292,11 @@
 .method public getSourceName(I)Ljava/lang/String;
     .locals 1
 
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->externalName(I)Ljava/lang/String;
+    move-result-object v0
+    if-eqz v0, :sources_oem_name
+    return-object v0
+    :sources_oem_name
     packed-switch p1, :pswitch_data_0
 
     const-string p1, ""
@@ -485,6 +495,12 @@
     .locals 4
 
     .line 205
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemMetadata(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataChanged(I)V
     invoke-virtual {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getMediaInfo(I)Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;
 
     move-result-object v0
@@ -571,6 +587,7 @@
     .locals 1
 
     .line 228
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onProgress(I)V
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mMediaHolder:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
 
     if-eqz v0, :cond_0
@@ -640,6 +657,7 @@
     .locals 1
 
     .line 143
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataRemoved(I)V
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mMediaInfoMap:Ljava/util/HashMap;
 
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -670,6 +688,12 @@
     .locals 4
 
     .line 161
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onSourceChanged(I)V
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mCurrentMode:Ljava/lang/Integer;
 
     monitor-enter v0

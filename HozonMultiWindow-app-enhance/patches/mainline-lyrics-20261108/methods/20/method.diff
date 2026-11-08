@@ -1,0 +1,12 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
+@@ -8,0 +9,6 @@
++    invoke-static/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemInfo(Ljava/lang/Object;)Z
++    move-result v0
++    if-nez v0, :sources_oem_info
++    return-void
++    :sources_oem_info
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeIngress()V
+@@ -460,0 +467,2 @@
++    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
++    move-result-object v3

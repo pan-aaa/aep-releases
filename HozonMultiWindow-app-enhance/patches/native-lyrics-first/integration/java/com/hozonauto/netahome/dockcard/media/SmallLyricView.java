@@ -62,7 +62,7 @@ public final class SmallLyricView extends View implements Runnable {
         float lineHeight = Math.min(48f, getHeight() / 3f);
         current.setTextSize(Math.min(34f, lineHeight * 0.72f));
         normal.setTextSize(Math.min(28f, lineHeight * 0.60f));
-        int half = big ? Math.max(1, (Math.min(9, (int) (getHeight() / lineHeight)) - 1) / 2) : 1;
+        int half = big ? Math.max(1, (Math.min(5, (int) (getHeight() / lineHeight)) - 1) / 2) : 1;
         float baseline = getHeight() / 2f - (current.ascent() + current.descent()) / 2f;
         float edge = 12f, width = Math.max(0, getWidth() - edge * 2);
         for (int delta = -half; delta <= half; delta++) {

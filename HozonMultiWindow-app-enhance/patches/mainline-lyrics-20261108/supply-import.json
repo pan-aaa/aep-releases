@@ -1,0 +1,51 @@
+{
+  "profile": "historical",
+  "strictProfileRegistered": false,
+  "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\CANDIDATE-MANIFEST.json",
+  "manifestSha256": "43f26b845c2c850a1c4b191fbe8b7ec79e0183257847b4b5038a3cfe88e95b02",
+  "compile": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\COMPILE-ABI-CHECK.json",
+  "compileSha256": "8b63531290daaf6ed49a40a160ae4718137152f370e3eb990a7170262bd02384",
+  "files": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "importSha256": "9e25e748c9543e2b61ea56285a4a4d8b1a713db5f5651fbd9c8350e4e8ee3122"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "importSha256": "1a21a133f1f02fe18bfbb26d6d5d50e8b72642b156ca7b34fea0d7f54248c2ab"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "importSha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "importSha256": "576f742182c0588392b0bb70fee54b1413b102bd7ffc924934a357631b2b00fb"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "importSha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "importSha256": "000ecb5b3d169952efdc5b1b7798df366fae105d17269e7b55f300b5e53a6e35"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.java",
+      "importSha256": "71afee7817f268b9a07ac2733f4f09c9a204c02d427ec0f83e08f829e8a3c3c6"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108\\candidate\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+      "destination": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "importSha256": "49178ecb4c6f4db778cab6d0373cc5cbf32c5b67210cda6546bdd89226399b07"
+    }
+  ],
+  "boundary": "Original metadata-search behavior; anonymous native events remain unable to prove source identity. Runtime unverified."
+}

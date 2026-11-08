@@ -413,3 +413,13 @@
 - 读取既有网易N(JIJ)、匿名s0/t0及NCMAudioPlayer分离native getter/preload证据，未将前后ID相同当原子快照。合同登记可信提供方签名、明确选择、状态/seek代次与时间/顺序字段、最小驻车合法验证和曲目信息回退。技术API检索未返回正文，本轮编译/ABI结论以本地android.jar及已取证实际DEX为据，不称在线文档已核实。
 - 主线串行规范/规格复核：本切片0项待修，网易可信端点/状态、QQ授权与采样、生产/实车仍三类缺口。审阅经验1659的两份工具diff，发现release_contract默认plan的previous绑定需补正，未直接复制应用。主线target/metadata/scripts/out未改，不新建/唤醒会话，不把dispatch待投递改成已执行。
 - 本轮无单元测试、应用执行、ADB、实际媒体命令、安装、播放、车辆动作、采集启用、上传、推送或外部发布；候选与精确文档按implement提交当前main。新代码编译不等于严格端到端可用，工单10保持open。
+
+### 2026-11-08 统一主工程阶段合入（V2.0.8预留）
+
+- 按用户最新统一主工程与阶段包要求，唯一生产和发行根保持本工程；不再新建工程/工作树。原经验供词候选接入 target/java，严格十一源继续留patches，未伪造源身份或Sampler，未新增产品模式。旧V2.0.7已有车端挂载SHA证据；更早日志中的“仅V2.0.3已确认”不覆盖后续事实。
+- 四布局、第三方8源和供词8源已合入；主线新增固定诊断LyricDiagnostics，选择第三方时歌词render/refresh退出、Native/State队列捕获选择Stamp，SourceCard显式恢复标题/歌手可见。9宿主53方法逐方法写入，11共同入口执行顺序及原文/diff见patches/mainline-lyrics-20261108/SHARED-METHODS.md及hosts.json。字段/其他方法保持。
+- 生成器明确固定同包58个OEM宿主，拒绝生成家族冒充宿主、缺失、未知旧类和摘要漂移。release_contract绑定实际传入plan的previousRecord。固定Python生成报告.work/feature-generation-3uug10s1/report.json通过并安装62类；生产22Java。
+- 组合门禁.work/mainline-lyrics-check-typ2ujtm/report.json：71类隔离汇编，480方法/3446invoke，实际Android及宿主ABI错误0/未解析0。原9采集/图标生成类字节不变；除明确媒体宿主与两布局，原14429文件保持，包括G05、四态采集/有界落盘、故障卡、状态逻辑及SO。未改变采集等待状态判断。
+- 资源专用编译/链接后核2676条，精确差异仅两XML，资源表/Manifest保持。初次缺cache目录、第二次错误要求资源表变化的失败报告保留，新resource-link-audit.json记录真实后验。未生成完整APK或签包；不是另一完整工程。
+- V2.0.8由本工程统一预留，发行计划含79项精确源输入差异及两项编译XML摘要。完成短审、提交和冻结后仅由既有原出包会话从本工程执行唯一入口；冻结期间target/metadata/生成脚本暂停写入。“＋音源管理”、严格词及实车可见链均未计通过。无单元测试、设备动作、安装、发布或推送。
+- 独立规格短审发现缺标题时歌词守卫吞原车进度[P2]；已修为同选择/ingress下identity与track均null时仍执行原任务，onProgress无track仍返回、不制造供词样本。最新生成feature-generation-xazotd1j（62类）和组合mainline-lyrics-check-sxymgg4t（71类、480方法/3446invoke）重新通过；资源未改。旧短审及首次报告保留，需以最新verification.json作为冻结验证指针。

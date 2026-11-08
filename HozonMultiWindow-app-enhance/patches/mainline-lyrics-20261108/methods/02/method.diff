@@ -1,0 +1,4 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali#onStartTrackingTouch(Landroid/widget/SeekBar;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali#onStartTrackingTouch(Landroid/widget/SeekBar;)V
+@@ -4,0 +5 @@
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beginSeek()V

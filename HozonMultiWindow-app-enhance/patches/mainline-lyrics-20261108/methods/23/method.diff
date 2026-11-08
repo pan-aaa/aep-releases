@@ -1,0 +1,9 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onProgressChanged(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onProgressChanged(I)V
+@@ -27,0 +28,6 @@
++    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->guardProgressTask(Ljava/lang/Runnable;)Ljava/lang/Runnable;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
++    move-result-object v0

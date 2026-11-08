@@ -1,0 +1,20 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#onMusicCardSizeChanged(Z)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#onMusicCardSizeChanged(Z)V
+@@ -4,0 +5 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
+@@ -58,0 +60,3 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
+@@ -104,0 +109,3 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
+@@ -160,0 +168,3 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V
+@@ -166,0 +177,3 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V
++
++    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshSelected()V

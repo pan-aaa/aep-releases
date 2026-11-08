@@ -1,0 +1,16 @@
+[
+  {
+    "path": "target/decoded/res/layout/dock_card_item_media.xml",
+    "beforeSha256": "95622a44eb21537b8837a6edcd21c0239537c28bf4b3d0aa00aa3c154fbd0959",
+    "afterSha256": "33841b026221317649e656c5ae1888c18ff6863e88e0a57864e482e7846d109e",
+    "candidate": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\reference-comparison\\candidate\\decoded\\res\\layout\\dock_card_item_media.xml",
+    "namedViewsPreserved": 14
+  },
+  {
+    "path": "target/decoded/res/layout/dock_card_media_cover_or_lyric.xml",
+    "beforeSha256": "087aede41ae0cb4e276b0d40598bd63d31f1368f8b3e142465397ee647449f55",
+    "afterSha256": "c9dfcdb3c60bf43860e1656100c2b98543ae9b1999a4abc297bf0cbff87ee7f7",
+    "candidate": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\reference-comparison\\candidate\\decoded\\res\\layout\\dock_card_media_cover_or_lyric.xml",
+    "namedViewsPreserved": 4
+  }
+]

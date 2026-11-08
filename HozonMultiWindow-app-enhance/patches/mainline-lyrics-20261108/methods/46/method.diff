@@ -1,0 +1,13 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#initSoundIconPics()V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#initSoundIconPics()V
+@@ -3,0 +4 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->init(Ljava/lang/Object;)V
+@@ -45,0 +47 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
+@@ -52 +54 @@
+-    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/utils/XNGsonUtils;->jsonToArrayList(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;
++    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->restoreLegacy(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;
+@@ -69,0 +72 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
+@@ -202,0 +206 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V

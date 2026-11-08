@@ -780,6 +780,8 @@
 
     invoke-direct {v0, p2, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$4S3g54-M7dmIclR9HaFmr2NqtiE;-><init>(ZI)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1336,6 +1338,11 @@
     .locals 3
 
     .line 855
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaManager;
 
     move-result-object v0
@@ -1383,6 +1390,8 @@
 
     invoke-direct {v1, p0, p1, v0}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$c4Hpeskr2889xCWIG3iPK6Xe6cY;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZ)V
 
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v1
     invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1391,6 +1400,11 @@
 .method public controlChangeRepeatMode(I)V
     .locals 5
 
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_0
@@ -1498,6 +1512,8 @@
 
     invoke-direct {v1, p0, p1, v0}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$z7xFiDPuBjcBUVPFkvtZvkSMYGU;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;II)V
 
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v1
     invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     :cond_5
@@ -1508,6 +1524,14 @@
     .locals 2
 
     .line 789
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_control
+    const/4 v0, 0x0
+    const/4 v1, 0x3
+    invoke-static {p1, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->control(III)V
+    return-void
+    :sources_oem_control
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1540,6 +1564,8 @@
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$4Dty9g53X9bwJpQCzd1lCrtx8AM;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1549,6 +1575,14 @@
     .locals 2
 
     .line 762
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_control
+    const/4 v0, 0x0
+    const/4 v1, 0x2
+    invoke-static {p1, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->control(III)V
+    return-void
+    :sources_oem_control
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1572,6 +1606,8 @@
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$l_5LX8uoF47gVKuYh1ZWkCpMh_w;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1581,6 +1617,14 @@
     .locals 3
 
     .line 743
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_control
+    const/4 v0, 0x0
+    const/4 v1, 0x1
+    invoke-static {p1, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->control(III)V
+    return-void
+    :sources_oem_control
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1659,6 +1703,8 @@
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$qrKD7Q-_VxXrIilfI0aqho-PUIQ;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1668,6 +1714,14 @@
     .locals 2
 
     .line 803
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_control
+    const/4 v1, 0x5
+    invoke-static {p1, v1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->control(III)V
+    return-void
+    :sources_oem_control
+    invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onSeek(II)V
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1691,6 +1745,8 @@
 
     invoke-direct {v0, p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$d6Z8E9LzJ9NJgJwmyHxb50w6GCs;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;II)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1700,6 +1756,14 @@
     .locals 2
 
     .line 775
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_control
+    const/4 v0, 0x0
+    const/4 v1, 0x4
+    invoke-static {p1, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->control(III)V
+    return-void
+    :sources_oem_control
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1732,6 +1796,8 @@
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$r_3m2AsW_0HRuHLp_EWAI_sSgkE;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -1794,6 +1860,11 @@
     .locals 2
 
     .line 865
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1835,6 +1906,11 @@
     .locals 2
 
     .line 845
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1866,6 +1942,11 @@
     .locals 2
 
     .line 793
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1897,6 +1978,11 @@
     .locals 2
 
     .line 765
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1928,6 +2014,11 @@
     .locals 2
 
     .line 752
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1959,6 +2050,11 @@
     .locals 4
 
     .line 806
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -1992,6 +2088,11 @@
     .locals 2
 
     .line 779
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -2060,7 +2161,11 @@
 
     iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
 
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v4
+    if-eqz v4, :sources_skip_reconnect_select
     invoke-interface {v1, v2}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->setMediaSource(I)V
+    :sources_skip_reconnect_select
 
     const/4 v1, 0x0
 
@@ -2153,6 +2258,9 @@
 
     iget v3, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
 
+    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v4
+    if-eqz v4, :sources_skip_reconnect_info
     invoke-interface {v2, v1, v3}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaInfo(II)Lof/mediaserver/hz/HzMediaInfo;
 
     move-result-object v1
@@ -2161,6 +2269,7 @@
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIAudioSourceCallback:Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;
 
     invoke-interface {v2, v1}, Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;->onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
+    :sources_skip_reconnect_info
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -2194,6 +2303,11 @@
     .locals 2
 
     .line 732
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
 
@@ -2225,6 +2339,11 @@
     .locals 1
 
     .line 718
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     :try_start_0
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mediaConnected:Z
 
@@ -2254,6 +2373,12 @@
     .locals 2
 
     .line 728
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_open
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->open(I)Z
+    return-void
+    :sources_oem_open
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2292,6 +2417,8 @@
 
     invoke-direct {v0, p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$rQWdcGmVBh49R4U8sosze7aZWwI;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;II)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void
@@ -2301,6 +2428,11 @@
     .locals 2
 
     .line 714
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
+    move-result v0
+    if-nez v0, :sources_oem_only
+    return-void
+    :sources_oem_only
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
 
     .line 715
@@ -2327,6 +2459,8 @@
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$sJVvaz6CDGgJJHrP0UL7u7KMNUU;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)V
 
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
     return-void

@@ -302,6 +302,7 @@
 .method private initSoundIconPics()V
     .locals 9
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->init(Ljava/lang/Object;)V
     const-string v0, "sound.mode.sp_1.0"
 
     .line 198
@@ -344,13 +345,14 @@
     .line 201
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->initSoundData()V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
     return-void
 
     .line 205
     :cond_0
     const-class v1, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;
 
-    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/utils/XNGsonUtils;->jsonToArrayList(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->restoreLegacy(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/ArrayList;
 
     move-result-object v0
 
@@ -368,6 +370,7 @@
     .line 207
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->initSoundData()V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
     return-void
 
     :cond_1
@@ -501,6 +504,7 @@
 
     invoke-static {v2, v0}, Lcom/hozonauto/commonbase/utils/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -553,6 +557,7 @@
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->bind(Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -820,6 +825,7 @@
 
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView$Adapter;->notifyDataSetChanged()V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->refresh(Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -901,6 +907,7 @@
 
     move-result p1
 
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beforeSelect(I)V
     invoke-interface {v1, v0, p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;->onPageSelect(II)V
 
     :cond_0
@@ -1053,6 +1060,9 @@
 
     move-result v0
 
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->restoredId(Ljava/lang/Object;I)I
+    move-result v0
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beforeSelect(I)V
     invoke-virtual {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->showCurIcon(I)V
 
     return-void
@@ -1174,6 +1184,7 @@
     if-eqz v0, :cond_5
 
     .line 131
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beforeSelect(I)V
     invoke-interface {v0, p1, p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;->onPageSelect(II)V
 
     :cond_5
@@ -1195,6 +1206,7 @@
 
     if-eqz p1, :cond_0
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
     return-void
 
     :cond_0
@@ -1318,6 +1330,7 @@
     .line 104
     invoke-direct {p0, v1, p1, p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->showIconView(ZZZ)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
     return-void
 .end method
 

@@ -1,0 +1,12 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onPlayStateChanged(IZ)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onPlayStateChanged(IZ)V
+@@ -2 +2 @@
+-    .locals 0
++    .locals 1
+@@ -8,0 +9,6 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemMetadata(I)Z
++    move-result v0
++    if-nez v0, :sources_state_ingress
++    return-void
++    :sources_state_ingress
++    invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onPlaybackState(IZ)V

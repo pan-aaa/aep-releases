@@ -1,0 +1,4 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#removeMediaInfo(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#removeMediaInfo(I)V
+@@ -4,0 +5 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataRemoved(I)V

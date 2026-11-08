@@ -1,0 +1,14 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali#onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali#onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V
+@@ -25,0 +26,9 @@
++    invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->bindIcon(Landroid/widget/ImageView;I)Z
++    move-result v1
++    if-nez v1, :sources_icon_bound
++    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;->iconList:Ljava/util/List;
++    invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
++    move-result-object v1
++    check-cast v1, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;
++    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;->getMediaSource()I
++    move-result v1
+@@ -31,0 +41 @@
++    :sources_icon_bound

@@ -39,6 +39,12 @@
     .locals 7
 
     .line 311
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->handleClick(Ljava/lang/Object;Landroid/view/View;)Z
+    move-result v0
+    if-eqz v0, :sources_oem_click
+    return-void
+    :sources_oem_click
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0

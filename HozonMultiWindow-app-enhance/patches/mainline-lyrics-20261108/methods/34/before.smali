@@ -1,0 +1,30 @@
+.method public synthetic lambda$controlMediaNext$13$MediaStatusManager(I)V
+    .locals 2
+
+    .line 793
+    :try_start_0
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+
+    if-eqz v0, :cond_0
+
+    .line 794
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+
+    const/4 v1, 0x0
+
+    invoke-interface {v0, v1, p1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->skipToNext(II)V
+    :try_end_0
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p1
+
+    .line 797
+    invoke-virtual {p1}, Landroid/os/RemoteException;->printStackTrace()V
+
+    :cond_0
+    :goto_0
+    return-void
+.end method

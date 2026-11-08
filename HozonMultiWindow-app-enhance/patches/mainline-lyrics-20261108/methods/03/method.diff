@@ -1,0 +1,8 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali#onStopTrackingTouch(Landroid/widget/SeekBar;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali#onStopTrackingTouch(Landroid/widget/SeekBar;)V
+@@ -4,0 +5,5 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->finishSeek(Landroid/widget/SeekBar;)Z
++    move-result v0
++    if-eqz v0, :sources_oem_seek
++    return-void
++    :sources_oem_seek

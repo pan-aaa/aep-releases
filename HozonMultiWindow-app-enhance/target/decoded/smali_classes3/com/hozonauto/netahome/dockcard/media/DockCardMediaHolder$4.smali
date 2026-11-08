@@ -67,6 +67,7 @@
     .locals 1
 
     .line 290
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beginSeek()V
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
 
     const/4 v0, 0x1
@@ -80,6 +81,11 @@
     .locals 3
 
     .line 295
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->finishSeek(Landroid/widget/SeekBar;)Z
+    move-result v0
+    if-eqz v0, :sources_oem_seek
+    return-void
+    :sources_oem_seek
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
 
     const/4 v1, 0x0

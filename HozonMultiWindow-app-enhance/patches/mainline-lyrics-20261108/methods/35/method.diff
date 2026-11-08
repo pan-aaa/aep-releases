@@ -1,0 +1,8 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali#lambda$controlMediaPause$11$MediaStatusManager(I)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali#lambda$controlMediaPause$11$MediaStatusManager(I)V
+@@ -4,0 +5,5 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
++    move-result v0
++    if-nez v0, :sources_oem_only
++    return-void
++    :sources_oem_only

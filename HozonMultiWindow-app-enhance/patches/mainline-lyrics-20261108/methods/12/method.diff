@@ -1,0 +1,8 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#getSourceName(I)Ljava/lang/String;
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali#getSourceName(I)Ljava/lang/String;
+@@ -3,0 +4,5 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->externalName(I)Ljava/lang/String;
++    move-result-object v0
++    if-eqz v0, :sources_oem_name
++    return-object v0
++    :sources_oem_name

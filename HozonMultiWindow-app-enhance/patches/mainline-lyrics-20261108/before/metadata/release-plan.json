@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "reviewed": true,
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "target": "ep32-2.0.0",
+  "activationMode": "vin",
+  "productVersion": "V1.3.1",
+  "enhancementRevision": "V2.0.6",
+  "loggingGeneration": {
+    "directory": ".work/logging-generation-d3_e6za7",
+    "reportSha256": "2d5794d011fe60b927d56f1b7a8edf274ebed3fb0604fe65b3383527f44cd6c4"
+  },
+  "featureGeneration": {
+    "report": ".work/feature-generation-35wbj58q/report.json",
+    "sha256": "0412b2a3f5a7a10ef65b72f3855a94b9d174af7770cf12c59e62552891116cbe"
+  },
+  "allowedChanges": [
+    {
+      "path": "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+      "beforeSha256": "a9a5124944b8988fea198b08e23f3bc1b847b033d5521eaf029a811fc88081f6",
+      "afterSha256": "6a19fdbb2905fe9f41f1003417df1c54e0eeab7b64c88563dd47f0771297e8e9",
+      "beforeFile": "patches/logging-hosts/smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+      "methods": [
+        {
+          "signature": "updateNnpState(I)V",
+          "beforeSha256": "f960f4e57435d80bd5e3443df87222831ee9991ced484e9d1c4899e0784df42d",
+          "afterSha256": "62bd08812677963289890e708e46f67cac1144b063adf8287ab54555509a099b"
+        },
+        {
+          "signature": "updatePilotState(I)V",
+          "beforeSha256": "9061a82aeacfba85afce5f1199bf6ae5d6c4461df7f80ed7e7a21a353f68574c",
+          "afterSha256": "7edbeaaf8f7e04f3389dfdee05e91a37be2c4faf4bfb630bfc436609fa374a74"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "10927af80579b454ed937af0503a49d8331551880075743683b4a1c33f1da790",
+      "outsideMethodsAfterSha256": "10927af80579b454ed937af0503a49d8331551880075743683b4a1c33f1da790"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "beforeSha256": "6fed7c689c413dce047caa768fd4dc0aed9911d45858b182f21f9b3931c1d53f",
+      "afterSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+      "beforeFile": "metadata/release-preimages/multiwindow-05.33.33-20261106-185723972/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "methods": [
+        {
+          "signature": "initRightFaultView()V",
+          "beforeSha256": "924e0ebeb9a1b2158adb72baffc13876f43280a7cec69927d6573f7afd4e4fe6",
+          "afterSha256": "84acc9cfaad96d74f69b2e6e8d3a5902b50787df9597d559067933cdecf9f3bc"
+        },
+        {
+          "signature": "onCreate(Landroid/os/Bundle;)V",
+          "beforeSha256": "be27a5ef45a431b66e90c225553d99f954a98966c1739db85e0e99424aa009a7",
+          "afterSha256": "dfce2b907e7554f619e2540e4e240c7cd0ded7ae2f4b9083766bec96338eb291"
+        },
+        {
+          "signature": "onDestroy()V",
+          "beforeSha256": "e54b1835b4b344bfd4621e630466e91bca56dbbc11ab794aa7dd27b094ac61ee",
+          "afterSha256": "c2bffafa3f663e768bf39be149efc0fa530bd314f4277ff373e44478ff39160c"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "cb86c3789063e4b8cf95d83459fc2dd385bb79cdab9003c723e5152aaf5a291a",
+      "outsideMethodsAfterSha256": "cb86c3789063e4b8cf95d83459fc2dd385bb79cdab9003c723e5152aaf5a291a"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "beforeSha256": "926cbb105bfcd89fd73be165b133c186ebbbf64198d859b20f61e41486522f9f",
+      "afterSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1",
+      "beforeFile": "patches/logging-hosts/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "methods": [
+        {
+          "signature": "ssSaveLccBand(Landroid/content/Context;Z)V",
+          "beforeSha256": "7b0b6e23e2b718684e25609c4f8e026f23487c3f94b8129b87eba17c77668f13",
+          "afterSha256": "5e1cb7b3bb79dff2f706fc30b61ce24a90494d24187591a0091755810a9d2305"
+        },
+        {
+          "signature": "ssSaveNamingMode(Landroid/content/Context;I)V",
+          "beforeSha256": "8cdeaf611d639c11ceeff86a7795645e7cf63d8090f181f4185a8494d9de80c1",
+          "afterSha256": "60af6f1af7f60d2ce961272edf580704b88e5b1e62b1c93d6c24ee10f2658e0f"
+        },
+        {
+          "signature": "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+          "beforeSha256": "bb620291d2e07a74e14d5b2fd891b504fc9950a58153c527e261f7a63867a7f5",
+          "afterSha256": "6141f1d53924cab810a4e02ed63c5d8925d4e2ccdd5417a61888eeed637b8f1c"
+        },
+        {
+          "signature": "ssSaveState(Landroid/content/Context;Z)V",
+          "beforeSha256": "aa5d0aabe426617799dd6c5a36d29ec2ab8ae7fb7e330bffc412e87e132de9c7",
+          "afterSha256": "1ff0c813f06945b74061a74102c9153e732bed56f4848b1f8cf8fc59c41cdc69"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "ab549b77fa24e0413a1c8437a4fcb14a69f43deb0cc5ea9cb6cd8521e5ed87f6",
+      "outsideMethodsAfterSha256": "ab549b77fa24e0413a1c8437a4fcb14a69f43deb0cc5ea9cb6cd8521e5ed87f6"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "beforeSha256": null,
+      "afterSha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+      "beforeSha256": null,
+      "afterSha256": "67d93ab7ad510385af9e8731435e406356585e3d17e6e5c12eef80e51eeec761"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+      "beforeSha256": null,
+      "afterSha256": "7b77f4c0e88a5b6e5a07fac9f87896e99fe3f9c5e6dd6667548a1d5fc161b203"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+      "beforeSha256": null,
+      "afterSha256": "3e1f8995e05c01b63bce2c65353c5f22d0d0b149e1d1bc9392723aed19461e42"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "beforeSha256": null,
+      "afterSha256": "5e90cefea6ad57e532ad6864107c47cce5c5592b8ddac9edc1b46cbed1fcba6d"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+      "beforeSha256": null,
+      "afterSha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "beforeSha256": null,
+      "afterSha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "beforeSha256": null,
+      "afterSha256": "0c1b5351ad5625b708c4e717324c113c7ea92f1d9924c9585709b772dc45b8b6"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "beforeSha256": null,
+      "afterSha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "beforeSha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+      "afterSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "beforeFile": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "methods": [
+        {
+          "signature": "makeDecisionPts()V",
+          "beforeSha256": "c703eb011488320890d2d5b7d9ac2cc07475804a98b4298364c5e5e2e5bdd252",
+          "afterSha256": "846cf35f7909ad2530c7f77f6b73cceadb3c4555a2c429de9d7334eba3ca6081"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "1022377880815c77605d864453ee5461a1edcb0d9c05c22822b7d2a32da24a1f",
+      "outsideMethodsAfterSha256": "1022377880815c77605d864453ee5461a1edcb0d9c05c22822b7d2a32da24a1f"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "beforeSha256": "72f339dd8b0fe7eac0b9f388672e5bb266cc6d6b7341583ecd8031e314d95da9",
+      "afterSha256": "df60dee1a5e78d728ba8d0b3b99a4cbf06d9a5c8625189ba2084c37ee0bbd9f3",
+      "beforeFile": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "methods": [
+        {
+          "signature": "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+          "beforeSha256": "25c24795312ec6254d7e92c44db782fcbe201d7340c4c496a603635326a50c72",
+          "afterSha256": "eb0968384831f3cbded153be324863bae33d5c6748f9c70736587f6154f39ff8"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "43593eea13b54f5ad488dbc5a4dde6000e3f2fd84052a3f0408ae4fd10491478",
+      "outsideMethodsAfterSha256": "43593eea13b54f5ad488dbc5a4dde6000e3f2fd84052a3f0408ae4fd10491478"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "beforeSha256": "195c86d52034dfe56d1f196c8b8570d9f05afd1810a4262fc779712e7baea692",
+      "afterSha256": "021cbd0aa451926fc9c5f8e4142e029f8d9a46a16f9ed10607032c08abf386b7",
+      "beforeFile": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "methods": [
+        {
+          "signature": "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+          "beforeSha256": "89193c1cf9ab1e0285fd814d14576ba254e245a5f4c20d73e4c2ab2468d857ab",
+          "afterSha256": "c40bc051b271f628664bdf229d139a79f8fbe68f6f8b7509badbd8fcffe9559f"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "fef858c56c4d5e94ee5a2866703eabf73af6b00b6366c2d8a345e533c9a49f1f",
+      "outsideMethodsAfterSha256": "fef858c56c4d5e94ee5a2866703eabf73af6b00b6366c2d8a345e533c9a49f1f"
+    }
+  ],
+  "allowedArchiveChanges": []
+}

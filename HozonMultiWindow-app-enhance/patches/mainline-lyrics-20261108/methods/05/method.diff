@@ -1,0 +1,6 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#<init>(Landroid/view/View;)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali#<init>(Landroid/view/View;)V
+@@ -143,0 +144,3 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->bind(Ljava/lang/Object;)V
++
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->bind(Ljava/lang/Object;)V

@@ -51,6 +51,22 @@ def main():
     watched = {cfg_path: sha(cfg_path), ROOT / "metadata/local-tools.json": sha(ROOT / "metadata/local-tools.json")}
     for path in sources:
         watched[path] = sha(path)
+    # Generated features may share a package with OEM hosts. Preserve only the
+    # exact reviewed host inventory; a generated class family is never a host.
+    preserved_hosts = cfg.get("preservedHostClasses", [])
+    preserved_paths, preserved_owners = set(), set()
+    source_owners = {"L" + p.relative_to(src_root).as_posix()[:-5] for p in sources}
+    for item in preserved_hosts:
+        path = located(item["path"])
+        require(path.is_relative_to(ROOT / "target/decoded" / cfg["dexPartition"]), "Preserved host in wrong partition")
+        owner = definition(path.read_bytes())["owner"]
+        require(owner == item["class"] and any(owner.startswith("L" + p) for p in prefixes), "Preserved host owner/scope differs")
+        require(not any(owner == p + ";" or owner.startswith(p + "$") for p in source_owners), "Generated class family cannot be preserved as OEM")
+        require(item["path"] not in preserved_paths and owner not in preserved_owners, "Duplicate preserved host")
+        require(sha(path) == item["sha256"], "Preserved host hash differs: " + item["path"])
+        preserved_paths.add(item["path"])
+        preserved_owners.add(owner)
+        watched[path] = item["sha256"]
     work = Path(tempfile.mkdtemp(prefix="feature-generation-", dir=ROOT / ".work"))
     for name in ("classes", "src", "stub-src", "stub-classes", "empty-sourcepath", "dex", "driver", "smali", "logs", "tmp", "java-home", "cache", "home"):
         (work / name).mkdir()
@@ -67,7 +83,7 @@ def main():
                                    ("regenerate_features.py", "regenerate_logging.py", "smali_static_checks.py", "release_contract.py", "snapshot_log_methods.py")},
               "sources": [{"path": p.relative_to(ROOT).as_posix(), "sha256": sha(p)} for p in sources],
               "compileOnlyStubs": [], "hostContracts": [], "commands": [], "generated": [], "inputsUnchanged": False,
-              "stubInDex": None, "installed": False,
+              "stubInDex": None, "installed": False, "preservedHostClasses": preserved_hosts,
               "boundary": "Static compilation/closure only; reflection contracts require host review and device behavior remains unverified."}
     def run(label, command):
         command = [str(x) for x in command]
@@ -161,7 +177,9 @@ def main():
             destination_root = ROOT / "target/decoded" / cfg["dexPartition"]
             expected = {i["path"] for i in report["generated"]}
             existing = {p.relative_to(ROOT).as_posix() for prefix in prefixes for p in (destination_root / prefix).rglob("*.smali")}
-            require(not existing - expected, "Stale generated classes present; review/removal required: " + str(sorted(existing - expected)))
+            require(not expected & preserved_paths and not defined & preserved_owners, "Generated output collides with pinned OEM host")
+            require(preserved_paths <= existing, "Pinned OEM host is missing")
+            require(not existing - expected - preserved_paths, "Stale generated classes present; review/removal required: " + str(sorted(existing - expected - preserved_paths)))
             # Generation is not release authorization: installation never edits release-plan.
             for item in report["generated"]:
                 destination = located(item["path"])

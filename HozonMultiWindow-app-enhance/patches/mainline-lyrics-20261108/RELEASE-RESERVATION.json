@@ -1,0 +1,20 @@
+{
+  "enhancementRevision": "V2.0.8",
+  "profile": "historical",
+  "project": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "ownerThread": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "buildThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "frozen": false,
+  "buildStarted": false,
+  "reviewed": true,
+  "planSha256": "9ae2b173cf83f50946bb708b56325e185afafef0752f78316cdbec2e714a59c4",
+  "metadataSha256": "6a82af8000d7dbbdae88ea1bcc27430057ea2d3638b0e1fd629159692191b681",
+  "strictNativeComplete": false,
+  "sourcePickerIncluded": false,
+  "coordinatorReview": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\dispatch-20261108\\coordinator-progress-fix-review-20261108.json",
+  "coordinatorReviewSha256": "ae3db11420b98c8bfcc4e8a951fce272477ece32c8b614a11d63957365eadaa1",
+  "generation": {
+    "report": ".work/feature-generation-xazotd1j/report.json",
+    "sha256": "712e6c7b2b9cc4ff0d6d44a5f380299349b7cf2187b0722cd0d94d41bcfd4816"
+  }
+}

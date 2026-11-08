@@ -1,0 +1,4 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#showIconView(ZZZ)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali#showIconView(ZZZ)V
+@@ -264,0 +265 @@
++    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->refresh(Ljava/lang/Object;)V

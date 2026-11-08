@@ -1,0 +1,9 @@
+--- smali_classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali#startPlayActivity(II)V
++++ smali_classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali#startPlayActivity(II)V
+@@ -4,0 +5,6 @@
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
++    move-result v0
++    if-nez v0, :sources_oem_route
++    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->open(I)Z
++    return-void
++    :sources_oem_route

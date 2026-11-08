@@ -179,6 +179,39 @@ def check_feature_generation(plan):
         require(target.parts[len(ROOT.parts) + 2] == "smali_classes3", "Unexpected feature DEX partition")
     require(set(report["dexClasses"]) == {i["class"] for i in report["generated"]}, "Feature class closure differs")
     require(sha(located(report["configuration"]["path"])) == report["configuration"]["sha256"], "Feature configuration changed")
+    cfg = read_json(located(report["configuration"]["path"]))
+    preserved = cfg.get("preservedHostClasses", [])
+    require(preserved == report.get("preservedHostClasses", []), "Preserved host configuration differs")
+    # Bind to the supplied plan, including when the caller selected a nondefault
+    # release plan. Never reload the default plan to establish this baseline.
+    previous_path = located(plan["previousRecord"]["path"])
+    require(sha(previous_path) == plan["previousRecord"]["sha256"], "Preserved host baseline record changed")
+    previous = read_json(previous_path)
+    require(previous["id"] == plan["previousRecord"]["buildId"], "Preserved host baseline ID differs")
+    old = file_map(previous)
+    overlays = {item["path"]: item for item in plan["allowedChanges"]}
+    host_paths, host_owners = set(), set()
+    source_owners = {"L" + item["path"][len("target/java/"):-5] for item in report["sources"]}
+    for item in preserved:
+        path = located(item["path"])
+        require(path.is_relative_to(ROOT / "target/decoded" / cfg["dexPartition"]), "Preserved host partition differs")
+        owner, _ = parse_methods(path.read_bytes())
+        require(owner == item["class"] and any(owner.startswith("L" + p) for p in cfg["packagePrefixes"]), "Preserved host owner/scope differs")
+        require(not any(owner == p + ";" or owner.startswith(p + "$") for p in source_owners), "Generated class family cannot be preserved")
+        require(item["path"] not in host_paths and owner not in host_owners, "Duplicate preserved host")
+        require(sha(path) == item["sha256"], "Preserved host bytes changed")
+        relative = path.relative_to(ROOT / "target/decoded").as_posix()
+        require(relative in old, "Preserved host absent from previous release")
+        if old[relative] != item["sha256"]:
+            overlay = overlays.get(relative)
+            require(overlay is not None and overlay["beforeSha256"] == old[relative]
+                    and overlay["afterSha256"] == item["sha256"], "Preserved host has unreviewed overlay")
+        host_paths.add(item["path"]); host_owners.add(owner)
+    generated_paths = {item["path"] for item in report["generated"]}
+    require(not generated_paths & host_paths and not set(report["dexClasses"]) & host_owners, "Generated/host collision")
+    destination = ROOT / "target/decoded" / cfg["dexPartition"]
+    existing = {p.relative_to(ROOT).as_posix() for prefix in cfg["packagePrefixes"] for p in (destination / prefix).rglob("*.smali")}
+    require(existing == generated_paths | host_paths, "Feature package inventory differs")
     require(sha(located(report["driver"]["path"])) == report["driver"]["sha256"], "Disassembly driver changed")
     for item in report["tools"].values():
         require(sha(Path(item["path"])) == item["sha256"], "Generation tool changed")
