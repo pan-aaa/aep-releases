@@ -114,7 +114,7 @@
 .method private applyColors()V
     .registers 4
 
-    .line 93
+    .line 102
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->current:Landroid/text/TextPaint;
 
     const-string v1, "lyric_current_text_color"
@@ -127,7 +127,7 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 94
+    .line 103
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->normal:Landroid/text/TextPaint;
 
     const-string v1, "lyric_normal_text_color"
@@ -140,14 +140,14 @@
 
     invoke-virtual {v0, v1}, Landroid/text/TextPaint;->setColor(I)V
 
-    .line 95
+    .line 104
     return-void
 .end method
 
 .method private color(Ljava/lang/String;I)I
     .registers 6
 
-    .line 97
+    .line 106
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getResources()Landroid/content/res/Resources;
 
     move-result-object v0
@@ -166,7 +166,7 @@
 
     move-result p1
 
-    .line 98
+    .line 107
     if-nez p1, :cond_15
 
     :goto_14
@@ -197,11 +197,46 @@
     :goto_26
     return p2
 
-    .line 99
+    .line 108
     :catch_27
     move-exception p1
 
     return p2
+.end method
+
+.method private drawableNow()Z
+    .registers 2
+
+    .line 97
+    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->isAttachedToWindow()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getVisibility()I
+
+    move-result v0
+
+    if-nez v0, :cond_14
+
+    .line 98
+    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getWindowVisibility()I
+
+    move-result v0
+
+    if-nez v0, :cond_14
+
+    const/4 v0, 0x1
+
+    goto :goto_15
+
+    :cond_14
+    const/4 v0, 0x0
+
+    .line 97
+    :goto_15
+    return v0
 .end method
 
 
@@ -266,7 +301,7 @@
 .method protected onAttachedToWindow()V
     .registers 1
 
-    .line 104
+    .line 113
     invoke-super {p0}, Landroid/view/View;->onAttachedToWindow()V
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->applyColors()V
@@ -279,21 +314,21 @@
 .method protected onConfigurationChanged(Landroid/content/res/Configuration;)V
     .registers 2
 
-    .line 102
+    .line 111
     invoke-super {p0, p1}, Landroid/view/View;->onConfigurationChanged(Landroid/content/res/Configuration;)V
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->applyColors()V
 
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->invalidate()V
 
-    .line 103
+    .line 112
     return-void
 .end method
 
 .method protected onDetachedFromWindow()V
     .registers 2
 
-    .line 106
+    .line 115
     invoke-virtual {p0, p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
     const/4 v0, 0x0
@@ -302,7 +337,7 @@
 
     invoke-super {p0}, Landroid/view/View;->onDetachedFromWindow()V
 
-    .line 107
+    .line 116
     return-void
 .end method
 
@@ -320,21 +355,15 @@
     invoke-virtual {v0, v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->removeCallbacks(Ljava/lang/Runnable;)Z
 
     .line 61
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->isAttachedToWindow()Z
+    invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->drawableNow()Z
 
     move-result v2
 
-    if-eqz v2, :cond_159
-
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->isShown()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_159
+    if-eqz v2, :cond_158
 
     iget v2, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->index:I
 
-    if-ltz v2, :cond_159
+    if-ltz v2, :cond_158
 
     iget v2, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->index:I
 
@@ -344,12 +373,12 @@
 
     move-result v3
 
-    if-lt v2, v3, :cond_26
+    if-lt v2, v3, :cond_20
 
-    goto/16 :goto_159
+    goto/16 :goto_158
 
     .line 62
-    :cond_26
+    :cond_20
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getHeight()I
 
     move-result v2
@@ -401,7 +430,7 @@
 
     const/4 v4, 0x1
 
-    if-eqz v3, :cond_6a
+    if-eqz v3, :cond_64
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getHeight()I
 
@@ -428,7 +457,7 @@
     move-result v4
 
     .line 66
-    :cond_6a
+    :cond_64
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getHeight()I
 
     move-result v3
@@ -477,8 +506,8 @@
     .line 68
     neg-int v7, v4
 
-    :goto_8f
-    if-gt v7, v4, :cond_158
+    :goto_89
+    if-gt v7, v4, :cond_152
 
     .line 69
     iget v8, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->index:I
@@ -486,7 +515,7 @@
     add-int/2addr v8, v7
 
     .line 70
-    if-ltz v8, :cond_150
+    if-ltz v8, :cond_14a
 
     iget-object v9, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->lines:Ljava/util/List;
 
@@ -494,16 +523,16 @@
 
     move-result v9
 
-    if-lt v8, v9, :cond_a2
+    if-lt v8, v9, :cond_9c
 
     move v13, v5
 
     move v10, v6
 
-    goto/16 :goto_152
+    goto/16 :goto_14c
 
     .line 71
-    :cond_a2
+    :cond_9c
     iget-object v9, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->lines:Ljava/util/List;
 
     invoke-interface {v9, v8}, Ljava/util/List;->get(I)Ljava/lang/Object;
@@ -520,7 +549,7 @@
     add-float/2addr v9, v3
 
     .line 73
-    if-nez v7, :cond_12c
+    if-nez v7, :cond_126
 
     .line 74
     iget-object v10, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->current:Landroid/text/TextPaint;
@@ -532,7 +561,7 @@
     .line 75
     cmpg-float v11, v10, v6
 
-    if-gtz v11, :cond_c9
+    if-gtz v11, :cond_c3
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getWidth()I
 
@@ -552,17 +581,17 @@
 
     move/from16 v18, v6
 
-    goto :goto_129
+    goto :goto_123
 
     .line 77
-    :cond_c9
+    :cond_c3
     iget-wide v11, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->elapsedMs:J
 
     iget-boolean v13, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->playing:Z
 
     const-wide/16 v14, 0x0
 
-    if-eqz v13, :cond_e1
+    if-eqz v13, :cond_db
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -580,14 +609,14 @@
 
     move-result-wide v14
 
-    goto :goto_e4
+    goto :goto_de
 
-    :cond_e1
+    :cond_db
     move v13, v5
 
     move/from16 v18, v6
 
-    :goto_e4
+    :goto_de
     add-long/2addr v11, v14
 
     .line 78
@@ -660,25 +689,25 @@
     .line 83
     iget-boolean v6, v0, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->playing:Z
 
-    if-eqz v6, :cond_129
+    if-eqz v6, :cond_123
 
     cmpg-float v5, v5, v16
 
-    if-gez v5, :cond_129
+    if-gez v5, :cond_123
 
     const-wide/16 v5, 0x20
 
     invoke-virtual {v0, v0, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->postDelayed(Ljava/lang/Runnable;J)Z
 
     .line 85
-    :cond_129
-    :goto_129
+    :cond_123
+    :goto_123
     move/from16 v10, v18
 
-    goto :goto_152
+    goto :goto_14c
 
     .line 86
-    :cond_12c
+    :cond_126
     move v13, v5
 
     move/from16 v18, v6
@@ -718,41 +747,46 @@
 
     invoke-virtual {v1, v5, v6, v9, v8}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    goto :goto_152
+    goto :goto_14c
 
     .line 70
-    :cond_150
+    :cond_14a
     move v13, v5
 
     move v10, v6
 
     .line 68
-    :goto_152
+    :goto_14c
     add-int/lit8 v7, v7, 0x1
 
     move v6, v10
 
     move v5, v13
 
-    goto/16 :goto_8f
+    goto/16 :goto_89
 
     .line 90
-    :cond_158
+    :cond_152
+    const/16 v1, 0x11
+
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(I)V
+
+    .line 91
     return-void
 
     .line 61
-    :cond_159
-    :goto_159
+    :cond_158
+    :goto_158
     return-void
 .end method
 
 .method protected onWindowVisibilityChanged(I)V
     .registers 2
 
-    .line 109
+    .line 118
     invoke-super {p0, p1}, Landroid/view/View;->onWindowVisibilityChanged(I)V
 
-    .line 110
+    .line 119
     if-eqz p1, :cond_9
 
     invoke-virtual {p0, p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->removeCallbacks(Ljava/lang/Runnable;)Z
@@ -762,7 +796,7 @@
     :cond_9
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->invalidate()V
 
-    .line 111
+    .line 120
     :goto_c
     return-void
 .end method
@@ -770,22 +804,16 @@
 .method public run()V
     .registers 2
 
-    .line 112
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->isAttachedToWindow()Z
+    .line 121
+    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->drawableNow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_f
-
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->isShown()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_f
+    if-eqz v0, :cond_9
 
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->invalidate()V
 
-    :cond_f
+    :cond_9
     return-void
 .end method
 

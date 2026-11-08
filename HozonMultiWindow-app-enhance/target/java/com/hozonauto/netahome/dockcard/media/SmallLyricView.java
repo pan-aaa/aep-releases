@@ -58,7 +58,7 @@ public final class SmallLyricView extends View implements Runnable {
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         removeCallbacks(this);
-        if (!isAttachedToWindow() || !isShown() || index < 0 || index >= lines.size()) return;
+        if (!drawableNow() || index < 0 || index >= lines.size()) return;
         float lineHeight = Math.min(48f, getHeight() / 3f);
         current.setTextSize(Math.min(34f, lineHeight * 0.72f));
         normal.setTextSize(Math.min(28f, lineHeight * 0.60f));
@@ -87,6 +87,15 @@ public final class SmallLyricView extends View implements Runnable {
                 canvas.drawText(clipped, (getWidth() - normal.measureText(clipped)) / 2f, y, normal);
             }
         }
+        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW);
+    }
+
+    // OverlayViewGroup has no normal parent chain, so isShown() is false here.
+    // LyricHost checks the real host and its bounds before supplying a frame;
+    // Android dispatches overlay drawing with that host. Keep local/window gates.
+    private boolean drawableNow() {
+        return isAttachedToWindow() && getVisibility() == VISIBLE
+                && getWindowVisibility() == VISIBLE;
     }
 
     private void applyColors() {
@@ -109,5 +118,5 @@ public final class SmallLyricView extends View implements Runnable {
         super.onWindowVisibilityChanged(visibility);
         if (visibility != VISIBLE) removeCallbacks(this); else invalidate();
     }
-    @Override public void run() { if (isAttachedToWindow() && isShown()) invalidate(); }
+    @Override public void run() { if (drawableNow()) invalidate(); }
 }

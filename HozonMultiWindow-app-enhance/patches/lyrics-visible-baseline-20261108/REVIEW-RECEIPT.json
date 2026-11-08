@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scope": "Two-source overlay visibility repair",
+  "independentReview": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\car1-imported-parked-20261108\\visible-candidate-review\\CHECKPOINT.md",
+    "sha256": "9fecba0429731158ed1aeace88c893f58a0a6160aca259795d53584563b77e74"
+  },
+  "sourceHashes": {
+    "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java": "829cab4ca5b5e3ff7e934116a3da7072082ca35f210a82564afd3889d65bf7c1",
+    "target/java/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java": "8f5f99072ab0f44faf561829e58760a7a8a63fbbeac8c7112d76cc2e61b34791"
+  },
+  "generation": {
+    "report": ".work/feature-generation-3k1fw39t/report.json",
+    "sha256": "0a65dd2b07600a45f41bbb2ab73a799cea60760792e8133de314b1b76484a73e"
+  },
+  "runtimeVerified": false
+}

@@ -1,0 +1,161 @@
+{
+  "status": "passed",
+  "work": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh",
+  "commands": [
+    {
+      "label": "compile-java",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-proc:none",
+        "-sourcepath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\empty-sourcepath",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\classes",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "d8",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--lib",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "--output",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.class"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compile-drivers",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-proc:none",
+        "-sourcepath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\empty-sourcepath",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\third-party-lyrics\\implementation-20261108\\CandidateAssembler.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "disassemble",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\dex\\classes.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\smali"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "assemble-smali",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\smali",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\compile-kfij0fzh\\assembled\\candidate.dex"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unitTestsRun": false,
+  "productionChanged": false,
+  "runtimeVerified": false,
+  "inputs": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\candidate.json": "9a18db37f431d987b4af674a88ed34df30b1c310117d4d7f3b70685b734661f1",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java": "49178ecb4c6f4db778cab6d0373cc5cbf32c5b67210cda6546bdd89226399b07",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\before\\SmallLyricView.java": "49178ecb4c6f4db778cab6d0373cc5cbf32c5b67210cda6546bdd89226399b07",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java": "829cab4ca5b5e3ff7e934116a3da7072082ca35f210a82564afd3889d65bf7c1",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.java": "72cd80a10c160717646645da1c8f59c8a33c43769bc80b589bda8549e9e87387",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\before\\LyricDiagnostics.java": "72cd80a10c160717646645da1c8f59c8a33c43769bc80b589bda8549e9e87387",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.java": "8f5f99072ab0f44faf561829e58760a7a8a63fbbeac8c7112d76cc2e61b34791",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\third-party-lyrics\\implementation-20261108\\CandidateAssembler.java": "dd454265f5360ee578184bbf629cc16d1953473bcf1e7888c22d9eaaf3889a61",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-visible-baseline-20261108\\verify_candidate.py": "d90f664bb287a09426ba383d701080225d66c97420d9a5ec4aa106e946a93bbb",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\third-party-lyrics\\implementation-20261108\\platform_abi.py": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b"
+  },
+  "tools": {
+    "java": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    "javac": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    },
+    "javap": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+      "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a"
+    },
+    "modules": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\modules",
+      "sha256": "d098b732649b2e85573855770d1d0071a3e5e2b1c9b5c07394c994d6571935ec"
+    },
+    "release": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\release",
+      "sha256": "a1affe8c2e9bd28aea7b2b44152ad1ddd934567842c5ae7f0d5aa5613b5ab0ab"
+    },
+    "ct.sym": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\ct.sym",
+      "sha256": "11e76f825fba2f6df0b1e0f854d8ff5c386ec0bb7783e8adb105b6cf00e1bc72"
+    },
+    "android": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+    },
+    "d8": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce"
+    },
+    "apktool": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    }
+  },
+  "staticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [],
+    "counts": {
+      "methods": 15,
+      "invoke": 98,
+      "booleanFields": 11,
+      "wideOperands": 77,
+      "localMembers": 98
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "classes": [
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;"
+  ],
+  "dexSha256": "adad61d342a9160d2332f419bca0de40814dea24a66e36f7c02b85a4b8a4d4b9",
+  "assembledDexSha256": "84029fe4b9022b675494211856eb66abe55a21faf5aa9ba8893c9c6be51c1fb7",
+  "inputsUnchanged": true
+}

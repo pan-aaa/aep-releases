@@ -9,11 +9,11 @@ public final class LyricDiagnostics {
             PROVIDER_STARTED=3, PROVIDER_INELIGIBLE=4, REQUEST_STARTED=5,
             REQUEST_FAILED=6, REQUEST_MATCHED=7, DOCUMENT_ACCEPTED=8, DOCUMENT_REJECTED=9,
             HOST_PRESENT=10, HOST_NO_DOCUMENT=11, HOST_GEOMETRY=12, HOST_HIDDEN=13,
-            EXTERNAL_ROUTE=14, CACHE_HIT=15, SAMPLE_REJECTED=16;
+            EXTERNAL_ROUTE=14, CACHE_HIT=15, SAMPLE_REJECTED=16, VIEW_DRAW=17;
     private static final String[] NAMES={"native_received","native_accepted","native_rejected",
             "provider_started","provider_ineligible","request_started","request_failed","request_matched",
             "document_accepted","document_rejected","host_present","host_no_document","host_geometry",
-            "host_hidden","external_route","cache_hit","sample_rejected"};
+            "host_hidden","external_route","cache_hit","sample_rejected","view_draw"};
     private static final int[] COUNTS=new int[NAMES.length];
     private static final long[] LAST=new long[NAMES.length];
     private LyricDiagnostics() { }

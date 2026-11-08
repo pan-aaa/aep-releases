@@ -44,15 +44,17 @@
 
 .field public static final SAMPLE_REJECTED:I = 0x10
 
+.field public static final VIEW_DRAW:I = 0x11
+
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 18
+    .registers 19
 
     .line 13
-    const-string v16, "cache_hit"
-
     const-string v17, "sample_rejected"
+
+    const-string v18, "view_draw"
 
     const-string v1, "native_received"
 
@@ -84,7 +86,9 @@
 
     const-string v15, "external_route"
 
-    filled-new-array/range {v1 .. v17}, [Ljava/lang/String;
+    const-string v16, "cache_hit"
+
+    filled-new-array/range {v1 .. v18}, [Ljava/lang/String;
 
     move-result-object v0
 
