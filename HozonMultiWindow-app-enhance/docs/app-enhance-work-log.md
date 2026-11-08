@@ -423,3 +423,14 @@
 - 资源专用编译/链接后核2676条，精确差异仅两XML，资源表/Manifest保持。初次缺cache目录、第二次错误要求资源表变化的失败报告保留，新resource-link-audit.json记录真实后验。未生成完整APK或签包；不是另一完整工程。
 - V2.0.8由本工程统一预留，发行计划含79项精确源输入差异及两项编译XML摘要。完成短审、提交和冻结后仅由既有原出包会话从本工程执行唯一入口；冻结期间target/metadata/生成脚本暂停写入。“＋音源管理”、严格词及实车可见链均未计通过。无单元测试、设备动作、安装、发布或推送。
 - 独立规格短审发现缺标题时歌词守卫吞原车进度[P2]；已修为同选择/ingress下identity与track均null时仍执行原任务，onProgress无track仍返回、不制造供词样本。最新生成feature-generation-xazotd1j（62类）和组合mainline-lyrics-check-sxymgg4t（71类、480方法/3446invoke）重新通过；资源未改。旧短审及首次报告保留，需以最新verification.json作为冻结验证指针。
+
+
+### 2026-11-08 18:55:55 — V2.0.10 当前已实现完整功能包交付
+
+- 用户最新指令将尚未启动的仅＋/诊断阶段扩为当前已实现完整功能。主线保留旧检查与审批到patches/mainline-media-next-20261108/pre-third-party，撤销旧审批；按三方DELIVERY精确9改2新Java和原始before/编译摘要语义合入，没有用closure或旧DEX覆盖生产。新增官方接入调研独立推进，不作为本包前置或临时加SDK。
+- 实际范围：＋发现/增删/持久化，启动/连接/控制/经验歌词四层能力，后台有界音乐诊断与离线导出；Browser失败后已有MEDIA_CONTENT_CONTROL授权下选中包唯一系统会话，真实token元数据经验检索到现有卡内视图。请求代次、切源/切歌/重连/seek/detach取消和PlaybackState原始时钟保持；不消费匿名LYRIC/LYRICS正文，不宣称严格源端供词。
+- 主线修复导出connection分组、保留externalSelected早返回、动态源额外64稳定包键/超限计数、SourceDiscovery空服务补发现；导出器追加三方3stage/9reason，31stage/26reason与生产Java同序精确对账。日志五类同字节再生r85lmcjf；完整功能生成n8whspmm为88类，组合mbpplu2l为95类626方法/4319invoke/290boolean/1672wide，ABI0错误0未解析且隔离汇编0。原九采集/图标类保持，82输入变化/14490既有保持。
+- 本地源码提交31c694124fb138cc8f62359f5e0b8b115795cc78、冻结提交2f8d0631c5ddc944ab71e6d46418743a2b9e9219；14572冻结输入，FREEZE SHA5cc401348415b4ffab523f158480625d3c7bc3d2b94370e70d2d94e644d23274，inputSet3e7abc5b84c9fe8421eb40c49d55033f230276674a395d683116bc92744628db。主线串行规范/规格复核，无新增代理或单测。Git whitespace报告13处均为原始unified diff空行上下文标记，原字节保留；全部非diff证据与生产检查0，收据whitespace-check.json。
+- 原唯一builder从本工程执行一次build_release.py，PID4776，18:41:24.200至18:55:50.225；build ID multiwindow-05.33.33-20261108-184140876，audit .work/release-20261108T184124351。build/finalVerification/entry均0，前后freeze均0，18:55:55.359完整终态。最终三DEX、88功能类、五日志类、精确方法/两资源差异、九原厂SO、身份/兼容/签名、运行库及AEP自检/独立结构核验通过，历史out保持；未做full信封解密。
+- APK207185926字节，SHA3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4；1841 AEP207194696字节，SHA6913dc7914162994ce7a95c3597c52f4af0b9229e3be1cafbd7b9cb67fdb945e。发行记录与AEP索引同次摘要均匹配，路径/摘要/验收入口见docs/media-v210-package.md。协调确认终态释放生产锁，冻结证据与成品原件继续保留。
+- runtimeVerified=false，未由本线装车、播放控制、注入信号、启用采集、执行单测/ART、远端推送或发布。汽水授权/唯一token、风火轮/汽水实际卡内像素、控制回执和稳定性待同包验收；view_draw不当像素证明。网易首次等待缺早期证据按用户要求暂缓。盲区分支静态条件可达，订阅/门控/声音/Unity实际闭环仍缺，10/13及全地图未完成目标保持open。

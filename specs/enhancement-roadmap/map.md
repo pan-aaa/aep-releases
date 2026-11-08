@@ -43,7 +43,9 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
-- 最新主工程V2.0.10按用户“目前已实现全部功能合一包”要求，已合入＋音源管理、分层能力、持久音乐诊断/离线导出，以及第三方真实会话经验搜词到卡片、已有授权下的唯一同包系统会话兼容连接。三方最终9改2新Java精确接收，旧plus-only未启动发行且审批作废留档。完整88功能类统一生成、5日志类同字节复验通过；组合95类626方法真实ABI/隔离汇编通过，原九采集/图标类不变。导出器31 stage/26 reason与车端一致。见[本包验收](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/ACCEPTANCE.md)、[生产收据](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/production-verification.json)及[唯一出包交接](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/BUILD-HANDOFF.md)。最终APK/AEP和本包实车尚未验；后续官方接入调研不阻塞此包，不纳入新SDK。
+- V2.0.10完整包已于18:55:55完成：build ID `multiwindow-05.33.33-20261108-184140876`，构建/独立最终核验/入口/前后freeze均0，四件成品摘要一致。见[交付入口与范围](../../HozonMultiWindow-app-enhance/docs/media-v210-package.md)。包含＋、持久诊断、三方条件会话连接和经验卡内歌词；88功能类进入最终APK，原厂SO/身份及历史成品保持。源码31c6941、冻结2f8d063；runtimeVerified=false，未由本线安装，本包实车仍待验。全地图、严格源端供词和工单10/13继续open。
+
+- V2.0.10集成记录：按用户“目前已实现全部功能合一包”要求，已合入＋音源管理、分层能力、持久音乐诊断/离线导出，以及第三方真实会话经验搜词到卡片、已有授权下的唯一同包系统会话兼容连接。三方最终9改2新Java精确接收，旧plus-only未启动发行且审批作废留档。完整88功能类统一生成、5日志类同字节复验通过；组合95类626方法真实ABI/隔离汇编通过，原九采集/图标类不变。导出器31 stage/26 reason与车端一致。见[本包验收](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/ACCEPTANCE.md)、[生产收据](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/production-verification.json)及[唯一出包交接](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/BUILD-HANDOFF.md)。最终APK/AEP现已通过，本包实车尚未验；后续官方接入调研不阻塞此包，不纳入新SDK。
 - V2.0.9的1718完整入口、最终核验及前后freeze均0；运行APK摘要与成品一致，两张网易卡内三行图已取得。用户确认首次无操作等待后自行显词，早期因果日志缺失；最新要求先放下偶发空白，后续复现再查。V2.0.10三方条件连接和经验供词已合入，汽水授权/唯一会话、像素与严格源端供词仍未验或缺合同，工单10/13保持open。
 - 后续排查先核实目标边界是否已有有效诊断；缺少音乐连接/供词/绘制等日志时，先补有界诊断并阶段出包，不反复回收无关历史日志或无证据推断根因。新增候选应包含对应诊断接线；日志有无不能替代实际能力与像素验收。
 

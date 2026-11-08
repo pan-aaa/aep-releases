@@ -12,6 +12,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 材料与调查
 
+2026-11-08 18:55:55，V2.0.10同次完整发行、最终核验及前后freeze均0；四成品摘要通过，88功能类进入最终APK。见[正式交付](../../../HozonMultiWindow-app-enhance/docs/media-v210-package.md)。当前最新已实现范围包含＋、诊断、三方合法条件会话连接和经验搜词入卡；runtimeVerified=false，实际连接/像素及严格源端合同仍未闭合，不据发行通过关闭本工单。
+
 2026-11-08最新：用户要求当前已实现全部功能同包。主线V2.0.10在＋音源管理/持久音乐诊断上，精确合入三方9改2新Java：Browser失败后已有授权选中包唯一系统会话、真实会话元数据经验搜词→卡片、四层能力与新增诊断。88功能类统一生成、5日志类及95类组合门禁通过，进入新冻结/唯一发行；旧plus-only未执行出包。见[本包验收](../../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/ACCEPTANCE.md)。经验歌词不等于严格源端供词，汽水实车权限/连接、控制回执与两应用像素仍待验；导出31 stage/26 reason与车端同序，动态新增源最多64项。V2.0.9首次延迟缺证暂缓，缺目标日志先补诊断；官方接入后续调研不阻塞本包。严格上游与实际验收未闭合，本工单保持open。
 
 2026-11-08 主线新增[网易 Session 接收与重发](../../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/integration/NETEASE-SESSION-CONTRACT.md)：桌面十一源50类、播放器五类/四宿主七方法候选检查通过。进程/曲目/播放/请求身份、字段类型/顺序、签名/用户/会话选择检查及释放/超时本地实现完成；严格生产可用仍缺源端原子状态/位置和实际端点。QQ授权与Sampler未用默认实现替代，工单继续open。
