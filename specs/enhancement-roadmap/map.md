@@ -43,6 +43,8 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- V211已准备完成，发行交接遇调度工具协议错误，原builder仍idle、未启动新包；已询问用户是否允许主线直接交原builder。见[交接状态](../../HozonMultiWindow-app-enhance/docs/v211-release-handoff-status.md)。此为会话派发问题，不是代码/门禁失败；保持冻结，不重跑候选或另起构建。
+
 - V2.0.11诊断增量已本地提交287ca0c并冻结7033e17，14578输入复核通过，已向调度交付真实摘要和[唯一发行交接](../../HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108/BUILD-HANDOFF.md)。正在衔接原builder；完整新包及实车尚未计通过。新增[日志读取说明](../../HozonMultiWindow-app-enhance/docs/turn-diagnostics-reading.md)说明各分支记录的证据边界，下方“待冻结”及“候选未合入”均为先前阶段记录。
 
 - V2.0.11[诊断增量](../../HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108/PLAN.md)已统一合入：工单13九宿主16方法、TurnDiagnostics及采集NavCollector/NavSnapshot。92功能类统一生成；组合106类674方法/4547调用真实ABI及隔离组装0错误0未解析。25生产输入变化、14553保持，原音乐/图标/NavLogStore/五日志类不变；正在新冻结与唯一发行交接，尚无V211最终包/实车通过。V210冻结和成品保持，13仍open。

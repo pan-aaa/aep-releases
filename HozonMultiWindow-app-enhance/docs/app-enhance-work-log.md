@@ -456,3 +456,5 @@
 
 - 后续审批和冻结已实际完成：源码提交287ca0caf66f814eb76e20a81d55d8dfe0ff0542，冻结提交7033e17；14578输入，FREEZE SHA256 92c6c8a7efc1449314f677a507cd80ca0b097a59364b218987583642ec4545a1，inputSet 1f31c0d48735d9736786a70c699d46004bd213f6b3ce870911450413e0ce536f。--approve/--freeze/--check均退出0，生产及冻结目录保持。Git原始95条空白报告逐项确认为unified diff单空格上下文，非diff检查0，原diff未改。已向调度交接原builder，尚未计完整发行通过。
 - 新增docs/turn-diagnostics-reading.md，将订阅/事件/门控/切卡/桥调用的可证明边界、计数、时间与缺行说明交付；15处本地文档链接核对无缺失，相关文档空白检查通过。静态调查的旧target/未实施描述已补阶段说明，避免历史结论覆盖V211现状。文档不修改冻结输入。
+
+- 发行派发暂未完成：调度连续两轮遇到function_call_output/call_id协议错误，原builder仍idle，未观察到V211构建启动；不是产品失败或审批拒绝。已按用户原分工向调度反复交接并保留真实冻结摘要，随后向用户确认可否由主线直接派给原builder；回答前不另起构建。详见docs/v211-release-handoff-status.md。生产/新旧冻结保持，最终包与实车不计通过。
