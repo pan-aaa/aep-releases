@@ -43,6 +43,9 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- 新增[车模蓝绿色提示灯可行性研究](tickets/14-model-adas-light-feasibility.md)，现由专用「车模智驾蓝绿灯可行性」会话（01a1bae4-15a6-7811-8a67-d5bc7e401f45）静态核对材质/动画/Unity接缝与真实智驾状态；原广播聊天未执行该新研究，已替换归属。必须保留全部原厂灯效，尤其琥珀色流水。颜色映射、位置与常亮方式待设计。研究不改生产、不接管13、不因研究重出V2.0.10；如需诊断由主线统一合入下一包。
+- 工单13[逐段被动诊断候选已可审](../../HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/RESULT.md)：11属性40阶段、九宿主16方法，Java/D8/真实ABI/隔离汇编和完整13类回读通过。原有订阅、注册、属性表、门控、切卡与桥调用只增观察；异步切卡身份明确unknown，不把时间邻近冒充因果。首轮DEX字节差异失败及类型列表重排精确解释均保留。生产和V2.0.10保持，未合入、出新包或装车，13保持open；下一步顺序审查已封存的采集worker诊断候选。
+
 - V2.0.10完整包已于18:55:55完成：build ID `multiwindow-05.33.33-20261108-184140876`，构建/独立最终核验/入口/前后freeze均0，四件成品摘要一致。见[交付入口与范围](../../HozonMultiWindow-app-enhance/docs/media-v210-package.md)。包含＋、持久诊断、三方条件会话连接和经验卡内歌词；88功能类进入最终APK，原厂SO/身份及历史成品保持。源码31c6941、冻结2f8d063；runtimeVerified=false，未由本线安装，本包实车仍待验。全地图、严格源端供词和工单10/13继续open。
 
 - V2.0.10集成记录：按用户“目前已实现全部功能合一包”要求，已合入＋音源管理、分层能力、持久音乐诊断/离线导出，以及第三方真实会话经验搜词到卡片、已有授权下的唯一同包系统会话兼容连接。三方最终9改2新Java精确接收，旧plus-only未启动发行且审批作废留档。完整88功能类统一生成、5日志类同字节复验通过；组合95类626方法真实ABI/隔离汇编通过，原九采集/图标类不变。导出器31 stage/26 reason与车端一致。见[本包验收](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/ACCEPTANCE.md)、[生产收据](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/production-verification.json)及[唯一出包交接](../../HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/BUILD-HANDOFF.md)。最终APK/AEP现已通过，本包实车尚未验；后续官方接入调研不阻塞此包，不纳入新SDK。

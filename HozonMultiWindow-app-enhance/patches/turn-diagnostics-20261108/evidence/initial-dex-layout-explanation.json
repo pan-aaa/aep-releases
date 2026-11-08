@@ -1,0 +1,72 @@
+{
+  "status": "explained",
+  "size": 43332,
+  "prototypeCount": 120,
+  "allResolvedPrototypeTuplesEqual": true,
+  "changedPrototypeReferences": [
+    {
+      "protoIndex": 81,
+      "before": [
+        276,
+        144,
+        24464
+      ],
+      "after": [
+        276,
+        144,
+        24472
+      ],
+      "parameterTypeIds": [
+        25
+      ]
+    },
+    {
+      "protoIndex": 84,
+      "before": [
+        276,
+        144,
+        24472
+      ],
+      "after": [
+        276,
+        144,
+        24464
+      ],
+      "parameterTypeIds": [
+        33
+      ]
+    }
+  ],
+  "differentByteOffsets": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    4520,
+    4556,
+    24468,
+    24476
+  ],
+  "allOtherBytesIdentical": true,
+  "cause": "Two singleton type_list items reordered with matching prototype offset updates; header checksum/signature reflect serialization. All other body bytes identical and full same-tool readback13classes identical."
+}

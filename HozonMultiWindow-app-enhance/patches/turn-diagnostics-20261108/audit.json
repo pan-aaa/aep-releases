@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "hostClasses": 9,
+  "methodsExactlyRestored": 16,
+  "stages": 40,
+  "fields": 27,
+  "propertyWhitelist": [
+    557844517,
+    557844519,
+    557844672,
+    557844705,
+    557844978,
+    557845515,
+    557845516,
+    557845524,
+    557845592,
+    641730598,
+    641731605
+  ],
+  "finalReportSha256": "22266fc65bd479325218589e7c163567bc06048cc4081fd191be4a578c42e6b3",
+  "commands": 9,
+  "finalLayoutEvidence": {
+    "firstSha256": "766a7dcd932bb52fec47b5d35293afaaaa51af172fffd6956c1e90c6fa44cc06",
+    "secondSha256": "7b069e838d92a8d5ab6062ac5c9b79ac59b4bd28d1f3d9d9311003aebadc4140",
+    "differentOffsets": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      4532,
+      4568,
+      24544,
+      24552
+    ],
+    "prototypeRelocations": [
+      {
+        "prototypeIndex": 81,
+        "first": [
+          276,
+          144,
+          24540
+        ],
+        "second": [
+          276,
+          144,
+          24548
+        ],
+        "typeIds": [
+          25
+        ]
+      },
+      {
+        "prototypeIndex": 84,
+        "first": [
+          276,
+          144,
+          24548
+        ],
+        "second": [
+          276,
+          144,
+          24540
+        ],
+        "typeIds": [
+          33
+        ]
+      }
+    ],
+    "allResolvedPrototypeTuplesEqual": true,
+    "allOtherBytesEqual": true
+  },
+  "productionTrackedDiffEmpty": true,
+  "freezeSha256": "5cc401348415b4ffab523f158480625d3c7bc3d2b94370e70d2d94e644d23274",
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "reviewMode": "mainline serial standards/spec review; no new agents or threads",
+  "boundary": "No APK release, device operation, event simulation or runtime performance claim."
+}

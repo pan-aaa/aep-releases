@@ -1,0 +1,577 @@
+{
+  "rawExitCode": 2,
+  "nonDiffExitCode": 0,
+  "findings": [
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali.diff",
+      "line": 4,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali.diff",
+      "line": 9,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali.diff",
+      "line": 12,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali.diff",
+      "line": 14,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali.diff",
+      "line": 24,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali.diff",
+      "line": 12,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 4,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 10,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 12,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 14,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 16,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 25,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 27,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali.diff",
+      "line": 27,
+      "gitFinding": "new blank line at EOF.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 11,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 16,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 22,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 27,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 33,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 35,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 38,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 44,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 46,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 49,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 55,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 57,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 60,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 65,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 67,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 70,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 76,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 78,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 80,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 87,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 92,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali.diff",
+      "line": 98,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali.diff",
+      "line": 5,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali.diff",
+      "line": 12,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 4,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 9,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 16,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 18,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 21,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali.diff",
+      "line": 28,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 4,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 9,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 11,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 13,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 20,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 24,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 30,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 34,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali.diff",
+      "line": 45,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 5,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 11,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 13,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 15,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 17,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali.diff",
+      "line": 27,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 5,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 14,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 18,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 20,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 32,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 34,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 42,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 46,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 53,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 55,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 57,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 63,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 65,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 68,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 74,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 76,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 79,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 85,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 87,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 96,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 98,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 101,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 107,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 109,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 111,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 119,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 124,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 133,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 138,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 147,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 150,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 156,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 160,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 166,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 171,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/diff/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali.diff",
+      "line": 178,
+      "gitFinding": "trailing whitespace.",
+      "actual": "single-space unified diff empty context marker"
+    }
+  ],
+  "diffBytesPreserved": true
+}

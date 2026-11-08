@@ -1,0 +1,32 @@
+{
+  "status": "candidate_reviewed_not_integrated",
+  "manifestSha256": "6278bcd3f57146f2785d6ddf28080376ba74d165f927ece99319d2b55923131f",
+  "filesVerified": 115,
+  "compileReportSha256": "f3d9d04a7d02ee2ec74f3d69f1ba6ad294ecada51b68e7a8fd44427da0aabbe6",
+  "finalReceiptSha256": "89fe278cf52503f9607551bcd9c43fae08f5f7aec1c3cf1c5cabe2cc923e8f59",
+  "beforeAndCandidate": [
+    {
+      "name": "NavCollector.java",
+      "beforeSha256": "2aab9e8c2aec3894f252803ab2b0e8895b9004d712fc0aa7d950897b7d06f372",
+      "candidateSha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade",
+      "candidateBytes": 32462,
+      "changed": true
+    },
+    {
+      "name": "NavSnapshot.java",
+      "beforeSha256": "c9e8b96c248689213ed16ff816a516da81a65276243262e728368effbc5f1323",
+      "candidateSha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36",
+      "candidateBytes": 9040,
+      "changed": true
+    },
+    {
+      "name": "NavLogStore.java",
+      "beforeSha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb",
+      "candidateSha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb",
+      "candidateBytes": 5119,
+      "changed": false
+    }
+  ],
+  "productionWrites": false,
+  "runtimeVerified": false
+}

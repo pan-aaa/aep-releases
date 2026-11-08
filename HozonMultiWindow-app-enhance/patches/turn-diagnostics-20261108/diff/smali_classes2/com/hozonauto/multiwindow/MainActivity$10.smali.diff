@@ -1,0 +1,100 @@
+--- before/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali
++++ after/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali
+@@ -37,6 +37,10 @@
+ # virtual methods
+ .method public synthetic lambda$onSrCardSwitch$0$MainActivity$10(Z)V
+     .locals 6
++    # turn_diag_begin
++    const/16 v0, 0x25
++    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     .line 916
+     invoke-static {}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;->getInstance()Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;
+@@ -46,6 +50,10 @@
+     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;->hasFault()Z
+ 
+     move-result v0
++    # turn_diag_begin
++    const/16 v5, 0x14
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     .line 917
+     new-instance v1, Ljava/lang/StringBuilder;
+@@ -72,6 +80,10 @@
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp41()Z
+ 
+     move-result v0
++    # turn_diag_begin
++    const/16 v5, 0x15
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     const/4 v1, 0x1
+ 
+@@ -83,6 +95,10 @@
+     iget-object p1, p1, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+ 
+     invoke-virtual {p1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V
++    # turn_diag_begin
++    const/16 v5, 0x24
++    invoke-static {v5, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     goto :goto_1
+ 
+@@ -91,6 +107,10 @@
+     invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp32()Z
+ 
+     move-result v0
++    # turn_diag_begin
++    const/16 v5, 0x16
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     if-eqz v0, :cond_3
+ 
+@@ -104,6 +124,9 @@
+     invoke-virtual {v0, v3}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;
+ 
+     move-result-object v0
++    # turn_diag_begin
++    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->view(Ljava/lang/Object;)V
++    # turn_diag_end
+ 
+     if-nez v0, :cond_1
+ 
+@@ -171,6 +194,10 @@
+     check-cast v2, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+ 
+     invoke-virtual {v2, v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setOverridePage(IZ)V
++    # turn_diag_begin
++    const/16 v5, 0x18
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     if-eqz p1, :cond_3
+ 
+@@ -192,6 +219,10 @@
+ 
+ .method public onSrCardSwitch(Z)V
+     .locals 1
++    # turn_diag_begin
++    const/16 v0, 0x12
++    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     .line 915
+     new-instance v0, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8;
+@@ -199,6 +230,10 @@
+     invoke-direct {v0, p0, p1}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8;-><init>(Lcom/hozonauto/multiwindow/MainActivity$10;Z)V
+ 
+     invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
++    # turn_diag_begin
++    const/16 v0, 0x13
++    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # turn_diag_end
+ 
+     return-void
+ .end method

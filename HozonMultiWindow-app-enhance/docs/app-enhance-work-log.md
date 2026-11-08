@@ -434,3 +434,13 @@
 - 原唯一builder从本工程执行一次build_release.py，PID4776，18:41:24.200至18:55:50.225；build ID multiwindow-05.33.33-20261108-184140876，audit .work/release-20261108T184124351。build/finalVerification/entry均0，前后freeze均0，18:55:55.359完整终态。最终三DEX、88功能类、五日志类、精确方法/两资源差异、九原厂SO、身份/兼容/签名、运行库及AEP自检/独立结构核验通过，历史out保持；未做full信封解密。
 - APK207185926字节，SHA3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4；1841 AEP207194696字节，SHA6913dc7914162994ce7a95c3597c52f4af0b9229e3be1cafbd7b9cb67fdb945e。发行记录与AEP索引同次摘要均匹配，路径/摘要/验收入口见docs/media-v210-package.md。协调确认终态释放生产锁，冻结证据与成品原件继续保留。
 - runtimeVerified=false，未由本线装车、播放控制、注入信号、启用采集、执行单测/ART、远端推送或发布。汽水授权/唯一token、风火轮/汽水实际卡内像素、控制回执和稳定性待同包验收；view_draw不当像素证明。网易首次等待缺早期证据按用户要求暂缓。盲区分支静态条件可达，订阅/门控/声音/Unity实际闭环仍缺，10/13及全地图未完成目标保持open。
+
+## 2026-11-08 工单13逐段诊断候选与灯效研究登记
+
+- 用户追问分支是否正常执行，沿既有implement及“缺诊断先补”要求，基线27fbcab；本轮仅候选，生产target/scripts/metadata、V2.0.10冻结与成品保持，无设备操作、单元测试或远端推送。
+- 新建patches/turn-diagnostics-20261108：独立TurnDiagnostics Java、九宿主16方法精确观察增量、固定40阶段/27字段/11属性、后台64队列与16条/秒预算、去重与丢弃计数；不新增车辆订阅/门控修改，不把异步无身份切卡或桥返回当因果/渲染。F10系统诊断与用户导航采集意愿分别记录边界。
+- prepare_hosts退出0；verify_candidate最终.work/turn-candidate-check-6hwd_lo_/report.json状态passed，SHA256 22266fc65bd479325218589e7c163567bc06048cc4081fd191be4a578c42e6b3，9实际命令全0、4生成类+9宿主，39方法335调用9布尔70宽值0错误0未解析，完整13类回读一致。audit_candidate退出0，16方法去观察还原原文、Python语法/导出40阶段27字段/11 SDK常量及冻结摘要一致。
+- 初版e2r208dt报告失败保留：8命令全0但DEX字节往返不同。已精确证明两单参数type_list存放顺序与prototype引用偏移互换，24摘要字节随之变化；120解析后prototype、其它body字节及13类完整回读相同。后续检查逐完整回读并另核所有二进制差异范围，不过滤指令/debug/分支/载荷，不改生产发行断言。
+- 主线串行规范/规格复核，无新代理/会话；检查结论仅候选，工单13保持open。实际事件/门控/重连、Unity画面、声音、侧视及诊断耗时仍未验。可审入口RESULT.md/SCHEMA.md/REVIEW.md/audit.json。
+- 顺序审查几何线采集候选：115封存文件摘要一致，manifest 6278bcd3f57146f2785d6ddf28080376ba74d165f927ece99319d2b55923131f；最终7类79方法、10命令全0，原采样/停止/valid/健康公式保持。两Java候选可进入下一轮统一集成，本轮未接生产；记录COLLECTION-REVIEW.md与collection-review.json。
+- 登记新工单14车模蓝绿色提示灯静态可行性，归专用聊天01a1bae4-15a6-7811-8a67-d5bc7e401f45；必须保留全部原厂灯效尤其琥珀色流水，颜色/状态/位置/常亮待设计。研究未当作灯效实现或本诊断覆盖完整，生产SO/材质不改。

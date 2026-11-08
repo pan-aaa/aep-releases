@@ -1,0 +1,164 @@
+{
+  "productionWrites": false,
+  "hosts": [
+    {
+      "path": "smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali",
+      "beforeSha256": "25dacfb05142fa378999d8d88f41a327f8542c0c8491671024d962b3c63e691d",
+      "afterSha256": "02fb4ecec0e370c66b377b658bfb07ad894136d47c065933f3f380bd790830b3",
+      "methods": [
+        {
+          "method": "registADASListener([I)V",
+          "beforeLocals": 6,
+          "afterLocals": 6,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali",
+      "beforeSha256": "3b608be6dda1b833482fd2eba343fb331b902bf3a8715503d3c02bc000d1c2f6",
+      "afterSha256": "4c580504e1a2b0c0e79a80dac395cbd22c936c6c1eba323c576addcad8342d8e",
+      "methods": [
+        {
+          "method": "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+          "beforeLocals": 2,
+          "afterLocals": 2,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+      "beforeSha256": "944c2a11701662119106fb444b6a4ffbd8efc4ac2b4258d2ba5e9f81f99e0841",
+      "afterSha256": "7224f2930e72803d461b0740a57254f8f2abdcc275438f26adbd5b318b63447c",
+      "methods": [
+        {
+          "method": "setAdasIds([I)V",
+          "beforeLocals": 4,
+          "afterLocals": 4,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "lambda$setAdasIds$0([I)V",
+          "beforeLocals": 1,
+          "afterLocals": 2,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "sendCanSignalToUnity(Landroid/car/hardware/CarPropertyValue;)V",
+          "beforeLocals": 5,
+          "afterLocals": 5,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+          "beforeLocals": 3,
+          "afterLocals": 3,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "onConnectSuccess()V",
+          "beforeLocals": 0,
+          "afterLocals": 2,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "onDisconnect()V",
+          "beforeLocals": 0,
+          "afterLocals": 2,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "onErrorEvent(II)V",
+          "beforeLocals": 0,
+          "afterLocals": 0,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali",
+      "beforeSha256": "50d770803d447c06f5699557bcec66e97921f27d2d4398d3303cc89468de2f47",
+      "afterSha256": "362eec924d2dca5adfec7b07ba73521e0d9223881c195c5445bcad7cc3df5a91",
+      "methods": [
+        {
+          "method": "closeFaultCard(Landroid/car/hardware/CarPropertyValue;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;)V",
+          "beforeLocals": 9,
+          "afterLocals": 10,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "beforeSha256": "88f3cf9682814b3c79a357b263eeddabee3dd7c27f8b01a275fb52948b997ad8",
+      "afterSha256": "da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830",
+      "methods": [
+        {
+          "method": "onSrCardSwitch(Z)V",
+          "beforeLocals": 1,
+          "afterLocals": 1,
+          "observerRemovalRestoresOriginal": true
+        },
+        {
+          "method": "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+          "beforeLocals": 6,
+          "afterLocals": 6,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali",
+      "beforeSha256": "7c620aa9bfcbdb04c329242728e2814098e76ee148d5c7b95868feb7e56a2079",
+      "afterSha256": "4c0eef90a84129a77edc2023bfd7bbe58ea42bf3530287710960c23acf4556f7",
+      "methods": [
+        {
+          "method": "sendMessage(Landroid/car/hardware/CarPropertyValue;)V",
+          "beforeLocals": 1,
+          "afterLocals": 2,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali",
+      "beforeSha256": "5002644c6ae07df76269cea6b790c4530dab7696615b192ca96814fcafaa513c",
+      "afterSha256": "5f80d6f9bc32c6029461c3a552971667efb68d48a6e9caece1c1ce98c958cf47",
+      "methods": [
+        {
+          "method": "run()V",
+          "beforeLocals": 4,
+          "afterLocals": 4,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "beforeSha256": "021cbd0aa451926fc9c5f8e4142e029f8d9a46a16f9ed10607032c08abf386b7",
+      "afterSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "methods": [
+        {
+          "method": "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+          "beforeLocals": 4,
+          "afterLocals": 4,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "beforeSha256": "e4cf1b80286ae5ebb84b7566667745d5f6c0b3e0a7217cfdb8bfee25632a29e9",
+      "afterSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "methods": [
+        {
+          "method": "run()V",
+          "beforeLocals": 2,
+          "afterLocals": 3,
+          "observerRemovalRestoresOriginal": true
+        }
+      ]
+    }
+  ]
+}
