@@ -12,6 +12,8 @@ Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 材料与调查
 
+2026-11-08 主线新增[网易 Session 接收与重发](../../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/integration/NETEASE-SESSION-CONTRACT.md)：桌面十一源50类、播放器五类/四宿主七方法候选检查通过。进程/曲目/播放/请求身份、字段类型/顺序、签名/用户/会话选择检查及释放/超时本地实现完成；严格生产可用仍缺源端原子状态/位置和实际端点。QQ授权与Sampler未用默认实现替代，工单继续open。
+
 2026-11-07 主线实现增量：`patches/native-lyrics-first/integration/`完成不可变metadata入口、Session ingress、适配器生命周期、QQ两hook与构造包装；35类/192方法/1236调用门禁及四宿主十四方法汇编通过。`netease/`完成请求创建时身份捕获、真实loader任务确认、播放代次与停止失效及MediaSession请求结果事件；五类/三宿主六方法编译/ABI/汇编通过。仍缺原子身份状态/进度、QQ正常授权与媒体会话映射、网易合法接收/重发；没有严格生产包或运行验收。新增独立经验试用版另行交付，不能据此关闭严格要求。
 
 2026-11-07 后续用户决策与实车调查：用户选择严格防串词，并授权主线连接 `10.66.40.10:35555`，查网易/QQ及第三方汽水/风火轮。已完成[四音源接口取证](../research/12-lyrics-device-interfaces.md)与[五包/十六DEX证据](../evidence/lyrics-device-interfaces.json)。QQ带ID查询及权限检查已定位；网易跨线程发布丢弃原ID、风火轮整词消息缺ID的具体链路已定位；汽水不能把标题替换计为完整供词。主线只读设备操作后连接超时，未安装、播放或读取私有缓存；本地五包验签exit0，远端摘要复核未完成。首个应用不再未知，但生产侧身份补齐和统一传输仍未完成。

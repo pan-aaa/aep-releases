@@ -1,5 +1,17 @@
 # 主线原生首包状态
 
+## 2026-11-08 最新接续
+
+已完成网易桌面 Session 接收与同实例缓存重发的本地代码：`integration/NeteaseSessionWire`、`NeteaseNativeAdapterBinding`（十一Java/50类）及播放器 `NeteaseLyricBridge`（五类、四宿主七方法）。校验包签名、user/token选择、process/song/playback/request身份、字段类型/顺序、过期、nonce；连接销毁、超时、宿主失效及采样异常关闭。原六方法补丁保持，第七方法在原有onCommand入口加一条调用；不发送实际媒体命令。
+
+最终共用报告 `.work/strict-lifecycle-mkw6xhgn/report.json` SHA `8b6de42415d641f2d094dc139d73233ba50781fe283e228159a0565bfa0e0863`：50类、250方法、1455调用、5命令exit0，11113项宿主ABI及四宿主十四方法隔离汇编通过。网易 `.work/netease-request-zimgeibm/report.json` SHA `64809d716236d4a245461f70eb0150dfa4b6e4d6c178aca7ea9c5e35bcbec47a`：五类、33方法、313调用、6命令exit0，四宿主七方法通过。报告原文分别归档 `evidence/20261108-session-report.json`。
+
+四阶段：源码已实现本切片；候选检查通过；生产未集成；严格端到端未可用。仍缺实际EndpointProvider、能从源头证明同一播放/seek实例的状态/位置、QQ正常授权/选定user-token/同实例Sampler及最终实车验收。没有注册默认成功provider；不构建只剩曲目信息却声称严格可用的新包。具体接缝、播放器签名、最小合法验证动作、退化行为见[Session合同](../../../HozonMultiWindow-app-enhance/patches/native-lyrics-first/integration/NETEASE-SESSION-CONTRACT.md)。
+
+经验165913849两份生成器diff已审阅：宿主保留方向可用，release_contract重新读取默认plan的前一发行绑定须补正；本次不改主线scripts。只延续原会话主线写入，未新建/唤醒其他会话或改dispatch的待投递事实。生产target/metadata/out、1327与经验V2.0.7保持；无应用执行、单元测试、设备操作或发布。
+
+以下为11月7日历史状态，数量与transport缺口以本节为准。
+
 2026-11-07。主线继续严格原生网易身份链及共用集成。用户新增独立经验试用包例外，由「原经验歌词试用包」在独立副本完成 V2.0.7；主线已核对其完整入口终态和 APK/AEP 摘要，见[交付索引](../../../HozonMultiWindow-app-enhance/docs/historical-lyrics-v207-package.md)。主线未固定新版本，后续严格发行使用不冲突修订（例如 V2.0.8）。本轮主线没有新建会话/代理或设备写入。
 
 ## 已实际完成

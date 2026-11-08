@@ -2,7 +2,9 @@
 
 当前状态：**补丁已准备，未应用生产，未构建歌词 APK/AEP**。原 1327 采集包保持不变。第三方汽水／风火轮、统一外部供词、工单 04 均不是本首包前置。
 
-本轮严格增量见 [integration/README.md](integration/README.md) 与 [netease/README.md](netease/README.md)：共用35类与网易请求五类均已通过本地编译/静态/隔离汇编，源头位置/状态及授权接收仍未闭合。新增独立经验试用版在另一副本使用 V2.0.7；本目录“未构建”指严格主线，不覆盖其独立发行状态。下方 common/strict/historical 保留输入原字节，不含此次增量。
+2026-11-08 最新增量：共用层十一Java/50类已包含网易 Session 接收、身份/签名校验、条件绑定和生命周期；网易五类/四宿主七方法支持缓存重发与失效。候选编译/ABI/隔离汇编通过，源端可信状态/位置和实际选择端点仍缺，未生产注册。详见[integration合同](integration/NETEASE-SESSION-CONTRACT.md)。下述九源/35类为11月7日历史数量。
+
+2026-11-07阶段增量见 [integration/README.md](integration/README.md) 与 [netease/README.md](netease/README.md)：当时共用35类与网易请求五类均已通过本地编译/静态/隔离汇编，源头位置/状态及授权接收未闭合。新增独立经验试用版在另一副本使用 V2.0.7；本目录“未构建”指严格主线，不覆盖其独立发行状态。下方 common/strict/historical 保留输入原字节，不含后续增量。
 
 本目录从当前 `78a1d3f` 生产宿主逐方法构建了四类十四方法的候选接线，方法外字节和未选方法保持一致。`preparation.json` 固定 before/after SHA、方法差异、Java 组合、受控生成配置及复用的两份编译报告；没有重跑五包调查或旧封存验收。
 
@@ -31,7 +33,7 @@
 
 ## 决定后立即执行的生产步骤
 
-1. 再核对 `preparation.json` 中五项生产输入摘要，以及 `integration/verification.json` 对应的源码摘要。严格主线取 `integration/java` 九份完整组合，再纳入实际完成并复核的端点；经验试用组合的五 Java 仅用于其独立路线。
+1. 再核对 `preparation.json` 中五项生产输入摘要，以及 `integration/verification.json` 对应的源码摘要。严格主线取当前 `integration/java` 十一份完整组合，再纳入实际完成并复核的端点；经验试用组合的五 Java 仅用于其独立路线。
 2. 逐方法应用十四补丁，再应用 `integration/host-patches/` 的两处入口增量，仍为四宿主十四方法。核对 before、after、原 `.locals`、方法外字节与未选方法；旧匿名歌词 Runnable 替换一次，不保留重复投递。
 3. 先审阅经验副本交付的 `preservedHostClasses` 工具增量，确保新增包范围不会删除原宿主；再应用生成配置并用固定 Python 运行受控 `scripts/regenerate_features.py --install`，纳入全部内部类。歌词候选的旧 DEX 不作生产发行输入。
 4. 按生成报告和十四方法差异更新现有发行合同，保留历史 preimage 和不可弱化的断言；新增强修订及 build-id，沿用作者、证书、激活模式、原厂 SO 和采集功能。

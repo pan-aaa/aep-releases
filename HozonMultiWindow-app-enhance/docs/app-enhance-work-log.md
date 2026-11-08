@@ -404,3 +404,12 @@
 - 固定Python执行evidence/turn-alert-20261107/compare_paths.py，核四APK SHA并从classes2/3重新提取，26类/当前387方法，exit0。OEM→V203本范围3类18方法变化，V203→V206两类4方法变化，V206→V207及当前target均零类变化；原厂已有门控和LCA切卡。旧.work/ref-decoded在本范围3类8方法不同于原件，改用真实原APK新提取目录为基线，旧目录不修改。
 - 辅助Java编译首次因Windows编码失败，UTF-8诊断编译成功后脚本沿用发行编码重跑通过；不改原工具或断言。对比不代替完整回归、实际订阅、声音归属或Unity消费。现有采集首版尚无完整BSD/LCA边界记录。
 - 按现有调度限制主线串行执行code-review规范/规格复核，不新增代理；本轮只提交调查、证据和地图，生产target/metadata/scripts/out保持，无单元测试、设备写入、安装、采集启用、推送或发布。工单13保持open。
+
+### 2026-11-08 严格原生歌词：网易桌面 Session 接收与缓存重发
+
+- 接续工单10及原主线严格选择。实现NeteaseSessionWire（显式user/session选择、安装签名、process/song/playback/request校验、事件/失效接收、nonce重发响应、超时销毁）和NeteaseNativeAdapterBinding（独立Run、可信采样前置、4秒采样、关闭生命周期）。未提供默认EndpointProvider/Sampler，源端同实例状态/位置仍缺，不注册生产、不装静默严格包冒充功能完成。
+- 网易桥新增单份当前结果缓存与begin/end失效事件；vc.g$b.onCommand原入口加一条静态调用，原六方法字节不变。只处理固定重发命令和已知当前身份，不重发网络请求或播放控制；响应保留原请求/完成时间，不以新响应时间冒充进度。现为四宿主七方法/五生成类。
+- 第一份共用50类检查通过ufzecb7w；自审发现定时采样异常应在新增Runnable边界隔离后再检查，最终mkw6xhgn报告SHA 8b6de42415d641f2d094dc139d73233ba50781fe283e228159a0565bfa0e0863：250方法/1455调用、11113宿主ABI、四宿主十四方法及5命令exit0。网易zimgeibm报告SHA 64809d716236d4a245461f70eb0150dfa4b6e4d6c178aca7ea9c5e35bcbec47a：33方法/313调用、四宿主七方法及6命令exit0。stub不入生成DEX，报告原文另存evidence/20261108-session-report.json。
+- 读取既有网易N(JIJ)、匿名s0/t0及NCMAudioPlayer分离native getter/preload证据，未将前后ID相同当原子快照。合同登记可信提供方签名、明确选择、状态/seek代次与时间/顺序字段、最小驻车合法验证和曲目信息回退。技术API检索未返回正文，本轮编译/ABI结论以本地android.jar及已取证实际DEX为据，不称在线文档已核实。
+- 主线串行规范/规格复核：本切片0项待修，网易可信端点/状态、QQ授权与采样、生产/实车仍三类缺口。审阅经验1659的两份工具diff，发现release_contract默认plan的previous绑定需补正，未直接复制应用。主线target/metadata/scripts/out未改，不新建/唤醒会话，不把dispatch待投递改成已执行。
+- 本轮无单元测试、应用执行、ADB、实际媒体命令、安装、播放、车辆动作、采集启用、上传、推送或外部发布；候选与精确文档按implement提交当前main。新代码编译不等于严格端到端可用，工单10保持open。

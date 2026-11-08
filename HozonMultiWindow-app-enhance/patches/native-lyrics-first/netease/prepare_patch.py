@@ -59,6 +59,9 @@ edit('upstream-smali/classes2/ui/a$a.smali','a()V',
      lambda s:one(s,'    if-eqz v2, :cond_6c\n','    if-eqz v2, :cond_6c\n\n'
                  '    invoke-static {p0}, '+PREFIX+'taskStarted(Ljava/lang/Object;)V\n'))
 
+edit('upstream-smali/classes2/vc/g$b.smali','onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V',
+     lambda s:entry(s,'invoke-static {p1, p2, p3}, '+PREFIX+'onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V'))
+
 hosts=[]
 for path,item in changes.items():
     assert outside_methods(item['raw'])==outside_methods(item['candidate'])

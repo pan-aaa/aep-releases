@@ -1,0 +1,10 @@
+--- onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V before
++++ onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V after
+@@ -1,5 +1,7 @@
+ .method public onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V
+     .registers 12
++
++    invoke-static {p1, p2, p3}, Lcom/netamade/lyrics/NeteaseLyricBridge;->onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V
+ 
+     .line 1
+     if-nez p1, :cond_3

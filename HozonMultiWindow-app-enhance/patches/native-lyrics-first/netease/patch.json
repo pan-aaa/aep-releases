@@ -5,7 +5,7 @@
   "versionCode": 6002081,
   "apkSha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121",
   "signerSha256": "54254d2be09daef48dedc2b4a4f497d153e14ed9d70814fc9c360ee9240827f7",
-  "methodsChanged": 6,
+  "methodsChanged": 7,
   "hosts": [
     {
       "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\observer-smali\\classes2\\wi\\j0.smali",
@@ -69,6 +69,21 @@
           "after": "methods/5/after.smali",
           "beforeSha256": "44c81d8d50a4d42f261e08dbbc988b06e85c707e198c95e580349d97709076d5",
           "afterSha256": "acdc9d41ec007cf77061e592dfb7bdf40c38af66ea111c18ac31472485a68e11"
+        }
+      ],
+      "dex": "classes2.dex"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\lyrics-device-20261107T141239\\com.netease.cloudmusic.iot\\upstream-smali\\classes2\\vc\\g$b.smali",
+      "sourceSha256": "53c473edc84320dab91ba412c5f9ec1603178ecad6d008e64dc1470716d55f4a",
+      "candidateSha256": "dec61f5d0baa056459c409485bb150c29762b96f9bcc872afe697bb751e0a10a",
+      "methods": [
+        {
+          "signature": "onCommand(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V",
+          "before": "methods/6/before.smali",
+          "after": "methods/6/after.smali",
+          "beforeSha256": "0a215a293b6634106fcdf5111747c3a4ee677ea058d695d7bf710cca52deb48a",
+          "afterSha256": "680511c461076c83d0dfe19f5f505097095e67249e39c94712591962875dbabd"
         }
       ],
       "dex": "classes2.dex"

@@ -1,10 +1,9 @@
 {
   "status": "passed",
-  "report": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-j8r75o_o\\report.json",
-  "sha256": "1b127999160a0d53360eb3a1a4a8f5143bcfcb0fb8b56fae0f13f4f8ef357673",
-  "classCount": 35,
+  "report": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-mkw6xhgn\\report.json",
+  "sha256": "8b6de42415d641f2d094dc139d73233ba50781fe283e228159a0565bfa0e0863",
+  "classCount": 50,
   "productionIntegrated": false,
   "runtime": "unverified",
-  "error": null,
-  "archivedReport": "evidence/final-report.json"
+  "error": null
 }

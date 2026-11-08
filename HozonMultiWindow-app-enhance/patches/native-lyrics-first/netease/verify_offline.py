@@ -1,4 +1,4 @@
-"""Verify request bridge Java, compile-only ABI, new DEX closure and six exact host method edits."""
+"""Verify request/replay bridge Java, compile-only ABI, closure and seven exact host method edits."""
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parent
@@ -27,7 +27,7 @@ env.update({'TMP':str(work/'tmp'),'TEMP':str(work/'tmp'),'PYTHONDONTWRITEBYTECOD
             'JAVA_TOOL_OPTIONS':'-Djava.io.tmpdir='+str(work/'tmp')+' -Duser.home='+str(work/'user-home')+' -XX:-UsePerfData'})
 sources=sorted((ROOT/'java').rglob('*.java'));stubs=sorted((ROOT/'stubs').rglob('*.java'))
 inputs={str(p):sha(p) for p in sources+stubs+[Path(__file__),ROOT/'prepare_patch.py',ROOT/'patch.json',old_path]}
-report={'status':'failed','scope':'NetEase request identity bridge only; no reliable playback position/state transport',
+report={'status':'failed','scope':'NetEase request identity, invalidation and cache replay; no reliable playback position/state transport',
         'unitTestsRun':False,'applicationExecuted':False,'installed':False,'playerApkBuilt':False,
         'desktopIntegrated':False,'tools':old['tools'],'inputs':inputs,'commands':[]}
 def run(label,args):
@@ -102,7 +102,7 @@ try:
     report.update({'status':'passed','classCount':len(owners),'classes':sorted(owners),'hostCount':len(host_contracts),'methodCount':patch['methodsChanged'],
                    'candidateDex':{'path':str(work/'assembled/candidate.dex'),'sha256':sha(work/'assembled/candidate.dex')},
                    'stubInGeneratedDex':False,'inputsUnchanged':True,
-                   'boundary':'Compiled author closure and exact six method patches only; original surrounding ABI partly recovered. No full player APK, ART, authorized controller or playback verification.'})
+                   'boundary':'Compiled author closure and exact seven method patches only; original surrounding ABI partly recovered. No full player APK, ART, authorized controller or playback verification.'})
 except Exception as error:
     report['error']=str(error);raise
 finally:

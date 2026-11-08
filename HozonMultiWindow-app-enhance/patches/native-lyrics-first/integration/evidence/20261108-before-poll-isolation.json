@@ -1,0 +1,456 @@
+{
+  "status": "passed",
+  "scope": "strict lifecycle + metadata/Session fence + conditional NetEase MediaSession transport and binding",
+  "unitTestsRun": false,
+  "applicationExecuted": false,
+  "productionIntegrated": false,
+  "runtime": "unverified",
+  "tools": {
+    "java": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    "javac": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    },
+    "javap": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+      "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a"
+    },
+    "modules": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\modules",
+      "sha256": "d098b732649b2e85573855770d1d0071a3e5e2b1c9b5c07394c994d6571935ec"
+    },
+    "release": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\release",
+      "sha256": "a1affe8c2e9bd28aea7b2b44152ad1ddd934567842c5ae7f0d5aa5613b5ab0ab"
+    },
+    "ct.sym": {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\ct.sym",
+      "sha256": "11e76f825fba2f6df0b1e0f854d8ff5c386ec0bb7783e8adb105b6cf00e1bc72"
+    },
+    "android": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+    },
+    "d8": {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce"
+    },
+    "apktool": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    }
+  },
+  "inputs": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.java": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java": "f2ffe877b0686efe15a90d26a77509b2f93689f02a0b6f3f23768a7d9e06bdf5",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.java": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java": "a4136f16963941db2b05bc160cfb40d64c2dded1235041d7c6998b3fea9a633f",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.java": "71afee7817f268b9a07ac2733f4f09c9a204c02d427ec0f83e08f829e8a3c3c6",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding.java": "092ef6f14865ced84b8657fa45d6f41360c4de6b8021f249c942afbde6e0cedf",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire.java": "207c758cd4132b7caa2849d10f2aa7a2f9db6079aea530a355bc869d1113d0cb",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire.java": "00c30c59bc23f2f961167ac715a60c70011fac118c8fdf99002e54a8018f4e33",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding.java": "0895a1b16ba7865ce8461fcc5faff065b991bced780e2e15dc4a9f2b159eef87",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter.java": "e201628fd28838f0238e90ced2b7e52f43087d9f8f3636620b00e0db777a4e29",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java": "5233889976ff579e6bd21d2919e621655f0b19d700b84fc98acbb1f1ca97eec9",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\verify_offline.py": "da6003f19a49b5427fc1dc58d4565de96475d1db736e297c93d623d34dd570bb",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\prepare_hosts.py": "3bae323d7341ce7d262e1681119552e9c38b4a822c2bd33c2fee22c0758645c9",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-patches\\manifest.json": "ddfdc98307a08550f57bee41767b1e0ac87faad1627a5d2414245d621ca2ca70",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-baseline-delta.json": "a37cdde66095a1e057960dec960459b12ce1ddd8b8ec9c05befc08bc0779c5d8",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\qq-source-import.json": "5102251e39752070415da0162bfdd1283d51c0e5143b07ff1ae706ad703df7c0",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\report.json": "02de7685204c64c5ebe0da68fa799468f84623467c6885b5299a3e8d7ed9612f",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\before\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\candidate\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali": "23ae839e1ed82d9f41a352f20bc377a23f6d115a6a43ceb9977b4e21fb7c3857",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\before\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\candidate\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali": "5bf3ad90180626d5127cbb68a716ab37affdcb7b91d2b11b6b8201e34cfebbcf",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-patches\\0\\before.smali": "1440831ce69189bb80edf0fc96e9bdd464002ec7ea7f6931d7cafc2bb19cb483",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-patches\\0\\after.smali": "4a7a4e5dd78a95ae0eeecca4b56b772caa4a6fd1235ea1761da42b57b6305bc0",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-patches\\1\\before.smali": "babaa82f65bf24130713b145b0f9bdb909c221f135326de22bd53be151d121aa",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\host-patches\\1\\after.smali": "342e68f8e4a44eb4dc0130354b516234347935b8bc05d405a48f1ab6f4cb2692",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\before\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$5.smali": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\candidate\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$5.smali": "2939e0b0d99334368c82d1f9c7c44cd49fc16671285a00c1fc625362a6fc24be",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\before\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali": "622a7bf97d8c6c047eab8105688338fb67714f3fcc23cd1819eff834443ee176",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\candidate\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali": "cce9c2021a89082444b6e614394dbfafd4124c06fc160f104f2117536827d11e",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\driver\\RuntimeDex.class": "c07195ff130d73a43718ba3725ebe1e7a1d10a7f0929bc973fc6ebee6e93a4d5",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\driver\\CandidateAssembler.class": "e091cfd5d9e8aad6d036ca66e05481bacf6d357a4487f5678ea593ba2ca906ae"
+  },
+  "commands": [
+    {
+      "label": "compile-java",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-proc:none",
+        "-sourcepath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\empty-sourcepath",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\native-lyrics-first\\integration\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "javap",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+        "-p",
+        "-s",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$Row.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Session.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Track.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$4.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$5.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingNative.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingState.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Endpoint.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$EndpointProvider.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Run.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Sampler.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Snapshot.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Identity.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Listener.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Result.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Selection.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$SelectionGuard.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Listener.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Reply$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Reply.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding$Endpoint.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding$EndpointProvider.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Identity.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Request.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Sampler.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Selection.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Snapshot.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.class"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "d8",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--lib",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "--output",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$Row.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Session.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Track.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$4.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$5.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingNative.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingState.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Endpoint.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$EndpointProvider.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Run.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Sampler.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding$Snapshot.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseNativeAdapterBinding.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Identity.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Listener.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Result.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$Selection.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire$SelectionGuard.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\NeteaseSessionWire.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Listener.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Reply$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire$Reply.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqLyricWire.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding$Endpoint.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding$EndpointProvider.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeAdapterBinding.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$2.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$3.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Identity.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Request.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Sampler.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Selection.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter$Snapshot.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\QqNativeLyricAdapter.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.class"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "disassemble-classes",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\dex\\classes.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\smali\\classes"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "assemble-hosts",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics\\compile-1pln8pf3\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\assembly-src",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\assembled\\candidate.dex"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "hostBaselineDelta": {
+    "commit": "78a1d3f7f74b84a525a44961a1117b5d6a600ce0",
+    "reason": "V2.0.5 icon synchronization and V2.0.6 G05 collector corrections committed after original lyric candidate compilation",
+    "files": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+        "sealedSha256": "6a1b92deb35cebb670537c58c398bb9b891178a6b203c40383550dd240613840",
+        "currentSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+        "committedBlobSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestReceiver.smali",
+        "sealedSha256": "926cbb105bfcd89fd73be165b133c186ebbbf64198d859b20f61e41486522f9f",
+        "currentSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1",
+        "committedBlobSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+        "sealedSha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0",
+        "currentSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+        "committedBlobSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d"
+      }
+    ]
+  },
+  "reflectionContracts": {
+    "Lof/mediaserver/hz/HzMediaInfo;": [
+      "getSourceType()I",
+      "getId()Ljava/lang/String;",
+      "getTitle()Ljava/lang/String;",
+      "getArtist()Ljava/lang/String;",
+      "getAlbum()Ljava/lang/String;",
+      "getDuration()I"
+    ]
+  },
+  "staticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [],
+    "counts": {
+      "methods": 250,
+      "invoke": 1453,
+      "booleanFields": 96,
+      "wideOperands": 799,
+      "localMembers": 1453
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "classCount": 50,
+  "classes": [
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+    "Lcom/hozonauto/netahome/dockcard/media/NativeLyricAdapter;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding$Endpoint;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding$EndpointProvider;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding$Run;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding$Sampler;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding$Snapshot;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseNativeAdapterBinding;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$Identity;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$Listener;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$Result;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$Selection;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire$SelectionGuard;",
+    "Lcom/hozonauto/netahome/dockcard/media/NeteaseSessionWire;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqLyricWire$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqLyricWire$Listener;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqLyricWire$Reply$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqLyricWire$Reply;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqLyricWire;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeAdapterBinding$Endpoint;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeAdapterBinding$EndpointProvider;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeAdapterBinding;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$Identity;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$Request;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$Sampler;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$Selection;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter$Snapshot;",
+    "Lcom/hozonauto/netahome/dockcard/media/QqNativeLyricAdapter;",
+    "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;"
+  ],
+  "hostDelta": [
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "methods": [
+        {
+          "signature": "mediaInfoChanged(I)V",
+          "beforeSha256": "70e9b3f1878988ceb6dfbce3f9582863ee0fcb1285a5d4e4c0632e365de8760a",
+          "afterSha256": "600388c762921b09e2ef575d7ea98f39b4dd106f3e886637e3541a996e58aafa"
+        },
+        {
+          "signature": "mediaProgressChanged(I)V",
+          "beforeSha256": "a55e1cefa3529b053cb337bdec4be04052a7d69402b191c2d2b98aeec373bf7a",
+          "afterSha256": "69e569c0ced496bedd63461d4db6fac7a6eaf26bae4366d37ab538220fc79a88"
+        },
+        {
+          "signature": "removeMediaInfo(I)V",
+          "beforeSha256": "7c73ed8a1c1de99a3090747ef13ec932f6de44a367eb1c8c48ef40404e7aef50",
+          "afterSha256": "4b8bdf1261e3e43418eeefa08b9db20c2fdec32476a2ae85cfb6b4ffd983e6d8"
+        },
+        {
+          "signature": "setCurrentMode(I)V",
+          "beforeSha256": "ad23821621dda6bd95cb76a11815c4bc67d0af07c812db997e2260e9d723d2f4",
+          "afterSha256": "4c5528b67d4eeb955915be57ddeee71a90339c321dad79400f47704f96d3b402"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "methods": [
+        {
+          "signature": "<init>(Landroid/view/View;)V",
+          "beforeSha256": "113e88c933f30e77bbc72f543a765e4d5c9325b34ed69a8eed6a74757a3debff",
+          "afterSha256": "bb0e1870b1556acea528f427bfee877a45e52aed6faee31133c5ec6242c01562"
+        },
+        {
+          "signature": "onMusicCardSizeChanged(Z)V",
+          "beforeSha256": "24d2f6889a9bcc90cec390cb561c34a5adfd87249eaa6db07cbc968dda32ee81",
+          "afterSha256": "0c351c6f6bfc850c374690365ec4d00817aac58e4c9d86e1b04d1d36ddffcf70"
+        },
+        {
+          "signature": "updateLyric(ILjava/util/List;)V",
+          "beforeSha256": "c72469b756c29ffe9bdff8ca50f1de1df71ef029e4564bfe24bcb78a9f34e793",
+          "afterSha256": "0c54b7c73404d3c577d0f7f87fd32de136e1079933f4c03880317f7c222d4030"
+        },
+        {
+          "signature": "updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+          "beforeSha256": "bda2a532c17317ea92a96238665816c19331337b722957c29b4c6b24acfe5c90",
+          "afterSha256": "aeceed86d9e15fa1debd7d29196235452bfbaedf630c69d08a594c94b7338863"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "methods": [
+        {
+          "signature": "onLyricChanged(ILjava/util/List;)V",
+          "beforeSha256": "8ab5db88993e25ace02bf8d181804118dc374c31447759672c8bec2cc5409792",
+          "afterSha256": "de7fd7ca79b6821a2d9cafef5016f3f1a7767e2ff53e60e2910b70beef91063b"
+        },
+        {
+          "signature": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+          "beforeSha256": "56791fe150d37afa05b988e731bcdf8fc20360be186c74d24d50fe82cf072ffe",
+          "afterSha256": "4a7a4e5dd78a95ae0eeecca4b56b772caa4a6fd1235ea1761da42b57b6305bc0"
+        },
+        {
+          "signature": "onMediaSourceChanged(I)V",
+          "beforeSha256": "fbad2d06875ed5b50f58fec5365a9238b1ca63f442ef2c35e361af24f56e127f",
+          "afterSha256": "342e68f8e4a44eb4dc0130354b516234347935b8bc05d405a48f1ab6f4cb2692"
+        },
+        {
+          "signature": "onPlayStateChanged(IZ)V",
+          "beforeSha256": "25752b19ee2c4c5db4b7fc665935055ae637f209397d6bfee9a3534cd59f6fb9",
+          "afterSha256": "4efc4108b22217d66540e8945419efe8bd5465316dbe93bf56b155bf916a1600"
+        },
+        {
+          "signature": "onProgressChanged(I)V",
+          "beforeSha256": "be83c8cad1e30214508b07d1361d85b718527b7ea13cd5bfe517573e20757460",
+          "afterSha256": "5a6691b5cb183506104cca20efc4658692a5a06df36c9d947d790189f6d6f5a2"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "methods": [
+        {
+          "signature": "controlMediaPosition(II)V",
+          "beforeSha256": "41580014d6677b9857304ddcd6b85554a2c6d82a771fe5f8a1758a78fa5b6c77",
+          "afterSha256": "5748d74339e344bcbee5b9a87783c05b50ef14afeafc5f244bf560c2900cd693"
+        }
+      ]
+    }
+  ],
+  "hostAbiInputsVerified": 11113,
+  "candidateDex": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\strict-lifecycle-ufzecb7w\\assembled\\candidate.dex",
+    "sha256": "68b8610eadf9c70c9da29ad54e354ad6406cb0b57f8dbac34571d331242a4e81"
+  },
+  "inputsUnchanged": true
+}

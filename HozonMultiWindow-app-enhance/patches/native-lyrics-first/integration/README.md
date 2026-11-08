@@ -2,6 +2,8 @@
 
 本目录为主线候选，**未写生产、未出严格 APK/AEP、未做运行验收**。不得作为独立歌词功能发行。原 `common/`、`strict/` 和 `historical/` 原字节保留；经验试用包继续使用自己的快照。
 
+2026-11-08 新增网易桌面 Session 接收与条件绑定：完整源码现为十一份 Java、50类，播放器新增同实例缓存重发和失效事件。详见[身份、消息、提供方缺口合同](NETEASE-SESSION-CONTRACT.md)。两端候选检查通过；可信状态/进度及合法实际端点仍无实现，尚不能注册生产或构建严格可用包。下文九源/35类是11月7日阶段记录，生产组合应使用当前完整十一源及后续真实端点。
+
 ## 已实现
 
 - 九份 Java：原五源的共用增量、`NativeLyricAdapter`、原 QQ 两源的原字节导入、`QqNativeAdapterBinding`。
@@ -21,6 +23,6 @@
 
 `installNativeAdapter(5, new QqNativeAdapterBinding(realProvider))` 只有在实际实现 QQ 正常授权、选定 user/token 与完整 songId、源头播放实例/进度采样后才可调用。没有默认成功 provider、自动绑定、额外权限或凭据。原候选无参 start/stop 假设已由此包装层替代，不把 `QqNativeLyricAdapter` 强行改成同名空实现。
 
-网易请求结果补丁见 `../netease/`，目前没有可信状态/进度和桌面 transport，不注册网易适配器。明确 seek 后暂时静默，等待该源新 metadata；恢复显示仍须源端确认 seek 后同实例快照，不能给旧进度盖新时间。
+网易请求结果补丁见 `../netease/`。桌面 transport 本地候选已实现，目前没有可信状态/进度和实际端点，不注册网易适配器。明确 seek 后暂时静默，等待该源新 metadata；恢复显示仍须源端确认 seek 后同实例快照，不能给旧进度盖新时间。
 
 生产接入应按原十四方法补丁再应用本目录两处方法增量；Java 取本目录完整组合，受控生成全部内部类。此候选的编译不包含最终发行合同/包校验。还须审阅经验副本发现的 `preservedHostClasses` 生成器增量，避免歌词包前缀误删除原宿主；本轮未修改主线生成器。

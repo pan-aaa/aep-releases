@@ -31,7 +31,7 @@ env.update({'JAVA_TOOL_OPTIONS': '-Djava.io.tmpdir='+str(work/'tmp')+' -Duser.ho
 sources = sorted((ROOT / 'java').rglob('*.java'))
 inputs = {str(p):sha(p) for p in sources + [Path(__file__), ROOT/'prepare_hosts.py', ROOT/'host-patches/manifest.json',
                                          ROOT/'host-baseline-delta.json', ROOT/'qq-source-import.json', old_path]}
-report = {'status':'failed', 'scope':'strict lifecycle + immutable metadata ingress + Session fence',
+report = {'status':'failed', 'scope':'strict lifecycle + metadata/Session fence + conditional NetEase MediaSession transport and binding',
           'unitTestsRun':False, 'applicationExecuted':False, 'productionIntegrated':False, 'runtime':'unverified',
           'tools':old['tools'], 'inputs':inputs, 'commands':[]}
 def run(label, args):

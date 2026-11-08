@@ -3,6 +3,7 @@ package com.netamade.lyrics;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.ResultReceiver;
 import android.os.SystemClock;
 import android.support.v4.media.session.MediaSessionCompat;
 import com.netease.cloudmusic.player.IAudioInfo;
@@ -13,6 +14,8 @@ import java.util.WeakHashMap;
 /** Request identity preservation for the examined 6.2.81 player; no position/state claims. */
 public final class NeteaseLyricBridge {
     public static final String EVENT = "com.netamade.lyrics.NETEASE_REQUEST_V1";
+    public static final String INVALIDATED = "com.netamade.lyrics.NETEASE_INVALIDATED_V1";
+    public static final String REPLAY = "com.netamade.lyrics.NETEASE_REPLAY_V1";
     private static final int MAX_LRC_CHARS = 65536;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final String PROCESS = UUID.randomUUID().toString();
@@ -22,6 +25,7 @@ public final class NeteaseLyricBridge {
     private static Request latest;
     private static final WeakHashMap<Object, Request> TASKS = new WeakHashMap<Object, Request>();
     private static Delivery pending;
+    private static Delivery cached;
 
     private NeteaseLyricBridge() { }
 
@@ -34,7 +38,8 @@ public final class NeteaseLyricBridge {
 
     /** Insert at h0 entry, before it replaces the current IAudioInfo or creates a datasource. */
     public static synchronized void begin(Object player, IAudioInfo info) {
-        current = null; latest = null; TASKS.clear(); clearPending();
+        invalidate(current);
+        current = null; latest = null; cached = null; TASKS.clear(); clearPending();
         try {
             if (player == null || info == null || playbackSequence == Long.MAX_VALUE) return;
             String id = info.getAudioId();
@@ -48,12 +53,13 @@ public final class NeteaseLyricBridge {
     /** Insert before stop/reset. The next identical song still needs another begin boundary. */
     public static synchronized void end(Object player) {
         if (current == null || current.owner != player) return;
-        current = null; latest = null; TASKS.clear(); clearPending();
+        invalidate(current);
+        current = null; latest = null; cached = null; TASKS.clear(); clearPending();
     }
 
     /** Called only where vc.j.t creates the loader subscription, never from a completion. */
     public static synchronized ui.c wrap(ui.c original, String requestedId) {
-        clearPending(); TASKS.clear();
+        clearPending(); cached = null; TASKS.clear();
         Playback captured = current;
         if (captured != null && !captured.id.equals(requestedId)) captured = null;
         if (requestSequence == Long.MAX_VALUE) captured = null;
@@ -112,6 +118,7 @@ public final class NeteaseLyricBridge {
                 || request.id == null || !request.id.equals(song)) return;
         request.completed = true;
         pending = new Delivery(request, lrc, status, SystemClock.elapsedRealtime());
+        cached = pending;
         MAIN.removeCallbacks(PUBLISH); MAIN.post(PUBLISH);
     }
 
@@ -137,22 +144,74 @@ public final class NeteaseLyricBridge {
         try {
             MediaSessionCompat session = vc.g.d();
             if (session == null) return;
-            Request request = event.request;
-            Bundle data = new Bundle();
-            data.putInt("version", 1);
-            data.putString("process", PROCESS);
-            data.putString("songId", request.id);
-            data.putLong("playbackGeneration", request.playback.generation);
-            data.putLong("requestGeneration", request.number);
-            data.putLong("issuedElapsedMs", request.issuedMs);
-            data.putLong("completedElapsedMs", event.completedMs);
-            data.putString("timeUnit", "ms");
-            data.putInt("status", event.status);
-            if (event.lrc != null) data.putString("lrc", event.lrc);
             // This is a request result only. No fabricated progress/state/lease heartbeat.
-            session.sendSessionEvent(EVENT, data);
+            session.sendSessionEvent(EVENT, resultBundle(event));
         } catch (RuntimeException unavailable) {
             // No new logs, files, receiver, permissions or OEM exception-handler replacement.
+        }
+    }
+
+    private static Bundle identityBundle(Playback playback) {
+        Bundle data = new Bundle();
+        data.putInt("version", 1); data.putString("timeUnit", "ms");
+        data.putString("process", PROCESS); data.putString("songId", playback.id);
+        data.putLong("playbackGeneration", playback.generation);
+        return data;
+    }
+
+    private static Bundle resultBundle(Delivery event) {
+        Bundle data = identityBundle(event.request.playback);
+        data.putLong("requestGeneration", event.request.number);
+        data.putLong("issuedElapsedMs", event.request.issuedMs);
+        data.putLong("completedElapsedMs", event.completedMs);
+        data.putInt("status", event.status);
+        if (event.lrc != null) data.putString("lrc", event.lrc);
+        return data;
+    }
+
+    private static void invalidate(Playback playback) {
+        if (playback == null) return;
+        try {
+            MediaSessionCompat session = vc.g.d();
+            if (session != null) session.sendSessionEvent(INVALIDATED, identityBundle(playback));
+        } catch (RuntimeException unavailable) {
+            // Host ingress and identified state sampling remain independent invalidation fences.
+        }
+    }
+
+    /**
+     * Extra branch at the existing MediaSession callback entry. The platform controls access
+     * to that selected session; this command grants no new permission and reveals no identity
+     * unless it already matches the producer's current playback. Unknown commands fall through.
+     */
+    public static synchronized void onCommand(String command, Bundle request, ResultReceiver receiver) {
+        if (!REPLAY.equals(command) || request == null || receiver == null) return;
+        try {
+            if (request.size() != 8 || !(request.get("version") instanceof Integer)
+                    || ((Integer) request.get("version")).intValue() != 1
+                    || !"ms".equals(request.get("timeUnit")) || !PROCESS.equals(request.get("process"))
+                    || !(request.get("songId") instanceof String)
+                    || !(request.get("playbackGeneration") instanceof Long)
+                    || !(request.get("requestFloor") instanceof Long)
+                    || !(request.get("sentElapsedMs") instanceof Long)
+                    || !(request.get("nonce") instanceof String)) return;
+            String nonce = (String) request.get("nonce");
+            if (!nonce.matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")) return;
+            long sent = ((Long) request.get("sentElapsedMs")).longValue();
+            long floor = ((Long) request.get("requestFloor")).longValue();
+            long playback = ((Long) request.get("playbackGeneration")).longValue();
+            long now = SystemClock.elapsedRealtime();
+            if (sent < 0 || sent > now || now - sent > 5000L || floor < 0 || current == null
+                    || playback != current.generation || !current.id.equals(request.get("songId"))) return;
+            Delivery result = cached;
+            boolean available = result != null && result.request == latest && result.request.playback == current
+                    && result.request.number > floor && result.request.originConfirmed && result.request.completed;
+            Bundle reply = available ? resultBundle(result) : new Bundle();
+            reply.putString("nonce", nonce); reply.putLong("replyElapsedMs", now);
+            // Preserve the original request/completion clocks; reply time is not playback time.
+            receiver.send(available ? 0 : 1, reply);
+        } catch (RuntimeException unavailable) {
+            // Malformed command or dead receiver must not affect the OEM command handler.
         }
     }
 
