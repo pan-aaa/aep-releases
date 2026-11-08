@@ -21,6 +21,7 @@ final class NavSnapshot {
     boolean workerOverlap;
     long workerMs, outputMs, sendMs, finishMs;
     long gateEpoch;
+    long diagnosticWorkerToken;
     String output = "null", context = "null", override = "null";
 
     NavSnapshot(Object raw, long gen, long seq, boolean advanced) {
@@ -157,6 +158,6 @@ final class NavSnapshot {
             + ",\"state\":" + context + ",\"nnp_override\":" + override + "}\n";
         // All serialized input values are finite numbers and fixed ASCII keys: chars == UTF-8 bytes.
         if (record.length() > MAX_BYTES) throw new IllegalStateException("sample_budget");
-        return record;
+        return NavCollector.appendDiagnostics(record, MAX_BYTES, diagnosticWorkerToken, true);
     }
 }

@@ -29,6 +29,13 @@ public final class NavCollector {
     private static int activeCopies;
     private static int activeWorkers;
     private static long overlapEpoch;
+    // Diagnostic storage is fixed-size. It never authorizes a sample or stores a payload.
+    private static final long[][] DIAG_EVENTS = new long[256][15];
+    private static final long[][] DIAG_ACTIVE = new long[64][3];
+    private static final long[] DIAG_WRITE = new long[16];
+    private static long diagOrdinal, diagToken, diagOverwritten, diagSlotOverflow;
+    private static long diagErrors, diagOmittedRecords, diagWriteBefore;
+    private static int diagHead, diagSize;
     private static String error, detail = "读取设置";
     private static final Integer[] stateValues = new Integer[4];
     private static final long[] stateTimes = new long[4];
@@ -94,6 +101,7 @@ public final class NavCollector {
             lastSource = null;
             error = null;
             detail = intent ? "正在保存选择" : "正在停止";
+            diagnosticEvent(0, 21, 0, 0, 0, 0);
             ensureWriter();
             LOCK.notifyAll();
         }
@@ -102,8 +110,10 @@ public final class NavCollector {
     static void entryAvailable(boolean available) {
         synchronized (LOCK) {
             if (entryReady && !available) gateEpoch++;
+            boolean diagnosticChanged = entryReady != available;
             entryReady = available;
             if (!available) { QUEUE.clear(); health = null; lastValidSample = 0; }
+            if (diagnosticChanged) diagnosticEvent(0, 22, available ? 1 : 0, 0, 0, 0);
         }
     }
 
@@ -120,6 +130,7 @@ public final class NavCollector {
             if (!intent && activeCopies != 0) reason = "正在停止";
             if ("等待".equals(state) && accepting && lastValidSample != 0) reason = "数据未更新";
             if ("等待".equals(state) && accepting && !entryReady) reason = "等待采集入口恢复";
+            diagnosticEvent(0, 23, lastValidSample, lastWrite, activeCopies, outstandingCaptures);
             return new String[]{state, reason, "已写入时间(ms): " + lastWrite + "\n丢弃: " + dropped
                 + "，失败: " + failures + "\n" + NavLogStore.DIR + "\n仅驻车时操作"};
         }
@@ -170,8 +181,10 @@ public final class NavCollector {
                 continue;
             }
             synchronized (LOCK) {
-                if (pending.generation != generation || !accepting || !entryReady || savePending) continue;
-                if (SystemClock.elapsedRealtime() < retryAt) { dropped++; continue; }
+                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                    diagnosticWrite(pending, 0, 0, 1); continue;
+                }
+                if (SystemClock.elapsedRealtime() < retryAt) { dropped++; diagnosticWrite(pending, 0, 0, 2); continue; }
             }
             long completed;
             long started = SystemClock.elapsedRealtime();
@@ -183,17 +196,22 @@ public final class NavCollector {
             completed = SystemClock.elapsedRealtime();
             synchronized (LOCK) {
                 // Even a successful old-generation write cannot turn a stopped/new session green.
-                if (pending.generation != generation || !accepting || !entryReady || savePending) continue;
+                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                    diagnosticWrite(pending, started, completed, 3); continue;
+                }
+                diagnosticWriteBefore();
                 if (failureReason != null) {
                     failures++; error = failureReason; lastValidSample = 0;
                     retryAt = completed + 30000; QUEUE.clear(); health = null;
+                    diagnosticWrite(pending, started, completed, 4);
                 } else {
                     error = null; retryAt = 0;
-                    if (pending.healthOnly) continue;
+                    if (pending.healthOnly) { diagnosticWrite(pending, started, completed, 5); continue; }
                     lastWrite = completed; lastReceiptSequence = pending.sequence; lastReceiptStart = started;
                     if (pending.valid && latestGate && pending.gateEpoch == gateEpoch && completed - pending.callbackMs <= 3000) {
                         lastValidSample = pending.callbackMs; detail = "采集中";
                     } else { lastValidSample = 0; detail = "数据质量不足或已过期"; }
+                    diagnosticWrite(pending, started, completed, 6);
                 }
             }
         }
@@ -203,6 +221,7 @@ public final class NavCollector {
     public static Runnable wrap(final Runnable original, final Object raw, final long callbackGateEpoch) {
         boolean reserved = false;
         boolean copying = false;
+        long diagnosticCaptureSequence = 0;
         try {
             final long gen, seq, sampleGateEpoch;
             final boolean advanced;
@@ -215,6 +234,8 @@ public final class NavCollector {
                 outstandingCaptures++; reserved = true;
                 activeCopies++; copying = true;
                 lastCapture = now; gen = generation; seq = ++sequence; sampleGateEpoch = callbackGateEpoch;
+                diagnosticCaptureSequence = seq;
+                diagnosticEvent(0, 12, seq, gen, sampleGateEpoch, 0);
             }
             Long source = NavSnapshot.sourceTime(raw);
             synchronized (LOCK) {
@@ -229,7 +250,10 @@ public final class NavCollector {
             if (reserved) synchronized (LOCK) { outstandingCaptures--; }
             captureFailure(); return monitored(original, null, null);
         } finally {
-            if (copying) endCopy();
+            if (copying) {
+                endCopy();
+                synchronized (LOCK) { diagnosticEvent(0, 13, diagnosticCaptureSequence, 0, 0, 0); }
+            }
         }
     }
 
@@ -238,6 +262,7 @@ public final class NavCollector {
                 public void run() {
                     boolean active;
                     long epoch;
+                    long diagnosticToken;
                     synchronized (LOCK) {
                         activeWorkers++;
                         if (accepting && entryReady && !savePending) workerCount++;
@@ -245,17 +270,26 @@ public final class NavCollector {
                         epoch = overlapEpoch;
                         active = snapshot != null && accepting && entryReady && !savePending && generation == snapshot.generation;
                         if (active) snapshot.workerOverlap = activeWorkers > 1;
+                        diagnosticToken = diagnosticEnter(snapshot);
+                        if (active) snapshot.diagnosticWorkerToken = diagnosticToken;
                     }
                     try {
                         if (active) {
                             snapshot.workerMs = SystemClock.elapsedRealtime();
-                            verifyInput(snapshot, raw);
+                            diagnosticPhase(diagnosticToken, 2, 0, 0);
+                            try { verifyInput(snapshot, raw); }
+                            finally { diagnosticPhase(diagnosticToken, 3, snapshot.inputValid ? 1 : 0, snapshot.workerInputMatched ? 1 : 0); }
                             CURRENT.set(snapshot);
                         }
-                        original.run();
+                        diagnosticPhase(diagnosticToken, 4, 0, 0);
+                        boolean diagnosticReturned = false;
+                        try { original.run(); diagnosticReturned = true; }
+                        finally { diagnosticPhase(diagnosticToken, 5, diagnosticReturned ? 1 : 0, 0); }
                         if (active) {
                             snapshot.workerReturned = true;
-                            verifyInput(snapshot, raw);
+                            diagnosticPhase(diagnosticToken, 6, 0, 0);
+                            try { verifyInput(snapshot, raw); }
+                            finally { diagnosticPhase(diagnosticToken, 7, snapshot.inputValid ? 1 : 0, snapshot.workerInputMatched ? 1 : 0); }
                         }
                     }
                     finally {
@@ -263,6 +297,7 @@ public final class NavCollector {
                         synchronized (LOCK) {
                             if (active) snapshot.workerOverlap |= activeWorkers > 1 || overlapEpoch != epoch;
                             activeWorkers--;
+                            diagnosticExit(diagnosticToken, active && snapshot.workerOverlap);
                         }
                         try {
                             if (active) complete(snapshot);
@@ -277,10 +312,12 @@ public final class NavCollector {
 
     public static void captureOutput(Object output) {
         NavSnapshot sample = CURRENT.get();
-        if (!beginCopy(sample)) return;
+        long token = diagnosticCurrent();
+        diagnosticPhase(token, 10, 0, 0);
+        if (!beginCopy(sample)) { diagnosticPhase(token, 11, 0, 0); return; }
         try { sample.output(output); }
         catch (Throwable failure) { sample.outputValid = false; captureFailure(); }
-        finally { endCopy(); }
+        finally { endCopy(); diagnosticPhase(token, 11, 1, 0); }
     }
 
     private static boolean beginCopy(NavSnapshot sample) {
@@ -374,7 +411,9 @@ public final class NavCollector {
                 if (!accepting || !entryReady || savePending) return -1;
                 callbackCount++;
                 if (!allowed && latestGate) gateEpoch++;
+                boolean diagnosticGateChanged = latestGate != allowed;
                 latestGate = allowed;
+                if (diagnosticGateChanged) diagnosticEvent(0, 20, allowed ? 1 : 0, callbackCount, 0, 0);
                 if (!allowed) { lastValidSample = 0; detail = "SR暂未发送，等候恢复"; }
                 long permitEpoch = allowed ? gateEpoch : -1;
                 if (now < retryAt || (lastHealth != 0 && now - lastHealth < 1000)) return permitEpoch;
@@ -388,6 +427,7 @@ public final class NavCollector {
                     + ",\"initialized\":" + init + ",\"paused\":" + paused + ",\"current_sr\":" + current
                     + ",\"failures\":" + failures + ",\"dropped\":" + dropped + "}\n";
                 if (record.length() > 512) { failures++; return -1; }
+                record = appendDiagnostics(record, 512, 0, false);
                 health = new Pending(record, generation, now);
                 if (!allowed) { lastValidSample = 0; detail = "SR暂未发送，等候恢复"; }
                 LOCK.notifyAll();
@@ -395,6 +435,163 @@ public final class NavCollector {
             }
         } catch (Throwable failure) { captureFailure(); }
         return -1;
+    }
+
+
+    // All diagnostics are best-effort and independent from failures/valid/health state.
+    // Event columns: ordinal, elapsed, token, thread, depth, phase, activeWorkers,
+    // overlapEpoch, generation, gateEpoch, stateBits, a, b, c, d.
+    private static long diagnosticBits() {
+        return (loaded ? 1 : 0) | (intent ? 2 : 0) | (accepting ? 4 : 0)
+            | (entryReady ? 8 : 0) | (savePending ? 16 : 0) | (latestGate ? 32 : 0);
+    }
+
+    private static int diagnosticSlot(long token) {
+        for (int i = 0; i < DIAG_ACTIVE.length; i++) if (DIAG_ACTIVE[i][0] == token && token != 0) return i;
+        return -1;
+    }
+
+    // Caller already holds LOCK. Disabled/newly enabled peers not tracked are explicit in unknown_active.
+    private static long diagnosticEnter(NavSnapshot sample) {
+        try {
+            if (!accepting || !entryReady || savePending) return 0;
+            if (diagToken == Long.MAX_VALUE) { diagErrors++; return 0; }
+            long token = ++diagToken, thread = Thread.currentThread().getId();
+            int depth = 1, free = -1;
+            for (int i = 0; i < DIAG_ACTIVE.length; i++) {
+                if (DIAG_ACTIVE[i][0] == 0) { if (free < 0) free = i; }
+                else if (DIAG_ACTIVE[i][1] == thread) depth = Math.max(depth, (int) DIAG_ACTIVE[i][2] + 1);
+            }
+            if (free < 0) diagSlotOverflow++;
+            else { DIAG_ACTIVE[free][0] = token; DIAG_ACTIVE[free][1] = thread; DIAG_ACTIVE[free][2] = depth; }
+            diagnosticEvent(token, 1, sample == null ? 0 : sample.sequence,
+                sample == null ? -1 : sample.generation, sample == null ? -1 : sample.gateEpoch, free < 0 ? -1 : depth);
+            return token;
+        } catch (Throwable ignored) { diagErrors++; return 0; }
+    }
+
+    private static void diagnosticExit(long token, boolean overlap) {
+        try {
+            if (token == 0) return;
+            diagnosticEvent(token, 8, overlap ? 1 : 0, 0, 0, 0);
+            int slot = diagnosticSlot(token);
+            if (slot >= 0) DIAG_ACTIVE[slot][0] = 0;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static long diagnosticCurrent() {
+        try {
+            synchronized (LOCK) {
+                long thread = Thread.currentThread().getId(), token = 0, depth = 0;
+                int tracked = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) {
+                    tracked++;
+                    if (slot[1] == thread && slot[2] > depth) { token = slot[0]; depth = slot[2]; }
+                }
+                // An untracked nested worker must never inherit its parent's output token.
+                return activeWorkers > tracked ? 0 : token;
+            }
+        } catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; } return 0; }
+    }
+
+    private static void diagnosticPhase(long token, int phase, long a, long b) {
+        try { synchronized (LOCK) { if (token != 0) diagnosticEvent(token, phase, a, b, 0, 0); } }
+        catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; } }
+    }
+
+    private static void diagnosticEvent(long token, int phase, long a, long b, long c, long d) {
+        try {
+            // Called only under the existing controller LOCK; no file/extra thread/queue.
+            if (token == 0 && (!accepting || !entryReady || savePending) && phase != 21 && phase != 22) return;
+            if (diagOrdinal == Long.MAX_VALUE) { diagErrors++; return; }
+            long[] event = DIAG_EVENTS[diagHead];
+            int slot = diagnosticSlot(token);
+            event[0] = ++diagOrdinal; event[1] = SystemClock.elapsedRealtime(); event[2] = token;
+            event[3] = Thread.currentThread().getId(); event[4] = slot < 0 ? -1 : DIAG_ACTIVE[slot][2];
+            event[5] = phase; event[6] = activeWorkers; event[7] = overlapEpoch;
+            event[8] = generation; event[9] = gateEpoch; event[10] = diagnosticBits();
+            event[11] = a; event[12] = b; event[13] = c; event[14] = d;
+            diagHead = (diagHead + 1) % DIAG_EVENTS.length;
+            if (diagSize < DIAG_EVENTS.length) diagSize++; else diagOverwritten++;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static void diagnosticWriteBefore() {
+        try { diagWriteBefore = lastValidSample; }
+        catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static void diagnosticWrite(Pending pending, long start, long end, int outcome) {
+        try {
+            long mask = (pending.valid ? 0 : 1) | (latestGate ? 0 : 2)
+                | (pending.gateEpoch == gateEpoch ? 0 : 4) | (end - pending.callbackMs > 3000 ? 8 : 0);
+            diagnosticEvent(0, 30, pending.sequence, outcome, lastValidSample, lastWrite);
+            if (pending.healthOnly) return;
+            DIAG_WRITE[0] = pending.sequence; DIAG_WRITE[1] = pending.generation; DIAG_WRITE[2] = pending.gateEpoch;
+            DIAG_WRITE[3] = pending.valid ? 1 : 0; DIAG_WRITE[4] = start; DIAG_WRITE[5] = end;
+            DIAG_WRITE[6] = outcome; DIAG_WRITE[7] = generation; DIAG_WRITE[8] = gateEpoch;
+            DIAG_WRITE[9] = diagnosticBits();
+            DIAG_WRITE[10] = outcome <= 3 ? lastValidSample : diagWriteBefore;
+            DIAG_WRITE[11] = lastValidSample; DIAG_WRITE[12] = lastWrite;
+            DIAG_WRITE[13] = pending.callbackMs; DIAG_WRITE[14] = mask; DIAG_WRITE[15] = diagOrdinal;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    // Preserve the original JSON verbatim if no diagnostic fits. Never sacrifice a sample/health record.
+    static String appendDiagnostics(String record, int maximumBytes, long sampleToken, boolean events) {
+        try {
+            synchronized (LOCK) {
+                int suffix = record.endsWith("}\n") ? 2 : -1;
+                int room = Math.min(6144, maximumBytes - record.length());
+                if (suffix < 0) { diagOmittedRecords++; return record; }
+                if (!events) {
+                    String summary = ",\"diagnostics\":{\"v\":1,\"last\":" + diagOrdinal
+                        + ",\"lost\":" + diagOverwritten + ",\"slots\":" + diagSlotOverflow
+                        + ",\"omit\":" + diagOmittedRecords + ",\"err\":" + diagErrors + "}";
+                    if (summary.length() > room) { diagOmittedRecords++; return record; }
+                    return record.substring(0, record.length() - suffix) + summary + "}\n";
+                }
+                if (room < 1200) { diagOmittedRecords++; return record; }
+                int tracked = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) tracked++;
+                StringBuilder active = new StringBuilder();
+                int activeEmitted = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) {
+                    String row = "[" + slot[0] + "," + slot[1] + "," + slot[2] + "]";
+                    if (active.length() + row.length() > 1024) break;
+                    if (activeEmitted++ != 0) active.append(','); active.append(row);
+                }
+                StringBuilder rows = new StringBuilder();
+                int emitted = 0;
+                if (events) for (int n = 0; n < diagSize; n++) {
+                    int index = (diagHead - 1 - n + DIAG_EVENTS.length) % DIAG_EVENTS.length;
+                    long[] row = DIAG_EVENTS[index];
+                    StringBuilder cell = new StringBuilder("[");
+                    for (int i = 0; i < row.length; i++) { if (i != 0) cell.append(','); cell.append(row[i]); }
+                    cell.append(']');
+                    // Reserve summary and write-receipt tail before accepting another entire row.
+                    if (rows.length() + cell.length() + active.length() + 1024 > room) break;
+                    if (emitted++ != 0) rows.append(','); rows.append(cell);
+                }
+                StringBuilder out = new StringBuilder(",\"diagnostics\":{\"v\":1,\"worker\":").append(sampleToken)
+                    .append(",\"last\":").append(diagOrdinal).append(",\"retained\":").append(diagSize)
+                    .append(",\"overwritten\":").append(diagOverwritten)
+                    .append(",\"omitted\":").append(events ? diagSize - emitted : diagSize)
+                    .append(",\"slot_overflow\":").append(diagSlotOverflow)
+                    .append(",\"errors\":").append(diagErrors).append(",\"records_omitted\":").append(diagOmittedRecords)
+                    .append(",\"unknown_active\":").append(Math.max(0, activeWorkers - tracked))
+                    .append(",\"active_omitted\":").append(tracked - activeEmitted)
+                    .append(",\"active\":[").append(active).append(']');
+                if (events) {
+                    out.append(",\"order\":\"newest_first\",\"events\":[").append(rows).append("],\"write\":[");
+                    for (int i = 0; i < DIAG_WRITE.length; i++) { if (i != 0) out.append(','); out.append(DIAG_WRITE[i]); }
+                    out.append(']');
+                }
+                out.append('}');
+                if (out.length() > room) { diagOmittedRecords++; return record; }
+                return record.substring(0, record.length() - suffix) + out + "}\n";
+            }
+        } catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; diagOmittedRecords++; } return record; }
     }
 
     private static String helperBoolean(Object helper, String name) {

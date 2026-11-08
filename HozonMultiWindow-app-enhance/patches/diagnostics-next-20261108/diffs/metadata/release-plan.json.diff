@@ -1,0 +1,19 @@
+--- metadata/release-plan.json
++++ metadata/release-plan.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "reviewed": true,
++  "reviewed": false,
+   "previousRecord": {
+     "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+     "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+@@ -9,7 +9,7 @@
+   "target": "ep32-2.0.0",
+   "activationMode": "vin",
+   "productVersion": "V1.3.1",
+-  "enhancementRevision": "V2.0.10",
++  "enhancementRevision": "V2.0.11",
+   "loggingGeneration": {
+     "directory": ".work/logging-generation-r85lmcjf",
+     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"

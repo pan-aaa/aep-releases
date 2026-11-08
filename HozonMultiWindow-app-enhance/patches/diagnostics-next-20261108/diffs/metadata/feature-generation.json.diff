@@ -1,0 +1,61 @@
+--- metadata/feature-generation.json
++++ metadata/feature-generation.json
+@@ -5,7 +5,8 @@
+   "packagePrefixes": [
+     "com/hozonauto/multiwindow/collection/",
+     "com/hozonauto/multiwindow/ui/",
+-    "com/hozonauto/netahome/dockcard/media/"
++    "com/hozonauto/netahome/dockcard/media/",
++    "com/hozonauto/multiwindow/roadtest/"
+   ],
+   "compileOnlyStubs": [
+     {
+@@ -19,6 +20,48 @@
+         "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+       ],
+       "fields": []
++    },
++    {
++      "path": "patches/diagnostics-next-20261108/compile-only/android/car/hardware/CarPropertyValue.java",
++      "sha256": "33e18b5dbf555b209aec951352d46f36f5a63611bff1123f29a7e26619cf6cc5",
++      "hostPath": "target/decoded/smali/android/car/hardware/CarPropertyValue.smali",
++      "hostSha256": "1219bc9825f2bfec2f54eab67ba445e17e1928c9dd55230c2375cca59aaab27e",
++      "class": "Landroid/car/hardware/CarPropertyValue;",
++      "methods": [
++        "getPropertyId()I",
++        "getAreaId()I",
++        "getStatus()I",
++        "getTimestamp()J",
++        "getValue()Ljava/lang/Object;"
++      ],
++      "fields": []
++    },
++    {
++      "path": "patches/diagnostics-next-20261108/compile-only/com/hozonauto/bridge/bean/CarMapData.java",
++      "sha256": "f62c2320d5ffc91c84ee6c9ece421b34b7052b8d273d9499932e01a0e19a7e99",
++      "hostPath": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
++      "hostSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
++      "class": "Lcom/hozonauto/bridge/bean/CarMapData;",
++      "methods": [],
++      "fields": [
++        "action:Ljava/lang/String;",
++        "canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;"
++      ]
++    },
++    {
++      "path": "patches/diagnostics-next-20261108/compile-only/com/hozonauto/sr/unity/data/CarAdasValue.java",
++      "sha256": "3cb903d0d7b83b9bc059712dfff2f106616f248c4c6e037068f598c8ea29fafa",
++      "hostPath": "target/decoded/smali_classes3/com/hozonauto/sr/unity/data/CarAdasValue.smali",
++      "hostSha256": "749c4558641b7917d207d88e7b587fbfcc17cb6d50337e62148e7ba9a2dc1ebc",
++      "class": "Lcom/hozonauto/sr/unity/data/CarAdasValue;",
++      "methods": [],
++      "fields": [
++        "mPropertyId:I",
++        "mAreaId:I",
++        "mStatus:I",
++        "mTimestamp:J",
++        "mValue:Ljava/lang/String;"
++      ]
+     }
+   ],
+   "preservedHostClasses": [

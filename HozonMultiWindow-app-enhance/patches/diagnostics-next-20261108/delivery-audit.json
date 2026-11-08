@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T20:27:31.629987+08:00",
+  "syntaxFiles": [
+    "patches/diagnostics-next-20261108/audit_delivery.py",
+    "patches/diagnostics-next-20261108/finalize.py",
+    "patches/diagnostics-next-20261108/freeze_inputs.py",
+    "patches/diagnostics-next-20261108/integrate.py",
+    "patches/diagnostics-next-20261108/verify_integrated.py",
+    "scripts/offline_turn_export.py"
+  ],
+  "checkedReportHashes": {
+    "featureGeneration": {
+      "report": ".work/feature-generation-mhz5rtqt/report.json",
+      "sha256": "99b3097591958b5bcaed45c39c382b035a3e85678e1b7c1c539ad3d18e8ba634"
+    },
+    "combinedVerification": {
+      "status": "passed",
+      "report": ".work/diagnostics-integration-check-hfatr7ig/report.json",
+      "sha256": "1738ee9925973ef94ae6c4b682671f9202e9964943d8f58d7aea268280b5c382"
+    }
+  },
+  "combinedCheckedInputsStillMatch": true,
+  "lampResearch": {
+    "manifest": "specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/OUTPUT-MANIFEST.json",
+    "sha256": "71f255c570ae4e490630f5518825ecac16f21a3b1c8e6f1a6c2e32442f1f179b",
+    "filesVerified": 78
+  },
+  "v210FreezePreserved": {
+    "path": "patches/mainline-media-next-20261108/FREEZE.json",
+    "sha256": "5cc401348415b4ffab523f158480625d3c7bc3d2b94370e70d2d94e644d23274"
+  },
+  "boundary": "Source and sealed delivery checks only; no build, tests, vehicle action or runtime claim."
+}

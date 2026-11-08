@@ -14,3 +14,5 @@ Blocked by: 无（仅静态可行性研究）
 研究线仅写 `parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108`，不接管工单13。原广播聊天未执行新研究，已改由专用「车模智驾蓝绿灯可行性」会话负责；同项目local，没有新工程或worktree。缺少可确认接缝时给出下一包精确、有界的诊断建议，由主线统一审查集成。
 
 关闭研究工单需要：原厂灯效与状态来源的静态证据、材质/动画共存边界、可行方案与未证实项；有实现候选也不得代替真实灯效与实车视觉验收。
+
+2026-11-08首轮[研究已交付](../parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/RESULT.md)：两套EP32各六FlowLight由转向/双闪共用，DRL复用前二；直接整组改色不具备无损共存依据。主线[诊断对账](../research/15-model-light-diagnostic-overlap.md)复用现有raw/normalized/门控/override及工单13已实现部分，未把Java返回当Unity消费。独立附加小灯仅优先研究方向，颜色映射、消费者和运行像素未定；Status保持open，不把研究完成当功能完成。

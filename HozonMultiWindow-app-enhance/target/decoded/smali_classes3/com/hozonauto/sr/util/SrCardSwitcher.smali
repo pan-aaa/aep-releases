@@ -5,7 +5,7 @@
 
 # direct methods
 .method public static closeFaultCard(Landroid/car/hardware/CarPropertyValue;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;)V
-    .locals 9
+    .locals 10
 
     if-nez p0, :cond_0
 
@@ -13,6 +13,9 @@
 
     .line 38
     :cond_0
+    # turn_diag_begin
+    move-object v9, p0
+    # turn_diag_end
     invoke-virtual {p0}, Landroid/car/hardware/CarPropertyValue;->getPropertyId()I
 
     move-result v0
@@ -202,6 +205,9 @@
     move v6, v7
 
     :goto_3
+    # turn_diag_begin
+    invoke-static {v9, v6, v2, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->decision(Landroid/car/hardware/CarPropertyValue;ZZLjava/lang/Object;)V
+    # turn_diag_end
     if-nez v6, :cond_a
 
     if-eqz v2, :cond_c
@@ -210,7 +216,15 @@
     if-eqz p1, :cond_b
 
     .line 96
+    # turn_diag_begin
+    const/16 v8, 0x10
+    invoke-static {v9, v8, v2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->event(Landroid/car/hardware/CarPropertyValue;II)V
+    # turn_diag_end
     invoke-interface {p1, v2}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;->onSrCardSwitch(Z)V
+    # turn_diag_begin
+    const/16 v8, 0x11
+    invoke-static {v9, v8, v2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->event(Landroid/car/hardware/CarPropertyValue;II)V
+    # turn_diag_end
 
     .line 98
     :cond_b

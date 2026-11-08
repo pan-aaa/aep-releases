@@ -43,6 +43,9 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- V2.0.11[诊断增量](../../HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108/PLAN.md)已统一合入：工单13九宿主16方法、TurnDiagnostics及采集NavCollector/NavSnapshot。92功能类统一生成；组合106类674方法/4547调用真实ABI及隔离组装0错误0未解析。25生产输入变化、14553保持，原音乐/图标/NavLogStore/五日志类不变；正在新冻结与唯一发行交接，尚无V211最终包/实车通过。V210冻结和成品保持，13仍open。
+- 工单14首轮研究已交付，主线已[对账现有诊断与缺口](research/15-model-light-diagnostic-overlap.md)：原六FlowLight转向/双闪共享、DRL复用前二，不能无证整组改蓝绿；独立附加灯为研究方向，消费/颜色/视觉仍未定。研究不阻塞V211，灯效功能保持open。
+
 - 新增[车模蓝绿色提示灯可行性研究](tickets/14-model-adas-light-feasibility.md)，现由专用「车模智驾蓝绿灯可行性」会话（01a1bae4-15a6-7811-8a67-d5bc7e401f45）静态核对材质/动画/Unity接缝与真实智驾状态；原广播聊天未执行该新研究，已替换归属。必须保留全部原厂灯效，尤其琥珀色流水。颜色映射、位置与常亮方式待设计。研究不改生产、不接管13、不因研究重出V2.0.10；如需诊断由主线统一合入下一包。
 - 工单13[逐段被动诊断候选已可审](../../HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108/RESULT.md)：11属性40阶段、九宿主16方法，Java/D8/真实ABI/隔离汇编和完整13类回读通过。原有订阅、注册、属性表、门控、切卡与桥调用只增观察；异步切卡身份明确unknown，不把时间邻近冒充因果。首轮DEX字节差异失败及类型列表重排精确解释均保留。生产和V2.0.10保持，未合入、出新包或装车，13保持open；下一步顺序审查已封存的采集worker诊断候选。
 

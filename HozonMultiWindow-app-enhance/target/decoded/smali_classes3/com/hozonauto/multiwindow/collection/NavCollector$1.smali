@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 66
+    .line 73
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,13 +32,13 @@
 .method public run()V
     .registers 2
 
-    .line 68
+    .line 75
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$000()V
     :try_end_3
     .catchall {:try_start_0 .. :try_end_3} :catchall_4
 
-    .line 69
+    .line 76
     goto :goto_a
 
     :catchall_4
@@ -48,7 +48,7 @@
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$100(Ljava/lang/String;)V
 
-    .line 70
+    .line 77
     :goto_a
     return-void
 .end method

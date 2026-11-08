@@ -1810,6 +1810,9 @@
 
     .line 538
     sget-object v0, Lcom/hozonauto/libs/carmanager/CarServiceHelper;->mCarPropertyManager:Landroid/car/hardware/property/CarPropertyManager;
+    # turn_diag_begin
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->manager(Ljava/lang/Object;)V
+    # turn_diag_end
 
     if-eqz v0, :cond_0
 
@@ -1830,7 +1833,14 @@
 
     const/4 v5, 0x0
 
+    # turn_diag_begin
+    invoke-static {v2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->registerCall(I)V
+    # turn_diag_end
     invoke-virtual {v3, v4, v2, v5}, Landroid/car/hardware/property/CarPropertyManager;->registerCallback(Landroid/car/hardware/property/CarPropertyManager$CarPropertyEventCallback;IF)Z
+    # turn_diag_begin
+    move-result v5
+    invoke-static {v2, v5}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->registerReturn(IZ)V
+    # turn_diag_end
 
     add-int/lit8 v1, v1, 0x1
 

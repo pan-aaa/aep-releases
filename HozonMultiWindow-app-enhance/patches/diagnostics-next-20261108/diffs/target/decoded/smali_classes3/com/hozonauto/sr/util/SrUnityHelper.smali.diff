@@ -1,0 +1,29 @@
+--- target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali
++++ target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali
+@@ -1286,6 +1286,10 @@
+     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
+ 
+     move-result v0
++    # turn_diag_begin
++    const/16 v1, 0x1c
++    invoke-static {p1, v1, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->event(Landroid/car/hardware/CarPropertyValue;II)V
++    # turn_diag_end
+ 
+     if-nez v0, :cond_0
+ 
+@@ -1471,7 +1475,15 @@
+ 
+     const-string v1, "SR"
+ 
++    # turn_diag_begin
++    const/16 v2, 0x1d
++    invoke-static {v2, v1, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
++    # turn_diag_end
+     invoke-virtual {v0, v1, p1}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
++    # turn_diag_begin
++    const/16 v2, 0x1e
++    invoke-static {v2, v1, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
++    # turn_diag_end
+ 
+     :cond_4
+     :goto_1

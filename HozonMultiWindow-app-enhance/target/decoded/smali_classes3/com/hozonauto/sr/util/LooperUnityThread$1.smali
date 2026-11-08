@@ -72,6 +72,11 @@
     check-cast v0, Landroid/car/hardware/CarPropertyValue;
 
     if-eqz v0, :cond_0
+    # turn_diag_begin
+    const/16 v2, -0x1
+    const/16 v1, 0x1b
+    invoke-static {v0, v1, v2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->event(Landroid/car/hardware/CarPropertyValue;II)V
+    # turn_diag_end
 
     .line 51
     invoke-static {}, Lcom/hozonauto/sr/util/SrUnityHelper;->getInstance()Lcom/hozonauto/sr/util/SrUnityHelper;

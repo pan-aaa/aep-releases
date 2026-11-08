@@ -444,3 +444,12 @@
 - 主线串行规范/规格复核，无新代理/会话；检查结论仅候选，工单13保持open。实际事件/门控/重连、Unity画面、声音、侧视及诊断耗时仍未验。可审入口RESULT.md/SCHEMA.md/REVIEW.md/audit.json。
 - 顺序审查几何线采集候选：115封存文件摘要一致，manifest 6278bcd3f57146f2785d6ddf28080376ba74d165f927ece99319d2b55923131f；最终7类79方法、10命令全0，原采样/停止/valid/健康公式保持。两Java候选可进入下一轮统一集成，本轮未接生产；记录COLLECTION-REVIEW.md与collection-review.json。
 - 登记新工单14车模蓝绿色提示灯静态可行性，归专用聊天01a1bae4-15a6-7811-8a67-d5bc7e401f45；必须保留全部原厂灯效尤其琥珀色流水，颜色/状态/位置/常亮待设计。研究未当作灯效实现或本诊断覆盖完整，生产SO/材质不改。
+
+## 2026-11-08 V2.0.11诊断增量统一生产集成
+
+- 在345c0c0候选提交后，按既有诊断先行与阶段出包要求，将工单13九宿主16方法、TurnDiagnostics与离线导出器，以及采集候选最终NavCollector/NavSnapshot统一合入唯一主工程。16项源/配置/宿主输入留有before快照；不复制候选DEX，旧V210冻结与成品原件保留。
+- 固定Python实际执行regenerate_features.py --install，报告.work/feature-generation-mhz5rtqt/report.json SHA256 99b3097591958b5bcaed45c39c382b035a3e85678e1b7c1c539ad3d18e8ba634，92功能类生成安装通过。新增3个OEM编译stub仅供编译，不进入产品；真实Android和OEM ABI参与解析。
+- 组合报告.work/diagnostics-integration-check-hfatr7ig/report.json SHA256 1738ee9925973ef94ae6c4b682671f9202e9964943d8f58d7aea268280b5c382：106类、674方法、4547调用、311布尔字段及2169宽值检查0错误0未解析，隔离汇编退出0。finalize.py复核实际生产范围、历史逐方法差异、生成闭包、六历史宿主及版本身份通过，25生产输入变化、14553保持；音乐、图标、NavLogStore和5原日志类不变，未改生产门禁程序。
+- 工单13记录原始属性、门控与Java调用边界，异步无身份事件和真实消费始终unknown。采集阶段保留原valid/worker_overlap/停止/健康语义；固定环、活动槽、丢失/覆盖/截断计数及写后收据用于解释样本，不能据worker重叠直接判共享对象冲突。诊断初次初始化和线程启动仍有成本，静态检查不证明无性能影响或完整ART安全。
+- 主线串行规范/规格复核完成，无新代理、单元测试或设备操作。灯效研究78份交付文件已实际重算大小/摘要全匹配，manifest SHA256 71f255c570ae4e490630f5518825ecac16f21a3b1c8e6f1a6c2e32442f1f179b；诊断覆盖与缺口见research/15-model-light-diagnostic-overlap.md。保留原厂琥珀流水、转向/双闪/DRL与其它灯效，不改材质/SO或发未知Unity字段。
+- 新发行保留产品V1.3.1、VIN模式，增强版V2.0.11。发行说明同步反映V210已有的三方条件会话与经验歌词；严格源端身份/时钟继续待验。当前仅源集成与离线组合检查完成，待新审批、提交、冻结及原唯一builder完整APK/AEP发行；未声称已出包、装车或盲区修复。工单13/14和全地图保持open。
