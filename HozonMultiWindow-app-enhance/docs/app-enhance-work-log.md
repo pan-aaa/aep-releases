@@ -466,3 +466,11 @@
 - 等待唯一V211发行期间，将先前未跟踪的research/13-logging-isolation-contract.md逐项回读当前RoadTestLog/SrLogStore权威源后正式纳入地图。覆盖文件预算/白名单与旧卷、mtime排序/年龄、32次冲突上限、UTF-8整行预算、进程内同步/跨进程tryLock、失败恢复、路径检查边界及F1/F10无fsync；九类隔离场景只有合同，没有执行。
 - receive_contract.py实际退出0：两个源码和五生成类SHA均同时匹配V210/V211冻结；V210最终报告SHA、五日志类最终DEX对账、当前成品APK摘要重新核对匹配；既有生成报告摘要保持。收据specs/enhancement-roadmap/evidence/logging-contract-20261108/receipt.json。不重跑生成、完整包、单元测试、故障注入或设备动作。
 - 主线串行规范/规格审查：仅文档及静态接收证据；没有降低发行断言，没有把tryLock当无阻塞、canonical当消除TOCTOU或导航fd.sync当F1/F10保证。静态合同完成，性能阈值/隔离故障/长期运行缺证，工单04保持open。V211生产和冻结目录无写入。
+
+
+## 2026-11-08 V2.0.11完整发行接收与调度恢复取证
+
+- 原唯一builder执行一次正式入口，21:02:58至21:17:55，build ID multiwindow-05.33.33-20261108-210319721；构建/最终核验/入口/前后冻结均0。主线重算四件产物、V210四产物及14578冻结输入全部通过，最终报告SHA256 0e3a6b72f2637aa710d92cce4b55c31100302ad1af66042ce0d58a068df09095，接收收据evidence/diagnostics-v211-release.json。
+- 接收脚本初版照搬旧收据字段matchesBuildRecord与外部父类必须空的假设，分别按真实路径/大小/摘要集合精确相等及固定SDK逐项解析纠正；不改产品或发行门禁。最终报告70项继承成员全部解析到Android公开实例声明，逐项结果与SDK摘要留档；不声称最终报告原本0未解析。此前组合106类0未解析仍为独立事实。
+- 成品说明docs/diagnostics-v211-package.md；VIN及稳定身份保持，未装车/启用采集/播放/注入/单元测试/推送/发布。13仍open，诊断出包不等于盲区修复或全地图完成。
+- 调度最新回合仍failed，idle状态不能证明恢复；已完整备份原rollout，源不改。工具缺少单会话compact入口，Computer Use初始化重置仍失败；当前codex.exe生成协议有thread/compact/start，但本地proxy默认控制socket不可达、目录不存在。未另起服务或修改SQLite/rollout/provider，未新建聊天。详见docs/coordinator-recovery-status.md。

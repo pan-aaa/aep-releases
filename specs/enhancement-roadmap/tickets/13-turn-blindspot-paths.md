@@ -1,7 +1,7 @@
 ---
 tags: [wayfinder:task]
 Status: open
-Claimed by: 主线（诊断已统一合入并冻结V2.0.11，最终包与车端事件/消费者待验）
+Claimed by: 主线（V2.0.11最终包已验并接收，车端事件/消费者待验）
 ---
 # 排查转弯侧视、盲区告警与车模提示的执行链
 
@@ -22,6 +22,8 @@ Blocked by: 无（用户自然场景反馈，优先调查）
 2026-11-08已将同范围补核到实际装车V2.0.8成品及冻结V2.0.9 target：26类387方法相对V2.0.6归一化一致，见[新对账](../evidence/turn-alert-20261108/comparison.json)。当前装车身份已明确，转弯时的订阅/事件/门控与最终画面声音仍未取得，保持open。
 
 ## 诊断实现进展
+
+2026-11-08最新终态：V2.0.11完整离线发行及主线接收通过，构建/最终核验/入口/前后冻结均0，最终92功能类及三DEX通过。见[成品说明](../../../HozonMultiWindow-app-enhance/docs/diagnostics-v211-package.md)和[接收收据](../evidence/diagnostics-v211-release.json)。下列待出包为历史；尚未安装、取得自然事件或证明盲区功能修复，保持open。
 
 2026-11-08最新：源码提交287ca0c、冻结提交7033e17，14578输入冻结检查通过；正按[唯一发行交接](../../../HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108/BUILD-HANDOFF.md)交原builder。日志如何判断每段实际执行见[读取说明](../../../HozonMultiWindow-app-enhance/docs/turn-diagnostics-reading.md)。下列候选未合入描述为先前阶段，最终包和实车未据此计通过。
 

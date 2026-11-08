@@ -43,6 +43,8 @@ tags:
 
 ## 当前推进点（2026-11-08）
 
+- 最新：V2.0.11已完整发行并由主线接收，构建/最终核验/入口/前后冻结均0；四产物、V210旧成品及14578冻结输入重新核对通过，见[成品说明](../../HozonMultiWindow-app-enhance/docs/diagnostics-v211-package.md)与[收据](evidence/diagnostics-v211-release.json)。下列未启动、等待授权、待发行均为历史；工单13及实车仍开放。调度尚无成功恢复回合，记录已备份，见[恢复取证](../../HozonMultiWindow-app-enhance/docs/coordinator-recovery-status.md)。
+
 - 工单04[日志边界与隔离合同](research/13-logging-isolation-contract.md)已正式接收：两个源与五生成类保持到V210已验证成品和V211冻结，九类隔离场景及判据明确；[接收收据](evidence/logging-contract-20261108/receipt.json)通过。未执行故障场景、性能或实车试验，04保持open，不改本次冻结输入。
 
 - 用户已明确授权主线直接交原builder，V211具体发行任务已发送；原“等待直接派发确认”已解除。后续以实际进程和完整终态记录，不把消息送达当作出包成功。
