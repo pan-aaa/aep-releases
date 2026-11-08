@@ -1,0 +1,23 @@
+{
+  "scope": "verification-only",
+  "authorization": "Coordinator explicitly authorized the bounded scripts/metadata thaw; target/version/resources remain frozen.",
+  "coordinatorThread": "01a1b3c4-239e-7ee1-9341-14ede327f2ed",
+  "baseFreeze": {
+    "path": "patches/mainline-lyrics-20261108/FREEZE.json",
+    "sha256": "ddf129fd33ddf1939b5dd58f2825bd4281c82de9e8b2d7ed2b06ff5a4253a143"
+  },
+  "baselineChange": {
+    "beforeSha256": "e2cc72bb0482a503e4b3dd94b3d63f564056caafa615b62bb79e0ee1d84e5a7a",
+    "afterSha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629"
+  },
+  "actualCheck": {
+    "path": ".work/verify-switch-20261108/report.json",
+    "sha256": "e2fcd179fa290079ac948aca322d2d84da1b55f7d27b415bd2982d034dc0d808"
+  },
+  "artifact": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-154055052.apk",
+    "sha256": "031058233bef1979f1464cce3d05a3d1798d209c50ace45b6b05a220e907159e"
+  },
+  "targetChanged": false,
+  "originalFailureOverwritten": false
+}

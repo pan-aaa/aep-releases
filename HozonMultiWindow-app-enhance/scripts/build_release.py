@@ -9,7 +9,14 @@ from release_contract import (load_plan, located, verify_versions, check_changes
                               check_historical_hosts, check_feature_generation)
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plan',default='metadata/release-plan.json')
+parser.add_argument('--verify-existing-audit', help='原构建成功但最终核验失败的审计目录；不重新构建')
+parser.add_argument('--verification-freeze', help='经审查的仅核验修复冻结收据')
 cli=parser.parse_args()
+if cli.verify_existing_audit or cli.verification_freeze:
+ if not (cli.verify_existing_audit and cli.verification_freeze):
+  parser.error('同成品续验必须同时提供原审计目录和新核验冻结')
+ from reverify_release import run
+ sys.exit(run(cli.verify_existing_audit,cli.verification_freeze,cli.plan))
 plan_path,plan,history=load_plan(cli.plan)
 config = json.loads((ROOT/'metadata/local-tools.json').read_text(encoding='utf-8'))
 assert Path(sys.executable).resolve() == Path(config['python']).resolve(), '请使用配置的固定 Python'
