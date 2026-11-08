@@ -33,6 +33,10 @@ public class RoadTestLog {
     private static long sGateLoggedAtNs;
     private static String sSrLastPath = "";
     private static long sLogFailures;
+    private static long sDiagnosticRotations;
+    public static synchronized long[] ssDiagnosticCounters() {
+        return new long[]{sLogFailures, sLogLockContentions, sDiagnosticRotations};
+    }
     private static long sLogLockContentions;
     private static long sLogReportedFailures;
     private static String sLogLastFailure = "none";
@@ -199,7 +203,7 @@ public class RoadTestLog {
                     String suffix = conflicts == 0 ? "" : "-" + String.format(Locale.US, "%02d", conflicts);
                     cur = new File(dir, "mutwindown-" + createdAt + suffix + ".log");
                     checkPath(dir, cur);
-                    if (cur.createNewFile()) break;
+                    if (cur.createNewFile()) { sDiagnosticRotations++; break; }
                     if (++conflicts >= MAX_CREATE_CONFLICTS)
                         throw new java.io.IOException("create_conflict_limit conflicts=" + conflicts);
                 }

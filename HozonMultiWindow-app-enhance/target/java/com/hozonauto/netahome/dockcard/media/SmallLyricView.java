@@ -20,6 +20,8 @@ public final class SmallLyricView extends View implements Runnable {
     private long epoch = -1, durationMs = 8000, anchorMs, elapsedMs;
     private String currentText = "";
     private boolean playing, big;
+    private OfflineMusicDiagnostics.Trace diagnosticTrace;
+    void setDiagnosticTrace(OfflineMusicDiagnostics.Trace trace) { diagnosticTrace=trace; }
 
     public SmallLyricView(Context context) {
         super(context);
@@ -87,7 +89,8 @@ public final class SmallLyricView extends View implements Runnable {
                 canvas.drawText(clipped, (getWidth() - normal.measureText(clipped)) / 2f, y, normal);
             }
         }
-        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW);
+        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW, diagnosticTrace);
+        ExternalLyrics.frameDrawn(epoch);
     }
 
     // OverlayViewGroup has no normal parent chain, so isShown() is false here.

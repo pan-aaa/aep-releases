@@ -100,7 +100,7 @@
 .method private static bounded(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
     .registers 3
 
-    .line 100
+    .line 101
     const/16 v0, 0x800
 
     invoke-interface {p0}, Ljava/lang/CharSequence;->length()I
@@ -127,7 +127,7 @@
 .method private static clock(J)Ljava/lang/String;
     .registers 7
 
-    .line 101
+    .line 102
     const-wide/16 v0, 0x0
 
     invoke-static {v0, v1, p0, p1}, Ljava/lang/Math;->max(JJ)J
@@ -638,31 +638,63 @@
     invoke-direct {v0, v3, v11}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->text(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
     .line 66
-    if-eqz v12, :cond_84
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    if-eqz v12, :cond_89
 
     invoke-interface {v12}, Ljava/lang/CharSequence;->length()I
 
-    move-result v3
+    move-result v11
 
-    if-nez v3, :cond_7f
+    if-nez v11, :cond_84
 
-    goto :goto_84
+    goto :goto_89
 
-    :cond_7f
+    :cond_84
     invoke-static {v12}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->bounded(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object v11
+
+    goto :goto_8b
+
+    :cond_89
+    :goto_89
+    move-object/from16 v11, p4
+
+    :goto_8b
+    invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 
     move-result-object v3
 
-    goto :goto_86
+    const-string v11, " \u00b7 "
 
-    :cond_84
-    :goto_84
-    move-object/from16 v3, p4
+    invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :goto_86
-    invoke-direct {v0, v6, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->text(Ljava/lang/String;Ljava/lang/CharSequence;)V
+    move-result-object v3
 
     .line 67
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->cardHint(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 66
+    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->bounded(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+
+    move-result-object v3
+
+    invoke-direct {v0, v6, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->text(Ljava/lang/String;Ljava/lang/CharSequence;)V
+
+    .line 68
     const-string v3, "iv_small_cover"
 
     invoke-direct {v0, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
@@ -673,23 +705,23 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setVisibility(I)V
 
-    .line 68
-    if-nez v2, :cond_97
+    .line 69
+    if-nez v2, :cond_b6
 
-    goto :goto_9d
+    goto :goto_bc
 
-    :cond_97
+    :cond_b6
     const-string v6, "android.media.metadata.DISPLAY_ICON"
 
     invoke-virtual {v2, v6}, Landroid/media/MediaMetadata;->getBitmap(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v10
 
-    .line 69
-    :goto_9d
-    if-nez v10, :cond_a7
+    .line 70
+    :goto_bc
+    if-nez v10, :cond_c6
 
-    if-eqz v2, :cond_a7
+    if-eqz v2, :cond_c6
 
     const-string v6, "android.media.metadata.ALBUM_ART"
 
@@ -697,11 +729,11 @@
 
     move-result-object v10
 
-    .line 70
-    :cond_a7
-    if-nez v10, :cond_b1
+    .line 71
+    :cond_c6
+    if-nez v10, :cond_d0
 
-    if-eqz v2, :cond_b1
+    if-eqz v2, :cond_d0
 
     const-string v6, "android.media.metadata.ART"
 
@@ -709,9 +741,9 @@
 
     move-result-object v10
 
-    .line 71
-    :cond_b1
-    if-eqz v10, :cond_bf
+    .line 72
+    :cond_d0
+    if-eqz v10, :cond_de
 
     invoke-virtual {v10}, Landroid/graphics/Bitmap;->getAllocationByteCount()I
 
@@ -719,36 +751,36 @@
 
     const/high16 v11, 0x400000
 
-    if-gt v6, v11, :cond_bf
+    if-gt v6, v11, :cond_de
 
     invoke-virtual {v3, v10}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    goto :goto_c4
+    goto :goto_e3
 
-    .line 72
-    :cond_bf
+    .line 73
+    :cond_de
     iget v1, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
 
     invoke-static {v3, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->bindIcon(Landroid/widget/ImageView;I)Z
 
-    .line 73
-    :goto_c4
+    .line 74
+    :goto_e3
     const-wide/16 v10, 0x0
 
-    if-nez p3, :cond_ca
+    if-nez p3, :cond_e9
 
     move-wide v12, v10
 
-    goto :goto_ce
+    goto :goto_ed
 
-    :cond_ca
+    :cond_e9
     invoke-virtual/range {p3 .. p3}, Landroid/media/session/PlaybackState;->getActions()J
 
     move-result-wide v12
 
-    .line 74
-    :goto_ce
-    if-eqz p3, :cond_d9
+    .line 75
+    :goto_ed
+    if-eqz p3, :cond_f8
 
     invoke-virtual/range {p3 .. p3}, Landroid/media/session/PlaybackState;->getState()I
 
@@ -756,101 +788,101 @@
 
     const/4 v3, 0x3
 
-    if-ne v1, v3, :cond_d9
+    if-ne v1, v3, :cond_f8
 
     move v1, v5
 
-    goto :goto_da
+    goto :goto_f9
 
-    :cond_d9
+    :cond_f8
     move v1, v4
 
-    .line 75
-    :goto_da
-    if-eqz v1, :cond_df
+    .line 76
+    :goto_f9
+    if-eqz v1, :cond_fe
 
     const-wide/16 v14, 0x2
 
-    goto :goto_e1
+    goto :goto_100
 
-    :cond_df
+    :cond_fe
     const-wide/16 v14, 0x4
 
-    :goto_e1
+    :goto_100
     and-long/2addr v14, v12
 
     cmp-long v3, v14, v10
 
-    if-eqz v3, :cond_e8
+    if-eqz v3, :cond_107
 
     move v3, v5
 
-    goto :goto_e9
+    goto :goto_108
 
-    :cond_e8
+    :cond_107
     move v3, v4
 
-    :goto_e9
+    :goto_108
     invoke-direct {v0, v7, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->enabled(Ljava/lang/String;Z)V
 
-    .line 76
+    .line 77
     const-wide/16 v14, 0x10
 
     and-long/2addr v14, v12
 
     cmp-long v3, v14, v10
 
-    if-eqz v3, :cond_f5
+    if-eqz v3, :cond_114
 
     move v3, v5
 
-    goto :goto_f6
+    goto :goto_115
 
-    :cond_f5
+    :cond_114
     move v3, v4
 
-    :goto_f6
+    :goto_115
     invoke-direct {v0, v8, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->enabled(Ljava/lang/String;Z)V
 
-    .line 77
+    .line 78
     const-wide/16 v14, 0x20
 
     and-long/2addr v14, v12
 
     cmp-long v3, v14, v10
 
-    if-eqz v3, :cond_102
+    if-eqz v3, :cond_121
 
     move v3, v5
 
-    goto :goto_103
+    goto :goto_122
 
-    :cond_102
+    :cond_121
     move v3, v4
 
-    :goto_103
+    :goto_122
     invoke-direct {v0, v9, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->enabled(Ljava/lang/String;Z)V
 
-    .line 78
+    .line 79
     iget-object v3, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v3}, Landroid/view/ViewGroup;->getResources()Landroid/content/res/Resources;
 
     move-result-object v3
 
-    if-eqz v1, :cond_111
+    if-eqz v1, :cond_130
 
     const-string v6, "dock_card_button_pause_selector"
 
-    goto :goto_113
+    goto :goto_132
 
-    :cond_111
+    :cond_130
     const-string v6, "dock_card_button_play_selector"
 
-    :goto_113
+    :goto_132
     iget-object v8, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->root:Landroid/view/ViewGroup;
 
-    .line 79
+    .line 80
     invoke-virtual {v8}, Landroid/view/ViewGroup;->getContext()Landroid/content/Context;
 
     move-result-object v8
@@ -859,15 +891,15 @@
 
     move-result-object v8
 
-    .line 78
+    .line 79
     const-string v9, "drawable"
 
     invoke-virtual {v3, v6, v9, v8}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v3
 
-    .line 80
-    if-eqz v3, :cond_12c
+    .line 81
+    if-eqz v3, :cond_14b
 
     invoke-direct {v0, v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
 
@@ -875,83 +907,83 @@
 
     invoke-virtual {v6, v3}, Landroid/view/View;->setBackgroundResource(I)V
 
-    .line 81
-    :cond_12c
+    .line 82
+    :cond_14b
     invoke-direct {v0, v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object v3
 
-    if-eqz v1, :cond_135
+    if-eqz v1, :cond_154
 
     const-string v1, "\u6682\u505c"
 
-    goto :goto_137
+    goto :goto_156
 
-    :cond_135
+    :cond_154
     const-string v1, "\u64ad\u653e"
 
-    :goto_137
+    :goto_156
     invoke-virtual {v3, v1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 82
-    if-nez v2, :cond_13e
+    .line 83
+    if-nez v2, :cond_15d
 
     move-wide v1, v10
 
-    goto :goto_144
+    goto :goto_163
 
-    :cond_13e
+    :cond_15d
     const-string v1, "android.media.metadata.DURATION"
 
     invoke-virtual {v2, v1}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
 
     move-result-wide v1
 
-    .line 83
-    :goto_144
-    if-nez p3, :cond_148
+    .line 84
+    :goto_163
+    if-nez p3, :cond_167
 
     move-wide v6, v10
 
-    goto :goto_14c
+    goto :goto_16b
 
-    :cond_148
+    :cond_167
     invoke-virtual/range {p3 .. p3}, Landroid/media/session/PlaybackState;->getPosition()J
 
     move-result-wide v6
 
-    .line 84
-    :goto_14c
-    if-eqz p3, :cond_15f
+    .line 85
+    :goto_16b
+    if-eqz p3, :cond_17e
 
     cmp-long v3, v1, v10
 
-    if-lez v3, :cond_15f
+    if-lez v3, :cond_17e
 
     const-wide/32 v8, 0x7fffffff
 
     cmp-long v3, v1, v8
 
-    if-gtz v3, :cond_15f
+    if-gtz v3, :cond_17e
 
     cmp-long v3, v6, v10
 
-    if-ltz v3, :cond_15f
+    if-ltz v3, :cond_17e
 
     move v3, v5
 
-    goto :goto_160
+    goto :goto_17f
 
-    :cond_15f
+    :cond_17e
     move v3, v4
 
-    .line 85
-    :goto_160
+    .line 86
+    :goto_17f
     const-string v8, "rl_music_progress"
 
     invoke-direct {v0, v8, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->visible(Ljava/lang/String;Z)V
 
-    .line 86
+    .line 87
     const-string v8, "seek_bar"
 
     invoke-direct {v0, v8}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
@@ -960,29 +992,29 @@
 
     check-cast v8, Landroid/widget/SeekBar;
 
-    .line 87
+    .line 88
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->dragging()Z
 
     move-result v9
 
     const-string v14, ""
 
-    if-nez v9, :cond_19a
+    if-nez v9, :cond_1b9
 
-    .line 88
-    if-eqz v3, :cond_179
+    .line 89
+    if-eqz v3, :cond_198
 
     long-to-int v9, v1
 
-    goto :goto_17a
+    goto :goto_199
 
-    :cond_179
+    :cond_198
     move v9, v5
 
-    :goto_17a
+    :goto_199
     invoke-virtual {v8, v9}, Landroid/widget/SeekBar;->setMax(I)V
 
-    if-eqz v3, :cond_185
+    if-eqz v3, :cond_1a4
 
     invoke-static {v1, v2, v6, v7}, Ljava/lang/Math;->min(JJ)J
 
@@ -990,16 +1022,16 @@
 
     long-to-int v4, v4
 
-    goto :goto_186
+    goto :goto_1a5
 
-    :cond_185
+    :cond_1a4
     const/4 v4, 0x0
 
-    :goto_186
+    :goto_1a5
     invoke-virtual {v8, v4}, Landroid/widget/SeekBar;->setProgress(I)V
 
-    .line 89
-    if-eqz v3, :cond_194
+    .line 90
+    if-eqz v3, :cond_1b3
 
     invoke-static {v1, v2, v6, v7}, Ljava/lang/Math;->min(JJ)J
 
@@ -1009,19 +1041,19 @@
 
     move-result-object v4
 
-    goto :goto_195
+    goto :goto_1b4
 
-    :cond_194
+    :cond_1b3
     move-object v4, v14
 
-    :goto_195
+    :goto_1b4
     const-string v5, "tv_progress"
 
     invoke-direct {v0, v5, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->text(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 91
-    :cond_19a
-    if-eqz v3, :cond_1a5
+    .line 92
+    :cond_1b9
+    if-eqz v3, :cond_1c4
 
     const-wide/16 v4, 0x100
 
@@ -1029,38 +1061,38 @@
 
     cmp-long v4, v4, v10
 
-    if-eqz v4, :cond_1a5
+    if-eqz v4, :cond_1c4
 
     const/4 v4, 0x1
 
-    goto :goto_1a6
+    goto :goto_1c5
 
-    :cond_1a5
+    :cond_1c4
     const/4 v4, 0x0
 
-    :goto_1a6
+    :goto_1c5
     invoke-virtual {v8, v4}, Landroid/widget/SeekBar;->setEnabled(Z)V
 
-    .line 92
-    if-eqz v3, :cond_1af
+    .line 93
+    if-eqz v3, :cond_1ce
 
     invoke-static {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->clock(J)Ljava/lang/String;
 
     move-result-object v14
 
-    :cond_1af
+    :cond_1ce
     const-string v1, "tv_duration"
 
     invoke-direct {v0, v1, v14}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->text(Ljava/lang/String;Ljava/lang/CharSequence;)V
 
-    .line 94
+    .line 95
     return-void
 .end method
 
 .method is(Landroid/view/View;Ljava/lang/String;)Z
     .registers 3
 
-    .line 99
+    .line 100
     invoke-direct {p0, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
 
     move-result-object p2
@@ -1081,7 +1113,7 @@
 .method isRootOrCover(Landroid/view/View;)Z
     .registers 3
 
-    .line 96
+    .line 97
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->root:Landroid/view/ViewGroup;
 
     if-eq p1, v0, :cond_1f
@@ -1102,7 +1134,7 @@
 
     if-eq p1, v0, :cond_1f
 
-    .line 97
+    .line 98
     const-string v0, "rl_small_content"
 
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->required(Ljava/lang/String;)Landroid/view/View;
@@ -1122,7 +1154,7 @@
     :goto_1f
     const/4 p1, 0x1
 
-    .line 96
+    .line 97
     :goto_20
     return p1
 .end method

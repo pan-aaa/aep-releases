@@ -1,0 +1,124 @@
+package com.hozonauto.netahome.dockcard.media;
+
+import android.content.Context;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.Collections;
+import java.util.List;
+
+/** Noninteractive overlay: three rows on the small card, measured odd row count on the big card. */
+public final class SmallLyricView extends View implements Runnable {
+    private final TextPaint current = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final TextPaint normal = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private List<String> lines = Collections.emptyList();
+    private int index = -1;
+    private long epoch = -1, durationMs = 8000, anchorMs, elapsedMs;
+    private String currentText = "";
+    private boolean playing, big;
+    private OfflineMusicDiagnostics.Trace diagnosticTrace;
+    void setDiagnosticTrace(OfflineMusicDiagnostics.Trace trace) { diagnosticTrace=trace; }
+
+    public SmallLyricView(Context context) {
+        super(context);
+        setClickable(false); setFocusable(false);
+        setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        current.setFakeBoldText(true);
+        applyColors();
+    }
+
+    void setFrame(List<String> text, int row, long duration, long elapsed,
+                  boolean active, long generation, boolean large) {
+        long now = SystemClock.uptimeMillis();
+        String line = text.get(row);
+        boolean changed = generation != epoch || row != index || !line.equals(currentText);
+        long effectiveElapsed = elapsedMs + (playing ? Math.max(0, now - anchorMs) : 0);
+        boolean corrected = Math.abs(effectiveElapsed - elapsed) > 250;
+        if (changed || corrected || active != playing) {
+            elapsedMs = Math.max(0, elapsed); anchorMs = now;
+        }
+        boolean redraw = changed || corrected || active != playing || large != big || lines != text
+                || duration != durationMs;
+        lines = text; index = row; epoch = generation; big = large;
+        durationMs = Math.max(2500L, Math.min(30000L, duration)); playing = active;
+        currentText = line;
+        if (redraw) invalidate();
+    }
+
+    void clear() {
+        boolean hadText = index >= 0;
+        removeCallbacks(this);
+        lines = Collections.emptyList(); index = -1; epoch = -1;
+        currentText = ""; playing = false; elapsedMs = 0;
+        if (hadText) invalidate();
+    }
+
+    @Override protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        removeCallbacks(this);
+        if (!drawableNow() || index < 0 || index >= lines.size()) return;
+        float lineHeight = Math.min(48f, getHeight() / 3f);
+        current.setTextSize(Math.min(34f, lineHeight * 0.72f));
+        normal.setTextSize(Math.min(28f, lineHeight * 0.60f));
+        int half = big ? Math.max(1, (Math.min(5, (int) (getHeight() / lineHeight)) - 1) / 2) : 1;
+        float baseline = getHeight() / 2f - (current.ascent() + current.descent()) / 2f;
+        float edge = 12f, width = Math.max(0, getWidth() - edge * 2);
+        for (int delta = -half; delta <= half; delta++) {
+            int row = index + delta;
+            if (row < 0 || row >= lines.size()) continue;
+            String text = lines.get(row);
+            float y = baseline + delta * lineHeight;
+            if (delta == 0) {
+                float measured = current.measureText(text);
+                if (measured <= width) canvas.drawText(text, (getWidth() - measured) / 2f, y, current);
+                else {
+                    long elapsed = elapsedMs + (playing ? Math.max(0, SystemClock.uptimeMillis() - anchorMs) : 0);
+                    float fraction = Math.min(1f, elapsed / (float) durationMs);
+                    int save = canvas.save();
+                    canvas.clipRect(edge, y + current.ascent(), getWidth() - edge, y + current.descent() + 2);
+                    canvas.drawText(text, edge - (measured - width) * fraction, y, current);
+                    canvas.restoreToCount(save);
+                    if (playing && fraction < 1f) postDelayed(this, 32L);
+                }
+            } else {
+                String clipped = TextUtils.ellipsize(text, normal, width, TextUtils.TruncateAt.END).toString();
+                canvas.drawText(clipped, (getWidth() - normal.measureText(clipped)) / 2f, y, normal);
+            }
+        }
+        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW, diagnosticTrace);
+    }
+
+    // OverlayViewGroup has no normal parent chain, so isShown() is false here.
+    // LyricHost checks the real host and its bounds before supplying a frame;
+    // Android dispatches overlay drawing with that host. Keep local/window gates.
+    private boolean drawableNow() {
+        return isAttachedToWindow() && getVisibility() == VISIBLE
+                && getWindowVisibility() == VISIBLE;
+    }
+
+    private void applyColors() {
+        current.setColor(color("lyric_current_text_color", 0xffd6e7ff));
+        normal.setColor(color("lyric_normal_text_color", 0x72ffffff));
+    }
+    private int color(String name, int fallback) {
+        int id = getResources().getIdentifier(name, "color", getContext().getPackageName());
+        try { return id == 0 ? fallback : getResources().getColor(id, getContext().getTheme()); }
+        catch (RuntimeException ignored) { return fallback; }
+    }
+    @Override protected void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config); applyColors(); invalidate();
+    }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); applyColors(); invalidate(); }
+    @Override protected void onDetachedFromWindow() {
+        removeCallbacks(this); playing = false; super.onDetachedFromWindow();
+    }
+    @Override protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility != VISIBLE) removeCallbacks(this); else invalidate();
+    }
+    @Override public void run() { if (drawableNow()) invalidate(); }
+}

@@ -40,26 +40,35 @@ public final class SourceAvailability {
                     && entry.packageName.equals(activity.packageName)
                     && (activity.permission == null || context.checkSelfPermission(activity.permission) == PackageManager.PERMISSION_GRANTED);
             if (launchable) intent = new Intent(intent).setComponent(new android.content.ComponentName(activity.packageName, activity.name));
+            com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(19, !enabled ? 12 : launchable ? 1 : 13, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(entry.uiId));
             return new SourceAvailability(true, enabled, launchable, app.uid,
                     !enabled ? "应用已停用" : launchable ? "可打开" : "没有获准的启动入口", launchable ? intent : null);
-        } catch (PackageManager.NameNotFoundException | SecurityException error) {
+        } catch (PackageManager.NameNotFoundException | SecurityException | IllegalArgumentException error) {
+            com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(19, 11, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(entry.uiId));
             return new SourceAvailability(false, false, false, -1, "未安装或当前用户不可见", null);
         }
     }
     public Intent launchIntent() { return launch == null ? null : new Intent(launch).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); }
+    /** Package identity is shared by Browser and the already-authorized public session route. */
+    public static String identityRejection(Context context, SourceCatalog.Entry entry, int expectedUid) {
+        SourceAvailability available = inspect(context, entry);
+        if (!available.installed || !available.enabled || available.uid != expectedUid) return "应用身份已变化";
+        if (!knownSigner(context, entry)) return "应用签名与已核对版本不同";
+        return null;
+    }
     static String browserRejection(Context context, SourceCatalog.Entry entry, int expectedUid) {
         try {
-            SourceAvailability available = inspect(context, entry);
-            if (!available.installed || !available.enabled || available.uid != expectedUid) return "应用身份已变化";
+            String rejected = identityRejection(context, entry, expectedUid);
+            if (rejected != null) return rejected;
+            if (entry.browserClass.isEmpty()) return "此音源未提供可访问的媒体服务，可打开应用播放";
             ServiceInfo service = context.getPackageManager().getServiceInfo(entry.browserComponent(), 0);
             if (!service.enabled || !service.exported || !componentEnabled(context.getPackageManager(), entry.browserComponent())
                     || !entry.packageName.equals(service.packageName)
                     || service.applicationInfo.uid != expectedUid) return "媒体服务不可用";
             if (service.permission != null && context.checkSelfPermission(service.permission) != PackageManager.PERMISSION_GRANTED)
                 return "未获媒体服务权限";
-            if (!knownSigner(context, entry)) return "应用签名与已核对版本不同";
             return null;
-        } catch (PackageManager.NameNotFoundException | SecurityException error) { return "媒体服务不可访问"; }
+        } catch (PackageManager.NameNotFoundException | SecurityException | IllegalArgumentException error) { return "媒体服务不可访问"; }
     }
     private static boolean componentEnabled(PackageManager pm, ComponentName component) {
         int setting = pm.getComponentEnabledSetting(component);

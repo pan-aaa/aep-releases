@@ -1,0 +1,143 @@
+{
+  "captured": "2026-11-08T18:24:29.213291+08:00",
+  "status": "passed",
+  "scope": "Offline Java8/D8/ABI/isolated smali only; no business execution, network, unit tests, APK or vehicle validation.",
+  "compilerReport": "compile-3zfxlo1d/report.json",
+  "compilerReportSha256": "3f5523b0b3b072d8c06a51261351ba85ae7f3e8a947175813359a6a7205adbc7",
+  "classes": 82,
+  "counts": {
+    "methods": 525,
+    "invoke": 3211,
+    "booleanFields": 157,
+    "wideOperands": 1225,
+    "localMembers": 3211
+  },
+  "allCompiledInputsMatch": true,
+  "allLatestProductionBeforesMatch": true,
+  "changes": [
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "candidateSha256": "d760a8e74ed58b95e898b5fb8f56337909a5bdfb71e331bbd8faeb3f704b2bf5",
+      "kind": "add",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/ExternalLyrics.diff",
+      "diffSha256": "b197b61025e299816d739caf6d4fe95b2f8f8ab6f9d35146bfa6a49a74aa6344"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "candidateSha256": "b0e45438fc20947c67185b16f9252f4071a83a4aeff5b494eb2819cb72a266af",
+      "before": "before/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "beforeSha256": "d16993c3c7eb106d8456e5d574b21e37ce47b23b9ce6f492451e26dec75b35c8",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+      "productionSha256": "d16993c3c7eb106d8456e5d574b21e37ce47b23b9ce6f492451e26dec75b35c8",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/LyricHost.diff",
+      "diffSha256": "6d1bce79334bd67591c3fb39b19befd2ae37018a482257f26de7b49a6669290b"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "candidateSha256": "bcda4f67ebbd86012569770a2e54f4773c96178f295090172523d0bb6fa0c9d8",
+      "before": "before/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "beforeSha256": "8d94b7b0737aa6e9b1512a72ba2adc71d71f6bc565016aba0d01c286bf88ffae",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java",
+      "productionSha256": "8d94b7b0737aa6e9b1512a72ba2adc71d71f6bc565016aba0d01c286bf88ffae",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/McLyricEngine.diff",
+      "diffSha256": "294c856dab66deb0d842b936a8b4538bc71eed41c50a87e45a2f06c99c947b0f"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "candidateSha256": "c6a486df07833e681ce37d16ffa0b139e8d6798c24ebab23ccf79e8f2dfdb155",
+      "before": "before/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "51cac8a821b555305bf457824ca2e08744fb4e2879ade10762e7fc704e513570",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics.java",
+      "productionSha256": "51cac8a821b555305bf457824ca2e08744fb4e2879ade10762e7fc704e513570",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.diff",
+      "diffSha256": "9364f7373f4463ddd6cca8dbf960310f6faaf368627d5d915114a78ec5af70c1"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "candidateSha256": "1ef23bb65a530812b6057957aa97d1c2e779732fd849fc4d5f734256499c6804",
+      "before": "before/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "beforeSha256": "0be0226b00d9e92a8b631608492f5277072da444bdacdb60af001c72472f53a2",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+      "productionSha256": "0be0226b00d9e92a8b631608492f5277072da444bdacdb60af001c72472f53a2",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/SmallLyricView.diff",
+      "diffSha256": "b3833e8736d6868b42ca49c756455c4535c63a6653638d3878028f175e18a0ad"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "candidateSha256": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308",
+      "before": "before/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "39ff991c9255ca2da4d36cad03252947a3598b29630c553989f7e925e46e0816",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.java",
+      "productionSha256": "39ff991c9255ca2da4d36cad03252947a3598b29630c553989f7e925e46e0816",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.diff",
+      "diffSha256": "c6121e401ffe3a80722c2ba990fbd55812bffb9548ef617ef1884e8bd3a089a3"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "candidateSha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+      "before": "before/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "beforeSha256": "5c4217ff5a75c620f571c15ff0988e46bf6a0db48789c4473aabdbb0a3359dff",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.java",
+      "productionSha256": "5c4217ff5a75c620f571c15ff0988e46bf6a0db48789c4473aabdbb0a3359dff",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.diff",
+      "diffSha256": "bbf6af2dafd04e3e5202741db173b464f4d1ec1d265a2e677147838aeebc5eb9"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "candidateSha256": "4b3b93a0d9bcb53a70f004647b5c9eb8190af7fd70b2df9e1345daeb2a32bc22",
+      "kind": "add",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.diff",
+      "diffSha256": "eb14b5b1dc6beb0b438e9b760e56351aa3e2de4e01850af4b522ebbed21e878b"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "candidateSha256": "245e8f88796fd57606a84d6811999b424a9e01619b6dc3e59da87895dad893f9",
+      "before": "before/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "beforeSha256": "65abbe4ff35c9f147bbc8d19a611275b0122f9fbd83ea3a776874ca9d2a44885",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.java",
+      "productionSha256": "65abbe4ff35c9f147bbc8d19a611275b0122f9fbd83ea3a776874ca9d2a44885",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/SourceCard.diff",
+      "diffSha256": "4f1625a36be88609c825ebbfb84458b4550f6bd26a22dffdffe1801ea8aa76a3"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "candidateSha256": "9b0bbc54c8f7e979213abf8dae37e26cca1b3cd729ee0283d70f8aea80e2177e",
+      "before": "before/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "beforeSha256": "665a881e9104307da44cb7ed4963f6ea77a813eabf79d7a0d69a06ac97627097",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker.java",
+      "productionSha256": "665a881e9104307da44cb7ed4963f6ea77a813eabf79d7a0d69a06ac97627097",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.diff",
+      "diffSha256": "61c2c94a76e64623b9c802d18a432a217b437f129ff54e9de87d48e5b92e13d5"
+    },
+    {
+      "path": "com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "candidateSha256": "3314cb77604a2643eda47dcc6d8e7b96b68d4b266e1623c41dd797d495e3320b",
+      "before": "before/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "20f8d7603a8e7f58807f57c0cbb61b5e0bc5d00d6dcdb24ef8da9779933526b8",
+      "productionPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.java",
+      "productionSha256": "20f8d7603a8e7f58807f57c0cbb61b5e0bc5d00d6dcdb24ef8da9779933526b8",
+      "kind": "change",
+      "diff": "source-diffs/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.diff",
+      "diffSha256": "ce66f4630ccae54530b365a6577a560f45a240598fa7015046c5de62c3fe5b85"
+    }
+  ]
+}

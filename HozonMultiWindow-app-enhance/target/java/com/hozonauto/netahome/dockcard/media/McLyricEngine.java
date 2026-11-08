@@ -51,7 +51,7 @@ public final class McLyricEngine {
             if (update.revision != INGRESS.get() || !SelectionGuard.accepts(update.selection)
                     || !SelectionGuard.permitsAnonymousOem()
                     || SystemClock.elapsedRealtime() - update.receivedMs > 5000L) {
-                LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED); return;
+                LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, update.diagnosticTrace); return;
             }
             try {
                 if (host == null) {
@@ -61,10 +61,10 @@ public final class McLyricEngine {
                 }
                 refreshTrack();
                 if (update.identity == null || update.identity != track) {
-                    LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED); return;
+                    LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, update.diagnosticTrace); return;
                 }
                 acceptNative(update.document, update.index);
-                LyricDiagnostics.record(LyricDiagnostics.NATIVE_ACCEPTED);
+                LyricDiagnostics.record(LyricDiagnostics.NATIVE_ACCEPTED, update.diagnosticTrace);
                 LyricHost.deliverNative(update.document == null ? -1 : update.index,
                         update.document == null ? null : update.document.lines());
             } catch (ReflectiveOperationException | RuntimeException error) {
@@ -129,16 +129,17 @@ public final class McLyricEngine {
 
     /** Capture identity and bounded immutable text before the OEM Binder-to-main queue. */
     public static void queueNativeLyric(int index, List<?> lines) {
+        final OfflineMusicDiagnostics.Trace diagnosticTrace=OfflineMusicDiagnostics.current();
         try {
-            LyricDiagnostics.record(LyricDiagnostics.NATIVE_RECEIVED);
+            LyricDiagnostics.record(LyricDiagnostics.NATIVE_RECEIVED, diagnosticTrace);
             if (!SelectionGuard.permitsAnonymousOem()) {
-                LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED); return;
+                LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, diagnosticTrace); return;
             }
             LyricProtocol.Track identity = track;
             long revision = INGRESS.get();
             LyricDocument document = LyricDocument.window(lines, index);
             // Empty/malformed anonymous windows are not an identified CLEAR event.
-            if (document == null) { LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED); return; }
+            if (document == null) { LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, diagnosticTrace); return; }
             synchronized (McLyricEngine.class) {
                 pendingNative = new PendingNative(identity, revision, document, index);
                 MAIN.removeCallbacks(APPLY_NATIVE);
@@ -243,6 +244,7 @@ public final class McLyricEngine {
 
     /** Binder callback captures identity before posting; only one pending state event is retained. */
     public static void onPlaybackState(int source, boolean active) {
+        OfflineMusicDiagnostics.record(26,0,OfflineMusicDiagnostics.source(source));
         LyricProtocol.Track identity = track;
         if (identity == null || identity.source != source) return;
         synchronized (McLyricEngine.class) {
@@ -281,6 +283,7 @@ public final class McLyricEngine {
     }
 
     private static void clearTrack() {
+        if (track != null) OfflineMusicDiagnostics.record(23,0,OfflineMusicDiagnostics.track(track));
         generation++;
         track = null; trackIngress = -1; historicalSample = null; historicalAttempt = -1;
         nativeWindow = null; providerDocument = null; nativeIndex = -1;
@@ -374,10 +377,11 @@ public final class McLyricEngine {
         if (!mainThread() || host == null) return;
         if (SelectionGuard.externalSelected()) {
             if (track != null) clearTrack();
-            host.restore(); host.view.clear();
+            ExternalLyrics.present(host);
             LyricDiagnostics.record(LyricDiagnostics.EXTERNAL_ROUTE);
             return;
         }
+        ExternalLyrics.stop();
         if (track != null && trackIngress != INGRESS.get()) clearTrack();
         ensureHistoricalProvider();
         long now = SystemClock.elapsedRealtime();
@@ -402,6 +406,9 @@ public final class McLyricEngine {
         }
         scheduleExpiry();
     }
+
+    /** Explicit selected external adapter; anonymous OEM ingress stays unchanged. */
+    public static void refreshExternal() { if (mainThread()) render(); }
 
     private static void scheduleExpiry() {
         MAIN.removeCallbacks(EXPIRY);
@@ -445,6 +452,7 @@ public final class McLyricEngine {
 
     static void release(LyricHost target, boolean reattach) {
         if (host != target) return;
+        ExternalLyrics.stop();
         clearTrack(); host = null; target.dispose(reattach);
     }
 
@@ -472,6 +480,7 @@ public final class McLyricEngine {
 
     private static final class PendingNative {
         final SelectionGuard.Stamp selection = SelectionGuard.current();
+        final OfflineMusicDiagnostics.Trace diagnosticTrace=OfflineMusicDiagnostics.capture(selection);
         final LyricProtocol.Track identity;
         final long revision, receivedMs;
         final LyricDocument document;

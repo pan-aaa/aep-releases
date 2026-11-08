@@ -1,0 +1,42 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java
+@@ -18,7 +18,8 @@
+         public boolean external() { return oemId == 0; }
+         public ComponentName browserComponent() { return new ComponentName(packageName, browserClass); }
+     }
+-    private static final List<Entry> ENTRIES;
++    private static volatile List<Entry> ENTRIES;
++    private static int nextHandle = -2000;
+     static {
+         ArrayList<Entry> entries = new ArrayList<Entry>();
+         oem(entries, 1, "bluetooth", "蓝牙音乐"); oem(entries, 2, "usb", "USB音乐");
+@@ -34,6 +35,29 @@
+                 "4bfcd17697aa2325a65270e609520fa7b1976e748c7433a47cf307cbeb8d042c"));
+         ENTRIES = Collections.unmodifiableList(entries);
+     }
++    /** Only package strings are persisted. Negative handles are process-local and never hash-derived. */
++    static Entry register(String packageName, String label, String service, String signer) {
++        SelectionGuard.main();
++        if (packageName == null || packageName.isEmpty()) throw new IllegalArgumentException("Empty package");
++        Entry existing = byPackage(packageName);
++        if (existing != null) {
++            if (existing.external() && existing.uiId <= -2000 && existing.browserClass.isEmpty() && !service.isEmpty()) {
++                Entry updated=new Entry(existing.key,label,existing.uiId,0,packageName,service,existing.signerSha256);
++                ArrayList<Entry> values=new ArrayList<Entry>(ENTRIES);values.set(values.indexOf(existing),updated);ENTRIES=Collections.unmodifiableList(values);return updated;
++            }
++            return existing;
++        }
++        Entry value = new Entry("app:" + packageName, label, nextHandle--, 0, packageName, service, signer);
++        ArrayList<Entry> values = new ArrayList<Entry>(ENTRIES); values.add(value);
++        ENTRIES = Collections.unmodifiableList(values); return value;
++    }
++    public static Entry byPackage(String packageName) {
++        for (Entry e : ENTRIES) if (!e.packageName.isEmpty() && e.packageName.equals(packageName)) return e;
++        // Exact QQ package is confirmed by the archived per-package API evidence. No label guessing.
++        if ("com.tencent.qqmusiccar".equals(packageName)) return byUi(5);
++        if ("com.netease.cloudmusic.iot".equals(packageName)) return byUi(8);
++        return null;
++    }
+     private SourceCatalog() { }
+     private static void oem(List<Entry> entries, int id, String key, String label) {
+         entries.add(new Entry("oem:" + key, label, id, id, "", "", ""));

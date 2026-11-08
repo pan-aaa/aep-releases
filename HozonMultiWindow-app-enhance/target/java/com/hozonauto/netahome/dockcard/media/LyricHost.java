@@ -74,14 +74,14 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
                     boolean metadataFallback, LyricProtocol.Track track) {
         if (disposed || !root.isAttachedToWindow() || !root.isShown() || empty.isShown()
                 || !panel.isShown()) {
-            LyricDiagnostics.record(LyricDiagnostics.HOST_HIDDEN);
+            LyricDiagnostics.record(LyricDiagnostics.HOST_HIDDEN, OfflineMusicDiagnostics.track(track));
             restore(); view.clear(); return false;
         }
         try {
             boolean big = big();
             if (big != lastBig) { restore(); lastBig = big; }
             if (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty()) {
-                LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT);
+                LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
                 view.clear();
                 if (metadataFallback) metadata(track, big); else restore();
                 return false;
@@ -90,13 +90,13 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             metadata(track, big);
             Rect source = box(expand), controls = box(panel);
             int top, bottom;
-            if (big) {
+            if (big && (track == null || (track.source >= 1 && track.source <= 10))) {
                 // Preserve the disc while enhanced lyrics occupy the measured area below it.
                 override(coverContainer, View.VISIBLE);
                 override(cover, View.VISIBLE);
                 Rect disk = box(cover);
                 if (disk.height() <= 0 || disk.width() <= 0) {
-                    LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY);
+                    LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
                     restore(); view.clear(); return false;
                 }
                 top = Math.max(source.bottom + 9, disk.bottom + 20);
@@ -113,7 +113,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             bottom = Math.min(root.getHeight() - root.getPaddingBottom(), bottom);
             int height = Math.min(big ? bottom - top : 145, bottom - top);
             if (right <= left || height < 90) {
-                LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY);
+                LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
                 restore(); view.clear(); return false;
             }
             override(nativeLyric, View.INVISIBLE);
@@ -121,8 +121,9 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             // The paired XML moves title/artist/art above the lyrics, so keep it visible.
             if (view.getLeft() != left || view.getTop() != top || view.getRight() != right
                     || view.getBottom() != top + height) view.layout(left, top, right, top + height);
+            view.setDiagnosticTrace(OfflineMusicDiagnostics.track(track));
             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
-            LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT);
+            LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT, OfflineMusicDiagnostics.track(track));
             return true;
         } catch (ReflectiveOperationException | RuntimeException error) {
             restore(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;
@@ -156,7 +157,10 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         int visibility = track == null ? View.INVISIBLE : View.VISIBLE;
         override(small, visibility); override(thumbnail, visibility);
         override(title, visibility); override(subtitle, visibility);
-        if (big) { override(coverContainer, View.VISIBLE); override(cover, View.VISIBLE); }
+        // External art is the real app/metadata thumbnail supplied by SourceCard.
+        if (big && (track == null || (track.source >= 1 && track.source <= 10))) {
+            override(coverContainer, View.VISIBLE); override(cover, View.VISIBLE);
+        }
     }
 
     void dispose(boolean reattach) {

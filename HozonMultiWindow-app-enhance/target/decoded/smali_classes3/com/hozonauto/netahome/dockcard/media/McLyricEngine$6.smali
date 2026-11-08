@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 162
+    .line 163
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$revision:J
 
     iput-object p3, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -55,7 +55,7 @@
 .method public run()V
     .registers 5
 
-    .line 165
+    .line 166
     :try_start_0
     iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$revision:J
 
@@ -73,7 +73,7 @@
 
     return-void
 
-    .line 166
+    .line 167
     :cond_f
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$000()Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
@@ -92,11 +92,11 @@
     :cond_1e
     return-void
 
-    .line 167
+    .line 168
     :cond_1f
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$700()V
 
-    .line 171
+    .line 172
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$100()Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -119,7 +119,7 @@
 
     if-nez v0, :cond_4d
 
-    .line 172
+    .line 173
     iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$receivedMs:J
 
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(J)J
@@ -127,7 +127,7 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_3d} :catch_50
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3d} :catch_4e
 
-    .line 173
+    .line 174
     const-wide/16 v0, -0x1
 
     :try_start_3f
@@ -152,7 +152,7 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_44 .. :try_end_4d} :catch_50
     .catch Ljava/lang/RuntimeException; {:try_start_44 .. :try_end_4d} :catch_4e
 
-    .line 175
+    .line 176
     :cond_4d
     :goto_4d
     goto :goto_56
@@ -170,7 +170,7 @@
 
     invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->diagnostic(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 176
+    .line 177
     :goto_56
     return-void
 .end method

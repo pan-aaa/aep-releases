@@ -13,123 +13,137 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Migrates order into a separate versioned store; legacy OEM state remains available to OEM code. */
+/** User membership and order are stable strings. OEM entries remain present; installed apps never auto-join. */
 public final class SourceDirectory {
-    private static final String STORE = "music_sources_v1", ORDER = "ordered_keys", SELECTED = "selected_key";
+    private static final String STORE="music_sources_v1", ORDER="ordered_keys", SELECTED="selected_key", MEMBERS="managed_apps_v2";
     private SourceDirectory() { }
-    static Object field(Object value, String name) throws ReflectiveOperationException {
-        Field f = value.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(value);
+    static Object field(Object value,String name) throws ReflectiveOperationException {
+        Field f=value.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(value);
     }
-    static void set(Object value, String name, Object data) throws ReflectiveOperationException {
-        Field f = value.getClass().getDeclaredField(name); f.setAccessible(true); f.set(value, data);
+    static void set(Object value,String name,Object data) throws ReflectiveOperationException {
+        Field f=value.getClass().getDeclaredField(name); f.setAccessible(true); f.set(value,data);
     }
-    static Object invoke(Object value, String method, Class<?>[] types, Object... args) throws ReflectiveOperationException {
-        Method m = value.getClass().getMethod(method, types); m.setAccessible(true); return m.invoke(value, args);
+    static Object invoke(Object value,String method,Class<?>[] types,Object... args) throws ReflectiveOperationException {
+        Method m=value.getClass().getMethod(method,types); m.setAccessible(true); return m.invoke(value,args);
     }
-    static SharedPreferences preferences(Context context) { return context.getSharedPreferences(STORE, Context.MODE_PRIVATE); }
-    /** Decode only the saved public Bean fields; malformed/null/unknown rows never reach the OEM loop. */
-    public static ArrayList<Object> restoreLegacy(String value, Class<?> beanClass) {
-        ArrayList<Object> result = new ArrayList<Object>();
-        JSONArray rows;
-        try { rows = new JSONArray(value); }
-        catch (org.json.JSONException invalid) { return result; }
+    static SharedPreferences preferences(Context c) { return c.getSharedPreferences(STORE,Context.MODE_PRIVATE); }
+    static boolean netease(Object helper) throws ReflectiveOperationException { return (Boolean)field(helper,"hasNetEaseSource"); }
+    static JSONArray array(String value) { try { return new JSONArray(value); } catch(Exception bad) { return new JSONArray(); } }
+    public static ArrayList<Object> restoreLegacy(String value,Class<?> beanClass) {
+        ArrayList<Object> result=new ArrayList<Object>(); LinkedHashSet<Integer> seen=new LinkedHashSet<Integer>();
         try {
-            Constructor<?> constructor = beanClass.getConstructor(int.class, String.class);
-            LinkedHashSet<Integer> seen = new LinkedHashSet<Integer>();
-            for (int i = 0; i < rows.length(); i++) {
-                JSONObject row = rows.optJSONObject(i);
-                SourceCatalog.Entry entry = row == null ? null : SourceCatalog.byUi(row.optInt("mediaSource", 0));
-                if (entry != null && seen.add(entry.uiId)) result.add(constructor.newInstance(entry.uiId, entry.label));
+            Constructor<?> ctor=beanClass.getConstructor(int.class,String.class); JSONArray rows=array(value);
+            for(int i=0;i<rows.length();i++) {
+                JSONObject row=rows.optJSONObject(i); SourceCatalog.Entry e=row==null?null:SourceCatalog.byUi(row.optInt("mediaSource",0));
+                // Process-local third-party integers are never restored from legacy JSON.
+                if(e!=null && !e.external() && seen.add(e.uiId)) result.add(ctor.newInstance(e.uiId,e.label));
             }
-            // Keep short valid saved orders ahead of defaults; the OEM method otherwise resets lists under four.
-            if (!result.isEmpty()) for (int id : new int[]{5, 10, 6, 1, 2}) {
-                SourceCatalog.Entry entry = SourceCatalog.byUi(id);
-                if (seen.add(id)) result.add(constructor.newInstance(id, entry.label));
+            if(!result.isEmpty()) for(int id:new int[]{5,10,6,1,2}) if(seen.add(id)) {
+                SourceCatalog.Entry e=SourceCatalog.byUi(id); result.add(ctor.newInstance(id,e.label));
             }
             return result;
-        } catch (ReflectiveOperationException error) { throw new IllegalStateException("Saved Bean ABI mismatch", error); }
+        } catch(ReflectiveOperationException error) { throw new IllegalStateException(error); }
     }
-    static boolean netease(Object helper) throws ReflectiveOperationException { return ((Boolean) field(helper, "hasNetEaseSource")).booleanValue(); }
-    static boolean available(Context context, SourceCatalog.Entry entry, boolean netease) {
-        if (entry == null) return false;
-        if (entry.external()) return SourceAvailability.inspect(context, entry).installed;
-        return entry.uiId != 8 || netease;
+    static boolean available(Context c,SourceCatalog.Entry e,boolean netease) {
+        return e!=null && (e.external()?SourceAvailability.inspect(c,e).installed:e.uiId!=8 || netease);
     }
-    /** Called after OEM restoration, at package changes, and after the OEM NetEase condition changes. */
+    static LinkedHashSet<String> members(Context c) {
+        LinkedHashSet<String> result=new LinkedHashSet<String>();
+        JSONArray rows=array(preferences(c).getString(MEMBERS,"[]")); JSONArray retained=new JSONArray();
+        for(int i=0;i<rows.length();i++) {
+            JSONObject row=rows.optJSONObject(i); if(row==null) continue;
+            String pkg=row.optString("package",""); SourceDiscovery.Found found=SourceDiscovery.restore(c,pkg);
+            if(found==null) continue;
+            SourceCatalog.Entry e=SourceCatalog.byPackage(pkg);
+            if(e==null) e=SourceCatalog.register(pkg,found.label,row.optString("service",""),row.optString("signer",""));
+            if(e.external() && result.add(e.key)) retained.put(row);
+        }
+        if(retained.length()!=rows.length()) preferences(c).edit().putString(MEMBERS,retained.toString()).apply();
+        return result;
+    }
+    static boolean joined(Context c,SourceCatalog.Entry entry) { return !entry.external() || members(c).contains(entry.key); }
+    static void membership(Object helper,SourceCatalog.Entry entry,boolean join) {
+        SelectionGuard.main(); if(!entry.external()) return;
+        try {
+            Context c=(Context)field(helper,"mContext"); JSONArray rows=array(preferences(c).getString(MEMBERS,"[]")), next=new JSONArray();
+            boolean present=false;
+            for(int i=0;i<rows.length();i++) { JSONObject row=rows.optJSONObject(i); if(row==null) continue;
+                if(entry.packageName.equals(row.optString("package"))) { if(join && !present) {next.put(row);present=true;} }
+                else next.put(row);
+            }
+            if(join && !present && SourceAvailability.inspect(c,entry).installed) {
+                JSONObject row=new JSONObject(); row.put("package",entry.packageName); row.put("service",entry.browserClass); row.put("signer",entry.signerSha256); next.put(row);
+            }
+            preferences(c).edit().putString(MEMBERS,next.toString()).apply(); merge(helper); refreshView(helper);
+        } catch(ReflectiveOperationException|org.json.JSONException error) { throw new IllegalStateException(error); }
+    }
     public static void merge(Object helper) {
         SelectionGuard.main();
         try {
-            Context context = (Context) field(helper, "mContext");
-            if (context == null) return; // OEM constructor sets NetEase availability before helper.init(Context,...).
-            boolean netease = netease(helper);
-            List<?> legacy = (List<?>) field(helper, "iconList");
-            LinkedHashSet<String> keys = new LinkedHashSet<String>();
-            JSONArray saved;
-            try { saved = new JSONArray(preferences(context).getString(ORDER, "[]")); }
-            catch (Exception invalid) { saved = new JSONArray(); }
-            for (int i = 0; i < saved.length(); i++) add(keys, context, SourceCatalog.byKey(saved.optString(i)), netease);
-            for (Object bean : legacy == null ? java.util.Collections.emptyList() : legacy) {
-                if (bean == null) continue;
-                int id = ((Integer) invoke(bean, "getMediaSource", new Class<?>[0])).intValue();
-                add(keys, context, SourceCatalog.byUi(id), netease);
-            }
-            for (int id : new int[]{5, 8, 10, 6, 1, 2}) add(keys, context, SourceCatalog.byUi(id), netease);
-            add(keys, context, SourceCatalog.byUi(SourceCatalog.LUNA_UI), netease);
-            add(keys, context, SourceCatalog.byUi(SourceCatalog.FHL_UI), netease);
-            if (keys.isEmpty()) keys.add("oem:qq");
-            String selected = preferences(context).getString(SELECTED, "");
-            if (!selected.isEmpty() && keys.remove(selected)) {
-                LinkedHashSet<String> ordered = new LinkedHashSet<String>(); ordered.add(selected); ordered.addAll(keys); keys = ordered;
-            }
-            Class<?> beanClass = Class.forName("com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconBean");
-            Constructor<?> ctor = beanClass.getConstructor(int.class, String.class);
-            ArrayList<Object> beans = new ArrayList<Object>();
-            for (String key : keys) { SourceCatalog.Entry entry = SourceCatalog.byKey(key); beans.add(ctor.newInstance(entry.uiId, entry.label)); }
-            set(helper, "iconList", beans);
-            save(context, keys);
-            SourceRuntime.directoryChanged(SourceCatalog.byKey(keys.iterator().next()), keys);
-        } catch (ReflectiveOperationException | RuntimeException error) { throw new IllegalStateException("Source directory ABI mismatch", error); }
+            Context c=(Context)field(helper,"mContext"); if(c==null) return;
+            boolean netease=netease(helper); LinkedHashSet<String> joined=members(c), keys=new LinkedHashSet<String>();
+            JSONArray saved=array(preferences(c).getString(ORDER,"[]"));
+            for(int i=0;i<saved.length();i++) add(keys,c,SourceCatalog.byKey(saved.optString(i)),netease,joined);
+            List<?> legacy=(List<?>)field(helper,"iconList");
+            if(legacy!=null) for(Object bean:legacy) if(bean!=null) add(keys,c,SourceCatalog.byUi((Integer)invoke(bean,"getMediaSource",new Class<?>[0])),netease,joined);
+            for(int id:new int[]{5,8,10,6,1,2}) add(keys,c,SourceCatalog.byUi(id),netease,joined);
+            for(String key:joined) add(keys,c,SourceCatalog.byKey(key),netease,joined);
+            String selected=preferences(c).getString(SELECTED,"");
+            if(keys.remove(selected)) { LinkedHashSet<String> ordered=new LinkedHashSet<String>();ordered.add(selected);ordered.addAll(keys);keys=ordered; }
+            Constructor<?> ctor=Class.forName("com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconBean").getConstructor(int.class,String.class);
+            ArrayList<Object> beans=new ArrayList<Object>();
+            for(String key:keys) {SourceCatalog.Entry e=SourceCatalog.byKey(key);beans.add(ctor.newInstance(e.uiId,e.label));}
+            set(helper,"iconList",beans); save(c,keys);
+            SourceRuntime.directoryChanged(SourceCatalog.byKey(keys.iterator().next()),keys);
+        } catch(ReflectiveOperationException error) {throw new IllegalStateException("Source directory ABI mismatch",error);}
     }
-    private static void add(LinkedHashSet<String> keys, Context context, SourceCatalog.Entry entry, boolean netease) {
-        if (available(context, entry, netease)) keys.add(entry.key);
+    private static void add(LinkedHashSet<String> keys,Context c,SourceCatalog.Entry e,boolean netease,LinkedHashSet<String> joined) {
+        if(available(c,e,netease) && (!e.external() || joined.contains(e.key))) keys.add(e.key);
     }
-    private static void save(Context context, Iterable<String> keys) {
-        JSONArray data = new JSONArray(); for (String key : keys) data.put(key);
-        preferences(context).edit().putString(ORDER, data.toString()).apply();
-    }
-    static void persist(Object helper, int selectedId) {
+    private static void save(Context c,Iterable<String> keys) {JSONArray rows=new JSONArray();for(String key:keys)rows.put(key);preferences(c).edit().putString(ORDER,rows.toString()).apply();}
+    static void persist(Object helper,int selectedId) {
         try {
-            Context context = (Context) field(helper, "mContext");
-            List<?> beans = (List<?>) field(helper, "iconList");
-            LinkedHashSet<String> keys = new LinkedHashSet<String>();
-            for (Object bean : beans) {
-                SourceCatalog.Entry entry = SourceCatalog.byUi(((Integer) invoke(bean, "getMediaSource", new Class<?>[0])).intValue());
-                if (entry != null) keys.add(entry.key);
-            }
-            save(context, keys);
-            SourceCatalog.Entry selected = SourceCatalog.byUi(selectedId);
-            if (selected != null) preferences(context).edit().putString(SELECTED, selected.key).apply();
-        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+            Context c=(Context)field(helper,"mContext"); LinkedHashSet<String> keys=new LinkedHashSet<String>();
+            for(Object bean:(List<?>)field(helper,"iconList")) {SourceCatalog.Entry e=SourceCatalog.byUi((Integer)invoke(bean,"getMediaSource",new Class<?>[0]));if(e!=null)keys.add(e.key);}
+            save(c,keys);SourceCatalog.Entry selected=SourceCatalog.byUi(selectedId);
+            if(selected!=null)preferences(c).edit().putString(SELECTED,selected.key).apply();
+        }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
     }
-    public static boolean bindIcon(ImageView image, int uiId) {
-        SourceCatalog.Entry entry = SourceCatalog.byUi(uiId);
-        if (entry == null || !entry.external()) return false;
-        try { Drawable icon = image.getContext().getPackageManager().getApplicationIcon(entry.packageName); image.setImageDrawable(icon); }
-        catch (Exception absent) { image.setImageResource(android.R.drawable.sym_def_app_icon); }
-        image.setContentDescription(entry.label); return true;
+    public static boolean bindIcon(ImageView image,int uiId) {
+        SourceCatalog.Entry e=SourceCatalog.byUi(uiId);if(e==null||!e.external())return false;
+        try{Drawable icon=image.getContext().getPackageManager().getApplicationIcon(e.packageName);image.setImageDrawable(icon);}
+        catch(Exception absent){image.setImageResource(android.R.drawable.sym_def_app_icon);}
+        image.setContentDescription(e.label);return true;
     }
-    public static String externalName(int uiId) {
-        SourceCatalog.Entry entry = SourceCatalog.byUi(uiId); return entry != null && entry.external() ? entry.label : null;
+    public static String externalName(int id){SourceCatalog.Entry e=SourceCatalog.byUi(id);return e!=null&&e.external()?e.label:null;}
+    public static int restoredId(Object helper,int fallback) {
+        try{
+            Context c=(Context)field(helper,"mContext");SourceCatalog.Entry saved=SourceCatalog.byKey(preferences(c).getString(SELECTED,""));
+            if(saved!=null&&joined(c,saved)&&available(c,saved,netease(helper)))return saved.uiId;
+            SourceCatalog.Entry e=SourceCatalog.byUi(fallback);
+            if(e!=null&&!e.external()&&available(c,e,netease(helper)))return fallback;
+            List<?> beans=(List<?>)field(helper,"iconList");return beans.isEmpty()?5:(Integer)invoke(beans.get(0),"getMediaSource",new Class<?>[0]);
+        }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
     }
-    public static int restoredId(Object h, int fallback) {
-        try {
-            Context c = (Context) field(h, "mContext");
-            SourceCatalog.Entry saved = SourceCatalog.byKey(preferences(c).getString(SELECTED, ""));
-            if (saved != null && available(c, saved, netease(h))) return saved.uiId;
-            SourceCatalog.Entry original = SourceCatalog.byUi(fallback);
-            if (original != null && available(c, original, netease(h))) return original.uiId;
-            List<?> beans = (List<?>) field(h, "iconList");
-            return beans.isEmpty() ? 5 : ((Integer) invoke(beans.get(0), "getMediaSource", new Class<?>[0])).intValue();
-        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+    static void refreshView(Object helper) {
+        try{
+            if(field(helper,"soundIconViewAdapter")==null)return;
+            boolean expanded=(Boolean)field(helper,"isIconExp");
+            int selected=SelectionGuard.current().uiId;
+            SourceCatalog.Entry e=SourceCatalog.byUi(selected);
+            if(e!=null)invoke(helper,"showCurIcon",new Class<?>[]{int.class},selected);
+            Method show=helper.getClass().getDeclaredMethod("showIconView",boolean.class,boolean.class,boolean.class);show.setAccessible(true);
+            show.invoke(helper,true,expanded,false);
+        }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
+    }
+    /** OEM compatibility JSON never persists process-local external handles. */
+    public static String legacyJson(Object value) {
+        JSONArray rows=new JSONArray();
+        try{
+            for(Object bean:(List<?>)value){int id=(Integer)invoke(bean,"getMediaSource",new Class<?>[0]);
+                SourceCatalog.Entry e=SourceCatalog.byUi(id);if(e==null||e.external())continue;
+                JSONObject row=new JSONObject();row.put("mediaSource",id);row.put("sourceName",e.label);rows.put(row);}
+            return rows.toString();
+        }catch(ReflectiveOperationException|org.json.JSONException error){throw new IllegalStateException(error);}
     }
 }

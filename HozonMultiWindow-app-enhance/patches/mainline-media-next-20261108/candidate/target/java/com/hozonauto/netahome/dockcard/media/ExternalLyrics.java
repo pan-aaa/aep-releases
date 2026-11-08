@@ -1,0 +1,286 @@
+package com.hozonauto.netahome.dockcard.media;
+
+import android.content.Context;
+import android.media.MediaMetadata;
+import android.media.session.MediaController;
+import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import com.hozonauto.netahome.dockcard.media.sources.SelectionGuard;
+import com.hozonauto.netahome.dockcard.media.sources.SourceAvailability;
+import com.hozonauto.netahome.dockcard.media.sources.SourceCapabilities;
+import com.hozonauto.netahome.dockcard.media.sources.SourceCatalog;
+import java.io.IOException;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+
+/** Selected real-session metadata search. Empirical recording match, never native lyric identity. */
+public final class ExternalLyrics {
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final ThreadPoolExecutor WORK = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
+            new ArrayBlockingQueue<Runnable>(1), new ThreadFactory() {
+                @Override public Thread newThread(Runnable action) {
+                    Thread thread = new Thread(action, "ExternalMetadataLyrics"); thread.setDaemon(true); return thread;
+                }
+            }, new ThreadPoolExecutor.AbortPolicy());
+    private static Binding current;
+    private static long generations;
+    static { WORK.allowCoreThreadTimeOut(true); }
+    private ExternalLyrics() { }
+
+    /** Only BrowserSession calls this after package/user/UID/signer and actual token validation. */
+    public static void observe(Context context, SelectionGuard.Stamp stamp, MediaController controller) {
+        LyricProtocol.requireLocalMain();
+        if (!SelectionGuard.accepts(stamp) || !stamp.external() || controller == null) return;
+        if (current == null || current.stamp != stamp || !current.token.equals(controller.getSessionToken())) {
+            stop(); current = new Binding(context.getApplicationContext(), stamp, controller);
+        }
+        current.refresh();
+    }
+    public static void close(SelectionGuard.Stamp stamp) {
+        LyricProtocol.requireLocalMain(); if (current != null && current.stamp == stamp) stop();
+    }
+    static void stop() {
+        if (current != null) { Binding old = current; current = null; old.close(); }
+    }
+    public static void beforeCommand(SelectionGuard.Stamp stamp, int command) {
+        LyricProtocol.requireLocalMain();
+        Binding value = current;
+        if (value == null || value.stamp != stamp || command < 3 || command > 5) return;
+        value.awaitUpdate = SystemClock.elapsedRealtime();
+        value.awaitSong = command == 5 ? null : value.song;
+        value.cancel(); SourceCapabilities.lyrics(stamp, "等待播放器确认新曲目／进度");
+        McLyricEngine.refreshExternal();
+    }
+
+    private static final class Song {
+        final String id, title, artist, album;
+        final long duration;
+        Song(MediaMetadata metadata) {
+            id = text(metadata, MediaMetadata.METADATA_KEY_MEDIA_ID);
+            title = text(metadata, MediaMetadata.METADATA_KEY_TITLE);
+            artist = text(metadata, MediaMetadata.METADATA_KEY_ARTIST);
+            album = text(metadata, MediaMetadata.METADATA_KEY_ALBUM);
+            duration = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        }
+        boolean same(Song other) {
+            return other != null && id.equals(other.id) && title.equals(other.title) && artist.equals(other.artist)
+                    && album.equals(other.album) && duration == other.duration;
+        }
+    }
+    private static String text(MediaMetadata metadata, String key) {
+        CharSequence text = metadata.getText(key);
+        if (text == null) return "";
+        if (text.length() > 512) throw new IllegalArgumentException("metadata_bound");
+        return text.toString();
+    }
+    private static final class Binding implements Runnable {
+        final Context context;
+        final SelectionGuard.Stamp stamp;
+        final MediaController controller;
+        final MediaSession.Token token;
+        final SourceCatalog.Entry entry;
+        final int uid;
+        final OfflineMusicDiagnostics.Trace trace;
+        Song song, awaitSong;
+        PlaybackState playback;
+        Request request;
+        long awaitUpdate;
+        boolean closed, refreshing;
+        Binding(Context application, SelectionGuard.Stamp selected, MediaController actual) {
+            context = application; stamp = selected; controller = actual; token = actual.getSessionToken();
+            entry = SourceCatalog.byUi(stamp.uiId); uid = entry == null ? -1 : SourceAvailability.inspect(context, entry).uid;
+            trace = OfflineMusicDiagnostics.capture(stamp);
+        }
+        boolean valid() {
+            return !closed && current == this && SelectionGuard.accepts(stamp) && entry != null
+                    && entry.packageName.equals(controller.getPackageName()) && token.equals(controller.getSessionToken())
+                    && SourceAvailability.identityRejection(context, entry, uid) == null;
+        }
+        void refresh() {
+            if (refreshing) return;
+            MAIN.removeCallbacks(this);
+            refreshing = true;
+            try {
+                if (!valid()) { OfflineMusicDiagnostics.record(22, 10, trace); close(); return; }
+                // Two metadata reads fence an observed change; this is not a source-atomic transaction.
+                MediaMetadata first = controller.getMetadata();
+                PlaybackState state = controller.getPlaybackState();
+                MediaMetadata second = controller.getMetadata();
+                Song candidate = first == null ? null : new Song(first);
+                Song after = second == null ? null : new Song(second);
+                if (candidate == null || !candidate.same(after)) {
+                    OfflineMusicDiagnostics.record(29, candidate == null ? 18 : 17, trace);
+                    cancel(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
+                } else {
+                    long now = SystemClock.elapsedRealtime();
+                    boolean changed = !candidate.same(song);
+                    boolean replay = state != null && playback != null
+                            && state.getLastPositionUpdateTime() > playback.getLastPositionUpdateTime()
+                            && state.getPosition() + 1000L < position(playback, state.getLastPositionUpdateTime(), candidate.duration);
+                    if (changed || replay) { OfflineMusicDiagnostics.record(29, 17, trace); cancel(); }
+                    song = candidate; playback = state;
+                    if (awaitUpdate != 0 && state != null && state.getLastPositionUpdateTime() >= awaitUpdate
+                            && (awaitSong == null || changed || replay)) { awaitUpdate = 0; awaitSong = null; }
+                    if (!validState(state, now, candidate.duration) || awaitUpdate != 0) {
+                        OfflineMusicDiagnostics.record(30, 19, trace);
+                        cancel(); SourceCapabilities.lyrics(stamp, "等待真实播放状态／进度");
+                    } else if (request == null) {
+                        long epoch = ++generations;
+                        // id is a local request key if the player has no media ID; it is not an upstream identity claim.
+                        LyricProtocol.Track track = new LyricProtocol.Track(stamp.uiId,
+                                candidate.id.isEmpty() ? "session-metadata-" + epoch : candidate.id,
+                                candidate.title, candidate.artist, candidate.album, candidate.duration, epoch);
+                        if (!HistoricalLyricsClient.eligible(track)) {
+                            OfflineMusicDiagnostics.record(29, 18, trace);
+                            SourceCapabilities.lyrics(stamp, "缺少曲名／歌手／时长，显示媒体信息");
+                        } else {
+                            request = new Request(this, track);
+                            OfflineMusicDiagnostics.record(29, 1, request.trace);
+                            OfflineMusicDiagnostics.record(30, 1, request.trace);
+                            request.start();
+                        }
+                    }
+                }
+            } catch (RuntimeException unavailable) {
+                OfflineMusicDiagnostics.record(29, 15, trace);
+                cancel(); playback = null; SourceCapabilities.lyrics(stamp, "会话信息不可读取，显示媒体信息");
+            } finally {
+                refreshing = false;
+            }
+            if (!closed && current == this && SelectionGuard.accepts(stamp)) MAIN.postDelayed(this, 1000L);
+            McLyricEngine.refreshExternal();
+        }
+        @Override public void run() { refresh(); }
+        void cancel() { if (request != null) { Request old = request; request = null; old.close(); } }
+        void close() { closed = true; MAIN.removeCallbacks(this); cancel(); playback = null; song = null; }
+    }
+    private static boolean validState(PlaybackState state, long now, long duration) {
+        if (state == null || duration <= 0 || duration > Integer.MAX_VALUE || state.getPosition() < 0
+                || state.getPosition() > duration || state.getLastPositionUpdateTime() <= 0
+                || state.getLastPositionUpdateTime() > now) return false;
+        int kind = state.getState(); float speed = state.getPlaybackSpeed();
+        if (kind == PlaybackState.STATE_PLAYING && state.getPosition()
+                + (now - state.getLastPositionUpdateTime()) * (double) speed > duration + 5000L) return false;
+        return (kind == PlaybackState.STATE_PAUSED || kind == PlaybackState.STATE_PLAYING)
+                && !Float.isNaN(speed) && !Float.isInfinite(speed)
+                && (kind != PlaybackState.STATE_PLAYING || (speed > 0 && speed <= 4f));
+    }
+    private static long position(PlaybackState state, long at, long duration) {
+        double value = state.getPosition();
+        if (state.getState() == PlaybackState.STATE_PLAYING)
+            value += Math.max(0L, at - state.getLastPositionUpdateTime()) * (double) state.getPlaybackSpeed();
+        return Math.max(0L, Math.min(duration, (long) value));
+    }
+    private static final class Request {
+        final Binding binding;
+        final LyricProtocol.Track track;
+        final HistoricalLyricsClient.Cancel cancellation = new HistoricalLyricsClient.Cancel();
+        final OfflineMusicDiagnostics.Trace trace;
+        final long deadline = SystemClock.elapsedRealtime() + HistoricalLyricsClient.DEADLINE_MS;
+        FutureTask<Void> task;
+        Runnable delivery;
+        volatile boolean closed;
+        LyricDocument document;
+        boolean presented, displayed;
+        Request(Binding captured, LyricProtocol.Track identity) {
+            binding = captured; track = identity; trace = OfflineMusicDiagnostics.request(track);
+        }
+        boolean live() { return !closed && binding.valid() && binding.request == this; }
+        void start() {
+            SourceCapabilities.lyrics(binding.stamp, "检索中（经验匹配）");
+            OfflineMusicDiagnostics.record(5, 0, trace);
+            task = new FutureTask<Void>(new java.util.concurrent.Callable<Void>() {
+                @Override public Void call() {
+                    HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0;
+                    try { result = new HistoricalLyricsClient().fetch(track, cancellation); }
+                    catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = failureReason(error); }
+                    final HistoricalLyricsClient.Document answer = result; final String reason = failure;
+                    final int resultReason = diagnostic;
+                    synchronized (Request.this) {
+                        if (closed) return null;
+                        delivery = new Runnable() { @Override public void run() {
+                            delivery = null;
+                            if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
+                            if (SystemClock.elapsedRealtime() >= deadline) {
+                                SourceCapabilities.lyrics(binding.stamp, "检索超时，重新选择可重试");
+                                OfflineMusicDiagnostics.record(6, 2, trace); return;
+                            }
+                            binding.refresh(); // Actual selected token, immutable metadata and original playback clock rechecked.
+                            if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
+                            if (answer == null) {
+                                SourceCapabilities.lyrics(binding.stamp, reason == null ? "未匹配，显示媒体信息" : reason);
+                                OfflineMusicDiagnostics.record(6, resultReason == 0 ? 15 : resultReason, trace); return;
+                            }
+                            document = LyricDocument.parse(answer.lrc);
+                            if (document == null) {
+                                SourceCapabilities.lyrics(binding.stamp, "无有效时间轴歌词，显示媒体信息");
+                                OfflineMusicDiagnostics.record(9, 14, trace); return;
+                            }
+                            SourceCapabilities.lyrics(binding.stamp, "已匹配，等待卡内显示");
+                            OfflineMusicDiagnostics.record(7, 1, trace); OfflineMusicDiagnostics.record(8, 1, trace);
+                            McLyricEngine.refreshExternal();
+                        }};
+                        MAIN.post(delivery);
+                    }
+                    return null;
+                }
+            });
+            try { WORK.execute(task); }
+            catch (RuntimeException busy) {
+                SourceCapabilities.lyrics(binding.stamp, "请求队列忙，重新选择可重试");
+                OfflineMusicDiagnostics.record(6, 23, trace);
+            }
+        }
+        synchronized void close() {
+            closed = true; document = null; cancellation.cancel();
+            if (task != null) task.cancel(true); if (delivery != null) MAIN.removeCallbacks(delivery);
+            WORK.purge(); OfflineMusicDiagnostics.record(23, 16, trace);
+        }
+    }
+    private static String failure(Exception error) {
+        String reason = error.getMessage();
+        if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return "曲名／歌手／时长未匹配，显示媒体信息";
+        if ("ambiguous_candidate".equals(reason)) return "候选不唯一，显示媒体信息";
+        if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return "没有可用时间轴歌词，显示媒体信息";
+        return "检索未完成，重新选择可重试";
+    }
+    private static int failureReason(Exception error) {
+        String reason = error.getMessage();
+        if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return 20;
+        if ("ambiguous_candidate".equals(reason)) return 21;
+        if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return 14;
+        if ("deadline".equals(reason)) return 2;
+        if ("cancelled".equals(reason)) return 16;
+        return 22;
+    }
+    static void present(LyricHost host) {
+        Binding value = current; Request request = value == null ? null : value.request;
+        if (value == null || value.closed || !SelectionGuard.accepts(value.stamp) || request == null
+                || request.closed || request.document == null || value.playback == null) {
+            host.restore(); host.view.clear(); return;
+        }
+        long now = SystemClock.elapsedRealtime();
+        if (!validState(value.playback, now, request.track.durationMs)) { host.restore(); host.view.clear(); return; }
+        long position = position(value.playback, now, request.track.durationMs);
+        int index = request.document.indexAt(position);
+        host.view.setDiagnosticTrace(request.trace);
+        request.presented = host.present(request.document, index, request.document.lineDuration(index, request.track.durationMs),
+                request.document.elapsedInLine(index, position), value.playback.getState() == PlaybackState.STATE_PLAYING,
+                request.track.generation, true, request.track);
+    }
+    /** Called only after SmallLyricView draws the nonempty current frame. */
+    static void frameDrawn(long epoch) {
+        Binding value = current; Request request = value == null ? null : value.request;
+        if (value != null && SelectionGuard.accepts(value.stamp) && request != null && !request.closed
+                && request.document != null && request.presented && request.track.generation == epoch && !request.displayed) {
+            request.displayed = true; SourceCapabilities.lyrics(value.stamp, "卡内已显示（经验匹配）");
+            OfflineMusicDiagnostics.record(17, 1, request.trace);
+        }
+    }
+}

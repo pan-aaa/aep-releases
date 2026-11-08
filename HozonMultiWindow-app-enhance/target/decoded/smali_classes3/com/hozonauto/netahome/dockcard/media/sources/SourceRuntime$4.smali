@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 220
+    .line 233
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;->val$captured:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;->val$id:I
@@ -55,7 +55,7 @@
 .method public run()V
     .registers 5
 
-    .line 221
+    .line 234
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;->val$captured:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
@@ -86,7 +86,7 @@
 
     if-eqz v0, :cond_2a
 
-    .line 222
+    .line 235
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1400()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     move-result-object v0
@@ -99,7 +99,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->command(IJ)Z
 
-    .line 223
+    .line 236
     :cond_2a
     return-void
 .end method

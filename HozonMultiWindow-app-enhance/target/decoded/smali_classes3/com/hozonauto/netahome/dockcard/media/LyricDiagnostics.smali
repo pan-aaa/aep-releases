@@ -124,14 +124,14 @@
     return-void
 .end method
 
-.method public static declared-synchronized record(I)V
+.method private static declared-synchronized logcat(I)V
     .registers 8
 
     const-class v0, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;
 
     monitor-enter v0
 
-    .line 22
+    .line 27
     if-ltz p0, :cond_6b
 
     :try_start_5
@@ -143,7 +143,7 @@
 
     goto :goto_6b
 
-    .line 23
+    .line 28
     :cond_b
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->COUNTS:[I
 
@@ -161,13 +161,13 @@
 
     aput v2, v1, p0
 
-    .line 24
+    .line 29
     :cond_1c
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v1
 
-    .line 25
+    .line 30
     sget-object v3, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->LAST:[J
 
     aget-wide v3, v3, p0
@@ -196,14 +196,14 @@
 
     return-void
 
-    .line 26
+    .line 31
     :cond_38
     :try_start_38
     sget-object v3, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->LAST:[J
 
     aput-wide v1, v3, p0
 
-    .line 27
+    .line 32
     const-string v1, "McLyricFlow"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -246,12 +246,12 @@
     :try_end_66
     .catchall {:try_start_38 .. :try_end_66} :catchall_68
 
-    .line 28
+    .line 33
     monitor-exit v0
 
     return-void
 
-    .line 21
+    .line 26
     :catchall_68
     move-exception p0
 
@@ -262,10 +262,45 @@
 
     throw p0
 
-    .line 22
+    .line 27
     :cond_6b
     :goto_6b
     monitor-exit v0
 
+    return-void
+.end method
+
+.method public static record(I)V
+    .registers 2
+
+    .line 21
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    return-void
+.end method
+
+.method public static record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+    .registers 3
+
+    .line 23
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    .line 24
+    :try_start_4
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->logcat(I)V
+    :try_end_7
+    .catchall {:try_start_4 .. :try_end_7} :catchall_8
+
+    goto :goto_9
+
+    :catchall_8
+    move-exception p0
+
+    .line 25
+    :goto_9
     return-void
 .end method

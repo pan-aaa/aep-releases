@@ -1,0 +1,20 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java
+@@ -20,6 +20,8 @@
+     private long epoch = -1, durationMs = 8000, anchorMs, elapsedMs;
+     private String currentText = "";
+     private boolean playing, big;
++    private OfflineMusicDiagnostics.Trace diagnosticTrace;
++    void setDiagnosticTrace(OfflineMusicDiagnostics.Trace trace) { diagnosticTrace=trace; }
+ 
+     public SmallLyricView(Context context) {
+         super(context);
+@@ -87,7 +89,7 @@
+                 canvas.drawText(clipped, (getWidth() - normal.measureText(clipped)) / 2f, y, normal);
+             }
+         }
+-        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW);
++        LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW, diagnosticTrace);
+     }
+ 
+     // OverlayViewGroup has no normal parent chain, so isShown() is false here.

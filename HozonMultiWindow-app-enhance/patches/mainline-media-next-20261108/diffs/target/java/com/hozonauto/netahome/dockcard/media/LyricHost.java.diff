@@ -1,0 +1,13 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java
+@@ -121,8 +121,9 @@
+             // The paired XML moves title/artist/art above the lyrics, so keep it visible.
+             if (view.getLeft() != left || view.getTop() != top || view.getRight() != right
+                     || view.getBottom() != top + height) view.layout(left, top, right, top + height);
++            view.setDiagnosticTrace(OfflineMusicDiagnostics.track(track));
+             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
+-            LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT);
++            LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT, OfflineMusicDiagnostics.track(track));
+             return true;
+         } catch (ReflectiveOperationException | RuntimeException error) {
+             restore(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;

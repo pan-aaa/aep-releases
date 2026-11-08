@@ -1,0 +1,72 @@
+{
+  "allFilesCheckExit": 2,
+  "onlyUnifiedDiffContextMarkers": [
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java.diff",
+      "line": 4,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java.diff",
+      "line": 19,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java.diff",
+      "line": 22,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java.diff",
+      "line": 42,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java.diff",
+      "line": 26,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java.diff",
+      "line": 47,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java.diff",
+      "line": 56,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java.diff",
+      "line": 63,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java.diff",
+      "line": 9,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java.diff",
+      "line": 19,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java.diff",
+      "line": 4,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java.diff",
+      "line": 11,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108/diffs/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java.diff",
+      "line": 6,
+      "reason": "Valid unified-diff empty context marker; preserve evidence bytes."
+    }
+  ],
+  "nonDiffEvidenceAndProductionCheckExit": 0,
+  "rawDiffEvidencePreserved": true
+}

@@ -7,7 +7,20 @@
     "com/hozonauto/multiwindow/ui/",
     "com/hozonauto/netahome/dockcard/media/"
   ],
-  "compileOnlyStubs": [],
+  "compileOnlyStubs": [
+    {
+      "path": "patches/mainline-media-next-20261108/compile-only/RoadTestLog.java",
+      "sha256": "7bf9150908ed28f54e508a9048704f13913b8ba95cf76bfb0e3eefc311799a12",
+      "hostPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "hostSha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170",
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "methods": [
+        "ssDiagnosticCounters()[J",
+        "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+      ],
+      "fields": []
+    }
+  ],
   "preservedHostClasses": [
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/-$$Lambda$DockCardMediaHolder$7d-o29wrcMoz1QdELeryre8DYCU.smali",
@@ -172,7 +185,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;",
-      "sha256": "b1b145f29fbd50af92830a357b48b801ce04b5123222f7fb9256dfb01950c869"
+      "sha256": "8a2742baf4c6c14d9bb705282a869a315828c149b3371cd739f83de95f485389"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager$1.smali",
@@ -297,7 +310,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;",
-      "sha256": "cc5dd79824d8d0bcb6d7c6445658a082760c2a127fd40a04371efa89df9e2558"
+      "sha256": "7798b47cbaa1aa186a8b75b3e69784f1783f8b606549dcd6158a1785f3905395"
     }
   ]
 }

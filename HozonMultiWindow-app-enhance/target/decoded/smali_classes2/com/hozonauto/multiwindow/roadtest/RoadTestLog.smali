@@ -22,6 +22,8 @@
 
 .field private static final MAX_FILES:I = 0x2
 
+.field private static sDiagnosticRotations:J
+
 .field private static sGateLast:Ljava/lang/String;
 
 .field private static sGateLoggedAtNs:J
@@ -76,12 +78,12 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sSrLastPath:Ljava/lang/String;
 
-    .line 38
+    .line 42
     const-string v0, "none"
 
     sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogLastFailure:Ljava/lang/String;
 
-    .line 41
+    .line 45
     new-instance v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     const/4 v1, 0x0
@@ -90,21 +92,21 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sPilotRaw:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
-    .line 42
+    .line 46
     new-instance v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     invoke-direct {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;-><init>(Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;)V
 
     sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sPilotNormalized:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
-    .line 43
+    .line 47
     new-instance v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     invoke-direct {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;-><init>(Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;)V
 
     sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sNnpRaw:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
-    .line 44
+    .line 48
     new-instance v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     invoke-direct {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;-><init>(Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;)V
@@ -126,20 +128,20 @@
 .method static boundedLine(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)[B
     .locals 7
 
-    .line 271
+    .line 275
     const-string v0, "unknown"
 
     if-nez p1, :cond_5
 
     move-object p1, v0
 
-    .line 272
+    .line 276
     :cond_5
     if-nez p2, :cond_8
 
     move-object p2, v0
 
-    .line 274
+    .line 278
     :cond_8
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
@@ -168,7 +170,7 @@
     :goto_1a
     const/4 v0, 0x1
 
-    .line 275
+    .line 279
     :goto_1b
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
@@ -182,7 +184,7 @@
 
     move-result-object p1
 
-    .line 276
+    .line 280
     invoke-virtual {p2}, Ljava/lang/String;->length()I
 
     move-result v3
@@ -195,7 +197,7 @@
 
     move-result-object p2
 
-    .line 277
+    .line 281
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -236,10 +238,10 @@
 
     move-result-object p0
 
-    .line 278
+    .line 282
     nop
 
-    .line 279
+    .line 283
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -264,7 +266,7 @@
 
     move-result-object p0
 
-    .line 280
+    .line 284
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -299,14 +301,14 @@
 
     move-result-object p0
 
-    .line 281
+    .line 285
     array-length p2, p0
 
     if-gt p2, p3, :cond_99
 
     return-object p0
 
-    .line 282
+    .line 286
     :cond_99
     sget-object p2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
@@ -318,12 +320,12 @@
 
     sub-int/2addr p3, p2
 
-    .line 283
+    .line 287
     invoke-static {v2, p3}, Ljava/lang/Math;->max(II)I
 
     move-result p2
 
-    .line 285
+    .line 289
     :goto_a5
     if-lez p2, :cond_b0
 
@@ -337,7 +339,7 @@
 
     goto :goto_a5
 
-    .line 286
+    .line 290
     :cond_b0
     sget-object p3, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
 
@@ -345,22 +347,22 @@
 
     move-result-object p1
 
-    .line 287
+    .line 291
     array-length p3, p1
 
     add-int/2addr p3, p2
 
     new-array p3, p3, [B
 
-    .line 288
+    .line 292
     invoke-static {p0, v2, p3, v2, p2}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 289
+    .line 293
     array-length p0, p1
 
     invoke-static {p1, v2, p3, p2, p0}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 290
+    .line 294
     return-object p3
 .end method
 
@@ -372,12 +374,12 @@
         }
     .end annotation
 
-    .line 227
+    .line 231
     invoke-virtual {p1}, Ljava/io/File;->getCanonicalFile()Ljava/io/File;
 
     move-result-object v0
 
-    .line 228
+    .line 232
     invoke-virtual {p0}, Ljava/io/File;->getCanonicalFile()Ljava/io/File;
 
     move-result-object v1
@@ -388,7 +390,7 @@
 
     if-eqz v1, :cond_23
 
-    .line 229
+    .line 233
     invoke-virtual {p1}, Ljava/io/File;->getAbsoluteFile()Ljava/io/File;
 
     move-result-object p1
@@ -399,7 +401,7 @@
 
     if-eqz p1, :cond_23
 
-    .line 230
+    .line 234
     invoke-virtual {v0}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object p1
@@ -410,10 +412,10 @@
 
     if-eqz p0, :cond_23
 
-    .line 232
+    .line 236
     return-void
 
-    .line 231
+    .line 235
     :cond_23
     new-instance p0, Ljava/io/IOException;
 
@@ -427,7 +429,7 @@
 .method private static compareVolumes(Ljava/io/File;Ljava/io/File;)I
     .locals 4
 
-    .line 242
+    .line 246
     invoke-virtual {p0}, Ljava/io/File;->lastModified()J
 
     move-result-wide v0
@@ -440,7 +442,7 @@
 
     move-result v0
 
-    .line 243
+    .line 247
     if-nez v0, :cond_1a
 
     invoke-virtual {p0}, Ljava/io/File;->getName()Ljava/lang/String;
@@ -467,27 +469,27 @@
         }
     .end annotation
 
-    .line 247
+    .line 251
     invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->checkPath(Ljava/io/File;Ljava/io/File;)V
 
-    .line 248
+    .line 252
     invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->owned(Ljava/io/File;Ljava/io/File;)Z
 
     move-result p0
 
     if-eqz p0, :cond_18
 
-    .line 249
+    .line 253
     invoke-virtual {p1}, Ljava/io/File;->delete()Z
 
     move-result p0
 
     if-eqz p0, :cond_10
 
-    .line 250
+    .line 254
     return-void
 
-    .line 249
+    .line 253
     :cond_10
     new-instance p0, Ljava/io/IOException;
 
@@ -497,7 +499,7 @@
 
     throw p0
 
-    .line 248
+    .line 252
     :cond_18
     new-instance p0, Ljava/io/IOException;
 
@@ -511,7 +513,7 @@
 .method private static logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
     .locals 6
 
-    .line 253
+    .line 257
     sget-wide v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFailures:J
 
     const-wide/16 v2, 0x1
@@ -520,7 +522,7 @@
 
     sput-wide v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFailures:J
 
-    .line 254
+    .line 258
     const-string v0, "lock_contention"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -535,17 +537,17 @@
 
     sput-wide v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogLockContentions:J
 
-    .line 255
+    .line 259
     :cond_14
     sput-object p0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogLastFailure:Ljava/lang/String;
 
-    .line 257
+    .line 261
     :try_start_16
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v0
 
-    .line 258
+    .line 262
     sget-boolean v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFallbackAttempted:Z
 
     if-eqz v2, :cond_2a
@@ -562,16 +564,16 @@
 
     return-void
 
-    .line 259
+    .line 263
     :cond_2a
     const/4 v2, 0x1
 
     sput-boolean v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFallbackAttempted:Z
 
-    .line 260
+    .line 264
     sput-wide v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFallbackAtNs:J
 
-    .line 261
+    .line 265
     new-instance v0, Ljava/text/SimpleDateFormat;
 
     const-string v1, "yyyy-MM-dd HH:mm:ss.SSS"
@@ -588,7 +590,7 @@
 
     move-result-object v0
 
-    .line 263
+    .line 267
     const-string v1, "RoadTestLog"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -639,7 +641,7 @@
 
     move-result-object p0
 
-    .line 265
+    .line 269
     if-nez p1, :cond_79
 
     const-string p1, "none"
@@ -664,19 +666,19 @@
 
     move-result-object p0
 
-    .line 263
+    .line 267
     invoke-static {v1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
     :try_end_8c
     .catchall {:try_start_16 .. :try_end_8c} :catchall_8d
 
-    .line 267
+    .line 271
     goto :goto_8e
 
-    .line 266
+    .line 270
     :catchall_8d
     move-exception p0
 
-    .line 268
+    .line 272
     :goto_8e
     return-void
 .end method
@@ -689,7 +691,7 @@
         }
     .end annotation
 
-    .line 235
+    .line 239
     invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
 
     move-result-object v0
@@ -702,16 +704,16 @@
 
     if-nez v0, :cond_e
 
-    .line 236
+    .line 240
     const/4 p0, 0x0
 
     return p0
 
-    .line 237
+    .line 241
     :cond_e
     invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->checkPath(Ljava/io/File;Ljava/io/File;)V
 
-    .line 238
+    .line 242
     invoke-virtual {p1}, Ljava/io/File;->isFile()Z
 
     move-result p0
@@ -726,7 +728,7 @@
 
     monitor-enter v0
 
-    .line 99
+    .line 103
     const/4 v1, 0x1
 
     :try_start_4
@@ -740,7 +742,7 @@
 
     return-object v1
 
-    .line 99
+    .line 103
     :catchall_a
     move-exception v1
 
@@ -759,7 +761,7 @@
 
     monitor-enter v0
 
-    .line 103
+    .line 107
     :try_start_3
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -793,7 +795,7 @@
 
     const-string v3, "pilot_raw"
 
-    .line 107
+    .line 111
     invoke-virtual {v2, v3, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->snapshot(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object v2
@@ -806,7 +808,7 @@
 
     const-string v3, "pilot_normalized"
 
-    .line 108
+    .line 112
     invoke-virtual {v2, v3, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->snapshot(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object v2
@@ -819,7 +821,7 @@
 
     const-string v3, "nnp_raw"
 
-    .line 109
+    .line 113
     invoke-virtual {v2, v3, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->snapshot(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object v2
@@ -832,7 +834,7 @@
 
     const-string v3, "nnp_normalized"
 
-    .line 110
+    .line 114
     invoke-virtual {v2, v3, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->snapshot(Ljava/lang/String;Z)Ljava/lang/String;
 
     move-result-object p0
@@ -919,12 +921,12 @@
     :try_end_9c
     .catchall {:try_start_3 .. :try_end_9c} :catchall_9e
 
-    .line 103
+    .line 107
     monitor-exit v0
 
     return-object p0
 
-    .line 102
+    .line 106
     :catchall_9e
     move-exception p0
 
@@ -936,6 +938,58 @@
     throw p0
 .end method
 
+.method public static declared-synchronized ssDiagnosticCounters()[J
+    .locals 5
+
+    const-class v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;
+
+    monitor-enter v0
+
+    .line 38
+    const/4 v1, 0x3
+
+    :try_start_4
+    new-array v1, v1, [J
+
+    sget-wide v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFailures:J
+
+    const/4 v4, 0x0
+
+    aput-wide v2, v1, v4
+
+    sget-wide v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogLockContentions:J
+
+    const/4 v4, 0x1
+
+    aput-wide v2, v1, v4
+
+    sget-wide v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sDiagnosticRotations:J
+
+    const/4 v4, 0x2
+
+    aput-wide v2, v1, v4
+    :try_end_15
+    .catchall {:try_start_4 .. :try_end_15} :catchall_19
+
+    monitor-exit v0
+
+    return-object v1
+
+    .line 38
+    :goto_17
+    :try_start_17
+    monitor-exit v0
+    :try_end_18
+    .catchall {:try_start_17 .. :try_end_18} :catchall_19
+
+    throw v1
+
+    :catchall_19
+    move-exception v1
+
+    goto :goto_17
+.end method
+
 .method public static declared-synchronized ssLog(Ljava/lang/String;Ljava/lang/String;)V
     .locals 23
 
@@ -943,13 +997,13 @@
 
     monitor-enter v1
 
-    .line 117
+    .line 121
     :try_start_3
     const-string v2, "directory_create"
     :try_end_5
-    .catchall {:try_start_3 .. :try_end_5} :catchall_2c2
+    .catchall {:try_start_3 .. :try_end_5} :catchall_2c9
 
-    .line 121
+    .line 125
     :try_start_5
     new-instance v0, Ljava/io/File;
 
@@ -961,7 +1015,7 @@
 
     move-result-object v0
 
-    .line 122
+    .line 126
     invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 
     move-result v3
@@ -976,29 +1030,29 @@
 
     if-nez v3, :cond_22
 
-    .line 123
+    .line 127
     invoke-static {v2, v4}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
     :try_end_20
-    .catchall {:try_start_5 .. :try_end_20} :catchall_2b4
+    .catchall {:try_start_5 .. :try_end_20} :catchall_2bb
 
-    .line 124
+    .line 128
     monitor-exit v1
 
     return-void
 
-    .line 126
+    .line 130
     :cond_22
     :try_start_22
     const-string v2, "lock_path_check"
 
-    .line 127
+    .line 131
     new-instance v3, Ljava/io/File;
 
     const-string v5, ".mutwindown.lock"
 
     invoke-direct {v3, v0, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 128
+    .line 132
     invoke-virtual {v0}, Ljava/io/File;->getCanonicalFile()Ljava/io/File;
 
     move-result-object v5
@@ -1007,9 +1061,9 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2ac
+    if-eqz v5, :cond_2b3
 
-    .line 129
+    .line 133
     invoke-virtual {v3}, Ljava/io/File;->getCanonicalFile()Ljava/io/File;
 
     move-result-object v5
@@ -1022,9 +1076,9 @@
 
     move-result v5
 
-    if-eqz v5, :cond_2ac
+    if-eqz v5, :cond_2b3
 
-    .line 130
+    .line 134
     invoke-virtual {v3}, Ljava/io/File;->getCanonicalFile()Ljava/io/File;
 
     move-result-object v5
@@ -1039,26 +1093,26 @@
 
     if-nez v5, :cond_53
 
-    goto/16 :goto_2ac
+    goto/16 :goto_2b3
 
-    .line 134
+    .line 138
     :cond_53
     const-string v2, "lock_open"
 
-    .line 135
+    .line 139
     new-instance v5, Ljava/io/RandomAccessFile;
 
     const-string v6, "rw"
 
     invoke-direct {v5, v3, v6}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
     :try_end_5c
-    .catchall {:try_start_22 .. :try_end_5c} :catchall_2b4
+    .catchall {:try_start_22 .. :try_end_5c} :catchall_2bb
 
-    .line 136
+    .line 140
     :try_start_5c
     const-string v2, "lock_acquire"
 
-    .line 137
+    .line 141
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->getChannel()Ljava/nio/channels/FileChannel;
 
     move-result-object v6
@@ -1067,51 +1121,51 @@
 
     move-result-object v6
     :try_end_66
-    .catchall {:try_start_5c .. :try_end_66} :catchall_29d
+    .catchall {:try_start_5c .. :try_end_66} :catchall_2a4
 
-    .line 138
+    .line 142
     if-nez v6, :cond_77
 
-    .line 139
+    .line 143
     :try_start_68
     const-string v0, "lock_contention"
 
     invoke-static {v0, v4}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
     :try_end_6d
-    .catchall {:try_start_68 .. :try_end_6d} :catchall_28d
+    .catchall {:try_start_68 .. :try_end_6d} :catchall_294
 
-    .line 216
+    .line 220
     if-eqz v6, :cond_72
 
     :try_start_6f
     invoke-virtual {v6}, Ljava/nio/channels/FileLock;->close()V
     :try_end_72
-    .catchall {:try_start_6f .. :try_end_72} :catchall_29d
+    .catchall {:try_start_6f .. :try_end_72} :catchall_2a4
 
-    .line 218
+    .line 222
     :cond_72
     :try_start_72
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
     :try_end_75
-    .catchall {:try_start_72 .. :try_end_75} :catchall_2b4
+    .catchall {:try_start_72 .. :try_end_75} :catchall_2bb
 
-    .line 140
+    .line 144
     monitor-exit v1
 
     return-void
 
-    .line 142
+    .line 146
     :cond_77
     :try_start_77
     const-string v2, "log_path_check"
 
-    .line 143
+    .line 147
     invoke-static {v0, v3}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->checkPath(Ljava/io/File;Ljava/io/File;)V
 
-    .line 144
+    .line 148
     const-string v2, "log_prepare"
 
-    .line 145
+    .line 149
     const-string v3, "# Mutwindown rolling log v1 | rotation=2 files | max_bytes=10000000 | line=timestamp | tag | params | output\n"
 
     sget-object v7, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
@@ -1120,7 +1174,7 @@
 
     move-result-object v3
 
-    .line 146
+    .line 150
     new-instance v7, Ljava/text/SimpleDateFormat;
 
     const-string v8, "yyyy-MM-dd HH:mm:ss.SSS"
@@ -1137,7 +1191,7 @@
 
     move-result-object v7
 
-    .line 147
+    .line 151
     array-length v8, v3
 
     int-to-long v8, v8
@@ -1154,7 +1208,7 @@
 
     long-to-int v8, v8
 
-    .line 148
+    .line 152
     sget-wide v12, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFailures:J
 
     sget-wide v14, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogReportedFailures:J
@@ -1163,7 +1217,7 @@
 
     if-eqz v9, :cond_e3
 
-    .line 151
+    .line 155
     new-instance v9, Ljava/lang/StringBuilder;
 
     invoke-direct {v9}, Ljava/lang/StringBuilder;-><init>()V
@@ -1226,7 +1280,7 @@
 
     move-result-object v9
 
-    .line 152
+    .line 156
     array-length v12, v9
 
     sub-int/2addr v8, v12
@@ -1239,7 +1293,7 @@
 
     move-result-object v7
 
-    .line 153
+    .line 157
     array-length v8, v9
 
     const/4 v12, 0x0
@@ -1248,7 +1302,7 @@
 
     if-eqz v8, :cond_110
 
-    .line 155
+    .line 159
     array-length v8, v7
 
     array-length v14, v9
@@ -1257,14 +1311,14 @@
 
     new-array v14, v8, [B
 
-    .line 156
+    .line 160
     array-length v15, v7
 
     sub-int/2addr v15, v13
 
     invoke-static {v7, v12, v14, v12, v15}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 157
+    .line 161
     array-length v7, v7
 
     sub-int/2addr v7, v13
@@ -1273,32 +1327,32 @@
 
     invoke-static {v9, v12, v14, v7, v15}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
 
-    .line 158
+    .line 162
     sub-int/2addr v8, v13
 
     const/16 v7, 0xa
 
     aput-byte v7, v14, v8
 
-    .line 159
+    .line 163
     move-object v7, v14
 
-    .line 161
+    .line 165
     :cond_110
     const-string v2, "log_rotate"
 
-    .line 162
+    .line 166
     invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
 
     move-result-object v8
 
-    .line 163
-    if-eqz v8, :cond_285
+    .line 167
+    if-eqz v8, :cond_28c
 
-    .line 164
+    .line 168
     nop
 
-    .line 165
+    .line 169
     array-length v9, v8
 
     move v14, v12
@@ -1312,7 +1366,7 @@
 
     aget-object v10, v8, v14
 
-    .line 166
+    .line 170
     invoke-static {v0, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->owned(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v11
@@ -1321,7 +1375,7 @@
 
     goto :goto_13a
 
-    .line 167
+    .line 171
     :cond_129
     invoke-virtual {v10}, Ljava/io/File;->length()J
 
@@ -1331,12 +1385,12 @@
 
     if-lez v11, :cond_135
 
-    .line 168
+    .line 172
     invoke-static {v0, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->deleteManaged(Ljava/io/File;Ljava/io/File;)V
 
     goto :goto_13a
 
-    .line 170
+    .line 174
     :cond_135
     add-int/lit8 v11, v15, 0x1
 
@@ -1344,7 +1398,7 @@
 
     move v15, v11
 
-    .line 165
+    .line 169
     :goto_13a
     add-int/lit8 v14, v14, 0x1
 
@@ -1352,7 +1406,7 @@
 
     goto :goto_11c
 
-    .line 174
+    .line 178
     :cond_13f
     move-wide/from16 v16, v10
 
@@ -1361,10 +1415,10 @@
     :goto_142
     if-ge v9, v15, :cond_167
 
-    .line 175
+    .line 179
     nop
 
-    .line 176
+    .line 180
     add-int/lit8 v10, v9, 0x1
 
     move v14, v9
@@ -1374,7 +1428,7 @@
     :goto_149
     if-ge v11, v15, :cond_15b
 
-    .line 177
+    .line 181
     aget-object v12, v8, v11
 
     aget-object v4, v8, v14
@@ -1387,7 +1441,7 @@
 
     move v14, v11
 
-    .line 176
+    .line 180
     :cond_156
     add-int/lit8 v11, v11, 0x1
 
@@ -1397,19 +1451,19 @@
 
     goto :goto_149
 
-    .line 179
+    .line 183
     :cond_15b
     aget-object v4, v8, v9
 
-    .line 180
+    .line 184
     aget-object v11, v8, v14
 
     aput-object v11, v8, v9
 
-    .line 181
+    .line 185
     aput-object v4, v8, v14
 
-    .line 174
+    .line 178
     move v9, v10
 
     const/4 v4, 0x0
@@ -1418,11 +1472,11 @@
 
     goto :goto_142
 
-    .line 183
+    .line 187
     :cond_167
     const/4 v4, 0x0
 
-    .line 184
+    .line 188
     :goto_168
     sub-int v9, v15, v4
 
@@ -1440,24 +1494,24 @@
 
     goto :goto_168
 
-    .line 185
+    .line 189
     :cond_176
     nop
 
-    .line 186
+    .line 190
     add-int/lit8 v9, v15, -0x1
 
     :goto_179
     if-lt v9, v4, :cond_19e
 
-    .line 187
+    .line 191
     aget-object v14, v8, v9
 
     invoke-virtual {v14}, Ljava/io/File;->length()J
 
     move-result-wide v19
 
-    .line 188
+    .line 192
     array-length v14, v7
 
     const-wide/16 v21, 0x0
@@ -1486,15 +1540,15 @@
 
     if-gtz v11, :cond_19a
 
-    .line 189
+    .line 193
     aget-object v9, v8, v9
 
-    .line 190
+    .line 194
     move-object/from16 v18, v9
 
     goto :goto_1a2
 
-    .line 186
+    .line 190
     :cond_19a
     add-int/lit8 v9, v9, -0x1
 
@@ -1507,11 +1561,11 @@
 
     const/16 v18, 0x0
 
-    .line 193
+    .line 197
     :goto_1a2
-    if-nez v18, :cond_238
+    if-nez v18, :cond_23f
 
-    .line 195
+    .line 199
     :goto_1a4
     sub-int v9, v15, v4
 
@@ -1527,11 +1581,11 @@
 
     goto :goto_1a4
 
-    .line 196
+    .line 200
     :cond_1b1
     const/4 v4, 0x0
 
-    .line 198
+    .line 202
     :goto_1b2
     new-instance v8, Ljava/text/SimpleDateFormat;
 
@@ -1549,7 +1603,7 @@
 
     move-result-object v8
 
-    .line 199
+    .line 203
     if-nez v4, :cond_1c9
 
     const-string v9, ""
@@ -1591,7 +1645,7 @@
 
     move-result-object v9
 
-    .line 200
+    .line 204
     :goto_1ec
     new-instance v10, Ljava/io/File;
 
@@ -1625,31 +1679,39 @@
 
     invoke-direct {v10, v0, v8}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 201
+    .line 205
     invoke-static {v0, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->checkPath(Ljava/io/File;Ljava/io/File;)V
 
-    .line 202
+    .line 206
     invoke-virtual {v10}, Ljava/io/File;->createNewFile()Z
 
     move-result v8
 
-    if-eqz v8, :cond_218
+    if-eqz v8, :cond_21f
 
-    goto :goto_23a
+    sget-wide v8, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sDiagnosticRotations:J
 
-    .line 203
-    :cond_218
+    const-wide/16 v11, 0x1
+
+    add-long/2addr v8, v11
+
+    sput-wide v8, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sDiagnosticRotations:J
+
+    goto :goto_241
+
+    .line 207
+    :cond_21f
     add-int/lit8 v4, v4, 0x1
 
     const/16 v8, 0x20
 
-    if-ge v4, v8, :cond_21f
+    if-ge v4, v8, :cond_226
 
-    .line 205
+    .line 209
     goto :goto_1b2
 
-    .line 204
-    :cond_21f
+    .line 208
+    :cond_226
     new-instance v0, Ljava/io/IOException;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -1674,121 +1736,121 @@
 
     throw v0
 
-    .line 193
-    :cond_238
+    .line 197
+    :cond_23f
     move-object/from16 v10, v18
 
-    .line 207
-    :goto_23a
+    .line 211
+    :goto_241
     const-string v2, "log_write"
 
-    .line 208
+    .line 212
     invoke-static {v0, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->checkPath(Ljava/io/File;Ljava/io/File;)V
 
-    .line 209
+    .line 213
     invoke-static {v0, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->owned(Ljava/io/File;Ljava/io/File;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_27d
+    if-eqz v0, :cond_284
 
-    .line 210
+    .line 214
     invoke-virtual {v10}, Ljava/io/File;->length()J
 
     move-result-wide v8
 
     cmp-long v0, v8, v21
 
-    if-nez v0, :cond_24f
+    if-nez v0, :cond_256
 
     const/4 v12, 0x1
 
-    goto :goto_250
+    goto :goto_257
 
-    :cond_24f
+    :cond_256
     const/4 v12, 0x0
 
-    .line 211
-    :goto_250
+    .line 215
+    :goto_257
     new-instance v4, Ljava/io/FileOutputStream;
 
     const/4 v0, 0x1
 
     invoke-direct {v4, v10, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
-    :try_end_256
-    .catchall {:try_start_77 .. :try_end_256} :catchall_28d
-
-    .line 212
-    if-eqz v12, :cond_25b
-
-    :try_start_258
-    invoke-virtual {v4, v3}, Ljava/io/FileOutputStream;->write([B)V
-
-    .line 213
-    :cond_25b
-    invoke-virtual {v4, v7}, Ljava/io/FileOutputStream;->write([B)V
-    :try_end_25e
-    .catchall {:try_start_258 .. :try_end_25e} :catchall_272
-
-    .line 214
-    :try_start_25e
-    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
-
-    .line 215
-    const-string v2, "lock_release"
-    :try_end_263
-    .catchall {:try_start_25e .. :try_end_263} :catchall_28d
+    :try_end_25d
+    .catchall {:try_start_77 .. :try_end_25d} :catchall_294
 
     .line 216
-    if-eqz v6, :cond_268
+    if-eqz v12, :cond_262
 
-    :try_start_265
-    invoke-virtual {v6}, Ljava/nio/channels/FileLock;->close()V
+    :try_start_25f
+    invoke-virtual {v4, v3}, Ljava/io/FileOutputStream;->write([B)V
 
     .line 217
-    :cond_268
-    const-string v2, "lock_close"
-    :try_end_26a
-    .catchall {:try_start_265 .. :try_end_26a} :catchall_29d
+    :cond_262
+    invoke-virtual {v4, v7}, Ljava/io/FileOutputStream;->write([B)V
+    :try_end_265
+    .catchall {:try_start_25f .. :try_end_265} :catchall_279
 
     .line 218
-    :try_start_26a
-    invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
+    :try_start_265
+    invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
 
     .line 219
+    const-string v2, "lock_release"
+    :try_end_26a
+    .catchall {:try_start_265 .. :try_end_26a} :catchall_294
+
+    .line 220
+    if-eqz v6, :cond_26f
+
+    :try_start_26c
+    invoke-virtual {v6}, Ljava/nio/channels/FileLock;->close()V
+
+    .line 221
+    :cond_26f
+    const-string v2, "lock_close"
+    :try_end_271
+    .catchall {:try_start_26c .. :try_end_271} :catchall_2a4
+
+    .line 222
+    :try_start_271
+    invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
+
+    .line 223
     sget-wide v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogFailures:J
 
     sput-wide v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sLogReportedFailures:J
-    :try_end_271
-    .catchall {:try_start_26a .. :try_end_271} :catchall_2b4
+    :try_end_278
+    .catchall {:try_start_271 .. :try_end_278} :catchall_2bb
 
-    .line 223
-    goto :goto_2c0
+    .line 227
+    goto :goto_2c7
 
-    .line 211
-    :catchall_272
+    .line 215
+    :catchall_279
     move-exception v0
 
     move-object v3, v0
 
-    :try_start_274
+    :try_start_27b
     invoke-virtual {v4}, Ljava/io/FileOutputStream;->close()V
-    :try_end_277
-    .catchall {:try_start_274 .. :try_end_277} :catchall_278
+    :try_end_27e
+    .catchall {:try_start_27b .. :try_end_27e} :catchall_27f
 
-    goto :goto_27c
+    goto :goto_283
 
-    :catchall_278
+    :catchall_27f
     move-exception v0
 
-    :try_start_279
+    :try_start_280
     invoke-virtual {v3, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_27c
+    :goto_283
     throw v3
 
-    .line 209
-    :cond_27d
+    .line 213
+    :cond_284
     new-instance v0, Ljava/io/IOException;
 
     const-string v3, "unmanaged_append_rejected"
@@ -1797,8 +1859,8 @@
 
     throw v0
 
-    .line 163
-    :cond_285
+    .line 167
+    :cond_28c
     new-instance v0, Ljava/io/IOException;
 
     const-string v3, "list_failed"
@@ -1806,134 +1868,134 @@
     invoke-direct {v0, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
 
     throw v0
-    :try_end_28d
-    .catchall {:try_start_279 .. :try_end_28d} :catchall_28d
+    :try_end_294
+    .catchall {:try_start_280 .. :try_end_294} :catchall_294
 
-    .line 137
-    :catchall_28d
+    .line 141
+    :catchall_294
     move-exception v0
 
     move-object v3, v2
 
     move-object v2, v0
 
-    if-eqz v6, :cond_29a
+    if-eqz v6, :cond_2a1
 
-    :try_start_292
+    :try_start_299
     invoke-virtual {v6}, Ljava/nio/channels/FileLock;->close()V
-    :try_end_295
-    .catchall {:try_start_292 .. :try_end_295} :catchall_296
+    :try_end_29c
+    .catchall {:try_start_299 .. :try_end_29c} :catchall_29d
 
-    goto :goto_29a
-
-    :catchall_296
-    move-exception v0
-
-    :try_start_297
-    invoke-virtual {v2, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
-
-    :cond_29a
-    :goto_29a
-    throw v2
-    :try_end_29b
-    .catchall {:try_start_297 .. :try_end_29b} :catchall_29b
-
-    .line 135
-    :catchall_29b
-    move-exception v0
-
-    goto :goto_29f
+    goto :goto_2a1
 
     :catchall_29d
     move-exception v0
 
-    move-object v3, v2
+    :try_start_29e
+    invoke-virtual {v2, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_29f
-    move-object v2, v0
+    :cond_2a1
+    :goto_2a1
+    throw v2
+    :try_end_2a2
+    .catchall {:try_start_29e .. :try_end_2a2} :catchall_2a2
 
-    :try_start_2a0
-    invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_2a3
-    .catchall {:try_start_2a0 .. :try_end_2a3} :catchall_2a4
+    .line 139
+    :catchall_2a2
+    move-exception v0
 
-    goto :goto_2a8
+    goto :goto_2a6
 
     :catchall_2a4
     move-exception v0
 
-    :try_start_2a5
+    move-object v3, v2
+
+    :goto_2a6
+    move-object v2, v0
+
+    :try_start_2a7
+    invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
+    :try_end_2aa
+    .catchall {:try_start_2a7 .. :try_end_2aa} :catchall_2ab
+
+    goto :goto_2af
+
+    :catchall_2ab
+    move-exception v0
+
+    :try_start_2ac
     invoke-virtual {v2, v0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
 
-    :goto_2a8
+    :goto_2af
     throw v2
-    :try_end_2a9
-    .catchall {:try_start_2a5 .. :try_end_2a9} :catchall_2a9
+    :try_end_2b0
+    .catchall {:try_start_2ac .. :try_end_2b0} :catchall_2b0
 
-    .line 220
-    :catchall_2a9
+    .line 224
+    :catchall_2b0
     move-exception v0
 
     move-object v2, v3
 
-    goto :goto_2b5
+    goto :goto_2bc
 
-    .line 131
-    :cond_2ac
-    :goto_2ac
-    :try_start_2ac
+    .line 135
+    :cond_2b3
+    :goto_2b3
+    :try_start_2b3
     const-string v0, "lock_path_redirect"
 
     const/4 v3, 0x0
 
     invoke-static {v0, v3}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_2b2
-    .catchall {:try_start_2ac .. :try_end_2b2} :catchall_2b4
+    :try_end_2b9
+    .catchall {:try_start_2b3 .. :try_end_2b9} :catchall_2bb
 
-    .line 132
+    .line 136
     monitor-exit v1
 
     return-void
-
-    .line 220
-    :catchall_2b4
-    move-exception v0
-
-    .line 221
-    :goto_2b5
-    :try_start_2b5
-    instance-of v3, v0, Ljava/nio/channels/OverlappingFileLockException;
-
-    if-eqz v3, :cond_2bc
-
-    .line 222
-    const-string v2, "lock_contention"
-
-    goto :goto_2bd
-
-    :cond_2bc
-    nop
-
-    .line 221
-    :goto_2bd
-    invoke-static {v2, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_2c0
-    .catchall {:try_start_2b5 .. :try_end_2c0} :catchall_2c2
 
     .line 224
-    :goto_2c0
+    :catchall_2bb
+    move-exception v0
+
+    .line 225
+    :goto_2bc
+    :try_start_2bc
+    instance-of v3, v0, Ljava/nio/channels/OverlappingFileLockException;
+
+    if-eqz v3, :cond_2c3
+
+    .line 226
+    const-string v2, "lock_contention"
+
+    goto :goto_2c4
+
+    :cond_2c3
+    nop
+
+    .line 225
+    :goto_2c4
+    invoke-static {v2, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->logFailure(Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_2c7
+    .catchall {:try_start_2bc .. :try_end_2c7} :catchall_2c9
+
+    .line 228
+    :goto_2c7
     monitor-exit v1
 
     return-void
 
-    .line 116
-    :catchall_2c2
+    .line 120
+    :catchall_2c9
     move-exception v0
 
-    :try_start_2c3
+    :try_start_2ca
     monitor-exit v1
-    :try_end_2c4
-    .catchall {:try_start_2c3 .. :try_end_2c4} :catchall_2c2
+    :try_end_2cb
+    .catchall {:try_start_2ca .. :try_end_2cb} :catchall_2c9
 
     throw v0
 .end method
@@ -1941,7 +2003,7 @@
 .method public static ssLogBroadcast(Ljava/lang/String;)V
     .locals 2
 
-    .line 302
+    .line 306
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1967,7 +2029,7 @@
 
     move-result-object p0
 
-    .line 303
+    .line 307
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object v0
@@ -1980,19 +2042,19 @@
 
     move-result-object p0
 
-    .line 302
+    .line 306
     const-string v0, "bc"
 
     invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 304
+    .line 308
     return-void
 .end method
 
 .method public static ssLogBroadcastResult(Ljava/lang/String;)V
     .locals 3
 
-    .line 307
+    .line 311
     const-string v0, "swap"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2017,7 +2079,7 @@
 
     if-nez v0, :cond_43
 
-    .line 308
+    .line 312
     const-string v0, "lcc_off"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2042,7 +2104,7 @@
 
     if-nez v0, :cond_43
 
-    .line 309
+    .line 313
     const-string v0, "srlog_on"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2070,7 +2132,7 @@
     :goto_43
     const/4 v0, 0x1
 
-    .line 310
+    .line 314
     :goto_44
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -2102,7 +2164,7 @@
 
     move-result-object v1
 
-    .line 312
+    .line 316
     if-nez p0, :cond_64
 
     const-string p0, "ignored_missing_command"
@@ -2130,7 +2192,7 @@
 
     move-result-object p0
 
-    .line 313
+    .line 317
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object v0
@@ -2143,12 +2205,12 @@
 
     move-result-object p0
 
-    .line 310
+    .line 314
     const-string v0, "bc"
 
     invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 314
+    .line 318
     return-void
 .end method
 
@@ -2159,15 +2221,15 @@
 
     monitor-enter v0
 
-    .line 332
+    .line 336
     if-nez p0, :cond_7
 
-    .line 333
+    .line 337
     monitor-exit v0
 
     return-void
 
-    .line 336
+    .line 340
     :cond_7
     :try_start_7
     new-instance v1, Ljava/lang/StringBuilder;
@@ -2192,7 +2254,7 @@
 
     move-result-object v1
 
-    .line 337
+    .line 341
     sget-object v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sGateLast:Ljava/lang/String;
 
     invoke-virtual {v1, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -2203,13 +2265,13 @@
 
     const/4 v2, 0x1
 
-    .line 338
+    .line 342
     :cond_26
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v3
 
-    .line 339
+    .line 343
     if-nez v2, :cond_39
 
     sget-wide v5, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sGateLoggedAtNs:J
@@ -2228,48 +2290,48 @@
 
     return-void
 
-    .line 340
+    .line 344
     :cond_39
     :try_start_39
     sput-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sGateLast:Ljava/lang/String;
 
-    .line 341
+    .line 345
     sput-wide v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sGateLoggedAtNs:J
 
-    .line 342
+    .line 346
     sget v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpState:I
 
-    .line 343
+    .line 347
     sget v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sPilotState:I
 
-    .line 344
+    .line 348
     sget-boolean v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
 
-    .line 345
+    .line 349
     sget-boolean v4, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
 
-    .line 347
+    .line 351
     const/4 v5, 0x2
 
     if-ne v1, v5, :cond_4b
 
-    .line 348
+    .line 352
     const-string v5, "r1"
 
     goto :goto_65
 
-    .line 349
+    .line 353
     :cond_4b
     if-ne v2, v5, :cond_52
 
     if-eqz v3, :cond_52
 
-    .line 350
+    .line 354
     const-string v5, "r2"
 
     goto :goto_65
 
-    .line 351
+    .line 355
     :cond_52
     const/4 v5, 0x3
 
@@ -2277,12 +2339,12 @@
 
     if-eqz v4, :cond_5a
 
-    .line 352
+    .line 356
     const-string v5, "r3"
 
     goto :goto_65
 
-    .line 353
+    .line 357
     :cond_5a
     if-ne v2, v5, :cond_63
 
@@ -2290,16 +2352,16 @@
 
     if-eqz v4, :cond_63
 
-    .line 354
+    .line 358
     const-string v5, "r4"
 
     goto :goto_65
 
-    .line 356
+    .line 360
     :cond_63
     const-string v5, "none"
 
-    .line 358
+    .line 362
     :goto_65
     const-string v6, "gate"
 
@@ -2373,7 +2435,7 @@
 
     move-result-object p0
 
-    .line 359
+    .line 363
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object v1
@@ -2386,19 +2448,19 @@
 
     move-result-object p0
 
-    .line 358
+    .line 362
     invoke-static {v6, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_bd
     .catchall {:try_start_39 .. :try_end_bd} :catchall_be
 
-    .line 361
+    .line 365
     goto :goto_bf
 
-    .line 360
+    .line 364
     :catchall_be
     move-exception p0
 
-    .line 362
+    .line 366
     :goto_bf
     monitor-exit v0
 
@@ -2408,7 +2470,7 @@
 .method public static ssLogIcons(Z)V
     .locals 2
 
-    .line 326
+    .line 330
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2441,7 +2503,7 @@
 
     move-result-object p0
 
-    .line 327
+    .line 331
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object v0
@@ -2454,19 +2516,19 @@
 
     move-result-object p0
 
-    .line 326
+    .line 330
     const-string v0, "icons"
 
     invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 328
+    .line 332
     return-void
 .end method
 
 .method public static ssLogNaming(I)V
     .locals 2
 
-    .line 321
+    .line 325
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2501,7 +2563,7 @@
 
     move-result-object p0
 
-    .line 322
+    .line 326
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object v0
@@ -2514,25 +2576,25 @@
 
     move-result-object p0
 
-    .line 321
+    .line 325
     const-string v0, "naming"
 
     invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 323
+    .line 327
     return-void
 .end method
 
 .method public static ssLogSR(Ljava/lang/String;J)V
     .locals 4
 
-    .line 366
+    .line 370
     if-nez p0, :cond_3
 
-    .line 367
+    .line 371
     return-void
 
-    .line 370
+    .line 374
     :cond_3
     :try_start_3
     sget-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sSrLastPath:Ljava/lang/String;
@@ -2549,11 +2611,11 @@
 
     if-nez v0, :cond_30
 
-    .line 371
+    .line 375
     :try_start_f
     sput-object p0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sSrLastPath:Ljava/lang/String;
 
-    .line 372
+    .line 376
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2582,10 +2644,10 @@
 
     invoke-static {v2, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 373
+    .line 377
     return-void
 
-    .line 375
+    .line 379
     :cond_30
     invoke-static {v2}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
 
@@ -2593,7 +2655,7 @@
 
     if-eqz v0, :cond_60
 
-    .line 376
+    .line 380
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2636,15 +2698,15 @@
     :try_end_60
     .catchall {:try_start_f .. :try_end_60} :catchall_61
 
-    .line 380
+    .line 384
     :cond_60
     goto :goto_62
 
-    .line 379
+    .line 383
     :catchall_61
     move-exception p0
 
-    .line 381
+    .line 385
     :goto_62
     return-void
 .end method
@@ -2652,7 +2714,7 @@
 .method public static ssLogSwap(Z)V
     .locals 2
 
-    .line 317
+    .line 321
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2689,14 +2751,14 @@
 
     invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 318
+    .line 322
     return-void
 .end method
 
 .method public static ssLogSwitch(Ljava/lang/String;Z)V
     .locals 2
 
-    .line 294
+    .line 298
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2743,14 +2805,14 @@
 
     invoke-static {p1, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 295
+    .line 299
     return-void
 .end method
 
 .method public static ssLogSwitchInt(Ljava/lang/String;I)V
     .locals 2
 
-    .line 298
+    .line 302
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -2797,7 +2859,7 @@
 
     invoke-static {p1, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 299
+    .line 303
     return-void
 .end method
 
@@ -2808,7 +2870,7 @@
 
     monitor-enter v0
 
-    .line 72
+    .line 76
     :try_start_3
     const-string v1, "DrivingStatusHelper.updatePilotState.raw"
 
@@ -2818,14 +2880,14 @@
 
     if-eqz v1, :cond_10
 
-    .line 73
+    .line 77
     sget-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sPilotRaw:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     const-string v2, "pilot_raw"
 
     goto :goto_36
 
-    .line 74
+    .line 78
     :cond_10
     const-string v1, "DrivingStatusHelper.updatePilotState.normalized"
 
@@ -2835,14 +2897,14 @@
 
     if-eqz v1, :cond_1d
 
-    .line 75
+    .line 79
     sget-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sPilotNormalized:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     const-string v2, "pilot_normalized"
 
     goto :goto_36
 
-    .line 76
+    .line 80
     :cond_1d
     const-string v1, "DrivingStatusHelper.updateNnpState.raw"
 
@@ -2852,14 +2914,14 @@
 
     if-eqz v1, :cond_2a
 
-    .line 77
+    .line 81
     sget-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sNnpRaw:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     const-string v2, "nnp_raw"
 
     goto :goto_36
 
-    .line 78
+    .line 82
     :cond_2a
     const-string v1, "DrivingStatusHelper.updateNnpState.normalized"
 
@@ -2869,18 +2931,18 @@
 
     if-eqz v1, :cond_b8
 
-    .line 79
+    .line 83
     sget-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sNnpNormalized:Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;
 
     const-string v2, "nnp_normalized"
 
-    .line 83
+    .line 87
     :goto_36
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v3
 
-    .line 84
+    .line 88
     iget-object v5, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->value:Ljava/lang/Integer;
 
     if-eqz v5, :cond_51
@@ -2895,7 +2957,7 @@
 
     iget-object v5, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->source:Ljava/lang/String;
 
-    .line 85
+    .line 89
     invoke-virtual {p0, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
@@ -2913,7 +2975,7 @@
     :goto_51
     const/4 v5, 0x1
 
-    .line 86
+    .line 90
     :goto_52
     invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -2921,17 +2983,17 @@
 
     iput-object v6, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->value:Ljava/lang/Integer;
 
-    .line 87
+    .line 91
     iput-object p0, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->source:Ljava/lang/String;
 
-    .line 88
+    .line 92
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v6
 
     iput-wide v6, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->observedAtMs:J
 
-    .line 89
+    .line 93
     if-nez v5, :cond_6f
 
     iget-wide v5, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->loggedAtNs:J
@@ -2950,12 +3012,12 @@
 
     return-void
 
-    .line 90
+    .line 94
     :cond_6f
     :try_start_6f
     iput-wide v3, v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->loggedAtNs:J
 
-    .line 91
+    .line 95
     const-string v3, "state"
 
     new-instance v4, Ljava/lang/StringBuilder;
@@ -3010,7 +3072,7 @@
 
     move-result-object p0
 
-    .line 93
+    .line 97
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->snapshot()Ljava/lang/String;
 
     move-result-object p1
@@ -3023,25 +3085,25 @@
 
     move-result-object p0
 
-    .line 91
+    .line 95
     invoke-static {v3, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_b7
     .catchall {:try_start_6f .. :try_end_b7} :catchall_ba
 
-    .line 95
+    .line 99
     goto :goto_bb
 
-    .line 81
+    .line 85
     :cond_b8
     monitor-exit v0
 
     return-void
 
-    .line 94
+    .line 98
     :catchall_ba
     move-exception p0
 
-    .line 96
+    .line 100
     :goto_bb
     monitor-exit v0
 
@@ -3055,13 +3117,13 @@
 
     monitor-enter v0
 
-    .line 61
+    .line 65
     :try_start_3
     invoke-static {}, Ljava/lang/System;->nanoTime()J
 
     move-result-wide v1
 
-    .line 62
+    .line 66
     sget-object v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sTicks:Ljava/util/Map;
 
     invoke-interface {v3, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3070,7 +3132,7 @@
 
     check-cast v3, Ljava/lang/Long;
 
-    .line 63
+    .line 67
     if-eqz v3, :cond_21
 
     invoke-virtual {v3}, Ljava/lang/Long;->longValue()J
@@ -3093,7 +3155,7 @@
 
     return p0
 
-    .line 64
+    .line 68
     :cond_21
     :try_start_21
     sget-object v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->sTicks:Ljava/util/Map;
@@ -3106,14 +3168,14 @@
     :try_end_2a
     .catchall {:try_start_21 .. :try_end_2a} :catchall_2d
 
-    .line 65
+    .line 69
     monitor-exit v0
 
     const/4 p0, 0x1
 
     return p0
 
-    .line 60
+    .line 64
     :catchall_2d
     move-exception p0
 

@@ -1,12 +1,11 @@
 {
   "schema": "logging-generation-dependencies-v1",
   "current_generation": {
-    "version": "V2.0.3",
+    "version": "V2.0.10",
     "productVersion": "V1.3.1",
-    "report": ".work/logging-generation-d3_e6za7/report.json",
-    "change": "F10创建时本地分钟命名mutwindown-yyyyMMdd-HHmm.log，同分钟-01冲突序号，每卷10000000B最多2份新格式卷，续最新可容纳卷，新建前删除最旧受管卷；旧mutwindown_1/2.log不处理且额外占用。F1创建时秒级命名、10000000B最多5份、mtime保留259200000ms（3天），追加时清理。",
-    "review": "本轮独立重生成d3_e6za7：11条生成命令全部exit0，全部五类与当前target逐字节一致，sources/generated_smali摘要重新核对一致，无需覆盖同内容文件；精确五类、ABI桩不入DEX、闭包无缺项；F10只修改存储轮转及新增四个私有文件辅助方法，既有非存储方法执行内容不变；StateObservation仅行号变化；F1仅AGE字段与内联常量由7天更新3天，其余不变；两合成类字节不变。六宿主、47方法及快照/manifest摘要不变，不做伪刷新。",
-    "historical_notes": "其他generation_steps/verification_boundary所述q2b34gvc为历史；本次规则、报告及sources/generated_smali摘要以本条为准。",
+    "report": ".work/logging-generation-r85lmcjf/report.json",
+    "change": "Add background music diagnostic counter snapshot and successful volume-creation counter; preserve existing F10/F1 storage policy.",
+    "review": "First generation semantic delta is ssLog plus ssDiagnosticCounters; five-class second generation matches installed bytes. Other logger behavior unchanged.",
     "runtimeVerified": false
   },
   "scope": "六个宿主的受控恢复与generated_classes列举的全部生成日志类的Java来源、生成步骤依赖清单；不构成独立APK构建工程。",
@@ -14,8 +13,8 @@
   "sources": [
     {
       "path": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "e9c50d6a86e7838c9fe3ed09d8a935135714d2961628c28dcbfb2671cbbd0134",
-      "size_bytes": 18875,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "size_bytes": 19102,
       "generated_classes": [
         "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
         "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
@@ -42,12 +41,12 @@
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
       "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "5e9e507b1febd8cb69917e07b386d807008e18bfe188658500d08d5e981bb55f"
+      "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
       "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "56adad4f8ea87261f6f674e0a380ac9faf908d05acefff123c9b509ba003b98f"
+      "sha256": "15b0b4802ef841cecf76f010c176a1e85bf91200a1673c70dfc96ea3b0ffda6e"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
@@ -93,7 +92,7 @@
       "original_source": ".work/apktool-official-2.12.1.jar",
       "migration_manifest": "metadata/toolchain-migration.json",
       "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
-      "purpose": "用于完整构建与独立生成DEX的API反汇编；固定2.12.1。已复制至工程.tools/apktool并保留原.work来源与SHA，不读取历史APK。" ,
+      "purpose": "用于完整构建与独立生成DEX的API反汇编；固定2.12.1。已复制至工程.tools/apktool并保留原.work来源与SHA，不读取历史APK。",
       "api_verified_by_javap": true,
       "api": "DexFileFactory.loadDexContainer(File,new Opcodes(28,-1)); BaksmaliOptions.localsDirective=true; 对每个DexBackedDexFile调用Baksmali.disassembleDexFile(dex,outDir,1,options)。返回值void；不能以未抛异常替代产出文件检查。",
       "warning": "不要换成Maven瘦JAR或假定baksmali.Main有main入口；不同JAR的API和输出可能不同。"
@@ -159,5 +158,14 @@
     "not_a_dependency_closure": "全部生成类来源映射完整不代表宿主/OEM依赖闭包完整。EnvironmentData$2等异步类、其他OEM类/模型/资源/JNI、Android系统环境、完整decoded、签名及发行构建链仍需独立材料和授权。",
     "prohibited_reads": "本轮未读取APK/input/reference/旧镜像；工具JAR仅作为摘要校验、javap、API28反汇编/汇编的既有工具依赖。",
     "version_control": "两份Java已位于.gitignore放行的target/java路径；本轮开始时为Git未跟踪文件。必须随本次脚本、原方法快照、六份宿主源码及清单一起审查纳管；本轮不执行git add/commit。"
+  },
+  "previous_generation_before_v210": {
+    "version": "V2.0.3",
+    "productVersion": "V1.3.1",
+    "report": ".work/logging-generation-d3_e6za7/report.json",
+    "change": "F10创建时本地分钟命名mutwindown-yyyyMMdd-HHmm.log，同分钟-01冲突序号，每卷10000000B最多2份新格式卷，续最新可容纳卷，新建前删除最旧受管卷；旧mutwindown_1/2.log不处理且额外占用。F1创建时秒级命名、10000000B最多5份、mtime保留259200000ms（3天），追加时清理。",
+    "review": "本轮独立重生成d3_e6za7：11条生成命令全部exit0，全部五类与当前target逐字节一致，sources/generated_smali摘要重新核对一致，无需覆盖同内容文件；精确五类、ABI桩不入DEX、闭包无缺项；F10只修改存储轮转及新增四个私有文件辅助方法，既有非存储方法执行内容不变；StateObservation仅行号变化；F1仅AGE字段与内联常量由7天更新3天，其余不变；两合成类字节不变。六宿主、47方法及快照/manifest摘要不变，不做伪刷新。",
+    "historical_notes": "其他generation_steps/verification_boundary所述q2b34gvc为历史；本次规则、报告及sources/generated_smali摘要以本条为准。",
+    "runtimeVerified": false
   }
 }

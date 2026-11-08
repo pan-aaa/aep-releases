@@ -27,7 +27,7 @@
 
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
-    .registers 7
+    .registers 8
 
     .line 36
     invoke-virtual {p2}, Landroid/content/Intent;->getData()Landroid/net/Uri;
@@ -73,47 +73,61 @@
 
     const/4 v1, 0x0
 
-    :cond_23
-    :goto_23
+    move v2, v1
+
+    :cond_24
+    :goto_24
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_3f
-
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    invoke-virtual {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
 
     move-result v3
 
-    if-eqz v3, :cond_23
+    if-eqz v3, :cond_4b
 
-    iget-object v2, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->packageName:Ljava/lang/String;
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    invoke-virtual {v2, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result-object v3
 
-    move-result v2
+    check-cast v3, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    if-eqz v2, :cond_23
+    invoke-virtual {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
 
-    const/4 v1, 0x1
+    move-result v4
 
-    goto :goto_23
+    if-eqz v4, :cond_24
+
+    iget-object v4, v3, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v4, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_24
+
+    iget v2, v3, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
+
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->source(I)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    move-result-object v2
+
+    const/16 v3, 0x1b
+
+    invoke-static {v3, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    const/4 v2, 0x1
+
+    goto :goto_24
 
     .line 41
-    :cond_3f
-    if-nez v1, :cond_42
+    :cond_4b
+    if-nez v2, :cond_51
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->packagesChanged()V
 
     return-void
 
     .line 42
-    :cond_42
-    if-eqz p2, :cond_57
+    :cond_51
+    if-eqz p2, :cond_66
 
     iget-object p2, p2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->packageName:Ljava/lang/String;
 
@@ -121,7 +135,7 @@
 
     move-result p1
 
-    if-eqz p1, :cond_57
+    if-eqz p1, :cond_66
 
     .line 43
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()V
@@ -133,9 +147,12 @@
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$100(Ljava/lang/String;)V
 
     .line 45
-    :cond_57
+    :cond_66
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$200()V
 
     .line 46
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->packagesChanged()V
+
+    .line 47
     return-void
 .end method

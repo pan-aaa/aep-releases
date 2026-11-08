@@ -18,7 +18,12 @@ public final class LyricDiagnostics {
     private static final long[] LAST=new long[NAMES.length];
     private LyricDiagnostics() { }
     /** At most one record per fixed event per five seconds; counters saturate. */
-    public static synchronized void record(int event) {
+    public static void record(int event) { record(event, null); }
+    public static void record(int event, OfflineMusicDiagnostics.Trace trace) {
+        OfflineMusicDiagnostics.record(event, OfflineMusicDiagnostics.OBSERVED, trace);
+        try { logcat(event); } catch (Throwable ignored) { }
+    }
+    private static synchronized void logcat(int event) {
         if (event<0 || event>=NAMES.length) return;
         if (COUNTS[event]<1000000) COUNTS[event]++;
         long now=SystemClock.elapsedRealtime();

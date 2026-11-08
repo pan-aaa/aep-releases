@@ -37,12 +37,13 @@ public final class SourceRuntime {
             String pkg = event.getData().getSchemeSpecificPart();
             SourceCatalog.Entry selected = SourceCatalog.byUi(SelectionGuard.current().uiId);
             boolean ours = false;
-            for (SourceCatalog.Entry entry : SourceCatalog.entries()) if (entry.external() && entry.packageName.equals(pkg)) ours = true;
-            if (!ours) return;
+            for (SourceCatalog.Entry entry : SourceCatalog.entries()) if (entry.external() && entry.packageName.equals(pkg)) { ours = true; com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(27, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(entry.uiId)); }
+            if (!ours) { SourcePicker.packagesChanged(); return; }
             if (selected != null && selected.packageName.equals(pkg)) {
                 closeBrowser(); SelectionGuard.reconnect(); clear("应用已变化，媒体信息已清空");
             }
             refreshDirectory();
+            SourcePicker.packagesChanged();
         }
     };
     private SourceRuntime() { }
@@ -78,6 +79,7 @@ public final class SourceRuntime {
             @Override public void onViewDetachedFromWindow(View view) {
                 if (boundRoot.get() != view) return;
                 closeBrowser(); SelectionGuard.reconnect(); clear("卡片已断开"); unregisterPackages();
+                SourcePicker.dismissFor(view);
                 cancelSeek(); card = null; holder.clear();
             }
         };
@@ -101,11 +103,9 @@ public final class SourceRuntime {
     private static void refreshDirectory() {
         Object h = helper.get(); if (h == null) return;
         SourceDirectory.merge(h);
-        try {
-            Method show = h.getClass().getDeclaredMethod("showIconView", boolean.class, boolean.class, boolean.class);
-            show.setAccessible(true); show.invoke(h, true, false, false);
-        } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+        SourceDirectory.refreshView(h);
     }
+
     public static void beforeSelect(int nextId) {
         SelectionGuard.main(); SourceCatalog.Entry entry = SourceCatalog.byUi(nextId);
         if (entry == null) throw new IllegalArgumentException("Unknown source handle");
@@ -114,6 +114,8 @@ public final class SourceRuntime {
         closeBrowser(); cancelSeek();
         try { SelectionGuard.select(entry); }
         finally { clear("媒体信息未连接"); } // Clear even when an integration Invalidator rejects its ABI.
+        com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(18, 1, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
+        if (entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
         if (!entry.external() && card != null) card.prepareOem();
         invalidateLyrics(previous, entry);
         Object h = helper.get(); if (h != null) SourceDirectory.persist(h, nextId);
@@ -154,7 +156,7 @@ public final class SourceRuntime {
         SelectionGuard.Stamp stamp = SelectionGuard.reconnect(); clear("正在连接媒体服务");
         browser = new BrowserSession(context, entry, stamp, new BrowserSession.Sink() {
             @Override public void changed(SelectionGuard.Stamp observed, MediaMetadata value, PlaybackState playback, String reason) {
-                if (!SelectionGuard.accepts(observed)) return;
+                if (!SelectionGuard.accepts(observed)) { com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(22, 10, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(observed)); return; }
                 if (metadata != value) cancelSeek();
                 metadata = value; state = playback; status = reason; render();
             }
@@ -166,11 +168,22 @@ public final class SourceRuntime {
         metadata = null; state = null; status = reason;
         if (card != null) card.clear();
         render();
+        SourceBar.refreshOwner();
     }
     private static void render() {
         SourceCatalog.Entry entry = SourceCatalog.byUi(SelectionGuard.current().uiId);
-        if (card != null && entry != null && entry.external()) card.external(entry, metadata, state, status);
+        if (card != null && entry != null && entry.external()) {
+            com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
+            card.external(entry, metadata, state, status);
+            com.hozonauto.netahome.dockcard.media.McLyricEngine.refreshExternal();
+        }
+        SourcePicker.refreshStatus();
     }
+    static String capabilitySummary(SourceCatalog.Entry entry) {
+        return context == null ? "启动／媒体／控制／歌词：等待初始化" : SourceCapabilities.describe(context, entry);
+    }
+    /** Main-thread lyric status changes refresh metadata fallback and an open picker. */
+    public static void refreshExternalStatus() { SelectionGuard.main(); if (SelectionGuard.externalSelected()) render(); }
     public static boolean renderExternal(Object owner) {
         if (!SelectionGuard.externalSelected()) return false;
         if (holder.get() != owner) bind(owner); render(); return true;
@@ -231,8 +244,14 @@ public final class SourceRuntime {
     }
     public static boolean allowOemSource(int id) { return SourceCatalog.isOem(id) && !SelectionGuard.externalSelected(); }
     public static boolean allowOemInfo(Object info) {
-        if (info == null || SelectionGuard.externalSelected()) return false;
-        try { return allowOemMetadata(((Integer) SourceDirectory.invoke(info, "getSourceType", new Class<?>[0])).intValue()); }
+        if (info == null) { com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,11,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current()); return false; }
+        if (SelectionGuard.externalSelected()) return false;
+        try {
+            int id=((Integer) SourceDirectory.invoke(info, "getSourceType", new Class<?>[0])).intValue();
+            boolean allowed=allowOemMetadata(id);
+            com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,allowed?1:10,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(id));
+            return allowed;
+        }
         catch (ReflectiveOperationException error) { return false; }
     }
     private static Object manager() throws ReflectiveOperationException {

@@ -712,7 +712,7 @@
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
 
-    invoke-static {v1}, Lcom/hozonauto/commonbase/utils/XNGsonUtils;->toJson(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->legacyJson(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1319,7 +1319,7 @@
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
 
-    invoke-static {v2}, Lcom/hozonauto/commonbase/utils/XNGsonUtils;->toJson(Ljava/lang/Object;)Ljava/lang/String;
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->legacyJson(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v2
 
