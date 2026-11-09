@@ -1,0 +1,11 @@
+{
+  "records": 0,
+  "rejected_or_truncated": 0,
+  "outcomes": {
+    "not_completed": 0,
+    "no_match": 0,
+    "ambiguous": 0,
+    "matched": 0
+  },
+  "limits": "rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in the existing legacy summaries. One bounded local observation per real search attempt, correlated by captured request identity. returned_bucket=-1 means no parsed candidate list, 4 means at least four. At most three candidates examined under unchanged matching rules. Character counts use UTF-16 length and Unicode format/control properties; edge_zwsp counts only consecutive edge U+200B. Metadata and candidate content/IDs are not exported. Partial counts can precede an exception; match_outcome is candidate selection, not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits; not evidence that a search did not occur."
+}

@@ -1,0 +1,1 @@
+{"records": 1840, "availability_records": 17, "rejected": 0}
