@@ -1,0 +1,42 @@
+{
+  "status": "passed-static-and-real-historical-replay",
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-export-repair-20261109\\scripts\\offline_music_export.py",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log",
+    "--out",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-export-repair-20261109\\historical-export"
+  ],
+  "exitCode": 0,
+  "inputHashes": {
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log": "216522c5cb5f9eb8fb017b7524d9e259e5a0ab462dff04c559c5c741689df9d3",
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log": "7af2b6733de5841cb57f38c74ef6c9a8c0082cc0dcae7e57f06f3360e8460618"
+  },
+  "legacyOutputHashes": {
+    "timeline.csv": {
+      "before": "7862a16da581f9d2762513f8bffc80824fbba2c2f261a179255329bcea4ae49e",
+      "after": "7862a16da581f9d2762513f8bffc80824fbba2c2f261a179255329bcea4ae49e"
+    },
+    "summary.json": {
+      "before": "44f45f384549bcbdd9d78d7050e16da6b421d7d24e2931a3522041d82f944d6d",
+      "after": "44f45f384549bcbdd9d78d7050e16da6b421d7d24e2931a3522041d82f944d6d"
+    },
+    "netease_availability.csv": {
+      "before": "96a3501b78665afbe1931d66473c95d2d581a56939908000cfc743e38faa4b6a",
+      "after": "96a3501b78665afbe1931d66473c95d2d581a56939908000cfc743e38faa4b6a"
+    },
+    "netease_availability_summary.json": {
+      "before": "cbac1bd63dce96b5e03bd73d06f99cb4a34a06efedf6f301aca926409c0339a3",
+      "after": "cbac1bd63dce96b5e03bd73d06f99cb4a34a06efedf6f301aca926409c0339a3"
+    }
+  },
+  "records": 1840,
+  "searchRecords": 0,
+  "realV4RuntimeVerified": false,
+  "productionChanged": false,
+  "boundary": "Static AST proves separated counter destinations. Historical inputs have no v4; no runtime malformed-v4 claim. No unit tests, fabricated device rows, network or ADB."
+}

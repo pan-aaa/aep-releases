@@ -1,0 +1,13 @@
+{
+  "candidateExporter": {
+    "path": "patches\\search-diagnostics-20261109\\scripts\\offline_music_export.py",
+    "sha256": "f96d935df4e57cceffc544d28da33d563f3bd795645d41bcb2ffd9209057a4c0"
+  },
+  "productionExporter": {
+    "path": "scripts/offline_music_export.py",
+    "sha256": "f27cffa016d6effe1e5d664266321ead0f463984cbda5edbc308e5afb801bfd0"
+  },
+  "unchangedJavaCandidate": "patches/search-diagnostics-20261109",
+  "supersedesExporterOnly": true,
+  "finding": "SPEC-01"
+}

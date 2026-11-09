@@ -1,0 +1,9 @@
+{
+  "status": "passed-ast-data-flow",
+  "v4InvalidCounter": "search_rejected",
+  "legacyCounter": "rejected",
+  "separateSearchSummary": true,
+  "v4ContinueBeforeLegacyRows": true,
+  "allValidatorsUnchanged": true,
+  "runtimeReproduction": false
+}
