@@ -1,0 +1,51 @@
+{
+  "enhancementId": "com.hozonauto.multiwindow",
+  "package": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "target": "ep32-2.0.0",
+  "productVersion": "V1.3.1",
+  "authorPublicKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+  "authorProfileSha256": "2cba9f5fb32ab6a9e59af805ff99bcff74472033f5dc507ed67af6cc9974383b",
+  "certificateSha256": "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f",
+  "keystoreHashMatchesBaseline": true,
+  "nativeOriginals": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a"
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49"
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66"
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d"
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa"
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714"
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03"
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5"
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059"
+    }
+  ],
+  "runtimeAndManifestUnchangedSinceV213": true,
+  "activationContinuity": "Same author/ID/VIN scheme; no code issued or sent; runtime re-use not exercised."
+}

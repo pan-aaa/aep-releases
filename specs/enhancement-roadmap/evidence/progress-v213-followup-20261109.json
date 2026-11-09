@@ -1,0 +1,63 @@
+{
+  "at": "2026-11-09",
+  "status": "active_bounded_followup",
+  "release": "V2.0.13 deployed car1",
+  "primaryOwner": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "noNewThreads": true,
+  "noSubagents": true,
+  "tasks": [
+    {
+      "scope": "intro waiting status + OEM detailed failure reasons",
+      "owner": "mainline",
+      "state": "independent integration review passed; coordinator approved; commit/freeze/full build next",
+      "productionChanged": true,
+      "candidateDirectories": [
+        "HozonMultiWindow-app-enhance/patches/lyric-intro-status-20261109",
+        "HozonMultiWindow-app-enhance/patches/lyric-failure-reasons-20261109"
+      ],
+      "revision": "V2.0.14"
+    },
+    {
+      "scope": "V213 runtime collection and screenshot + candidate review",
+      "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
+      "state": "read-only V214 review completed; sole builder awaiting new freeze",
+      "deviceReadOnly": true
+    },
+    {
+      "scope": "strict source supply continuation",
+      "owner": "01a1b3d0-c0ca-78b0-9173-cc1e631579d6",
+      "state": "dispatch returned stale status without tools; not active implementation",
+      "remaining": "Source atomic identity/seek/playback clocks and QQ authorization still open"
+    },
+    {
+      "scope": "bounded query shape/candidate diagnostics",
+      "owner": "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
+      "state": "dispatch returned date-only response without tools; not implemented"
+    },
+    {
+      "scope": "search diagnostics first attempted owner",
+      "owner": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
+      "state": "returned stale completion without tools; reassigned"
+    }
+  ],
+  "remainingTickets": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "boundary": "No strict adapter completion claim; report active work only with tool/file evidence. Historical threads.json records preserved.",
+  "collectionQuality": {
+    "latestSession": "fab4",
+    "boundedSamples": 19,
+    "valid": 5,
+    "workerOverlap": 13,
+    "wholeTripRate": false
+  },
+  "observationReceipt": "HozonMultiWindow-app-enhance/patches/car1-v213-observation-20261109/OBSERVATION.json",
+  "observationEvidenceHashesVerified": 133
+}

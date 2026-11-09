@@ -179,6 +179,8 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     }
                     catch (IOException | RuntimeException unavailable) {
                         failed = true; LyricDiagnostics.record(LyricDiagnostics.REQUEST_FAILED, attempt);
+                        OfflineMusicDiagnostics.record(LyricDiagnostics.REQUEST_FAILED,
+                                HistoricalLyricsClient.failureReason(unavailable), attempt);
                     }
                     final HistoricalLyricsClient.Document result = answer;
                     final boolean failure = failed;

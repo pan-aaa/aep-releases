@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "revision": "V2.0.14",
+  "review": {
+    "path": "patches/car1-v213-observation-20261109/intro-candidate-review/integration/REVIEW.json",
+    "sha256": "b7f1ffeb859892c06222721ae961b5d110ba8612ce8b3db0a738aa5a3c2acc0a"
+  },
+  "findingCounts": {
+    "standards": 0,
+    "spec": 0
+  },
+  "productionVerification": {
+    "path": "patches/lyrics-next-20261109/production-verification.json",
+    "sha256": "2975b3651f91b2bf51dbee1add87dae926885d6a4cd85c0d2e9349a88772f7ed"
+  },
+  "generation": {
+    "report": ".work/feature-generation-apek1gt1/report.json",
+    "sha256": "53296ef18e104eaf5d0b82b27da91f8c18be0068c6b38e8c567f1029382b3ae7"
+  },
+  "combined": {
+    "report": ".work/media-integration-check-upsfyrqn/report.json",
+    "sha256": "e12e02dd9f170ced1a268c02514e547c82537bdf0cd8460fc430f5c000c77606"
+  },
+  "inputsSha256": "7d3540c19400d44b567732f9432b334b4f6b893ca7d738874aa4426159fe38f5",
+  "approvalChanged": false,
+  "fullBuildStarted": false,
+  "deviceAccess": false
+}

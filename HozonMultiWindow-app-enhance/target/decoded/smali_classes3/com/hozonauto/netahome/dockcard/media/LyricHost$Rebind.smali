@@ -33,7 +33,7 @@
 .method constructor <init>(Ljava/lang/Object;)V
     .registers 3
 
-    .line 232
+    .line 238
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     new-instance v0, Ljava/lang/ref/WeakReference;
@@ -50,10 +50,10 @@
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 3
 
-    .line 234
+    .line 240
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 235
+    .line 241
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;->owner:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
@@ -64,12 +64,12 @@
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->clear()V
 
-    .line 236
+    .line 242
     if-eqz p1, :cond_13
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->bind(Ljava/lang/Object;)V
 
-    .line 237
+    .line 243
     :cond_13
     return-void
 .end method
@@ -77,6 +77,6 @@
 .method public onViewDetachedFromWindow(Landroid/view/View;)V
     .registers 2
 
-    .line 238
+    .line 244
     return-void
 .end method

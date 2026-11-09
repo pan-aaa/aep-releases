@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\lyric-failure-reasons-20261109\verification-csikzc3z\tmp -XX:-UsePerfData

@@ -1,0 +1,24 @@
+{
+  "aepChangedFields": [
+    "/description"
+  ],
+  "releasePlanChangedFields": [
+    "/allowedChanges/32/afterSha256",
+    "/allowedChanges/33/afterSha256",
+    "/allowedChanges/35/afterSha256",
+    "/allowedChanges/37/afterSha256",
+    "/allowedChanges/40/afterSha256",
+    "/allowedChanges/41/afterSha256",
+    "/allowedChanges/42/afterSha256",
+    "/allowedChanges/44/afterSha256",
+    "/allowedChanges/48/afterSha256",
+    "/allowedChanges/53/afterSha256",
+    "/allowedChanges/54/afterSha256",
+    "/enhancementRevision",
+    "/featureGeneration/report",
+    "/featureGeneration/sha256",
+    "/reviewed"
+  ],
+  "reviewed": false,
+  "revision": "V2.0.14"
+}

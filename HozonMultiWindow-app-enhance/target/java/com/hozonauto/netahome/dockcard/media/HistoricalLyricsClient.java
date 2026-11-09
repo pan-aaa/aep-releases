@@ -78,6 +78,18 @@ final class HistoricalLyricsClient {
         } catch (JSONException malformed) { throw new IOException("malformed_json", malformed); }
     }
 
+    /** Fixed failure categories shared by OEM and external empirical lyric routes. */
+    static int failureReason(Exception error) {
+        if (error instanceof MatchFailure) return ((MatchFailure) error).diagnosticReason;
+        String reason = error.getMessage();
+        if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return OfflineMusicDiagnostics.CANDIDATE_MISMATCH;
+        if ("ambiguous_candidate".equals(reason)) return OfflineMusicDiagnostics.CANDIDATE_AMBIGUOUS;
+        if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return OfflineMusicDiagnostics.NO_LYRICS;
+        if ("deadline".equals(reason)) return OfflineMusicDiagnostics.TIMEOUT;
+        if ("cancelled".equals(reason)) return OfflineMusicDiagnostics.CANCELLED;
+        return OfflineMusicDiagnostics.NETWORK;
+    }
+
     static boolean eligible(LyricProtocol.Track track) {
         return track != null && track.id != null && track.id.length() > 0 && track.id.length() <= 2048
                 && track.title != null && track.title.length() <= 512 && !normalize(track.title).isEmpty()

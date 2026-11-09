@@ -1,0 +1,15 @@
+{
+  "status": "integrated_static_verification_passed_independent_integration_review_pending",
+  "revision": "V2.0.14",
+  "review": "patches/car1-v213-observation-20261109/intro-candidate-review",
+  "reviewSha256": "2b7f526d84084619b81a601c8017e1953b001f171729b8804372562aaec6cce4",
+  "sourceCandidates": [
+    "patches/lyric-intro-status-20261109",
+    "patches/lyric-failure-reasons-20261109"
+  ],
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "productionVerification": "patches/lyrics-next-20261109/production-verification.json",
+  "changedProductionInputs": 17,
+  "preservedProductionInputs": 14564
+}

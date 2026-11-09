@@ -9,14 +9,14 @@
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.13",
+  "enhancementRevision": "V2.0.14",
   "loggingGeneration": {
     "directory": ".work/logging-generation-r85lmcjf",
     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
   },
   "featureGeneration": {
-    "report": ".work/feature-generation-08psqlzt/report.json",
-    "sha256": "e2c2e2a30c28cc02d1fdd7a5edb12615ee64c74e10aeec785a11bf0574f8ef5b"
+    "report": ".work/feature-generation-apek1gt1/report.json",
+    "sha256": "53296ef18e104eaf5d0b82b27da91f8c18be0068c6b38e8c567f1029382b3ae7"
   },
   "allowedChanges": [
     {
@@ -527,12 +527,12 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
       "beforeSha256": null,
-      "afterSha256": "cdaa189072bf7c1abc590ff6cb294e01c0884acadbe2e3a1e998158d8795552b"
+      "afterSha256": "1f320fddc6528e11c9b060fed4a8fa80578eeb06eb76e830e1a843cf6a2c5569"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
       "beforeSha256": null,
-      "afterSha256": "f3e4e837820eb96ab268add2974acc4afca0e0939a92ffe9f05b03e437b6695c"
+      "afterSha256": "e761d1334478700b1cb42911535708608d6b0e1824e86d0ac30e3a9cca0140f0"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
@@ -542,7 +542,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
       "beforeSha256": null,
-      "afterSha256": "bfe6d81dc5579c7b296708ce774cd81b632edc642b498e0c05cca943c4ab817e"
+      "afterSha256": "359a2c06261d23653e2dbfba8e41449517d2e6ea36c70c251d7a20c6da9498d0"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
@@ -552,7 +552,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
       "beforeSha256": null,
-      "afterSha256": "de2e9939e6e8cadb0748199b3bca6ce948faf4794629be8c40d7c4d3523c910e"
+      "afterSha256": "14f7a9e6c926696ada611c616c15ec85625cb8e7294918314a272ef16d51dc56"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali",
@@ -567,17 +567,17 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
       "beforeSha256": null,
-      "afterSha256": "5b0d4189106d5fdf61e59f471f8b4d37463dd9600b27be9d1a7c3e2962f8b8f2"
+      "afterSha256": "da0f3306d4a6917c3203e987bf3f33dd95b75b3a4723cb8f7bc8988764352c6b"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
       "beforeSha256": null,
-      "afterSha256": "685085e8a3e894685e5475d65a8cf0f20b0442e82f267093dfe27887d9b9752a"
+      "afterSha256": "53ce78299b5588fae1cdd014205ada90730e81a48d67658d56fe9103d05a826d"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
       "beforeSha256": null,
-      "afterSha256": "bf26d69f8276e829707309f45650cccf11328edd3bfa0dd5d8343f7df4f42c25"
+      "afterSha256": "7a0e0c11bd86c197b44ad41157b63bc12e14dead28403c3286c509e2711595e9"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali",
@@ -587,7 +587,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
       "beforeSha256": null,
-      "afterSha256": "f59386f6427627e047ed1d034ec99ae0aaaa51b19993c75057f1a7487a7ddfea"
+      "afterSha256": "ee2dbee55507afd425b58ddfcf5c756bca2742f1d0891d35446b9d0dbbee3353"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
@@ -607,7 +607,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
       "beforeSha256": null,
-      "afterSha256": "1e58d96cda378fe921629a8fee3dd7ac35388750bb8465a3d94f404c323f1f3e"
+      "afterSha256": "7c72768f1e9aa9a691155fbe1fb99c78195e549f21bfd90df3c159f854cde2f6"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
@@ -632,12 +632,12 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
       "beforeSha256": null,
-      "afterSha256": "fea853b55ae02d966daf2047427161271f2a533bb1cdba7859a60ba9b3aa9b1e"
+      "afterSha256": "bbacd9f11f938ceeb2cf8ccf6e8eb5f918f048884d4403b9393dd5c5712a0280"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
       "beforeSha256": null,
-      "afterSha256": "32439049f3f8118b10d6ba9a9537ed1c76e3d1988d9d0e9d5d48797314b3eef5"
+      "afterSha256": "8b31600844d6049e0048db2de5a261252d9b7bfd45b53208cfa115c427b6bd7a"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",

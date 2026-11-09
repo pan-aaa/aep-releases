@@ -97,6 +97,12 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             compact = !big;
             boolean external = track != null && (track.source < 1 || track.source > 10);
             if (big != lastBig) { restoreOverlay(); lastBig = big; }
+            // A valid timed document may start after the current playback position.
+            // Keep its identity and timing intact while showing a non-lyric waiting state.
+            if (status == null && doc != null && doc.timed() && index < 0) {
+                LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+                status = "等待歌词开始";
+            }
             if (status == null && (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty())) {
                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
                 view.clear();

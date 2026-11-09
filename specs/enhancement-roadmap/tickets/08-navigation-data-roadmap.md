@@ -37,3 +37,5 @@ Blocked by: 01 确认本会话范围与采集交互边界
 ## 当前采集交付
 
 V2.0.6 build132746239完整构建与独立最终验收完成，G05诊断空组防护已闭环；见[最新包说明](../../../HozonMultiWindow-app-enhance/docs/collection-v206-package.md)。采集协议/预算不变，可安排首次驻车样本验收；尚未装车或积累真实数据。5×10MB峰值约49分钟，分批回收全部卷，3天只表示追加时年龄上限。完整数据研究继续open。
+
+2026-11-09 新增真实采集质量尾片分析：按session/generation/seq去重43条，不计算全文件/整行程有效率。最新fab4会话19条中5条valid=true、13条worker_overlap；重叠项诊断环有多线程/activeWorkers>1记录。原厂处理并发及输出归属需继续追踪，不放宽valid()或改OEM调度来制造通过。证据evidence/collection-quality-v213-20261109/RESULT.json。

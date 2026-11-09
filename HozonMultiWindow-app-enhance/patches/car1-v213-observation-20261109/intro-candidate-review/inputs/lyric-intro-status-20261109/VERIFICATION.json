@@ -1,0 +1,122 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "label": "compile",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-proc:none",
+        "-sourcepath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\empty-sourcepath",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-08psqlzt\\classes;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-08psqlzt\\stub-classes",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\classes",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java"
+      ]
+    },
+    {
+      "label": "d8",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--lib",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "--classpath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-08psqlzt\\classes",
+        "--classpath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-08psqlzt\\stub-classes",
+        "--output",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.class"
+      ]
+    },
+    {
+      "label": "readback",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-08psqlzt\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\dex\\classes.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-status-20261109\\verification-xs4w0i1r\\smali"
+      ]
+    }
+  ],
+  "productionChanged": false,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "staticCheck": {
+    "errors": [],
+    "unresolvedInheritedMembers": [
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getLeft()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getTop()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getRight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getBottom()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "layout(IIII)V",
+        "reason": "may resolve in external ancestor; needs review"
+      }
+    ],
+    "counts": {
+      "methods": 29,
+      "invoke": 243,
+      "booleanFields": 10,
+      "wideOperands": 22,
+      "localMembers": 107
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "classes": 2,
+  "dexSha256": "286c84baf6e1f230ef8ea7ac06aae4fffae06d7431fa5ebca0ffa0e7b8398f1c",
+  "candidateSha256": "fe976388c2c4d9a5e6a9d05541f4d7b0e5e6b789b845cc021c1d41cb93151ca5",
+  "baselineGenerationReportSha256": "e2c2e2a30c28cc02d1fdd7a5edb12615ee64c74e10aeec785a11bf0574f8ef5b",
+  "boundary": "SDK compile, D8, final DEX readback and instruction checks only; no runtime or complete ABI assembly claim.",
+  "platformInheritedMembersReview": {
+    "exitCode": 0,
+    "owner": "android.view.View",
+    "resolvedMembers": [
+      "getLeft()I",
+      "getTop()I",
+      "getRight()I",
+      "getBottom()I",
+      "layout(IIII)V"
+    ],
+    "source": "SDK-VIEW-ABI.txt",
+    "scope": "Five reported inherited members resolved against actual configured SDK; no whole-platform ABI claim."
+  }
+}

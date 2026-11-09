@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "OBSERVATION.json",
+      "bytes": 59590,
+      "sha256": "93295b81ac9774e315782acb8ae0771b7c47d20199d3a7cd18b950cb2fb82d31"
+    },
+    {
+      "path": "RESULT.md",
+      "bytes": 2775,
+      "sha256": "0628d172558f412a2b77df39fcfb51043b0591007850e6773fe4bd2cc7d17ce3"
+    },
+    {
+      "path": "music-card-crop.png",
+      "bytes": 25904,
+      "sha256": "ae2c1633a80c9efb7c0257a7d9f20f20476aec8543283dcbe741b1282926532f"
+    }
+  ]
+}

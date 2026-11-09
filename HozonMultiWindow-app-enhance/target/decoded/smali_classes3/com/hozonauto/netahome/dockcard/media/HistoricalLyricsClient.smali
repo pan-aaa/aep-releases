@@ -36,7 +36,7 @@
 .method static eligible(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
     .registers 5
 
-    .line 82
+    .line 94
     if-eqz p0, :cond_69
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->id:Ljava/lang/String;
@@ -67,7 +67,7 @@
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->title:Ljava/lang/String;
 
-    .line 83
+    .line 95
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -94,7 +94,7 @@
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->artist:Ljava/lang/String;
 
-    .line 84
+    .line 96
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -119,7 +119,7 @@
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->album:Ljava/lang/String;
 
-    .line 85
+    .line 97
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -149,8 +149,130 @@
     :cond_69
     const/4 p0, 0x0
 
-    .line 82
+    .line 94
     :goto_6a
+    return p0
+.end method
+
+.method static failureReason(Ljava/lang/Exception;)I
+    .registers 2
+
+    .line 83
+    instance-of v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
+
+    if-eqz v0, :cond_9
+
+    check-cast p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
+
+    iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;->diagnosticReason:I
+
+    return p0
+
+    .line 84
+    :cond_9
+    invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 85
+    const-string v0, "candidate_mismatch"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_55
+
+    const-string v0, "search_empty"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    goto :goto_55
+
+    .line 86
+    :cond_1e
+    const-string v0, "ambiguous_candidate"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    const/16 p0, 0x15
+
+    return p0
+
+    .line 87
+    :cond_29
+    const-string v0, "no_lyrics"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_52
+
+    const-string v0, "invalid_lrc"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    goto :goto_52
+
+    .line 88
+    :cond_3a
+    const-string v0, "deadline"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_44
+
+    const/4 p0, 0x2
+
+    return p0
+
+    .line 89
+    :cond_44
+    const-string v0, "cancelled"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4f
+
+    const/16 p0, 0x10
+
+    return p0
+
+    .line 90
+    :cond_4f
+    const/16 p0, 0x16
+
+    return p0
+
+    .line 87
+    :cond_52
+    :goto_52
+    const/16 p0, 0xe
+
+    return p0
+
+    .line 85
+    :cond_55
+    :goto_55
+    const/16 p0, 0x14
+
     return p0
 .end method
 
@@ -162,12 +284,12 @@
         }
     .end annotation
 
-    .line 144
+    .line 156
     const-string v0, ""
 
     invoke-virtual {p2, p3, p4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->check(J)V
 
-    .line 145
+    .line 157
     new-instance v1, Ljava/net/URL;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -190,7 +312,7 @@
 
     invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
-    .line 146
+    .line 158
     const-string p0, "https"
 
     invoke-virtual {v1}, Ljava/net/URL;->getProtocol()Ljava/lang/String;
@@ -215,81 +337,81 @@
 
     if-eqz p0, :cond_111
 
-    .line 147
+    .line 159
     invoke-virtual {v1}, Ljava/net/URL;->getUserInfo()Ljava/lang/String;
 
     move-result-object p0
 
     if-nez p0, :cond_111
 
-    .line 148
+    .line 160
     invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
 
     move-result-object p0
 
     check-cast p0, Ljava/net/HttpURLConnection;
 
-    .line 149
+    .line 161
     invoke-virtual {p2, p0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->attach(Ljava/net/HttpURLConnection;)Z
 
     move-result v1
 
     if-eqz v1, :cond_106
 
-    .line 151
+    .line 163
     const/16 v1, 0xbb8
 
     :try_start_49
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 152
+    .line 164
     const/16 v1, 0xfa0
 
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 153
+    .line 165
     const/4 v1, 0x0
 
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setInstanceFollowRedirects(Z)V
 
-    .line 154
+    .line 166
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
 
-    .line 155
+    .line 167
     const-string v2, "GET"
 
     invoke-virtual {p0, v2}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
-    .line 156
+    .line 168
     const-string v2, "Referer"
 
     invoke-virtual {p0, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 157
+    .line 169
     const-string v2, "User-Agent"
 
     const-string v3, "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36"
 
     invoke-virtual {p0, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 158
+    .line 170
     const-string v2, "Accept-Encoding"
 
     const-string v3, "identity"
 
     invoke-virtual {p0, v2, v3}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 159
+    .line 171
     const-string v2, "Cookie"
 
     invoke-virtual {p0, v2, v0}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 160
+    .line 172
     const-string v2, "Authorization"
 
     invoke-virtual {p0, v2, v0}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 161
+    .line 173
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v0
@@ -298,17 +420,17 @@
 
     if-ne v0, v2, :cond_f6
 
-    .line 162
+    .line 174
     invoke-virtual {p2, p3, p4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->check(J)V
 
-    .line 163
+    .line 175
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getContentLengthLong()J
 
     move-result-wide v2
     :try_end_89
     .catchall {:try_start_49 .. :try_end_89} :catchall_fe
 
-    .line 164
+    .line 176
     int-to-long v4, p1
 
     cmp-long v0, v2, v4
@@ -317,7 +439,7 @@
 
     if-gtz v0, :cond_f0
 
-    .line 165
+    .line 177
     :try_start_90
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -325,7 +447,7 @@
     :try_end_94
     .catchall {:try_start_90 .. :try_end_94} :catchall_fe
 
-    .line 166
+    .line 178
     :try_start_94
     new-instance v3, Ljava/io/ByteArrayOutputStream;
 
@@ -339,31 +461,31 @@
     :try_end_9f
     .catchall {:try_start_94 .. :try_end_9f} :catchall_e4
 
-    .line 167
+    .line 179
     const/16 v4, 0x1000
 
     :try_start_a1
     new-array v4, v4, [B
 
-    .line 168
+    .line 180
     move v5, v1
 
-    .line 170
+    .line 182
     :goto_a4
     invoke-virtual {p2, p3, p4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->check(J)V
 
-    .line 171
+    .line 183
     invoke-virtual {v0, v4}, Ljava/io/InputStream;->read([B)I
 
     move-result v6
 
-    .line 172
+    .line 184
     if-gez v6, :cond_ca
 
-    .line 178
+    .line 190
     invoke-virtual {p2, p3, p4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->check(J)V
 
-    .line 179
+    .line 191
     new-instance p1, Ljava/lang/String;
 
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -376,7 +498,7 @@
     :try_end_bb
     .catchall {:try_start_a1 .. :try_end_bb} :catchall_da
 
-    .line 180
+    .line 192
     :try_start_bb
     invoke-virtual {v3}, Ljava/io/ByteArrayOutputStream;->close()V
     :try_end_be
@@ -389,36 +511,36 @@
     :try_end_c3
     .catchall {:try_start_c0 .. :try_end_c3} :catchall_fe
 
-    .line 181
+    .line 193
     :cond_c3
     invoke-virtual {p2, p0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->detach(Ljava/net/HttpURLConnection;)V
 
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 179
+    .line 191
     return-object p1
 
-    .line 173
+    .line 185
     :cond_ca
     if-nez v6, :cond_cd
 
     goto :goto_a4
 
-    .line 174
+    .line 186
     :cond_cd
     add-int/2addr v5, v6
 
-    .line 175
+    .line 187
     if-gt v5, p1, :cond_d4
 
-    .line 176
+    .line 188
     :try_start_d0
     invoke-virtual {v3, v4, v1, v6}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
-    .line 177
+    .line 189
     goto :goto_a4
 
-    .line 175
+    .line 187
     :cond_d4
     new-instance p1, Ljava/io/IOException;
 
@@ -428,7 +550,7 @@
     :try_end_da
     .catchall {:try_start_d0 .. :try_end_da} :catchall_da
 
-    .line 165
+    .line 177
     :catchall_da
     move-exception p1
 
@@ -472,7 +594,7 @@
     :goto_ef
     throw p1
 
-    .line 164
+    .line 176
     :cond_f0
     new-instance p1, Ljava/io/IOException;
 
@@ -480,7 +602,7 @@
 
     throw p1
 
-    .line 161
+    .line 173
     :cond_f6
     new-instance p1, Ljava/io/IOException;
 
@@ -492,7 +614,7 @@
     :try_end_fe
     .catchall {:try_start_ec .. :try_end_fe} :catchall_fe
 
-    .line 181
+    .line 193
     :catchall_fe
     move-exception p1
 
@@ -502,7 +624,7 @@
 
     throw p1
 
-    .line 149
+    .line 161
     :cond_106
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
@@ -514,7 +636,7 @@
 
     throw p0
 
-    .line 147
+    .line 159
     :cond_111
     new-instance p0, Ljava/io/IOException;
 
@@ -534,7 +656,7 @@
         }
     .end annotation
 
-    .line 90
+    .line 102
     move-object/from16 v0, p1
 
     new-instance v1, Lorg/json/JSONObject;
@@ -543,7 +665,7 @@
 
     invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 91
+    .line 103
     const-string v2, "code"
 
     const/16 v3, 0xc8
@@ -554,14 +676,14 @@
 
     if-ne v2, v3, :cond_17e
 
-    .line 92
+    .line 104
     const-string v2, "result"
 
     invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v1
 
-    .line 93
+    .line 105
     if-nez v1, :cond_1d
 
     const/4 v1, 0x0
@@ -575,7 +697,7 @@
 
     move-result-object v1
 
-    .line 94
+    .line 106
     :goto_23
     if-eqz v1, :cond_174
 
@@ -585,16 +707,16 @@
 
     if-eqz v2, :cond_174
 
-    .line 96
+    .line 108
     nop
 
-    .line 97
+    .line 109
     nop
 
-    .line 98
+    .line 110
     nop
 
-    .line 99
+    .line 111
     iget-object v2, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->title:Ljava/lang/String;
 
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->normalize(Ljava/lang/String;)Ljava/lang/String;
@@ -607,7 +729,7 @@
 
     move-result-object v3
 
-    .line 100
+    .line 112
     const-wide v7, 0x7fffffffffffffffL
 
     const/4 v9, 0x0
@@ -635,12 +757,12 @@
 
     if-ge v9, v4, :cond_14a
 
-    .line 101
+    .line 113
     invoke-virtual {v1, v9}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v4
 
-    .line 102
+    .line 114
     if-eqz v4, :cond_13a
 
     const-string v5, "name"
@@ -669,11 +791,11 @@
 
     goto/16 :goto_140
 
-    .line 103
+    .line 115
     :cond_71
     nop
 
-    .line 104
+    .line 116
     const-string v1, "id"
 
     move-wide/from16 v20, v7
@@ -698,14 +820,14 @@
 
     move-result-wide v1
 
-    .line 105
+    .line 117
     const-string v7, "artists"
 
     invoke-virtual {v4, v7}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v7
 
-    .line 106
+    .line 118
     if-nez v7, :cond_98
 
     const-string v7, "ar"
@@ -714,7 +836,7 @@
 
     move-result-object v7
 
-    .line 107
+    .line 119
     :cond_98
     const-wide/16 v16, 0x0
 
@@ -734,7 +856,7 @@
 
     if-eqz v7, :cond_136
 
-    .line 108
+    .line 120
     invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
 
     move-result v4
@@ -751,19 +873,19 @@
 
     goto/16 :goto_136
 
-    .line 109
+    .line 121
     :cond_bb
     nop
 
-    .line 110
+    .line 122
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 111
+    .line 123
     nop
 
-    .line 112
+    .line 124
     const/4 v8, 0x0
 
     const/4 v14, 0x0
@@ -775,12 +897,12 @@
 
     if-ge v8, v13, :cond_f9
 
-    .line 113
+    .line 125
     invoke-virtual {v7, v8}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v13
 
-    .line 114
+    .line 126
     if-nez v13, :cond_d2
 
     move-object v13, v6
@@ -792,7 +914,7 @@
 
     move-result-object v13
 
-    .line 115
+    .line 127
     :goto_d6
     move-wide/from16 v25, v1
 
@@ -804,29 +926,29 @@
 
     if-gt v1, v2, :cond_f1
 
-    .line 116
+    .line 128
     invoke-static {v13}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->normalize(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 117
+    .line 129
     invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v2
 
     or-int/2addr v14, v2
 
-    .line 118
+    .line 130
     invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 112
+    .line 124
     add-int/lit8 v8, v8, 0x1
 
     move-wide/from16 v1, v25
 
     goto :goto_c4
 
-    .line 115
+    .line 127
     :cond_f1
     new-instance v0, Ljava/io/IOException;
 
@@ -836,7 +958,7 @@
 
     throw v0
 
-    .line 120
+    .line 132
     :cond_f9
     move-wide/from16 v25, v1
 
@@ -846,7 +968,7 @@
 
     or-int/2addr v1, v14
 
-    .line 121
+    .line 133
     iget-wide v4, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
 
     sub-long v4, v25, v4
@@ -855,7 +977,7 @@
 
     move-result-wide v4
 
-    .line 122
+    .line 134
     if-nez v1, :cond_10f
 
     move-wide/from16 v7, v20
@@ -866,11 +988,11 @@
 
     goto :goto_142
 
-    .line 123
+    .line 135
     :cond_10f
     nop
 
-    .line 124
+    .line 136
     const-wide/16 v1, 0x1f40
 
     cmp-long v1, v4, v1
@@ -879,7 +1001,7 @@
 
     goto :goto_130
 
-    .line 125
+    .line 137
     :cond_117
     cmp-long v1, v4, v20
 
@@ -899,7 +1021,7 @@
 
     goto :goto_142
 
-    .line 126
+    .line 138
     :cond_123
     if-nez v1, :cond_130
 
@@ -919,7 +1041,7 @@
 
     goto :goto_142
 
-    .line 100
+    .line 112
     :cond_130
     :goto_130
     move-wide/from16 v7, v20
@@ -940,7 +1062,7 @@
 
     goto :goto_142
 
-    .line 102
+    .line 114
     :cond_13a
     move-object/from16 v19, v1
 
@@ -948,7 +1070,7 @@
 
     move-wide/from16 v20, v7
 
-    .line 100
+    .line 112
     :goto_140
     move-wide/from16 v7, v20
 
@@ -961,7 +1083,7 @@
 
     goto/16 :goto_46
 
-    .line 128
+    .line 140
     :cond_14a
     const-wide/16 v16, 0x0
 
@@ -971,36 +1093,36 @@
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
 
-    .line 129
+    .line 141
     if-eqz v13, :cond_161
 
-    .line 130
+    .line 142
     if-eqz v14, :cond_15e
 
-    .line 131
+    .line 143
     if-nez v15, :cond_15b
 
     const/16 v1, 0x20
 
     goto :goto_163
 
-    .line 132
+    .line 144
     :cond_15b
     const/16 v1, 0x21
 
     goto :goto_163
 
-    .line 130
+    .line 142
     :cond_15e
     const/16 v1, 0x1f
 
     goto :goto_163
 
-    .line 129
+    .line 141
     :cond_161
     const/16 v1, 0x1e
 
-    .line 132
+    .line 144
     :goto_163
     const-string v2, "candidate_mismatch"
 
@@ -1008,14 +1130,14 @@
 
     throw v0
 
-    .line 133
+    .line 145
     :cond_169
     if-nez v12, :cond_16c
 
-    .line 134
+    .line 146
     return-wide v10
 
-    .line 133
+    .line 145
     :cond_16c
     new-instance v0, Ljava/io/IOException;
 
@@ -1025,7 +1147,7 @@
 
     throw v0
 
-    .line 95
+    .line 107
     :cond_174
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
 
@@ -1037,7 +1159,7 @@
 
     throw v0
 
-    .line 91
+    .line 103
     :cond_17e
     new-instance v0, Ljava/io/IOException;
 
@@ -1051,7 +1173,7 @@
 .method private static normalize(Ljava/lang/String;)Ljava/lang/String;
     .registers 4
 
-    .line 138
+    .line 150
     const-string v0, ""
 
     if-eqz p0, :cond_20
@@ -1066,7 +1188,7 @@
 
     goto :goto_20
 
-    .line 139
+    .line 151
     :cond_d
     sget-object v1, Ljava/text/Normalizer$Form;->NFKC:Ljava/text/Normalizer$Form;
 
@@ -1080,17 +1202,17 @@
 
     move-result-object p0
 
-    .line 140
+    .line 152
     const-string v1, "[\\p{Z}\\s\\p{Punct}\u3001\uff0c\uff1b]+"
 
     invoke-virtual {p0, v1, v0}, Ljava/lang/String;->replaceAll(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 139
+    .line 151
     return-object p0
 
-    .line 138
+    .line 150
     :cond_20
     :goto_20
     return-object v0

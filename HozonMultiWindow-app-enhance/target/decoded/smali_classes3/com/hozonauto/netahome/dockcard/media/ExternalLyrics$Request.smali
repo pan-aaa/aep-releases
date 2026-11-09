@@ -133,7 +133,7 @@
 
     .line 243
     :cond_22
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$800()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$700()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object v0
 
@@ -233,7 +233,7 @@
 
     .line 234
     :try_start_1c
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$800()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$700()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object v0
 

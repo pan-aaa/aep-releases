@@ -1,0 +1,54 @@
+{
+  "unchangedClasses": 88,
+  "semanticChanges": [
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "call()Ljava/lang/Void;"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "close()V",
+        "start()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "access$700()Ljava/util/concurrent/ThreadPoolExecutor;",
+        "access$700(Ljava/lang/Exception;)I",
+        "access$800()Ljava/util/concurrent/ThreadPoolExecutor;",
+        "failureReason(Ljava/lang/Exception;)I"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "call()Ljava/lang/Void;"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "failureReason(Ljava/lang/Exception;)I"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    }
+  ],
+  "baseline": ".work/feature-generation-08psqlzt/report.json",
+  "current": ".work/feature-generation-apek1gt1/report.json",
+  "boundary": "Pinned normalizer semantic comparison, not complete ART verification."
+}

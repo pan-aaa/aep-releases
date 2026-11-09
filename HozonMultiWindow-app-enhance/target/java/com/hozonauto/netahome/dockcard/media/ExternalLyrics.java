@@ -199,7 +199,7 @@ public final class ExternalLyrics {
                 @Override public Void call() {
                     HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0;
                     try { result = new HistoricalLyricsClient().fetch(track, cancellation); }
-                    catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = failureReason(error); }
+                    catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = HistoricalLyricsClient.failureReason(error); }
                     final HistoricalLyricsClient.Document answer = result; final String reason = failure;
                     final int resultReason = diagnostic;
                     synchronized (Request.this) {
@@ -259,17 +259,6 @@ public final class ExternalLyrics {
         if ("ambiguous_candidate".equals(reason)) return "候选不唯一，显示媒体信息";
         if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return "没有可用时间轴歌词，显示媒体信息";
         return "检索未完成，重新选择可重试";
-    }
-    private static int failureReason(Exception error) {
-        if (error instanceof HistoricalLyricsClient.MatchFailure)
-            return ((HistoricalLyricsClient.MatchFailure) error).diagnosticReason;
-        String reason = error.getMessage();
-        if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return 20;
-        if ("ambiguous_candidate".equals(reason)) return 21;
-        if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return 14;
-        if ("deadline".equals(reason)) return 2;
-        if ("cancelled".equals(reason)) return 16;
-        return 22;
     }
     static void present(LyricHost host) {
         Binding value = current; Request request = value == null ? null : value.request;

@@ -111,7 +111,7 @@
 
     move-result-object v2
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$700(Ljava/lang/Exception;)I
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->failureReason(Ljava/lang/Exception;)I
 
     move-result v1
 
