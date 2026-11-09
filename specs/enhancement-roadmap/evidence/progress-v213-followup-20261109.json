@@ -194,8 +194,12 @@
     "errors": 0,
     "unresolved": 0,
     "productionChanged": false,
-    "pending": "SPEC-01 exporter repair committed cc439e5; isolated AST data-flow and real 1840-row historical replay passed with four old outputs byte-identical; independent re-review running in a sibling directory; source follow author repairing preliminary review findings",
+    "pending": "SPEC-01 exporter repair independently approved; mainline rehashed 272 bound artifacts and confirmed 14581 production inputs still V215; source follow display recovery and bounded exporter under author investigation before final candidate review",
     "exporterRepair": "HozonMultiWindow-app-enhance/patches/search-diagnostics-export-repair-20261109",
-    "exporterRepairSha256": "5d89f941dd1fcf7ef03d02eabfa51b6d2aa264f67b4f0f5012c3c7fcec1bd26b"
+    "exporterRepairSha256": "5d89f941dd1fcf7ef03d02eabfa51b6d2aa264f67b4f0f5012c3c7fcec1bd26b",
+    "repairedCombinationReview": "HozonMultiWindow-app-enhance/patches/search-diagnostics-export-recheck-20261109/REVIEW.json",
+    "repairedCombinationReviewSha256": "ee6ecd4b22757d2928cbe67fbaa031a0e35c6604be3f2a44eca3d4bdf7de4519",
+    "mainlineReception": "HozonMultiWindow-app-enhance/patches/music-followup-reception-20261109/RECEPTION.json",
+    "productionIntegrated": false
   }
 }
