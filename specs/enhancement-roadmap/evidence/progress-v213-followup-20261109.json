@@ -1,7 +1,7 @@
 {
   "at": "2026-11-09",
   "status": "active_bounded_followup",
-  "release": "V2.0.14 local release verified and received; car1 remains V2.0.13",
+  "release": "V2.0.14 local release received; V2.0.15 integrated static checks passed, independent integration review pending; car1 remains V2.0.13",
   "primaryOwner": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
   "noNewThreads": true,
   "noSubagents": true,
@@ -20,7 +20,7 @@
     {
       "scope": "V213 runtime collection and screenshot + candidate review",
       "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
-      "state": "build sealed; independent intro-preview candidate review continuing",
+      "state": "V213 observations and V214 release sealed; V215 independent production integration review executing",
       "deviceReadOnly": true
     },
     {
@@ -42,13 +42,19 @@
     {
       "scope": "intro first-row preview requested by user",
       "owner": "mainline + existing sole reviewer",
-      "state": "isolated two-source candidate compiled D8 assembled and all36 inherited members SDK-resolved; review pending",
-      "productionChanged": false,
-      "candidateDirectory": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-20261109",
-      "inV214": false
+      "state": "v2 candidate independent review passed; three Java integrated and 94-class generation/104-class SDK assembly verification passed; independent production integration review pending",
+      "productionChanged": true,
+      "candidateDirectory": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109",
+      "inV214": false,
+      "productionReceipt": "HozonMultiWindow-app-enhance/patches/intro-preview-next-20261109/production-verification.json",
+      "revision": "V2.0.15",
+      "packaged": false,
+      "runtimeVerified": false
     }
   ],
   "remainingTickets": [
+    4,
+    5,
     7,
     8,
     9,
