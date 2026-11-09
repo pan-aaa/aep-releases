@@ -1,0 +1,580 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T08:35:29.031076+08:00",
+  "revision": "V2.0.12",
+  "buildId": "multiwindow-05.33.33-20261109-081722089",
+  "sourceCommit": "b65ff350384ba28017852c853045a5436f13fda1",
+  "freezeSha256": "b13098b04327e79883de348421b3eaaa3487a4bcc3561d1ff669d6ba09f93447",
+  "inputCount": 14580,
+  "inputSetSha256": "7fa4bb886ae83584a6643ef8824716da7304c970b81006b992254099c4612f03",
+  "audit": ".work/release-20261109T081655588",
+  "entryResult": {
+    "at": "2026-11-09T08:33:47.361+08:00",
+    "buildId": "multiwindow-05.33.33-20261109-081722089",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "exitCode": 0,
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "finalVerificationSha256": "fadddba4c7737d7383388b6467e9a059736c22d4e6a539bde4cb882fc73a4f15",
+  "featureClasses": 94,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.aep.json",
+      "sha256": "85d5ad00eeb9027cfcb2b141ce38a05bb424f4e18a22676fe71062c1d3a7a68b",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.apk",
+      "sha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e",
+      "size": 207202310
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.json",
+      "sha256": "6083b79943b9767d12ef94a6a8be26561f523f63947977a5b525d5623bf9c4f0",
+      "size": 2157229
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep",
+      "sha256": "9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb",
+      "size": 207212720
+    }
+  ],
+  "v211ArtifactsPreserved": true,
+  "themeColorFinalDexWiringVerified": true,
+  "inheritedPlatformMemberResolution": [
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+      "member": "notifyDataSetChanged()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/BaseAdapter;",
+      "declaration": ".method public notifyDataSetChanged()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setClickable(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setClickable(Z)V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setFocusable(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setFocusable(Z)V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setImportantForAccessibility(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setImportantForAccessibility(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "isAttachedToWindow()Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public isAttachedToWindow()Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getVisibility()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public getVisibility()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWindowVisibility()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public getWindowVisibility()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getHeight()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getHeight()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getHeight()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getWidth()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getWidth()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getWidth()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public postDelayed(Ljava/lang/Runnable;J)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getWidth()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public invalidate()V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setTextSize(IF)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setTextSize(IF)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setGravity(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setGravity(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setIncludeFontPadding(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setIncludeFontPadding(Z)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setPadding(IIII)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setPadding(IIII)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setBackgroundColor(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setBackgroundColor(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setMaxLines(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setMaxLines(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setOnClickListener(Landroid/view/View$OnClickListener;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setOnClickListener(Landroid/view/View$OnClickListener;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setVisibility(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setVisibility(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getContext()Landroid/content/Context;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getContext()Landroid/content/Context;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getPaint()Landroid/text/TextPaint;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public getPaint()Landroid/text/TextPaint;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getPaint()Landroid/text/TextPaint;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public getPaint()Landroid/text/TextPaint;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getPaint()Landroid/text/TextPaint;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public getPaint()Landroid/text/TextPaint;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getLayoutParams()Landroid/view/ViewGroup$LayoutParams;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public getLayoutParams()Landroid/view/ViewGroup$LayoutParams;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getParent()Landroid/view/ViewParent;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getParent()Landroid/view/ViewParent;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getParent()Landroid/view/ViewParent;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getParent()Landroid/view/ViewParent;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setOnClickListener(Landroid/view/View$OnClickListener;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setOnClickListener(Landroid/view/View$OnClickListener;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "post(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public post(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getContext()Landroid/content/Context;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getContext()Landroid/content/Context;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public removeCallbacks(Ljava/lang/Runnable;)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "getContext()Landroid/content/Context;",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getContext()Landroid/content/Context;"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setText(Ljava/lang/CharSequence;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public final setText(Ljava/lang/CharSequence;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setContentDescription(Ljava/lang/CharSequence;)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setContentDescription(Ljava/lang/CharSequence;)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setTextColor(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setTextColor(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setVisibility(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setVisibility(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setEnabled(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setEnabled(Z)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setVisibility(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public setVisibility(I)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "setEnabled(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/TextView;",
+      "declaration": ".method public setEnabled(Z)V"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public postDelayed(Ljava/lang/Runnable;J)Z"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getLeft()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getLeft()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getTop()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getTop()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getRight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getRight()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getBottom()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public final getBottom()I"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "layout(IIII)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;",
+      "declaration": ".method public layout(IIII)V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+      "member": "notifyDataSetChanged()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/BaseAdapter;",
+      "declaration": ".method public notifyDataSetChanged()V"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+      "member": "notifyDataSetChanged()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/widget/BaseAdapter;",
+      "declaration": ".method public notifyDataSetChanged()V"
+    }
+  ],
+  "sdkSha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+  "frozenInputsStillMatch": true,
+  "runtimeVerified": false,
+  "unitTestsRun": false
+}

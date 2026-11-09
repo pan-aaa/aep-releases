@@ -1,0 +1,17 @@
+{
+  "phase": "freeze-after",
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\theme-next-20261109\\freeze_inputs.py",
+    "--check"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAt": "2026-11-09T08:33:47.565+08:00",
+  "pid": 11252,
+  "exitCode": 0,
+  "endedAt": "2026-11-09T08:33:55.488+08:00",
+  "logSha256": "af7a62e9626eece153eadf96fc40eacdf99384062ba71c47f5cc25525f2f77cd"
+}

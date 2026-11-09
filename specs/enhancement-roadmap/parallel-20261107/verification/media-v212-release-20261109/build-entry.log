@@ -1,0 +1,35 @@
+2026-11-09T08:17:22.089+08:00 唯一完整入口 multiwindow-05.33.33-20261109-081722089 审计 E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261109T081655588
+{
+  "endedAt": "2026-11-09T08:24:39.494+08:00",
+  "buildId": "multiwindow-05.33.33-20261109-081722089",
+  "exitCode": 0,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.aep.json",
+      "sha256": "85d5ad00eeb9027cfcb2b141ce38a05bb424f4e18a22676fe71062c1d3a7a68b",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.apk",
+      "sha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e",
+      "size": 207202310
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.json",
+      "sha256": "6083b79943b9767d12ef94a6a8be26561f523f63947977a5b525d5623bf9c4f0",
+      "size": 2157229
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep",
+      "sha256": "9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb",
+      "size": 207212720
+    }
+  ],
+  "historicalOutUnchanged": true,
+  "protectedHostsUnchanged": true,
+  "cleanup": "retained",
+  "cleanupRetried": false,
+  "entryRerun": false,
+  "runtimeVerified": false
+}
+2026-11-09T08:33:47.361+08:00 最终验证 exitCode=0 审计 E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261109T081655588

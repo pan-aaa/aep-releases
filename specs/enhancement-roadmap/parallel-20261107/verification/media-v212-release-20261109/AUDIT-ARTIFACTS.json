@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\aep-structure.stderr.txt",
+    "size": 262,
+    "sha256": "26588a8983617a43aa48481f01816be402f5f095928d00322e1870ca2938e24c"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\aep-structure.stdout.json",
+    "size": 7698,
+    "sha256": "5199180326f318fb9dbbc74cb6bab705782f192f4cd7934dc5799611621c2a37"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\build-console.log",
+    "size": 686,
+    "sha256": "f8f11c13fcef82a067db21b13314c2c94d98a82110d38afafcc77f5fd0a0aaac"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\build-result.json",
+    "size": 1290,
+    "sha256": "0b5c9d0d03b5c7f6aa72eb149811de79aed3c5a8a3759257b5cbc12bba0f4e0a"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\entry-result.json",
+    "size": 233,
+    "sha256": "7517f54c7fc08e11d6fb94292d9e27bb4d55e36bca126f9a57dd672524c30bbf"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\final-feature-static-checks.json",
+    "size": 19078,
+    "sha256": "78f8e731ac10c78c0ad85c5d7f8225e6c64ba7464147863b5692282b2dc55f00"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\final-verification.json",
+    "size": 124085,
+    "sha256": "fadddba4c7737d7383388b6467e9a059736c22d4e6a539bde4cb882fc73a4f15"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\integration-result.json",
+    "size": 3102078,
+    "sha256": "b8d739b37b5854e1a266fff28e9ddc2bdfd6d44e876c10d9dc43293c5851bdc5"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\invocation.json",
+    "size": 3076129,
+    "sha256": "1f04bdf9f078de46e9d7d002e78da59ad3e532d2057d07ddca0a493fb498b9b7"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\static-checks.json",
+    "size": 19078,
+    "sha256": "25311175424c074ce4dbf3e1bb4bc8f5c1c789af4f09177f6b1d5d55be8ef4e7"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\tool-versions.json",
+    "size": 3105,
+    "sha256": "d82737cdeaf736ade5b1d0beb17da24c7b193a8a261a2e1495f1551e5b353a1d"
+  },
+  {
+    "kind": "canonical-audit",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\verify-console.log",
+    "size": 12587,
+    "sha256": "947c799a93764b730192ba53ea1b0077d676ee5a72e3b156753dee6d318719ea"
+  }
+]

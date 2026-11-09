@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "finalApk": {
+    "kind": "final-signed-apk",
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.apk",
+    "size": 207202310,
+    "sha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e"
+  },
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "b7d778ff25b1700a5dcd07088ae87f6e616506da44de11d21100c84f2eeda861",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "49a644f1cee1210ac495f06dd6cbd25cc12b34ddab4674ac927836d09b21f4ff",
+      "classes": 4925
+    }
+  ],
+  "featureClasses": 94,
+  "canonicalClassComparisons": 126,
+  "themeClassComparisons": [
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.smali",
+      "methods": 22,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.smali",
+      "methods": 11,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    }
+  ],
+  "staticErrors": [],
+  "originalNativeLibraries": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "runtime": {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-tjiwlqs8\\multiwindow-05.33.33-20261109-081722089.apk",
+    "apkSha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e",
+    "signature": {
+      "verified": true,
+      "certificateSha256": [
+        "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+      ],
+      "verifier": "apksigner",
+      "contentSignatureVerified": true
+    },
+    "runtimeClassVerified": true,
+    "runtimeVersion": 1,
+    "runtimeDex": "classes.dex",
+    "canonicalSmaliSha256": "bab6165dab41ee5c9bf8f40dbfdaad9ca361e49cc70c92371f02263afb7ee1c0",
+    "entriesVerified": true,
+    "entry": [
+      {
+        "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+        "dex": "classes2.dex",
+        "verified": true,
+        "instructionIndex": 1,
+        "placement": "afterFrameworkSuper",
+        "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "prefixEvidence": [
+          "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+        ],
+        "notInHostCatch": true,
+        "beforeHostInitialization": true
+      }
+    ],
+    "entries": [
+      {
+        "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+        "dex": "classes2.dex",
+        "verified": true,
+        "instructionIndex": 1,
+        "placement": "afterFrameworkSuper",
+        "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "prefixEvidence": [
+          "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+        ],
+        "notInHostCatch": true,
+        "beforeHostInitialization": true
+      }
+    ],
+    "abis": [
+      "arm64-v8a"
+    ],
+    "librarySha256": {
+      "arm64-v8a": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b"
+    },
+    "libraries": {
+      "arm64-v8a": {
+        "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+        "dependencies": [
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "elf16KAligned": true,
+        "elfClass": 64,
+        "elfMachine": 183,
+        "jni": "Java_com_netamade_aep_RuntimeInjector_nativeInitialize",
+        "zipStored": true,
+        "zipDataOffset": 138330112,
+        "zip16KAligned": true,
+        "bundleVerified": true
+      }
+    },
+    "dex": [
+      {
+        "dex": "classes.dex",
+        "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+        "classes": 5503
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "b7d778ff25b1700a5dcd07088ae87f6e616506da44de11d21100c84f2eeda861",
+        "classes": 772
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "49a644f1cee1210ac495f06dd6cbd25cc12b34ddab4674ac927836d09b21f4ff",
+        "classes": 4925
+      }
+    ],
+    "dexZip16k": true,
+    "allDexScanned": true,
+    "tools": {
+      "java": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+      "javac": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+      "apktoolJar": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "apksigner": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat"
+    },
+    "runtimeVerified": false,
+    "allOriginalComponentsReviewed": false,
+    "reviewRequired": "AI 需对照原始 Manifest/继承/进程完成全部原注册组件入口矩阵；指定方法的静态前缀不证明所有进程、PM 缓存、包可见性或实际运行",
+    "cleanup": "retained",
+    "retainedWork": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T081655588\\temp\\aep-final-apk-hgh79860"
+  },
+  "identityAndCompatibilityUnchanged": true,
+  "buildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "runtimeVerified": false
+}

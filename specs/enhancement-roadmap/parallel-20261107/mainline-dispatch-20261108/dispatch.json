@@ -6,42 +6,35 @@
   "allowNewThreads": false,
   "allowSubagents": false,
   "productionOwner": "mainline",
-  "productionBaseline": "V2.0.11 / 064e4f3",
+  "productionBaseline": "V2.0.12 released: source b65ff35; freeze a4b8b31; final94 classes and14580 frozen inputs verified; car validation pending",
   "workers": [
     {
       "threadId": "01a1b3d0-c0ca-78b0-9173-cc1e631579d6",
       "title": "歌词模块并行开发",
-      "task": "网易严格源端同实例状态/位置与桌面合同候选，已交付接收侧Sampler待审",
-      "directory": "lyrics/netease-strict-clock-20261108",
-      "observed": "completed; verification-03 passed; source reader/transport still missing"
+      "task": "制品存储研究已接收；后续合同和歌词主题委派连续空答无执行，候选由主线接手完成",
+      "directory": "lyrics/soda-card-repair-20261108 -> artifact-storage-research-20261108",
+      "observed": "idle; latest theme turn completed without tool marker; no further task dispatched during quick release"
     },
     {
       "threadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
       "title": "原经验歌词试用包",
-      "task": "优先车2网易选项缺失只读取证；QQ严格端点检查点保留排队",
-      "directory": "verification/car2-netease-source-20261108",
-      "observed": "active, CHECKPOINT exists; full car2 address supplied"
+      "task": "V212正式发行完成，等待新的静态工单调度",
+      "directory": "verification/media-v212-release-20261109",
+      "observed": "actual completed release and sealed receipt; mainline four-artifact hashes, final color wiring and full freeze verified"
     },
     {
       "threadId": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
       "title": "几何与 LCC 显示链核验",
-      "task": "七目标绑定已接收；继续action分派、字段键/搬运和间接目标，只读原OEM二进制",
-      "directory": "geometry-lcc/unity-receiver-contract-20261108",
-      "observed": "prior turn completed; 102 mainline receipt checks passed; follow-up sent"
+      "task": "Unity空线/ACC15边界归因接续原检查点",
+      "directory": "geometry-lcc/unity-empty-line-boundary-20261109",
+      "observed": "previous turn terminal 429 confirmed; continuation sent once, final delivery pending"
     }
   ],
   "queue": [
     {
-      "task": "补齐独立制品存储与后续更新下载方案调研",
-      "state": "queued_next_available_worker",
-      "authority": "原调度未完成事项，主线已接管后续计划调度；用户本次提醒核查",
-      "scope": "原调度只有对象存储/GitHub Releases方向性建议，未见独立调研会话或落地；复核单包容量、国内车机下载、私有访问、版本索引、签名/摘要、费用与回滚。只形成一手资料报告及可实施方案，不创建云资源/账号、不上传或发布。",
-      "execution": "现有三条工作线结束后复用可靠现有会话，不新增聊天或挤占当前并发"
-    },
-    {
       "threadId": "01a1b3d0-da86-7840-a753-934f8b12edea",
       "title": "采集包独立验收",
-      "task": "已派发：Unity证据接收及网易Sampler独立规范/规格审查，占释放的第三工作名额"
+      "task": "上轮Unity/网易审查完成；下次接收汽水与网易诊断组合候选，待名额"
     },
     {
       "threadId": "01a1b3d0-c86f-7142-a37a-e6c906a382ff",
@@ -56,11 +49,15 @@
   ],
   "builder": {
     "threadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
-    "status": "V211 completed; current priority car2 read-only diagnosis; no build assigned"
+    "status": "completed and independently received; all six exit codes0; exactly one full build",
+    "audit": ".work/release-20261109T081655588",
+    "pid": 4668,
+    "freeze": "patches/theme-next-20261109/FREEZE.json",
+    "receipt": "E:/muwindown/specs/enhancement-roadmap/evidence/media-v212-release.json"
   },
-  "deviceOperationsAuthorizedByThisDispatch": true,
-  "note": "候选交付后由主线逐方法复核集成；不以消息送达或compile代替实际实现/运行。",
-  "updatedAt": "2026-11-08T21:53:21.132992+08:00",
+  "deviceOperationsAuthorizedByThisDispatch": false,
+  "note": "当前优先快速出包，不以派发/活跃状态代替实际执行。原车2用户只读授权保持，当前派发不新增设备操作。",
+  "updatedAt": "2026-11-09T08:38:30.193910+08:00",
   "supersededWorker": {
     "threadId": "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
     "reason": "two terminal replies repeated historical summary with no task commands; reassigned, no third retry"
@@ -70,5 +67,20 @@
     "authority": "用户报告车2缺网易选项并要求直接拉取已有诊断，已补齐端口",
     "allowed": "connect, target existing logs/pull, package/version/user/install public information, relevant settings read only",
     "excluded": "car1, installs/imports, restart, playback, source switching, broadcasts, enabling collection, settings writes"
+  },
+  "completedReceipts": [
+    "research/16-unity-method-binding-receipt.md",
+    "research/17-static-followups-receipt.md",
+    "research/18-artifact-storage-receipt.md",
+    "research/19-unity-environment-consumer-receipt.md",
+    "E:/muwindown/HozonMultiWindow-app-enhance/patches/theme-next-20261109/INDEPENDENT-REVIEW.json",
+    "evidence/media-v212-release.json",
+    "evidence/media-v212-builder-seal.json"
+  ],
+  "lastVerifiedWorkerStates": {
+    "at": "2026-11-09T07:11:20.709550+08:00",
+    "allThree": "inProgress",
+    "newThreadsCreated": false,
+    "newSubagentsCreated": false
   }
 }
