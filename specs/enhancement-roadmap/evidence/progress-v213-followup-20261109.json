@@ -9,7 +9,7 @@
     {
       "scope": "intro waiting status + OEM detailed failure reasons",
       "owner": "mainline",
-      "state": "independent integration review passed; coordinator approved; commit/freeze/full build next",
+      "state": "V214 approved committed frozen; sole full build started and packaging passed, final signed-artifact verification running",
       "productionChanged": true,
       "candidateDirectories": [
         "HozonMultiWindow-app-enhance/patches/lyric-intro-status-20261109",
@@ -20,7 +20,7 @@
     {
       "scope": "V213 runtime collection and screenshot + candidate review",
       "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
-      "state": "read-only V214 review completed; sole builder awaiting new freeze",
+      "state": "V214 sole builder executing; preview candidate review queued after build closure",
       "deviceReadOnly": true
     },
     {
@@ -32,12 +32,20 @@
     {
       "scope": "bounded query shape/candidate diagnostics",
       "owner": "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
-      "state": "dispatch returned date-only response without tools; not implemented"
+      "state": "second explicit review dispatch again returned date-only with no tools; not executing"
     },
     {
       "scope": "search diagnostics first attempted owner",
       "owner": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
       "state": "returned stale completion without tools; reassigned"
+    },
+    {
+      "scope": "intro first-row preview requested by user",
+      "owner": "mainline + existing sole reviewer",
+      "state": "isolated two-source candidate compiled D8 assembled and all36 inherited members SDK-resolved; review pending",
+      "productionChanged": false,
+      "candidateDirectory": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-20261109",
+      "inV214": false
     }
   ],
   "remainingTickets": [

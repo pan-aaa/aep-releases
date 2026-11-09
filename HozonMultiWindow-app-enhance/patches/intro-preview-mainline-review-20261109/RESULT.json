@@ -1,0 +1,42 @@
+{
+  "status": "mainline_path_reviewed",
+  "candidateSealSha256": "96c2706a9cd86f6b1c5da9ecc5718c2c62eaa8b5564e63027e6a6feb1383eada",
+  "cases": [
+    {
+      "case": "current index stays negative during status",
+      "evidence": "LyricHost keeps index and passes only strings"
+    },
+    {
+      "case": "future row cannot become success",
+      "evidence": "status draw returns before VIEW_DRAW and frameDrawn"
+    },
+    {
+      "case": "current theme",
+      "evidence": "preview uses normal TextPaint updated from artist getCurrentTextColor"
+    },
+    {
+      "case": "first nonempty preview",
+      "evidence": "scans bounded immutable lines without reindexing"
+    },
+    {
+      "case": "reset",
+      "evidence": "clear and setFrame both empty statusPreview"
+    },
+    {
+      "case": "time transition",
+      "evidence": "unchanged McLyricEngine schedules next doc timestamp independent of host present boolean"
+    },
+    {
+      "case": "minimal geometry",
+      "evidence": "75px => lineHeight25, normal textSize15, center baseline plus25 remains in third row; actual pixels unverified"
+    },
+    {
+      "case": "ordinary errors",
+      "evidence": "statusPreview initialized empty per presentation; no document supplies no preview"
+    }
+  ],
+  "independentReview": false,
+  "runtimeVerified": false,
+  "productionUnchanged": true,
+  "unitTestsRun": false
+}
