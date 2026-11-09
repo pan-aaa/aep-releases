@@ -50,6 +50,24 @@
       "revision": "V2.0.15",
       "packaged": false,
       "runtimeVerified": false
+    },
+    {
+      "scope": "numeric metadata shape and candidate filtering diagnostics",
+      "owner": "mainline; existing reviewer next",
+      "state": "isolated candidate implemented, SDK/D8/assembly checks and historical export replay passed; independent review requested",
+      "candidateDirectory": "HozonMultiWindow-app-enhance/patches/search-diagnostics-20261109",
+      "sealedFiles": 125,
+      "sealSha256": "eda9f9287184a5ac9fe97b06bfbe68e7076cabe70c974c88884d4410ec5ea9c4",
+      "productionChanged": false,
+      "packaged": false,
+      "runtimeVerified": false,
+      "commit": "8250194"
+    },
+    {
+      "scope": "source picker expansion and playback-source synchronization screenshots",
+      "owner": "existing release chat direct human follow-up",
+      "state": "read-only investigation and isolated candidate preparation; not integrated or runtime verified",
+      "productionChanged": false
     }
   ],
   "remainingTickets": [
@@ -73,5 +91,14 @@
     "wholeTripRate": false
   },
   "observationReceipt": "HozonMultiWindow-app-enhance/patches/car1-v213-observation-20261109/OBSERVATION.json",
-  "observationEvidenceHashesVerified": 133
+  "observationEvidenceHashesVerified": 133,
+  "v215MainlineRecheck": {
+    "path": "HozonMultiWindow-app-enhance/patches/intro-preview-next-20261109/MAINLINE-CHECK.json",
+    "sha256": "0b4ed52f2c8272207f66bc2bc1054b883ad8c54fa280ca50acf8a8a6c832b755",
+    "inputs": 14581,
+    "changed": 9,
+    "semanticClassesChanged": 3,
+    "semanticClassesPreserved": 91,
+    "independentReview": false
+  }
 }
