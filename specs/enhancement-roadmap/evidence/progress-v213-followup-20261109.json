@@ -112,9 +112,11 @@
     {
       "issue": "展开音源遮挡歌名歌手且点击受影响",
       "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
-      "state": "isolated source-bar candidate SDK/D8/assembly and readback passed; independent acceptance/integration pending",
+      "state": "isolated candidate SDK/D8/assembly/readback and mainline independent Standards/Spec review passed; production integration and runtime pending",
       "integrated": false,
-      "runtimeVerified": false
+      "runtimeVerified": false,
+      "review": "HozonMultiWindow-app-enhance/patches/source-bar-mainline-review-20261109/REVIEW.json",
+      "candidateCommit": "ae4c585"
     },
     {
       "issue": "切换播放器开始播放后卡片音源未跟随",
@@ -140,6 +142,10 @@
     "reviewArtifactsRehashed": 653,
     "fullBuildDispatched": true,
     "fullBuildPassed": false,
-    "deviceWriteAuthorizedByDispatch": false
+    "deviceWriteAuthorizedByDispatch": false,
+    "buildId": "multiwindow-05.33.33-20261109-165052822",
+    "audit": "HozonMultiWindow-app-enhance/.work/release-20261109T165026779",
+    "artifactBuildExitCode": 0,
+    "finalVerification": "still running; not received"
   }
 }
