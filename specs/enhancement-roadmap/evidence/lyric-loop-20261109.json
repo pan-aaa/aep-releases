@@ -1,0 +1,36 @@
+{
+  "status": "reproduced-high-confidence-cause",
+  "readOnly": true,
+  "device": "10.66.40.10:35555",
+  "observedProcess": "4721-202894301495236",
+  "songTitle": "左转灯 (1000 Times +1)",
+  "candidateId": 2755710644,
+  "candidateIdentityBasis": "Exact title and artists agree with independent media-session and screenshot; original accepted document payload not logged, so byte identity is unproven.",
+  "candidateFirstTimestampMs": 15860,
+  "candidateRows": 63,
+  "candidateHasOpeningCredits": false,
+  "loops": [
+    {
+      "blankObservedAt": "2026-11-09T12:56:21.545+08:00",
+      "drawingResumedAt": "2026-11-09T12:56:37.139+08:00",
+      "flow": 92,
+      "request": 93,
+      "newRequestDuringBlank": false
+    },
+    {
+      "documentAcceptedAt": "2026-11-09T12:59:39.835+08:00",
+      "drawingResumedAt": "2026-11-09T12:59:54.673+08:00",
+      "flow": 95,
+      "cacheHit": true,
+      "newRequestDuringBlank": false
+    }
+  ],
+  "cause": "Full empirical LRC is available but starts at 15.86s; indexAt returns -1 before first row and OEM host clears overlay. Loop recurrence with cache hit rules out retrieval cooldown for these blank intervals. OEM empirical path adds 500ms timing adjustment; timestamps are sampled/logged observations rather than exact pixel onset.",
+  "limitations": [
+    "Captured candidate is not an extracted in-memory document.",
+    "Does not establish whether native app intro credits are available through another source/interface.",
+    "Deployment to V213 is coordinated separately and cannot be treated as this diagnosis fixing behavior."
+  ],
+  "productionChanged": false,
+  "rawEvidenceKeptLocal": true
+}
