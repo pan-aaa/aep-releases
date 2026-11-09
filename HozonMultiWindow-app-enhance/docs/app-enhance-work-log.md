@@ -512,3 +512,10 @@
 - 已登记逐源能力与边界，主线接收网易最新169文件、756输入、61JNI声明，最终9命令通过且四失败保留；严格原子播放/seek快照未实现。风火轮车1实际升级为3.3.7-car/356003，原Unity会话完成静态交付后转查新版公开APK，主线负责pull，不读取私有缓存。原广播生命周期候选独立串行双轴审查0发现已到，原封存不变；V213五输入精确预览通过但按用户优先级暂不apply、不另出包。
 - 用户随后明确“已安全驻车，允许导入并重启桌面”。车1系统05.33.33、车型代码5，宿主io.github.netamade 5.2.8/241，条件符合；数据卷可用46071352KiB。V212 AEP摘要和207212720字节复核一致；首次手动structure命令因未设置AEP_JAVAC退出1，配置实际JDK17的AEP_JAVAC/AEP_JAVA后structure复核退出0，输出保留.work/car1-v212-install-20261109。未改包或跳过签名/兼容检查。
 - 当前唯一上传为adb push -Z，目标/data/local/tmp/aep-multiwindow-v212-car1-20261109-0927.aep；传输进行中，必须车端摘要相同后再一次广播导入，按本次路径核对终态/挂载和新进程，再看music_diag。此处是进行中记录，未计导入、重启或像素验收完成；无播放/切源/设置修改、远端仓发布或单元测试。
+
+## 2026-11-09 车1 V212导入终态及音乐诊断接收
+
+- 承接上条传输记录：207212720字节AEP传输完成，车端SHA256精确匹配9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb。仅一次IMPORT_AEP，独立路径/data/local/tmp/aep-multiwindow-v212-car1-20261109-0927.aep；09:35:01.589开始，09:35:15.562增强成功。挂载APK SHA256 d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e，后续只读终态复核仍一致。PID22944→24756并映射目标APK，未额外force-stop或重启。
+- 新F10片段525487字节含11条music_diag，通用7、网易可用性4，0拒绝/输入错误。当前网易选中，flag_one/helper_enabled/source8_present正常；汽水availability ok，风火轮disabled。系统PM用户0确认风火轮installed=true/suspended=false/enabled=3，lastDisabledCaller shell:1000只记录当前归属字符串，不能追溯哪位操作者或会话。未执行启用、切源、播放或设置写入。
+- 原始日志/进程maps/应用dump只留.work，receive-car1-v212-deployment-20261109.py已实际退出0，收据记录各输入摘要与结论边界；部署前car1-music-boundary收据保持不改。核对自有logcat订阅器PID13132命令后仅停止该进程，没有清空设备日志或停止adb服务。
+- 风火轮公开APK3.3.7-car/356003 pull完成17375460字节，车端/本地SHA256 ff73bed40d3a3aa804f57f9c5a2e8b2e4f2723fe0e915bdc1cbb706c72f91956；交原几何会话调查新版合同。原出包会话继续汽水严格源端请求/播放实例/时钟/seek链路；不改冻结生产。第三方连接、歌词像素、主题切换和长期稳定性继续未验证。

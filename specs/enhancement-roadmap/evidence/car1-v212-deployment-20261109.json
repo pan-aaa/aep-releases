@@ -1,0 +1,138 @@
+{
+  "status": "deployment_and_diagnostics_observed",
+  "receivedAt": "2026-11-09T09:42:09.419520+08:00",
+  "serial": "10.66.40.10:35555",
+  "buildId": "multiwindow-05.33.33-20261109-081722089",
+  "authorization": "User confirmed safely parked and authorized V212 import and desktop restart.",
+  "aepSha256": "9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb",
+  "remoteAepPath": "/data/local/tmp/aep-multiwindow-v212-car1-20261109-0927.aep",
+  "remoteAepHashMatches": true,
+  "apkSha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e",
+  "mountedApkHashMatches": true,
+  "importStartDeviceLocalTime": "2026-11-09 09:35:01.589",
+  "importSuccessDeviceLocalTime": "2026-11-09 09:35:15.562",
+  "desktopPidBefore": 22944,
+  "desktopPidAfter": 24756,
+  "importRestartedDesktop": true,
+  "extraForcedRestartPerformed": false,
+  "genericDiagnosticRows": 7,
+  "neteaseAvailabilityRows": 4,
+  "rawMusicDiagRows": 11,
+  "rejectedRows": 0,
+  "selectedSourceObserved": "oem:netease",
+  "lunaAvailabilityObserved": "ok",
+  "fenghuolunAvailabilityObserved": "disabled",
+  "fenghuolunUser0EnabledSetting": 3,
+  "fenghuolunLastDisabledCallerObserved": "shell:1000",
+  "fenghuolunHistoricalWriterIdentified": false,
+  "neteaseReasons": {
+    "flag_one": 1,
+    "helper_enabled": 1,
+    "source8_present": 2
+  },
+  "artifacts": [
+    {
+      "path": ".work/car1-v212-install-20261109/aep-structure.stdout.txt",
+      "bytes": 880,
+      "sha256": "67075333fe7ae4759162c998fa711eff8bdc97b59796a6cbe9e048df66602da5"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/aep-structure.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/import-live.stdout.txt",
+      "bytes": 1385,
+      "sha256": "e0088cef3f7c4452497f7104512619d9f1bf0cf3fa7bc0b32e673b1cc49e59d6"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/import-live.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/mounted-sha-after-request.stdout.txt",
+      "bytes": 122,
+      "sha256": "d87445d030dd85d33b1cdab1ec3326f68856fb5383ad60a2cc7995e693423c5b"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/process-after-request.stdout.txt",
+      "bytes": 7,
+      "sha256": "b9b270ee003fca36b531543ca9a42fd7240e485e72e9f346174da34213ca4e6b"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/target-maps-after-import.stdout.txt",
+      "bytes": 363630,
+      "sha256": "4ea391c55e145df4dbf7539ce2328a377ec4493ecc51571e559ac4bc08e02c81"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/target-logcat-after-import.stdout.txt",
+      "bytes": 60,
+      "sha256": "ad323468101e1b5e8d70c79a34db116ada20b2ed5eb48edd057d62690b5d2711"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/f10-tail-after-import.stdout.txt",
+      "bytes": 525487,
+      "sha256": "2decc06c977f3614d38e04dd9c5a2a5ec0db4ab44d89db24b106271222aa89b4"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/package-com.fenghuolun.audio.player.stdout.txt",
+      "bytes": 52219,
+      "sha256": "9b6bc2f3e6721ec2ad20dc83420a816f7ea9e68742740cdf7c1a4551230beaef"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/terminal-checks.json",
+      "bytes": 590,
+      "sha256": "b2b05cdcb6c780f999524b5b063d0a3931614481da3a68dd27e72ac0c40103ad"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/terminal-aep-sha.stdout.txt",
+      "bytes": 127,
+      "sha256": "997afbcf3cfba505667e52e78d480bd0a86c7f34704b36d9c2837edce00e786d"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/terminal-mounted-sha.stdout.txt",
+      "bytes": 122,
+      "sha256": "d87445d030dd85d33b1cdab1ec3326f68856fb5383ad60a2cc7995e693423c5b"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/terminal-process.stdout.txt",
+      "bytes": 7,
+      "sha256": "b9b270ee003fca36b531543ca9a42fd7240e485e72e9f346174da34213ca4e6b"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/export-after-import/summary.json",
+      "bytes": 3374,
+      "sha256": "5fce08c934769e01288a6603a29b053adf72ad595104df2e218e2d0019c6f2e4"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/export-after-import/netease_availability_summary.json",
+      "bytes": 1348,
+      "sha256": "29bf103986032a65be4c5af689c54bd630a02fc14ddb2249d865a85cf23d6222"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/export-after-import/timeline.csv",
+      "bytes": 985,
+      "sha256": "0a9623bb46acd974566233e5411c6d3ef92a7761ae8c8945744dbee287ea2d35"
+    },
+    {
+      "path": ".work/car1-v212-install-20261109/export-after-import/netease_availability.csv",
+      "bytes": 840,
+      "sha256": "388859313d35c3c9c12dae6b881d1b7469442fd77b48f3071c7679ce64253c9a"
+    }
+  ],
+  "finalAcceptanceSha256": "dbecb4d6e537443cb918029138a2afd892d12278bad97366c29d1e7ffb890fdc",
+  "playbackOrSelectionChangedByCoordinator": false,
+  "packageEnabledSettingsChangedByCoordinator": false,
+  "runtimeExternalLyricsVerified": false,
+  "themePixelsVerified": false,
+  "limitations": [
+    "Raw device logs and package dumps remain local; this receipt contains hashes and bounded conclusions.",
+    "F10 tail is a retained point-in-time sample and does not prove absence of unobserved events.",
+    "Availability is not connection, lyric matching, drawing or visible pixels.",
+    "Current PM lastDisabledCaller does not identify a historical person, task or write time.",
+    "Bounded target logcat snapshot is not a long-term crash or stability audit.",
+    "The prior pre-install receipt remains historical evidence and is not rewritten."
+  ]
+}

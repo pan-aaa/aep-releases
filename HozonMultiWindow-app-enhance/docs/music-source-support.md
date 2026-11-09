@@ -19,4 +19,6 @@
 
 随后用户提供在线车1 10.66.40.10:35555并要求优先适配、先看诊断。只读连接及拉取两份F10成功，共16340780字节、0条music_diag；原始文本也无该标记，导出无输入错误。远端桌面APK摘要为68c369b8037f661695f544f7c4dad86b6c698d6908403c2a43a454cef8350d81，精确匹配旧build multiwindow-05.33.33-20261108-171839487；当前车端并非V212。对照两包DEX的字符串，旧包缺失music_diag/session_compat/external_metadata等标记，V212全部存在。字符串存在仅为内容检查，V212完整接线由既有最终包核验另证。车1安装列表观察到汽水、风火轮、QQ和网易；未观察到酷狗包。媒体快照不能代替桌面连接、歌词或像素验收。主线尚未导入、重启、切源或播放，已询问驻车后导入最新验包成果的授权。
 
+2026-11-09 09:35后续：用户确认驻车并授权后，V212已导入车1；唯一导入终态成功，挂载APK摘要与最终签名APK一致，桌面PID22944→24756。新进程F10片段含11条music_diag（通用7、网易可用性4），导出0拒绝。当前网易选中；flag_one/helper_enabled/source8_present均有观察。汽水availability为ok，尚未观察其桌面连接/匹配/绘制。风火轮availability为disabled，dumpsys用户0 installed=true、suspended=false、enabled=3，与系统用户停用一致；lastDisabledCaller shell:1000不等于定位历史操作者或写入时间，不能据此归因本包。未自动启用风火轮或切换播放。酷狗仍未观察到安装包。上述为有界时点证据，不代表主题像素、第三方歌词或长期稳定性通过。部署收据：specs/enhancement-roadmap/evidence/car1-v212-deployment-20261109.json。此前只读/待安装文字是部署前历史快照。
+
 依据：target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java、SourceDiscovery.java、BrowserSession.java、SourceCapabilities.java，及上级包内 ExternalLyrics.java、SmallLyricView.java、LyricHost.java；同次包验收见 specs/enhancement-roadmap/evidence/media-v212-release.json。后续新增软件优先复用通用接缝；只有实际合同需要时再加专项适配，不能仅加一个名称就宣称歌词支持。
