@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 102
+    .line 176
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 4
 
-    .line 103
+    .line 177
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "MusicDiagnostics"

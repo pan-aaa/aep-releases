@@ -1,7 +1,6 @@
 package com.hozonauto.netahome.dockcard.media;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.os.SystemClock;
@@ -28,7 +27,6 @@ public final class SmallLyricView extends View implements Runnable {
         setClickable(false); setFocusable(false);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         current.setFakeBoldText(true);
-        applyColors();
     }
 
     void setFrame(List<String> text, int row, long duration, long elapsed,
@@ -101,19 +99,14 @@ public final class SmallLyricView extends View implements Runnable {
                 && getWindowVisibility() == VISIBLE;
     }
 
-    private void applyColors() {
-        current.setColor(color("lyric_current_text_color", 0xffd6e7ff));
-        normal.setColor(color("lyric_normal_text_color", 0x72ffffff));
+    // Use the same resolved theme/state colors as the visible OEM metadata.
+    void setTextColors(int currentColor, int normalColor) {
+        if (current.getColor() == currentColor && normal.getColor() == normalColor) return;
+        current.setColor(currentColor);
+        normal.setColor(normalColor);
+        invalidate();
     }
-    private int color(String name, int fallback) {
-        int id = getResources().getIdentifier(name, "color", getContext().getPackageName());
-        try { return id == 0 ? fallback : getResources().getColor(id, getContext().getTheme()); }
-        catch (RuntimeException ignored) { return fallback; }
-    }
-    @Override protected void onConfigurationChanged(Configuration config) {
-        super.onConfigurationChanged(config); applyColors(); invalidate();
-    }
-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); applyColors(); invalidate(); }
+    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); invalidate(); }
     @Override protected void onDetachedFromWindow() {
         removeCallbacks(this); playing = false; super.onDetachedFromWindow();
     }

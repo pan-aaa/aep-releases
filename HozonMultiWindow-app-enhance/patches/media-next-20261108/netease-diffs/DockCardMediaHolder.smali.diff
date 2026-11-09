@@ -1,0 +1,12 @@
+--- target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali:soda-parent
++++ target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali:availability
+@@ -457,6 +457,9 @@
+ 
+     move-result-object v0
+ 
++    const/4 v2, 0x0
++    invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlag(Ljava/lang/String;Z)V
++
+     .line 201
+     new-instance v1, Ljava/lang/StringBuilder;
+ 

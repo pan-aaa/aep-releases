@@ -15,21 +15,31 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class OfflineMusicDiagnostics {
     public static final int SELECT=18, AVAILABILITY=19, BROWSER_CONNECT=20, BROWSER_CLOSE=21,
             CALLBACK_DROP=22, CLEAR=23, CAPABILITY=24, METADATA=25, PLAYBACK=26, PACKAGE_CHANGE=27,
-            SESSION_COMPAT=28, EXTERNAL_METADATA=29, EXTERNAL_PLAYBACK=30;
+            SESSION_COMPAT=28, EXTERNAL_METADATA=29, EXTERNAL_PLAYBACK=30,
+            NETEASE_FLAG_INIT=31, NETEASE_FLAG_CHANGE=32, NETEASE_HELPER=33, NETEASE_DIRECTORY=34;
     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
             METADATA_CHANGED=17, METADATA_MISSING=18, PLAYBACK_MISSING=19, CANDIDATE_MISMATCH=20,
-            CANDIDATE_AMBIGUOUS=21, NETWORK=22, QUEUE_BUSY=23, SESSION_AMBIGUOUS=24, SESSION_MISSING=25;
+            CANDIDATE_AMBIGUOUS=21, NETWORK=22, QUEUE_BUSY=23, SESSION_AMBIGUOUS=24, SESSION_MISSING=25,
+            GEOMETRY_WIDTH=26, GEOMETRY_HEIGHT=27, GEOMETRY_DISC=28, SEARCH_EMPTY=29,
+            TITLE_MISMATCH=30, CANDIDATE_INVALID=31, ARTIST_MISMATCH=32, DURATION_MISMATCH=33,
+            FLAG_MISSING=34, FLAG_ZERO=35, FLAG_ONE=36, FLAG_OTHER=37,
+            HELPER_ENABLED=38, HELPER_DISABLED=39, SOURCE8_PRESENT=40,
+            SOURCE8_FLAG_FILTERED=41, SOURCE8_MISSING=42;
     private static final String[] STAGES={"native_received","native_accepted","native_rejected",
             "provider_started","provider_ineligible","request_started","request_failed","request_matched",
             "document_accepted","document_rejected","host_present","host_no_document","host_geometry",
             "host_hidden","external_route","cache_hit","sample_rejected","view_draw",
-            "selection","availability","browser_connect","browser_close","callback_drop","clear","capability","metadata","playback","package_change","session_compat","external_metadata","external_playback"};
+            "selection","availability","browser_connect","browser_close","callback_drop","clear","capability","metadata","playback","package_change","session_compat","external_metadata","external_playback",
+            "netease_flag_init","netease_flag_change","netease_helper","netease_directory"};
     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
-            "candidate_mismatch","candidate_ambiguous","network","queue_busy","session_ambiguous","session_missing"};
+            "candidate_mismatch","candidate_ambiguous","network","queue_busy","session_ambiguous","session_missing",
+            "geometry_width","geometry_height","geometry_disc","search_empty","title_mismatch",
+            "candidate_invalid","artist_mismatch","duration_mismatch","flag_missing","flag_zero","flag_one","flag_other",
+            "helper_enabled","helper_disabled","source8_present","source8_flag_filtered","source8_missing"};
     private static final String[] FIXED_KEYS={"unknown","oem:bluetooth","oem:usb","oem:fm","oem:mini",
             "oem:qq","oem:ximalaya","oem:vohico","oem:netease","oem:bilibili","oem:yunting",
             "app:com.luna.music.car","app:com.fenghuolun.audio.player"};
@@ -48,6 +58,12 @@ public final class OfflineMusicDiagnostics {
     private static int nextOwner;
     private static final AtomicLong IDS=new AtomicLong(), DROPPED=new AtomicLong();
     private static final String PROCESS=android.os.Process.myPid()+"-"+SystemClock.elapsedRealtimeNanos();
+    // Fixed-size diagnostic state only. Never stores the raw Settings value or a helper/list reference.
+    private static final String[] FLAG_VALUES={"missing","0","1","other","unobserved"};
+    private static final String[] BOOL_VALUES={"0","1","unknown","na"};
+    private static final int[] NETEASE_LAST_STATE=new int[4];
+    private static int neteaseFlagValue=4;
+    private static long neteaseReadSequence, neteaseEventSequence;
     private OfflineMusicDiagnostics() { }
     public static final class Trace {
         final int slot;
@@ -97,6 +113,64 @@ public final class OfflineMusicDiagnostics {
             return trace;
         } catch (Throwable ignored) { return null; }
     }
+    private static final class NeteaseState {
+        final int flag, helperBefore, helperAfter, sourceBefore, sourceAfter, user;
+        final long readSequence, eventSequence;
+        NeteaseState(int beforeHelper,int afterHelper,int beforeSource,int afterSource) {
+            flag=neteaseFlagValue; helperBefore=beforeHelper; helperAfter=afterHelper;
+            sourceBefore=beforeSource; sourceAfter=afterSource;
+            user=android.os.Process.myUid()/100000;
+            readSequence=neteaseReadSequence;
+            if(neteaseEventSequence<Long.MAX_VALUE) neteaseEventSequence++;
+            eventSequence=neteaseEventSequence;
+        }
+        int fingerprint() { return 1+flag+5*(helperBefore+4*(helperAfter+4*(sourceBefore+4*sourceAfter))); }
+        String fields() {
+            return " android_user="+user+" availability_seq="+eventSequence+" flag_read_seq="+readSequence
+                    +" flag_value="+FLAG_VALUES[flag]+" helper_before="+BOOL_VALUES[helperBefore]
+                    +" helper_after="+BOOL_VALUES[helperAfter]+" source8_before="+BOOL_VALUES[sourceBefore]
+                    +" source8_after="+BOOL_VALUES[sourceAfter];
+        }
+    }
+    /** Observe the value already read by OEM code; no Settings access and no raw value retention. */
+    public static synchronized void neteaseFlag(String value,boolean change) {
+        try {
+            neteaseFlagValue=value==null?0:"0".equals(value)?1:"1".equals(value)?2:3;
+            if(neteaseReadSequence<Long.MAX_VALUE) neteaseReadSequence++;
+            enqueue(change?NETEASE_FLAG_CHANGE:NETEASE_FLAG_INIT,FLAG_MISSING+neteaseFlagValue,
+                    source(8),new NeteaseState(3,3,3,3));
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
+    /** Called after the original boolean assignment; it neither changes nor derives the OEM flag. */
+    public static synchronized void neteaseHelper(boolean before,boolean after) {
+        try {
+            enqueue(NETEASE_HELPER,after?HELPER_ENABLED:HELPER_DISABLED,source(8),
+                    new NeteaseState(before?1:0,after?1:0,3,3));
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
+    /** Diagnostic-only bounded read of the existing icon list; unknown never means absent. */
+    public static int neteaseSource8(Object helper) {
+        try {
+            java.lang.reflect.Field field=helper.getClass().getDeclaredField("iconList"); field.setAccessible(true);
+            Object value=field.get(helper); if(!(value instanceof java.util.List<?>)) return 2;
+            java.util.List<?> list=(java.util.List<?>)value;
+            if(list.size()>128) return 2;
+            for(Object bean:list) if(bean!=null) {
+                Object id=bean.getClass().getMethod("getMediaSource").invoke(bean);
+                if(!(id instanceof Integer)) return 2;
+                if(((Integer)id).intValue()==8) return 1;
+            }
+            return 0;
+        } catch(Throwable ignored) { return 2; }
+    }
+    /** Observe a completed merge, including the explicit flag-filtered reason. */
+    public static synchronized void neteaseDirectory(boolean flag,int before,boolean after) {
+        try {
+            int boundedBefore=before==0?0:before==1?1:2;
+            enqueue(NETEASE_DIRECTORY,after?SOURCE8_PRESENT:flag?SOURCE8_MISSING:SOURCE8_FLAG_FILTERED,
+                    source(8),new NeteaseState(3,flag?1:0,boundedBefore,after?1:0));
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
     private static final class Writer {
         static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
                 new ArrayBlockingQueue<Runnable>(128),new ThreadFactory() {
@@ -105,9 +179,13 @@ public final class OfflineMusicDiagnostics {
         static { QUEUE.allowCoreThreadTimeOut(true); }
     }
     public static void record(int stage,int reason,Trace trace) {
+        if(stage>=NETEASE_FLAG_INIT) return; // v3 stages are reserved for the fixed-field observers.
         try { enqueue(stage,reason,trace); } catch (Throwable ignored) { DROPPED.incrementAndGet(); }
     }
     private static synchronized void enqueue(final int stage,final int reason,Trace trace) {
+        enqueue(stage,reason,trace,null);
+    }
+    private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail) {
         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
@@ -118,7 +196,9 @@ public final class OfflineMusicDiagnostics {
         Trace previous=LAST_TRACE[captured.slot][stage][reason];
         boolean same=previous!=null && previous.selection==captured.selection && previous.connection==captured.connection
                 && previous.flow==captured.flow && previous.request==captured.request;
+        if(detail!=null) same=same && NETEASE_LAST_STATE[stage-NETEASE_FLAG_INIT]==detail.fingerprint();
         if(same && last!=0 && mono-last<interval) return;
+        if(detail!=null) NETEASE_LAST_STATE[stage-NETEASE_FLAG_INIT]=detail.fingerprint();
         LAST_TRACE[captured.slot][stage][reason]=captured;
         LAST[captured.slot][stage][reason]=mono;
         final long dropped=DROPPED.get();
@@ -127,12 +207,12 @@ public final class OfflineMusicDiagnostics {
         Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
                 long[] io=RoadTestLog.ssDiagnosticCounters();
-                RoadTestLog.ssLog("music_diag","v=2 process="+PROCESS+" source="+KEYS[captured.slot]
+                RoadTestLog.ssLog("music_diag","v="+(detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
-                        +" source_overflow="+overflow);
+                        +" source_overflow="+overflow+(detail==null?"":detail.fields()));
             } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
         }});
     }

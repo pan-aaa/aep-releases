@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "reviewSha256": "8bbe43eb5695007238356d43a6d82d9da269b3ad013e85f52b0aecc69c09d7cd",
+  "manifestSha256": "f846840e6cee6129d13f8e870ca335a37c789360327260b12ad44f9efda734e5",
+  "productionInputs": 14580,
+  "immutableArtifacts": 231,
+  "manifestFiles": 29,
+  "inventoryUnchanged": true,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "fullBuildStarted": false
+}

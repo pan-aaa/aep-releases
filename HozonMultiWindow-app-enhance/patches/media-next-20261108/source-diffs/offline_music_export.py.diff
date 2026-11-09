@@ -1,0 +1,20 @@
+--- scripts/offline_music_export.py:V211
++++ scripts/offline_music_export.py:candidate
+@@ -5,7 +5,7 @@
+ FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
+ SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
+ STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback'.split()
+-REASONS='observed ok timeout permission identity signer service refused suspended destroyed stale unavailable disabled launch lyrics_unavailable failed cancelled metadata_changed metadata_missing playback_missing candidate_mismatch candidate_ambiguous network queue_busy session_ambiguous session_missing'.split()
++REASONS='observed ok timeout permission identity signer service refused suspended destroyed stale unavailable disabled launch lyrics_unavailable failed cancelled metadata_changed metadata_missing playback_missing candidate_mismatch candidate_ambiguous network queue_busy session_ambiguous session_missing geometry_width geometry_height geometry_disc search_empty title_mismatch candidate_invalid artist_mismatch duration_mismatch'.split()
+ def main():
+  p=argparse.ArgumentParser(description=__doc__);p.add_argument('logs',nargs='+',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+  a.out.mkdir(parents=True,exist_ok=False)
+@@ -58,7 +58,7 @@
+   g['last_stage']=r['stage'];g['last_wall_ms']=r['wall_ms'];g['last_mono_ms']=r['mono_ms']
+   if r['reason']=='ok' or r['stage'] in ['native_accepted','request_matched','document_accepted','host_present','view_draw','cache_hit']:g['last_success_stage']=r['stage']
+   if r['reason'] not in ['ok','observed']:g['last_failure_reason']=r['reason']
+-  if r['stage'] in ['native_rejected','provider_ineligible','request_failed','document_rejected','sample_rejected','callback_drop']:
++  if r['stage'] in ['native_rejected','provider_ineligible','request_failed','document_rejected','sample_rejected','callback_drop','host_geometry']:
+    g['last_failure_stage']=r['stage']
+    if r['reason']=='observed':g['last_failure_reason']='unspecified'
+   if r['reason'] not in ['ok','observed'] and r['reason'] not in g['reasons']:g['reasons'].append(r['reason'])

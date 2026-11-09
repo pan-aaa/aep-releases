@@ -1,0 +1,69 @@
+--- before/target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java
++++ after/target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java
+@@ -47,6 +47,7 @@
+         title = (TextView) required("tv_music_title");
+         subtitle = (TextView) required("tv_music_subtitle");
+         view = new SmallLyricView(root.getContext());
++        view.setTextColors(title.getCurrentTextColor(), subtitle.getCurrentTextColor());
+         root.getOverlay().add(view);
+         root.addOnAttachStateChangeListener(this);
+         root.getViewTreeObserver().addOnPreDrawListener(this);
+@@ -186,7 +187,12 @@
+         holder.clear();
+     }
+ 
+-    @Override public boolean onPreDraw() { McLyricEngine.render(); return true; }
++    @Override public boolean onPreDraw() {
++        // OEM skin updates invalidate these TextViews even while playback is paused.
++        view.setTextColors(title.getCurrentTextColor(), subtitle.getCurrentTextColor());
++        McLyricEngine.render();
++        return true;
++    }
+     @Override public void onViewAttachedToWindow(View v) { McLyricEngine.render(); }
+     @Override public void onViewDetachedFromWindow(View v) { McLyricEngine.release(this, true); }
+ 
+--- before/target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java
++++ after/target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java
+@@ -1,7 +1,6 @@
+ package com.hozonauto.netahome.dockcard.media;
+ 
+ import android.content.Context;
+-import android.content.res.Configuration;
+ import android.graphics.Canvas;
+ import android.graphics.Paint;
+ import android.os.SystemClock;
+@@ -28,7 +27,6 @@
+         setClickable(false); setFocusable(false);
+         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+         current.setFakeBoldText(true);
+-        applyColors();
+     }
+ 
+     void setFrame(List<String> text, int row, long duration, long elapsed,
+@@ -101,19 +99,14 @@
+                 && getWindowVisibility() == VISIBLE;
+     }
+ 
+-    private void applyColors() {
+-        current.setColor(color("lyric_current_text_color", 0xffd6e7ff));
+-        normal.setColor(color("lyric_normal_text_color", 0x72ffffff));
++    // Use the same resolved theme/state colors as the visible OEM metadata.
++    void setTextColors(int currentColor, int normalColor) {
++        if (current.getColor() == currentColor && normal.getColor() == normalColor) return;
++        current.setColor(currentColor);
++        normal.setColor(normalColor);
++        invalidate();
+     }
+-    private int color(String name, int fallback) {
+-        int id = getResources().getIdentifier(name, "color", getContext().getPackageName());
+-        try { return id == 0 ? fallback : getResources().getColor(id, getContext().getTheme()); }
+-        catch (RuntimeException ignored) { return fallback; }
+-    }
+-    @Override protected void onConfigurationChanged(Configuration config) {
+-        super.onConfigurationChanged(config); applyColors(); invalidate();
+-    }
+-    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); applyColors(); invalidate(); }
++    @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); invalidate(); }
+     @Override protected void onDetachedFromWindow() {
+         removeCallbacks(this); playing = false; super.onDetachedFromWindow();
+     }

@@ -274,136 +274,68 @@
     .registers 2
 
     .line 247
-    invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+    instance-of v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
 
-    move-result-object p0
+    if-eqz v0, :cond_1c
 
     .line 248
-    const-string v0, "candidate_mismatch"
+    move-object v0, p0
 
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    check-cast v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
 
-    move-result v0
+    iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;->diagnosticReason:I
 
-    if-nez v0, :cond_37
+    packed-switch v0, :pswitch_data_56
 
-    const-string v0, "search_empty"
+    goto :goto_1c
 
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_15
-
-    goto :goto_37
-
-    .line 249
-    :cond_15
-    const-string v0, "ambiguous_candidate"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_20
-
-    const-string p0, "\u5019\u9009\u4e0d\u552f\u4e00\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+    .line 253
+    :pswitch_d
+    const-string p0, "\u7248\u672c\u65f6\u957f\u672a\u5339\u914d\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
 
     return-object p0
 
-    .line 250
-    :cond_20
-    const-string v0, "no_lyrics"
+    .line 252
+    :pswitch_10
+    const-string p0, "\u6b4c\u624b\u672a\u5339\u914d\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
 
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_34
-
-    const-string v0, "invalid_lrc"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_31
-
-    goto :goto_34
+    return-object p0
 
     .line 251
-    :cond_31
-    const-string p0, "\u68c0\u7d22\u672a\u5b8c\u6210\uff0c\u91cd\u65b0\u9009\u62e9\u53ef\u91cd\u8bd5"
+    :pswitch_13
+    const-string p0, "\u5019\u9009\u4fe1\u606f\u4e0d\u5b8c\u6574\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
 
     return-object p0
 
     .line 250
-    :cond_34
-    :goto_34
-    const-string p0, "\u6ca1\u6709\u53ef\u7528\u65f6\u95f4\u8f74\u6b4c\u8bcd\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+    :pswitch_16
+    const-string p0, "\u66f2\u540d\u672a\u5339\u914d\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
 
     return-object p0
 
-    .line 248
-    :cond_37
-    :goto_37
-    const-string p0, "\u66f2\u540d\uff0f\u6b4c\u624b\uff0f\u65f6\u957f\u672a\u5339\u914d\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+    .line 249
+    :pswitch_19
+    const-string p0, "\u68c0\u7d22\u65e0\u5019\u9009\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
 
     return-object p0
-.end method
 
-.method private static failureReason(Ljava/lang/Exception;)I
-    .registers 2
-
-    .line 254
+    .line 257
+    :cond_1c
+    :goto_1c
     invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 255
+    .line 258
     const-string v0, "candidate_mismatch"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-nez v0, :cond_4c
+    if-nez v0, :cond_53
 
     const-string v0, "search_empty"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_15
-
-    goto :goto_4c
-
-    .line 256
-    :cond_15
-    const-string v0, "ambiguous_candidate"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_20
-
-    const/16 p0, 0x15
-
-    return p0
-
-    .line 257
-    :cond_20
-    const-string v0, "no_lyrics"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_49
-
-    const-string v0, "invalid_lrc"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -411,52 +343,190 @@
 
     if-eqz v0, :cond_31
 
-    goto :goto_49
+    goto :goto_53
+
+    .line 259
+    :cond_31
+    const-string v0, "ambiguous_candidate"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3c
+
+    const-string p0, "\u5019\u9009\u4e0d\u552f\u4e00\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+
+    return-object p0
+
+    .line 260
+    :cond_3c
+    const-string v0, "no_lyrics"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_50
+
+    const-string v0, "invalid_lrc"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_4d
+
+    goto :goto_50
+
+    .line 261
+    :cond_4d
+    const-string p0, "\u68c0\u7d22\u672a\u5b8c\u6210\uff0c\u91cd\u65b0\u9009\u62e9\u53ef\u91cd\u8bd5"
+
+    return-object p0
+
+    .line 260
+    :cond_50
+    :goto_50
+    const-string p0, "\u6ca1\u6709\u53ef\u7528\u65f6\u95f4\u8f74\u6b4c\u8bcd\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+
+    return-object p0
 
     .line 258
-    :cond_31
+    :cond_53
+    :goto_53
+    const-string p0, "\u66f2\u540d\uff0f\u6b4c\u624b\uff0f\u65f6\u957f\u672a\u5339\u914d\uff0c\u663e\u793a\u5a92\u4f53\u4fe1\u606f"
+
+    return-object p0
+
+    :pswitch_data_56
+    .packed-switch 0x1d
+        :pswitch_19
+        :pswitch_16
+        :pswitch_13
+        :pswitch_10
+        :pswitch_d
+    .end packed-switch
+.end method
+
+.method private static failureReason(Ljava/lang/Exception;)I
+    .registers 2
+
+    .line 264
+    instance-of v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
+
+    if-eqz v0, :cond_9
+
+    .line 265
+    check-cast p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;
+
+    iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;->diagnosticReason:I
+
+    return p0
+
+    .line 266
+    :cond_9
+    invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 267
+    const-string v0, "candidate_mismatch"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_55
+
+    const-string v0, "search_empty"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1e
+
+    goto :goto_55
+
+    .line 268
+    :cond_1e
+    const-string v0, "ambiguous_candidate"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_29
+
+    const/16 p0, 0x15
+
+    return p0
+
+    .line 269
+    :cond_29
+    const-string v0, "no_lyrics"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_52
+
+    const-string v0, "invalid_lrc"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3a
+
+    goto :goto_52
+
+    .line 270
+    :cond_3a
     const-string v0, "deadline"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_3b
+    if-eqz v0, :cond_44
 
     const/4 p0, 0x2
 
     return p0
 
-    .line 259
-    :cond_3b
+    .line 271
+    :cond_44
     const-string v0, "cancelled"
 
     invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p0
 
-    if-eqz p0, :cond_46
+    if-eqz p0, :cond_4f
 
     const/16 p0, 0x10
 
     return p0
 
-    .line 260
-    :cond_46
+    .line 272
+    :cond_4f
     const/16 p0, 0x16
 
     return p0
 
-    .line 257
-    :cond_49
-    :goto_49
+    .line 269
+    :cond_52
+    :goto_52
     const/16 p0, 0xe
 
     return p0
 
-    .line 255
-    :cond_4c
-    :goto_4c
+    .line 267
+    :cond_55
+    :goto_55
     const/16 p0, 0x14
 
     return p0
@@ -465,7 +535,7 @@
 .method static frameDrawn(J)V
     .registers 6
 
-    .line 279
+    .line 291
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     if-nez v0, :cond_6
@@ -477,7 +547,7 @@
     :cond_6
     iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->request:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
-    .line 280
+    .line 292
     :goto_8
     if-eqz v0, :cond_3d
 
@@ -515,7 +585,7 @@
 
     if-nez p0, :cond_3d
 
-    .line 282
+    .line 294
     const/4 p0, 0x1
 
     iput-boolean p0, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->displayed:Z
@@ -526,14 +596,14 @@
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->lyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
 
-    .line 283
+    .line 295
     const/16 p1, 0x11
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     invoke-static {p1, p0, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 285
+    .line 297
     :cond_3d
     return-void
 .end method
@@ -678,7 +748,7 @@
 .method static present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
     .registers 16
 
-    .line 263
+    .line 275
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     if-nez v1, :cond_6
@@ -693,7 +763,7 @@
     :goto_8
     move-object v12, v2
 
-    .line 264
+    .line 276
     if-eqz v1, :cond_89
 
     iget-boolean v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->closed:Z
@@ -724,13 +794,13 @@
 
     goto :goto_89
 
-    .line 268
+    .line 280
     :cond_26
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v2
 
-    .line 269
+    .line 281
     iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
 
     iget-object v5, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -751,7 +821,7 @@
 
     return-void
 
-    .line 270
+    .line 282
     :cond_3f
     iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
 
@@ -763,21 +833,21 @@
 
     move-result-wide v2
 
-    .line 271
+    .line 283
     iget-object v4, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     invoke-virtual {v4, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->indexAt(J)I
 
     move-result v4
 
-    .line 272
+    .line 284
     iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     iget-object v6, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     invoke-virtual {v5, v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setDiagnosticTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 273
+    .line 285
     iget-object v5, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     iget-object v6, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
@@ -792,7 +862,7 @@
 
     iget-object v8, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    .line 274
+    .line 286
     invoke-virtual {v8, v4, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->elapsedInLine(IJ)J
 
     move-result-wide v2
@@ -821,7 +891,7 @@
 
     iget-object v11, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
-    .line 273
+    .line 285
     const/4 v10, 0x1
 
     move-object v0, p0
@@ -844,10 +914,10 @@
 
     iput-boolean v0, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->presented:Z
 
-    .line 276
+    .line 288
     return-void
 
-    .line 266
+    .line 278
     :cond_89
     :goto_89
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V

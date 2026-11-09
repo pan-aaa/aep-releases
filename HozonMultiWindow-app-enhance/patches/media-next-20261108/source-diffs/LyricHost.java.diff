@@ -1,0 +1,55 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java:V211
++++ target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java:candidate
+@@ -12,6 +12,9 @@
+ 
+ /** Host reflection is deliberately confined here and checked against the recorded smali ABI. */
+ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
++    // Three 25px rows give the existing renderer 18px current / 15px adjacent text.
++    // The 582x324 external card has an 80px gap; preserve its progress and controls.
++    private static final int EXTERNAL_COMPACT_MIN_HEIGHT = 75;
+     final WeakReference<Object> holder;
+     final ViewGroup root;
+     final SmallLyricView view;
+@@ -79,6 +82,7 @@
+         }
+         try {
+             boolean big = big();
++            boolean external = track != null && (track.source < 1 || track.source > 10);
+             if (big != lastBig) { restore(); lastBig = big; }
+             if (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty()) {
+                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+@@ -96,7 +100,7 @@
+                 override(cover, View.VISIBLE);
+                 Rect disk = box(cover);
+                 if (disk.height() <= 0 || disk.width() <= 0) {
+-                    LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
++                    geometry(OfflineMusicDiagnostics.GEOMETRY_DISC, track);
+                     restore(); view.clear(); return false;
+                 }
+                 top = Math.max(source.bottom + 9, disk.bottom + 20);
+@@ -112,8 +116,10 @@
+             top = Math.max(root.getPaddingTop(), top);
+             bottom = Math.min(root.getHeight() - root.getPaddingBottom(), bottom);
+             int height = Math.min(big ? bottom - top : 145, bottom - top);
+-            if (right <= left || height < 90) {
+-                LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
++            int minimumHeight = external && !big ? EXTERNAL_COMPACT_MIN_HEIGHT : 90;
++            if (right <= left || height < minimumHeight) {
++                geometry(right <= left ? OfflineMusicDiagnostics.GEOMETRY_WIDTH
++                        : OfflineMusicDiagnostics.GEOMETRY_HEIGHT, track);
+                 restore(); view.clear(); return false;
+             }
+             override(nativeLyric, View.INVISIBLE);
+@@ -130,6 +136,12 @@
+         }
+     }
+ 
++    private void geometry(int reason, LyricProtocol.Track track) {
++        OfflineMusicDiagnostics.Trace trace = OfflineMusicDiagnostics.track(track);
++        LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, trace);
++        OfflineMusicDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, reason, trace);
++    }
++
+     private void override(View target, int visibility) {
+         if (target.getVisibility() == visibility) return;
+         overridden.add(target); previous.add(target.getVisibility());

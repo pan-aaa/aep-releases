@@ -55,6 +55,9 @@
 
     move-result-object p1
 
+    const/4 v0, 0x1
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlag(Ljava/lang/String;Z)V
+
     .line 183
     new-instance p2, Ljava/lang/StringBuilder;
 

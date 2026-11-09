@@ -1,0 +1,60 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java:V211
++++ target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java:candidate
+@@ -49,6 +49,12 @@
+         Document(String text, long selected) { lrc = text; candidateId = selected; }
+     }
+ 
++    /** Fixed rejection category only; callers never log search content or metadata. */
++    static final class MatchFailure extends IOException {
++        final int diagnosticReason;
++        MatchFailure(String message, int reason) { super(message); diagnosticReason = reason; }
++    }
++
+     Document fetch(LyricProtocol.Track captured, Cancel cancellation) throws IOException {
+         if (!eligible(captured)) throw new IOException("metadata_unavailable");
+         long deadline = SystemClock.elapsedRealtime() + DEADLINE_MS;
+@@ -85,18 +91,22 @@
+         if (envelope.optInt("code", 200) != 200) throw new IOException("search_status");
+         JSONObject result = envelope.optJSONObject("result");
+         JSONArray songs = result == null ? null : result.optJSONArray("songs");
+-        if (songs == null || songs.length() == 0) throw new IOException("search_empty");
++        if (songs == null || songs.length() == 0)
++            throw new MatchFailure("search_empty", OfflineMusicDiagnostics.SEARCH_EMPTY);
+         long selected = 0, best = Long.MAX_VALUE;
+         boolean ambiguous = false;
++        boolean titleMatched = false, validCandidate = false, artistMatched = false;
+         String title = normalize(track.title), artist = normalize(track.artist);
+         for (int i = 0; i < Math.min(3, songs.length()); i++) {
+             JSONObject song = songs.optJSONObject(i);
+             if (song == null || !title.equals(normalize(song.optString("name", "")))) continue;
++            titleMatched = true;
+             long id = song.optLong("id", 0), duration = song.optLong("duration", song.optLong("dt", 0));
+             JSONArray singers = song.optJSONArray("artists");
+             if (singers == null) singers = song.optJSONArray("ar");
+             if (id <= 0 || duration <= 0 || duration > Integer.MAX_VALUE || singers == null
+                     || singers.length() == 0 || singers.length() > 16) continue;
++            validCandidate = true;
+             StringBuilder joined = new StringBuilder();
+             boolean sameArtist = false;
+             for (int j = 0; j < singers.length(); j++) {
+@@ -109,11 +119,18 @@
+             }
+             sameArtist |= artist.contentEquals(joined);
+             long difference = Math.abs(duration - track.durationMs);
+-            if (!sameArtist || difference > 8000L) continue;
++            if (!sameArtist) continue;
++            artistMatched = true;
++            if (difference > 8000L) continue;
+             if (difference < best) { selected = id; best = difference; ambiguous = false; }
+             else if (difference == best && selected != id) ambiguous = true;
+         }
+-        if (selected == 0 || ambiguous) throw new IOException(ambiguous ? "ambiguous_candidate" : "candidate_mismatch");
++        if (selected == 0) throw new MatchFailure("candidate_mismatch",
++                !titleMatched ? OfflineMusicDiagnostics.TITLE_MISMATCH
++                : !validCandidate ? OfflineMusicDiagnostics.CANDIDATE_INVALID
++                : !artistMatched ? OfflineMusicDiagnostics.ARTIST_MISMATCH
++                : OfflineMusicDiagnostics.DURATION_MISMATCH);
++        if (ambiguous) throw new IOException("ambiguous_candidate");
+         return selected;
+     }
+ 

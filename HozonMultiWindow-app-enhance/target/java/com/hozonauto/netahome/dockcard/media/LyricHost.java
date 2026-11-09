@@ -12,6 +12,9 @@ import java.util.ArrayList;
 
 /** Host reflection is deliberately confined here and checked against the recorded smali ABI. */
 final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
+    // Three 25px rows give the existing renderer 18px current / 15px adjacent text.
+    // The 582x324 external card has an 80px gap; preserve its progress and controls.
+    private static final int EXTERNAL_COMPACT_MIN_HEIGHT = 75;
     final WeakReference<Object> holder;
     final ViewGroup root;
     final SmallLyricView view;
@@ -44,6 +47,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         title = (TextView) required("tv_music_title");
         subtitle = (TextView) required("tv_music_subtitle");
         view = new SmallLyricView(root.getContext());
+        view.setTextColors(title.getCurrentTextColor(), subtitle.getCurrentTextColor());
         root.getOverlay().add(view);
         root.addOnAttachStateChangeListener(this);
         root.getViewTreeObserver().addOnPreDrawListener(this);
@@ -79,6 +83,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         }
         try {
             boolean big = big();
+            boolean external = track != null && (track.source < 1 || track.source > 10);
             if (big != lastBig) { restore(); lastBig = big; }
             if (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty()) {
                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
@@ -96,7 +101,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
                 override(cover, View.VISIBLE);
                 Rect disk = box(cover);
                 if (disk.height() <= 0 || disk.width() <= 0) {
-                    LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
+                    geometry(OfflineMusicDiagnostics.GEOMETRY_DISC, track);
                     restore(); view.clear(); return false;
                 }
                 top = Math.max(source.bottom + 9, disk.bottom + 20);
@@ -112,8 +117,10 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             top = Math.max(root.getPaddingTop(), top);
             bottom = Math.min(root.getHeight() - root.getPaddingBottom(), bottom);
             int height = Math.min(big ? bottom - top : 145, bottom - top);
-            if (right <= left || height < 90) {
-                LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, OfflineMusicDiagnostics.track(track));
+            int minimumHeight = external && !big ? EXTERNAL_COMPACT_MIN_HEIGHT : 90;
+            if (right <= left || height < minimumHeight) {
+                geometry(right <= left ? OfflineMusicDiagnostics.GEOMETRY_WIDTH
+                        : OfflineMusicDiagnostics.GEOMETRY_HEIGHT, track);
                 restore(); view.clear(); return false;
             }
             override(nativeLyric, View.INVISIBLE);
@@ -128,6 +135,12 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         } catch (ReflectiveOperationException | RuntimeException error) {
             restore(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;
         }
+    }
+
+    private void geometry(int reason, LyricProtocol.Track track) {
+        OfflineMusicDiagnostics.Trace trace = OfflineMusicDiagnostics.track(track);
+        LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, trace);
+        OfflineMusicDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, reason, trace);
     }
 
     private void override(View target, int visibility) {
@@ -174,7 +187,12 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         holder.clear();
     }
 
-    @Override public boolean onPreDraw() { McLyricEngine.render(); return true; }
+    @Override public boolean onPreDraw() {
+        // OEM skin updates invalidate these TextViews even while playback is paused.
+        view.setTextColors(title.getCurrentTextColor(), subtitle.getCurrentTextColor());
+        McLyricEngine.render();
+        return true;
+    }
     @Override public void onViewAttachedToWindow(View v) { McLyricEngine.render(); }
     @Override public void onViewDetachedFromWindow(View v) { McLyricEngine.release(this, true); }
 

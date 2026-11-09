@@ -1,0 +1,17 @@
+{
+  "status": "prepared_unapproved",
+  "at": "2026-11-09T07:31:01.313017+08:00",
+  "writes": [
+    {
+      "path": "metadata/release-plan.json",
+      "beforeSha256": "12b1dcdd167633304f5de731c0c9ebc408140a6efd196da5ed215a2a5b393cd8",
+      "afterSha256": "4a02766297a844b2b746286cf6bc9dc9cac448b80ca27d5a29ea8fc5d12b9b58"
+    },
+    {
+      "path": "metadata/aep.json",
+      "beforeSha256": "3f15cfc230c9680c7c72e8c111d1811d9e3394fe41837e1e835636fc20c4d841",
+      "afterSha256": "c568c86550b6ed6f15d4e4b8d5c6794f87211583aa3f9e43265fc7170a7851be"
+    }
+  ],
+  "reviewed": false
+}

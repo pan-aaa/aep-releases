@@ -1,0 +1,12 @@
+--- target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali:soda-parent
++++ target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali:availability
+@@ -54,6 +54,9 @@
+     invoke-static {p1, p2}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p1
++
++    const/4 v0, 0x1
++    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlag(Ljava/lang/String;Z)V
+ 
+     .line 183
+     new-instance p2, Ljava/lang/StringBuilder;

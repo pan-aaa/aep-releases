@@ -1,0 +1,70 @@
+280: 
+281:         @Override
+282:         public void invalidate(Rect dirty) {
+283:             super.invalidate(dirty);
+284:             if (mHostView != null) {
+285:                 mHostView.invalidate(dirty);
+286:             }
+287:         }
+288: 
+289:         @Override
+290:         public void invalidate(int l, int t, int r, int b) {
+291:             super.invalidate(l, t, r, b);
+292:             if (mHostView != null) {
+293:                 mHostView.invalidate(l, t, r, b);
+294:             }
+295:         }
+296: 
+297:         @Override
+298:         public void invalidate() {
+299:             super.invalidate();
+300:             if (mHostView != null) {
+301:                 mHostView.invalidate();
+302:             }
+303:         }
+304: 
+305:         /** @hide */
+306:         @Override
+307:         public void invalidate(boolean invalidateCache) {
+308:             super.invalidate(invalidateCache);
+309:             if (mHostView != null) {
+310:                 mHostView.invalidate(invalidateCache);
+311:             }
+
+334:                 mHostView.invalidateParentIfNeeded();
+335:             }
+336:         }
+337: 
+338:         @Override
+339:         public void onDescendantInvalidated(@NonNull View child, @NonNull View target) {
+340:             if (mHostView != null) {
+341:                 if (mHostView instanceof ViewGroup) {
+342:                     // Propagate invalidate through the host...
+343:                     ((ViewGroup) mHostView).onDescendantInvalidated(mHostView, target);
+344: 
+345:                     // ...and also this view, since it will hold the descendant, and must later
+346:                     // propagate the calls to update display lists if dirty
+347:                     super.onDescendantInvalidated(child, target);
+348:                 } else {
+349:                     // Can't use onDescendantInvalidated because host isn't a ViewGroup - fall back
+350:                     // to invalidating.
+351:                     invalidate();
+352:                 }
+353:             }
+354:         }
+355: 
+356:         @Override
+357:         public ViewParent invalidateChildInParent(int[] location, Rect dirty) {
+358:             if (mHostView != null) {
+359:                 dirty.offset(location[0], location[1]);
+360:                 if (mHostView instanceof ViewGroup) {
+361:                     location[0] = 0;
+362:                     location[1] = 0;
+363:                     super.invalidateChildInParent(location, dirty);
+364:                     return ((ViewGroup) mHostView).invalidateChildInParent(location, dirty);
+365:                 } else {
+366:                     invalidate(dirty);
+367:                 }
+368:             }
+369:             return null;
+370:         }

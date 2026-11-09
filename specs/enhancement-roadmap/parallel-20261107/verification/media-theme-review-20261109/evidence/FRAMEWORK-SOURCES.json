@@ -1,0 +1,47 @@
+[
+  {
+    "source": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\sources\\android-36.1\\android\\widget\\TextView.java",
+    "sha256": "2b77ac8117de58337cafabb983e2d88d1afdc8b99f58754b12165961820975e1",
+    "lineRanges": [
+      [
+        5605,
+        5609
+      ],
+      [
+        5649,
+        5652
+      ],
+      [
+        6994,
+        7023
+      ]
+    ],
+    "boundary": "Local Android SDK 36.1 reference; vehicle framework not extracted."
+  },
+  {
+    "source": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\sources\\android-36.1\\android\\view\\ViewRootImpl.java",
+    "sha256": "eedc1874ce3f7ec0b4aace354f350b0d0b0048eace0db839563857edb836f89e",
+    "lineRanges": [
+      [
+        4487,
+        4564
+      ]
+    ],
+    "boundary": "Local Android SDK 36.1 reference; vehicle framework not extracted."
+  },
+  {
+    "source": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\sources\\android-36.1\\android\\view\\ViewOverlay.java",
+    "sha256": "c27ea404282aa61b4b9f3003322bfe52d60aaac7c0da4e7a21c0030a1ec3ae15",
+    "lineRanges": [
+      [
+        280,
+        311
+      ],
+      [
+        334,
+        370
+      ]
+    ],
+    "boundary": "Local Android SDK 36.1 reference; vehicle framework not extracted."
+  }
+]

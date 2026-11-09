@@ -1,0 +1,78 @@
+4487:         if ((relayoutResult & WindowManagerGlobal.RELAYOUT_RES_FIRST_TIME) != 0) {
+4488:             reportNextDraw("first_relayout");
+4489:         }
+4490: 
+4491:         mCheckIfCanDraw = isSyncRequest || cancelDraw;
+4492: 
+4493:         boolean cancelDueToPreDrawListener = mAttachInfo.mTreeObserver.dispatchOnPreDraw();
+4494:         boolean cancelAndRedraw = cancelDueToPreDrawListener
+4495:                  || (cancelDraw && mDrewOnceForSync);
+4496: 
+4497:         if (!cancelAndRedraw) {
+4498:             // A sync was already requested before the WMS requested sync. This means we need to
+4499:             // sync the buffer, regardless if WMS wants to sync the buffer.
+4500:             if (mActiveSurfaceSyncGroup != null) {
+4501:                 mSyncBuffer = true;
+4502:             }
+4503: 
+4504:             createSyncIfNeeded();
+4505:             notifyDrawStarted(isInWMSRequestedSync());
+4506:             mDrewOnceForSync = true;
+4507: 
+4508:             // If the active SSG is also requesting to sync a buffer, the following needs to happen
+4509:             // 1. Ensure we keep track of the number of active syncs to know when to disable RT
+4510:             //    RT animations that conflict with syncing a buffer.
+4511:             // 2. Add a safeguard SSG to prevent multiple SSG that sync buffers from being submitted
+4512:             //    out of order.
+4513:             if (mActiveSurfaceSyncGroup != null && mSyncBuffer) {
+4514:                 updateSyncInProgressCount(mActiveSurfaceSyncGroup);
+4515:                 safeguardOverlappingSyncs(mActiveSurfaceSyncGroup);
+4516:             }
+4517:         }
+4518: 
+4519:         if (!isViewVisible) {
+4520:             if (mLastTraversalWasVisible) {
+4521:                 logAndTrace("Not drawing due to not visible. Reason=" + viewVisibilityReason);
+4522:             }
+4523:             mLastPerformTraversalsSkipDrawReason = "view_not_visible";
+4524:             if (mPendingTransitions != null && mPendingTransitions.size() > 0) {
+4525:                 for (int i = 0; i < mPendingTransitions.size(); ++i) {
+4526:                     mPendingTransitions.get(i).endChangingAnimations();
+4527:                 }
+4528:                 mPendingTransitions.clear();
+4529:             }
+4530: 
+4531:             handleSyncRequestWhenNoAsyncDraw(mActiveSurfaceSyncGroup, mHasPendingTransactions,
+4532:                     mPendingTransaction, "view not visible");
+4533:             mHasPendingTransactions = false;
+4534:         } else if (cancelAndRedraw) {
+4535:             if (!mWasLastDrawCanceled) {
+4536:                 logAndTrace("Canceling draw."
+4537:                         + " cancelDueToPreDrawListener=" + cancelDueToPreDrawListener
+4538:                         + " cancelDueToSync=" + (cancelDraw && mDrewOnceForSync));
+4539:             }
+4540:             mLastPerformTraversalsSkipDrawReason = cancelDueToPreDrawListener
+4541:                 ? "predraw_" + mAttachInfo.mTreeObserver.getLastDispatchOnPreDrawCanceledReason()
+4542:                 : "cancel_" + cancelReason;
+4543:             // Try again
+4544:             scheduleTraversals();
+4545:         } else {
+4546:             if (mWasLastDrawCanceled) {
+4547:                 logAndTrace("Draw frame after cancel");
+4548:             }
+4549:             if (!mLastTraversalWasVisible) {
+4550:                 logAndTrace("Start draw after previous draw not visible");
+4551:             }
+4552:             if (mPendingTransitions != null && mPendingTransitions.size() > 0) {
+4553:                 for (int i = 0; i < mPendingTransitions.size(); ++i) {
+4554:                     mPendingTransitions.get(i).startChangingAnimations();
+4555:                 }
+4556:                 mPendingTransitions.clear();
+4557:             }
+4558:             if (!performDraw(mActiveSurfaceSyncGroup)) {
+4559:                 handleSyncRequestWhenNoAsyncDraw(mActiveSurfaceSyncGroup, mHasPendingTransactions,
+4560:                         mPendingTransaction, mLastPerformDrawSkippedReason);
+4561:                 mHasPendingTransactions = false;
+4562:             }
+4563:         }
+4564:         mWasLastDrawCanceled = cancelAndRedraw;

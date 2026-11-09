@@ -1,0 +1,121 @@
+{
+  "at": "2026-11-08T23:50:03.750387+08:00",
+  "status": "passed",
+  "sourceUnit": "soda-card-repair-20261108",
+  "generation": {
+    "report": ".work/feature-generation-co__6xtb/report.json",
+    "sha256": "ee32c6da4965ec3fc5107ff29ae912f002b9a5cfb71c70777b1948abfbbf85a0",
+    "classes": 93
+  },
+  "combined": {
+    "status": "passed",
+    "report": ".work/media-integration-check-szz10lzc/report.json",
+    "sha256": "17810a97fc49a6778b9305720e82fe8e69950850327ce41f507f3690bd68a2b1"
+  },
+  "checkedClasses": 98,
+  "staticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [],
+    "counts": {
+      "methods": 660,
+      "invoke": 4360,
+      "booleanFields": 310,
+      "wideOperands": 2171,
+      "localMembers": 4360
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "changedInputs": [
+    {
+      "path": "metadata/release-plan.json",
+      "beforeSha256": "b0fa25128f244b422b78f99806c510de54afea75667c1bec674bd6b88d9bed95",
+      "afterSha256": "12b1dcdd167633304f5de731c0c9ebc408140a6efd196da5ed215a2a5b393cd8"
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "beforeSha256": "7d2d52dcb1f964b10da57942a6cb055afd18099ae566399cb32e9543712156a6",
+      "afterSha256": "f243db9753e8c2ba6218c5e1bd16f0f36ae6f739ca2766ccd80c47d846fca5ce"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "beforeSha256": "9f7e597a460fd9d37ebf3c156373ba90ada7a3e4dd3cc4915e8102340040cd70",
+      "afterSha256": "b6594141f22eac18ef6d20fbe80085288eacd12ff0297ea7c2da0e3c6e6d185f"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+      "beforeSha256": null,
+      "afterSha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "beforeSha256": "6daf6ff2e7f4db5c2135f75008de76aafd9b8e1503458846ff183d0d25bcc7f5",
+      "afterSha256": "1e58d96cda378fe921629a8fee3dd7ac35388750bb8465a3d94f404c323f1f3e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
+      "beforeSha256": "3f6b1a30fb38ca203c981285813f04ab5cda709073242dd8407c916661acff99",
+      "afterSha256": "4a9d13f39d0f761e22e3e41c0144ba360e971bc83af017c112508d86f4eb1d33"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+      "beforeSha256": "a4d756c9b96642859aaef99b760c249f017960a789910b8af1bfb65da3507d20",
+      "afterSha256": "dfd2df3fd0fd9a5ebbb3bf017476514e18ae4d8a5bd7adce0497146606219f32"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "beforeSha256": "f0452fc3a6797f8443cf98d2981c2c8968d4103a04ef37cb2d8e8383c6039dcf",
+      "afterSha256": "2e733907cf3edba64d00e903308b26ab3801801e15b26f9802e71ad3d6bbfe67"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
+      "beforeSha256": "d94be319c3261195998800ebf01c921c985e3f3dc7bb340a21bd23fbd80731d9",
+      "afterSha256": "370af77c9f5d361ca0e962d327a8d711a1d43bc1508f3650539caa26a35e16c8"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+      "beforeSha256": "eb503d59d77dec16cd43c15269e99790689f84c95d706a9decad411db7e8e43b",
+      "afterSha256": "7171ae240eef72052b0b1afc1db57b80869df1d6fe084fb165ec1937d63709e1"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+      "beforeSha256": "895b38f4b6b6ef875423586c28a2a28eb44704cafe995148ac72331ee0bea436",
+      "afterSha256": "3074a04e4288e8cbd35c504a61f53235fe58b3a71af5bb77b7be40ebd818c82a"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+      "beforeSha256": "e7a10dd633fbbb63d172ad43cfba088bea4d9d33f14fef80789ec2e716b2348e",
+      "afterSha256": "5d8082133fa862b9ce8bf8f2d7221fc43bbe044d25232515e715ae4806630d75"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "beforeSha256": "d760a8e74ed58b95e898b5fb8f56337909a5bdfb71e331bbd8faeb3f704b2bf5",
+      "afterSha256": "24e78a6c185982aff38349bcd4f8adfad669d92dfdf26b1fd134f3ffc72dbb75"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "beforeSha256": "1a21a133f1f02fe18bfbb26d6d5d50e8b72642b156ca7b34fea0d7f54248c2ab",
+      "afterSha256": "a1c32ab35f113e56f8f92c3d2bd0172ccd64cf4f30fcaab47b5acb264e5b5756"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "beforeSha256": "b0e45438fc20947c67185b16f9252f4071a83a4aeff5b494eb2819cb72a266af",
+      "afterSha256": "fdae8cb2a277bd4d7faabed29bcf96255c50d3bcfeb125b4e778c86d25d1124f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "c6a486df07833e681ce37d16ffa0b139e8d6798c24ebab23ccf79e8f2dfdb155",
+      "afterSha256": "12af482a89d436d23a5263f30c398b34d203b40ba7f7b3cc4f94e6d5dbba6100"
+    }
+  ],
+  "preservedInputCount": 14563,
+  "releaseApproved": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "pending": [
+    "merge availability diagnostics",
+    "update exact release contract and metadata",
+    "independent combined review",
+    "new freeze and full final APK/AEP checks",
+    "device pixel and lifecycle checks"
+  ]
+}

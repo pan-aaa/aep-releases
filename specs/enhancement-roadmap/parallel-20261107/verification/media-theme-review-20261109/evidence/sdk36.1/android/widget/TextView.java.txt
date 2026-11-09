@@ -1,0 +1,41 @@
+5605:     @android.view.RemotableViewMethod
+5606:     public void setTextColor(@ColorInt int color) {
+5607:         mTextColor = ColorStateList.valueOf(color);
+5608:         updateTextColors();
+5609:     }
+
+5649:     @ColorInt
+5650:     public final int getCurrentTextColor() {
+5651:         return mCurTextColor;
+5652:     }
+
+6994:     private void updateTextColors() {
+6995:         boolean inval = false;
+6996:         final int[] drawableState = getDrawableState();
+6997:         int color = mTextColor.getColorForState(drawableState, 0);
+6998:         if (color != mCurTextColor) {
+6999:             mCurTextColor = color;
+7000:             inval = true;
+7001:         }
+7002:         if (mLinkTextColor != null) {
+7003:             color = mLinkTextColor.getColorForState(drawableState, 0);
+7004:             if (color != mTextPaint.linkColor) {
+7005:                 mTextPaint.linkColor = color;
+7006:                 inval = true;
+7007:             }
+7008:         }
+7009:         if (mHintTextColor != null) {
+7010:             color = mHintTextColor.getColorForState(drawableState, 0);
+7011:             if (color != mCurHintTextColor) {
+7012:                 mCurHintTextColor = color;
+7013:                 if (mText.length() == 0) {
+7014:                     inval = true;
+7015:                 }
+7016:             }
+7017:         }
+7018:         if (inval) {
+7019:             // Text needs to be redrawn with the new color
+7020:             if (mEditor != null) mEditor.invalidateTextDisplayList();
+7021:             invalidate();
+7022:         }
+7023:     }

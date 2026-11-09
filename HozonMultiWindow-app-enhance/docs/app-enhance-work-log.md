@@ -481,3 +481,17 @@
 - 七入口解决名称到方法体地址的定位，未独立证明全部解码语义；action分派、字段键、ADASSignal搬运、虚调用、坐标阈值、材质仲裁与画面仍缺证。07/12保持open，原几何会话已获新目录定点接续任务；无生产/原厂SO/发行输入变更，不为报告重出包。
 - 车2只读复查2026-11-08 22:03:39 CST，当前user0，System.netease_cloudmusic_installed仍null。现有F10摘要没有安装标记写入记录，未确定历史writer或语音同因；用户已获ADB shell写1及回读命令，本线没有执行设置写入。车2唯一执行会话继续有界取证，不操作车1。
 - Git首次暂存自动转换换行，56项封存文件索引核对发现25项摘要不同。已为该交付目录增加.gitattributes -text并精确renormalize，第二次从Git索引原始字节重算56项全部匹配；封存文件本身没有修改。独立验收会话已获规范/规格双轴审查任务，包含本接收及网易Sampler候选，未启动新会话/代理。
+
+
+## 2026-11-09 调度接续与统一包集成
+
+- 用户再次要求主线以调度身份检查全部进度、继续按工单合入出包。三个原执行会话此前429/503终止，已各正常恢复一次；本轮wait_threads确认全部inProgress，网易诊断与制品研究已有命令执行标记。最多三worker，不新建会话或代理；独立验收排队。
+- 汽水小卡五源已按582项候选封存和V211输入精确接收，93功能类受控生成通过；98类660方法4360调用的SDK/OEM ABI与隔离汇编通过。生产收据SODA-PRODUCTION-CHECK记录16输入变化、14563保持；本轮只确认已有检查，不重复生成。发布审批保持false，待网易诊断后统一检查、独立审查、更新版本和冻结。
+- 网易标记诊断候选仍在编译/回读；制品存储与Unity环境消费者尚无最终交付，不以恢复执行计完成。V211成品保留；本轮无设备写入、安装或发布。
+
+## 2026-11-09 歌词主题色快速修复
+
+- 上段为当时快照。后续网易被动诊断已精确逐方法接收，叠加汽水小卡修复完成94类中央生成及102类组合SDK/OEM ABI、隔离汇编，24生产输入变化且14556保持；原出包会话独立双轴复核通过，media-next审批成功，尚未冻结或build。
+- 用户实车反馈歌词未跟主题，明确“当前高亮词用歌名色，其余歌词用歌手色，快速修复快速出包”。查证HzTextView.onSkinUpdate调用setTextColor，XML歌名/歌手分别primary/secondary；增强SmallLyricView只缓存资源色，没有关联原厂主题控件。新theme-next保留旧审批与全量前像，精确接收两Java及版本说明、撤回reviewed标记。当前句取title.getCurrentTextColor，其余取subtitle.getCurrentTextColor；创建后及现有preDraw先同步，完整ARGB保持，仅变化时invalidate，无新轮询或宿主改动。
+- 固定Python执行prepare、regenerate_features --install、verify_combined、finalize均退出0。新生成.work/feature-generation-jbr0huca/report.json SHA4622db6d071f0dac7993d0afa23c20ea329b228ac1a3287accdd659d1fce6146；组合.work/media-integration-check-mcrr7sba/report.json SHA02991a58344a5de6579a174649f1c87d16976e943efa035f08d1c1bfbd2cd59e。94功能类、102组合类通过，主题阶段7输入变化，累计26输入变化；仅上述源、metadata及生成闭包可变，历史122路径合同精确保持。独立复核、提交、冻结和唯一出包随后按本次新目录继续。
+- 不新增或运行单元测试，不安装、不写设置、不推送/发布。静态取色链证实不等于实车效果已验，大小卡、主题切换、暂停、各音源显示仍需最终包实车观察。原厂SO、身份、VIN与兼容条件保持。

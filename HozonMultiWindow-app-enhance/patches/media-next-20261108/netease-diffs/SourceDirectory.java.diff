@@ -1,0 +1,26 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java:soda-parent
++++ target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java:availability
+@@ -4,6 +4,7 @@
+ import android.content.SharedPreferences;
+ import android.graphics.drawable.Drawable;
+ import android.widget.ImageView;
++import com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics;
+ import java.lang.reflect.Constructor;
+ import java.lang.reflect.Field;
+ import java.lang.reflect.Method;
+@@ -82,6 +83,7 @@
+         try {
+             Context c=(Context)field(helper,"mContext"); if(c==null) return;
+             boolean netease=netease(helper); LinkedHashSet<String> joined=members(c), keys=new LinkedHashSet<String>();
++            int neteaseBefore=OfflineMusicDiagnostics.neteaseSource8(helper);
+             JSONArray saved=array(preferences(c).getString(ORDER,"[]"));
+             for(int i=0;i<saved.length();i++) add(keys,c,SourceCatalog.byKey(saved.optString(i)),netease,joined);
+             List<?> legacy=(List<?>)field(helper,"iconList");
+@@ -95,6 +97,7 @@
+             for(String key:keys) {SourceCatalog.Entry e=SourceCatalog.byKey(key);beans.add(ctor.newInstance(e.uiId,e.label));}
+             set(helper,"iconList",beans); save(c,keys);
+             SourceRuntime.directoryChanged(SourceCatalog.byKey(keys.iterator().next()),keys);
++            OfflineMusicDiagnostics.neteaseDirectory(netease,neteaseBefore,keys.contains("oem:netease"));
+         } catch(ReflectiveOperationException error) {throw new IllegalStateException("Source directory ABI mismatch",error);}
+     }
+     private static void add(LinkedHashSet<String> keys,Context c,SourceCatalog.Entry e,boolean netease,LinkedHashSet<String> joined) {

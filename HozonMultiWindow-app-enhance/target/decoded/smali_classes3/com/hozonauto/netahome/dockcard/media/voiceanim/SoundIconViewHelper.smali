@@ -1195,7 +1195,9 @@
     .locals 4
 
     .line 81
+    iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->hasNetEaseSource:Z
     iput-boolean p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->hasNetEaseSource:Z
+    invoke-static {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseHelper(ZZ)V
 
     .line 82
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;

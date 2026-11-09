@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T07:33:30.826041+08:00",
+  "revision": "V2.0.12",
+  "featureGeneration": {
+    "report": ".work/feature-generation-2hic6sql/report.json",
+    "sha256": "4a672ec70f85629f8b6336c822bd15424e1a13df57228e9f9f15836b9a024eab"
+  },
+  "loggingGeneration": {
+    "directory": ".work/logging-generation-r85lmcjf",
+    "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
+  },
+  "combinedVerification": {
+    "status": "passed",
+    "report": ".work/media-integration-check-3hiufciu/report.json",
+    "sha256": "19787e720d737b821a8add63b0b24f126ec7bfefd8d25d5a5b9fcbc6533d2b3f"
+  },
+  "featureClasses": 94,
+  "changedProductionFiles": {
+    "metadata/aep.json": {
+      "beforeSha256": "3f15cfc230c9680c7c72e8c111d1811d9e3394fe41837e1e835636fc20c4d841",
+      "afterSha256": "c568c86550b6ed6f15d4e4b8d5c6794f87211583aa3f9e43265fc7170a7851be"
+    },
+    "metadata/feature-generation.json": {
+      "beforeSha256": "3d4cc2a8ab7ad25fd2c4e3d910313e6a61bb4aa931d2186b0bf53c61da15cdde",
+      "afterSha256": "f52b6e9527a3278f03f7ca9a8dd196c026ce7a6a0dd8c8dc7a17a8284d8b966c"
+    },
+    "metadata/release-plan.json": {
+      "beforeSha256": "b0fa25128f244b422b78f99806c510de54afea75667c1bec674bd6b88d9bed95",
+      "afterSha256": "2ee03ea961667d2f51ec0cb16398fffeeebe1f2bdb6520b52b569888d0ad48f6"
+    },
+    "scripts/offline_music_export.py": {
+      "beforeSha256": "7d2d52dcb1f964b10da57942a6cb055afd18099ae566399cb32e9543712156a6",
+      "afterSha256": "f27cffa016d6effe1e5d664266321ead0f463984cbda5edbc308e5afb801bfd0"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali": {
+      "beforeSha256": "9f2f687273bdcb83f1316098ce68cfc953f29c38c2ddb4155c10011f4346fd29",
+      "afterSha256": "52957229a31e741644f62349266fb86f745e71316c7dd92988bf9a3f57b2f8bd"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali": {
+      "beforeSha256": "8a2742baf4c6c14d9bb705282a869a315828c149b3371cd739f83de95f485389",
+      "afterSha256": "e40f892276b1ae7de70f0a8336d7a312475d918b48fa904626f54443d4f7cefc"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "beforeSha256": "9f7e597a460fd9d37ebf3c156373ba90ada7a3e4dd3cc4915e8102340040cd70",
+      "afterSha256": "b6594141f22eac18ef6d20fbe80085288eacd12ff0297ea7c2da0e3c6e6d185f"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "beforeSha256": null,
+      "afterSha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "beforeSha256": "6daf6ff2e7f4db5c2135f75008de76aafd9b8e1503458846ff183d0d25bcc7f5",
+      "afterSha256": "1e58d96cda378fe921629a8fee3dd7ac35388750bb8465a3d94f404c323f1f3e"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "beforeSha256": "3f6b1a30fb38ca203c981285813f04ab5cda709073242dd8407c916661acff99",
+      "afterSha256": "4a9d13f39d0f761e22e3e41c0144ba360e971bc83af017c112508d86f4eb1d33"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "beforeSha256": "a4d756c9b96642859aaef99b760c249f017960a789910b8af1bfb65da3507d20",
+      "afterSha256": "dfd2df3fd0fd9a5ebbb3bf017476514e18ae4d8a5bd7adce0497146606219f32"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "beforeSha256": "f0452fc3a6797f8443cf98d2981c2c8968d4103a04ef37cb2d8e8383c6039dcf",
+      "afterSha256": "f1f6feab03ae409c6af13ab0afc532e1f00bc4543910520d7eece6a8ff825298"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "beforeSha256": null,
+      "afterSha256": "18679bb02c4fd06b1d541332feea39ad0850e3be43d9368b10f30ff305b224ce"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "beforeSha256": "d94be319c3261195998800ebf01c921c985e3f3dc7bb340a21bd23fbd80731d9",
+      "afterSha256": "408da2126202d2f9a9bb72ab4e392d4afe1fbe13d76324bf4713716c3d24a4b8"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "beforeSha256": "eb503d59d77dec16cd43c15269e99790689f84c95d706a9decad411db7e8e43b",
+      "afterSha256": "750418f49f546e2b1cd076573eca6801db9e4dc0cfdb7a760304f02f89817116"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "beforeSha256": "895b38f4b6b6ef875423586c28a2a28eb44704cafe995148ac72331ee0bea436",
+      "afterSha256": "880380f1590f83554368a4d771df572d45247266ff23388a7668975cc8c3b7c6"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "beforeSha256": "e7a10dd633fbbb63d172ad43cfba088bea4d9d33f14fef80789ec2e716b2348e",
+      "afterSha256": "20ddff5183a0db6bd0df19cd28e2bc4473afc385ec566d85e020063c208a46cc"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "beforeSha256": "6ebdc867a0e05ca260a728c3a1f7b5fb3e1b444527edba5cc0e9a6a38f8ab283",
+      "afterSha256": "88eb1ed7269d5d8a156d35c738ecc523a44d42fbb7cfc9d3df1f02cdde222447"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali": {
+      "beforeSha256": "7798b47cbaa1aa186a8b75b3e69784f1783f8b606549dcd6158a1785f3905395",
+      "afterSha256": "695c9e64edd4646cadb21256527290874b877974c6daea05a8db7d8f318b69c5"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+      "beforeSha256": "d760a8e74ed58b95e898b5fb8f56337909a5bdfb71e331bbd8faeb3f704b2bf5",
+      "afterSha256": "24e78a6c185982aff38349bcd4f8adfad669d92dfdf26b1fd134f3ffc72dbb75"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java": {
+      "beforeSha256": "1a21a133f1f02fe18bfbb26d6d5d50e8b72642b156ca7b34fea0d7f54248c2ab",
+      "afterSha256": "a1c32ab35f113e56f8f92c3d2bd0172ccd64cf4f30fcaab47b5acb264e5b5756"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java": {
+      "beforeSha256": "b0e45438fc20947c67185b16f9252f4071a83a4aeff5b494eb2819cb72a266af",
+      "afterSha256": "fdae8cb2a277bd4d7faabed29bcf96255c50d3bcfeb125b4e778c86d25d1124f"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+      "beforeSha256": "c6a486df07833e681ce37d16ffa0b139e8d6798c24ebab23ccf79e8f2dfdb155",
+      "afterSha256": "662dfdeff88680c27325dae2e12cfaeddcf376157b564ac81dba37c6cbc23e6a"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": {
+      "beforeSha256": "c471bcbee0670f9c670a28d8f250b2c481c05bc6a1fc03f9a02f7f295269fc54",
+      "afterSha256": "35f7e7409e72899dbe041e92dd0f49850e28a31b97ef7ef515ee40c40d29d874"
+    }
+  },
+  "preservedProductionFiles": 14556,
+  "protectedFiles": [
+    "target/decoded/lib/arm64-v8a/libRSSupport.so",
+    "target/decoded/lib/arm64-v8a/libffavc.so",
+    "target/decoded/lib/arm64-v8a/libil2cpp.so",
+    "target/decoded/lib/arm64-v8a/libmain.so",
+    "target/decoded/lib/arm64-v8a/libmmkv.so",
+    "target/decoded/lib/arm64-v8a/libpag.so",
+    "target/decoded/lib/arm64-v8a/librsjni.so",
+    "target/decoded/lib/arm64-v8a/librsjni_androidx.so",
+    "target/decoded/lib/arm64-v8a/libunity.so",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+    "target/java/com/hozonauto/multiwindow/collection/NavCollectionButton.java",
+    "target/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+    "target/java/com/hozonauto/multiwindow/collection/NavLogStore.java",
+    "target/java/com/hozonauto/multiwindow/collection/NavSnapshot.java"
+  ],
+  "loggersUnchanged": true,
+  "collectionAndIconsUnchanged": true,
+  "sodaSmallCardRepairIncluded": true,
+  "neteaseAvailabilityDiagnosticsIncluded": true,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "fullBuildStarted": false,
+  "boundary": "Source/generation/ABI/isolated assembly only; final APK/AEP and vehicle behavior pending."
+}

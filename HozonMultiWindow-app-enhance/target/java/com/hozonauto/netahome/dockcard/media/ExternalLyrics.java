@@ -244,6 +244,16 @@ public final class ExternalLyrics {
         }
     }
     private static String failure(Exception error) {
+        if (error instanceof HistoricalLyricsClient.MatchFailure) {
+            switch (((HistoricalLyricsClient.MatchFailure) error).diagnosticReason) {
+                case OfflineMusicDiagnostics.SEARCH_EMPTY: return "检索无候选，显示媒体信息";
+                case OfflineMusicDiagnostics.TITLE_MISMATCH: return "曲名未匹配，显示媒体信息";
+                case OfflineMusicDiagnostics.CANDIDATE_INVALID: return "候选信息不完整，显示媒体信息";
+                case OfflineMusicDiagnostics.ARTIST_MISMATCH: return "歌手未匹配，显示媒体信息";
+                case OfflineMusicDiagnostics.DURATION_MISMATCH: return "版本时长未匹配，显示媒体信息";
+                default: break;
+            }
+        }
         String reason = error.getMessage();
         if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return "曲名／歌手／时长未匹配，显示媒体信息";
         if ("ambiguous_candidate".equals(reason)) return "候选不唯一，显示媒体信息";
@@ -251,6 +261,8 @@ public final class ExternalLyrics {
         return "检索未完成，重新选择可重试";
     }
     private static int failureReason(Exception error) {
+        if (error instanceof HistoricalLyricsClient.MatchFailure)
+            return ((HistoricalLyricsClient.MatchFailure) error).diagnosticReason;
         String reason = error.getMessage();
         if ("candidate_mismatch".equals(reason) || "search_empty".equals(reason)) return 20;
         if ("ambiguous_candidate".equals(reason)) return 21;
