@@ -35,6 +35,8 @@ def validate(old_audit, freeze_path, plan_path):
     require(Path(sys.executable).resolve() == Path(config['python']).resolve(), 'Use the configured Python')
     require(old_audit.parent == ROOT / '.work', 'Original audit must be a direct .work child')
     receipt = read_json(freeze_path)
+    if freeze_path == ROOT / 'patches/verify-fields-v213-20261109/FREEZE.json':
+        return validate_v213(old_audit, freeze_path, plan_path, config, receipt)
     require(receipt['schemaVersion'] == 1 and receipt['frozen'] is True
             and receipt['scope'] == 'verification-only', 'Not an approved verification freeze')
     require(receipt['originalAudit'] == old_audit.relative_to(ROOT).as_posix(), 'Wrong original audit')
@@ -92,6 +94,57 @@ def validate(old_audit, freeze_path, plan_path):
         protected[str(ROOT / relative)] = change['afterSha256']
     # Anchor new freeze/evidence too, so edits during final verification fail.
     for path in [freeze_path, ROOT / BASE_FREEZE, *[located(p) for p in receipt['evidence']]]:
+        protected[str(path)] = sha(path)
+    return config, receipt, old_inv, protected
+
+
+def validate_v213(old_audit, freeze_path, plan_path, config, receipt):
+    # Separate immutable contract for this artifact; historical V212 repair stays exact.
+    base_path = ROOT / 'patches/music-ui-next-20261109/FREEZE.json'
+    require(sha(base_path) == '04e20b7c9723b1f80a1dab250cb8eaba1d16362f0a484b1ef8b799ee34981c84', 'V213 base freeze changed')
+    original = read_json(base_path)
+    allowed = {'scripts/verify_release.py', 'scripts/reverify_release.py'}
+    require(receipt['schemaVersion'] == 1 and receipt['frozen'] is True and receipt['scope'] == 'verification-only', 'Unapproved repair')
+    require(receipt['baseFreeze'] == {'path': base_path.relative_to(ROOT).as_posix(), 'sha256': sha(base_path)}, 'Wrong repair base')
+    require(old_audit == ROOT / '.work/release-20261109T114544206' and receipt['originalAudit'] == old_audit.relative_to(ROOT).as_posix(), 'Wrong failed audit')
+    require(receipt['buildId'] == 'multiwindow-05.33.33-20261109-114613430', 'Wrong artifact')
+    current = inventory()
+    require(current == receipt['inputs'], 'Repair inputs changed')
+    require(hashlib.sha256(json.dumps(current, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == receipt['inputSetSha256'], 'Repair digest differs')
+    changed = {p for p in original['inputs'].keys() | current.keys() if original['inputs'].get(p) != current.get(p)}
+    require(changed == allowed == set(receipt['changes']), 'Repair exceeds two verifier files')
+    review = read_json(located(receipt['independentReview']['path']))
+    require(sha(located(receipt['independentReview']['path'])) == receipt['independentReview']['sha256'] and review['status'] == 'passed' and review['inputs'] == current, 'Repair review differs')
+    for relative in allowed:
+        require(receipt['changes'][relative] == {'beforeSha256': original['inputs'][relative], 'afterSha256': current[relative]}, 'Repair delta differs')
+        before = ROOT / 'patches/verify-fields-v213-20261109' / (Path(relative).name + '.before')
+        require(sha(before) == original['inputs'][relative], 'Repair baseline snapshot changed')
+    # Original application freeze contains sealed sibling specs evidence. Its
+    # immutable manifest hash is pinned above; keep the original resolution rule.
+    for relative, expected in original['evidence'].items():
+        require(sha(ROOT / relative) == expected, 'Original frozen evidence changed: ' + relative)
+    for relative, expected in [*receipt['evidence'].items(), *review['artifacts'].items()]:
+        require(sha(located(relative)) == expected, 'Repair evidence changed: ' + relative)
+    require(tree_digest(old_audit) == receipt['originalAuditTree'], 'Failure audit changed')
+    old_inv = read_json(old_audit / 'invocation.json')
+    old_entry = read_json(old_audit / 'entry-result.json')
+    old_build = read_json(old_audit / 'build-result.json')
+    require(old_entry['buildExitCode'] == old_build['exitCode'] == 0 and old_entry['finalVerificationExitCode'] == old_entry['exitCode'] == 1, 'Original failure differs')
+    require(old_inv['buildId'] == old_entry['buildId'] == old_build['buildId'] == receipt['buildId'], 'Build identity differs')
+    require(old_inv['releasePlan'] == plan_path and sha(located(plan_path)) == old_inv['releasePlanSha256'], 'Release plan changed')
+    require(old_build['artifacts'] == receipt['artifacts'] and len(receipt['artifacts']) == 4, 'Artifact set differs')
+    for item in receipt['artifacts']:
+        path = Path(item['path']).resolve()
+        require(path.parent == ROOT/'out' and path.stat().st_size == item['size'] and sha(path) == item['sha256'], 'Artifact changed')
+    protected = dict(old_inv['protectedHashes'])
+    require(allowed <= {Path(p).relative_to(ROOT).as_posix() for p in protected}, 'Verifier protection missing')
+    for name, expected in list(protected.items()):
+        relative = Path(name).relative_to(ROOT).as_posix()
+        if relative in allowed:
+            require(expected == original['inputs'][relative] and sha(Path(name)) == current[relative], 'Verifier preimage differs')
+            protected[name] = current[relative]
+        else: require(sha(Path(name)) == expected, 'Original protected input changed: ' + relative)
+    for path in [freeze_path, base_path, located(receipt['independentReview']['path']), *[located(p) for p in receipt['evidence']], *[located(p) for p in review['artifacts']]]:
         protected[str(path)] = sha(path)
     return config, receipt, old_inv, protected
 

@@ -1,0 +1,183 @@
+{
+  "schema": "music-ui-v213-build-attempt-v1",
+  "status": "failed_final_verification",
+  "releaseReady": false,
+  "at": "2026-11-09T12:03:48.924+08:00",
+  "buildId": "multiwindow-05.33.33-20261109-114613430",
+  "sourceCommit": "3d2742d0721048afa0067bcd8f25e9513339d09a",
+  "headAtBuildStart": "cb3f13c1a6af8243b308c968a52d92e02dba6924",
+  "freeze": {
+    "path": "patches/music-ui-next-20261109/FREEZE.json",
+    "sha256": "04e20b7c9723b1f80a1dab250cb8eaba1d16362f0a484b1ef8b799ee34981c84",
+    "inputSetSha256": "3f8eaa00622fdf5af732307de2232000f18f1c448b99c7b5628ca66402b67305",
+    "inputCount": 14581,
+    "beforeExitCode": 0,
+    "afterExitCode": 0
+  },
+  "uniqueEntry": {
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+    ],
+    "startedAt": "2026-11-09T11:45:44.007+08:00",
+    "endedAt": "2026-11-09T11:57:16.114+08:00",
+    "entryRunCount": 1,
+    "entryRerun": false,
+    "existingArtifactReuse": false,
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 1,
+    "outerExitCode": 1
+  },
+  "failure": {
+    "script": "scripts/verify_release.py",
+    "line": 78,
+    "assertion": "canonical_class(source)==canonical_class(final)",
+    "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+    "methodCount": 13,
+    "normalizedMethodEquality": true,
+    "fieldDeclarationMultisetsEqual": true,
+    "nonFieldOutsideEqual": true,
+    "canonicalClassEquality": false,
+    "difference": "sReceiver declaration order differs; all field declaration texts and normalized methods agree",
+    "binaryStaticValuesOffset": 0,
+    "binaryEncodedStaticFields": 10,
+    "classInitializerPresent": false,
+    "diagnosis": ".work/v213-builder-20261109T114450086/canonical-diff/result.json",
+    "binaryEvidence": ".work/v213-builder-20261109T114450086/canonical-diff/dex-fields.json"
+  },
+  "artifactsGeneratedButNotAccepted": [
+    {
+      "path": "out/multiwindow-05.33.33-20261109-114613430.apk",
+      "sha256": "a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a",
+      "bytes": 207202310
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep",
+      "sha256": "9d2ddb6237c9ab55685ae9a480fe0c8cc0f104e32ae2d7bbe061d76ddb0d0de7",
+      "bytes": 207213525
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-114613430.json",
+      "sha256": "2674b059a86d6f2f38f9041732b10ae8670ead901f1ff205d6715c3782faa98b",
+      "bytes": 2157229
+    }
+  ],
+  "completedBuildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "aepCreateScope": "author-create-self-check",
+  "aepEnvelopeFullVerified": false,
+  "identityContinuity": {
+    "enhancementIdUnchanged": true,
+    "activationMode": "vin",
+    "authorKeyFingerprintUnchanged": true,
+    "apkCertificateUnchanged": true,
+    "stockCompatibilityUnchanged": true,
+    "existingAuthorCredentialsReused": true,
+    "vinOrActivationCodeIssued": false
+  },
+  "originalNativeLibraries": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "historicalOutUnchanged": true,
+  "protectedInputsUnchanged": true,
+  "auditDirectory": ".work/release-20261109T114544206",
+  "wrapperDirectory": ".work/v213-builder-20261109T114450086",
+  "evidence": {
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/aep-check.log": "d5b6e1c1261673bb358d9eb80487d52800e8392cf94ccdeba1e3ac8f3ab3b588",
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/aep-create.log": "d4de5f624da44bde5a3d919fa0567d607ecbba682e4212e285c038a5632f30ab",
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/apk-check.log": "2c09646eaf7e9f3bb312ee260369218da7eaea19c697ca5ccf47437bd53e8b83",
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/apk-sign.log": "91d925c5ac7db0c621c8f603adb7a82b1ba536c2a94fcd1bc06406aa633f6f44",
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/apktool-build.log": "671f09eb6dbb33f3528d5857fb4174600a48607842dbc51fd5e1de7a019da59e",
+    ".work/multiwindow-05.33.33-20261109-114613430-logs/runtime.log": "97236500b224ee90d714c9a85076c4ca8c05ba20766ba588fdf9d6a82e7a4fd8",
+    ".work/release-20261109T114544206/build-console.log": "b29568540d0ae814cb9163e535ed84472a5775dd4a0f49ff22ef381843b1876a",
+    ".work/release-20261109T114544206/build-result.json": "0bf51a2b8ec105c5cd81da6d5e9edee22882ebb5a603abf97b4b7487c2c0b668",
+    ".work/release-20261109T114544206/entry-result.json": "bf5bedf1debd52ccda6fed7a29c7634b8465879332cdd539e2cf2605745aedbc",
+    ".work/release-20261109T114544206/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": "119369239743b9079ffc162cc6d33d3460bc14f78fe85fa5a93923cdb8ea90b6",
+    ".work/release-20261109T114544206/final-extracted/classes2.dex": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+    ".work/release-20261109T114544206/integration-result.json": "bb227edfae5c611cabc995e404eca2ba96c197ffdac0691643259986a3a99ae7",
+    ".work/release-20261109T114544206/invocation.json": "f4afba14957167e090e88b38186c4983e5ce70171a5741b129b459e4bd7cba3a",
+    ".work/release-20261109T114544206/static-checks.json": "7c58f0110669b2badd81b9c187b9a3a3bd1b0aebf74d18b2122c49d449283de4",
+    ".work/release-20261109T114544206/tool-versions.json": "d8deb1e862cc50d008101184f1cc146cec72f8e3919cb514168e436be9fb33e8",
+    ".work/release-20261109T114544206/verify-console.log": "1a1521b67874354180d96b04a6eb57b6f41d3cfb73e8afe54aa44e7a91680035",
+    ".work/v213-builder-20261109T114450086/build-entry-console.log": "b5eda12111157d481654e05c52d305a0d7340b76980241af247ee8902c18f0fd",
+    ".work/v213-builder-20261109T114450086/build-entry-invocation.json": "02bff6411786e2aa9ff999568cc65d8f5c78924e2bd2a5e242ee0adbc8492934",
+    ".work/v213-builder-20261109T114450086/build-entry-result.json": "3ab13c57cc8b5b3c71a97693e88e5ea28d5fc5ea3ac812c0c8a336ef703d7b07",
+    ".work/v213-builder-20261109T114450086/canonical-diff/dex-fields.json": "15fe1f42c2341fe600f468fc2e83854d8bb178cbdd0b7ac9dbdde4bc001cd377",
+    ".work/v213-builder-20261109T114450086/canonical-diff/final-outside.txt": "b5566cf017eb4150e2ae4a24c8b0b29964b9c989a30944e37d484f9f4658985b",
+    ".work/v213-builder-20261109T114450086/canonical-diff/final.smali": "119369239743b9079ffc162cc6d33d3460bc14f78fe85fa5a93923cdb8ea90b6",
+    ".work/v213-builder-20261109T114450086/canonical-diff/outside.diff": "b3120612d1b3f16c0e9a67f25b2cbd85700765c8b22ff1bb41e9ef6382f4bfbe",
+    ".work/v213-builder-20261109T114450086/canonical-diff/result.json": "da37790082e8aa5d5698012aedb994b53e7a1e1bd91886356550a7bffffb827e",
+    ".work/v213-builder-20261109T114450086/canonical-diff/source-outside.txt": "40096ee4935062ad4d34ab0e9b68673b6143097f1d503dc67fa65991c8534d41",
+    ".work/v213-builder-20261109T114450086/canonical-diff/source.smali": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144",
+    ".work/v213-builder-20261109T114450086/freeze-after.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v213-builder-20261109T114450086/freeze-after.stdout.json": "579a9b99b56464f19c3a79d4d54bfb752ff68e092549bbdd1645171390bb1b43",
+    ".work/v213-builder-20261109T114450086/freeze-before.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v213-builder-20261109T114450086/freeze-before.stdout.json": "579a9b99b56464f19c3a79d4d54bfb752ff68e092549bbdd1645171390bb1b43",
+    ".work/v213-builder-20261109T114450086/postflight.json": "3680cd6a28e431febaee44ff5972979fb61d76dfe7c167d9efdccef83abdc8ba",
+    ".work/v213-builder-20261109T114450086/preflight.json": "02dfd5f74c6ae2438c1a7f223490e3ce903fd9473c0c9ba3c834009a455cc762",
+    "out/multiwindow-05.33.33-20261109-114613430.apk": "a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a",
+    "out/multiwindow-05.33.33-20261109-114613430.json": "2674b059a86d6f2f38f9041732b10ae8670ead901f1ff205d6715c3782faa98b",
+    "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep": "9d2ddb6237c9ab55685ae9a480fe0c8cc0f104e32ae2d7bbe061d76ddb0d0de7",
+    "patches/music-ui-next-20261109/FREEZE.json": "04e20b7c9723b1f80a1dab250cb8eaba1d16362f0a484b1ef8b799ee34981c84",
+    "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144"
+  },
+  "productionOrFrozenWrites": false,
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "deviceAccess": false,
+  "remoteUpload": false,
+  "nextStep": "Coordinator must independently review any verification-only fix and freeze its exact allowed verification inputs before same-artifact re-verification. This receipt does not permit bypassing the assertion or rebuilding."
+}

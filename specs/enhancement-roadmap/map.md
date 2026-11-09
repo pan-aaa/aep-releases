@@ -130,3 +130,5 @@ tags:
 2026-11-09 实际音源目录规则修订：以桌面iconList判定加入，原厂只作备注，不按包名映射。十二Java及SoundIconViewHelper精确方法处理0/1项、7/9保留、空目录无QQ回填、8号能力变化；小卡进度与歌词几何独立。94功能类生成、104组合类真实ABI及隔离组装通过，38生产输入变更；历史收据保留，独立复审跟进中，未完整出包/上车，工单10仍open。证据：HozonMultiWindow-app-enhance/patches/music-ui-next-20261109/production-verification.json。
 
 2026-11-09 V213音乐UI/实际列表增量独立复审完成，Standards/Spec均0未关闭阻碍。主线已执行批准门禁，REVIEW-RECEIPT.json绑定当前输入，准备提交、冻结并交唯一原builder完整构建；汽水/FHL严格原生供词未完成，经验消歧方案已另派原会话，工单10不关闭。
+
+2026-11-09 V213唯一完整出包生成APK/AEP，但最终发行检查RoadTestReceiver类规范化失败（build0/final1），暂不可交付。真实差异仅字段声明顺序，13方法/10字段定义相同且DEX无encoded初值；失败证据保留music-ui-next-20261109-build。仅验证器两脚本修正候选在verify-fields-v213-20261109，126实际类对照通过，待独立审查和verification-only冻结后续验同成品；未改应用、未上车、未重构建。

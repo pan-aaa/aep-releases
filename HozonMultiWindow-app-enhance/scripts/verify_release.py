@@ -17,8 +17,38 @@ from snapshot_log_methods import parse_methods
 from aep_runtime import DexTools, canonical_smali
 from regenerate_logging import smali, closure, PREFIX, dex_types
 from release_contract import (load_plan,located,verify_versions,check_changes,check_historical_hosts,
-                              check_feature_generation,canonical_class,verify_archive_changes,file_map)
+                              check_feature_generation,verify_archive_changes,file_map, outside_methods)
 from smali_static_checks import definition,check
+def canonical_class(data, normalized, canonical_smali):
+    # DEX field_idx determines declaration order. Compare complete field blocks,
+    # retaining each field's modifiers, type, initializer and annotations.
+    owner, methods = parse_methods(data)
+    lines = canonical_smali(outside_methods(data)).splitlines()
+    remaining, fields, index = [], {}, 0
+    while index < len(lines):
+        line = lines[index]
+        if not line.startswith('.field '):
+            assert line != '.end field', ('Orphan field terminator', owner)
+            remaining.append(line); index += 1; continue
+        declaration = re.match(r'^\.field\s+(?:(?:public|private|protected|static|final|volatile|transient|synthetic|enum)\s+)*([^\s:]+):(\S+)(?:\s+=\s+.+)?$', line)
+        assert declaration, ('Invalid field declaration', owner, line)
+        key = declaration.group(1) + ':' + declaration.group(2)
+        assert key not in fields, ('Duplicate field declaration', owner, key)
+        block = [line]; index += 1
+        if index < len(lines) and lines[index].startswith('.annotation '):
+            depth = 0
+            while index < len(lines) and lines[index] != '.end field':
+                current = lines[index]
+                assert not current.startswith(('.field ', '.class ', '.super ', '.implements ')), ('Unclosed field', owner, key)
+                if current.startswith('.annotation '): depth += 1
+                if current == '.end annotation': depth -= 1
+                assert depth >= 0, ('Invalid field annotation', owner, key)
+                block.append(current); index += 1
+            assert index < len(lines) and depth == 0, ('Unclosed field annotation', owner, key)
+            block.append(lines[index]); index += 1
+        fields[key] = tuple(block)
+    return owner, (tuple(remaining), fields), {key: normalized(value['text'], key)[0] for key, value in methods.items()}
+
 node=next(n for n in ast.parse(baseline['normalizedSource']).body if isinstance(n,ast.FunctionDef) and n.name=='normalized')
 exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'metadata/build-baseline.json'),'exec'))
 inv=json.loads((AUDIT/'invocation.json').read_text(encoding='utf-8'))
