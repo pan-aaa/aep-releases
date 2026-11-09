@@ -9,14 +9,14 @@
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.14",
+  "enhancementRevision": "V2.0.15",
   "loggingGeneration": {
     "directory": ".work/logging-generation-r85lmcjf",
     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
   },
   "featureGeneration": {
-    "report": ".work/feature-generation-apek1gt1/report.json",
-    "sha256": "53296ef18e104eaf5d0b82b27da91f8c18be0068c6b38e8c567f1029382b3ae7"
+    "report": ".work/feature-generation-rpxi0xbm/report.json",
+    "sha256": "8e32cd25ff5b31a9bb7aab5f5fb23f5f42551dbc20b8416dc1d6144f6628d959"
   },
   "allowedChanges": [
     {
@@ -542,7 +542,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
       "beforeSha256": null,
-      "afterSha256": "359a2c06261d23653e2dbfba8e41449517d2e6ea36c70c251d7a20c6da9498d0"
+      "afterSha256": "97c8f689909f30cfb246604a5c84ca934c43d065fe84a730d29e85594ba05746"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
@@ -632,12 +632,12 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
       "beforeSha256": null,
-      "afterSha256": "bbacd9f11f938ceeb2cf8ccf6e8eb5f918f048884d4403b9393dd5c5712a0280"
+      "afterSha256": "15b5e0dd812c7234f879eb615784179251554bf352a6e16e770b4f066a9cb754"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
       "beforeSha256": null,
-      "afterSha256": "8b31600844d6049e0048db2de5a261252d9b7bfd45b53208cfa115c427b6bd7a"
+      "afterSha256": "b784a9700732e81bf51d3ac5361eb467b9c04a07fb8fee56e889828f989a3ad3"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",
@@ -937,7 +937,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
       "beforeSha256": null,
-      "afterSha256": "3496f2a4ac9ed4838e441ee6bed7fe9e0fddb823645b4e2ef731e74aed7a0306"
+      "afterSha256": "c1a434d3d002e656eb77366e24ff27e2fca323989a9229ba95efe31899a769c8"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",

@@ -1,0 +1,12 @@
+{
+  "errors": [],
+  "unresolvedInheritedMembers": [],
+  "counts": {
+    "methods": 826,
+    "invoke": 6079,
+    "booleanFields": 389,
+    "wideOperands": 2208,
+    "localMembers": 6079
+  },
+  "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+}

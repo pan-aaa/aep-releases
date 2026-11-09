@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "inputsRehashed": 14581,
+  "immutableArtifactsRehashed": 653,
+  "reviewFilesRehashed": 124,
+  "review": {
+    "path": "patches/intro-preview-next-review-20261109/REVIEW.json",
+    "sha256": "63948e2db8901e8dd3e8cc7a5522d142adb08315ddffd0210d1594930115a9e8"
+  },
+  "sealSha256": "e66d0a7e3e7b153bf026602b8030ae46c99fe9e0bc16e59caafa529112de3974",
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "runtimeVerified": false,
+  "packaged": false
+}

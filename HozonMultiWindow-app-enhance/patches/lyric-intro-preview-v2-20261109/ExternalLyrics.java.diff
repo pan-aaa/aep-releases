@@ -1,0 +1,11 @@
+--- V214/ExternalLyrics.java
++++ preview-v2/ExternalLyrics.java
+@@ -275,7 +275,7 @@
+         }
+         long position = position(value.playback, now, request.track.durationMs);
+         int index = request.document.indexAt(position);
+-        if (index < 0) { host.presentStatus("等待歌词开始", request.track); return; }
++        // Host owns prelude status/preview and returns false until a real current lyric is present.
+         host.view.setDiagnosticTrace(request.trace);
+         request.presented = host.present(request.document, index, request.document.lineDuration(index, request.track.durationMs),
+                 request.document.elapsedInLine(index, position), value.playback.getState() == PlaybackState.STATE_PLAYING,

@@ -1,0 +1,38 @@
+--- V214/LyricHost.java
++++ preview-v2/LyricHost.java
+@@ -91,6 +91,7 @@
+             LyricDiagnostics.record(LyricDiagnostics.HOST_HIDDEN, OfflineMusicDiagnostics.track(track));
+             restore(); view.clear(); return false;
+         }
++        String statusPreview = "";
+         boolean compact = false;
+         try {
+             boolean big = big();
+@@ -99,9 +100,15 @@
+             if (big != lastBig) { restoreOverlay(); lastBig = big; }
+             // A valid timed document may start after the current playback position.
+             // Keep its identity and timing intact while showing a non-lyric waiting state.
+-            if (status == null && doc != null && doc.timed() && index < 0) {
+-                LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+-                status = "等待歌词开始";
++            if (status == null && doc != null && doc.timed()) {
++                int firstText = 0;
++                while (firstText < doc.lines().size() && doc.lines().get(firstText).isEmpty()) firstText++;
++                if (firstText < doc.lines().size() && index < firstText) {
++                    LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
++                    status = "等待歌词开始";
++                    // Preview only: retain timed rests and the actual index until this first row starts.
++                    statusPreview = doc.lines().get(firstText);
++                }
+             }
+             if (status == null && (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty())) {
+                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+@@ -151,7 +158,7 @@
+             // The paired XML moves title/artist/art above the lyrics, so keep it visible.
+             if (view.getLeft() != left || view.getTop() != top || view.getRight() != right
+                     || view.getBottom() != top + height) view.layout(left, top, right, top + height);
+-            if (status != null) { view.setStatus(status); return false; }
++            if (status != null) { view.setStatus(status, statusPreview); return false; }
+             view.setDiagnosticTrace(OfflineMusicDiagnostics.track(track));
+             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
+             LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT, OfflineMusicDiagnostics.track(track));

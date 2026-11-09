@@ -1,0 +1,714 @@
+{
+  "baselineRevision": "V2.0.14",
+  "classes": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "owner": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "rawChanged": true,
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;",
+      "rawChanged": true,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "rawChanged": true,
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NativeLyricAdapter;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "rawChanged": true,
+      "changedFields": [
+        "statusPreview:Ljava/lang/String;"
+      ],
+      "changedMethods": [
+        "<init>(Landroid/content/Context;)V",
+        "clear()V",
+        "onDraw(Landroid/graphics/Canvas;)V",
+        "setFrame(Ljava/util/List;IJJZJZ)V",
+        "setStatus(Ljava/lang/String;)V",
+        "setStatus(Ljava/lang/String;Ljava/lang/String;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+      "rawChanged": false,
+      "changedFields": [],
+      "changedMethods": []
+    }
+  ],
+  "semanticChanges": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "rawChanged": true,
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "rawChanged": true,
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "rawChanged": true,
+      "changedFields": [
+        "statusPreview:Ljava/lang/String;"
+      ],
+      "changedMethods": [
+        "<init>(Landroid/content/Context;)V",
+        "clear()V",
+        "onDraw(Landroid/graphics/Canvas;)V",
+        "setFrame(Ljava/util/List;IJJZJZ)V",
+        "setStatus(Ljava/lang/String;)V",
+        "setStatus(Ljava/lang/String;Ljava/lang/String;)V"
+      ]
+    }
+  ],
+  "semanticChanged": 3,
+  "semanticallyUnchanged": 91
+}

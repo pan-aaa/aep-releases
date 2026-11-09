@@ -1,0 +1,329 @@
+{
+  "status": "passed",
+  "productionChanged": false,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "commands": [
+    {
+      "label": "compile",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-encoding",
+        "UTF-8",
+        "--release",
+        "8",
+        "-proc:none",
+        "-sourcepath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\empty-sourcepath",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\classes;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\stub-classes",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\java\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java"
+      ]
+    },
+    {
+      "label": "d8",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+        "com.android.tools.r8.D8",
+        "--min-api",
+        "28",
+        "--lib",
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+        "--classpath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\classes",
+        "--classpath",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\stub-classes",
+        "--output",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Binding.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Song.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.class",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\classes\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.class"
+      ]
+    },
+    {
+      "label": "readback",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\dex\\classes.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\smali"
+      ]
+    },
+    {
+      "label": "assemble",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-dayihdxe\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\smali",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\assembled.dex"
+      ]
+    },
+    {
+      "label": "assembled-readback",
+      "exitCode": 0,
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-apek1gt1\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\assembled.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha\\readback"
+      ]
+    }
+  ],
+  "work": "patches\\lyric-intro-preview-v2-20261109\\verification-s71knbha",
+  "staticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getLeft()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getTop()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getRight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getBottom()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "layout(IIII)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setClickable(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setFocusable(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setImportantForAccessibility(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "isAttachedToWindow()Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getVisibility()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWindowVisibility()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      }
+    ],
+    "counts": {
+      "methods": 81,
+      "invoke": 561,
+      "booleanFields": 40,
+      "wideOperands": 226,
+      "localMembers": 234
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "sourceCount": 3,
+  "classCount": 10,
+  "assembledDexSha256": "96c1a695284fede215214aae953c1a9b14d625d49583daa7e8f405046dbbd0ff",
+  "boundary": "Three source corrected preview candidates compiled together against actual SDK and frozen feature classes, D8 and isolated assembly; unresolved platform ancestors remain explicitly listed; no full host ABI or ART/device claim."
+}

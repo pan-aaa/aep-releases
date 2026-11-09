@@ -1,0 +1,26 @@
+{
+  "firstAttempt": {
+    "exitCode": 1,
+    "failure": "Independent check counts differ",
+    "cause": "Audit selected every method of touched host classes; original combined check selects only overlaid host methods.",
+    "productChanged": false
+  },
+  "completedAttempt": {
+    "exitCode": 0,
+    "exactScope": {
+      "classes": 104,
+      "methods": 694,
+      "invokes": 4778,
+      "errors": 0,
+      "unresolved": 0
+    },
+    "completeHostScope": {
+      "classes": 104,
+      "methods": 826,
+      "invokes": 6079,
+      "errors": 0,
+      "unresolved": 0
+    },
+    "handling": "Reconstructed the original method selection independently and retained the broader all-method report. No product or original checker edits, no suppression of errors."
+  }
+}

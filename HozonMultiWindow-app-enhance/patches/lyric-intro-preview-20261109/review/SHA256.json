@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "context/ExternalLyrics.java",
+      "size": 18061,
+      "sha256": "6cb4c94637accb28008c09c6824ad237298d4ed019c9259e87951cdb30ae2a05"
+    },
+    {
+      "path": "context/LyricDiagnostics.java",
+      "size": 1961,
+      "sha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+    },
+    {
+      "path": "context/LyricDocument.java",
+      "size": 6109,
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    {
+      "path": "context/McLyricEngine.java",
+      "size": 26046,
+      "sha256": "bcda4f67ebbd86012569770a2e54f4773c96178f295090172523d0bb6fa0c9d8"
+    },
+    {
+      "path": "context/OfflineMusicDiagnostics.java",
+      "size": 15234,
+      "sha256": "662dfdeff88680c27325dae2e12cfaeddcf376157b564ac81dba37c6cbc23e6a"
+    },
+    {
+      "path": "EVIDENCE-CHECKS.json",
+      "size": 33122,
+      "sha256": "59938ec53b7c97e3c4f56b678a17a26300db671ac6dbb224631ba0d2932108eb"
+    },
+    {
+      "path": "INDEPENDENT-SDK-HOST-STATIC.json",
+      "size": 453,
+      "sha256": "96e2221e1267b32aaa04978ca91c2b2d70b4033f57ecd328949af6b541f3af79"
+    },
+    {
+      "path": "INDEPENDENT-SDK-RESOLUTION.json",
+      "size": 11571,
+      "sha256": "9820ec48878373031e7a7bfdf51d9be88c2bd12779f96d7ab6599b0c62c23263"
+    },
+    {
+      "path": "inputs/before/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "size": 15328,
+      "sha256": "8eb30bb9ca12ebde648ccbc3a041d8a69199f9474147002aaf7aebf71875e086"
+    },
+    {
+      "path": "inputs/before/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "size": 6748,
+      "sha256": "4d49f71ca1481b4e88ebf035b4cddc4f41a3f54e539be09c97bc1bbe8f411fd0"
+    },
+    {
+      "path": "inputs/DESIGN.md",
+      "size": 993,
+      "sha256": "7dbd57249b8761dec3557e0847dd803c36105aaa20ff295e5c2406310dc33cbf"
+    },
+    {
+      "path": "inputs/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "size": 15622,
+      "sha256": "43b27b423448579bfc00758bda2aefbe00bb55161ae8eddbc60873b16fd5793c"
+    },
+    {
+      "path": "inputs/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "size": 7590,
+      "sha256": "c384a15d31fc761a10bd0775eecd81915070b52813f80bbd86c44e92fe0f06a2"
+    },
+    {
+      "path": "PATH-CASES.json",
+      "size": 2631,
+      "sha256": "5c5b998297b361676fa379eba14af1edf26f4f60b9a7bfd51ca4004f12b6a40e"
+    },
+    {
+      "path": "platform_abi.snapshot.py",
+      "size": 1845,
+      "sha256": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b"
+    },
+    {
+      "path": "RESULT.md",
+      "size": 3662,
+      "sha256": "f90451893b4e899ffec527f9977e4bf95d01483a5f3d3ee1cbdcdde313944900"
+    },
+    {
+      "path": "REVIEW.json",
+      "size": 61942,
+      "sha256": "39072fb29cb1e1690a3af5ac94f432c0c5662965921a53d51e366fb7d6c0cebb"
+    },
+    {
+      "path": "verify_review_inputs.py",
+      "size": 10259,
+      "sha256": "4f734aee910812b2e4a5028222b037344f62ead2c984e8b0778665c1a3c57b50"
+    }
+  ]
+}

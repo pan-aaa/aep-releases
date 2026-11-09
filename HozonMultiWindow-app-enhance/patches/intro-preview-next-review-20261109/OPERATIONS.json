@@ -1,0 +1,27 @@
+{
+  "reviewProductionWrites": false,
+  "reviewApprovalWrites": false,
+  "fullBuildRun": false,
+  "generationRun": false,
+  "combinedWrapperRun": false,
+  "unitTestsRun": false,
+  "previousDeviceCommands": [
+    "adb version",
+    "adb devices",
+    "adb get-state"
+  ],
+  "previousDeviceMutation": false,
+  "previousUnexecutedScript": ".work/car1-v214-install-20261109T153356676/deploy_car1.py",
+  "previousScriptExecuted": false,
+  "previousScriptOutsideOriginalReviewWriteBoundary": true,
+  "clarification": "The initial deployment preparation was outside this delegated review scope. Mainline confirms in its current message that two stop-deployment messages were sent; the preparation branch stopped. The script was never executed. Only three read-only ADB commands ran; no push/import/install/restart or device writes occurred.",
+  "candidateVerification": "Separate source-bar candidate compiled in old review/integration/source-bar-20261109; not production or V215 scope.",
+  "previousScriptSha256": "f9d2d591d5d1d946068f224d9719f436fec402ef0ecea7fd071f8ecbac6726ff",
+  "mainlineCorrectionEvidence": {
+    "source": "Mainline message received in this review turn",
+    "toolOutputIds": [
+      "fco_01a1bf3a-927b-7002-8bd6-c8120d409778",
+      "fco_01a1bf3b-dfb3-7c03-af2c-c48e97b63929"
+    ]
+  }
+}

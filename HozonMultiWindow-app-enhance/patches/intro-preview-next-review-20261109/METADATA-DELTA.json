@@ -1,0 +1,17 @@
+{
+  "aepChangedFields": [
+    "/description"
+  ],
+  "releasePlanChangedFields": [
+    "/allowedChanges/35/afterSha256",
+    "/allowedChanges/53/afterSha256",
+    "/allowedChanges/54/afterSha256",
+    "/allowedChanges/77/afterSha256",
+    "/enhancementRevision",
+    "/featureGeneration/report",
+    "/featureGeneration/sha256",
+    "/reviewed"
+  ],
+  "reviewed": false,
+  "revision": "V2.0.15"
+}

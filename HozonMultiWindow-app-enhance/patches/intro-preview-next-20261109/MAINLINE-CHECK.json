@@ -1,0 +1,48 @@
+{
+  "status": "passed-mechanical-mainline-recheck",
+  "independentReview": false,
+  "productionInputs": 14581,
+  "changed": 9,
+  "preserved": 14572,
+  "candidateJavaEquivalent": 3,
+  "generatedClasses": 94,
+  "semanticChanges": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+      "outsideMethodChange": true,
+      "changedMethods": [
+        "<init>(Landroid/content/Context;)V",
+        "clear()V",
+        "onDraw(Landroid/graphics/Canvas;)V",
+        "setFrame(Ljava/util/List;IJJZJZ)V",
+        "setStatus(Ljava/lang/String;)V",
+        "setStatus(Ljava/lang/String;Ljava/lang/String;)V"
+      ]
+    }
+  ],
+  "semanticallyUnchanged": 91,
+  "combination": {
+    "methods": 694,
+    "invoke": 4778,
+    "booleanFields": 333,
+    "wideOperands": 2197,
+    "localMembers": 4778
+  },
+  "productionVerificationSha256": "4650a248da4f9d82d913de6ce53b543cbce44aa19197c915c99dc04143915bde",
+  "runtimeVerified": false,
+  "approvalGranted": false
+}

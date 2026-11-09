@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\lyric-intro-preview-v2-20261109\verification-s71knbha\tmp -XX:-UsePerfData

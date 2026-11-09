@@ -1,0 +1,261 @@
+{
+  "status": "passed",
+  "sdkSha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+  "readerSha256": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b",
+  "resolvedCount": 36,
+  "unresolved": 0,
+  "members": [
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getLeft()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getTop()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getRight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getBottom()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "layout(IIII)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setClickable(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setFocusable(Z)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "setImportantForAccessibility(I)V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "isAttachedToWindow()Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getVisibility()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWindowVisibility()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getHeight()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "getWidth()I",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "member": "invalidate()V",
+      "reason": "may resolve in external ancestor; needs review",
+      "resolvedOwner": "Landroid/view/View;"
+    }
+  ]
+}

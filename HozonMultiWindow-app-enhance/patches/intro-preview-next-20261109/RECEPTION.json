@@ -1,0 +1,13 @@
+{
+  "status": "integrated-static-verification-passed-independent-integration-review-pending",
+  "revision": "V2.0.15",
+  "candidateReviewSha256": "d11008234ab6fdc53d80a075663483ff73d6acf68d9498df6797e2c56feb9328",
+  "appliedSources": [
+    "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java"
+  ],
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "productionVerificationSha256": "4650a248da4f9d82d913de6ce53b543cbce44aa19197c915c99dc04143915bde"
+}
