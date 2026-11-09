@@ -1,0 +1,83 @@
+{
+  "stats": {
+    "samples": 4665,
+    "worker_overlap=True": 3220,
+    "valid=False": 3381,
+    "input_valid=True": 4665,
+    "worker_input_matched=True": 4665,
+    "send_returned=True": 4665,
+    "worker_returned=True": 4665,
+    "worker_overlap=False": 1445,
+    "valid=True": 1284
+  },
+  "ranges": {
+    "callback_ms": [
+      246540295,
+      251434618
+    ],
+    "worker_ms": [
+      246540295,
+      251434618
+    ],
+    "output_ms": [
+      246540296,
+      251434665
+    ],
+    "send_ms": [
+      246540296,
+      251434666
+    ],
+    "finish_ms": [
+      246540297,
+      251434667
+    ],
+    "worker_delay_ms": [
+      0,
+      125
+    ],
+    "output_work_ms": [
+      0,
+      643
+    ],
+    "send_return_ms": [
+      0,
+      197
+    ],
+    "sample_total_ms": [
+      2,
+      696
+    ]
+  },
+  "outputKeys": {
+    "lengths": 4665,
+    "recorded": 4665,
+    "valid": 4665,
+    "rows": 4665
+  },
+  "structure": {
+    "outputStructure": {
+      "lengths": "list",
+      "recorded": "int",
+      "valid": "bool",
+      "rows": "list"
+    }
+  },
+  "controlValues": {},
+  "diagnosticStagesInRetainedRings": {
+    "8": 58735,
+    "7": 4701,
+    "6": 4689,
+    "5": 57651,
+    "11": 57170,
+    "10": 56462,
+    "4": 55956,
+    "1": 55484,
+    "3": 4665,
+    "2": 4665,
+    "13": 4665,
+    "12": 4665,
+    "30": 3026,
+    "23": 3397
+  },
+  "limits": "Ring stage rows can repeat across samples. Stage counts are occurrences in retained windows, not unique events or frame rates. Timing bounds are sampled Java intervals, not Unity frame time."
+}

@@ -1,0 +1,197 @@
+{
+  "status": "analyzed-retained-real-samples",
+  "mountedRevision": "V2.0.15",
+  "mountedSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "pidBefore": "27122",
+  "pidAfter": "27122",
+  "deviceTime": "2026-11-09T23:08:23+0800",
+  "counts": {
+    "parsed": 9337,
+    "samples": 4665,
+    "health": 4672
+  },
+  "sampleWindow": [
+    "2026-11-09T21:49:54.188000+08:00",
+    "2026-11-09T23:11:28.577000+08:00"
+  ],
+  "seqRange": [
+    15385,
+    20049
+  ],
+  "fields": {
+    "valid": {
+      "False": 3381,
+      "True": 1284
+    },
+    "worker_overlap": {
+      "True": 3220,
+      "False": 1445
+    },
+    "input_valid": {
+      "True": 4665
+    },
+    "worker_input_matched": {
+      "True": 4665
+    },
+    "source_advanced": {
+      "False": 829,
+      "True": 3836
+    },
+    "input_atomic": {
+      "False": 4665
+    },
+    "send_returned": {
+      "True": 4665
+    },
+    "worker_returned": {
+      "True": 4665
+    },
+    "unity_ack": {
+      "None": 4665
+    },
+    "rendered": {
+      "unknown": 4665
+    },
+    "failures": {
+      "0": 4665
+    },
+    "dropped": {
+      "0": 4665
+    }
+  },
+  "outputScalarFields": {
+    "recorded=64": 4665,
+    "valid=True": 4665
+  },
+  "lastHealth": {
+    "schema_version": 1,
+    "kind": "health",
+    "session": "149f81d6499f4a02ab11e8fefb41f690",
+    "generation": 0,
+    "elapsed_ms": 251435104,
+    "callback_count": 350622,
+    "worker_count": 350546,
+    "gate": true,
+    "initialized": true,
+    "paused": false,
+    "current_sr": true,
+    "failures": 0,
+    "dropped": 0,
+    "diagnostics": {
+      "v": 1,
+      "last": 2284654,
+      "lost": 2284398,
+      "slots": 0,
+      "omit": 0,
+      "err": 0
+    }
+  },
+  "f10": {
+    "mutwindown-20261109-2153.log": {
+      "lines": 23049,
+      "tags": [
+        [
+          "sr_callback",
+          2864
+        ],
+        [
+          "sr_gate",
+          2861
+        ],
+        [
+          "sr_worker_enter",
+          2853
+        ],
+        [
+          "geom_decision_pts",
+          2849
+        ],
+        [
+          "geom",
+          2838
+        ],
+        [
+          "sr_send_returned",
+          2832
+        ],
+        [
+          "gate",
+          2819
+        ],
+        [
+          "nnp_override_boundary",
+          2808
+        ],
+        [
+          "turn_diag",
+          320
+        ],
+        [
+          "music_diag",
+          4
+        ],
+        [
+          "rotation=2 files",
+          1
+        ]
+      ]
+    },
+    "mutwindown-20261109-2243.log": {
+      "lines": 13591,
+      "tags": [
+        [
+          "sr_callback",
+          1707
+        ],
+        [
+          "sr_gate",
+          1706
+        ],
+        [
+          "sr_worker_enter",
+          1702
+        ],
+        [
+          "geom_decision_pts",
+          1697
+        ],
+        [
+          "geom",
+          1694
+        ],
+        [
+          "sr_send_returned",
+          1690
+        ],
+        [
+          "gate",
+          1682
+        ],
+        [
+          "nnp_override_boundary",
+          1675
+        ],
+        [
+          "turn_diag",
+          32
+        ],
+        [
+          "music_diag",
+          5
+        ],
+        [
+          "rotation=2 files",
+          1
+        ]
+      ]
+    }
+  },
+  "markerOccurrences": {
+    "Unity": 13572,
+    "SR": 13560,
+    "music_diag": 9
+  },
+  "fatalMarkersInRetainedF10": [],
+  "fatalMarkersInTargetLogcat": [],
+  "limits": "Retained growing log copies are not atomic. Log absence does not exclude historical crashes, visible frame loss, Unity consumption or timing regression; worker overlap is not a rendering acknowledgement. No screenshot or device mutation performed."
+}

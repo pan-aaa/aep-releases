@@ -1,0 +1,72 @@
+{
+  "status": "read-only-existing-logs-collected",
+  "serial": "10.66.40.10:35555",
+  "files": [
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-149f81d6499f4a02ab11e8fefb41f690-00000017.jsonl",
+      "listedBytes": 9992777,
+      "mtime": 1794233218,
+      "localBytes": 9992777,
+      "sha256": "d40fe05b9463932a83f1058294f852ae8b7652667f47a1ed02644d306142c285",
+      "path": "raw\\navcollect-149f81d6499f4a02ab11e8fefb41f690-00000017.jsonl",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-149f81d6499f4a02ab11e8fefb41f690-00000018.jsonl",
+      "listedBytes": 9992189,
+      "mtime": 1794234244,
+      "localBytes": 9992189,
+      "sha256": "f340be7b0a4cbc814b6826276cba12d4101d0bf421c0098711d9166f296f3c91",
+      "path": "raw\\navcollect-149f81d6499f4a02ab11e8fefb41f690-00000018.jsonl",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-149f81d6499f4a02ab11e8fefb41f690-00000019.jsonl",
+      "listedBytes": 9991754,
+      "mtime": 1794235267,
+      "localBytes": 9991754,
+      "sha256": "a158a0e044027132791bebf5a00da15aea89ed3dfa922334e3b8a5a7cf82a94c",
+      "path": "raw\\navcollect-149f81d6499f4a02ab11e8fefb41f690-00000019.jsonl",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-149f81d6499f4a02ab11e8fefb41f690-00000020.jsonl",
+      "listedBytes": 9992534,
+      "mtime": 1794236290,
+      "localBytes": 9992534,
+      "sha256": "f4c03cc366c9e1869da6e3f3d19785232d77f5b97c13bef0919bb1a11580bd94",
+      "path": "raw\\navcollect-149f81d6499f4a02ab11e8fefb41f690-00000020.jsonl",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-149f81d6499f4a02ab11e8fefb41f690-00000021.jsonl",
+      "listedBytes": 5997001,
+      "mtime": 1794236903,
+      "localBytes": 7811511,
+      "sha256": "594ac13046b5321e05446bd888344af2b2a5ed4b77ca56cd0586a7441a5aa241",
+      "path": "raw\\navcollect-149f81d6499f4a02ab11e8fefb41f690-00000021.jsonl",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-2153.log",
+      "listedBytes": 9999351,
+      "mtime": 1794235400,
+      "localBytes": 9999351,
+      "sha256": "ac87fcdfb855e69d201b511c7d493b7625307bbac6aed9efed1c5d36614b9927",
+      "path": "raw\\mutwindown-20261109-2153.log",
+      "liveFileMayGrow": true
+    },
+    {
+      "remote": "/storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-2243.log",
+      "listedBytes": 4965419,
+      "mtime": 1794236903,
+      "localBytes": 5885216,
+      "sha256": "a3fbd2e515d5e0f84f8b9423b6161c67075eddf8bf55d813416d7cd9cfe36eb0",
+      "path": "raw\\mutwindown-20261109-2243.log",
+      "liveFileMayGrow": true
+    }
+  ],
+  "budgetBytes": 75000000,
+  "deviceWrites": false,
+  "screenCaptured": false
+}

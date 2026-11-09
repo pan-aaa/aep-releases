@@ -1,0 +1,54 @@
+{
+  "status": "passed-final-all-class-comparison",
+  "oldSha256": "392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7",
+  "newSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "classesCompared": 11200,
+  "changedClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+    "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;"
+  ],
+  "preservedClasses": 11197,
+  "archiveChanges": [
+    "classes3.dex",
+    "META-INF/APP-ENHA.SF",
+    "META-INF/APP-ENHA.RSA",
+    "META-INF/MANIFEST.MF"
+  ],
+  "allNativeAndResourcesPreserved": true,
+  "extractedDexBindings": [
+    {
+      "audit": "release-20261109T143305845",
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde"
+    },
+    {
+      "audit": "release-20261109T143305845",
+      "dex": "classes2.dex",
+      "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f"
+    },
+    {
+      "audit": "release-20261109T143305845",
+      "dex": "classes3.dex",
+      "sha256": "9dfc0e7a7ab450bb21d14b36cbefe29f408c0a7a541e3012a860646d000818bb"
+    },
+    {
+      "audit": "release-20261109T165026779",
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde"
+    },
+    {
+      "audit": "release-20261109T165026779",
+      "dex": "classes2.dex",
+      "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f"
+    },
+    {
+      "audit": "release-20261109T165026779",
+      "dex": "classes3.dex",
+      "sha256": "4ab0d890c888c3b8ca57c2e0b96e86428a6d3352f20faaa0f50dbc7c603f7e7d"
+    }
+  ],
+  "scope": "All existing final disassemblies compared with the pinned release canonicalizer; DEX files re-bound byte-for-byte to signed APKs. No fresh disassembly claim.",
+  "srDirectChanges": false,
+  "runtimeIndirectEffectsExcluded": false
+}
