@@ -1,0 +1,29 @@
+{
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAt": "2026-11-09T16:50:26.571+08:00",
+  "auditsBefore": [
+    "release-20261106T180402867",
+    "release-20261107T095604933",
+    "release-20261107T101843926",
+    "release-20261107T103323557",
+    "release-20261107T111852811",
+    "release-20261107T122255725",
+    "release-20261107T132722926",
+    "release-20261108T154033959",
+    "release-20261108T171818333",
+    "release-20261108T184124351",
+    "release-20261108T210258600",
+    "release-20261109T081655588",
+    "release-20261109T114544206",
+    "release-20261109T143305845",
+    "release-verify-recovery-20261107T105419879"
+  ],
+  "attempt": 1
+}

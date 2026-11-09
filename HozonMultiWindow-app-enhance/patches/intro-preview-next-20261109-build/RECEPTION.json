@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "at": "2026-11-09T17:16:31.165+08:00",
+  "revision": "V2.0.15",
+  "buildId": "multiwindow-05.33.33-20261109-165052822",
+  "audit": ".work/release-20261109T165026779",
+  "entryRunCount": 1,
+  "entryExitCode": 0,
+  "buildExitCode": 0,
+  "finalVerificationExitCode": 0,
+  "freeze": {
+    "path": "patches/intro-preview-next-20261109/FREEZE.json",
+    "sha256": "958931f0b4c2da6c06b34d04078812088cf6a17ff453958c4766fe83d5212e04",
+    "inputCount": 14581,
+    "inputSetSha256": "c85ac9d734fd211003b1e07a4f288aa0d42d13e08d13ba2a962afb62eb44a704",
+    "precheckExitCode": 0,
+    "postcheckExitCode": 0
+  },
+  "generation": {
+    "report": ".work/feature-generation-rpxi0xbm/report.json",
+    "sha256": "8e32cd25ff5b31a9bb7aab5f5fb23f5f42551dbc20b8416dc1d6144f6628d959"
+  },
+  "combined": {
+    "report": ".work/media-integration-check-tt_s35vr/report.json",
+    "sha256": "b8332b500e2c6cd8c94e6e835c119682ca61e61ef5023e78887b8cc5ad019f9e"
+  },
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261109-165052822.apk",
+      "sha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+      "size": 207202310
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1650.aep",
+      "sha256": "1959f3522402dd4bcfb1c0b2125395349cf4c6be642bf65eddede92975f9b5d0",
+      "size": 207213933
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-165052822.json",
+      "sha256": "91985c9812ff0909097af375d1173a089580d68fbd7fbb949b8576921a869fe2",
+      "size": 2157229
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-165052822.aep.json",
+      "sha256": "5e375fb7726fda429349536003482e2bf5f164d29aa2fbb7fc64ded6884eb501",
+      "size": 1228
+    }
+  ],
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "4ab0d890c888c3b8ca57c2e0b96e86428a6d3352f20faaa0f50dbc7c603f7e7d",
+      "classes": 4925
+    }
+  ],
+  "sourceFinalClassComparisons": 126,
+  "finalFeatureClasses": 94,
+  "finalChangesFromV214": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+      ]
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "changedFields": [],
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "changedFields": [
+        "statusPreview:Ljava/lang/String;"
+      ],
+      "changedMethods": [
+        "<init>(Landroid/content/Context;)V",
+        "clear()V",
+        "onDraw(Landroid/graphics/Canvas;)V",
+        "setFrame(Ljava/util/List;IJJZJZ)V",
+        "setStatus(Ljava/lang/String;)V",
+        "setStatus(Ljava/lang/String;Ljava/lang/String;)V"
+      ]
+    }
+  ],
+  "finalArchiveChangesFromV214": [
+    {
+      "path": "META-INF/APP-ENHA.RSA",
+      "beforeSha256": "dc74bd8045b1f3e363e847b2bdf0f4ee0353ac1bf0a45c12014d8f05be8ae45f",
+      "afterSha256": "4d5a77f51066ce59e0784f6963f250137a17755ded7c9b75ec49fe2e50390832"
+    },
+    {
+      "path": "META-INF/APP-ENHA.SF",
+      "beforeSha256": "745365d048df385549ad7c1db5342c5d5b652f153ffae25283b6957855c0dedb",
+      "afterSha256": "edc023f9e0c0c681b1d3dfd20ec03e4df24d498d57427c6833f804f409d81517"
+    },
+    {
+      "path": "META-INF/MANIFEST.MF",
+      "beforeSha256": "8d662aab1aa3a043aa060d271e6ce66cbf8d2269d283d4df15b7b503ecc452e0",
+      "afterSha256": "5bced8ed9b9ca09001a9edb04d64a50f9813276cd851e4aabe9ef946a00b4b7e"
+    },
+    {
+      "path": "classes3.dex",
+      "beforeSha256": "9dfc0e7a7ab450bb21d14b36cbefe29f408c0a7a541e3012a860646d000818bb",
+      "afterSha256": "4ab0d890c888c3b8ca57c2e0b96e86428a6d3352f20faaa0f50dbc7c603f7e7d"
+    }
+  ],
+  "originalNativeSOs": 9,
+  "identityAndCompatibilityUnchanged": true,
+  "enhancementId": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+  "certificateSha256": [
+    "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+  ],
+  "runtimeEntriesVerified": true,
+  "native16KAlignmentVerified": true,
+  "aepCreate": {
+    "payloadVerified": true,
+    "apkSignatureVerified": true,
+    "envelopeVerified": false
+  },
+  "aepIndependentStructure": {
+    "exitCode": 0,
+    "headerVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false
+  },
+  "historicalOutUnchanged": true,
+  "historicalOutFiles": 73,
+  "v214ArtifactsAndEvidenceUnchanged": true,
+  "firstLinePreviewIncluded": true,
+  "leadingTimedRestPreviewIncluded": true,
+  "externalPreviewRouteIncluded": true,
+  "strictNativeLyricsIncluded": false,
+  "newSearchDiagnosticsIncluded": false,
+  "sourceBarRepairIncluded": false,
+  "automaticSourceFollowIncluded": false,
+  "releaseNotes": "patches/intro-preview-next-20261109-build/RELEASE-NOTES.md",
+  "productionChanged": false,
+  "freezeChanged": false,
+  "unitTestsRun": false,
+  "deviceAccess": false,
+  "installed": false,
+  "published": false,
+  "runtimeVerified": false,
+  "boundary": "Local complete release/final signed APK+DEX/resources/SDK/runtime/native/identity and AEP create+structure verified. No ART/device/pixel/long-term or full-envelope claim.",
+  "evidence": {
+    ".work/release-20261109T143305845/final-verification.json": "037050667a11a9f0266041fd962e60b1fd8f3857fca80dbc51c9cc40beb1d5d0",
+    ".work/release-20261109T165026779/aep-structure.stderr.txt": "54449992c74b0c1361c05c18a96aea04b813c9fbfc1aa850a5da332dc8cee7a0",
+    ".work/release-20261109T165026779/aep-structure.stdout.json": "04722a1e191a7424daa26228535c018baa34c15dfe07e161c867f1f8a158124d",
+    ".work/release-20261109T165026779/build-console.log": "aeec027cc8a7531d8da14a925dba20e57f2a185c453651e05a389cab05752187",
+    ".work/release-20261109T165026779/build-result.json": "b0f2eac7d98dd19aedb74e3226f77139dd79cd2b6e9519b156c973cb3638b2a7",
+    ".work/release-20261109T165026779/entry-result.json": "75d1094734a2f9b9aeb34628a1c8de4e936acd8bc9168d657de277b825bbc51a",
+    ".work/release-20261109T165026779/final-feature-static-checks.json": "b4e22de33a96cff0c044d08a097ea091ff0b72aa57006cfb65e815e57dc002ac",
+    ".work/release-20261109T165026779/final-verification.json": "0904e8ebb89d450c7006765f139042a0a6ee29454009df2db209010a861c1810",
+    ".work/release-20261109T165026779/integration-result.json": "e1dee5ca9262a6089a583a01d7657e7e901b3be77ceaa4265805d5a5f04a94c5",
+    ".work/release-20261109T165026779/invocation.json": "2bcf3c2f6606c6384d614e714012d59e7dbfc889e5fad8d89f84f6aa21d4537b",
+    ".work/release-20261109T165026779/static-checks.json": "78a121852e28e4004fcbb536d98b604995045cb95c4538a9ca8ad81fe3a34f0e",
+    ".work/release-20261109T165026779/tool-versions.json": "9373a43965524cba8b5852f3f7c24096478b4340e27c290c0911500da66de035",
+    ".work/release-20261109T165026779/verify-console.log": "da641aada93a40f96c2afc8082ff3315f45f635e0e78d253d31676ed72f0cf76",
+    "patches/intro-preview-next-20261109-build/BUILD-COMMAND.json": "23ab6516f682f7a3c8c604435a73271d9275408819540b560868a75f68b10b71",
+    "patches/intro-preview-next-20261109-build/BUILD-EXIT.json": "5c597e604874095225fc6495be32d20c1bf2ef51f70edbdd29ffc2f91ca378c8",
+    "patches/intro-preview-next-20261109-build/LAYOUT-FINAL-READBACK.json": "6f695759fe52f4fc0e2081ba9cb4ea904626d8c4c8860f93a5f49ad730033c69",
+    "patches/intro-preview-next-20261109-build/RELEASE-NOTES.md": "7df8d604cb114417bae4db42c0507ca479a8d2392bea62a049fa52abb27e671e",
+    "patches/intro-preview-next-20261109-build/RUN-RESULT.json": "946a688570199c016115e19ba6554d1ab600bd8108591e7aae7627e5f1ad7da8",
+    "patches/intro-preview-next-20261109-build/SOLE-BUILD-START.json": "9651db681d1be4ec1ace87fb658344e1a2e92a3898f8aadbc8a63109fb119824",
+    "patches/intro-preview-next-20261109-build/V214-TO-V215-FINAL-DELTA.json": "6ca77b85cd5db8db2543ba3477e323823077c5b5090dc44ad42f457d7dc2bf43",
+    "patches/intro-preview-next-20261109-build/dock_card_item_media.xmltree.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patches/intro-preview-next-20261109-build/dock_card_item_media.xmltree.txt": "27f1b687118b2c9b000db4662d00193493bfe5543ce31b3a2a8a270c1410807d",
+    "patches/intro-preview-next-20261109-build/dock_card_media_cover_or_lyric.xmltree.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patches/intro-preview-next-20261109-build/dock_card_media_cover_or_lyric.xmltree.txt": "7ce313c8e14757a521dbd635aecb7be380c08ef3286508ff8e9890c463843e7b",
+    "patches/intro-preview-next-20261109-build/dock_card_media_type_expand.xmltree.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patches/intro-preview-next-20261109-build/dock_card_media_type_expand.xmltree.txt": "3f9fb9789751ee57add3f56f91303bc3667accf5a4efe9ed063ff919a12224d7",
+    "patches/intro-preview-next-20261109-build/entry-console.log": "42b93c42c1373d7dd8416a1758723eea31efd5a45a5c79a1168be414ebf0c571",
+    "patches/intro-preview-next-20261109-build/finalize_receipt.py": "b904de8ecfc65367d1796c1dd389b7744f5344c331cce01143ac930397145ec6",
+    "patches/intro-preview-next-20261109-build/freeze-postcheck.json": "29014a4c9e707bca9da12be379cfae967828c20cbdb11eeaba746b17fa1876cc",
+    "patches/intro-preview-next-20261109-build/freeze-postcheck.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patches/intro-preview-next-20261109-build/freeze-postcheck.stdout.json": "eb5f616e4b4dc3b8a63dd1373f36267d6315b2c6b3345894a425aafd94669341",
+    "patches/intro-preview-next-20261109-build/freeze-precheck.json": "93900ad249d6cd6fb38d37ebc11359d3209602b585ba7faf5cea4e80a91802f9",
+    "patches/intro-preview-next-20261109-build/freeze-precheck.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "patches/intro-preview-next-20261109-build/freeze-precheck.stdout.json": "eb5f616e4b4dc3b8a63dd1373f36267d6315b2c6b3345894a425aafd94669341",
+    "patches/intro-preview-next-20261109-build/run_build_once.py": "51fe38c30262cae9c088813f9dd99f8110662336924f0910b4d8b507a714e53a",
+    "patches/intro-preview-next-20261109/FREEZE.json": "958931f0b4c2da6c06b34d04078812088cf6a17ff453958c4766fe83d5212e04",
+    "patches/intro-preview-next-20261109/production-verification.json": "4650a248da4f9d82d913de6ce53b543cbce44aa19197c915c99dc04143915bde",
+    "patches/intro-preview-next-review-20261109/REVIEW.json": "63948e2db8901e8dd3e8cc7a5522d142adb08315ddffd0210d1594930115a9e8",
+    "patches/lyrics-next-20261109-build/RECEPTION.json": "fdefbd4e857b42b10b1a708fb2021aa4b3a4682b2472c2c1300ea4d6df148de5",
+    "patches/lyrics-next-20261109-build/SHA256.json": "e03028d5ef1e44f6a3586c2ec9a4e9bdddd8bda5ed4ee6b3d20c54f7946b1c55"
+  }
+}

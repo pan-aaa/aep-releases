@@ -1,7 +1,7 @@
 {
   "at": "2026-11-09",
   "status": "active_bounded_followup",
-  "release": "V2.0.14 received; V2.0.15 independent integration review passed, approved and frozen at b8ceb16; sole full release build dispatched; car1 last proven V2.0.13",
+  "release": "V2.0.15 full local release passed and independently received; not installed; car1 last proven V2.0.13",
   "primaryOwner": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
   "noNewThreads": false,
   "noSubagents": true,
@@ -20,7 +20,7 @@
     {
       "scope": "V213 runtime collection and screenshot + candidate review",
       "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
-      "state": "V215 sole full release build dispatched after completed independent integration review",
+      "state": "V215 full release and sealed receipt complete; release chat idle",
       "deviceReadOnly": true
     },
     {
@@ -42,13 +42,13 @@
     {
       "scope": "intro first-row preview requested by user",
       "owner": "mainline + existing sole reviewer",
-      "state": "independent integration review passed, mainline approved and committed e86ff20, freeze committed b8ceb16; sole full build dispatched",
+      "state": "V215 fully built and independently received; not installed",
       "productionChanged": true,
       "candidateDirectory": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109",
       "inV214": false,
       "productionReceipt": "HozonMultiWindow-app-enhance/patches/intro-preview-next-20261109/production-verification.json",
       "revision": "V2.0.15",
-      "packaged": false,
+      "packaged": true,
       "runtimeVerified": false
     },
     {
@@ -141,12 +141,13 @@
     "productionInputs": 14581,
     "reviewArtifactsRehashed": 653,
     "fullBuildDispatched": true,
-    "fullBuildPassed": false,
+    "fullBuildPassed": true,
     "deviceWriteAuthorizedByDispatch": false,
     "buildId": "multiwindow-05.33.33-20261109-165052822",
     "audit": "HozonMultiWindow-app-enhance/.work/release-20261109T165026779",
     "artifactBuildExitCode": 0,
-    "finalVerification": "still running; not received"
+    "finalVerification": "passed exit0",
+    "mainlineReceipt": "HozonMultiWindow-app-enhance/patches/v215-final-mainline-reception-20261109/RECEPTION.json"
   },
   "threadPolicy": "User explicitly authorized separate build/development chats and necessary new chat on 2026-11-09; no subagents.",
   "parallelDispatch": {
@@ -161,6 +162,12 @@
       "directory": "HozonMultiWindow-app-enhance/patches/playback-source-follow-20261109"
     },
     "coordinator": "candidate reception, source-bar review and next integrations",
-    "productionFrozen": true
+    "productionFrozen": true,
+    "searchDiagnosticsReview": {
+      "thread": "01a1bf9f-c7b8-7383-a971-7e7a1957e5b8",
+      "title": "歌词搜词诊断独立审查",
+      "directory": "HozonMultiWindow-app-enhance/patches/search-diagnostics-review-20261109",
+      "scope": "independent candidate review"
+    }
   }
 }
