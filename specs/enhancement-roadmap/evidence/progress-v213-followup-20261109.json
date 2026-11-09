@@ -3,7 +3,7 @@
   "status": "active_bounded_followup",
   "release": "V2.0.14 received; V2.0.15 independent integration review passed, approved and frozen at b8ceb16; sole full release build dispatched; car1 last proven V2.0.13",
   "primaryOwner": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
-  "noNewThreads": true,
+  "noNewThreads": false,
   "noSubagents": true,
   "tasks": [
     {
@@ -120,8 +120,8 @@
     },
     {
       "issue": "切换播放器开始播放后卡片音源未跟随",
-      "owner": "01a1b52c-b023-7ea1-a393-445e36c96569",
-      "state": "static handoff gap found; implementation queued after V215 independent review; incident attribution awaits same-time logs",
+      "owner": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+      "state": "dedicated new implementation chat dispatched; isolated candidate only, awaiting actual execution evidence",
       "integrated": false,
       "runtimeVerified": false
     }
@@ -147,5 +147,20 @@
     "audit": "HozonMultiWindow-app-enhance/.work/release-20261109T165026779",
     "artifactBuildExitCode": 0,
     "finalVerification": "still running; not received"
+  },
+  "threadPolicy": "User explicitly authorized separate build/development chats and necessary new chat on 2026-11-09; no subagents.",
+  "parallelDispatch": {
+    "release": {
+      "thread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+      "scope": "V215 final release verification and sealed reception only"
+    },
+    "playbackSourceFollow": {
+      "thread": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+      "title": "播放音源自动跟随修复",
+      "scope": "isolated implementation + static validation",
+      "directory": "HozonMultiWindow-app-enhance/patches/playback-source-follow-20261109"
+    },
+    "coordinator": "candidate reception, source-bar review and next integrations",
+    "productionFrozen": true
   }
 }
