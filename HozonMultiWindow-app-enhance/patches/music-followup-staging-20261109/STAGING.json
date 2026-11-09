@@ -1,0 +1,74 @@
+{
+  "status": "staged-not-approved-not-integrated",
+  "baseRevision": "V2.0.15",
+  "baseFreezeSha256": "958931f0b4c2da6c06b34d04078812088cf6a17ff453958c4766fe83d5212e04",
+  "rows": [
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "baseSha256": "da85acab2b2eb33d4f3e2664999dbbf7fd51f839266f70013c583cd7ef0e16c6",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "candidateSha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235",
+      "staged": "patches/music-followup-staging-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "approval": "independent review running"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "baseSha256": "1a04c1ff6866b7442647eaa3e46e31c21f9d87f2cc7434aeca0b231953e98a2e",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "candidateSha256": "5ef901a7f353d306a0326c4f4e6a9a9afbd5ec3c833812c53e6b20099dcdcb9a",
+      "staged": "patches/music-followup-staging-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "approval": "independent review running"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "baseSha256": "a4b3c2dceefa9a0a0909b736af549e5e5254153bcf152cb22cc0cf0be430464e",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "candidateSha256": "f395e6464f22cd06ccb8109dee91cc831ade05b137c213332951dcbb5bd8c4ab",
+      "staged": "patches/music-followup-staging-20261109/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "approval": "independent review running"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "baseSha256": "662dfdeff88680c27325dae2e12cfaeddcf376157b564ac81dba37c6cbc23e6a",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "candidateSha256": "79c056162321b353b3f659ae6add5db6d0453cf86dc75bfdbd90425c86c9736b",
+      "staged": "patches/music-followup-staging-20261109/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "approval": "independent review running"
+    },
+    {
+      "target": "scripts/offline_music_export.py",
+      "baseSha256": "f27cffa016d6effe1e5d664266321ead0f463984cbda5edbc308e5afb801bfd0",
+      "candidateSource": "patches/search-diagnostics-20261109/scripts/offline_music_export.py",
+      "candidateSha256": "f96d935df4e57cceffc544d28da33d563f3bd795645d41bcb2ffd9209057a4c0",
+      "staged": "patches/music-followup-staging-20261109/scripts/offline_music_export.py",
+      "approval": "independent review running"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "baseSha256": "63d29a71e41f4ed3c6253f0acfdbdc6e5f7aee2e0e6a99835c49002caf244bb4",
+      "candidateSource": "patches/lyric-intro-preview-v2-20261109/review/integration/source-bar-20261109/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "candidateSha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a",
+      "staged": "patches/music-followup-staging-20261109/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "approval": "mainline independent candidate review passed; integration review still required"
+    }
+  ],
+  "sourceCount": 5,
+  "exporterCount": 1,
+  "baseSourcesEqual": true,
+  "overlappingTargets": [],
+  "pendingPlaybackSourceFollow": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+  "pendingSearchReview": "01a1bf9f-c7b8-7383-a971-7e7a1957e5b8",
+  "productionChanged": false,
+  "requiredBeforeApply": [
+    "Independent search candidate review passed",
+    "Receive and review playback source follow candidate; reconcile diagnostics stage mappings",
+    "Current production inventory check and explicit mainline thaw",
+    "Exact source/host apply; unified generation; real combined SDK/ABI/assembly checks",
+    "Independent integration review, approval, commit, new freeze and sole full release"
+  ],
+  "excluded": [
+    "strict native source completion",
+    "new query/matching policy",
+    "vehicle or Unity behavior changes"
+  ]
+}

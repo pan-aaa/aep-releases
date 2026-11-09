@@ -168,6 +168,24 @@
       "title": "歌词搜词诊断独立审查",
       "directory": "HozonMultiWindow-app-enhance/patches/search-diagnostics-review-20261109",
       "scope": "independent candidate review"
+    },
+    "outputOwnership": {
+      "thread": "01a1bfa6-53de-7da2-9323-fabf8a7414f3",
+      "title": "导航采集输出归属核查",
+      "scope": "actual SendObjectToUnity callback/queue ownership continuation",
+      "directory": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109"
     }
+  },
+  "nextMusicStaging": {
+    "path": "HozonMultiWindow-app-enhance/patches/music-followup-staging-20261109",
+    "status": "passed-isolated-combination",
+    "sources": 28,
+    "classes": 95,
+    "methods": 654,
+    "invokes": 4120,
+    "errors": 0,
+    "unresolved": 0,
+    "productionChanged": false,
+    "pending": "independent search review and playback source follow implementation/review"
   }
 }

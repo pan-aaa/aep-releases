@@ -1,0 +1,2652 @@
+{
+  "files": {
+    "ATTEMPTS.json": {
+      "size": 387,
+      "sha256": "0855ab5b8ca08f7be423c87c1521aedf69383fc1724b7b82121b59fcbc0f5a22"
+    },
+    "COMMANDS.json": {
+      "size": 27046,
+      "sha256": "6773420f187e395bce4fa66cf459a90aef347b3896f5bd6e96912216af503d0b"
+    },
+    "java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+      "size": 18077,
+      "sha256": "f395e6464f22cd06ccb8109dee91cc831ade05b137c213332951dcbb5bd8c4ab"
+    },
+    "java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java": {
+      "size": 14152,
+      "sha256": "5ef901a7f353d306a0326c4f4e6a9a9afbd5ec3c833812c53e6b20099dcdcb9a"
+    },
+    "java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java": {
+      "size": 12167,
+      "sha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235"
+    },
+    "java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+      "size": 17234,
+      "sha256": "79c056162321b353b3f659ae6add5db6d0453cf86dc75bfdbd90425c86c9736b"
+    },
+    "java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java": {
+      "size": 10151,
+      "sha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a"
+    },
+    "RESULT.md": {
+      "size": 1088,
+      "sha256": "ae6e68eb65ab06dfa1ce1005237c9f42817be08534c63dc6ebc349a160a0bde1"
+    },
+    "scripts/offline_music_export.py": {
+      "size": 13892,
+      "sha256": "f96d935df4e57cceffc544d28da33d563f3bd795645d41bcb2ffd9209057a4c0"
+    },
+    "STAGING.json": {
+      "size": 4645,
+      "sha256": "be92478f55b8cfa239f3a5ab3a091d898ca9d2c686cc0739cf4b3109620dafa3"
+    },
+    "verification/assembled.dex": {
+      "size": 184052,
+      "sha256": "da80d4d25f84d8e0125d91de2000ee673deb76419acf1731aebf169c85d11c1f"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.class": {
+      "size": 7057,
+      "sha256": "5c0f72333f77ded2c0a8aa5f14b51c61942194b20e377aa290d3d4718adaab81"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavCollector$1.class": {
+      "size": 618,
+      "sha256": "a9d7589c67c8d50fd9b59a9062235202c0ca64e288b6033b0fc828e26fcb829b"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavCollector$2.class": {
+      "size": 4184,
+      "sha256": "bb029a138d677256085f2f61048806384de5d582ca94eed0bd40211baa7794be"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavCollector$Pending.class": {
+      "size": 931,
+      "sha256": "d0587e5912e2adf3e8ea95ee648f3c814130cea169351e94fa941549deaed90a"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavCollector.class": {
+      "size": 21836,
+      "sha256": "0e59bd4066ee757a31ba220e449c72543cd6ff334bf9a2d32c7c845675bec18c"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavLogStore$1.class": {
+      "size": 1083,
+      "sha256": "d4dd90dd8a2d696d61cf1bbdf43c0cf5cac154ea253a2e1dfa2bedec1a44d7b7"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavLogStore.class": {
+      "size": 4788,
+      "sha256": "41c666c3d1068e8517676abcd58b1529302b4a249f797f8134b2b2dd100b09f3"
+    },
+    "verification/classes/com/hozonauto/multiwindow/collection/NavSnapshot.class": {
+      "size": 8440,
+      "sha256": "3efd3e821e8f006b9381831c26b37cc70a6e59655bec90e99a73098e9668f2ec"
+    },
+    "verification/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.class": {
+      "size": 3318,
+      "sha256": "c8b7563c6ccc53b4445b4b281f2ddac51fe8aab3cac15ce893470e8a8996257d"
+    },
+    "verification/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.class": {
+      "size": 876,
+      "sha256": "c7c0a606e8729828f1aa1c0de6e94624513259fb0ab7963cfbaf510173507b4c"
+    },
+    "verification/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.class": {
+      "size": 3669,
+      "sha256": "1c85e5140ec51c7683c8d6f18e0a0bd33e6328ba021a902257d3e74b06120ac7"
+    },
+    "verification/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.class": {
+      "size": 6088,
+      "sha256": "7c789ea1772bb05b6b2e57fd67e6e27b21bb64b05d0f4d4a81f6315e524a9161"
+    },
+    "verification/classes/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.class": {
+      "size": 2272,
+      "sha256": "3277d4c014b38871d294608fa31fbf2152579812c167d5b59105759edfe5a45f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.class": {
+      "size": 645,
+      "sha256": "8d83e38eb52bc1849a26fd72da57cff40a0f79b35159cd40144ac9b736314626"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.class": {
+      "size": 7250,
+      "sha256": "d4c4208f1f6980b2f30dabc098025d031eab638f27c59f7aeb802af4ced7115b"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.class": {
+      "size": 3459,
+      "sha256": "2cb32e06ddd8f8d2ca6fbe3f19adee2107ed4c27abdfd8ef2994b889d437f533"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.class": {
+      "size": 3002,
+      "sha256": "4947abff748b3f6246f27daaf3bd87c85f5c2317643114f93f24d1a488cad08b"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.class": {
+      "size": 3754,
+      "sha256": "927d75f94d698b431f7f19639347eee0be1b2f78377f6734d7cd73a69c112d75"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.class": {
+      "size": 1243,
+      "sha256": "87e25476be981bb66d506d262ecbc04c178a8db119c513f4e246ac3d31d41830"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics.class": {
+      "size": 9386,
+      "sha256": "16774c07055c555c0cede94ecb340648efa05cf26642fba9510dd75803c40ad3"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.class": {
+      "size": 833,
+      "sha256": "509b2b509dfdeb7b1960a01ca6933dc2dad6f6423bd467a273d0686eca8941d3"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.class": {
+      "size": 484,
+      "sha256": "85898bc61bf8a599525a917f9515dfe7f3a6e28f1df07a2d1dc3e68156e22398"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.class": {
+      "size": 671,
+      "sha256": "ba2c48040320f7196ce161892326c2d9822d2d3d4b7aed863fac7326cf380ba2"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.class": {
+      "size": 1393,
+      "sha256": "69c1cd34583e0760557a182c33712659f7cfc640c22d27a345a6c1f5e939d615"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.class": {
+      "size": 3449,
+      "sha256": "b0ff0d19ac9d8c800e7f8326b51537b2f1b5838aaabc8e354d1c61ceb12d405f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.class": {
+      "size": 3615,
+      "sha256": "3471a5bced74a9edbcde7fb5d828268d5a5941e8a4e6e1faa585a613b471ca17"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.class": {
+      "size": 7899,
+      "sha256": "0132d80be176d647af98f33dfe012d3d8fd0f2a0791899e4db04c5b270a31967"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.class": {
+      "size": 833,
+      "sha256": "765c92ccd25af8fad7679c2106e532bc6805849acba5c8e9bc441760dd98de63"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.class": {
+      "size": 8708,
+      "sha256": "6b54c9ee3ae925196e4a6d8894ff703cbd81156f2d37b8470f34115f619ffc31"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.class": {
+      "size": 1360,
+      "sha256": "bce8e8ea068a4a8f15171a49ffb4c17424110df877e642914508d1b3f85aad5e"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.class": {
+      "size": 489,
+      "sha256": "1b2e9586f7262b26c10d2e5658561c6dccc740c8db8260d4f4a743d85e9db4b5"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.class": {
+      "size": 474,
+      "sha256": "9a1f8c120d38c7c3a86716a144e059ba70749e16ed9bd9f902ab0afd3e080194"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.class": {
+      "size": 9763,
+      "sha256": "7a5a8d914238f0775045a5c7031cd0c2a9b36f1b40cb28ee4c47f09334a3a722"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.class": {
+      "size": 2759,
+      "sha256": "422a8540e8e9b43043a03a7938d3a279b6a69f2c9a66238f34369e878265df76"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$1.class": {
+      "size": 1010,
+      "sha256": "fae385204768fdccbe379d540176b61fa431fc0968f16879d6c747d884e09db8"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.class": {
+      "size": 444,
+      "sha256": "77ec78431a1927177a0b355df21fc73883707815fe5da32334ad09a88a7783a8"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricDocument.class": {
+      "size": 5529,
+      "sha256": "00fda01635f8f723ddfdb2aa3a5f5d9a16337ac0098398a133febd4aa5af5e60"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.class": {
+      "size": 1108,
+      "sha256": "6f2ad38d266429be14f26b1c653e8eaa6f5d1d7322339e0366f11de05e90e60c"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricHost.class": {
+      "size": 13215,
+      "sha256": "5c8939816f54cc33d2c5fee5dc2c97973394e3ee745bb0413417eb13039425d5"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.class": {
+      "size": 1955,
+      "sha256": "3675d1bffa5fa1d228c01ddc69fc865abdf11a0b5141645d272f4626a53b607d"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.class": {
+      "size": 1001,
+      "sha256": "49460b17f608d4b8ffc571ad8e84141039debd725436555b9fd2ec3ffc5a477d"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol.class": {
+      "size": 1779,
+      "sha256": "9ed884bfe5c400d50078f549eecace4d82eb55ce5f38ded1ea0c0b75bc4c3de4"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.class": {
+      "size": 1602,
+      "sha256": "bc0f8e8691a988e04ebc2a9683ec0d09c27e9760e4672904b11da1267af525a2"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.class": {
+      "size": 907,
+      "sha256": "0abafc82d9d1d4f03fb7a8cd95f38ecb718f95b407481594f49796f32ae5ad00"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.class": {
+      "size": 3326,
+      "sha256": "fcb2cd0ad927695e3d00e208ba4379e24f38a75d8e8fbde38aab6e4486105c4f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.class": {
+      "size": 449,
+      "sha256": "e8ec7257db9cbc90c4af11b2b94c430cd514200aa8a6d316cb9bcbfb331fc28d"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.class": {
+      "size": 2619,
+      "sha256": "a8ec128a589299768fcf771311598bb627e89badd59c9c7bbf3540b86a0f4f46"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.class": {
+      "size": 1806,
+      "sha256": "7a607ad9ccd854dea209d26fb21bec42e2e0b568aaf69cb71bf846ee994ef741"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.class": {
+      "size": 1785,
+      "sha256": "6bf19563b6ba3bade6c4b6998d411d2e80d6110acdbfde92ab302389bf51d74d"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.class": {
+      "size": 1430,
+      "sha256": "2bb59a8a3c351172e32fd0a54ff3401272ba70d15847467515644b85d3333ee1"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine.class": {
+      "size": 17609,
+      "sha256": "0c867f8e973f11504ae1c28b3ae9ce6ef7322924b4a725a884db4fe0586400eb"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.class": {
+      "size": 441,
+      "sha256": "ff24f01c714e8ce80adca1cf9de4518b5c48b1937495d1cf47dfb1e5545a2040"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.class": {
+      "size": 3578,
+      "sha256": "971f408749e950cf5b2f51878784bb12ed438831ca33a073f9c5056c9a0c9df7"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.class": {
+      "size": 1702,
+      "sha256": "9fc3994e0f4737877059a3180e50677f7d5d8da3be1738127fd07339d56fa392"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.class": {
+      "size": 899,
+      "sha256": "58d01df05b8ee74e8680e6c38958bf2c20828806fc727534f7a56bb873172a7f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.class": {
+      "size": 778,
+      "sha256": "ae6a8e94040e7d19da1e175afc848786ab5c252bdb7fcd5ff9d80b9a04e3dd72"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.class": {
+      "size": 764,
+      "sha256": "2aa4bd1b76f47154de39151b5bf6acb4c2e20bc34d7f9adcf43703db9c2c4738"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.class": {
+      "size": 1134,
+      "sha256": "13364b012e4bd65836084eb4b8f0e76b6e89ab88eba839e54e43d96808e7686f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.class": {
+      "size": 15733,
+      "sha256": "a47e4fe7eac9b1793c0fb9a14bf2bb6700cc1446a856b374fadb0d99970144ba"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/SmallLyricView.class": {
+      "size": 5986,
+      "sha256": "08ba4e93900efe62a82bf0744c890dbcd3827b94dbb915ca1a362dd01acb0e93"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.class": {
+      "size": 1567,
+      "sha256": "ad1fb3c3514afc79d72d08f4436ca39df971f89312814fc86ec6f181c363777e"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.class": {
+      "size": 1861,
+      "sha256": "cbbb8b3bb802fcf6dda479eb548c24dddf9fba9892c1a85e2718d51ee34d137c"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.class": {
+      "size": 2539,
+      "sha256": "f3f07cebd1f876deb775e854809f7669f0cbce7836edd0ac4da8fb3429227430"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.class": {
+      "size": 2834,
+      "sha256": "d21feb045a0f2f8112256a031221d8537b8ed84fc597f3d7aff6cf58d0903373"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.class": {
+      "size": 594,
+      "sha256": "6a45931d3ad6589252c27d1695c83eb608195ec04d9e620ea9ebf7358aa223f6"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.class": {
+      "size": 14510,
+      "sha256": "d4ec20d9be60306677e666f6a419a59510aeab5b96e5ccc7360d4c44cac567f3"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.class": {
+      "size": 1202,
+      "sha256": "6867c34e9cb4d2e876cc781f8e1a402f76e90df2f53da84fba322cf827f48758"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.class": {
+      "size": 1075,
+      "sha256": "61c5e5fc48463725eb35283c7a4850a9e7e8a064c7f2b61fac7ae5662c4f0246"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.class": {
+      "size": 342,
+      "sha256": "d922d0eeae8f221b414cd01d0ad0695995b7e1c50f6171b2bffccc522a004070"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.class": {
+      "size": 977,
+      "sha256": "353de7b79ac1476a7a9c5521755dc9ff223cb936298e7af4f8293fa177757028"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.class": {
+      "size": 3307,
+      "sha256": "af831bb26738cb0912f5ffd5e904280cd54ebffb2dd48e89f1652c315da835cf"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.class": {
+      "size": 6427,
+      "sha256": "78e5ccce76f2ecd3133bd4efe6495abc38cdcddd5b4bf271ba18053777bd4fc6"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.class": {
+      "size": 1186,
+      "sha256": "f91a7149023f157ef88280723d595ba62dba012db152d38d7c7c3cc16e4f918f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar.class": {
+      "size": 10013,
+      "sha256": "88c3bf30a3b67bf9a26d65d34439f45125b635fc78be76964b72b01c5c9044f0"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.class": {
+      "size": 922,
+      "sha256": "0231f4da20d591505ea7bc0494c022fb79a5f220199a4dfbbd3baa494c37b753"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.class": {
+      "size": 5825,
+      "sha256": "e88fc79d7d2753a1c62e30e5a69120118754bd215e84a1f35018564131979795"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCard.class": {
+      "size": 8119,
+      "sha256": "c40420ffbc4f167d6b36ae027e303f438f7aaff6049a4dbde4bc731645054982"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.class": {
+      "size": 1020,
+      "sha256": "9a7ce81c9eec67902059d8838f2104eed46c18a4c33bfe98b74e8f3a1c75fe6a"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.class": {
+      "size": 4248,
+      "sha256": "53eadd02dd94719af9fe11b43e1e9aa6022a89dfd8a767e139948505e159ed0f"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.class": {
+      "size": 13850,
+      "sha256": "41d9b634e34e2e711759b6d2824966dd4a75c994dadfd152a5b337abde18e22e"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.class": {
+      "size": 1352,
+      "sha256": "4a6462c95d03c4b3f18c9e304428946a3346495d7d7b881899d6b350775e3844"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.class": {
+      "size": 1435,
+      "sha256": "9011cc3a0ae1f3e27b74749e8a549a1b1fcb3f54d448a6c810825aee0991ec5a"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.class": {
+      "size": 825,
+      "sha256": "77805e7b88bb8c5c29149d1b830d106ee31c057ed653cda4731c69ee35daed84"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.class": {
+      "size": 8164,
+      "sha256": "ff4af998aaf1a3c611aa0290126cb0f1a1f250c08c29bf71c9ac1f1c14074063"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.class": {
+      "size": 820,
+      "sha256": "59ca0c3cddf5a2af180247b37d253b837dfb2bde487c8e3aeb51101c8df7adc8"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.class": {
+      "size": 2439,
+      "sha256": "97e749256c971b4d4f14e6946cc3339e18167874c83748386178d34934e5d489"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.class": {
+      "size": 1855,
+      "sha256": "4e6329b89ba41956e3b5cab895b9bb678a75c661c3a276642ea00b768f2d171e"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.class": {
+      "size": 2053,
+      "sha256": "5583a9dc23a0982a77ad17d855c610caa3defe9bb7375cb4c6f37a70f97589c0"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.class": {
+      "size": 5713,
+      "sha256": "9597ee7470e944b8b3ce8f559ee3d64941b670886e3d8505056b22f85889bdd3"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.class": {
+      "size": 8898,
+      "sha256": "35f73abdcd7b349bb4dfbed3a8bed266747b88dc59e46b5bbc8daa0ded6a65b8"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.class": {
+      "size": 2356,
+      "sha256": "f53821c025bc7ecb507d0db9d341e89912a307b049fee6bcda2118c72f776893"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.class": {
+      "size": 2192,
+      "sha256": "31051917a77862dbad8cd00bf0d61922bf81ffe71f4e671a29acbf3504aca877"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.class": {
+      "size": 1858,
+      "sha256": "7207a3ad1d82ae5bad560c1a282c89034d0276eecdc0f9ba04b05cd7764efe7a"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.class": {
+      "size": 1351,
+      "sha256": "f924e741437534a1e0b2dc5a85acb9bd2c60498535c52d01626acf0213281843"
+    },
+    "verification/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.class": {
+      "size": 15950,
+      "sha256": "781ca136ea1b2334bb31b621c4f4114ca79b6102e12509153be02422681e43c1"
+    },
+    "verification/dex/classes.dex": {
+      "size": 184204,
+      "sha256": "1a775e04ade9b7417d19283154f571d8ffecc2138fe7498df0c9898c918e9b34"
+    },
+    "verification/logs/assemble.stderr.txt": {
+      "size": 162,
+      "sha256": "47a470b2ad7a9b7cb0b64f6b3e1dc6a35469ad001e70e0e3fcb3faac228370bc"
+    },
+    "verification/logs/assemble.stdout.txt": {
+      "size": 14,
+      "sha256": "ead4c7c70c665b7559acac049bee4d5d1fc641f7cc4c78ce443e06933354da40"
+    },
+    "verification/logs/assembled-readback.stderr.txt": {
+      "size": 162,
+      "sha256": "47a470b2ad7a9b7cb0b64f6b3e1dc6a35469ad001e70e0e3fcb3faac228370bc"
+    },
+    "verification/logs/assembled-readback.stdout.txt": {
+      "size": 12,
+      "sha256": "617c73bf5887b57bca6c6a819d61963ecde897225906eb5a0c65fda2ae214a78"
+    },
+    "verification/logs/compile.stderr.txt": {
+      "size": 162,
+      "sha256": "47a470b2ad7a9b7cb0b64f6b3e1dc6a35469ad001e70e0e3fcb3faac228370bc"
+    },
+    "verification/logs/compile.stdout.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/logs/d8.stderr.txt": {
+      "size": 162,
+      "sha256": "47a470b2ad7a9b7cb0b64f6b3e1dc6a35469ad001e70e0e3fcb3faac228370bc"
+    },
+    "verification/logs/d8.stdout.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification/logs/readback.stderr.txt": {
+      "size": 162,
+      "sha256": "47a470b2ad7a9b7cb0b64f6b3e1dc6a35469ad001e70e0e3fcb3faac228370bc"
+    },
+    "verification/logs/readback.stdout.txt": {
+      "size": 12,
+      "sha256": "617c73bf5887b57bca6c6a819d61963ecde897225906eb5a0c65fda2ae214a78"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "size": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "size": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "size": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "size": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "size": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "size": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "size": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "verification/readback/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "size": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "verification/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "size": 16173,
+      "sha256": "bd743af3aba9829e0170a2f4a2aaab7d704c81b32e18750adc6fc9032523d845"
+    },
+    "verification/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "size": 1416,
+      "sha256": "3affbf6da04c2b2ff2ec82ebe1e2b443be5bd1fa71d3c2175118430b934450b3"
+    },
+    "verification/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "size": 9269,
+      "sha256": "d6e2dfbbfbdedd0a1c06cccaf39c0862dfc530fe61882e0e4891f35577006efa"
+    },
+    "verification/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "size": 24124,
+      "sha256": "1aaad734e738c75535265dcebf938b49f17ff5734573cc5f399e0794a324d2ba"
+    },
+    "verification/readback/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "size": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "size": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "size": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "size": 16176,
+      "sha256": "a0ccbd2f1ce597b62ffa09cc04804dddab20e4e44c1a70e114379e7c2f50e70a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "size": 6222,
+      "sha256": "cc904a150e5baa24c1cb7c1859139c4ec4f8bd11db223421410e4cce5b6b9e98"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "size": 10135,
+      "sha256": "e761d1334478700b1cb42911535708608d6b0e1824e86d0ac30e3a9cca0140f0"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "size": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "size": 30898,
+      "sha256": "97c8f689909f30cfb246604a5c84ca934c43d065fe84a730d29e85594ba05746"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "size": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "size": 944,
+      "sha256": "14f7a9e6c926696ada611c616c15ec85625cb8e7294918314a272ef16d51dc56"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "size": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "size": 3154,
+      "sha256": "beb2612561400431ee3e94e7da77effc24bcde7561b2193057314d7cb67c06e7"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "size": 15867,
+      "sha256": "da0f3306d4a6917c3203e987bf3f33dd95b75b3a4723cb8f7bc8988764352c6b"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "size": 9272,
+      "sha256": "c8b22d0c1fedfb55f27c32ee592da110a66fb7eb6561884c9d0d95fdc799d7ec"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "size": 36309,
+      "sha256": "7a0e0c11bd86c197b44ad41157b63bc12e14dead28403c3286c509e2711595e9"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "size": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "size": 25376,
+      "sha256": "ee2dbee55507afd425b58ddfcf5c756bca2742f1d0891d35446b9d0dbbee3353"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "size": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "size": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "size": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "size": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "size": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "size": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "size": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "size": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "size": 2257,
+      "sha256": "15b5e0dd812c7234f879eb615784179251554bf352a6e16e770b4f066a9cb754"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "size": 69272,
+      "sha256": "b784a9700732e81bf51d3ac5361eb467b9c04a07fb8fee56e889828f989a3ad3"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "size": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "size": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "size": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "size": 2461,
+      "sha256": "fff3c43cf349d92353c969e1e0f519fcbe7b2410629132e440d5b74a3c91990b"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "size": 1598,
+      "sha256": "5bff9cdf450d7f02c326276012ac96246cc95d8fcd2e5c7bada70ebcb7bf5509"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "size": 8603,
+      "sha256": "e21cea7fadf075576c50d74bd5158ad054c485699f1b67cb135dba553ba0cabd"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "size": 813,
+      "sha256": "ecd7832a7cff1db5cf29c23ae039734fe59583c3ad8f0c3205c331e1d7e2041e"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "size": 6313,
+      "sha256": "f7e09b5f0f5d9d063ac4fccb8e80623b845edbd20d056a5260b7e87a1202652f"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "size": 5334,
+      "sha256": "33d8bba0b5a544882caec0d23f362f15c8418ccec2604da1798287727f4bc6b0"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "size": 2971,
+      "sha256": "16423d0502e098b3777834324bf349c906ff92b5d573ed520498ef5f36a5714a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "size": 2588,
+      "sha256": "a9d007f4219aaf0336096d3d6b24d56878230574b43d9995789fb43b82bedbce"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "size": 96344,
+      "sha256": "2a60cc9d724d5e7bbd6123f58d21b6866da3e208d98911395a7973fe4caae606"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "size": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "size": 15494,
+      "sha256": "ea6d26f9dbf75440b1d43b34b81bbdd3cdd25ab7904507f87f545ff738d3bb2f"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "size": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "size": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "size": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "size": 1111,
+      "sha256": "75f210213729f88008293ab25df187e2472535a7c469ad18cbe767d8aa74856e"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "size": 2255,
+      "sha256": "8e2374c0faa4950a81d96b7a78fb8fd36bd287d13dfd28b66cd42c6612193d58"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "size": 63005,
+      "sha256": "1f707e797d2a3c32c2f9d39e1e6e871e3a7587ca9159755087d6bcdb9aa8cfc2"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "size": 32105,
+      "sha256": "c1a434d3d002e656eb77366e24ff27e2fca323989a9229ba95efe31899a769c8"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "size": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "size": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "size": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "size": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "size": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "size": 61569,
+      "sha256": "38975ff7623a4a14328c7b9aa9885f9af1bd1150a8d1e43c38c07c9ce369c06f"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "size": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "size": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "size": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "size": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "size": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "size": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "size": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "size": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "size": 1684,
+      "sha256": "1b3c8e3db6566d1a9cf2762f5ae88f7d4a9ecdbdf77167e76d853fe134dc2c47"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "size": 22299,
+      "sha256": "cf2d19e7e173a134b1267d15916aa6118f8502515326f2205ed383fc9cc11739"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "size": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "size": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "size": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "size": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "size": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "size": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "size": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "size": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "size": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "size": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "size": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "size": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "size": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "size": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "size": 4584,
+      "sha256": "d1f8b801391472ebe22003c46ede6ea6f4961d9c9c1a0edc046bc481714dd05e"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "size": 5314,
+      "sha256": "f2b0b642a28b3b8ce751ba74b0398ae32e1240d4ab0466a4e461787949638d96"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "size": 2643,
+      "sha256": "dd04c831c9c6fc30db45593a3ea5ad589b7d4f7f2e6f75584c339351002ec116"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "size": 3584,
+      "sha256": "c7f04b541bde9bcdc7795447baf5c1dbca33733cd09d259761937d4d6141a48a"
+    },
+    "verification/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "size": 71052,
+      "sha256": "9ab4b76ab2e53c458b7eb093ace798c195ff4f4fc0369cff0c30028181bd2a66"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "size": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "size": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "size": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "size": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "size": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "size": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "size": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "verification/smali/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "size": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "verification/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "size": 16173,
+      "sha256": "bd743af3aba9829e0170a2f4a2aaab7d704c81b32e18750adc6fc9032523d845"
+    },
+    "verification/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "size": 1416,
+      "sha256": "3affbf6da04c2b2ff2ec82ebe1e2b443be5bd1fa71d3c2175118430b934450b3"
+    },
+    "verification/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "size": 9269,
+      "sha256": "d6e2dfbbfbdedd0a1c06cccaf39c0862dfc530fe61882e0e4891f35577006efa"
+    },
+    "verification/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "size": 24124,
+      "sha256": "1aaad734e738c75535265dcebf938b49f17ff5734573cc5f399e0794a324d2ba"
+    },
+    "verification/smali/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "size": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "size": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "size": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "size": 16176,
+      "sha256": "a0ccbd2f1ce597b62ffa09cc04804dddab20e4e44c1a70e114379e7c2f50e70a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "size": 6222,
+      "sha256": "cc904a150e5baa24c1cb7c1859139c4ec4f8bd11db223421410e4cce5b6b9e98"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "size": 10135,
+      "sha256": "e761d1334478700b1cb42911535708608d6b0e1824e86d0ac30e3a9cca0140f0"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "size": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "size": 30898,
+      "sha256": "97c8f689909f30cfb246604a5c84ca934c43d065fe84a730d29e85594ba05746"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "size": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "size": 944,
+      "sha256": "14f7a9e6c926696ada611c616c15ec85625cb8e7294918314a272ef16d51dc56"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "size": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "size": 3154,
+      "sha256": "beb2612561400431ee3e94e7da77effc24bcde7561b2193057314d7cb67c06e7"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "size": 15867,
+      "sha256": "da0f3306d4a6917c3203e987bf3f33dd95b75b3a4723cb8f7bc8988764352c6b"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "size": 9272,
+      "sha256": "c8b22d0c1fedfb55f27c32ee592da110a66fb7eb6561884c9d0d95fdc799d7ec"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "size": 36309,
+      "sha256": "7a0e0c11bd86c197b44ad41157b63bc12e14dead28403c3286c509e2711595e9"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "size": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "size": 25376,
+      "sha256": "ee2dbee55507afd425b58ddfcf5c756bca2742f1d0891d35446b9d0dbbee3353"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "size": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "size": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "size": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "size": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "size": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "size": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "size": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "size": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "size": 2257,
+      "sha256": "15b5e0dd812c7234f879eb615784179251554bf352a6e16e770b4f066a9cb754"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "size": 69272,
+      "sha256": "b784a9700732e81bf51d3ac5361eb467b9c04a07fb8fee56e889828f989a3ad3"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "size": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "size": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "size": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "size": 2461,
+      "sha256": "fff3c43cf349d92353c969e1e0f519fcbe7b2410629132e440d5b74a3c91990b"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "size": 1598,
+      "sha256": "5bff9cdf450d7f02c326276012ac96246cc95d8fcd2e5c7bada70ebcb7bf5509"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "size": 8603,
+      "sha256": "e21cea7fadf075576c50d74bd5158ad054c485699f1b67cb135dba553ba0cabd"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "size": 813,
+      "sha256": "ecd7832a7cff1db5cf29c23ae039734fe59583c3ad8f0c3205c331e1d7e2041e"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "size": 6313,
+      "sha256": "f7e09b5f0f5d9d063ac4fccb8e80623b845edbd20d056a5260b7e87a1202652f"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "size": 5334,
+      "sha256": "33d8bba0b5a544882caec0d23f362f15c8418ccec2604da1798287727f4bc6b0"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "size": 2971,
+      "sha256": "16423d0502e098b3777834324bf349c906ff92b5d573ed520498ef5f36a5714a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "size": 2588,
+      "sha256": "a9d007f4219aaf0336096d3d6b24d56878230574b43d9995789fb43b82bedbce"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "size": 96344,
+      "sha256": "2a60cc9d724d5e7bbd6123f58d21b6866da3e208d98911395a7973fe4caae606"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "size": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "size": 15494,
+      "sha256": "ea6d26f9dbf75440b1d43b34b81bbdd3cdd25ab7904507f87f545ff738d3bb2f"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "size": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "size": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "size": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "size": 1111,
+      "sha256": "75f210213729f88008293ab25df187e2472535a7c469ad18cbe767d8aa74856e"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "size": 2255,
+      "sha256": "8e2374c0faa4950a81d96b7a78fb8fd36bd287d13dfd28b66cd42c6612193d58"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "size": 63005,
+      "sha256": "1f707e797d2a3c32c2f9d39e1e6e871e3a7587ca9159755087d6bcdb9aa8cfc2"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "size": 32105,
+      "sha256": "c1a434d3d002e656eb77366e24ff27e2fca323989a9229ba95efe31899a769c8"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "size": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "size": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "size": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "size": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "size": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "size": 61569,
+      "sha256": "38975ff7623a4a14328c7b9aa9885f9af1bd1150a8d1e43c38c07c9ce369c06f"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "size": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "size": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "size": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "size": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "size": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "size": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "size": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "size": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "size": 1684,
+      "sha256": "1b3c8e3db6566d1a9cf2762f5ae88f7d4a9ecdbdf77167e76d853fe134dc2c47"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "size": 22299,
+      "sha256": "cf2d19e7e173a134b1267d15916aa6118f8502515326f2205ed383fc9cc11739"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "size": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "size": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "size": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "size": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "size": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "size": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "size": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "size": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "size": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "size": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "size": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "size": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "size": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "size": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "size": 4584,
+      "sha256": "d1f8b801391472ebe22003c46ede6ea6f4961d9c9c1a0edc046bc481714dd05e"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "size": 5314,
+      "sha256": "f2b0b642a28b3b8ce751ba74b0398ae32e1240d4ab0466a4e461787949638d96"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "size": 2643,
+      "sha256": "dd04c831c9c6fc30db45593a3ea5ad589b7d4f7f2e6f75584c339351002ec116"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "size": 3584,
+      "sha256": "c7f04b541bde9bcdc7795447baf5c1dbca33733cd09d259761937d4d6141a48a"
+    },
+    "verification/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "size": 71052,
+      "sha256": "9ab4b76ab2e53c458b7eb093ace798c195ff4f4fc0369cff0c30028181bd2a66"
+    },
+    "verification/src/com/hozonauto/multiwindow/collection/NavCollectionButton.java": {
+      "size": 7592,
+      "sha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+    },
+    "verification/src/com/hozonauto/multiwindow/collection/NavCollector.java": {
+      "size": 32462,
+      "sha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade"
+    },
+    "verification/src/com/hozonauto/multiwindow/collection/NavLogStore.java": {
+      "size": 5119,
+      "sha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb"
+    },
+    "verification/src/com/hozonauto/multiwindow/collection/NavSnapshot.java": {
+      "size": 9040,
+      "sha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36"
+    },
+    "verification/src/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java": {
+      "size": 11726,
+      "sha256": "2adac4dc96cdb09bf825ddc187450d30cbf2270de46f8077c3289bb47461b77e"
+    },
+    "verification/src/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java": {
+      "size": 2373,
+      "sha256": "c5644f34f841722eb0c326ab7104c6f831a04f59353e0bf459aaefb09f773f6d"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+      "size": 18077,
+      "sha256": "f395e6464f22cd06ccb8109dee91cc831ade05b137c213332951dcbb5bd8c4ab"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java": {
+      "size": 14152,
+      "sha256": "5ef901a7f353d306a0326c4f4e6a9a9afbd5ec3c833812c53e6b20099dcdcb9a"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java": {
+      "size": 12167,
+      "sha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java": {
+      "size": 1961,
+      "sha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/LyricDocument.java": {
+      "size": 6109,
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/LyricHost.java": {
+      "size": 15786,
+      "sha256": "adc603cde2eb70a368bb65678f24e80a6e5fd074e860bd67ac97b89c17532ef8"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/LyricProtocol.java": {
+      "size": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/McLyricEngine.java": {
+      "size": 26046,
+      "sha256": "bcda4f67ebbd86012569770a2e54f4773c96178f295090172523d0bb6fa0c9d8"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.java": {
+      "size": 501,
+      "sha256": "71afee7817f268b9a07ac2733f4f09c9a204c02d427ec0f83e08f829e8a3c3c6"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+      "size": 17234,
+      "sha256": "79c056162321b353b3f659ae6add5db6d0453cf86dc75bfdbd90425c86c9736b"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/SmallLyricView.java": {
+      "size": 7590,
+      "sha256": "c384a15d31fc761a10bd0775eecd81915070b52813f80bbd86c44e92fe0f06a2"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+      "size": 13503,
+      "sha256": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": {
+      "size": 3380,
+      "sha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java": {
+      "size": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java": {
+      "size": 10151,
+      "sha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": {
+      "size": 4571,
+      "sha256": "4e8cd68e4d808983d5920147b21c1b156b24f58bbb3cfb8a2c8782b9f3e9e74c"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java": {
+      "size": 7454,
+      "sha256": "337f1c6112e03b6f328b0724cc8f3b5f09b9ee3e71744ef2bb47015bd0a8bc46"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java": {
+      "size": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": {
+      "size": 13834,
+      "sha256": "4bfe6b0354e3570be489b44f1b3fa1d1291a06ab24d0c4899969fa7d26b92d00"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java": {
+      "size": 7893,
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java": {
+      "size": 8407,
+      "sha256": "1cf4490dde0d9ea38adb742acebdebec3f1365b2293148c2a24f925164694390"
+    },
+    "verification/src/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": {
+      "size": 18422,
+      "sha256": "784153daa353b492b61e8d5f6aa31429fedbddecab5a4d3c043f6b3c26dc5f0e"
+    },
+    "verification-v2/assembled.dex": {
+      "size": 184052,
+      "sha256": "da80d4d25f84d8e0125d91de2000ee673deb76419acf1731aebf169c85d11c1f"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.class": {
+      "size": 7057,
+      "sha256": "5c0f72333f77ded2c0a8aa5f14b51c61942194b20e377aa290d3d4718adaab81"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavCollector$1.class": {
+      "size": 618,
+      "sha256": "a9d7589c67c8d50fd9b59a9062235202c0ca64e288b6033b0fc828e26fcb829b"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavCollector$2.class": {
+      "size": 4184,
+      "sha256": "bb029a138d677256085f2f61048806384de5d582ca94eed0bd40211baa7794be"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavCollector$Pending.class": {
+      "size": 931,
+      "sha256": "d0587e5912e2adf3e8ea95ee648f3c814130cea169351e94fa941549deaed90a"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavCollector.class": {
+      "size": 21836,
+      "sha256": "0e59bd4066ee757a31ba220e449c72543cd6ff334bf9a2d32c7c845675bec18c"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavLogStore$1.class": {
+      "size": 1083,
+      "sha256": "d4dd90dd8a2d696d61cf1bbdf43c0cf5cac154ea253a2e1dfa2bedec1a44d7b7"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavLogStore.class": {
+      "size": 4788,
+      "sha256": "41c666c3d1068e8517676abcd58b1529302b4a249f797f8134b2b2dd100b09f3"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/collection/NavSnapshot.class": {
+      "size": 8440,
+      "sha256": "3efd3e821e8f006b9381831c26b37cc70a6e59655bec90e99a73098e9668f2ec"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.class": {
+      "size": 3318,
+      "sha256": "c8b7563c6ccc53b4445b4b281f2ddac51fe8aab3cac15ce893470e8a8996257d"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.class": {
+      "size": 876,
+      "sha256": "c7c0a606e8729828f1aa1c0de6e94624513259fb0ab7963cfbaf510173507b4c"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.class": {
+      "size": 3669,
+      "sha256": "1c85e5140ec51c7683c8d6f18e0a0bd33e6328ba021a902257d3e74b06120ac7"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.class": {
+      "size": 6088,
+      "sha256": "7c789ea1772bb05b6b2e57fd67e6e27b21bb64b05d0f4d4a81f6315e524a9161"
+    },
+    "verification-v2/classes/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.class": {
+      "size": 2272,
+      "sha256": "3277d4c014b38871d294608fa31fbf2152579812c167d5b59105759edfe5a45f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.class": {
+      "size": 645,
+      "sha256": "8d83e38eb52bc1849a26fd72da57cff40a0f79b35159cd40144ac9b736314626"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.class": {
+      "size": 7250,
+      "sha256": "d4c4208f1f6980b2f30dabc098025d031eab638f27c59f7aeb802af4ced7115b"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.class": {
+      "size": 3459,
+      "sha256": "2cb32e06ddd8f8d2ca6fbe3f19adee2107ed4c27abdfd8ef2994b889d437f533"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.class": {
+      "size": 3002,
+      "sha256": "4947abff748b3f6246f27daaf3bd87c85f5c2317643114f93f24d1a488cad08b"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.class": {
+      "size": 3754,
+      "sha256": "927d75f94d698b431f7f19639347eee0be1b2f78377f6734d7cd73a69c112d75"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.class": {
+      "size": 1243,
+      "sha256": "87e25476be981bb66d506d262ecbc04c178a8db119c513f4e246ac3d31d41830"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics.class": {
+      "size": 9386,
+      "sha256": "16774c07055c555c0cede94ecb340648efa05cf26642fba9510dd75803c40ad3"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.class": {
+      "size": 833,
+      "sha256": "509b2b509dfdeb7b1960a01ca6933dc2dad6f6423bd467a273d0686eca8941d3"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.class": {
+      "size": 484,
+      "sha256": "85898bc61bf8a599525a917f9515dfe7f3a6e28f1df07a2d1dc3e68156e22398"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.class": {
+      "size": 671,
+      "sha256": "ba2c48040320f7196ce161892326c2d9822d2d3d4b7aed863fac7326cf380ba2"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.class": {
+      "size": 1393,
+      "sha256": "69c1cd34583e0760557a182c33712659f7cfc640c22d27a345a6c1f5e939d615"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.class": {
+      "size": 3449,
+      "sha256": "b0ff0d19ac9d8c800e7f8326b51537b2f1b5838aaabc8e354d1c61ceb12d405f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.class": {
+      "size": 3615,
+      "sha256": "3471a5bced74a9edbcde7fb5d828268d5a5941e8a4e6e1faa585a613b471ca17"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.class": {
+      "size": 7899,
+      "sha256": "0132d80be176d647af98f33dfe012d3d8fd0f2a0791899e4db04c5b270a31967"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.class": {
+      "size": 833,
+      "sha256": "765c92ccd25af8fad7679c2106e532bc6805849acba5c8e9bc441760dd98de63"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.class": {
+      "size": 8708,
+      "sha256": "6b54c9ee3ae925196e4a6d8894ff703cbd81156f2d37b8470f34115f619ffc31"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.class": {
+      "size": 1360,
+      "sha256": "bce8e8ea068a4a8f15171a49ffb4c17424110df877e642914508d1b3f85aad5e"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.class": {
+      "size": 489,
+      "sha256": "1b2e9586f7262b26c10d2e5658561c6dccc740c8db8260d4f4a743d85e9db4b5"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.class": {
+      "size": 474,
+      "sha256": "9a1f8c120d38c7c3a86716a144e059ba70749e16ed9bd9f902ab0afd3e080194"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.class": {
+      "size": 9763,
+      "sha256": "7a5a8d914238f0775045a5c7031cd0c2a9b36f1b40cb28ee4c47f09334a3a722"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.class": {
+      "size": 2759,
+      "sha256": "422a8540e8e9b43043a03a7938d3a279b6a69f2c9a66238f34369e878265df76"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$1.class": {
+      "size": 1010,
+      "sha256": "fae385204768fdccbe379d540176b61fa431fc0968f16879d6c747d884e09db8"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.class": {
+      "size": 444,
+      "sha256": "77ec78431a1927177a0b355df21fc73883707815fe5da32334ad09a88a7783a8"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricDocument.class": {
+      "size": 5529,
+      "sha256": "00fda01635f8f723ddfdb2aa3a5f5d9a16337ac0098398a133febd4aa5af5e60"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.class": {
+      "size": 1108,
+      "sha256": "6f2ad38d266429be14f26b1c653e8eaa6f5d1d7322339e0366f11de05e90e60c"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricHost.class": {
+      "size": 13215,
+      "sha256": "5c8939816f54cc33d2c5fee5dc2c97973394e3ee745bb0413417eb13039425d5"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.class": {
+      "size": 1955,
+      "sha256": "3675d1bffa5fa1d228c01ddc69fc865abdf11a0b5141645d272f4626a53b607d"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.class": {
+      "size": 1001,
+      "sha256": "49460b17f608d4b8ffc571ad8e84141039debd725436555b9fd2ec3ffc5a477d"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol.class": {
+      "size": 1779,
+      "sha256": "9ed884bfe5c400d50078f549eecace4d82eb55ce5f38ded1ea0c0b75bc4c3de4"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.class": {
+      "size": 1602,
+      "sha256": "bc0f8e8691a988e04ebc2a9683ec0d09c27e9760e4672904b11da1267af525a2"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.class": {
+      "size": 907,
+      "sha256": "0abafc82d9d1d4f03fb7a8cd95f38ecb718f95b407481594f49796f32ae5ad00"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.class": {
+      "size": 3326,
+      "sha256": "fcb2cd0ad927695e3d00e208ba4379e24f38a75d8e8fbde38aab6e4486105c4f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.class": {
+      "size": 449,
+      "sha256": "e8ec7257db9cbc90c4af11b2b94c430cd514200aa8a6d316cb9bcbfb331fc28d"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.class": {
+      "size": 2619,
+      "sha256": "a8ec128a589299768fcf771311598bb627e89badd59c9c7bbf3540b86a0f4f46"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.class": {
+      "size": 1806,
+      "sha256": "7a607ad9ccd854dea209d26fb21bec42e2e0b568aaf69cb71bf846ee994ef741"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.class": {
+      "size": 1785,
+      "sha256": "6bf19563b6ba3bade6c4b6998d411d2e80d6110acdbfde92ab302389bf51d74d"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.class": {
+      "size": 1430,
+      "sha256": "2bb59a8a3c351172e32fd0a54ff3401272ba70d15847467515644b85d3333ee1"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine.class": {
+      "size": 17609,
+      "sha256": "0c867f8e973f11504ae1c28b3ae9ce6ef7322924b4a725a884db4fe0586400eb"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.class": {
+      "size": 441,
+      "sha256": "ff24f01c714e8ce80adca1cf9de4518b5c48b1937495d1cf47dfb1e5545a2040"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.class": {
+      "size": 3578,
+      "sha256": "971f408749e950cf5b2f51878784bb12ed438831ca33a073f9c5056c9a0c9df7"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.class": {
+      "size": 1702,
+      "sha256": "9fc3994e0f4737877059a3180e50677f7d5d8da3be1738127fd07339d56fa392"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.class": {
+      "size": 899,
+      "sha256": "58d01df05b8ee74e8680e6c38958bf2c20828806fc727534f7a56bb873172a7f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.class": {
+      "size": 778,
+      "sha256": "ae6a8e94040e7d19da1e175afc848786ab5c252bdb7fcd5ff9d80b9a04e3dd72"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.class": {
+      "size": 764,
+      "sha256": "2aa4bd1b76f47154de39151b5bf6acb4c2e20bc34d7f9adcf43703db9c2c4738"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.class": {
+      "size": 1134,
+      "sha256": "13364b012e4bd65836084eb4b8f0e76b6e89ab88eba839e54e43d96808e7686f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.class": {
+      "size": 15733,
+      "sha256": "a47e4fe7eac9b1793c0fb9a14bf2bb6700cc1446a856b374fadb0d99970144ba"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/SmallLyricView.class": {
+      "size": 5986,
+      "sha256": "08ba4e93900efe62a82bf0744c890dbcd3827b94dbb915ca1a362dd01acb0e93"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.class": {
+      "size": 1567,
+      "sha256": "ad1fb3c3514afc79d72d08f4436ca39df971f89312814fc86ec6f181c363777e"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.class": {
+      "size": 1861,
+      "sha256": "cbbb8b3bb802fcf6dda479eb548c24dddf9fba9892c1a85e2718d51ee34d137c"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.class": {
+      "size": 2539,
+      "sha256": "f3f07cebd1f876deb775e854809f7669f0cbce7836edd0ac4da8fb3429227430"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.class": {
+      "size": 2834,
+      "sha256": "d21feb045a0f2f8112256a031221d8537b8ed84fc597f3d7aff6cf58d0903373"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.class": {
+      "size": 594,
+      "sha256": "6a45931d3ad6589252c27d1695c83eb608195ec04d9e620ea9ebf7358aa223f6"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.class": {
+      "size": 14510,
+      "sha256": "d4ec20d9be60306677e666f6a419a59510aeab5b96e5ccc7360d4c44cac567f3"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.class": {
+      "size": 1202,
+      "sha256": "6867c34e9cb4d2e876cc781f8e1a402f76e90df2f53da84fba322cf827f48758"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.class": {
+      "size": 1075,
+      "sha256": "61c5e5fc48463725eb35283c7a4850a9e7e8a064c7f2b61fac7ae5662c4f0246"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.class": {
+      "size": 342,
+      "sha256": "d922d0eeae8f221b414cd01d0ad0695995b7e1c50f6171b2bffccc522a004070"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.class": {
+      "size": 977,
+      "sha256": "353de7b79ac1476a7a9c5521755dc9ff223cb936298e7af4f8293fa177757028"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.class": {
+      "size": 3307,
+      "sha256": "af831bb26738cb0912f5ffd5e904280cd54ebffb2dd48e89f1652c315da835cf"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.class": {
+      "size": 6427,
+      "sha256": "78e5ccce76f2ecd3133bd4efe6495abc38cdcddd5b4bf271ba18053777bd4fc6"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.class": {
+      "size": 1186,
+      "sha256": "f91a7149023f157ef88280723d595ba62dba012db152d38d7c7c3cc16e4f918f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar.class": {
+      "size": 10013,
+      "sha256": "88c3bf30a3b67bf9a26d65d34439f45125b635fc78be76964b72b01c5c9044f0"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.class": {
+      "size": 922,
+      "sha256": "0231f4da20d591505ea7bc0494c022fb79a5f220199a4dfbbd3baa494c37b753"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.class": {
+      "size": 5825,
+      "sha256": "e88fc79d7d2753a1c62e30e5a69120118754bd215e84a1f35018564131979795"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCard.class": {
+      "size": 8119,
+      "sha256": "c40420ffbc4f167d6b36ae027e303f438f7aaff6049a4dbde4bc731645054982"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.class": {
+      "size": 1020,
+      "sha256": "9a7ce81c9eec67902059d8838f2104eed46c18a4c33bfe98b74e8f3a1c75fe6a"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.class": {
+      "size": 4248,
+      "sha256": "53eadd02dd94719af9fe11b43e1e9aa6022a89dfd8a767e139948505e159ed0f"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.class": {
+      "size": 13850,
+      "sha256": "41d9b634e34e2e711759b6d2824966dd4a75c994dadfd152a5b337abde18e22e"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.class": {
+      "size": 1352,
+      "sha256": "4a6462c95d03c4b3f18c9e304428946a3346495d7d7b881899d6b350775e3844"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.class": {
+      "size": 1435,
+      "sha256": "9011cc3a0ae1f3e27b74749e8a549a1b1fcb3f54d448a6c810825aee0991ec5a"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.class": {
+      "size": 825,
+      "sha256": "77805e7b88bb8c5c29149d1b830d106ee31c057ed653cda4731c69ee35daed84"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.class": {
+      "size": 8164,
+      "sha256": "ff4af998aaf1a3c611aa0290126cb0f1a1f250c08c29bf71c9ac1f1c14074063"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.class": {
+      "size": 820,
+      "sha256": "59ca0c3cddf5a2af180247b37d253b837dfb2bde487c8e3aeb51101c8df7adc8"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.class": {
+      "size": 2439,
+      "sha256": "97e749256c971b4d4f14e6946cc3339e18167874c83748386178d34934e5d489"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.class": {
+      "size": 1855,
+      "sha256": "4e6329b89ba41956e3b5cab895b9bb678a75c661c3a276642ea00b768f2d171e"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.class": {
+      "size": 2053,
+      "sha256": "5583a9dc23a0982a77ad17d855c610caa3defe9bb7375cb4c6f37a70f97589c0"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.class": {
+      "size": 5713,
+      "sha256": "9597ee7470e944b8b3ce8f559ee3d64941b670886e3d8505056b22f85889bdd3"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.class": {
+      "size": 8898,
+      "sha256": "35f73abdcd7b349bb4dfbed3a8bed266747b88dc59e46b5bbc8daa0ded6a65b8"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.class": {
+      "size": 2356,
+      "sha256": "f53821c025bc7ecb507d0db9d341e89912a307b049fee6bcda2118c72f776893"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.class": {
+      "size": 2192,
+      "sha256": "31051917a77862dbad8cd00bf0d61922bf81ffe71f4e671a29acbf3504aca877"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.class": {
+      "size": 1858,
+      "sha256": "7207a3ad1d82ae5bad560c1a282c89034d0276eecdc0f9ba04b05cd7764efe7a"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.class": {
+      "size": 1351,
+      "sha256": "f924e741437534a1e0b2dc5a85acb9bd2c60498535c52d01626acf0213281843"
+    },
+    "verification-v2/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.class": {
+      "size": 15950,
+      "sha256": "781ca136ea1b2334bb31b621c4f4114ca79b6102e12509153be02422681e43c1"
+    },
+    "verification-v2/dex/classes.dex": {
+      "size": 184204,
+      "sha256": "1a775e04ade9b7417d19283154f571d8ffecc2138fe7498df0c9898c918e9b34"
+    },
+    "verification-v2/logs/assemble.stderr.txt": {
+      "size": 165,
+      "sha256": "36cd02d5662ea9283bb383a60772ab900991d9fefdf287ec536ff659ef495bdf"
+    },
+    "verification-v2/logs/assemble.stdout.txt": {
+      "size": 14,
+      "sha256": "ead4c7c70c665b7559acac049bee4d5d1fc641f7cc4c78ce443e06933354da40"
+    },
+    "verification-v2/logs/assembled-readback.stderr.txt": {
+      "size": 165,
+      "sha256": "36cd02d5662ea9283bb383a60772ab900991d9fefdf287ec536ff659ef495bdf"
+    },
+    "verification-v2/logs/assembled-readback.stdout.txt": {
+      "size": 12,
+      "sha256": "617c73bf5887b57bca6c6a819d61963ecde897225906eb5a0c65fda2ae214a78"
+    },
+    "verification-v2/logs/compile.stderr.txt": {
+      "size": 165,
+      "sha256": "36cd02d5662ea9283bb383a60772ab900991d9fefdf287ec536ff659ef495bdf"
+    },
+    "verification-v2/logs/compile.stdout.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification-v2/logs/d8.stderr.txt": {
+      "size": 165,
+      "sha256": "36cd02d5662ea9283bb383a60772ab900991d9fefdf287ec536ff659ef495bdf"
+    },
+    "verification-v2/logs/d8.stdout.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification-v2/logs/readback.stderr.txt": {
+      "size": 165,
+      "sha256": "36cd02d5662ea9283bb383a60772ab900991d9fefdf287ec536ff659ef495bdf"
+    },
+    "verification-v2/logs/readback.stdout.txt": {
+      "size": 12,
+      "sha256": "617c73bf5887b57bca6c6a819d61963ecde897225906eb5a0c65fda2ae214a78"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "size": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "size": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "size": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "size": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "size": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "size": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "size": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "size": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "size": 16173,
+      "sha256": "bd743af3aba9829e0170a2f4a2aaab7d704c81b32e18750adc6fc9032523d845"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "size": 1416,
+      "sha256": "3affbf6da04c2b2ff2ec82ebe1e2b443be5bd1fa71d3c2175118430b934450b3"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "size": 9269,
+      "sha256": "d6e2dfbbfbdedd0a1c06cccaf39c0862dfc530fe61882e0e4891f35577006efa"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "size": 24124,
+      "sha256": "1aaad734e738c75535265dcebf938b49f17ff5734573cc5f399e0794a324d2ba"
+    },
+    "verification-v2/readback/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "size": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "size": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "size": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "size": 16176,
+      "sha256": "a0ccbd2f1ce597b62ffa09cc04804dddab20e4e44c1a70e114379e7c2f50e70a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "size": 6222,
+      "sha256": "cc904a150e5baa24c1cb7c1859139c4ec4f8bd11db223421410e4cce5b6b9e98"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "size": 10135,
+      "sha256": "e761d1334478700b1cb42911535708608d6b0e1824e86d0ac30e3a9cca0140f0"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "size": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "size": 30898,
+      "sha256": "97c8f689909f30cfb246604a5c84ca934c43d065fe84a730d29e85594ba05746"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "size": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "size": 944,
+      "sha256": "14f7a9e6c926696ada611c616c15ec85625cb8e7294918314a272ef16d51dc56"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "size": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "size": 3154,
+      "sha256": "beb2612561400431ee3e94e7da77effc24bcde7561b2193057314d7cb67c06e7"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "size": 15867,
+      "sha256": "da0f3306d4a6917c3203e987bf3f33dd95b75b3a4723cb8f7bc8988764352c6b"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "size": 9272,
+      "sha256": "c8b22d0c1fedfb55f27c32ee592da110a66fb7eb6561884c9d0d95fdc799d7ec"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "size": 36309,
+      "sha256": "7a0e0c11bd86c197b44ad41157b63bc12e14dead28403c3286c509e2711595e9"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "size": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "size": 25376,
+      "sha256": "ee2dbee55507afd425b58ddfcf5c756bca2742f1d0891d35446b9d0dbbee3353"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "size": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "size": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "size": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "size": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "size": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "size": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "size": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "size": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "size": 2257,
+      "sha256": "15b5e0dd812c7234f879eb615784179251554bf352a6e16e770b4f066a9cb754"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "size": 69272,
+      "sha256": "b784a9700732e81bf51d3ac5361eb467b9c04a07fb8fee56e889828f989a3ad3"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "size": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "size": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "size": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "size": 2461,
+      "sha256": "fff3c43cf349d92353c969e1e0f519fcbe7b2410629132e440d5b74a3c91990b"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "size": 1598,
+      "sha256": "5bff9cdf450d7f02c326276012ac96246cc95d8fcd2e5c7bada70ebcb7bf5509"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "size": 8603,
+      "sha256": "e21cea7fadf075576c50d74bd5158ad054c485699f1b67cb135dba553ba0cabd"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "size": 813,
+      "sha256": "ecd7832a7cff1db5cf29c23ae039734fe59583c3ad8f0c3205c331e1d7e2041e"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "size": 6313,
+      "sha256": "f7e09b5f0f5d9d063ac4fccb8e80623b845edbd20d056a5260b7e87a1202652f"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "size": 5334,
+      "sha256": "33d8bba0b5a544882caec0d23f362f15c8418ccec2604da1798287727f4bc6b0"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "size": 2971,
+      "sha256": "16423d0502e098b3777834324bf349c906ff92b5d573ed520498ef5f36a5714a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "size": 2588,
+      "sha256": "a9d007f4219aaf0336096d3d6b24d56878230574b43d9995789fb43b82bedbce"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "size": 96344,
+      "sha256": "2a60cc9d724d5e7bbd6123f58d21b6866da3e208d98911395a7973fe4caae606"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "size": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "size": 15494,
+      "sha256": "ea6d26f9dbf75440b1d43b34b81bbdd3cdd25ab7904507f87f545ff738d3bb2f"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "size": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "size": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "size": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "size": 1111,
+      "sha256": "75f210213729f88008293ab25df187e2472535a7c469ad18cbe767d8aa74856e"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "size": 2255,
+      "sha256": "8e2374c0faa4950a81d96b7a78fb8fd36bd287d13dfd28b66cd42c6612193d58"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "size": 63005,
+      "sha256": "1f707e797d2a3c32c2f9d39e1e6e871e3a7587ca9159755087d6bcdb9aa8cfc2"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "size": 32105,
+      "sha256": "c1a434d3d002e656eb77366e24ff27e2fca323989a9229ba95efe31899a769c8"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "size": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "size": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "size": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "size": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "size": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "size": 61569,
+      "sha256": "38975ff7623a4a14328c7b9aa9885f9af1bd1150a8d1e43c38c07c9ce369c06f"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "size": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "size": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "size": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "size": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "size": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "size": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "size": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "size": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "size": 1684,
+      "sha256": "1b3c8e3db6566d1a9cf2762f5ae88f7d4a9ecdbdf77167e76d853fe134dc2c47"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "size": 22299,
+      "sha256": "cf2d19e7e173a134b1267d15916aa6118f8502515326f2205ed383fc9cc11739"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "size": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "size": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "size": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "size": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "size": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "size": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "size": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "size": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "size": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "size": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "size": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "size": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "size": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "size": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "size": 4584,
+      "sha256": "d1f8b801391472ebe22003c46ede6ea6f4961d9c9c1a0edc046bc481714dd05e"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "size": 5314,
+      "sha256": "f2b0b642a28b3b8ce751ba74b0398ae32e1240d4ab0466a4e461787949638d96"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "size": 2643,
+      "sha256": "dd04c831c9c6fc30db45593a3ea5ad589b7d4f7f2e6f75584c339351002ec116"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "size": 3584,
+      "sha256": "c7f04b541bde9bcdc7795447baf5c1dbca33733cd09d259761937d4d6141a48a"
+    },
+    "verification-v2/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "size": 71052,
+      "sha256": "9ab4b76ab2e53c458b7eb093ace798c195ff4f4fc0369cff0c30028181bd2a66"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "size": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "size": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "size": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "size": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "size": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "size": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "size": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "size": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "size": 16173,
+      "sha256": "bd743af3aba9829e0170a2f4a2aaab7d704c81b32e18750adc6fc9032523d845"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "size": 1416,
+      "sha256": "3affbf6da04c2b2ff2ec82ebe1e2b443be5bd1fa71d3c2175118430b934450b3"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "size": 9269,
+      "sha256": "d6e2dfbbfbdedd0a1c06cccaf39c0862dfc530fe61882e0e4891f35577006efa"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "size": 24124,
+      "sha256": "1aaad734e738c75535265dcebf938b49f17ff5734573cc5f399e0794a324d2ba"
+    },
+    "verification-v2/smali/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "size": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "size": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "size": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "size": 16176,
+      "sha256": "a0ccbd2f1ce597b62ffa09cc04804dddab20e4e44c1a70e114379e7c2f50e70a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "size": 6222,
+      "sha256": "cc904a150e5baa24c1cb7c1859139c4ec4f8bd11db223421410e4cce5b6b9e98"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "size": 10135,
+      "sha256": "e761d1334478700b1cb42911535708608d6b0e1824e86d0ac30e3a9cca0140f0"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "size": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "size": 30898,
+      "sha256": "97c8f689909f30cfb246604a5c84ca934c43d065fe84a730d29e85594ba05746"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "size": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "size": 944,
+      "sha256": "14f7a9e6c926696ada611c616c15ec85625cb8e7294918314a272ef16d51dc56"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "size": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "size": 3154,
+      "sha256": "beb2612561400431ee3e94e7da77effc24bcde7561b2193057314d7cb67c06e7"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "size": 15867,
+      "sha256": "da0f3306d4a6917c3203e987bf3f33dd95b75b3a4723cb8f7bc8988764352c6b"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "size": 9272,
+      "sha256": "c8b22d0c1fedfb55f27c32ee592da110a66fb7eb6561884c9d0d95fdc799d7ec"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "size": 36309,
+      "sha256": "7a0e0c11bd86c197b44ad41157b63bc12e14dead28403c3286c509e2711595e9"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "size": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "size": 25376,
+      "sha256": "ee2dbee55507afd425b58ddfcf5c756bca2742f1d0891d35446b9d0dbbee3353"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "size": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "size": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "size": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "size": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "size": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "size": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "size": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "size": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "size": 2257,
+      "sha256": "15b5e0dd812c7234f879eb615784179251554bf352a6e16e770b4f066a9cb754"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "size": 69272,
+      "sha256": "b784a9700732e81bf51d3ac5361eb467b9c04a07fb8fee56e889828f989a3ad3"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "size": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "size": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "size": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "size": 2461,
+      "sha256": "fff3c43cf349d92353c969e1e0f519fcbe7b2410629132e440d5b74a3c91990b"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "size": 1598,
+      "sha256": "5bff9cdf450d7f02c326276012ac96246cc95d8fcd2e5c7bada70ebcb7bf5509"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "size": 8603,
+      "sha256": "e21cea7fadf075576c50d74bd5158ad054c485699f1b67cb135dba553ba0cabd"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "size": 813,
+      "sha256": "ecd7832a7cff1db5cf29c23ae039734fe59583c3ad8f0c3205c331e1d7e2041e"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "size": 6313,
+      "sha256": "f7e09b5f0f5d9d063ac4fccb8e80623b845edbd20d056a5260b7e87a1202652f"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "size": 5334,
+      "sha256": "33d8bba0b5a544882caec0d23f362f15c8418ccec2604da1798287727f4bc6b0"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "size": 2971,
+      "sha256": "16423d0502e098b3777834324bf349c906ff92b5d573ed520498ef5f36a5714a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "size": 2588,
+      "sha256": "a9d007f4219aaf0336096d3d6b24d56878230574b43d9995789fb43b82bedbce"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "size": 96344,
+      "sha256": "2a60cc9d724d5e7bbd6123f58d21b6866da3e208d98911395a7973fe4caae606"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "size": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "size": 15494,
+      "sha256": "ea6d26f9dbf75440b1d43b34b81bbdd3cdd25ab7904507f87f545ff738d3bb2f"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "size": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "size": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "size": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "size": 1111,
+      "sha256": "75f210213729f88008293ab25df187e2472535a7c469ad18cbe767d8aa74856e"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "size": 2255,
+      "sha256": "8e2374c0faa4950a81d96b7a78fb8fd36bd287d13dfd28b66cd42c6612193d58"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "size": 63005,
+      "sha256": "1f707e797d2a3c32c2f9d39e1e6e871e3a7587ca9159755087d6bcdb9aa8cfc2"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "size": 32105,
+      "sha256": "c1a434d3d002e656eb77366e24ff27e2fca323989a9229ba95efe31899a769c8"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "size": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "size": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "size": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "size": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "size": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "size": 61569,
+      "sha256": "38975ff7623a4a14328c7b9aa9885f9af1bd1150a8d1e43c38c07c9ce369c06f"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "size": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "size": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "size": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "size": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "size": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "size": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "size": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "size": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "size": 1684,
+      "sha256": "1b3c8e3db6566d1a9cf2762f5ae88f7d4a9ecdbdf77167e76d853fe134dc2c47"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "size": 22299,
+      "sha256": "cf2d19e7e173a134b1267d15916aa6118f8502515326f2205ed383fc9cc11739"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "size": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "size": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "size": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "size": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "size": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "size": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "size": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "size": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "size": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "size": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "size": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "size": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "size": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "size": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "size": 4584,
+      "sha256": "d1f8b801391472ebe22003c46ede6ea6f4961d9c9c1a0edc046bc481714dd05e"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "size": 5314,
+      "sha256": "f2b0b642a28b3b8ce751ba74b0398ae32e1240d4ab0466a4e461787949638d96"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "size": 2643,
+      "sha256": "dd04c831c9c6fc30db45593a3ea5ad589b7d4f7f2e6f75584c339351002ec116"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "size": 3584,
+      "sha256": "c7f04b541bde9bcdc7795447baf5c1dbca33733cd09d259761937d4d6141a48a"
+    },
+    "verification-v2/smali/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "size": 71052,
+      "sha256": "9ab4b76ab2e53c458b7eb093ace798c195ff4f4fc0369cff0c30028181bd2a66"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/collection/NavCollectionButton.java": {
+      "size": 7592,
+      "sha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/collection/NavCollector.java": {
+      "size": 32462,
+      "sha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/collection/NavLogStore.java": {
+      "size": 5119,
+      "sha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/collection/NavSnapshot.java": {
+      "size": 9040,
+      "sha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java": {
+      "size": 11726,
+      "sha256": "2adac4dc96cdb09bf825ddc187450d30cbf2270de46f8077c3289bb47461b77e"
+    },
+    "verification-v2/src/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java": {
+      "size": 2373,
+      "sha256": "c5644f34f841722eb0c326ab7104c6f831a04f59353e0bf459aaefb09f773f6d"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+      "size": 18077,
+      "sha256": "f395e6464f22cd06ccb8109dee91cc831ade05b137c213332951dcbb5bd8c4ab"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java": {
+      "size": 14152,
+      "sha256": "5ef901a7f353d306a0326c4f4e6a9a9afbd5ec3c833812c53e6b20099dcdcb9a"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java": {
+      "size": 12167,
+      "sha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java": {
+      "size": 1961,
+      "sha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/LyricDocument.java": {
+      "size": 6109,
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/LyricHost.java": {
+      "size": 15786,
+      "sha256": "adc603cde2eb70a368bb65678f24e80a6e5fd074e860bd67ac97b89c17532ef8"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/LyricProtocol.java": {
+      "size": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/McLyricEngine.java": {
+      "size": 26046,
+      "sha256": "bcda4f67ebbd86012569770a2e54f4773c96178f295090172523d0bb6fa0c9d8"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.java": {
+      "size": 501,
+      "sha256": "71afee7817f268b9a07ac2733f4f09c9a204c02d427ec0f83e08f829e8a3c3c6"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+      "size": 17234,
+      "sha256": "79c056162321b353b3f659ae6add5db6d0453cf86dc75bfdbd90425c86c9736b"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/SmallLyricView.java": {
+      "size": 7590,
+      "sha256": "c384a15d31fc761a10bd0775eecd81915070b52813f80bbd86c44e92fe0f06a2"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+      "size": 13503,
+      "sha256": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": {
+      "size": 3380,
+      "sha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java": {
+      "size": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java": {
+      "size": 10151,
+      "sha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": {
+      "size": 4571,
+      "sha256": "4e8cd68e4d808983d5920147b21c1b156b24f58bbb3cfb8a2c8782b9f3e9e74c"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java": {
+      "size": 7454,
+      "sha256": "337f1c6112e03b6f328b0724cc8f3b5f09b9ee3e71744ef2bb47015bd0a8bc46"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java": {
+      "size": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": {
+      "size": 13834,
+      "sha256": "4bfe6b0354e3570be489b44f1b3fa1d1291a06ab24d0c4899969fa7d26b92d00"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java": {
+      "size": 7893,
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java": {
+      "size": 8407,
+      "sha256": "1cf4490dde0d9ea38adb742acebdebec3f1365b2293148c2a24f925164694390"
+    },
+    "verification-v2/src/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": {
+      "size": 18422,
+      "sha256": "784153daa353b492b61e8d5f6aa31429fedbddecab5a4d3c043f6b3c26dc5f0e"
+    },
+    "VERIFICATION.json": {
+      "size": 33956,
+      "sha256": "05717c266e8ace6375ae47e929341f201a74f1607544558a59accbebe9260b1a"
+    },
+    "verify_staging.py": {
+      "size": 7182,
+      "sha256": "c58d8d2141c23742546d2f75eb1017ce761c033e72f09652ce657e548f64fb3c"
+    }
+  }
+}
