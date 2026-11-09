@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "revision": "V2.0.14",
+  "buildReceipt": {
+    "path": "patches/lyrics-next-20261109-build/RECEPTION.json",
+    "sha256": "fdefbd4e857b42b10b1a708fb2021aa4b3a4682b2472c2c1300ea4d6df148de5"
+  },
+  "buildSealSha256": "e03028d5ef1e44f6a3586c2ec9a4e9bdddd8bda5ed4ee6b3d20c54f7946b1c55",
+  "sealedBuildFilesChecked": 22,
+  "boundEvidenceChecked": 37,
+  "frozenInputsChecked": 14581,
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261109-143339633.apk",
+      "sha256": "392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7",
+      "size": 207202310
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep",
+      "sha256": "2d616c924575a4aca084d7bb561846bbf5b53847de50719f9daa71542d472bec",
+      "size": 207213954
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-143339633.json",
+      "sha256": "6fca6dfed75f0df5bec5d1780da4f3cf3cd57fb030ca25fc7b442f77e0cf7ec3",
+      "size": 2157229
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-143339633.aep.json",
+      "sha256": "97ffa2dee87e6002b25a06231bef13648b75399063cf53a26aaab7b066c2b31f",
+      "size": 1228
+    }
+  ],
+  "buildExitCode": 0,
+  "finalVerificationExitCode": 0,
+  "runtimeVerified": false,
+  "installed": false,
+  "previewIncluded": false
+}

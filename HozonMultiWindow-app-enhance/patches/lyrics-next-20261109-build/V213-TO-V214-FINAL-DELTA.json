@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "oldSignedApk": "a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a",
+  "newSignedApk": "392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7",
+  "archiveChangedEntries": [
+    {
+      "path": "META-INF/APP-ENHA.RSA",
+      "beforeSha256": "e634d6264393a66f0b5da8528671eea1fd86229a741cbc93378e15ce9cd16477",
+      "afterSha256": "dc74bd8045b1f3e363e847b2bdf0f4ee0353ac1bf0a45c12014d8f05be8ae45f"
+    },
+    {
+      "path": "META-INF/APP-ENHA.SF",
+      "beforeSha256": "16552d6ea7b6a864b65d03d6897a56e3fc66f863bfdad8c8cc3c38934524d746",
+      "afterSha256": "745365d048df385549ad7c1db5342c5d5b652f153ffae25283b6957855c0dedb"
+    },
+    {
+      "path": "META-INF/MANIFEST.MF",
+      "beforeSha256": "d7c3fbfd2e2d70d6eecfa910a7098b763857dea2757beb7806fb8f409631d1a0",
+      "afterSha256": "8d662aab1aa3a043aa060d271e6ce66cbf8d2269d283d4df15b7b503ecc452e0"
+    },
+    {
+      "path": "classes3.dex",
+      "beforeSha256": "156a7fc6ff6ef9155600438d3b377631c079b0c34f85b44dc34eb40eb0e14df2",
+      "afterSha256": "9dfc0e7a7ab450bb21d14b36cbefe29f408c0a7a541e3012a860646d000818bb"
+    }
+  ],
+  "archiveUnchangedEntries": 3107,
+  "layouts": [
+    {
+      "path": "res/layout/dock_card_item_media.xml",
+      "sha256": "cb4afd549b131a66cceeb790f450c7f3f982fa4c56e872916a8f0addd106c38e",
+      "sameAsV213": true
+    },
+    {
+      "path": "res/layout/dock_card_media_cover_or_lyric.xml",
+      "sha256": "bded4769c6410638def7f9d5e90a4b6d2c6fc9af53c3451e6f28290c7c0f5c3a",
+      "sameAsV213": true
+    }
+  ],
+  "generatedClassesCompared": 94,
+  "semanticChanges": [
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "call()Ljava/lang/Void;"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "close()V",
+        "start()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "access$700()Ljava/util/concurrent/ThreadPoolExecutor;",
+        "access$700(Ljava/lang/Exception;)I",
+        "access$800()Ljava/util/concurrent/ThreadPoolExecutor;",
+        "failureReason(Ljava/lang/Exception;)I"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "call()Ljava/lang/Void;"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "failureReason(Ljava/lang/Exception;)I"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "outsideMethodChange": false,
+      "changedMethods": [
+        "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+      ]
+    }
+  ],
+  "semanticallyUnchanged": 88,
+  "smallLyricViewAndEngineUnchanged": true,
+  "waitingStatusInFinalHost": true,
+  "firstLinePreviewIncluded": false,
+  "pixelAcceptance": false
+}

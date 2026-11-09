@@ -1,0 +1,8 @@
+{
+  "startedAt": "2026-11-09T14:32:57.871+08:00",
+  "freeze": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\lyrics-next-20261109\\FREEZE.json",
+  "freezeSha256": "ccf242a1823468337b5b1195dcf614aa3f14a783c1e4f0b5d34655d060c4bb25",
+  "inputSetSha256": "d31f8d020315bcdbc8d9f0637ca6e70f20bd055b058b97ce971dd2bce77ef43c",
+  "sourceCommit": "ba35957bdf4acde6c9d5703bedca6aca694e790b",
+  "boundary": "One full build, no retry, no production/frozen evidence edits, no device access."
+}

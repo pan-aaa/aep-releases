@@ -1,0 +1,17 @@
+{
+  "status": "passed-entry-and-freeze",
+  "startedAt": "2026-11-09T14:33:05.624+08:00",
+  "endedAt": "2026-11-09T14:50:59.229+08:00",
+  "entryExitCode": 0,
+  "freezePrecheckExitCode": 0,
+  "freezePostcheckExitCode": 0,
+  "freezeSha256": "ccf242a1823468337b5b1195dcf614aa3f14a783c1e4f0b5d34655d060c4bb25",
+  "expectedFreezeSha256": "ccf242a1823468337b5b1195dcf614aa3f14a783c1e4f0b5d34655d060c4bb25",
+  "newAudits": [
+    ".work/release-20261109T143305845"
+  ],
+  "entryRerun": false,
+  "deviceAccess": false,
+  "unitTestsRun": false,
+  "productionEdited": false
+}
