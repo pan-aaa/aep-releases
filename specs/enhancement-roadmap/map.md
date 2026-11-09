@@ -134,3 +134,5 @@ tags:
 2026-11-09 V213唯一完整出包生成APK/AEP，但最终发行检查RoadTestReceiver类规范化失败（build0/final1），暂不可交付。真实差异仅字段声明顺序，13方法/10字段定义相同且DEX无encoded初值；失败证据保留music-ui-next-20261109-build。仅验证器两脚本修正候选在verify-fields-v213-20261109，126实际类对照通过，待独立审查和verification-only冻结后续验同成品；未改应用、未上车、未重构建。
 
 2026-11-09 V213同成品完整续验已通过：唯一build_release.py --verify-existing-audit入口exit0、finalVerification0，未重构建；原build0/final1失败审计保留。三DEX共11200类、126类源/成品一致，94特性类、25实际变化类、9原厂SO和身份兼容检查通过。主线重算接收封印及APK/AEP摘要一致，接收证据patches/music-ui-next-20261109-reverified/。V213可供交付，尚未装车；汽水/FHL严格原生供词与搜索消歧生产实现不包含，工单10保持open。
+
+2026-11-09 13:04:11.490 +08:00 车1 V2.0.13 已由唯一builder按用户明确授权导入成功：唯一广播1次，包信息、解密、完整性及挂载摘要通过，APK为a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a。部署流程自身于13:04:11.633启动新桌面PID27321，旧PID4721此前歌词循环诊断属于V212；后续按新进程独立分析。13:06:10短窗口PID保持，无目标FATAL/ANR/crash记录；不代表长期稳定、歌词缺失或布局已验收。原激活凭据沿用，无额外重启、改播放/设置、清数据、整机重启或远端发布。主线核验部署回执seal通过，证据patches/car1-v213-deployment-20261109T125632617/。
