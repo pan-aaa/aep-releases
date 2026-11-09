@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T09:26:11.229369+08:00",
+  "manifestSha256": "9a52c3f7808b7e481fad47d1550b46130e4f0c986533673162eb01df7e877c7b",
+  "sealedFilesRehashed": 169,
+  "boundInputsRehashed": 756,
+  "jniJavaMethodsMatched": 61,
+  "passedCommands": 9,
+  "preservedFailedAttempts": 4,
+  "finalVerificationSha256": "d460cb28ee32ae13c7cf68c15e673a16957e8272eaff360f2ca62601a3eae7dd",
+  "strictPlaybackSnapshotImplemented": false,
+  "diagnosticCandidateOnly": true,
+  "runtimeVerified": false,
+  "productionIntegrated": false,
+  "deviceOperatedByReception": false,
+  "unitTestsRun": false,
+  "nextBoundary": "A source-owned immutable playback/seek snapshot remains missing; do not treat songId or successive state/position getters as playback identity. Existing V212 deployed diagnostics remain the priority for external-source failures."
+}

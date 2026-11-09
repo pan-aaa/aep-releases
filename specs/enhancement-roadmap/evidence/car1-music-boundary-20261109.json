@@ -1,0 +1,157 @@
+{
+  "status": "observed",
+  "at": "2026-11-09T09:24:05.009897+08:00",
+  "serial": "10.66.40.10:35555",
+  "remoteApk": {
+    "path": "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk",
+    "observedSha256": "68c369b8037f661695f544f7c4dad86b6c698d6908403c2a43a454cef8350d81",
+    "matchedLocalBuild": "multiwindow-05.33.33-20261108-171839487"
+  },
+  "latestLocalBuild": "multiwindow-05.33.33-20261109-081722089",
+  "latestLocalApkSha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e",
+  "latestPackageCurrentlyMounted": false,
+  "observedInstalledMusicPackages": [
+    "com.luna.music.car",
+    "com.fenghuolun.audio.player",
+    "com.tencent.qqmusiccar",
+    "com.netease.cloudmusic.iot"
+  ],
+  "kugouPackageObserved": false,
+  "logs": [
+    {
+      "path": ".work/car1-lyrics-20261109/mutwindown-20261109-0758.log",
+      "size": 9999585,
+      "sha256": "79610355146e0ffae074e99612ec3d28e0650e044678942e2fe09a83d6a82033",
+      "musicDiagLines": 0,
+      "topTags": [
+        [
+          "sr_callback",
+          2864
+        ],
+        [
+          "sr_gate",
+          2862
+        ],
+        [
+          "sr_worker_enter",
+          2859
+        ],
+        [
+          "geom_decision_pts",
+          2856
+        ],
+        [
+          "geom",
+          2854
+        ],
+        [
+          "sr_send_returned",
+          2850
+        ],
+        [
+          "gate",
+          2844
+        ],
+        [
+          "nnp_override_boundary",
+          2835
+        ],
+        [
+          "sr_current_status",
+          2
+        ],
+        [
+          "rotation=2 files",
+          1
+        ],
+        [
+          "sr_pause_status",
+          1
+        ]
+      ]
+    },
+    {
+      "path": ".work/car1-lyrics-20261109/mutwindown-20261109-0848.log",
+      "size": 6341195,
+      "sha256": "bf1fcb84c83c7b89a0760e0520ff4f13e8bff73386d592ea0269c42bdf93c808",
+      "musicDiagLines": 0,
+      "topTags": [
+        [
+          "sr_callback",
+          1817
+        ],
+        [
+          "sr_gate",
+          1815
+        ],
+        [
+          "sr_worker_enter",
+          1814
+        ],
+        [
+          "geom_decision_pts",
+          1811
+        ],
+        [
+          "geom",
+          1807
+        ],
+        [
+          "sr_send_returned",
+          1806
+        ],
+        [
+          "gate",
+          1804
+        ],
+        [
+          "nnp_override_boundary",
+          1800
+        ],
+        [
+          "rotation=2 files",
+          1
+        ]
+      ]
+    }
+  ],
+  "closedLogRemoteHashMatches": true,
+  "activeLogIsPointInTimeCopy": true,
+  "export": {
+    "summary": ".work/car1-lyrics-20261109/export/summary.json",
+    "sha256": "e26e8d1cbaccd1b909907a615d8fccdad6b5197d23acf55198905ac46b600f45",
+    "records": 0,
+    "rejectedOrTruncated": 0
+  },
+  "dexStringPresenceOnly": {
+    "multiwindow-05.33.33-20261108-171839487": {
+      "music_diag": false,
+      "session_compat": false,
+      "external_metadata": false,
+      "geometry_height": false,
+      "netease_flag_init": false,
+      "setTextColors": false
+    },
+    "multiwindow-05.33.33-20261109-081722089": {
+      "music_diag": true,
+      "session_compat": true,
+      "external_metadata": true,
+      "geometry_height": true,
+      "netease_flag_init": true,
+      "setTextColors": true
+    }
+  },
+  "latestFinalAcceptanceSha256": "dbecb4d6e537443cb918029138a2afd892d12278bad97366c29d1e7ffb890fdc",
+  "observations": [
+    "Car1 connected and read-only pulls completed.",
+    "Two retained F10 logs contain no music_diag rows.",
+    "Mounted APK matches the older local build, whose DEX lacks these diagnostic markers.",
+    "V212 final APK contains these markers; existing full final acceptance is separate evidence of its wiring.",
+    "Media-session snapshot includes Luna; neither connection by desktop nor lyric rendering was exercised."
+  ],
+  "deviceWrites": false,
+  "installationPerformed": false,
+  "playbackOrSelectionChanged": false,
+  "runtimeLyricsVerified": false,
+  "boundary": "No diagnosis of source identity, matching or pixels from unrelated SR logs. No absence of support inferred from missing retained observations. Active log continued growing during pull. Original raw logs and media dump remain local .work only."
+}

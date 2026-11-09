@@ -17,3 +17,5 @@ specs/enhancement-roadmap/evidence/media-v212-*.json -text whitespace=cr-at-eol
 specs/enhancement-roadmap/parallel-20261107/broadcast-ui/receiver-lifecycle-20261109/** -text whitespace=cr-at-eol
 specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-empty-line-boundary-20261109/** -text whitespace=cr-at-eol
 specs/enhancement-roadmap/evidence/unity-empty-boundary-20261109-receipt.json -text whitespace=cr-at-eol
+specs/enhancement-roadmap/evidence/car1-music-boundary-20261109.json -text whitespace=cr-at-eol
+specs/enhancement-roadmap/evidence/netease-clock-20261109-receipt.json -text whitespace=cr-at-eol
