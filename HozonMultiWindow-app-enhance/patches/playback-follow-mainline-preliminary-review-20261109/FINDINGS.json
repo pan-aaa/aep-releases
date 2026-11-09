@@ -1,0 +1,26 @@
+{
+  "status": "preliminary-findings-sent-to-active-author",
+  "productionChanged": false,
+  "candidateAccepted": false,
+  "runtimeVerified": false,
+  "reviewedFiles": {
+    "java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "84c3b33ed6bda8796aa4a60831e9c4ad87f0db0526b434a5aff81e5e2a8e957e",
+    "java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java": "2d8fbac5d90ad03bc1a7d98bbc579227d1ce8966bf935456412c6a3717edd626",
+    "host-methods/onMediaSourceChanged.after.smali": "e995d18a899160e87e76396b5106e87b9e10041227d248d57da5037afbc3bf6c"
+  },
+  "findings": [
+    {
+      "severity": "P2",
+      "method": "MediaStatusManager$5.onMediaSourceChanged / PlaybackSourceFollower.oemDelivery",
+      "issue": "All old OEM notification handling is replaced; no third-party session permission, unrelated unreadable state or missing attached follower can swallow an otherwise available OEM source update",
+      "required": "Preserve trusted OEM passive update capability without introducing play/pause/setMediaSource; explicitly reconcile unreadable third-party conflict boundaries"
+    },
+    {
+      "severity": "P2",
+      "method": "SourceRuntime.followPublic",
+      "issue": "Manual same-ui source with open Browser is retained without comparing observed actual token; replacement unique playing token can leave card attached to old token",
+      "required": "Retain manual route only for the same valid token; otherwise passively rebind actual token"
+    }
+  ],
+  "boundary": "These are static preliminary findings on author working candidate, not final sealed review. Author has been messaged; await corrected candidate and new verification."
+}
