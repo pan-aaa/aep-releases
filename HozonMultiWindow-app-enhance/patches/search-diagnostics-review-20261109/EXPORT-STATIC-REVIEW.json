@@ -1,0 +1,29 @@
+{
+  "status": "spec-finding",
+  "findingId": "SPEC-01",
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-20261109\\scripts\\offline_music_export.py",
+  "sha256": "f96d935df4e57cceffc544d28da33d563f3bd795645d41bcb2ffd9209057a4c0",
+  "v4DispatchLine": 87,
+  "invalidV4SharedRejectIncrementLine": 89,
+  "legacySummaries": {
+    "result": {
+      "line": 122,
+      "rejectedField": "rejected_or_truncated",
+      "value": "rejected"
+    },
+    "availability_result": {
+      "line": 130,
+      "rejectedField": "rejected_or_truncated",
+      "value": "rejected"
+    }
+  },
+  "searchSummaryLine": 135,
+  "searchSummaryKeys": [
+    "records",
+    "outcomes",
+    "limits"
+  ],
+  "requirement": "导出器单独search_diagnostics.csv和summary，不污染旧计数",
+  "conclusion": "An invalid v4 row increments the same counter exposed in both legacy summaries; the search summary has no rejected count of its own.",
+  "method": "Static AST control-flow/data-use inspection only. No parser execution, unit test, sample row or runtime log generated."
+}

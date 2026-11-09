@@ -1,0 +1,6 @@
+{
+  "status": "capture_command_failed_before_evidence_writes",
+  "command": "capture_inputs.py",
+  "failure": "git show for candidate HistoricalLyricProvider$PlaybackReader.class returned 128; initial helper did not retain stderr",
+  "followup": "Direct read-only git show using short ref succeeded (671 bytes). Repeated capture with stderr retained identified git show Windows path disambiguation failure: Filename too long with full revision:path. Switched to git cat-file blob to read the immutable object directly. No candidate, production, index or sealed evidence was written."
+}

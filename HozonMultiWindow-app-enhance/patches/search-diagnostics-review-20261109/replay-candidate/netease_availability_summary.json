@@ -1,0 +1,97 @@
+{
+  "records": 17,
+  "groups": [
+    {
+      "process": "2240-202864674460835",
+      "android_user": "0",
+      "records": 4,
+      "stages": {
+        "netease_flag_init": 1,
+        "netease_helper": 1,
+        "netease_directory": 2
+      },
+      "reasons": {
+        "flag_one": 1,
+        "helper_enabled": 1,
+        "source8_present": 2
+      },
+      "last_observation": {
+        "stage": "netease_directory",
+        "reason": "source8_present",
+        "wall_ms": "1794188523024",
+        "mono_ms": "202864777",
+        "android_user": "0",
+        "availability_seq": "4",
+        "flag_read_seq": "1",
+        "flag_value": "1",
+        "helper_before": "na",
+        "helper_after": "1",
+        "source8_before": "1",
+        "source8_after": "1"
+      },
+      "max_queue_dropped": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "android_user": "0",
+      "records": 5,
+      "stages": {
+        "netease_flag_init": 1,
+        "netease_helper": 1,
+        "netease_directory": 3
+      },
+      "reasons": {
+        "flag_one": 1,
+        "helper_enabled": 1,
+        "source8_present": 3
+      },
+      "last_observation": {
+        "stage": "netease_directory",
+        "reason": "source8_present",
+        "wall_ms": "1794188515874",
+        "mono_ms": "202857614",
+        "android_user": "0",
+        "availability_seq": "5",
+        "flag_read_seq": "1",
+        "flag_value": "1",
+        "helper_before": "na",
+        "helper_after": "1",
+        "source8_before": "1",
+        "source8_after": "1"
+      },
+      "max_queue_dropped": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "android_user": "0",
+      "records": 8,
+      "stages": {
+        "netease_flag_init": 1,
+        "netease_helper": 1,
+        "netease_directory": 6
+      },
+      "reasons": {
+        "flag_one": 1,
+        "helper_enabled": 1,
+        "source8_present": 6
+      },
+      "last_observation": {
+        "stage": "netease_directory",
+        "reason": "source8_present",
+        "wall_ms": "1794188758224",
+        "mono_ms": "203100043",
+        "android_user": "0",
+        "availability_seq": "8",
+        "flag_read_seq": "1",
+        "flag_value": "1",
+        "helper_before": "na",
+        "helper_after": "1",
+        "source8_before": "1",
+        "source8_after": "1"
+      },
+      "max_queue_dropped": 0
+    }
+  ],
+  "rejected_or_truncated": 0,
+  "limits": "Fixed source8 observations only. flag_read_seq identifies the latest observed OEM read within this process, not a write audit or cross-thread transaction. The process UID determines android_user. unknown is a bounded diagnostic read failure, never absence. Gaps may be rate suppression, queue loss, rotation or missing input; latest row is an observation, not proof of current state or a repair. No installation, account or lyric content is inferred."
+}

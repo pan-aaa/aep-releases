@@ -1,0 +1,67 @@
+{
+  "status": "passed-real-historical-replay",
+  "commands": [
+    {
+      "label": "before",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-review-20261109\\replay-before"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "candidate",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-20261109\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-diagnostics-review-20261109\\replay-candidate"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "inputLogs": {
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log": "216522c5cb5f9eb8fb017b7524d9e259e5a0ab462dff04c559c5c741689df9d3",
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log": "7af2b6733de5841cb57f38c74ef6c9a8c0082cc0dcae7e57f06f3360e8460618"
+  },
+  "records": 1840,
+  "rejected": 0,
+  "fourOldOutputs": {
+    "timeline.csv": {
+      "sha256": "7862a16da581f9d2762513f8bffc80824fbba2c2f261a179255329bcea4ae49e",
+      "size": 241802,
+      "fourWayByteEqual": true
+    },
+    "summary.json": {
+      "sha256": "44f45f384549bcbdd9d78d7050e16da6b421d7d24e2931a3522041d82f944d6d",
+      "size": 52368,
+      "fourWayByteEqual": true
+    },
+    "netease_availability.csv": {
+      "sha256": "96a3501b78665afbe1931d66473c95d2d581a56939908000cfc743e38faa4b6a",
+      "size": 2595,
+      "fourWayByteEqual": true
+    },
+    "netease_availability_summary.json": {
+      "sha256": "cbac1bd63dce96b5e03bd73d06f99cb4a34a06efedf6f301aca926409c0339a3",
+      "size": 2963,
+      "fourWayByteEqual": true
+    }
+  },
+  "searchRuntimeRecords": 0,
+  "newV4RuntimeVerified": false,
+  "unitTestsRun": false,
+  "boundary": "Only real previously exported logs replayed. No fabricated v4 rows or runtime claims; v4 validation and summary semantics reviewed statically."
+}
