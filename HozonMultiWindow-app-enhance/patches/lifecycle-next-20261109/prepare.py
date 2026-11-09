@@ -88,30 +88,36 @@ def calculate():
             snapshot=snapshot_log_methods.capture()
         finally:
             snapshot_log_methods.ROOT=old_root
-    changes['metadata/logging-method-snapshot.json']=json_bytes(snapshot)
+    # The historical-host manifest binds metadata/logging-method-snapshot.json.
+    # Keep that preimage immutable; record the current overlay separately.
+    current_snapshot=json_bytes(snapshot)
     planned=dict(before)
     planned.update({p:digest(data) for p,data in changes.items()})
-    require({p for p in before if planned[p]!=before[p]}==set(changes),'Expected five real changes')
-    require(len(changes)==5 and len(planned)==14580,'Input inventory changed')
-    return before,planned,changes
+    require({p for p in before if planned[p]!=before[p]}==set(changes),'Expected four real changes')
+    require(len(changes)==4 and len(planned)==14580,'Input inventory changed')
+    return before,planned,changes,current_snapshot
 
 parser=argparse.ArgumentParser()
 mode=parser.add_mutually_exclusive_group(required=True)
 mode.add_argument('--preview',action='store_true')
 mode.add_argument('--apply',action='store_true')
 args=parser.parse_args()
-before,planned,changes=calculate()
+before,planned,changes,current_snapshot=calculate()
 receipt={'status':'preview_verified','revision':'V2.0.13','candidateManifestSha256':EXPECTED_SEAL,
     'supersedesFreeze':{'path':FROZEN.relative_to(ROOT).as_posix(),'sha256':EXPECTED_FREEZE},
     'changes':{p:{'beforeSha256':before[p],'afterSha256':planned[p]} for p in changes},
     'plannedInputsSha256':hashlib.sha256(json.dumps(planned,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
     'preservedInputs':len(before)-len(changes),'runtimeVerified':False,'unitTestsRun':False,
-    'productionWrites':False,'independentReviewRequired':True}
+    'productionWrites':False,'independentReviewRequired':True,
+    'currentLoggingSnapshot':{'path':(HERE/'CURRENT-LOGGING-METHODS.json').relative_to(ROOT).as_posix(),
+        'sha256':digest(current_snapshot)},
+    'historicalLoggingSnapshotPreserved':True}
 if args.preview:
     for relative,data in changes.items():
         path=HERE/'preview'/relative
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(data)
+    (HERE/'preview-current-log-snapshot.json').write_bytes(current_snapshot)
     (HERE/'PREVIEW.json').write_bytes(json_bytes(receipt))
 else:
     require(not (HERE/'RECEPTION.json').exists(),'Preserve prior integration')
@@ -135,12 +141,13 @@ else:
         check_changes(plan,read_json(ROOT/plan['previousRecord']['path']))
         check_feature_generation(plan)
         check_historical_hosts(plan)
-        require(snapshot_log_methods.capture()==read_json(ROOT/'metadata/logging-method-snapshot.json'),'Applied snapshot differs')
+        require(snapshot_log_methods.capture()==json.loads(current_snapshot),'Applied snapshot differs')
     except BaseException:
         for relative in reversed(written):
             (ROOT/relative).write_bytes((HERE/'before'/relative).read_bytes())
         raise
     receipt.update(status='integrated_full_verification_pending',productionWrites=True,review=review,inputsBefore=before,inputs=planned)
+    (HERE/'CURRENT-LOGGING-METHODS.json').write_bytes(current_snapshot)
     (HERE/'RECEPTION.json').write_bytes(json_bytes(receipt))
 print(json.dumps({'status':receipt['status'],'changes':len(changes),'preservedInputs':receipt['preservedInputs'],
     'productionWrites':receipt['productionWrites'],'plannedInputsSha256':receipt['plannedInputsSha256']}))

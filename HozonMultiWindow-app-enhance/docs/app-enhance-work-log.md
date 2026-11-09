@@ -519,3 +519,12 @@
 - 新F10片段525487字节含11条music_diag，通用7、网易可用性4，0拒绝/输入错误。当前网易选中，flag_one/helper_enabled/source8_present正常；汽水availability ok，风火轮disabled。系统PM用户0确认风火轮installed=true/suspended=false/enabled=3，lastDisabledCaller shell:1000只记录当前归属字符串，不能追溯哪位操作者或会话。未执行启用、切源、播放或设置写入。
 - 原始日志/进程maps/应用dump只留.work，receive-car1-v212-deployment-20261109.py已实际退出0，收据记录各输入摘要与结论边界；部署前car1-music-boundary收据保持不改。核对自有logcat订阅器PID13132命令后仅停止该进程，没有清空设备日志或停止adb服务。
 - 风火轮公开APK3.3.7-car/356003 pull完成17375460字节，车端/本地SHA256 ff73bed40d3a3aa804f57f9c5a2e8b2e4f2723fe0e915bdc1cbb706c72f91956；交原几何会话调查新版合同。原出包会话继续汽水严格源端请求/播放实例/时钟/seek链路；不改冻结生产。第三方连接、歌词像素、主题切换和长期稳定性继续未验证。
+
+## 2026-11-09 ROADTEST生命周期精确生产集成
+
+- 原builder对候选真实静态双轴审查已接收，SHA256 ff7b692660e59bb25a75c5cbd81cc0769f8c096eab41172cb0483f67c3eeeadb；单会话串行两轴，不冒充独立双代理。主线seal_candidate.py audit退出0，10项封存与14580个V212生产输入当时保持。
+- 首次prepare.py --apply在Historical method snapshot changed门禁失败，脚本回滚，独立重算14580输入变化0；根因为metadata/logging-method-snapshot.json是logging-hosts/manifest绑定的历史前像，不能刷新为当前。未放宽release_contract或历史manifest；修正准备脚本，以patches/lifecycle-next-20261109/CURRENT-LOGGING-METHODS.json单独绑定当前快照。保留INITIAL-APPLY-FAILURE.json、原五输入preview快照作为历史；新preview/apply均退出0，四输入变化、14576保持，input digest e96ef15e39534fa1179bb40d1402bebd9321fd3362a651df6bd3580064949769。
+- 组合检查复用已绑定旧checker并增加两宿主四方法，94功能+5日志+5宿主共104类；679方法4555调用，错误/未解析均0；javac与隔离汇编两命令退出0，DEX SHA256 5d30adcb30f357bd7acffa0f61fb10bf9394ce408c1118d0670b0a51427cbc5b。finalize.py实际退出0，累计122路径差异、SDK/OEM、94功能生成与历史六宿主门禁通过。无Java变化，未重复生成。
+- V212成品与冻结原文件保持；当前生产已由本次范围接续解冻进入V213未审批准备态。继续汽水/风火轮歌词专项，未抢占builder出包；新冻结与最终签名APK接线待统一范围确定，生命周期运行未验证。没有单元测试、设备操作或远端发布。
+
+- 同轮主线只读运行Unity NNP route finish_probe.py audit退出0：163项交付、前轮165项保持；独立重算清单全部摘要并接收worker11300静态检查。0x21400844条件路由闭合，初始化/注册/实际消费及像素未证；未改SO/算法，未生成几何补丁。收据unity-nnp-route-20261109-receipt.json，工单07/12继续open。

@@ -1,0 +1,12 @@
+{
+  "status": "failed_and_rolled_back",
+  "command": "prepare.py --apply",
+  "exitCode": 1,
+  "failure": "ValueError: Historical method snapshot changed",
+  "failingGate": "release_contract.check_historical_hosts",
+  "rootCause": "The historical logging-host manifest binds metadata/logging-method-snapshot.json. Initial preparation incorrectly treated that preimage as mutable current-host evidence.",
+  "rollbackVerifiedAgainstV212Inputs": 14580,
+  "changedInputsAfterRollback": 0,
+  "correction": "Preserve metadata snapshot and all historical manifest bytes; bind current snapshot at patches/lifecycle-next-20261109/CURRENT-LOGGING-METHODS.json. Actual production delta is four inputs.",
+  "checkerRelaxed": false
+}

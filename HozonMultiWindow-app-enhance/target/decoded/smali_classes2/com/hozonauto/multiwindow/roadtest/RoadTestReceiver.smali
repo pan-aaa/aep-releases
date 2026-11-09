@@ -6,6 +6,8 @@
 # static fields
 .field public static mActivity:Landroid/app/Activity;
 
+.field private static sReceiver:Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;
+
 .field public static sAdasAlwaysOn:Z
 
 .field public static sLccBandOn:Z
@@ -84,7 +86,9 @@
 .method public static ssInit(Landroid/app/Activity;)V
     .locals 3
 
-    sput-object p0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->mActivity:Landroid/app/Activity;
+    sget-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->mActivity:Landroid/app/Activity;
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssRelease(Landroid/app/Activity;)V
 
     const/4 v0, -0x1
 
@@ -200,6 +204,61 @@
 
     invoke-virtual {p0, v0, v1}, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
 
+    sput-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sReceiver:Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;
+
+    sput-object p0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->mActivity:Landroid/app/Activity;
+
+    return-void
+.end method
+
+.method public static ssRelease(Landroid/app/Activity;)V
+    .locals 3
+
+    if-eqz p0, :release_done
+
+    sget-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->mActivity:Landroid/app/Activity;
+
+    if-ne p0, v0, :release_done
+
+    sget-object v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sReceiver:Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;
+
+    const/4 v2, 0x0
+
+    sput-object v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sReceiver:Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;
+
+    sput-object v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->mActivity:Landroid/app/Activity;
+
+    if-eqz v1, :release_done
+
+    :release_try_start
+    invoke-virtual {p0, v1}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
+    :release_try_end
+    .catch Ljava/lang/RuntimeException; {:release_try_start .. :release_try_end} :release_failed
+
+    const-string v0, "receiver_lifecycle"
+
+    const-string v1, "unregistered"
+
+    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :release_failed
+    move-exception v0
+
+    const-string v1, "RoadTest"
+
+    const-string v2, "receiver unregister failed; owner cleared"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    const-string v1, "receiver_lifecycle"
+
+    const-string v2, "unregister_failed_owner_cleared"
+
+    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+
+    :release_done
     return-void
 .end method
 
@@ -516,6 +575,14 @@
 # virtual methods
 .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
     .locals 3
+
+    sget-object v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sReceiver:Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;
+
+    if-eq p0, v0, :receiver_current
+
+    return-void
+
+    :receiver_current
 
     const-string v0, "cmd"
 

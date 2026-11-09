@@ -30,3 +30,5 @@ ROADTEST外部可达性和调用方限制实际如何？两边都有的换边广
 ## 2026-11-09 生命周期候选
 
 主线接手原广播会话未执行的切片，形成[精确候选](../parallel-20261107/broadcast-ui/receiver-lifecycle-20261109/RESULT.md)。补齐实例保存、相同 Activity 所有权释放、onDestroy 注销及旧实例回调屏障；保持两参注册、八命令与换边行为。真实 SDK/OEM ABI 与两个宿主隔离汇编通过，未选方法逐字节保持。候选尚未进入生产，原广播会话负责实际审查；V212 发行和冻结未改。生命周期运行、ROM/权限及布局效果仍分别未验证，不据此关闭工单。
+
+2026-11-09后续：原builder实际完成串行Standards/Spec静态审查，两轴0阻断；主线已接收原封存并精确合入两宿主、发行合同及AEP描述四输入，14576输入保持。104类/679方法/4555调用SDK/OEM检查与隔离汇编通过，见[集成记录](../../../HozonMultiWindow-app-enhance/patches/lifecycle-next-20261109/ACCEPTANCE.md)。首次apply误刷新被历史manifest绑定的metadata日志快照，门禁拒绝后完整回退14580输入；修正为独立当前快照，历史manifest/metadata快照均保持，门禁没有放宽。V213未审批/冻结/发行；生命周期运行、权限和换边像素未验证，工单继续open。

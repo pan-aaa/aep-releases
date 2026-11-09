@@ -3654,6 +3654,8 @@
 .method protected onDestroy()V
     .locals 3
 
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssRelease(Landroid/app/Activity;)V
+
     .line 1236
     invoke-static {p0}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->release(Landroid/app/Activity;)V
 

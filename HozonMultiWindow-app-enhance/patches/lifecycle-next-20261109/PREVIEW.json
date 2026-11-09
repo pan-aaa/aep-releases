@@ -22,16 +22,17 @@
     "metadata/aep.json": {
       "beforeSha256": "beeee6b010b68c937d52963062308aa2cdba104e0ab32e0b9f19771474446ecd",
       "afterSha256": "d4acb2d7c8c9a05c282242536463a2d773c1e671002452ab84c50ea537b287be"
-    },
-    "metadata/logging-method-snapshot.json": {
-      "beforeSha256": "87bf013acf8e7d62ac057bf14fc9077d29cee924a4c01cb5079d81784b07d845",
-      "afterSha256": "8c1ab84708078fc24b62d56f818782c4c65adb952ed02559b5745b5fe47cc321"
     }
   },
-  "plannedInputsSha256": "8fde2937987672ffd46e2d22606a399043b21e07c6be4a47d808fe4bdc81cc81",
-  "preservedInputs": 14575,
+  "plannedInputsSha256": "e96ef15e39534fa1179bb40d1402bebd9321fd3362a651df6bd3580064949769",
+  "preservedInputs": 14576,
   "runtimeVerified": false,
   "unitTestsRun": false,
   "productionWrites": false,
-  "independentReviewRequired": true
+  "independentReviewRequired": true,
+  "currentLoggingSnapshot": {
+    "path": "patches/lifecycle-next-20261109/CURRENT-LOGGING-METHODS.json",
+    "sha256": "8c1ab84708078fc24b62d56f818782c4c65adb952ed02559b5745b5fe47cc321"
+  },
+  "historicalLoggingSnapshotPreserved": true
 }
