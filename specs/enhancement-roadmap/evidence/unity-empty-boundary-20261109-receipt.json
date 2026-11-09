@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T08:45:03.894237+08:00",
+  "manifestSha256": "8841cd7d9280e963c69146d7774cee4dc1359f407273507491a37d48427b56d8",
+  "sealAudit": {
+    "audit": "PASS",
+    "readOnly": true,
+    "files": 165,
+    "bytes": 115368766,
+    "jsonParsed": 28,
+    "priorSealFilesUnchanged": 139,
+    "manifestSha256": "8841cd7d9280e963c69146d7774cee4dc1359f407273507491a37d48427b56d8"
+  },
+  "auditExitCode": 0,
+  "currentSourceMatches": 33,
+  "verificationSha256": "2c0e8417ce1dc5715f83c739b2430206808b21e2baefe38146329e8f45bc0fa9",
+  "equalSelectedMethods": 7,
+  "dexInstructions": 1422,
+  "dexBranchTargets": 195,
+  "serializedObjects": 23,
+  "metadataSlotEntries": 16,
+  "recordedCommands": {
+    "count": 26,
+    "passed": 25,
+    "preservedFailures": 1
+  },
+  "attribution": {
+    "M0AndAccM15": "OEM conditional branches",
+    "zero64Replacement": "enhancement behavior already present in V211",
+    "currentComparedMethods": "seven normalized instruction sequences equal to V211"
+  },
+  "runtimeVerified": false,
+  "productionWritten": false,
+  "deviceOperated": false,
+  "unitTestsRun": false,
+  "boundary": "No proof of actual draw invocation, EH coverage, live scene, frame atomicity or pixel fault. No empty-array/NaN/zero protocol adopted."
+}

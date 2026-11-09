@@ -45,6 +45,10 @@ tags:
 
 ## 当前推进点（2026-11-09）
 
+- V212之后逐域复核见[静态实施前沿](research/21-static-frontier-20261109.md)。新[空线/ACC边界接收](research/20-unity-empty-boundary-receipt.md)完成165文件及33当前输入核对，原139项保持；7方法与V211规范化一致，不把全零当清空协议或条件越界当实车已发生。当前三路实际候选任务为严格网易同实例时钟、Unity NNP属性注册/路由、ROADTEST receiver生命周期；不新会话/代理，不写已发行V212冻结。
+
+以下为本次接续期间的历史推进快照，V212正式终态以上方备注及接收收据为准。
+
 - 主线按最新用户指令接续调度，核对现有会话终态后恢复三条执行线，不新建聊天或代理。汽水小卡五源已精确合入生产，93类受控生成、98类真实ABI和隔离汇编通过，见[生产接收收据](../../HozonMultiWindow-app-enhance/patches/media-next-20261108/SODA-PRODUCTION-CHECK.json)；下列“生产未合入”为此前候选阶段。网易标记诊断已完成候选编译与ABI/隔离回读，尚待封存接收；制品仓研究和Unity环境消费者继续收尾。统一包预留V2.0.12，发行审批仍为false，尚无新APK/AEP或实车通过；工单10/13及全地图保持开放。
 
 - 主线已[接收第二阶段静态及车2证据](research/17-static-followups-receipt.md)：319项封存检查、1896项Unity合同检查通过；车2标记后来读到1但写入者和卡片/语音恢复仍未证。当前三路接续汽水候选收尾后制品存储调研、网易标记链有界诊断、Unity环境监听器后消费；[下一统一包计划](../../HozonMultiWindow-app-enhance/patches/media-next-20261108/PLAN.md)先合并汽水小卡与网易诊断，不以研究报告重出包。

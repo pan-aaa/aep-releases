@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "productionWrites": false,
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "commands": [
+    {
+      "label": "compile-assembler",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\receiver-lifecycle-20261109\\driver",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\third-party-lyrics\\implementation-20261108\\CandidateAssembler.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "assemble-candidate",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\receiver-lifecycle-20261109\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\broadcast-ui\\receiver-lifecycle-20261109\\candidate",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\receiver-lifecycle-20261109\\candidate.dex"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "hosts": [
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "beforeSha256": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1",
+      "candidateSha256": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144",
+      "changedMethods": [
+        "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "ssInit(Landroid/app/Activity;)V",
+        "ssRelease(Landroid/app/Activity;)V"
+      ],
+      "unselectedMethodsByteIdentical": true
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "beforeSha256": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+      "candidateSha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4",
+      "changedMethods": [
+        "onDestroy()V"
+      ],
+      "unselectedMethodsByteIdentical": true
+    }
+  ],
+  "staticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [],
+    "counts": {
+      "methods": 4,
+      "invoke": 82,
+      "booleanFields": 14,
+      "wideOperands": 0,
+      "localMembers": 82
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "assembledDexSha256": "e77e928aacc4bf37c39aaa974e8d549eed372ccc11b03bea736036fc4084374b",
+  "productionUnchanged": true
+}

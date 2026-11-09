@@ -498,3 +498,10 @@
 
 - 本次正式发行终态：源码b65ff35、冻结a4b8b31；实际唯一build_release PID4668，build ID multiwindow-05.33.33-20261109-081722089，audit .work/release-20261109T081655588。08:33:47完整入口结束；构建、最终验证、入口、前后freeze及driver六退出码均0。最终94功能类、3DEX、5日志类、9项native、身份及历史产物检查通过。主线receive-media-v212.py退出0，四件摘要/大小、最终颜色接线、SDK继承成员、14580输入和冻结证据全部复核，V211四件保持。builder封存23项摘要和单次构建证据也独立复核通过。
 - 正式AEP为out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep，207212720字节，SHA256 9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb；最终APK SHA256 d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e。交付与全部四件摘要见docs/media-v212-package.md；同名.aep.json明确为打包自检回执，不冒充应用中心索引。此次未装车、未发布，主题视觉验收与其余地图工单继续开放。
+
+## 2026-11-09 V212之后的静态推进
+
+- 原广播聊天两次返回确认文字而没有工具执行，主线接手工单05生命周期候选。ROADTEST 原实例注册后未保留、静态 Activity 未释放；在独立 before/candidate 中精确新增 sReceiver、ssRelease，修改 ssInit/onReceive 与 MainActivity.onDestroy，未改生产。保留八命令、两参注册与换边语义；注销失败记录原因，不将框架注销计为成功。
+- 固定 Python 实际执行 build_candidate.py，真实 SDK/OEM ABI检查4方法82调用，0错误0未解析；javac assembler与两宿主隔离汇编均0，未选方法原始字节保持。首次候选脚本因比较包含行号的元数据误报，改为原始方法text后通过，失败原因保留在RESULT。CHECK SHA256 c8aa8e2f75a3b122e49ff21fbce05a30cf09bdc8304069624b3f1aa958c71406；候选DEX e77e928aacc4bf37c39aaa974e8d549eed372ccc11b03bea736036fc4084374b，日志与DEX留于.work/receiver-lifecycle-20261109。
+- seal_candidate.py seal及audit均0，10项候选文件封存 SHA256 0ddb5910c5e696c86e9d5104ce7c7d134a657e8e8872534b7b48ea6f380a8cca，并重算V212的14580项冻结输入全部保持。原始diff证据含统一diff的空上下文行，git diff --check报告这些格式空白；未修改封存前像或删除检查。候选规范/规格独立审查仍未获得，尚未生产集成或新出包，不将其描述为生命周期运行验收。
+- 工单07/12接收165项Unity空线/ACC归因，原139项保持、33当前来源一致；7方法规范化相同。全零64点不是已证清空协议，M0/M15为原厂条件边界，保持生产与SO。严格网易源时钟与Unity属性路由两个原会话当前均有实际工具进展，尚待完整交付。全地图目标继续开放；无单元测试、设备操作或远端发布。

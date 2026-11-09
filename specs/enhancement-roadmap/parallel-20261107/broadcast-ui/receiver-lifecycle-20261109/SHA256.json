@@ -1,0 +1,12 @@
+{
+  "before/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali": "8fc91f70ca0746d7ce7fae2cb2f28b374baec957e570c61dd6411fbfed9e3620",
+  "before/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": "e8aad8ae493713b25eba293d1a99bd715314f05f123a46172e6b57961fefafa1",
+  "build_candidate.py": "38593bb6a01df0557ba44785aa376c50a3868b37be8de46dbaaf8f520023a89f",
+  "candidate/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4",
+  "candidate/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144",
+  "CHECK.json": "c8aa8e2f75a3b122e49ff21fbce05a30cf09bdc8304069624b3f1aa958c71406",
+  "diff/MainActivity.smali.diff": "6944e7c89873956eea2136e778657a6d050f79a80e9f5ebc17fdfc955fc73322",
+  "diff/RoadTestReceiver.smali.diff": "ab72e31b7b60a0123ed1795e776082534d45d058833eb689da8d942a4c7850a7",
+  "RESULT.md": "cc728f0d1b71e6280b528932f5f9bedbd87432f6c60e25223414e81cc9e231b5",
+  "seal_candidate.py": "a94ef54f6a5164baa3cb6c7d391a673d54ca7c7de763a4bd17c0fe1885f9d7a9"
+}
