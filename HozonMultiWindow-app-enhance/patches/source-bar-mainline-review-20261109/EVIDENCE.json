@@ -1,0 +1,19 @@
+{
+  "candidateSourceSha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a",
+  "baselineSourceSha256": "63d29a71e41f4ed3c6253f0acfdbdc6e5f7aee2e0e6a99835c49002caf244bb4",
+  "candidateVerificationSha256": "708f709fa1091d358d3d5e1d064cfe04b6be9fe0ad147c6f80a4f8528dc955bd",
+  "commands": 5,
+  "generatedClasses": 2,
+  "methods": 22,
+  "invokes": 184,
+  "wholeHostSdkUnresolved": 0,
+  "wholeHostSdkErrors": 0,
+  "candidateInputDeltaAfterApproval": [
+    "metadata/release-plan.json"
+  ],
+  "currentInputCount": 14581,
+  "metadataSharesTextParent": true,
+  "coverOutsideHiddenTextParent": true,
+  "sourceBarAndMetadataAreRootSiblings": true,
+  "runtimeVerified": false
+}
