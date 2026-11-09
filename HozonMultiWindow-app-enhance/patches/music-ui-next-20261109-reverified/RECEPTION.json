@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-static-reverification",
+  "at": "2026-11-09T12:51:43.311+08:00",
+  "buildId": "multiwindow-05.33.33-20261109-114613430",
+  "enhancementRevision": "V2.0.13",
+  "existingFilenameVersionLabel": "V1.3.1",
+  "mode": "verify-existing-artifact",
+  "originalAudit": ".work/release-20261109T114544206",
+  "newAudit": ".work/reverify-20261109T123617-hv19ny9u",
+  "wrapperDirectory": ".work/v213-reverify-20261109T123358337",
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py",
+    "--verify-existing-audit",
+    ".work/release-20261109T114544206",
+    "--verification-freeze",
+    "patches/verify-fields-v213-20261109/FREEZE.json"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "uniqueEntry": {
+    "stage": "same-artifact-full-final-reverification",
+    "startedAt": "2026-11-09T12:35:26.025+08:00",
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py",
+      "--verify-existing-audit",
+      ".work/release-20261109T114544206",
+      "--verification-freeze",
+      "patches/verify-fields-v213-20261109/FREEZE.json"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+    "entryRunCount": 1,
+    "newBuildStarted": false,
+    "originalAudit": ".work/release-20261109T114544206",
+    "endedAt": "2026-11-09T12:45:05.834+08:00",
+    "exitCode": 0
+  },
+  "freeze": {
+    "path": "patches/verify-fields-v213-20261109/FREEZE.json",
+    "sha256": "26cee56849f720de7026889f1f1ad12d88e6330a878906cc99e38056ad662b26",
+    "inputCount": 14581,
+    "inputSetSha256": "cc1bac9eccce2daa42820c465a9dae0ccce49ee10d112db549ada241b2e72a12",
+    "before": {
+      "stage": "reverify-freeze-before",
+      "at": "2026-11-09T12:33:58.337+08:00",
+      "endedAt": "2026-11-09T12:34:45.494+08:00",
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\verify-fields-v213-20261109\\freeze_inputs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "freezeSha256": "26cee56849f720de7026889f1f1ad12d88e6330a878906cc99e38056ad662b26",
+      "runDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v213-reverify-20261109T123358337",
+      "noNewBuild": true
+    },
+    "after": {
+      "stage": "reverify-freeze-after",
+      "startedAt": "2026-11-09T12:46:12.463+08:00",
+      "endedAt": "2026-11-09T12:46:58.166+08:00",
+      "command": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\verify-fields-v213-20261109\\freeze_inputs.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "freezeSha256": "26cee56849f720de7026889f1f1ad12d88e6330a878906cc99e38056ad662b26"
+    }
+  },
+  "result": {
+    "at": "2026-11-09T12:45:05.773+08:00",
+    "buildId": "multiwindow-05.33.33-20261109-114613430",
+    "mode": "verify-existing-artifact",
+    "originalAudit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261109T114544206",
+    "originalEntryExitCode": 1,
+    "originalBuildExitCode": 0,
+    "newBuildStarted": false,
+    "finalVerificationExitCode": 0,
+    "postFreezeError": null,
+    "exitCode": 0,
+    "runtimeVerified": false,
+    "cleanup": "retained"
+  },
+  "originalFailurePreservation": {
+    "originalEntryResult": {
+      "at": "2026-11-09T11:57:15.994+08:00",
+      "buildId": "multiwindow-05.33.33-20261109-114613430",
+      "buildExitCode": 0,
+      "finalVerificationExitCode": 1,
+      "exitCode": 1,
+      "cleanup": "retained",
+      "runtimeVerified": false
+    },
+    "originalAuditTree": {
+      "sha256": "8b1375b2a8ad84e1c1b755b116241f4bf3b91329c0e8fbdbe4b7f314ed830875",
+      "files": 22417
+    },
+    "originalAuditUnchanged": true,
+    "originalFailureReceiptUnchanged": true,
+    "newSuccessReplacesOriginalFailure": false
+  },
+  "independentReception": {
+    "path": ".work/v213-reverify-20261109T123358337/independent-reception-check.json",
+    "sha256": "67d0f0699789d0a744a8fd4d3d069036c01c18e02457c689077095b0e30fff6f",
+    "passed": true,
+    "historicalOutMetadataCount": 69,
+    "historicalOutExactListingPreserved": true
+  },
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261109-114613430.apk",
+      "size": 207202310,
+      "sha256": "a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a"
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep",
+      "size": 207213525,
+      "sha256": "9d2ddb6237c9ab55685ae9a480fe0c8cc0f104e32ae2d7bbe061d76ddb0d0de7"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-114613430.json",
+      "size": 2157229,
+      "sha256": "2674b059a86d6f2f38f9041732b10ae8670ead901f1ff205d6715c3782faa98b"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261109-114613430.aep.json",
+      "size": 1228,
+      "sha256": "4cf1e1fe1538df03130596afeb4b34c1e7fff55ad0ea8ed9266644bdb633234f"
+    }
+  ],
+  "identityContinuity": {
+    "enhancementId": "com.hozonauto.multiwindow",
+    "package": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "authorId": "muwindown",
+    "authorDisplayName": "Pan",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "apkCertificateSha256": [
+      "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+    ],
+    "compatibility": {
+      "allOf": [
+        {
+          "property": "ro.hozon.car.assembly.version",
+          "equals": "05.33.33"
+        },
+        {
+          "property": "ro.hozon.car.code",
+          "equals": "5"
+        }
+      ],
+      "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+      "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    },
+    "identityAndCompatibilityUnchanged": true,
+    "existingActivationCodesReusable": true,
+    "newActivationCodesIssued": false
+  },
+  "verification": {
+    "finalReport": {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/final-verification.json",
+      "size": 127115,
+      "sha256": "d5dd408b9b3038203f43ef4ec578537af500668085f43aea181053fe4bfe3d93"
+    },
+    "allDexExtracted": [
+      {
+        "dex": "classes.dex",
+        "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+        "classes": 5503
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+        "classes": 772
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "156a7fc6ff6ef9155600438d3b377631c079b0c34f85b44dc34eb40eb0e14df2",
+        "classes": 4925
+      }
+    ],
+    "totalExtractedClasses": 11200,
+    "sourceFinalComparisons": 126,
+    "sourceFinalComparisonsAllMatch": true,
+    "generatedFeatureClasses": 94,
+    "changedClassesFromPreviousRelease": 25,
+    "finalArchiveChanges": [
+      "res/layout/dock_card_item_media.xml",
+      "res/layout/dock_card_media_cover_or_lyric.xml"
+    ],
+    "originalNativeLibrariesUnchanged": 9,
+    "previousRelease": "multiwindow-05.33.33-20261106-185723972",
+    "loggingConstantsAndNamingVerified": true,
+    "businessV201Preserved": true,
+    "identityAndCompatibilityUnchanged": true,
+    "historicalSixHostSnapshotsUnchanged": true,
+    "historicalOutUnchanged": true,
+    "buildChecks": [
+      "apktool",
+      "signature",
+      "zipalign16K",
+      "finalApkRuntime",
+      "aepCreateSelfCheck",
+      "aepStructure"
+    ],
+    "apkSignatureVerified": true,
+    "runtimeInjectorStaticVerified": true,
+    "aepAuthorCreateScope": "author-create-self-check",
+    "aepAuthorCreatePayloadVerified": true,
+    "aepIndependentStructureScope": "structure-signature-only",
+    "aepIndependentStructureExitCode": 0,
+    "aepEnvelopeFullVerified": false
+  },
+  "boundaries": {
+    "newBuildStarted": false,
+    "applicationOrFrozenEvidenceModified": false,
+    "unitTestsRun": false,
+    "deviceAccess": false,
+    "installed": false,
+    "restarted": false,
+    "remoteUpload": false,
+    "runtimeVerified": false,
+    "aepEnvelopeFullVerified": false,
+    "originalReportBoundary": "仅静态生成/编译/最终APK/签名/运行库及AEP检查；未运行单元测试、ART/设备/Unity/轮转/多进程/磁盘故障/时间回拨/冲突耗尽/生命周期/同步I/O性能、AEP full信封解密。未推车安装发布提交；路径替换竞态及跨线程非原子快照仍存在。",
+    "receiptRole": "Builder technical receipt only; main chat handles roadmap, commits and final reception."
+  },
+  "evidence": [
+    {
+      "path": ".work/release-20261109T114544206/build-result.json",
+      "size": 1290,
+      "sha256": "0bf51a2b8ec105c5cd81da6d5e9edee22882ebb5a603abf97b4b7487c2c0b668"
+    },
+    {
+      "path": ".work/release-20261109T114544206/entry-result.json",
+      "size": 233,
+      "sha256": "bf5bedf1debd52ccda6fed7a29c7634b8465879332cdd539e2cf2605745aedbc"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/aep-structure.stderr.txt",
+      "size": 276,
+      "sha256": "52f99dedef3ab6ba500d226ee04582151676e081f5f1649327a898398be1fc17"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/aep-structure.stdout.json",
+      "size": 8503,
+      "sha256": "8210b45176cb55d9799304f5f5fb1a42644bea6c15d647c3987ee45de83dcd4a"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/entry-result.json",
+      "size": 472,
+      "sha256": "8660941892315b01400bd6cc5269e0b4f0fab50b2add97e3b601a97e0140add9"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/final-feature-static-checks.json",
+      "size": 20129,
+      "sha256": "08bd06ee37f57bfcc1864e835505f3f3f4796337cf2807ad30910c7da8341592"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/final-verification.json",
+      "size": 127115,
+      "sha256": "d5dd408b9b3038203f43ef4ec578537af500668085f43aea181053fe4bfe3d93"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/invocation.json",
+      "size": 8874733,
+      "sha256": "85ebb2d1f2bb20cf866749496bd92bb8936134e4f6bab1d18617ffd80f7bd93d"
+    },
+    {
+      "path": ".work/reverify-20261109T123617-hv19ny9u/verify-console.log",
+      "size": 12587,
+      "sha256": "e58a65a3b2e5c5e2f76923ffd5f507f40008edeff7afca811ad58d781b20b471"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/freeze-after.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/freeze-after.stdout.json",
+      "size": 161,
+      "sha256": "d907edc2769b3da4df926b9dce9b6e3a7b5aa3230f302e40f2e2cf42e49881e9"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/freeze-before.stderr.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/freeze-before.stdout.json",
+      "size": 161,
+      "sha256": "d907edc2769b3da4df926b9dce9b6e3a7b5aa3230f302e40f2e2cf42e49881e9"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/postflight.json",
+      "size": 479,
+      "sha256": "15bfe6bceec5ef734ba3b82777f9c6d84244f27a416288d56cbc543878e8236b"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/preflight.json",
+      "size": 603,
+      "sha256": "dc16e6c1359c4753d32a5e368e3d9cf0e46130de5772caa4a16427506819221c"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/reverify-entry-console.log",
+      "size": 639,
+      "sha256": "0d2ed9001eb24a42a2c90030c157bf43b38dfd39592ce2ba8a45f8ecf5dd9773"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/reverify-entry-invocation.json",
+      "size": 622,
+      "sha256": "a6a42c28989dc5afccb9cb33f4627506d2b99cc0ccd1203ecf784bd1f2d424da"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/reverify-entry-result.json",
+      "size": 689,
+      "sha256": "ac73299726ce8303262e44a05d5d7676ba891a9244a85b33eaf04f63790e3c76"
+    },
+    {
+      "path": "patches/music-ui-next-20261109-build/BUILD-ATTEMPT.json",
+      "size": 10541,
+      "sha256": "cb2e0d339847b5bcb2c53a28ea3f340c0ac0811dd42625b3bd73a443def05cff"
+    },
+    {
+      "path": "patches/music-ui-next-20261109-build/RESULT.md",
+      "size": 3081,
+      "sha256": "6f09e2694a71733379b5d01e9da1d6d58eabda2e46d4c2603c9bf12473c3b1d3"
+    },
+    {
+      "path": "patches/music-ui-next-20261109-build/SHA256.json",
+      "size": 182,
+      "sha256": "bc42be143083285555381d62db76219411e76a9228b0660a9f1ceae620a80156"
+    },
+    {
+      "path": "patches/verify-fields-v213-20261109/FREEZE.json",
+      "size": 2315433,
+      "sha256": "26cee56849f720de7026889f1f1ad12d88e6330a878906cc99e38056ad662b26"
+    },
+    {
+      "path": ".work/v213-reverify-20261109T123358337/independent-reception-check.json",
+      "size": 6143,
+      "sha256": "67d0f0699789d0a744a8fd4d3d069036c01c18e02457c689077095b0e30fff6f"
+    }
+  ]
+}

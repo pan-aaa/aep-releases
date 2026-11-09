@@ -1,0 +1,24 @@
+{
+  "status": "partial-root-cause-evidence",
+  "capture": ".work/car1-lyric-intro-20261109",
+  "capturedAt": "2026-11-09T12:52:23+08:00",
+  "serial": "10.66.40.10:35555",
+  "readOnly": true,
+  "selectedSource": "oem:netease",
+  "latestRequest": 93,
+  "documentAccepted": true,
+  "observedStages": [
+    "host_present",
+    "view_draw",
+    "host_no_document"
+  ],
+  "confirmedCodeBehavior": [
+    "timestamp-free LRC metadata ignored",
+    "timed credits kept without text-category filtering",
+    "timed empty rows preserved but current empty row clears overlay",
+    "pre-first timestamp has no current lyric",
+    "OEM callback list is an indexed window, not proof of full LRC"
+  ],
+  "unresolved": "No raw lyric text, first timestamp or selected row in current diagnostics; cannot attribute observed intro gap to one specific branch.",
+  "productionChanged": false
+}

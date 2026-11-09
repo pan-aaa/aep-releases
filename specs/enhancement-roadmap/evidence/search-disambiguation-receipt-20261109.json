@@ -1,0 +1,11 @@
+{
+  "status": "received_for_review",
+  "sealedFilesChecked": 36,
+  "staticChecksReported": 1244,
+  "source": "../specs/enhancement-roadmap/parallel-20261107/lyrics/search-disambiguation-20261109",
+  "outputSealSha256": "8650c56ce3782b56c517d302407058018bdf62fe1dc1088e803d9fdcc7920f72",
+  "implementationIncludedInV213": false,
+  "searchBehaviorChanged": false,
+  "strictNativeReady": false,
+  "boundary": "Report and hash receipt only; no service or candidate recovery claim. Minimal diagnostics candidate delegated separately."
+}
