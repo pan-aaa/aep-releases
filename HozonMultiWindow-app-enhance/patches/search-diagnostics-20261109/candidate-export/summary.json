@@ -1,0 +1,1857 @@
+{
+  "records": 1840,
+  "input_bytes": 17297028,
+  "input_errors": [],
+  "duplicate_files": 0,
+  "skipped_files_due_to_budget": 0,
+  "rejected_or_truncated": 0,
+  "groups": [
+    {
+      "process": "2240-202864674460835",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "1",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "selection",
+        "host_hidden"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188523008",
+      "last_mono_ms": "202864761",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "2240-202864674460835",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "host_hidden",
+        "metadata"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": "metadata",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188548997",
+      "last_mono_ms": "202890748",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "0",
+      "connection": "0",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "disabled",
+      "last_wall_ms": "1794188118598",
+      "last_mono_ms": "202460265",
+      "reasons": [
+        "disabled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "source": "app:com.luna.music.car",
+      "selection": "0",
+      "connection": "0",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188118601",
+      "last_mono_ms": "202460268",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "1",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "selection",
+        "host_hidden"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188118621",
+      "last_mono_ms": "202460288",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "host_hidden",
+        "metadata"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": "metadata",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188519434",
+      "last_mono_ms": "202861179",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "24756-202460209996603",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "package_change"
+      ],
+      "last_stage": "package_change",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188515873",
+      "last_mono_ms": "202857613",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "1",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "selection",
+        "host_hidden"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188552692",
+      "last_mono_ms": "202894436",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "host_hidden",
+        "metadata",
+        "host_no_document"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": "metadata",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188572211",
+      "last_mono_ms": "202913971",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "1",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_hidden"
+      ],
+      "last_stage": "host_hidden",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188571160",
+      "last_mono_ms": "202912920",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "1",
+      "request": "2",
+      "observed_stages": [
+        "request_started",
+        "host_hidden",
+        "host_no_document",
+        "request_matched",
+        "host_present",
+        "document_accepted",
+        "view_draw",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "view_draw",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188572211",
+      "last_mono_ms": "202913971",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "1",
+      "connection": "2",
+      "flow": "3",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "cache_hit",
+        "host_present",
+        "document_accepted",
+        "view_draw",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "view_draw",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188590994",
+      "last_mono_ms": "202932758",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:cn.manstep.phonemirrorBox",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188579508",
+      "last_mono_ms": "202921276",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.cicv.carautomotive",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188579546",
+      "last_mono_ms": "202921313",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.car.media.localmediaplayer",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188579564",
+      "last_mono_ms": "202921332",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:of.mediaserver.hz",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188581649",
+      "last_mono_ms": "202923414",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "unknown",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188586240",
+      "last_mono_ms": "202927999",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.hozonauto.splitscreenmanager",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188582430",
+      "last_mono_ms": "202924189",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.edog.car",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188583046",
+      "last_mono_ms": "202924810",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.bilibili.bilithings",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "disabled",
+      "last_wall_ms": "1794188583416",
+      "last_mono_ms": "202925181",
+      "reasons": [
+        "disabled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.ximalaya.ting.android.car",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188586211",
+      "last_mono_ms": "202927970",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188586177",
+      "last_mono_ms": "202927935",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.bluetooth",
+      "selection": "1",
+      "connection": "2",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188586248",
+      "last_mono_ms": "202928007",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "2",
+      "connection": "3",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "selection",
+        "capability"
+      ],
+      "last_stage": "capability",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188590995",
+      "last_mono_ms": "202932759",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "availability",
+        "browser_connect",
+        "session_compat",
+        "metadata",
+        "playback",
+        "external_metadata",
+        "browser_close"
+      ],
+      "last_stage": "browser_close",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": "metadata_changed",
+      "last_wall_ms": "1794188763728",
+      "last_mono_ms": "203105531",
+      "reasons": [
+        "refused",
+        "metadata_changed"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "2",
+      "connection": "4",
+      "flow": "4",
+      "request": "5",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "request_failed",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794188763728",
+      "last_mono_ms": "203105531",
+      "reasons": [
+        "artist_mismatch",
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:cn.manstep.phonemirrorBox",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188743908",
+      "last_mono_ms": "203085697",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.cicv.carautomotive",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188743938",
+      "last_mono_ms": "203085727",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.car.media.localmediaplayer",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188743953",
+      "last_mono_ms": "203085742",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:of.mediaserver.hz",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188749441",
+      "last_mono_ms": "203091239",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "unknown",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188758257",
+      "last_mono_ms": "203100076",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.hozonauto.splitscreenmanager",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188749978",
+      "last_mono_ms": "203091776",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.edog.car",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188750377",
+      "last_mono_ms": "203092172",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.bilibili.bilithings",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "disabled",
+      "last_wall_ms": "1794188750595",
+      "last_mono_ms": "203092390",
+      "reasons": [
+        "disabled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.ximalaya.ting.android.car",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188751356",
+      "last_mono_ms": "203093143",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.bluetooth",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188758265",
+      "last_mono_ms": "203100084",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "2",
+      "connection": "4",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188758200",
+      "last_mono_ms": "203100019",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "5",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "selection",
+        "capability"
+      ],
+      "last_stage": "capability",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188763737",
+      "last_mono_ms": "203105541",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "availability",
+        "browser_connect",
+        "metadata",
+        "playback",
+        "external_metadata",
+        "external_playback",
+        "session_compat",
+        "browser_close",
+        "callback_drop"
+      ],
+      "last_stage": "callback_drop",
+      "last_success_stage": "playback",
+      "last_failure_stage": "callback_drop",
+      "last_failure_reason": "stale",
+      "last_wall_ms": "1794189358532",
+      "last_mono_ms": "203699442",
+      "reasons": [
+        "unavailable",
+        "metadata_missing",
+        "metadata_changed",
+        "playback_missing",
+        "suspended",
+        "destroyed",
+        "stale"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "6",
+      "flow": "6",
+      "request": "7",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "request_failed",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794188925390",
+      "last_mono_ms": "203266215",
+      "reasons": [
+        "candidate_ambiguous",
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:cn.manstep.phonemirrorBox",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188970043",
+      "last_mono_ms": "203310875",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.cicv.carautomotive",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188970062",
+      "last_mono_ms": "203310895",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.car.media.localmediaplayer",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188970073",
+      "last_mono_ms": "203310906",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:of.mediaserver.hz",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188958683",
+      "last_mono_ms": "203299540",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "unknown",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188959886",
+      "last_mono_ms": "203300723",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.hozonauto.splitscreenmanager",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188958881",
+      "last_mono_ms": "203299737",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.edog.car",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188958978",
+      "last_mono_ms": "203299834",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.bilibili.bilithings",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "disabled",
+      "last_wall_ms": "1794188959103",
+      "last_mono_ms": "203299940",
+      "reasons": [
+        "disabled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.ximalaya.ting.android.car",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188964708",
+      "last_mono_ms": "203305548",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": "availability",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794188963944",
+      "last_mono_ms": "203304776",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.android.bluetooth",
+      "selection": "3",
+      "connection": "6",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "availability"
+      ],
+      "last_stage": "availability",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": "launch",
+      "last_wall_ms": "1794188959915",
+      "last_mono_ms": "203300752",
+      "reasons": [
+        "launch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "6",
+      "flow": "8",
+      "request": "9",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": null,
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794188926127",
+      "last_mono_ms": "203266952",
+      "reasons": [
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "6",
+      "flow": "10",
+      "request": "11",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "host_present",
+        "request_matched",
+        "document_accepted",
+        "view_draw",
+        "host_geometry",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "host_present",
+      "last_failure_stage": "host_geometry",
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794189071922",
+      "last_mono_ms": "203412773",
+      "reasons": [
+        "geometry_height",
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "3",
+      "connection": "6",
+      "flow": "12",
+      "request": "13",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": null,
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794189072369",
+      "last_mono_ms": "203413217",
+      "reasons": [
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "selection",
+        "host_no_document",
+        "host_hidden",
+        "metadata"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": "metadata",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190002150",
+      "last_mono_ms": "204343187",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "14",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_hidden",
+        "cache_hit",
+        "document_accepted",
+        "host_present",
+        "view_draw",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "view_draw",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189359512",
+      "last_mono_ms": "203700425",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "15",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "cache_hit",
+        "host_present",
+        "document_accepted",
+        "view_draw",
+        "sample_rejected",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "view_draw",
+      "last_failure_stage": "sample_rejected",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189394970",
+      "last_mono_ms": "203735882",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "16",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189394985",
+      "last_mono_ms": "203735897",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "16",
+      "request": "17",
+      "observed_stages": [
+        "request_started",
+        "host_no_document",
+        "clear",
+        "request_failed",
+        "callback_drop"
+      ],
+      "last_stage": "callback_drop",
+      "last_success_stage": null,
+      "last_failure_stage": "callback_drop",
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794189395216",
+      "last_mono_ms": "203736157",
+      "reasons": [
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "18",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189395218",
+      "last_mono_ms": "203736158",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "18",
+      "request": "19",
+      "observed_stages": [
+        "request_started",
+        "host_no_document",
+        "request_failed"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": null,
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189455308",
+      "last_mono_ms": "203796232",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "18",
+      "request": "20",
+      "observed_stages": [
+        "request_started",
+        "request_failed",
+        "host_no_document"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": null,
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189577386",
+      "last_mono_ms": "203918333",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "18",
+      "request": "21",
+      "observed_stages": [
+        "request_started",
+        "host_no_document",
+        "request_failed",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189722855",
+      "last_mono_ms": "204063830",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "22",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189723536",
+      "last_mono_ms": "204064512",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "23",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189724989",
+      "last_mono_ms": "204065962",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "24",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document"
+      ],
+      "last_stage": "host_no_document",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794189816045",
+      "last_mono_ms": "204157052",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "24",
+      "request": "25",
+      "observed_stages": [
+        "request_started",
+        "host_no_document",
+        "request_failed",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189862053",
+      "last_mono_ms": "204203057",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "26",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "sample_rejected",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": "sample_rejected",
+      "last_failure_reason": "unspecified",
+      "last_wall_ms": "1794189999522",
+      "last_mono_ms": "204340548",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "27",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190000875",
+      "last_mono_ms": "204341943",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "28",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190001821",
+      "last_mono_ms": "204342849",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "29",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190002150",
+      "last_mono_ms": "204343186",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "oem:netease",
+      "selection": "4",
+      "connection": "7",
+      "flow": "30",
+      "request": "0",
+      "observed_stages": [
+        "provider_started",
+        "host_no_document",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": null,
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190045236",
+      "last_mono_ms": "204386275",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "5",
+      "connection": "8",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "selection",
+        "capability"
+      ],
+      "last_stage": "capability",
+      "last_success_stage": "selection",
+      "last_failure_stage": null,
+      "last_failure_reason": null,
+      "last_wall_ms": "1794190045237",
+      "last_mono_ms": "204386276",
+      "reasons": [],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "5",
+      "connection": "9",
+      "flow": "0",
+      "request": "0",
+      "observed_stages": [
+        "external_route",
+        "availability",
+        "browser_connect",
+        "session_compat",
+        "metadata",
+        "playback",
+        "external_metadata"
+      ],
+      "last_stage": "playback",
+      "last_success_stage": "playback",
+      "last_failure_stage": null,
+      "last_failure_reason": "metadata_changed",
+      "last_wall_ms": "1794190309243",
+      "last_mono_ms": "204650330",
+      "reasons": [
+        "refused",
+        "metadata_changed"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "5",
+      "connection": "9",
+      "flow": "31",
+      "request": "32",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "request_failed",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794190066866",
+      "last_mono_ms": "204407904",
+      "reasons": [
+        "artist_mismatch",
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "5",
+      "connection": "9",
+      "flow": "33",
+      "request": "34",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "host_present",
+        "request_matched",
+        "document_accepted",
+        "view_draw",
+        "clear"
+      ],
+      "last_stage": "clear",
+      "last_success_stage": "host_present",
+      "last_failure_stage": null,
+      "last_failure_reason": "cancelled",
+      "last_wall_ms": "1794190273667",
+      "last_mono_ms": "204614747",
+      "reasons": [
+        "cancelled"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.luna.music.car",
+      "selection": "5",
+      "connection": "9",
+      "flow": "35",
+      "request": "36",
+      "observed_stages": [
+        "external_metadata",
+        "external_playback",
+        "request_started",
+        "request_failed"
+      ],
+      "last_stage": "request_failed",
+      "last_success_stage": "external_playback",
+      "last_failure_stage": "request_failed",
+      "last_failure_reason": "title_mismatch",
+      "last_wall_ms": "1794190274469",
+      "last_mono_ms": "204615561",
+      "reasons": [
+        "title_mismatch"
+      ],
+      "max_queue_dropped": 0,
+      "max_io_failures_before": 0,
+      "max_source_overflow": 0
+    }
+  ],
+  "observed_dynamic_sources": [
+    "app:cn.manstep.phonemirrorBox",
+    "app:com.android.bluetooth",
+    "app:com.android.car.media.localmediaplayer",
+    "app:com.bilibili.bilithings",
+    "app:com.cicv.carautomotive",
+    "app:com.edog.car",
+    "app:com.hozonauto.splitscreenmanager",
+    "app:com.ximalaya.ting.android.car",
+    "app:of.mediaserver.hz"
+  ],
+  "unobserved_sources": [
+    "oem:bluetooth",
+    "oem:usb",
+    "oem:fm",
+    "oem:mini",
+    "oem:qq",
+    "oem:ximalaya",
+    "oem:vohico",
+    "oem:bilibili",
+    "oem:yunting"
+  ],
+  "limits": "Unobserved means not observed in retained logs. Dynamic names originate in the installed source catalog; at most 64 additional sources are registered per process, excess counted by source_overflow. Unknown installed sources absent from logs cannot be enumerated. Rate limits, rotation, queue loss, I/O failure, process death and partial export can remove evidence. host_present is submission; view_draw is a draw invocation, not proof of visible pixels or correct text."
+}

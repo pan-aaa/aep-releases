@@ -1,0 +1,24 @@
+{
+  "status": "passed-historical-replay",
+  "commands": [
+    {
+      "script": "scripts\\offline_music_export.py",
+      "exitCode": 0,
+      "out": "patches\\search-diagnostics-20261109\\before-export"
+    },
+    {
+      "script": "patches\\search-diagnostics-20261109\\scripts\\offline_music_export.py",
+      "exitCode": 0,
+      "out": "patches\\search-diagnostics-20261109\\candidate-export"
+    }
+  ],
+  "inputHashes": {
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0848.log": "216522c5cb5f9eb8fb017b7524d9e259e5a0ab462dff04c559c5c741689df9d3",
+    ".work\\car1-v212-source-switch-20261109\\mutwindown-20261109-0937.log": "7af2b6733de5841cb57f38c74ef6c9a8c0082cc0dcae7e57f06f3360e8460618"
+  },
+  "oldOutputsByteIdentical": true,
+  "records": 1840,
+  "rejected": 0,
+  "newV4RuntimeVerified": false,
+  "boundary": "Real previously exported logs only. No fabricated device rows, unit tests, network or ADB. v4 has no runtime samples yet."
+}
