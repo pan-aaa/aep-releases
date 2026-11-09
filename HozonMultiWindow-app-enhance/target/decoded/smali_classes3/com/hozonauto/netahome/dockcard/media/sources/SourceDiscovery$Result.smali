@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 30
+    .line 36
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;->items:Ljava/util/List;

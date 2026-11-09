@@ -26,8 +26,8 @@ public final class SelectionGuard {
     public static void setInvalidator(Invalidator next) { main(); invalidator = next; }
     static Stamp select(SourceCatalog.Entry entry) {
         main(); Stamp before = current;
-        current = new Stamp(entry.key, entry.uiId, before.selectionEpoch + 1, before.connectionEpoch + 1);
-        if (invalidator != null) invalidator.invalidate(before.key, entry.key, current.selectionEpoch);
+        current = new Stamp(entry == null ? "empty" : entry.key, entry == null ? 0 : entry.uiId, before.selectionEpoch + 1, before.connectionEpoch + 1);
+        if (invalidator != null) invalidator.invalidate(before.key, current.key, current.selectionEpoch);
         return current;
     }
     static Stamp reconnect() {
@@ -37,7 +37,8 @@ public final class SelectionGuard {
     }
     public static boolean accepts(Stamp stamp) { return stamp != null && stamp == current; }
     public static boolean externalSelected() { return current.uiId != 0 && current.external(); }
-    public static boolean permitsAnonymousOem() { return !externalSelected(); }
+    public static boolean emptySelected() { return "empty".equals(current.key); }
+    public static boolean permitsAnonymousOem() { return !emptySelected() && !externalSelected(); }
     /** OEM commands follow the selection epoch. Browser reconnect must not drop the old OEM pause. */
     public static Runnable guardCurrent(final Runnable event) {
         final Stamp captured = current;

@@ -16,7 +16,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 20
+    .line 22
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -38,20 +38,20 @@
         }
     .end annotation
 
-    .line 74
+    .line 95
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 75
+    .line 96
     const/16 v1, 0x200
 
     invoke-virtual {v0, p1, v1}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
 
     move-result-object v1
 
-    .line 76
+    .line 97
     invoke-virtual {v0, v1}, Landroid/content/pm/PackageManager;->getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
 
     move-result-object v1
@@ -60,7 +60,7 @@
 
     move-result-object v1
 
-    .line 77
+    .line 98
     invoke-virtual {v1}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -78,12 +78,12 @@
     :cond_1f
     move-object v2, v1
 
-    .line 78
+    .line 99
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byPackage(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v1
 
-    .line 79
+    .line 100
     if-eqz v1, :cond_44
 
     invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
@@ -111,7 +111,7 @@
 
     goto :goto_48
 
-    .line 80
+    .line 101
     :cond_38
     :goto_38
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
@@ -128,7 +128,7 @@
 
     return-object v0
 
-    .line 79
+    .line 100
     :cond_44
     move-object v5, v1
 
@@ -138,7 +138,7 @@
 
     move-object v5, p3
 
-    .line 81
+    .line 102
     :goto_48
     if-nez p1, :cond_4d
 
@@ -149,16 +149,16 @@
     :cond_4d
     iget-object p3, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->browserClass:Ljava/lang/String;
 
-    .line 82
+    .line 103
     :goto_4f
     if-eqz p2, :cond_90
 
-    .line 83
+    .line 104
     new-instance v4, Ljava/util/ArrayList;
 
     invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
 
-    .line 84
+    .line 105
     invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p2
@@ -191,7 +191,7 @@
 
     iget-object v7, v6, Landroid/content/pm/ServiceInfo;->permission:Ljava/lang/String;
 
-    .line 85
+    .line 106
     invoke-virtual {p0, v7}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
 
     move-result v7
@@ -205,7 +205,7 @@
 
     goto :goto_5a
 
-    .line 86
+    .line 107
     :cond_80
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
 
@@ -227,7 +227,7 @@
 
     goto :goto_91
 
-    .line 88
+    .line 109
     :cond_90
     move-object v3, p3
 
@@ -257,7 +257,7 @@
 
     return-object v0
 
-    .line 89
+    .line 110
     :catch_a2
     move-exception v0
 
@@ -269,7 +269,7 @@
 .method static restore(Landroid/content/Context;Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
     .registers 4
 
-    .line 70
+    .line 91
     const/4 v0, 0x0
 
     const-string v1, "\u5df2\u4fdd\u5b58\u7684\u7528\u6237\u97f3\u6e90"
@@ -282,182 +282,247 @@
 .end method
 
 .method static scan(Landroid/content/Context;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;
-    .registers 10
+    .registers 15
 
-    .line 33
+    .line 39
+    const-string v0, "android.media.browse.MediaBrowserService"
+
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 34
-    new-instance v1, Ljava/util/LinkedHashMap;
-
-    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
-
-    .line 35
+    .line 40
     new-instance v2, Ljava/util/LinkedHashMap;
 
     invoke-direct {v2}, Ljava/util/LinkedHashMap;-><init>()V
 
-    .line 36
-    nop
-
-    .line 38
-    const/16 v3, 0x200
-
-    const/4 v4, 0x1
-
-    :try_start_12
-    new-instance v5, Landroid/content/Intent;
-
-    const-string v6, "android.media.browse.MediaBrowserService"
-
-    invoke-direct {v5, v6}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v0, v5, v3}, Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent;I)Ljava/util/List;
-
-    move-result-object v5
-
-    .line 39
-    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v5
-
-    :cond_21
-    :goto_21
-    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v6
-
-    if-eqz v6, :cond_52
-
-    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Landroid/content/pm/ResolveInfo;
-
-    iget-object v7, v6, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
-
-    if-eqz v7, :cond_21
-
-    .line 40
-    iget-object v6, v6, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
-
     .line 41
-    iget-object v7, v6, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+    new-instance v3, Ljava/util/LinkedHashMap;
 
-    const-string v8, "\u516c\u5f00\u5a92\u4f53\u670d\u52a1"
-
-    invoke-interface {v1, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-direct {v3}, Ljava/util/LinkedHashMap;-><init>()V
 
     .line 42
-    iget-object v7, v6, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
-
-    invoke-interface {v2, v7}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v7
-
-    check-cast v7, Ljava/util/List;
-
-    .line 43
-    if-nez v7, :cond_4e
-
-    new-instance v7, Ljava/util/ArrayList;
-
-    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
-
-    iget-object v8, v6, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
-
-    invoke-interface {v2, v8, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    nop
 
     .line 44
-    :cond_4e
-    invoke-interface {v7, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
-    :try_end_51
-    .catch Ljava/lang/SecurityException; {:try_start_12 .. :try_end_51} :catch_54
+    const/16 v4, 0x200
 
-    goto :goto_21
+    const/4 v5, 0x1
+
+    :try_start_14
+    const-string v6, "androidx.media3.session.MediaSessionService"
+
+    const-string v7, "androidx.media3.session.MediaLibraryService"
+
+    filled-new-array {v0, v6, v7}, [Ljava/lang/String;
+
+    move-result-object v6
+
+    const/4 v7, 0x0
+
+    move v8, v7
+
+    :goto_1e
+    const/4 v9, 0x3
+
+    if-ge v8, v9, :cond_6c
+
+    aget-object v9, v6, v8
 
     .line 46
-    :cond_52
-    const/4 v5, 0x0
+    new-instance v10, Landroid/content/Intent;
 
-    goto :goto_56
+    invoke-direct {v10, v9}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    :catch_54
-    move-exception v5
+    invoke-virtual {v1, v10, v4}, Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent;I)Ljava/util/List;
 
-    move v5, v4
+    move-result-object v10
+
+    .line 47
+    invoke-interface {v10}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v10
+
+    :cond_30
+    :goto_30
+    nop
+
+    :goto_31
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v11
+
+    if-eqz v11, :cond_69
+
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v11
+
+    check-cast v11, Landroid/content/pm/ResolveInfo;
+
+    iget-object v12, v11, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
+
+    if-eqz v12, :cond_30
 
     .line 48
-    :goto_56
-    :try_start_56
-    new-instance v6, Landroid/content/Intent;
-
-    const-string v7, "android.intent.action.MAIN"
-
-    invoke-direct {v6, v7}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const-string v7, "android.intent.category.APP_MUSIC"
-
-    invoke-virtual {v6, v7}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object v6
+    iget-object v11, v11, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
 
     .line 49
-    invoke-virtual {v0, v6, v3}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
+    iget-object v12, v11, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+
+    const-string v13, "\u516c\u5f00\u5a92\u4f53\u670d\u52a1"
+
+    invoke-interface {v2, v12, v13}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 51
+    invoke-virtual {v0, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_51
+
+    goto :goto_31
+
+    .line 52
+    :cond_51
+    iget-object v12, v11, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+
+    invoke-interface {v3, v12}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v12
+
+    check-cast v12, Ljava/util/List;
+
+    .line 53
+    if-nez v12, :cond_65
+
+    new-instance v12, Ljava/util/ArrayList;
+
+    invoke-direct {v12}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v13, v11, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+
+    invoke-interface {v3, v13, v12}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 54
+    :cond_65
+    invoke-interface {v12, v11}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_68
+    .catch Ljava/lang/SecurityException; {:try_start_14 .. :try_end_68} :catch_6d
+
+    goto :goto_30
+
+    .line 44
+    :cond_69
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_1e
+
+    .line 57
+    :cond_6c
+    goto :goto_6f
+
+    :catch_6d
+    move-exception v0
+
+    move v7, v5
+
+    .line 58
+    :goto_6f
+    const-string v0, "android.permission.MEDIA_CONTENT_CONTROL"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result v0
+
+    if-nez v0, :cond_a8
+
+    .line 60
+    :try_start_77
+    const-string v0, "media_session"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/media/session/MediaSessionManager;
+
+    .line 61
+    const/4 v6, 0x0
+
+    if-nez v0, :cond_83
+
+    goto :goto_87
+
+    :cond_83
+    invoke-virtual {v0, v6}, Landroid/media/session/MediaSessionManager;->getActiveSessions(Landroid/content/ComponentName;)Ljava/util/List;
 
     move-result-object v6
+
+    .line 62
+    :goto_87
+    if-eqz v6, :cond_a5
 
     invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
+    move-result-object v0
+
+    :cond_8d
+    :goto_8d
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_a5
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
     move-result-object v6
 
-    :cond_6b
-    :goto_6b
-    invoke-interface {v6}, Ljava/util/Iterator;->hasNext()Z
+    check-cast v6, Landroid/media/session/MediaController;
 
-    move-result v7
+    .line 63
+    if-eqz v6, :cond_8d
 
-    if-eqz v7, :cond_85
+    invoke-virtual {v6}, Landroid/media/session/MediaController;->getPackageName()Ljava/lang/String;
 
-    invoke-interface {v6}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-result-object v6
 
-    move-result-object v7
+    const-string v8, "\u5df2\u6388\u6743\u7684\u7cfb\u7edf\u64ad\u653e\u4f1a\u8bdd"
 
-    check-cast v7, Landroid/content/pm/ResolveInfo;
+    invoke-interface {v2, v6, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_a4
+    .catch Ljava/lang/SecurityException; {:try_start_77 .. :try_end_a4} :catch_a6
 
-    .line 50
-    iget-object v8, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    goto :goto_8d
 
-    if-eqz v8, :cond_6b
+    .line 64
+    :cond_a5
+    goto :goto_a8
 
-    iget-object v7, v7, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+    :catch_a6
+    move-exception v0
 
-    iget-object v7, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+    move v7, v5
 
-    const-string v8, "\u97f3\u4e50\u542f\u52a8\u5165\u53e3"
+    .line 67
+    :cond_a8
+    :goto_a8
+    :try_start_a8
+    new-instance v0, Landroid/content/Intent;
 
-    invoke-interface {v1, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_84
-    .catch Ljava/lang/SecurityException; {:try_start_56 .. :try_end_84} :catch_86
+    const-string v6, "android.intent.action.MAIN"
 
-    goto :goto_6b
+    invoke-direct {v0, v6}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    .line 51
-    :cond_85
-    goto :goto_88
+    const-string v6, "android.intent.category.APP_MUSIC"
 
-    :catch_86
-    move-exception v5
+    invoke-virtual {v0, v6}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
 
-    move v5, v4
+    move-result-object v0
 
-    .line 53
-    :goto_88
-    :try_start_88
-    invoke-virtual {v0, v3}, Landroid/content/pm/PackageManager;->getInstalledApplications(I)Ljava/util/List;
+    .line 68
+    invoke-virtual {v1, v0, v4}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
 
     move-result-object v0
 
@@ -465,74 +530,125 @@
 
     move-result-object v0
 
-    :cond_90
-    :goto_90
+    :cond_bd
+    :goto_bd
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v3
+    move-result v6
 
-    if-eqz v3, :cond_a8
+    if-eqz v6, :cond_d7
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v6
 
-    check-cast v3, Landroid/content/pm/ApplicationInfo;
+    check-cast v6, Landroid/content/pm/ResolveInfo;
 
-    .line 54
-    iget v6, v3, Landroid/content/pm/ApplicationInfo;->category:I
+    .line 69
+    iget-object v8, v6, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    if-ne v6, v4, :cond_90
+    if-eqz v8, :cond_bd
 
-    iget-object v3, v3, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+    iget-object v6, v6, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
 
-    const-string v6, "\u7cfb\u7edf\u97f3\u9891\u5206\u7c7b"
+    iget-object v6, v6, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
 
-    invoke-interface {v1, v3, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_a7
-    .catch Ljava/lang/SecurityException; {:try_start_88 .. :try_end_a7} :catch_aa
+    const-string v8, "\u97f3\u4e50\u542f\u52a8\u5165\u53e3"
 
-    goto :goto_90
+    invoke-interface {v2, v6, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_d6
+    .catch Ljava/lang/SecurityException; {:try_start_a8 .. :try_end_d6} :catch_d8
 
-    .line 55
-    :cond_a8
-    move v4, v5
+    goto :goto_bd
 
-    goto :goto_ab
+    .line 70
+    :cond_d7
+    goto :goto_da
 
-    :catch_aa
+    :catch_d8
     move-exception v0
 
-    .line 56
-    :goto_ab
+    move v7, v5
+
+    .line 72
+    :goto_da
+    :try_start_da
+    invoke-virtual {v1, v4}, Landroid/content/pm/PackageManager;->getInstalledApplications(I)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_e2
+    :goto_e2
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_fa
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/content/pm/ApplicationInfo;
+
+    .line 73
+    iget v4, v1, Landroid/content/pm/ApplicationInfo;->category:I
+
+    if-ne v4, v5, :cond_e2
+
+    iget-object v1, v1, Landroid/content/pm/ApplicationInfo;->packageName:Ljava/lang/String;
+
+    const-string v4, "\u7cfb\u7edf\u97f3\u9891\u5206\u7c7b"
+
+    invoke-interface {v2, v1, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_f9
+    .catch Ljava/lang/SecurityException; {:try_start_da .. :try_end_f9} :catch_fc
+
+    goto :goto_e2
+
+    .line 74
+    :cond_fa
+    move v5, v7
+
+    goto :goto_fd
+
+    :catch_fc
+    move-exception v0
+
+    .line 75
+    :goto_fd
     const-string v0, "com.luna.music.car"
 
-    const-string v3, "\u5df2\u77e5\u9002\u914d"
+    const-string v1, "\u5df2\u77e5\u9002\u914d"
 
-    invoke-interface {v1, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     const-string v0, "com.fenghuolun.audio.player"
 
-    invoke-interface {v1, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 57
+    .line 76
     const-string v0, "com.tencent.qqmusiccar"
 
-    const-string v3, "\u539f\u5382\u5e94\u7528"
+    const-string v1, "\u539f\u5382\u5e94\u7528"
 
-    invoke-interface {v1, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     const-string v0, "com.netease.cloudmusic.iot"
 
-    invoke-interface {v1, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v2, v0, v1}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 58
+    .line 77
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 59
-    invoke-interface {v1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+    .line 78
+    invoke-interface {v2}, Ljava/util/Map;->entrySet()Ljava/util/Set;
 
     move-result-object v1
 
@@ -540,105 +656,143 @@
 
     move-result-object v1
 
-    :goto_d0
+    :goto_122
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v3
+    move-result v2
 
-    if-eqz v3, :cond_10b
+    if-eqz v2, :cond_15d
 
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Ljava/util/Map$Entry;
+    check-cast v2, Ljava/util/Map$Entry;
 
-    .line 60
+    .line 79
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    move-result-object v5
+    move-result-object v4
 
-    invoke-interface {v3}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_eb
-
-    goto :goto_d0
-
-    .line 61
-    :cond_eb
-    invoke-interface {v3}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Ljava/lang/String;
-
-    invoke-interface {v3}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
 
     move-result-object v6
 
-    invoke-interface {v2, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v4, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_13d
+
+    goto :goto_122
+
+    .line 80
+    :cond_13d
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Ljava/lang/String;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v6
+
+    invoke-interface {v3, v6}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
 
     check-cast v6, Ljava/util/List;
 
-    invoke-interface {v3}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
 
-    move-result-object v3
+    move-result-object v2
 
-    check-cast v3, Ljava/lang/String;
+    check-cast v2, Ljava/lang/String;
 
-    invoke-static {p0, v5, v6, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
+    invoke-static {p0, v4, v6, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
 
-    move-result-object v3
+    move-result-object v2
 
-    .line 62
-    if-eqz v3, :cond_10a
+    .line 81
+    if-eqz v2, :cond_15c
 
-    invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 63
-    :cond_10a
-    goto :goto_d0
+    .line 82
+    :cond_15c
+    goto :goto_122
 
-    .line 64
-    :cond_10b
+    .line 84
+    :cond_15d
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->entries()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :cond_165
+    :goto_165
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_180
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
+
+    move-result v2
+
+    if-nez v2, :cond_165
+
+    new-instance v2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
+
+    invoke-direct {v2, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)V
+
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_165
+
+    .line 85
+    :cond_180
     new-instance p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;-><init>()V
 
     invoke-static {v0, p0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 67
+    .line 88
     new-instance p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;
 
-    if-eqz v4, :cond_11a
+    if-eqz v5, :cond_18f
 
     const-string v1, "\u90e8\u5206\u5e94\u7528\u4fe1\u606f\u4e0d\u53ef\u8bbf\u95ee\uff0c\u4ec5\u663e\u793a\u5f53\u524d\u7528\u6237\u53ef\u53d1\u73b0\u7684\u97f3\u6e90"
 
-    goto :goto_125
+    goto :goto_19a
 
-    :cond_11a
+    :cond_18f
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
     move-result v1
 
-    if-eqz v1, :cond_123
+    if-eqz v1, :cond_198
 
     const-string v1, "\u5f53\u524d\u7528\u6237\u672a\u53d1\u73b0\u53ef\u8bc6\u522b\u7684\u97f3\u6e90\u5e94\u7528"
 
-    goto :goto_125
+    goto :goto_19a
 
-    :cond_123
-    const-string v1, "\u6309\u516c\u5f00\u5a92\u4f53\u670d\u52a1\u3001\u97f3\u4e50\u5165\u53e3\u548c\u7cfb\u7edf\u97f3\u9891\u5206\u7c7b\u53d1\u73b0\uff1b\u53ef\u7528\u63a7\u5236\u4ee5\u5b9e\u9645\u8fde\u63a5\u4e3a\u51c6"
+    :cond_198
+    const-string v1, "\u6309\u516c\u5f00\u5a92\u4f53\u670d\u52a1\u3001\u97f3\u4e50\u5165\u53e3\u3001\u97f3\u9891\u5206\u7c7b\u53ca\u5df2\u6709\u6388\u6743\u7684\u64ad\u653e\u4f1a\u8bdd\u53d1\u73b0\uff1b\u6dfb\u52a0\u540e\u53ef\u7528\u80fd\u529b\u4ee5\u5b9e\u9645\u8fde\u63a5\u4e3a\u51c6"
 
-    :goto_125
+    :goto_19a
     invoke-direct {p0, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;-><init>(Ljava/util/List;Ljava/lang/String;)V
 
     return-object p0
@@ -647,7 +801,7 @@
 .method static signer(Landroid/content/pm/PackageManager;Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
-    .line 93
+    .line 114
     const-string v0, ""
 
     const/high16 v1, 0x8000000
@@ -657,7 +811,7 @@
 
     move-result-object p0
 
-    .line 94
+    .line 115
     iget-object p1, p0, Landroid/content/pm/PackageInfo;->signingInfo:Landroid/content/pm/SigningInfo;
 
     if-eqz p1, :cond_5f
@@ -672,7 +826,7 @@
 
     goto :goto_5f
 
-    .line 95
+    .line 116
     :cond_15
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->signingInfo:Landroid/content/pm/SigningInfo;
 
@@ -680,7 +834,7 @@
 
     move-result-object p0
 
-    .line 96
+    .line 117
     if-eqz p0, :cond_5e
 
     array-length p1, p0
@@ -691,7 +845,7 @@
 
     goto :goto_5e
 
-    .line 97
+    .line 118
     :cond_22
     const-string p1, "SHA-256"
 
@@ -711,14 +865,14 @@
 
     move-result-object p0
 
-    .line 98
+    .line 119
     new-instance p1, Ljava/lang/StringBuilder;
 
     const/16 v2, 0x40
 
     invoke-direct {p1, v2}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 99
+    .line 120
     array-length v2, p0
 
     :goto_3b
@@ -752,7 +906,7 @@
 
     goto :goto_3b
 
-    .line 100
+    .line 121
     :cond_59
     invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -762,17 +916,17 @@
 
     return-object p0
 
-    .line 96
+    .line 117
     :cond_5e
     :goto_5e
     return-object v0
 
-    .line 94
+    .line 115
     :cond_5f
     :goto_5f
     return-object v0
 
-    .line 101
+    .line 122
     :catch_60
     move-exception p0
 

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 44
+    .line 45
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;->val$captured:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;->val$event:Ljava/lang/Runnable;
@@ -47,12 +47,12 @@
 .method public run()V
     .registers 6
 
-    .line 46
+    .line 47
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->access$100()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
-    .line 47
+    .line 48
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;->val$captured:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iget-wide v1, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
@@ -79,7 +79,7 @@
 
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-    .line 48
+    .line 49
     :cond_1f
     return-void
 .end method

@@ -535,7 +535,7 @@
 .method static frameDrawn(J)V
     .registers 6
 
-    .line 291
+    .line 297
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     if-nez v0, :cond_6
@@ -547,7 +547,7 @@
     :cond_6
     iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->request:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
-    .line 292
+    .line 298
     :goto_8
     if-eqz v0, :cond_3d
 
@@ -585,7 +585,7 @@
 
     if-nez p0, :cond_3d
 
-    .line 294
+    .line 300
     const/4 p0, 0x1
 
     iput-boolean p0, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->displayed:Z
@@ -596,14 +596,14 @@
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->lyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
 
-    .line 295
+    .line 301
     const/16 p1, 0x11
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     invoke-static {p1, p0, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 297
+    .line 303
     :cond_3d
     return-void
 .end method
@@ -746,126 +746,156 @@
 .end method
 
 .method static present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
-    .registers 16
+    .registers 14
 
     .line 275
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
-    if-nez v1, :cond_6
-
     const/4 v2, 0x0
 
-    goto :goto_8
+    if-nez v1, :cond_7
 
-    :cond_6
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->request:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
-
-    :goto_8
     move-object v12, v2
 
+    goto :goto_a
+
+    :cond_7
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->request:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+
+    move-object v12, v3
+
     .line 276
-    if-eqz v1, :cond_89
+    :goto_a
+    const/4 v3, 0x1
 
-    iget-boolean v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->closed:Z
+    const/4 v4, 0x0
 
-    if-nez v2, :cond_89
+    if-eqz v1, :cond_1c
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->closed:Z
 
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
+    if-nez v5, :cond_1c
 
-    move-result v2
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    if-eqz v2, :cond_89
+    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
 
-    if-eqz v12, :cond_89
+    move-result v5
 
-    iget-boolean v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->closed:Z
+    if-eqz v5, :cond_1c
 
-    if-nez v2, :cond_89
+    move v5, v3
 
-    iget-object v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+    goto :goto_1d
 
-    if-eqz v2, :cond_89
+    :cond_1c
+    move v5, v4
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
+    .line 277
+    :goto_1d
+    if-eqz v5, :cond_97
 
-    if-nez v2, :cond_26
+    if-eqz v12, :cond_97
 
-    goto :goto_89
+    iget-boolean v6, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->closed:Z
 
-    .line 280
-    :cond_26
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
-
-    move-result-wide v2
-
-    .line 281
-    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
-
-    iget-object v5, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
-
-    iget-wide v5, v5, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
-
-    invoke-static {v4, v2, v3, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->validState(Landroid/media/session/PlaybackState;JJ)Z
-
-    move-result v4
-
-    if-nez v4, :cond_3f
-
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V
-
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
-
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
-
-    return-void
-
-    .line 282
-    :cond_3f
-    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
-
-    iget-object v5, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
-
-    iget-wide v5, v5, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
-
-    invoke-static {v4, v2, v3, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->position(Landroid/media/session/PlaybackState;JJ)J
-
-    move-result-wide v2
-
-    .line 283
-    iget-object v4, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
-
-    invoke-virtual {v4, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->indexAt(J)I
-
-    move-result v4
-
-    .line 284
-    iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
-
-    iget-object v6, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
-
-    invoke-virtual {v5, v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setDiagnosticTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
-
-    .line 285
-    iget-object v5, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+    if-nez v6, :cond_97
 
     iget-object v6, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    if-eqz v6, :cond_97
+
+    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
+
+    if-nez v6, :cond_2e
+
+    goto :goto_97
+
+    .line 283
+    :cond_2e
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v5
+
+    .line 284
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
 
     iget-object v7, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     iget-wide v7, v7, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
 
-    invoke-virtual {v6, v4, v7, v8}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lineDuration(IJ)J
+    invoke-static {v2, v5, v6, v7, v8}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->validState(Landroid/media/session/PlaybackState;JJ)Z
 
-    move-result-wide v6
+    move-result v2
+
+    if-nez v2, :cond_46
+
+    .line 285
+    const-string v1, "\u7b49\u5f85\u64ad\u653e\u5668\u66f4\u65b0\u8fdb\u5ea6"
+
+    iget-object v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    invoke-virtual {p0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+
+    return-void
+
+    .line 287
+    :cond_46
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
+
+    iget-object v7, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    iget-wide v7, v7, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
+
+    invoke-static {v2, v5, v6, v7, v8}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->position(Landroid/media/session/PlaybackState;JJ)J
+
+    move-result-wide v5
+
+    .line 288
+    iget-object v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    invoke-virtual {v2, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->indexAt(J)I
+
+    move-result v2
+
+    .line 289
+    if-gez v2, :cond_60
+
+    const-string v1, "\u7b49\u5f85\u6b4c\u8bcd\u5f00\u59cb"
+
+    iget-object v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    invoke-virtual {p0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+
+    return-void
+
+    .line 290
+    :cond_60
+    iget-object v7, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    iget-object v8, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    invoke-virtual {v7, v8}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setDiagnosticTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    .line 291
+    iget-object v7, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     iget-object v8, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    .line 286
-    invoke-virtual {v8, v4, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->elapsedInLine(IJ)J
+    iget-object v9, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
-    move-result-wide v2
+    iget-wide v9, v9, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->durationMs:J
+
+    invoke-virtual {v8, v2, v9, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lineDuration(IJ)J
+
+    move-result-wide v8
+
+    iget-object v10, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    .line 292
+    invoke-virtual {v10, v2, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->elapsedInLine(IJ)J
+
+    move-result-wide v5
 
     iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->playback:Landroid/media/session/PlaybackState;
 
@@ -873,40 +903,34 @@
 
     move-result v1
 
-    const/4 v8, 0x3
+    const/4 v10, 0x3
 
-    if-ne v1, v8, :cond_73
+    if-ne v1, v10, :cond_83
 
-    const/4 v1, 0x1
+    goto :goto_84
 
-    goto :goto_74
+    :cond_83
+    move v3, v4
 
-    :cond_73
-    const/4 v1, 0x0
+    :goto_84
+    iget-object v1, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
-    :goto_74
-    iget-object v8, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+    iget-wide v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->generation:J
 
-    iget-wide v8, v8, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->generation:J
+    move-object v1, v7
+
+    move v7, v3
+
+    move-wide v3, v8
+
+    move-wide v8, v10
 
     iget-object v11, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
-    .line 285
+    .line 291
     const/4 v10, 0x1
 
     move-object v0, p0
-
-    move-wide v13, v6
-
-    move v7, v1
-
-    move-object v1, v5
-
-    move-wide v5, v2
-
-    move v2, v4
-
-    move-wide v3, v13
 
     invoke-virtual/range {v0 .. v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
 
@@ -914,18 +938,36 @@
 
     iput-boolean v0, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->presented:Z
 
-    .line 288
+    .line 294
     return-void
 
-    .line 278
-    :cond_89
-    :goto_89
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V
+    .line 279
+    :cond_97
+    :goto_97
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    move-result-object v1
 
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->lyricStatus(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Ljava/lang/String;
 
+    move-result-object v1
+
+    .line 280
+    if-eqz v5, :cond_a9
+
+    if-eqz v12, :cond_a9
+
+    iget-boolean v3, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->closed:Z
+
+    if-nez v3, :cond_a9
+
+    iget-object v2, v12, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    .line 279
+    :cond_a9
+    invoke-virtual {p0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+
+    .line 281
     return-void
 .end method
 

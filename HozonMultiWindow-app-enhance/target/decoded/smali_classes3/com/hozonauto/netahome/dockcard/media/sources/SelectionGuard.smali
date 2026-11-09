@@ -90,6 +90,23 @@
     return-object v0
 .end method
 
+.method public static emptySelected()Z
+    .registers 2
+
+    .line 40
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->key:Ljava/lang/String;
+
+    const-string v1, "empty"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public static externalSelected()Z
     .registers 1
 
@@ -122,10 +139,10 @@
 .method public static guardCurrent(Ljava/lang/Runnable;)Ljava/lang/Runnable;
     .registers 3
 
-    .line 43
+    .line 44
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 44
+    .line 45
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;
 
     invoke-direct {v1, v0, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/Runnable;)V
@@ -136,10 +153,10 @@
 .method public static guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
     .registers 3
 
-    .line 53
+    .line 54
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 54
+    .line 55
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;
 
     invoke-direct {v1, v0, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/Runnable;)V
@@ -178,20 +195,34 @@
 .method public static permitsAnonymousOem()Z
     .registers 1
 
-    .line 40
+    .line 41
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->emptySelected()Z
+
+    move-result v0
+
+    if-nez v0, :cond_e
+
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->externalSelected()Z
 
     move-result v0
 
-    xor-int/lit8 v0, v0, 0x1
+    if-nez v0, :cond_e
 
+    const/4 v0, 0x1
+
+    goto :goto_f
+
+    :cond_e
+    const/4 v0, 0x0
+
+    :goto_f
     return v0
 .end method
 
 .method public static permitsStrictLyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
     .registers 1
 
-    .line 61
+    .line 62
     const/4 p0, 0x0
 
     return p0
@@ -243,9 +274,27 @@
     .line 29
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
+    if-nez p0, :cond_c
+
+    const-string v2, "empty"
+
+    goto :goto_e
+
+    :cond_c
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
 
-    iget v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
+    :goto_e
+    if-nez p0, :cond_12
+
+    const/4 p0, 0x0
+
+    goto :goto_14
+
+    :cond_12
+    iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
+
+    :goto_14
+    move v3, p0
 
     iget-wide v4, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
 
@@ -264,24 +313,26 @@
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     .line 30
-    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
+    sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
 
-    if-eqz v1, :cond_2a
+    if-eqz p0, :cond_36
 
-    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
+    sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->key:Ljava/lang/String;
 
-    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
+    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->key:Ljava/lang/String;
 
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iget-wide v2, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
 
-    invoke-interface {v1, v0, p0, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;->invalidate(Ljava/lang/String;Ljava/lang/String;J)V
+    invoke-interface {p0, v0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;->invalidate(Ljava/lang/String;Ljava/lang/String;J)V
 
     .line 31
-    :cond_2a
+    :cond_36
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     return-object p0

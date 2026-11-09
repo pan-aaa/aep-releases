@@ -519,37 +519,66 @@
     invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
 
     move-result v1
+    :try_end_2c
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_20 .. :try_end_2c} :catch_103
 
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->plus:Landroid/widget/Button;
+    const-string v2, "iconList"
 
     const/4 v3, 0x0
 
-    if-eqz v1, :cond_33
+    if-nez v1, :cond_40
 
-    move v4, v3
+    :try_start_31
+    invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    goto :goto_35
+    move-result-object v1
 
-    :cond_33
-    const/16 v4, 0x8
+    check-cast v1, Ljava/util/List;
 
-    :goto_35
-    invoke-virtual {v2, v4}, Landroid/widget/Button;->setVisibility(I)V
+    invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_3e
+
+    goto :goto_40
+
+    :cond_3e
+    move v1, v3
+
+    goto :goto_41
+
+    :cond_40
+    :goto_40
+    const/4 v1, 0x1
+
+    :goto_41
+    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->plus:Landroid/widget/Button;
+
+    if-eqz v1, :cond_47
+
+    move v5, v3
+
+    goto :goto_49
+
+    :cond_47
+    const/16 v5, 0x8
+
+    :goto_49
+    invoke-virtual {v4, v5}, Landroid/widget/Button;->setVisibility(I)V
 
     .line 46
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->root:Landroid/view/View;
+    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->root:Landroid/view/View;
 
-    invoke-virtual {v2}, Landroid/view/View;->getWidth()I
+    invoke-virtual {v4}, Landroid/view/View;->getWidth()I
 
-    move-result v2
+    move-result v4
 
-    if-gtz v2, :cond_41
+    if-gtz v4, :cond_55
 
     return-void
 
-    :cond_41
-    const-string v2, "iconList"
-
+    :cond_55
     invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
@@ -560,7 +589,7 @@
 
     move-result v0
 
-    if-nez v1, :cond_54
+    if-nez v1, :cond_66
 
     const/4 v2, 0x2
 
@@ -569,7 +598,7 @@
     move-result v0
 
     .line 47
-    :cond_54
+    :cond_66
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->root:Landroid/view/View;
 
     invoke-virtual {v2}, Landroid/view/View;->getWidth()I
@@ -590,7 +619,7 @@
 
     move-result v4
 
-    if-nez v4, :cond_88
+    if-nez v4, :cond_9a
 
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->lyric:Landroid/view/View;
 
@@ -604,7 +633,7 @@
 
     move-result v5
 
-    if-le v4, v5, :cond_88
+    if-le v4, v5, :cond_9a
 
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->lyric:Landroid/view/View;
 
@@ -625,7 +654,7 @@
     move-result v2
 
     .line 48
-    :cond_88
+    :cond_9a
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->arrow:Landroid/view/View;
 
     invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -633,14 +662,14 @@
     move-result-object v4
 
     iget v4, v4, Landroid/view/ViewGroup$LayoutParams;->width:I
-    :try_end_90
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_20 .. :try_end_90} :catch_f1
+    :try_end_a2
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_31 .. :try_end_a2} :catch_103
 
     const-string v5, "px_14"
 
-    if-lez v4, :cond_9d
+    if-lez v4, :cond_af
 
-    :try_start_94
+    :try_start_a6
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->arrow:Landroid/view/View;
 
     invoke-virtual {v4}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -649,27 +678,27 @@
 
     iget v4, v4, Landroid/view/ViewGroup$LayoutParams;->width:I
 
-    goto :goto_a1
+    goto :goto_b3
 
-    :cond_9d
+    :cond_af
     invoke-direct {p0, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->dimension(Ljava/lang/String;)I
 
     move-result v4
 
-    :goto_a1
-    if-eqz v1, :cond_a8
+    :goto_b3
+    if-eqz v1, :cond_ba
 
     invoke-direct {p0, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->dimension(Ljava/lang/String;)I
 
     move-result v1
 
-    goto :goto_a9
+    goto :goto_bb
 
-    :cond_a8
+    :cond_ba
     move v1, v3
 
     .line 49
-    :goto_a9
+    :goto_bb
     iget-object v6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->bar:Landroid/view/View;
 
     invoke-virtual {v6}, Landroid/view/View;->getPaddingLeft()I
@@ -753,8 +782,8 @@
     add-int/2addr v0, v6
 
     invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;->width(Landroid/view/View;I)V
-    :try_end_ef
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_94 .. :try_end_ef} :catch_f1
+    :try_end_101
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_a6 .. :try_end_101} :catch_103
 
     .line 52
     nop
@@ -763,7 +792,7 @@
     return-void
 
     .line 52
-    :catch_f1
+    :catch_103
     move-exception v0
 
     new-instance v1, Ljava/lang/IllegalStateException;

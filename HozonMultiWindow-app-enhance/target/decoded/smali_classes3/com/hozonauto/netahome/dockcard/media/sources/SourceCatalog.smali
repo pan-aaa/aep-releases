@@ -184,7 +184,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 61
+    .line 58
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -193,7 +193,7 @@
 .method public static byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
     .registers 4
 
-    .line 67
+    .line 64
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->ENTRIES:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -270,44 +270,8 @@
 
     return-object v1
 
-    .line 57
+    .line 56
     :cond_23
-    const-string v0, "com.tencent.qqmusiccar"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_31
-
-    const/4 p0, 0x5
-
-    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 58
-    :cond_31
-    const-string v0, "com.netease.cloudmusic.iot"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p0
-
-    if-eqz p0, :cond_40
-
-    const/16 p0, 0x8
-
-    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    move-result-object p0
-
-    return-object p0
-
-    .line 59
-    :cond_40
     const/4 p0, 0x0
 
     return-object p0
@@ -316,7 +280,7 @@
 .method public static byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
     .registers 4
 
-    .line 66
+    .line 63
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->ENTRIES:Ljava/util/List;
 
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -359,7 +323,7 @@
         }
     .end annotation
 
-    .line 68
+    .line 65
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->ENTRIES:Ljava/util/List;
 
     return-object v0
@@ -368,7 +332,7 @@
 .method public static isOem(I)Z
     .registers 3
 
-    .line 65
+    .line 62
     const/4 v0, 0x1
 
     if-lt p0, v0, :cond_8
@@ -400,7 +364,7 @@
         }
     .end annotation
 
-    .line 63
+    .line 60
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -437,7 +401,7 @@
 
     invoke-interface {p0, v0}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    .line 64
+    .line 61
     return-void
 .end method
 

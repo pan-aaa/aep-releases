@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 113
+    .line 109
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
@@ -45,14 +45,14 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .registers 5
+    .registers 4
 
-    .line 114
+    .line 110
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
 
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
 
     move-result-object p1
 
@@ -60,7 +60,7 @@
 
     move-result-object p1
 
-    if-eqz p1, :cond_34
+    if-eqz p1, :cond_2c
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
 
@@ -72,23 +72,15 @@
 
     if-eqz v0, :cond_19
 
-    goto :goto_34
+    goto :goto_2c
 
-    .line 115
+    .line 111
     :cond_19
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
-
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Landroid/content/Context;
-
-    move-result-object v1
-
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    invoke-static {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->joined(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z
+    invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->joined(Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z
 
     move-result v1
 
@@ -100,11 +92,11 @@
 
     invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->notifyDataSetChanged()V
 
-    .line 116
+    .line 112
     return-void
 
-    .line 114
-    :cond_34
-    :goto_34
+    .line 110
+    :cond_2c
+    :goto_2c
     return-void
 .end method

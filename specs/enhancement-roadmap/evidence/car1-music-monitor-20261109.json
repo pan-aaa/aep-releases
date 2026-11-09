@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-09",
+  "serial": "10.66.40.10:35555",
+  "deviceWrites": false,
+  "privateAppDataRead": false,
+  "monitorRuns": [
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-monitor-20261109-1023/capture.json",
+      "sha256": "2841c490a07bada9bd834c3f968fbdcc198de12eee0e629540a1bd2d8a7dda3d",
+      "completed": true,
+      "samples": 20,
+      "timeouts": 0,
+      "lastRecords": 4019
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-monitor-20261109-1034/capture.json",
+      "sha256": "3f7a3b95d8987f5c6193255b5a47b008e1d86ad9114389795bc8018cbdef4f2b",
+      "completed": true,
+      "samples": 16,
+      "timeouts": 3,
+      "lastRecords": 4904
+    }
+  ],
+  "findings": [
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "6",
+      "connection": "11",
+      "flow": "61",
+      "request": "62",
+      "wall_ms": "1794190749521",
+      "stage": "request_failed",
+      "reason": "artist_mismatch",
+      "time": "2026-11-09T10:19:09.521000+08:00"
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "6",
+      "connection": "11",
+      "flow": "63",
+      "request": "64",
+      "wall_ms": "1794190850673",
+      "stage": "document_accepted",
+      "reason": "ok",
+      "time": "2026-11-09T10:20:50.673000+08:00"
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "6",
+      "connection": "11",
+      "flow": "65",
+      "request": "66",
+      "wall_ms": "1794190899204",
+      "stage": "request_failed",
+      "reason": "candidate_ambiguous",
+      "time": "2026-11-09T10:21:39.204000+08:00"
+    },
+    {
+      "process": "4721-202894301495236",
+      "source": "app:com.fenghuolun.audio.player",
+      "selection": "6",
+      "connection": "11",
+      "flow": "67",
+      "request": "68",
+      "wall_ms": "1794191097769",
+      "stage": "request_failed",
+      "reason": "candidate_ambiguous",
+      "time": "2026-11-09T10:24:57.769000+08:00"
+    }
+  ],
+  "discovery": {
+    "package": "com.mytv.mymusic",
+    "label": "myMusic",
+    "versionName": "1.0",
+    "versionCode": 53,
+    "apkSha256": "bb4b12ec15cc47dc64e4de97224cdd39c35f75d76c368ee92b468b61d99de11f",
+    "activePlayingSessionObserved": true,
+    "service": "com.mytv.mymusic.playback.PlaybackService",
+    "action": "androidx.media3.session.MediaSessionService",
+    "legacyBrowseAction": false,
+    "musicCategory": false,
+    "audioAppCategory": false,
+    "evidence": {
+      "badging.stdout.txt": "2e39bdd62e48a761426c535c538c059d5c5362ded75118b897cfcd60e391f95f",
+      "foreground.stdout.txt": "d3dce9dd93d1f10b3713ffa6d437016f0b12fcf8366ea9ecdf5bdd49f15ff4cc",
+      "manifest.stdout.txt": "53e83327b3540aabad0e56627243dc096d6c8405c0c3b995cb2871cd14a9d1ee",
+      "media-session.stdout.txt": "7c87e79fc06a606720c74751d4280a75e2f4497116f8ec156d87484668021527",
+      "package-detail.stdout.txt": "e2b7b3d5183f21dab7a105b68274666fee75a75df49f7cc106a25f7a851e3af7",
+      "package-path.stdout.txt": "05c4380b585266db080cec2f2078538ef92e02bf53fab0d392d1866c1527bb7c",
+      "packages.stdout.txt": "10cb5ceca9e78a5a7303648b4206dffec2d9bc3386cbce41b938ebb03268d0cf",
+      "pull.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "membershipFollowup": {
+    "capture": ".work/car1-music-monitor-membership-20261109/capture.json",
+    "sha256": "fafeac0cc9eaef182876f202c3381d1df2bad473b0675c542fb2b5e6cf3b796e",
+    "completed": true,
+    "samples": 3,
+    "started": "2026-11-09T11:18:35.065902+08:00",
+    "ended": "2026-11-09T11:19:19.751238+08:00",
+    "lastRecords": 4118,
+    "rejected": 0,
+    "newEventsAfterFirstSnapshot": 0,
+    "boundary": "Existing rotating logs only; no music controls, package import or settings writes; first snapshot includes historical events, not new observations."
+  }
+}

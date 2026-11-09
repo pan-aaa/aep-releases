@@ -53,9 +53,6 @@ public final class SourceCatalog {
     }
     public static Entry byPackage(String packageName) {
         for (Entry e : ENTRIES) if (!e.packageName.isEmpty() && e.packageName.equals(packageName)) return e;
-        // Exact QQ package is confirmed by the archived per-package API evidence. No label guessing.
-        if ("com.tencent.qqmusiccar".equals(packageName)) return byUi(5);
-        if ("com.netease.cloudmusic.iot".equals(packageName)) return byUi(8);
         return null;
     }
     private SourceCatalog() { }

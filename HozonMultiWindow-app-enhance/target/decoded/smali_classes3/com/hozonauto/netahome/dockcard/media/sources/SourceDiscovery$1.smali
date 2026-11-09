@@ -30,7 +30,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 64
+    .line 85
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public compare(Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;)I
     .registers 5
 
-    .line 65
+    .line 86
     iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;->label:Ljava/lang/String;
 
     iget-object v1, p2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;->label:Ljava/lang/String;
@@ -67,7 +67,7 @@
 .method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .registers 3
 
-    .line 64
+    .line 85
     check-cast p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;
 
     check-cast p2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;

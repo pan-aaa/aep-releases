@@ -88,13 +88,19 @@ public final class SourceRuntime {
     }
     static void directoryChanged(SourceCatalog.Entry fallback, Set<String> keys) {
         SelectionGuard.main(); SourceCatalog.Entry current = SourceCatalog.byUi(SelectionGuard.current().uiId);
-        if (current != null && !keys.contains(current.key)) {
+        if (fallback == null) {
+            if (!SelectionGuard.emptySelected()) beforeSelect(0);
+            return;
+        }
+        if ((current == null && SelectionGuard.emptySelected()) || (current != null && !keys.contains(current.key))) {
             Object h = helper.get();
             try {
                 beforeSelect(fallback.uiId);
+                // Managing the first member is not a user request to launch or play it.
+                if (current == null && fallback.external()) reconnect();
                 if (h != null) {
                     Object listener = SourceDirectory.field(h, "mOnAudioSourceSelect");
-                    if (listener != null) SourceDirectory.invoke(listener, "onPageSelect", new Class<?>[]{int.class, int.class}, current.uiId, fallback.uiId);
+                    if (current != null && listener != null) SourceDirectory.invoke(listener, "onPageSelect", new Class<?>[]{int.class, int.class}, current.uiId, fallback.uiId);
                 }
             }
             catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
@@ -108,17 +114,18 @@ public final class SourceRuntime {
 
     public static void beforeSelect(int nextId) {
         SelectionGuard.main(); SourceCatalog.Entry entry = SourceCatalog.byUi(nextId);
-        if (entry == null) throw new IllegalArgumentException("Unknown source handle");
+        if (entry == null && nextId != 0) throw new IllegalArgumentException("Unknown source handle");
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
-        if (previous != null && previous.external() && browser != null) browser.command(PAUSE, 0);
+        if (nextId != 0 && previous != null && previous.external() && browser != null) browser.command(PAUSE, 0);
         closeBrowser(); cancelSeek();
         try { SelectionGuard.select(entry); }
-        finally { clear("媒体信息未连接"); } // Clear even when an integration Invalidator rejects its ABI.
+        finally { clear(entry==null?"请选择音源":"媒体信息未连接"); } // Clear even when an integration Invalidator rejects its ABI.
         com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(18, 1, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
-        if (entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
-        if (!entry.external() && card != null) card.prepareOem();
+        if (entry != null && entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
+        if (entry != null && !entry.external() && card != null) card.prepareOem();
         invalidateLyrics(previous, entry);
         Object h = helper.get(); if (h != null) SourceDirectory.persist(h, nextId);
+        if (entry == null) return;
         // Remove cache for the target; the next OEM/media snapshot must supply its own metadata.
         try {
             Object manager = manager();
@@ -129,6 +136,10 @@ public final class SourceRuntime {
     /** Called from the holder selection callback. Returns true when external routing consumed it. */
     public static boolean selectExternal(Object owner, int previous, int next) {
         bind(owner);
+        if (next == 0) {
+            if (!SelectionGuard.emptySelected()) beforeSelect(0);
+            render(); return true;
+        }
         SourceCatalog.Entry entry = SourceCatalog.byUi(next);
         if (entry == null || !entry.external()) return false;
         if (SelectionGuard.current().uiId != next) beforeSelect(next);
@@ -145,7 +156,7 @@ public final class SourceRuntime {
         try {
             Class<?> engine = Class.forName("com.hozonauto.netahome.dockcard.media.McLyricEngine");
             if (previous != null) engine.getMethod("onMetadataRemoved", int.class).invoke(null, previous.uiId);
-            engine.getMethod("onSourceChanged", int.class).invoke(null, next.uiId);
+            engine.getMethod("onSourceChanged", int.class).invoke(null, next==null?0:next.uiId);
         } catch (ClassNotFoundException absent) { /* Baseline has no enhanced lyric engine. */ }
         catch (ReflectiveOperationException error) { throw new IllegalStateException("Lyrics invalidation ABI changed", error); }
     }
@@ -172,6 +183,10 @@ public final class SourceRuntime {
     }
     private static void render() {
         SourceCatalog.Entry entry = SourceCatalog.byUi(SelectionGuard.current().uiId);
+        if (card != null && SelectionGuard.emptySelected()) {
+            com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
+            card.clear();
+        }
         if (card != null && entry != null && entry.external()) {
             com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
             card.external(entry, metadata, state, status);
@@ -185,13 +200,13 @@ public final class SourceRuntime {
     /** Main-thread lyric status changes refresh metadata fallback and an open picker. */
     public static void refreshExternalStatus() { SelectionGuard.main(); if (SelectionGuard.externalSelected()) render(); }
     public static boolean renderExternal(Object owner) {
-        if (!SelectionGuard.externalSelected()) return false;
+        if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
         if (holder.get() != owner) bind(owner); render(); return true;
     }
     public static boolean handleClick(Object owner, View view) {
-        if (!SelectionGuard.externalSelected()) return false;
+        if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
         if (holder.get() != owner) bind(owner);
-        if (card == null) return true;
+        if (card == null || SelectionGuard.emptySelected()) return true;
         if (card.isRootOrCover(view)) open(SelectionGuard.current().uiId);
         else if (card.is(view, "dock_card_btn_play_pause")) control(SelectionGuard.current().uiId,
                 state != null && state.getState() == PlaybackState.STATE_PLAYING ? PAUSE : PLAY, 0);
@@ -218,7 +233,7 @@ public final class SourceRuntime {
         }
         return consumed;
     }
-    public static void refreshSelected() { if (SelectionGuard.externalSelected()) render(); }
+    public static void refreshSelected() { if (SelectionGuard.externalSelected() || SelectionGuard.emptySelected()) render(); }
     public static boolean open(int id) {
         SourceCatalog.Entry entry = SourceCatalog.byUi(id);
         if (entry == null || !entry.external() || context == null || id != SelectionGuard.current().uiId) return false;
@@ -239,10 +254,14 @@ public final class SourceRuntime {
     /** Prevent malformed handles reaching an OEM AIDL, including stale saved third-party integers. */
     public static boolean oem(int id) { return SourceCatalog.isOem(id); }
     public static boolean allowOemMetadata(int id) {
-        return !SelectionGuard.externalSelected() && SourceCatalog.isOem(id)
+        return SelectionGuard.permitsAnonymousOem() && SourceCatalog.isOem(id)
                 && (SelectionGuard.current().uiId == 0 || SelectionGuard.current().uiId == id);
     }
-    public static boolean allowOemSource(int id) { return SourceCatalog.isOem(id) && !SelectionGuard.externalSelected(); }
+    public static boolean allowOemSource(int id) {
+        SourceCatalog.Entry entry=SourceCatalog.byUi(id);Object live=helper.get();
+        return SourceCatalog.isOem(id) && SelectionGuard.permitsAnonymousOem()
+                && (live==null || SourceDirectory.joined(live,entry));
+    }
     public static boolean allowOemInfo(Object info) {
         if (info == null) { com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,11,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current()); return false; }
         if (SelectionGuard.externalSelected()) return false;

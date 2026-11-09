@@ -13,7 +13,7 @@ import java.util.ArrayList;
 /** Host reflection is deliberately confined here and checked against the recorded smali ABI. */
 final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
     // Three 25px rows give the existing renderer 18px current / 15px adjacent text.
-    // The 582x324 external card has an 80px gap; preserve its progress and controls.
+    // Retain the compact floor for hosts with less space after hiding small-card progress.
     private static final int EXTERNAL_COMPACT_MIN_HEIGHT = 75;
     final WeakReference<Object> holder;
     final ViewGroup root;
@@ -25,6 +25,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
     private boolean metadataMode;
     private final ArrayList<View> overridden = new ArrayList<View>();
     private final ArrayList<Integer> previous = new ArrayList<Integer>();
+    private Integer previousProgress;
     private boolean disposed;
     private boolean lastBig;
 
@@ -76,33 +77,49 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
 
     boolean present(LyricDocument doc, int index, long duration, long elapsed, boolean playing, long epoch,
                     boolean metadataFallback, LyricProtocol.Track track) {
+        return present(doc, index, duration, elapsed, playing, epoch, metadataFallback, track, null);
+    }
+
+    void presentStatus(String message, LyricProtocol.Track track) {
+        present(null, -1, 0, 0, false, -1, true, track, message);
+    }
+
+    private boolean present(LyricDocument doc, int index, long duration, long elapsed, boolean playing, long epoch,
+                            boolean metadataFallback, LyricProtocol.Track track, String status) {
         if (disposed || !root.isAttachedToWindow() || !root.isShown() || empty.isShown()
                 || !panel.isShown()) {
             LyricDiagnostics.record(LyricDiagnostics.HOST_HIDDEN, OfflineMusicDiagnostics.track(track));
             restore(); view.clear(); return false;
         }
+        boolean compact = false;
         try {
             boolean big = big();
+            compact = !big;
             boolean external = track != null && (track.source < 1 || track.source > 10);
-            if (big != lastBig) { restore(); lastBig = big; }
-            if (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty()) {
+            if (big != lastBig) { restoreOverlay(); lastBig = big; }
+            if (status == null && (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty())) {
                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
                 view.clear();
-                if (metadataFallback) metadata(track, big); else restore();
+                if (metadataFallback) metadata(track, big); else restoreOverlay();
                 return false;
             }
             // Compact metadata sits above the lyric region in the paired XML candidate.
-            metadata(track, big);
+            if (status == null || track != null) metadata(track, big);
+            else {
+                if (metadataMode) restoreOverlay();
+                override(nativeLyric, View.INVISIBLE); override(spinner, View.INVISIBLE);
+            }
+            applyProgressPolicy(compact);
             Rect source = box(expand), controls = box(panel);
             int top, bottom;
-            if (big && (track == null || (track.source >= 1 && track.source <= 10))) {
+            if (big && status == null && (track == null || (track.source >= 1 && track.source <= 10))) {
                 // Preserve the disc while enhanced lyrics occupy the measured area below it.
                 override(coverContainer, View.VISIBLE);
                 override(cover, View.VISIBLE);
                 Rect disk = box(cover);
                 if (disk.height() <= 0 || disk.width() <= 0) {
                     geometry(OfflineMusicDiagnostics.GEOMETRY_DISC, track);
-                    restore(); view.clear(); return false;
+                    restoreOverlay(); view.clear(); return false;
                 }
                 top = Math.max(source.bottom + 9, disk.bottom + 20);
                 bottom = Math.min(box(progress).top - 30, controls.top - 9);
@@ -121,19 +138,22 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             if (right <= left || height < minimumHeight) {
                 geometry(right <= left ? OfflineMusicDiagnostics.GEOMETRY_WIDTH
                         : OfflineMusicDiagnostics.GEOMETRY_HEIGHT, track);
-                restore(); view.clear(); return false;
+                restoreOverlay(); view.clear(); return false;
             }
             override(nativeLyric, View.INVISIBLE);
             override(spinner, View.INVISIBLE);
             // The paired XML moves title/artist/art above the lyrics, so keep it visible.
             if (view.getLeft() != left || view.getTop() != top || view.getRight() != right
                     || view.getBottom() != top + height) view.layout(left, top, right, top + height);
+            if (status != null) { view.setStatus(status); return false; }
             view.setDiagnosticTrace(OfflineMusicDiagnostics.track(track));
             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
             LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT, OfflineMusicDiagnostics.track(track));
             return true;
         } catch (ReflectiveOperationException | RuntimeException error) {
-            restore(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;
+            restoreOverlay(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;
+        } finally {
+            applyProgressPolicy(compact);
         }
     }
 
@@ -149,7 +169,18 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         target.setVisibility(visibility);
     }
 
-    void restore() {
+    private void applyProgressPolicy(boolean compact) {
+        if (compact) {
+            if (previousProgress == null) previousProgress = progress.getVisibility();
+            if (progress.getVisibility() != View.GONE) progress.setVisibility(View.GONE);
+        } else if (previousProgress != null) {
+            progress.setVisibility(previousProgress); previousProgress = null;
+        }
+    }
+
+    void restore() { restoreOverlay(); applyProgressPolicy(false); }
+
+    private void restoreOverlay() {
         if (metadataMode) {
             title.setText(oldTitle); subtitle.setText(oldSubtitle);
             oldTitle = null; oldSubtitle = null; metadataMode = false;
@@ -160,7 +191,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
 
     private void metadata(LyricProtocol.Track track, boolean big) {
         if (!metadataMode) {
-            restore(); oldTitle = title.getText(); oldSubtitle = subtitle.getText(); metadataMode = true;
+            restoreOverlay(); oldTitle = title.getText(); oldSubtitle = subtitle.getText(); metadataMode = true;
         }
         if (track != null) {
             if (!track.title.contentEquals(title.getText())) title.setText(track.title);

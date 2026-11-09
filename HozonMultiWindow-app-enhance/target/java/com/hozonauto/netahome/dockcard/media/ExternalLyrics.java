@@ -273,14 +273,20 @@ public final class ExternalLyrics {
     }
     static void present(LyricHost host) {
         Binding value = current; Request request = value == null ? null : value.request;
-        if (value == null || value.closed || !SelectionGuard.accepts(value.stamp) || request == null
+        boolean selected = value != null && !value.closed && SelectionGuard.accepts(value.stamp);
+        if (!selected || request == null
                 || request.closed || request.document == null || value.playback == null) {
-            host.restore(); host.view.clear(); return;
+            host.presentStatus(SourceCapabilities.lyricStatus(SelectionGuard.current()),
+                    selected && request != null && !request.closed ? request.track : null);
+            return;
         }
         long now = SystemClock.elapsedRealtime();
-        if (!validState(value.playback, now, request.track.durationMs)) { host.restore(); host.view.clear(); return; }
+        if (!validState(value.playback, now, request.track.durationMs)) {
+            host.presentStatus("等待播放器更新进度", request.track); return;
+        }
         long position = position(value.playback, now, request.track.durationMs);
         int index = request.document.indexAt(position);
+        if (index < 0) { host.presentStatus("等待歌词开始", request.track); return; }
         host.view.setDiagnosticTrace(request.trace);
         request.presented = host.present(request.document, index, request.document.lineDuration(index, request.track.durationMs),
                 request.document.elapsedInLine(index, position), value.playback.getState() == PlaybackState.STATE_PLAYING,

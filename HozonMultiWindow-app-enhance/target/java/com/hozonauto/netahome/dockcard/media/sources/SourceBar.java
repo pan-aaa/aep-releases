@@ -42,7 +42,7 @@ public final class SourceBar implements View.OnLayoutChangeListener,View.OnAttac
         int uiMode=root.getResources().getConfiguration().uiMode;
         if(uiMode!=lastUiMode){lastUiMode=uiMode;SourcePicker.dismissFor(root);}
         try{
-            boolean expanded=(Boolean)SourceDirectory.field(owner,"isIconExp");plus.setVisibility(expanded?View.VISIBLE:View.GONE);
+            boolean expanded=(Boolean)SourceDirectory.field(owner,"isIconExp") || ((List<?>)SourceDirectory.field(owner,"iconList")).isEmpty();plus.setVisibility(expanded?View.VISIBLE:View.GONE);
             if(root.getWidth()<=0)return;int count=((List<?>)SourceDirectory.field(owner,"iconList")).size();if(!expanded)count=Math.min(2,count);
             int end=root.getWidth()-root.getPaddingRight();if(lyric.getVisibility()==View.VISIBLE&&lyric.getLeft()>bar.getLeft())end=Math.min(end,lyric.getLeft()-dimension("px_1"));
             int arrowWidth=arrow.getLayoutParams().width>0?arrow.getLayoutParams().width:dimension("px_14"), plusWidth=expanded?dimension("px_14"):0;

@@ -353,7 +353,16 @@
     return-object p0
 .end method
 
-.method static synthetic access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;I)I
+.method static synthetic access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
+    .registers 1
+
+    .line 28
+    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->helper:Ljava/lang/ref/WeakReference;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;I)I
     .registers 2
 
     .line 28
@@ -362,15 +371,6 @@
     move-result p0
 
     return p0
-.end method
-
-.method static synthetic access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
-    .registers 1
-
-    .line 28
-    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->helper:Ljava/lang/ref/WeakReference;
-
-    return-object p0
 .end method
 
 .method static synthetic access$200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Landroid/content/Context;

@@ -63,8 +63,7 @@ final class SourceCard {
         CharSequence title = metadata == null ? null : metadata.getText(MediaMetadata.METADATA_KEY_TITLE);
         CharSequence artist = metadata == null ? null : metadata.getText(MediaMetadata.METADATA_KEY_ARTIST);
         text("tv_music_title", title == null || title.length() == 0 ? entry.label : bounded(title));
-        text("tv_music_subtitle", bounded((artist == null || artist.length() == 0 ? status : bounded(artist))
-                + " · " + SourceCapabilities.cardHint(entry)));
+        text("tv_music_subtitle", artist == null ? "" : bounded(artist));
         ImageView cover = (ImageView) required("iv_small_cover"); cover.setVisibility(View.VISIBLE);
         Bitmap art = metadata == null ? null : metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
         if (art == null && metadata != null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);

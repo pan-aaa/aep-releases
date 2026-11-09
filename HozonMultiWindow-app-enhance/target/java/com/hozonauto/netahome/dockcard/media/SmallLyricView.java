@@ -18,6 +18,7 @@ public final class SmallLyricView extends View implements Runnable {
     private int index = -1;
     private long epoch = -1, durationMs = 8000, anchorMs, elapsedMs;
     private String currentText = "";
+    private String statusText = "";
     private boolean playing, big;
     private OfflineMusicDiagnostics.Trace diagnosticTrace;
     void setDiagnosticTrace(OfflineMusicDiagnostics.Trace trace) { diagnosticTrace=trace; }
@@ -33,7 +34,7 @@ public final class SmallLyricView extends View implements Runnable {
                   boolean active, long generation, boolean large) {
         long now = SystemClock.uptimeMillis();
         String line = text.get(row);
-        boolean changed = generation != epoch || row != index || !line.equals(currentText);
+        boolean changed = !statusText.isEmpty() || generation != epoch || row != index || !line.equals(currentText);
         long effectiveElapsed = elapsedMs + (playing ? Math.max(0, now - anchorMs) : 0);
         boolean corrected = Math.abs(effectiveElapsed - elapsed) > 250;
         if (changed || corrected || active != playing) {
@@ -43,22 +44,37 @@ public final class SmallLyricView extends View implements Runnable {
                 || duration != durationMs;
         lines = text; index = row; epoch = generation; big = large;
         durationMs = Math.max(2500L, Math.min(30000L, duration)); playing = active;
-        currentText = line;
+        currentText = line; statusText = "";
         if (redraw) invalidate();
     }
 
     void clear() {
-        boolean hadText = index >= 0;
+        boolean hadText = index >= 0 || !statusText.isEmpty();
         removeCallbacks(this);
         lines = Collections.emptyList(); index = -1; epoch = -1;
-        currentText = ""; playing = false; elapsedMs = 0;
+        currentText = ""; statusText = ""; playing = false; elapsedMs = 0;
         if (hadText) invalidate();
+    }
+
+    /** UI status has no lyric epoch and never acknowledges a lyric frame. */
+    void setStatus(String text) {
+        if (text.equals(statusText) && index < 0) return;
+        clear(); statusText = text; invalidate();
     }
 
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         removeCallbacks(this);
-        if (!drawableNow() || index < 0 || index >= lines.size()) return;
+        if (!drawableNow()) return;
+        if (!statusText.isEmpty()) {
+            normal.setTextSize(28f);
+            String text = TextUtils.ellipsize(statusText, normal, Math.max(0, getWidth() - 24f),
+                    TextUtils.TruncateAt.END).toString();
+            float baseline = getHeight() / 2f - (normal.ascent() + normal.descent()) / 2f;
+            canvas.drawText(text, (getWidth() - normal.measureText(text)) / 2f, baseline, normal);
+            return;
+        }
+        if (index < 0 || index >= lines.size()) return;
         float lineHeight = Math.min(48f, getHeight() / 3f);
         current.setTextSize(Math.min(34f, lineHeight * 0.72f));
         normal.setTextSize(Math.min(28f, lineHeight * 0.60f));

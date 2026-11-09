@@ -353,7 +353,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;",
-      "sha256": "695c9e64edd4646cadb21256527290874b877974c6daea05a8db7d8f318b69c5"
+      "sha256": "b4a03192bdcbddc6544deffc04ee37d5ba191fd4f00a45200c497a2ddd109128"
     }
   ]
 }

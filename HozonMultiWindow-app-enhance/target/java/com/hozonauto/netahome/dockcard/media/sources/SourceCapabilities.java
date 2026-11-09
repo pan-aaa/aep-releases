@@ -57,9 +57,9 @@ public final class SourceCapabilities {
             value.lyrics = next; SourceRuntime.refreshExternalStatus();
         }
     }
-    static synchronized String cardHint(SourceCatalog.Entry entry) {
-        Facts value = FACTS.get(entry.key);
-        return value == null ? "歌词：待连接验证" : "歌词" + value.lyrics;
+    public static synchronized String lyricStatus(SelectionGuard.Stamp stamp) {
+        Facts value = facts(stamp);
+        return value == null ? "等待播放器连接" : value.lyrics;
     }
     public static synchronized String describe(Context context, SourceCatalog.Entry entry) {
         if (!entry.external()) return "启动／媒体／控制／歌词：沿用原厂音源能力";

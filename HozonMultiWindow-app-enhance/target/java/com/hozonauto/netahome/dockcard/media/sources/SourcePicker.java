@@ -94,25 +94,21 @@ public final class SourcePicker {
         @Override public long getItemId(int position){return position;}
         @Override public View getView(int position,View recycled,ViewGroup parent){
             final SourceDiscovery.Found found=items.get(position);final SourceCatalog.Entry entry=found.register();
-            final boolean joined=SourceDirectory.joined(context,entry);
+            final boolean joined=SourceDirectory.joined(helper.get(),entry);
             LinearLayout row=new LinearLayout(context);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(0,dp(10),0,dp(10));row.setMinimumHeight(dp(76));
             ImageView icon=new ImageView(context);try{icon.setImageDrawable(context.getPackageManager().getApplicationIcon(found.packageName));}catch(Exception absent){icon.setImageResource(android.R.drawable.sym_def_app_icon);}
             icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);row.addView(icon,new LinearLayout.LayoutParams(dp(48),dp(48)));
             LinearLayout text=new LinearLayout(context);text.setOrientation(LinearLayout.VERTICAL);text.setPadding(dp(12),0,dp(8),0);
-            TextView name=new TextView(context);name.setText(found.label);name.setTextSize(19);name.setTypeface(null,Typeface.BOLD);text.addView(name);
+            TextView name=new TextView(context);name.setText(found.label+(entry.external()?"":"（原厂音源）"));name.setTextSize(19);name.setTypeface(null,Typeface.BOLD);text.addView(name);
             TextView detail=new TextView(context);detail.setTextSize(13);
-            SourceCatalog.Entry inspection=entry.external()?entry:new SourceCatalog.Entry("inspect",found.label,-1,0,found.packageName,found.browser,found.signer);
-            SourceAvailability available=SourceAvailability.inspect(context,inspection);
             String capability=SourceRuntime.capabilitySummary(entry);
-            detail.setText(found.packageName+"\n"+capability);text.addView(detail);
+            detail.setText((entry.external()?found.packageName:"原厂音源，沿用车机入口")+"\n"+capability);text.addView(detail);
             row.addView(text,new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1));
-            final Button toggle=new Button(context);toggle.setText(joined?(entry.external()?"已加入\n移除":"已加入") :"未加入\n添加");toggle.setTextSize(16);toggle.setMinWidth(dp(100));toggle.setMinHeight(dp(56));
+            final Button toggle=new Button(context);toggle.setText(joined?"已加入\n移除":"未加入\n添加");toggle.setTextSize(16);toggle.setMinWidth(dp(100));toggle.setMinHeight(dp(56));
             toggle.setContentDescription(found.label+(joined?"，已加入，点击移除":"，未加入，点击添加"));
-            toggle.setEnabled(entry.external());
-            if(!entry.external())toggle.setContentDescription(found.label+"，原厂已加入，保留");
             toggle.setOnClickListener(new View.OnClickListener(){@Override public void onClick(View view){
                 Object owner=helper.get();if(owner==null||disposed)return;
-                SourceDirectory.membership(owner,entry,!SourceDirectory.joined(context,entry));notifyDataSetChanged();
+                SourceDirectory.membership(owner,entry,!SourceDirectory.joined(owner,entry));notifyDataSetChanged();
             }});
             row.addView(toggle,new LinearLayout.LayoutParams(dp(112),ViewGroup.LayoutParams.WRAP_CONTENT));return row;
         }
