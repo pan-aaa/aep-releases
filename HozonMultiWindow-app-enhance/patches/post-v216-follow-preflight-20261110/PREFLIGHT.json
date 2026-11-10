@@ -1,0 +1,53 @@
+{
+  "status": "passed-preimage-only",
+  "productionWritesPerformed": false,
+  "productionVerificationSha256": "580a83cc3e6f085e47eedd4d9630ad1a5e7f81eb91dc6e760d77d1284da2f4b7",
+  "candidateSealSha256": "ec4b81b1428f3652ad66c3d8a7dca9ab93c61abfcac51a1601ef4aa44849e0df",
+  "independentReviewSha256": "e87ae22c9929d92c2c193f8061e60de0285e114d3d55242ff4307e1925707704",
+  "sources": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": {
+      "beforeSha256": "784153daa353b492b61e8d5f6aa31429fedbddecab5a4d3c043f6b3c26dc5f0e",
+      "currentSha256": "784153daa353b492b61e8d5f6aa31429fedbddecab5a4d3c043f6b3c26dc5f0e",
+      "exactPreimage": true
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+      "beforeSha256": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308",
+      "currentSha256": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308",
+      "exactPreimage": true
+    }
+  },
+  "methods": [
+    {
+      "method": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+      "preimageSha256": "b68b34549896a23bcdbbd55e12d40fc8fba0c7f9626669ab60e18a24c516322e",
+      "replacementSha256": "d519274cc6c45532906f82d8866a2db7b1bb00b6c3a6a5c48ea1fd010e11edf2",
+      "exactPreimage": true
+    },
+    {
+      "method": "onMediaSourceChanged(I)V",
+      "preimageSha256": "225430b468befc40f05d5426525391e74e8c3991c2f86413d0dd26040d49bf25",
+      "replacementSha256": "cf3e4cdca295188b26d0f613345832b37ef2c5449c7a128ed848e3c3895112bf",
+      "exactPreimage": true
+    }
+  ],
+  "sealedFilesActuallyRehashed": {
+    "INTEGRATION.json": "e5b6b93a0c98abc95d1c2f70fdcd64d56f070f7fdbfa5d20ac1ddbd282055e60",
+    "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "784153daa353b492b61e8d5f6aa31429fedbddecab5a4d3c043f6b3c26dc5f0e",
+    "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "ce4869dea595617df9a6476a32fc191cd0f0aa03542bf18fd8f28effa74d8308",
+    "java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "0c667ae37129fc6bf155b5e5acb101abe08ec85c55cfbb11b7dc1cafeb2a0284",
+    "java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "d23dbbc37bddc1309cc7345eb6b2918bb459c86d80ecd1bd582f183d71d60e94",
+    "java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java": "9078588980f472d4c58cc2b959cfa7ce2c883d32ed029dd5f5b0e643a1152bd5",
+    "java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java": "60b2952e15fafa0073c5c0a77268f7b8fb76d5f198cf17f4a8a61f5f94ab2dfc",
+    "java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java": "f28eb3dc6b0c10cf1f933e04a1267bf607c33294d61224bc5024d76fa94f5b50",
+    "host-methods/manifest.json": "1b23c131adfb25b585ba6d1ba6930c2366c2c80921938096674b08f52474f0ed",
+    "host-methods/onMediaInfoChanged.before.smali": "e2d610eed7625caefae53d591705f8ba833ab4c49844ed7985161ed01678b449",
+    "host-methods/onMediaInfoChanged.after.smali": "d519274cc6c45532906f82d8866a2db7b1bb00b6c3a6a5c48ea1fd010e11edf2",
+    "host-methods/onMediaSourceChanged.before.smali": "831b4c1535f252c3cef4c3df449053c4c657de286a3267bd1f1f6d846f0ab14c",
+    "host-methods/onMediaSourceChanged.after.smali": "cf3e4cdca295188b26d0f613345832b37ef2c5449c7a128ed848e3c3895112bf"
+  },
+  "newSourceCount": 3,
+  "integrated": false,
+  "runtimeVerified": false,
+  "fullSignedApkVerified": false,
+  "next": "After V216 final artifact reception, integrate on then-current inputs; regenerate and independently review the complete combined production scope."
+}
