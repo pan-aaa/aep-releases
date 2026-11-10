@@ -34,6 +34,14 @@ require(generation['status'] == 'passed' and generation['installed'] and generat
 require(len(generation['sources']) == expected['sources']
         and len(generation['generated']) == len(generation['dexClasses']) == expected['classes'],
         'Generation differs from the exact independently reviewed closure')
+source_hashes = {x['path']: x['sha256'] for x in generation['sources']}
+generated_hashes = {x['path']: x['sha256'] for x in generation['generated']}
+require(len(source_hashes) == expected['sources']
+        and source_hashes == expected['sourceSha256'], 'Reviewed Java source set/hash mismatch')
+require(len(generated_hashes) == expected['classes']
+        and generated_hashes == expected['generatedSha256'], 'Reviewed generated class set/hash mismatch')
+for path, value in {**source_hashes, **generated_hashes}.items():
+    require(sha(located(path)) == value, 'Actual source/generated file differs from reviewed closure')
 require(combined['status'] == 'passed' and combined['featureReportSha256'] == sha(generation_path),
         'Actual production combined verification binding failed')
 require(not combined['staticChecks']['errors']
