@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V217本地发行已接收）
 
+- SR位置观察r2已固定，主线实际`finalize.py audit`退出0：seal `89874752c40ea956f61d54ca9a0261220d6fbe37b777d382efcf7b9655dece42`、240载荷3034515字节，174基线+542返修检查，原449载荷不变。当前生产只读前像预检退出0：22来源/5宿主匹配、8新目标不存在；已交原独审者新目录审查，尚未生产应用或新冻结。接收工程`patches/post-v217-sr-position-preflight-20261110/`。修订只纠正诊断缺失值协议，不是SR恢复；真实OEM回调另路分析仍保留checksum异常与严格reader拒绝。
+
 - B日志隔离r2离线工具正式独审三轴0项，主线实际`seal_review.py audit --sources --expected-seal-sha256 0d438134…`退出0，57审查文件/188225字节/112显式来源通过，已接收可复用工具及使用说明。`B-SPEC-001`仅按静态数据流关闭；11真实CLI，0隔离运行/0计时，行为和性能仍未验证，04保持open。接收见`evidence/logging-isolation-r2-mainline-20261110.json`，说明见工程`docs/logging-isolation-offline.md`。工具不进入APK、不因此重出V217；原r1失败保留。
 
 - SR位置观察r1正式独审已failed（规范0/规格1 P2/工具0），主线实际`finish_review.py audit --sources`退出0，550审查文件/25来源，完整性通过不等于候选接受。`SRPOS-SPEC-001`：未读取的页码/状态以-1冒充有效数值；真实page/override的合法-1不得全局归空。已拒绝并入，作者独占新r2返修，旧失败保持。正式接收见工程`patches/post-v217-release-reception-20261110/SR-OBSERVER-R1-INDEPENDENT-REJECTION.json`。SR恢复仍未证明，V217成品不受影响。现有另一分析线仅在明确校验异常降级标签下核真实OEM回调，不放宽严格reader或发行门禁。
