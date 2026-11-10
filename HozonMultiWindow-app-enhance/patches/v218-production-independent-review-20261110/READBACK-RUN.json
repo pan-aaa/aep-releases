@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-production-independent-review-20261110\\readback_outputs.py"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAtUtc": "2026-11-10T12:19:49.925914+00:00",
+  "endedAtUtc": "2026-11-10T12:19:59.276269+00:00",
+  "exitCode": 0,
+  "stdoutSha256": "05f4897c26218e5c8c21869d413d836ac1726ca07f8f80e1f255d281279787ed",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,10 @@
+{
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-desktop-20261110T144536\\target-log.stdout",
+  "copy": "real-old-target-log.stdout",
+  "bytes": 6008,
+  "sha256": "9f6a83407e9c2c2146ba6d4958f961e579f005d4de0c20d300fb4daa8b357605",
+  "kind": "genuine archived logcat from existing observation; not a sr_position positive sample",
+  "manufactured": false,
+  "deviceRun": false,
+  "realPositivePositionSamples": 0
+}

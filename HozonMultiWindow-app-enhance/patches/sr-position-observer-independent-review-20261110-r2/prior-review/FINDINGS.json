@@ -1,0 +1,34 @@
+{
+  "status": "finding-recorded-before-final-review",
+  "candidateManifestSha256": "34161ba0a45cb61d910d9f30739fdfd2257531bf6f20d4443d9b634ada47c922",
+  "findings": [
+    {
+      "id": "SRPOS-SPEC-001",
+      "axis": "Spec",
+      "priority": 2,
+      "title": "Encode unavailable page/state operands with the declared missing value",
+      "file": "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "line": 129,
+      "contract": [
+        {"file": "SCHEMA.json", "line": 168, "requirement": "rawMissingSentinel is Long.MIN_VALUE; missingExport is null"},
+        {"file": "READING.md", "line": 11, "requirement": "unobtained scalars use Long.MIN_VALUE and export as null"}
+      ],
+      "trigger": "Normal show, size-animation-end, or either preDraw snapshot; also a Card capture with absent mFlingRunnable.",
+      "evidence": [
+        {"file": "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java", "lines": [44, 48, 277], "observation": "Stages 4/5/6/7 pass -1 for unread page, override, moving and finished operands."},
+        {"file": "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java", "line": 129, "observation": "sample unconditionally overwrites missing-initialized slots 3..6 with these -1 placeholders."},
+        {"file": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali", "line": 4157, "observation": "Absent scroller also supplies -1 for finished."},
+        {"file": "candidate/scripts/offline_sr_position_export.py", "line": 97, "observation": "Only Long.MIN_VALUE maps to null, so all these unavailable operands export as numeric -1."}
+      ],
+      "impact": "Unavailable observations are presented as numeric page/state readings under the sole documented missing-value contract. A real signed page or override value of -1 cannot be distinguished by the scalar value from an unread placeholder. The normal preDraw rows are affected, not only exception paths.",
+      "expected": "Preserve actual signed Card page values, including legitimate -1, while encoding unavailable operands with Long.MIN_VALUE before serialization, or provide equally explicit per-field availability and normalize it consistently in schema/reader/export. Do not globally translate all -1 values to missing.",
+      "basis": "Static source-to-generated-source/exporter dataflow, not a fabricated sr_position sample or a runtime reproduction.",
+      "candidateEdited": false,
+      "blocksObserverMergePendingDisposition": true,
+      "affectsAlreadyBuiltV217": false
+    }
+  ],
+  "realPositiveSamples": 0,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

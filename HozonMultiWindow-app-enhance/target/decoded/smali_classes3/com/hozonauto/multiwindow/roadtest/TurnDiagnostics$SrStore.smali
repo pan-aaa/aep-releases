@@ -31,6 +31,8 @@
 
 .field ownerSequence:I
 
+.field positionOperations:I
+
 .field final queueDropped:Ljava/util/concurrent/atomic/AtomicLong;
 
 .field final rateDropped:Ljava/util/concurrent/atomic/AtomicLong;
@@ -50,26 +52,26 @@
 .method private constructor <init>()V
     .registers 37
 
-    .line 369
+    .line 370
     move-object/from16 v0, p0
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    .line 370
+    .line 371
     new-instance v1, Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-direct {v1}, Ljava/util/concurrent/locks/ReentrantLock;-><init>()V
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
-    .line 371
+    .line 372
     const/16 v1, 0x10
 
     new-array v1, v1, [Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slots:[Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
 
-    .line 372
+    .line 373
     new-instance v1, Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-direct {v1}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
@@ -118,7 +120,7 @@
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 376
+    .line 378
     const-wide/16 v1, 0x3e80
 
     iput-wide v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
@@ -129,7 +131,7 @@
 
     iput-wide v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->refilledAt:J
 
-    .line 377
+    .line 379
     const-string v34, "unused31"
 
     const-string v35, "page_field_write"
@@ -208,7 +210,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;)V
     .registers 2
 
-    .line 369
+    .line 370
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;-><init>()V
 
     return-void

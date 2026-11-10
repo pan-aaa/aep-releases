@@ -39,6 +39,8 @@
     .end annotation
 .end field
 
+.field positionOperations:I
+
 .field final seen:[Z
 
 .field stateBits:I
@@ -52,27 +54,27 @@
 .method constructor <init>(Ljava/lang/Object;I)V
     .registers 5
 
-    .line 366
+    .line 367
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 361
+    .line 362
     const/4 v0, -0x1
 
     iput v0, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->stateBits:I
 
-    .line 362
+    .line 363
     const/16 v0, 0x21
 
     new-array v1, v0, [Z
 
     iput-object v1, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->seen:[Z
 
-    .line 363
+    .line 364
     new-array v1, v0, [J
 
     iput-object v1, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->time:[J
 
-    .line 364
+    .line 365
     new-array v1, v0, [I
 
     iput-object v1, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->action:[I
@@ -97,7 +99,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->lastEpoch:[I
 
-    .line 366
+    .line 367
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V

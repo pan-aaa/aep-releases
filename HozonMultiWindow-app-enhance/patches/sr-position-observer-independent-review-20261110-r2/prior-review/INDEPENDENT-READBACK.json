@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "combinedClasses": 18,
+  "generatedClasses": 13,
+  "strictReaderSourceSha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+  "compilationRun": false,
+  "sameTextAsSealed": true,
+  "combined": {
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali": "8fb1fa08d2d16b453b19a0aff932547e3292cffd1389d7ba5b54a06322e73457",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali": "a362071218ba657f6e5316f605d01da534adaee700713109ffb10875a4ec8d4f",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali": "3ae43574b6876cc52c4bebd2d24a95d50b035ea4d4acd7d70e90975aea5c91b6",
+    "com/hozonauto/sr/view/UnityViewHelper.smali": "e4aa44d37cd832aa1c106e833cf7eb9dccc208798d4a3734edd3bca86318a7e9",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019",
+    "com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali": "8068ec37caf6d4e2a7a49f7334f01919da11dd660e456c460c62f669f7b8368d",
+    "com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali": "467440b6b2688793c851e0182400f1fae57259af9b587e6c93ca0a0c31696f4f",
+    "com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali": "85c39277b2d9e5ca2cd63873e17cefb8196ca5c58e1d5bb0155f08d6de0326d5",
+    "com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali": "dc809abc6757137403c35cebf418f32ddf7b7ffce464e454cf1dd38fbbcb2429"
+  },
+  "generated": {
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali": "8fb1fa08d2d16b453b19a0aff932547e3292cffd1389d7ba5b54a06322e73457",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali": "a362071218ba657f6e5316f605d01da534adaee700713109ffb10875a4ec8d4f",
+    "com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali": "3ae43574b6876cc52c4bebd2d24a95d50b035ea4d4acd7d70e90975aea5c91b6",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851",
+    "com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019"
+  }
+}

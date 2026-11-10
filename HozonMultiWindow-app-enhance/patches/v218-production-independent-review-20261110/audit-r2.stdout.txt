@@ -1,0 +1,1 @@
+{"status": "passed-independent-exact-production", "inputs": 14634, "changes": 21, "hostMethods": 15, "unchangedMethods": 78, "java": 35, "generated": 136, "combined": 287, "sources": 2133, "writesOnlyReview": true}

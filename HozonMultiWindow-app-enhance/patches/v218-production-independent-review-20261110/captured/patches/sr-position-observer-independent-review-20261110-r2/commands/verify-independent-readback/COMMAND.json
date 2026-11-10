@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-position-observer-independent-review-20261110-r2/verify_readback.py"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110-r2",
+  "expectedExit": 0,
+  "start": "2026-11-10T10:30:24.627413+00:00",
+  "end": "2026-11-10T10:30:24.967975+00:00",
+  "exit": 0,
+  "expectedResult": true,
+  "stdout": {
+    "path": "commands/verify-independent-readback/stdout.txt",
+    "bytes": 87,
+    "sha256": "18524dfc402bfee07a77b8d0331f1aeb7d0e7f6fe9fbabfd8a0055eb30f64f66"
+  },
+  "stderr": {
+    "path": "commands/verify-independent-readback/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

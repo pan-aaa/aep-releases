@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\.work\media-integration-check-zujv4m46\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\.work\media-integration-check-zujv4m46\home -XX:-UsePerfData

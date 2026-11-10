@@ -1,0 +1,583 @@
+{
+  "status": "PASS-sdk-public-resolution-with-explicit-host-ABI-exception",
+  "scope": "actual SDK public signatures for generated Android invokes; not runtime OEM permission proof",
+  "classes": [
+    "Landroid/car/hardware/CarPropertyValue;",
+    "Landroid/graphics/Matrix;",
+    "Landroid/graphics/Rect;",
+    "Landroid/os/Handler;",
+    "Landroid/os/Looper;",
+    "Landroid/os/Process;",
+    "Landroid/os/SystemClock;",
+    "Landroid/view/Surface;",
+    "Landroid/view/SurfaceHolder;",
+    "Landroid/view/SurfaceView;",
+    "Landroid/view/View;",
+    "Landroid/view/ViewGroup;",
+    "Landroid/view/ViewTreeObserver;"
+  ],
+  "calls": [
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getAreaId()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getPropertyId()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getStatus()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getTimestamp()J"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getValue()Ljava/lang/Object;"
+    },
+    {
+      "owner": "Landroid/graphics/Matrix;",
+      "member": "getValues([F)V"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "<init>()V"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "height()I"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "width()I"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "<init>(Landroid/os/Looper;)V"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "postDelayed(Ljava/lang/Runnable;J)Z"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)V"
+    },
+    {
+      "owner": "Landroid/os/Looper;",
+      "member": "getMainLooper()Landroid/os/Looper;"
+    },
+    {
+      "owner": "Landroid/os/Looper;",
+      "member": "myLooper()Landroid/os/Looper;"
+    },
+    {
+      "owner": "Landroid/os/Process;",
+      "member": "myPid()I"
+    },
+    {
+      "owner": "Landroid/os/SystemClock;",
+      "member": "elapsedRealtime()J"
+    },
+    {
+      "owner": "Landroid/os/SystemClock;",
+      "member": "elapsedRealtimeNanos()J"
+    },
+    {
+      "owner": "Landroid/view/Surface;",
+      "member": "isValid()Z"
+    },
+    {
+      "owner": "Landroid/view/SurfaceHolder;",
+      "member": "getSurface()Landroid/view/Surface;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceHolder;",
+      "member": "getSurfaceFrame()Landroid/graphics/Rect;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getBottom()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getClipBounds(Landroid/graphics/Rect;)Z"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getClipToOutline()Z"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getHeight()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getHolder()Landroid/view/SurfaceHolder;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLeft()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLocationInWindow([I)V"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLocationOnScreen([I)V"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getRight()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getTop()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getViewTreeObserver()Landroid/view/ViewTreeObserver;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getVisibility()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getWidth()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getWindowVisibility()I"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "isAttachedToWindow()Z"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "isLayoutRequested()Z"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getAlpha()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getBottom()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getLeft()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getMatrix()Landroid/graphics/Matrix;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getParent()Landroid/view/ViewParent;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getRight()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getRotation()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScaleX()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScaleY()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScrollX()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScrollY()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTop()I"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTranslationX()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTranslationY()F"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getVisibility()I"
+    },
+    {
+      "owner": "Landroid/view/ViewGroup;",
+      "member": "getChildAt(I)Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/ViewGroup;",
+      "member": "getChildCount()I"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "isAlive()Z"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "removeOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V"
+    }
+  ],
+  "command": {
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+      "-J-XX:-UsePerfData",
+      "-public",
+      "-s",
+      "-classpath",
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "android.car.hardware.CarPropertyValue",
+      "android.graphics.Matrix",
+      "android.graphics.Rect",
+      "android.os.Handler",
+      "android.os.Looper",
+      "android.os.Process",
+      "android.os.SystemClock",
+      "android.view.Surface",
+      "android.view.SurfaceHolder",
+      "android.view.SurfaceView",
+      "android.view.View",
+      "android.view.ViewGroup",
+      "android.view.ViewTreeObserver"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\build-r1",
+    "start": "2026-11-10T10:08:42.930768+00:00",
+    "end": "2026-11-10T10:08:43.909448+00:00",
+    "exit": 0,
+    "stdout": "build-r1/logs/platform-sdk-javap.stdout.txt",
+    "stderr": "build-r1/logs/platform-sdk-javap.stderr.txt"
+  },
+  "sdkSha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+  "sdkResolvedInvokes": [
+    {
+      "owner": "Landroid/graphics/Matrix;",
+      "member": "getValues([F)V",
+      "declaredBy": "Landroid/graphics/Matrix;"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "<init>()V",
+      "declaredBy": "Landroid/graphics/Rect;"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "height()I",
+      "declaredBy": "Landroid/graphics/Rect;"
+    },
+    {
+      "owner": "Landroid/graphics/Rect;",
+      "member": "width()I",
+      "declaredBy": "Landroid/graphics/Rect;"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "<init>(Landroid/os/Looper;)V",
+      "declaredBy": "Landroid/os/Handler;"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+      "declaredBy": "Landroid/os/Handler;"
+    },
+    {
+      "owner": "Landroid/os/Handler;",
+      "member": "removeCallbacks(Ljava/lang/Runnable;)V",
+      "declaredBy": "Landroid/os/Handler;"
+    },
+    {
+      "owner": "Landroid/os/Looper;",
+      "member": "getMainLooper()Landroid/os/Looper;",
+      "declaredBy": "Landroid/os/Looper;"
+    },
+    {
+      "owner": "Landroid/os/Looper;",
+      "member": "myLooper()Landroid/os/Looper;",
+      "declaredBy": "Landroid/os/Looper;"
+    },
+    {
+      "owner": "Landroid/os/Process;",
+      "member": "myPid()I",
+      "declaredBy": "Landroid/os/Process;"
+    },
+    {
+      "owner": "Landroid/os/SystemClock;",
+      "member": "elapsedRealtime()J",
+      "declaredBy": "Landroid/os/SystemClock;"
+    },
+    {
+      "owner": "Landroid/os/SystemClock;",
+      "member": "elapsedRealtimeNanos()J",
+      "declaredBy": "Landroid/os/SystemClock;"
+    },
+    {
+      "owner": "Landroid/view/Surface;",
+      "member": "isValid()Z",
+      "declaredBy": "Landroid/view/Surface;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceHolder;",
+      "member": "getSurface()Landroid/view/Surface;",
+      "declaredBy": "Landroid/view/SurfaceHolder;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceHolder;",
+      "member": "getSurfaceFrame()Landroid/graphics/Rect;",
+      "declaredBy": "Landroid/view/SurfaceHolder;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getBottom()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getClipBounds(Landroid/graphics/Rect;)Z",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getClipToOutline()Z",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getHeight()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getHolder()Landroid/view/SurfaceHolder;",
+      "declaredBy": "Landroid/view/SurfaceView;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLeft()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLocationInWindow([I)V",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getLocationOnScreen([I)V",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getRight()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getTop()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getViewTreeObserver()Landroid/view/ViewTreeObserver;",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getVisibility()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getWidth()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "getWindowVisibility()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "isAttachedToWindow()Z",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "isLayoutRequested()Z",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/SurfaceView;",
+      "member": "removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getAlpha()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getBottom()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getLeft()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getMatrix()Landroid/graphics/Matrix;",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getParent()Landroid/view/ViewParent;",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getRight()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getRotation()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScaleX()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScaleY()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScrollX()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getScrollY()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTop()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTranslationX()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getTranslationY()F",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/View;",
+      "member": "getVisibility()I",
+      "declaredBy": "Landroid/view/View;"
+    },
+    {
+      "owner": "Landroid/view/ViewGroup;",
+      "member": "getChildAt(I)Landroid/view/View;",
+      "declaredBy": "Landroid/view/ViewGroup;"
+    },
+    {
+      "owner": "Landroid/view/ViewGroup;",
+      "member": "getChildCount()I",
+      "declaredBy": "Landroid/view/ViewGroup;"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V",
+      "declaredBy": "Landroid/view/ViewTreeObserver;"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "isAlive()Z",
+      "declaredBy": "Landroid/view/ViewTreeObserver;"
+    },
+    {
+      "owner": "Landroid/view/ViewTreeObserver;",
+      "member": "removeOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V",
+      "declaredBy": "Landroid/view/ViewTreeObserver;"
+    }
+  ],
+  "hostOnlyCarPropertyValue": [
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getAreaId()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getPropertyId()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getStatus()I"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getTimestamp()J"
+    },
+    {
+      "owner": "Landroid/car/hardware/CarPropertyValue;",
+      "member": "getValue()Ljava/lang/Object;"
+    }
+  ],
+  "unresolved": [],
+  "stderrBoundary": "javap emits missing android.car.hardware.CarPropertyValue although exit is 0; this host class is verified separately by actual HOST-ABI.json; no SDK declaration fabricated",
+  "r2Binding": {
+    "actualGeneratedCallSetEqual": true,
+    "sdkDeclarationStdoutByteEqual": true,
+    "knownMissingHostStderrByteEqual": true,
+    "newAndroidCalls": 0,
+    "generatedAndroidCalls": 58,
+    "source": "evidence/encoded-method-index.json",
+    "runtimeAccessVerified": false
+  }
+}

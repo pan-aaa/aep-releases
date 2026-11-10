@@ -1,0 +1,52 @@
+{
+  "java": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+    "bytes": 50208,
+    "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+  },
+  "javac": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+    "bytes": 24136,
+    "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+  },
+  "javap": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+    "bytes": 24136,
+    "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a"
+  },
+  "modules": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\modules",
+    "bytes": 128684228,
+    "sha256": "d098b732649b2e85573855770d1d0071a3e5e2b1c9b5c07394c994d6571935ec"
+  },
+  "release": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\release",
+    "bytes": 1313,
+    "sha256": "a1affe8c2e9bd28aea7b2b44152ad1ddd934567842c5ae7f0d5aa5613b5ab0ab"
+  },
+  "ct.sym": {
+    "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\ct.sym",
+    "bytes": 8301490,
+    "sha256": "11e76f825fba2f6df0b1e0f854d8ff5c386ec0bb7783e8adb105b6cf00e1bc72"
+  },
+  "android": {
+    "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+    "bytes": 27906008,
+    "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+  },
+  "d8": {
+    "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+    "bytes": 18288458,
+    "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce"
+  },
+  "apktool": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+    "bytes": 25926183,
+    "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+  },
+  "python": {
+    "path": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "bytes": 91648,
+    "sha256": "ec8139feb5012b12a531196f257fddf53668f0109918d5d44ffa195cf352fdd6"
+  }
+}

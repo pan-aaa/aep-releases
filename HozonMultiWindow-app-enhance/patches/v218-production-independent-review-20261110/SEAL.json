@@ -1,0 +1,18 @@
+{
+  "status": "sealed",
+  "revision": "V2.0.18",
+  "manifestSha256": "91afefad96aa87373f1b33089df3b29dc95b41b4f431ba5a9ce6e3dea2911d67",
+  "reviewSha256": "69698770b204d317dac7cca9f415989a53ae958c380d9b219a827e37b6bab674",
+  "payloadFiles": 2639,
+  "payloadBytes": 67700331,
+  "sealedAtUtc": "2026-11-10T12:35:06.068084+00:00",
+  "finalReleaseReview": true,
+  "findings": {
+    "standards": 0,
+    "spec": 0,
+    "tools": 0
+  },
+  "runtimeVerified": false,
+  "srRecoveryProven": false,
+  "integrityOnlyNotSignatureAuthentication": true
+}

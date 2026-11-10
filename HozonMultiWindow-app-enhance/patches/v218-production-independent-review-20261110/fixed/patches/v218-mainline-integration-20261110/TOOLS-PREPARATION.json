@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "generationReport": ".work/feature-generation-bwgs2wk8/report.json",
+  "generationSha256": "5383d34eb582ce4f7322016fd66fce9e9f4c7fbccf67ca7ee72e6f49f05560a4",
+  "exactSources": 35,
+  "exactGeneratedClasses": 136,
+  "hostVerificationScope": 282,
+  "tools": {
+    "verify_combined.py": {
+      "source": "patches/v217-mainline-integration-20261110/verify_combined.py",
+      "sourceSha256": "805fd5c41c8e8999bf00d2c4fcfe149be295bbea2b26c9f2671aebc01d99be14",
+      "sha256": "d9bd094b650ceb27144b32f40a2bf0a913c766bd98f378b1fd293bcb14cbcc86"
+    },
+    "finalize_production.py": {
+      "source": "patches/v217-mainline-integration-20261110/finalize_production.py",
+      "sourceSha256": "ea1b2f0ea542510724de20e803cbb4930aaed4b45a046f88da65050091269679",
+      "sha256": "e3b6b522e10a0b03ae8094a32c8c8eaa019b614e91867c00452d94df742a7569"
+    },
+    "freeze_inputs.py": {
+      "source": "patches/v217-mainline-integration-20261110/freeze_inputs.py",
+      "sourceSha256": "5d7b8f36c0599b360f89b243492e1a336ec664363d1217e6a6d74c29584a565d",
+      "sha256": "47b04570f70a12770e02fb0adbf72b4b541b083a9686da0e294d603d937f277f"
+    }
+  },
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

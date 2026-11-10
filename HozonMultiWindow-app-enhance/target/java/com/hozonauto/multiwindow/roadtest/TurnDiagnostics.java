@@ -358,6 +358,7 @@ public final class TurnDiagnostics {
     private static final class SrSlot {
         final java.lang.ref.WeakReference<Object> object;
         final int id;
+        int positionOperations; // sr_position field
         int epoch, stateBits = -1;
         final boolean[] seen = new boolean[33];
         final long[] time = new long[33];
@@ -372,6 +373,7 @@ public final class TurnDiagnostics {
         final AtomicLong observed = new AtomicLong(), suppressed = new AtomicLong(),
                 lockDropped = new AtomicLong(), rateDropped = new AtomicLong(), queueDropped = new AtomicLong(),
                 slotDropped = new AtomicLong(), capDropped = new AtomicLong(), failures = new AtomicLong();
+        int positionOperations; // sr_position field
         int ownerSequence;
         long attempts, credit = 16000L, refilledAt = SystemClock.elapsedRealtime();
         final String[] stages = {"unused", "helper_init_enter", "helper_init_return", "loading_applied",
@@ -416,5 +418,97 @@ public final class TurnDiagnostics {
         }
     }
     // sr_display_end
+
+    // sr_position_begin: passive payloads share existing SR slots, budget and writer.
+    public static long srPositionBegin(Object object) {
+        try {
+            if (object == null) return 0;
+            State current = state(); SrStore store = current.sr;
+            if (!store.lock.tryLock()) { store.lockDropped.incrementAndGet(); return 0; }
+            try {
+                if (store.positionOperations >= 16) { store.capDropped.incrementAndGet(); return 0; }
+                SrSlot slot = null; int vacant = -1;
+                for (int i = 0; i < store.slots.length; i++) {
+                    SrSlot item = store.slots[i];
+                    Object referent = item == null ? null : item.object.get();
+                    if (referent == object) { slot = item; break; }
+                    if (referent == null && vacant < 0) vacant = i;
+                }
+                if (slot == null) {
+                    if (vacant < 0 || store.ownerSequence == 65535) { store.slotDropped.incrementAndGet(); return 0; }
+                    slot = new SrSlot(object, ++store.ownerSequence); store.slots[vacant] = slot;
+                }
+                if (slot.positionOperations >= 2) { store.capDropped.incrementAndGet(); return 0; }
+                slot.positionOperations++;
+                int operation = ++store.positionOperations;
+                return ((long) operation << 48) | ((long) slot.id << 32) | ((long) slot.epoch & 0xffffffffL);
+            } finally { store.lock.unlock(); }
+        } catch (Throwable ignored) { srFailed(); return 0; }
+    }
+
+    public static boolean srPositionCommit(long token, long[] data, int rows, int pendingDropped) {
+        try {
+            if (token == 0 || data == null || data.length != 1024 || rows < 1 || rows > 8) return false;
+            State current = state; if (current == null) return false;
+            SrStore store = current.sr; store.observed.incrementAndGet();
+            if (!store.lock.tryLock()) { store.lockDropped.incrementAndGet(); return false; }
+            try {
+                if (store.attempts >= 4096) { store.capDropped.incrementAndGet(); return false; }
+                long mono = SystemClock.elapsedRealtimeNanos(), ms = mono / 1000000L;
+                long refill = Math.max(0L, ms - store.refilledAt);
+                store.credit = Math.min(16000L, store.credit + Math.min(refill, 4000L) * 4L);
+                store.refilledAt = ms;
+                if (store.credit < 1000L) { store.rateDropped.incrementAndGet(); return false; }
+                store.credit -= 1000L;
+                long seq = ++store.attempts;
+                SrPositionEntry entry = new SrPositionEntry(current, seq, token, mono,
+                        System.currentTimeMillis(), Thread.currentThread().getId(), data, rows, pendingDropped);
+                try { current.writer.execute(entry); return true; }
+                catch (Throwable ignored) { store.queueDropped.incrementAndGet(); return false; }
+            } finally { store.lock.unlock(); }
+        } catch (Throwable ignored) { srFailed(); return false; }
+    }
+
+    private static final class SrPositionEntry implements Runnable {
+        final State owner;
+        final long seq, token, mono, wall, thread;
+        final long[] data;
+        final int rows, pendingDropped;
+        SrPositionEntry(State owner, long seq, long token, long mono, long wall, long thread,
+                        long[] data, int rows, int pendingDropped) {
+            this.owner = owner; this.seq = seq; this.token = token; this.mono = mono;
+            this.wall = wall; this.thread = thread; this.data = data;
+            this.rows = rows; this.pendingDropped = pendingDropped;
+        }
+        public void run() {
+            try {
+                SrStore s = owner.sr;
+                long[] io = RoadTestLog.ssDiagnosticCounters();
+                StringBuilder out = new StringBuilder(24576);
+                out.append("v=1 process=").append(owner.process).append(" seq=").append(seq)
+                   .append(" op=").append(token >>> 48).append(" owner=").append((token >>> 32) & 65535)
+                   .append(" owner_epoch=").append((int) token).append(" mono_ns=").append(mono)
+                   .append(" wall_ms=").append(wall).append(" thread=").append(thread)
+                   .append(" rows=").append(rows).append(" stride=128 data=");
+                for (int i = 0, n = rows * 128; i < n; i++) {
+                    if (i != 0) out.append(','); out.append(data[i]);
+                }
+                out.append(" pending_dropped=").append(pendingDropped)
+                   .append(" write_mono_ns=").append(SystemClock.elapsedRealtimeNanos())
+                   .append(" observed=").append(s.observed.get()).append(" lock_dropped=").append(s.lockDropped.get())
+                   .append(" rate_dropped=").append(s.rateDropped.get()).append(" queue_dropped=").append(s.queueDropped.get())
+                   .append(" slot_dropped=").append(s.slotDropped.get()).append(" cap_dropped=").append(s.capDropped.get())
+                   .append(" capture_failures=").append(s.failures.get())
+                   .append(" io_failures_before=").append(io[0]).append(" lock_contentions_before=").append(io[1])
+                   .append(" rotations_before=").append(io[2])
+                   .append(" counters_at=write budget=shared_sr snapshot=sequential rt_events=unknown")
+                   .append(" native_show_hide=unknown native_camera=unknown rendered=unknown");
+                if (out.length() <= 32768) RoadTestLog.ssLog("sr_position", out.toString());
+                else s.failures.incrementAndGet();
+            } catch (Throwable ignored) { owner.sr.failures.incrementAndGet(); }
+            finally { com.hozonauto.sr.util.SrSurfacePositionDiagnostics.release(data); }
+        }
+    }
+    // sr_position_end
 
 }

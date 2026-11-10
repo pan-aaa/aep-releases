@@ -1,0 +1,75 @@
+{
+  "candidate": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+  "candidateManifestSha256": "89874752c40ea956f61d54ca9a0261220d6fbe37b777d382efcf7b9655dece42",
+  "payloadFiles": 240,
+  "payloadBytes": 3034515,
+  "originalCandidate": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110",
+  "originalManifestSha256": "34161ba0a45cb61d910d9f30739fdfd2257531bf6f20d4443d9b634ada47c922",
+  "originalFilesVerified": 449,
+  "previousReview": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110",
+  "previousReviewManifestSha256": "25a0cabfa489d5968bcd2012e946ed82aa1f2b7f2e458fab77f73f983009548e",
+  "previousReviewPayloadFilesVerified": 550,
+  "findingSha256": "f9d349bc749ec47769b69099efbd7eda8572fc856f055a813d782f3c2cb9f1b0",
+  "consumedPreviousReview": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\REVIEW.json",
+      "path": "prior-review/REVIEW.json",
+      "bytes": 16407,
+      "sha256": "e30b385514fb68a4ba936e760b7fa18fe199971209fe750b123d1929acb88ae5"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\SHA256.json",
+      "path": "prior-review/SHA256.json",
+      "bytes": 104659,
+      "sha256": "25a0cabfa489d5968bcd2012e946ed82aa1f2b7f2e458fab77f73f983009548e"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\SEAL-RECEIPT.json",
+      "path": "prior-review/SEAL-RECEIPT.json",
+      "bytes": 417,
+      "sha256": "d114383b1bf24f3e21f995c2dad69a3f448fc54b79d1a6954d84a5af25086acc"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\FINDINGS.json",
+      "path": "prior-review/FINDINGS.json",
+      "bytes": 2708,
+      "sha256": "f9d349bc749ec47769b69099efbd7eda8572fc856f055a813d782f3c2cb9f1b0"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\REPORT.md",
+      "path": "prior-review/REPORT.md",
+      "bytes": 6316,
+      "sha256": "7de5917771854631ad6cac73a9770ca7144b049def26e3843f26d8c4485bdd1c"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\COVERAGE.md",
+      "path": "prior-review/COVERAGE.md",
+      "bytes": 2219,
+      "sha256": "0d3643e640a8e0a3d098088298a202e2b6c2ba7839deab726403c2fd3343a142"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\STATIC-REVIEW.json",
+      "path": "prior-review/STATIC-REVIEW.json",
+      "bytes": 73120,
+      "sha256": "ef7d8c4999906b1660bf832866688a985514c641abbdf8b115195d6c66cf9d4c"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\INDEPENDENT-READBACK.json",
+      "path": "prior-review/INDEPENDENT-READBACK.json",
+      "bytes": 4548,
+      "sha256": "fc267a0c1c1cc31c0cf1ca2ab120d3e30b2043d903f9584c0633f15544469256"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\CLI-REVIEW.json",
+      "path": "prior-review/CLI-REVIEW.json",
+      "bytes": 457,
+      "sha256": "88d15b5e5c9c3abf7186361049fd65347fed300e2f5ec700c7afedf272ae9cf0"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110\\REAL-LOG-INPUT.json",
+      "path": "prior-review/REAL-LOG-INPUT.json",
+      "bytes": 439,
+      "sha256": "ae037c040dee0b26d9f074ad5f7790e30ea1b93be58cec954077274209a534c4"
+    }
+  ]
+}

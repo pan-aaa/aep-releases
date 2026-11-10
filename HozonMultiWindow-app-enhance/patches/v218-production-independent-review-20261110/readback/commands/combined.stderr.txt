@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\v218-production-independent-review-20261110\readback\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\patches\v218-production-independent-review-20261110\readback\home -XX:-UsePerfData

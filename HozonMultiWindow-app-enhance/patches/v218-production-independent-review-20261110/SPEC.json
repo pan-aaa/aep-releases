@@ -1,0 +1,192 @@
+{
+  "status": "passed",
+  "findingCount": 0,
+  "findings": [],
+  "revision": "V2.0.18",
+  "fixedSpec": "patches/sr-position-observer-candidate-20261110-r2/INTEGRATION.json",
+  "requirements": [
+    {
+      "id": "bounded-reviewed-overlay",
+      "result": "passed",
+      "evidence": "PRODUCTION-CHECK.json",
+      "detail": "5宿主15方法按候选精确应用，78未选方法及其余原文件字节保留；35源码/136类闭包一致。"
+    },
+    {
+      "id": "signed-page-and-missing-r2",
+      "result": "passed",
+      "source": "target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "detail": "先整行MIN初始化；仅Card阶段填实际页/override/moving；finished仅0/1，其他Card缺失不补-1。"
+    },
+    {
+      "id": "lossless-scalar-output",
+      "result": "passed",
+      "source": "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "detail": "有符号long原样序列化；writer finally释放原共享槽，无全局-1归一化。"
+    },
+    {
+      "id": "strict-offline-seam",
+      "result": "passed",
+      "source": "scripts/offline_sr_position_export.py",
+      "detail": "仅MIN转null；固定schema与有界IO，原sr_display未修改；32KiB payload/36KiB物理行。"
+    },
+    {
+      "id": "passive-finite-window",
+      "result": "passed",
+      "source": "target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "detail": "UI入口守卫、弱引用、64View/深度8、两次preDraw与单次1秒清理；受共享SR预算限制。"
+    },
+    {
+      "id": "ancestor-scope-and-causality",
+      "result": "passed-with-explicit-scope-limit",
+      "source": "patches/sr-position-observer-candidate-20261110-r2/READING.md",
+      "detail": "原规格已声明只存3项及无RT/native/像素保证；新路由报告的远祖先/因果ID缺口未违背该有界规格，亦不能掩盖。"
+    },
+    {
+      "id": "cumulative-feature-preservation",
+      "result": "passed",
+      "evidence": "PRODUCTION-CHECK.json",
+      "detail": "262个dockcard文件相对V217输入原样保留；此为版本增量保留，不是新截图实车验收。"
+    },
+    {
+      "id": "release-boundaries-and-identity",
+      "result": "passed",
+      "evidence": "PRODUCTION-CHECK.json",
+      "detail": "除说明文字外aep身份沿用；reviewed=false，无完整构建、设备验收或SR修复声明。"
+    }
+  ],
+  "positionAnchors": [
+    {
+      "phrase": "private static final long MISSING = Long.MIN_VALUE;",
+      "line": 22
+    },
+    {
+      "phrase": "Arrays.fill(d.values, at, at + 128, MISSING);",
+      "line": 126
+    },
+    {
+      "phrase": "if (stage >= 1 && stage <= 3)",
+      "line": 130
+    },
+    {
+      "phrase": "a[at + 3] = page; a[at + 4] = override; a[at + 5] = moving;",
+      "line": 131
+    },
+    {
+      "phrase": "if (finished == 0 || finished == 1) a[at + 6] = finished;",
+      "line": 133
+    },
+    {
+      "phrase": "if (!trigger && (d == null || d.active == null)) return;",
+      "line": 89
+    },
+    {
+      "phrase": "depth > 8 || d.walk >= 64",
+      "line": 72
+    },
+    {
+      "phrase": "d.handler.postDelayed(w, 1000L)",
+      "line": 119
+    },
+    {
+      "phrase": "if (kept < 3)",
+      "line": 167
+    },
+    {
+      "phrase": "total < 12",
+      "line": 166
+    },
+    {
+      "phrase": "total > kept || cursor != null",
+      "line": 172
+    },
+    {
+      "phrase": "new WeakReference",
+      "line": 114
+    },
+    {
+      "phrase": "draws >= 2",
+      "line": 283
+    },
+    {
+      "phrase": "observer.removeOnPreDrawListener",
+      "line": 116
+    },
+    {
+      "phrase": "surface.removeOnAttachStateChangeListener",
+      "line": 118
+    }
+  ],
+  "writerAnchors": [
+    {
+      "phrase": "store.positionOperations >= 16",
+      "line": 429
+    },
+    {
+      "phrase": "slot.positionOperations >= 2",
+      "line": 441
+    },
+    {
+      "phrase": "store.attempts >= 4096",
+      "line": 331
+    },
+    {
+      "phrase": "store.credit < 1000L",
+      "line": 335
+    },
+    {
+      "phrase": "out.append(','); out.append(data[i]);",
+      "line": 494
+    },
+    {
+      "phrase": "out.length() <= 32768",
+      "line": 506
+    },
+    {
+      "phrase": "finally { com.hozonauto.sr.util.SrSurfacePositionDiagnostics.release(data); }",
+      "line": 509
+    }
+  ],
+  "parserAnchors": [
+    {
+      "phrase": "MISSING = -(1 << 63)",
+      "line": 14
+    },
+    {
+      "phrase": "scalars=[None if x == MISSING else x for x in row]",
+      "line": 97
+    },
+    {
+      "phrase": "'line_bytes': 36 * 1024",
+      "line": 147
+    },
+    {
+      "phrase": "'observations': 512",
+      "line": 147
+    },
+    {
+      "phrase": "runtimeVerified=False, realPositiveSampleVerified=False",
+      "line": 143
+    }
+  ],
+  "routingAssessment": {
+    "manifestSha256": "4cb1963bfca6706ff71188aaf7432d409cea5f853a905b280ddeff6a6b68bf86",
+    "reportSha256": "df6a1cc8a9dde9cdbce3939a82af404a6398a299ffc8fcc3ebca4b9db11204e0",
+    "originalSpecAlreadyLimitsToThree": true,
+    "knownDistantParentCovered": false,
+    "upstreamCausalIdPresent": false,
+    "rootCauseEstablished": false
+  },
+  "limitations": [
+    "仅保存Surface自身与向上两个父层，共3项；最多12级计数和scope边界不能替代更远父层的完整几何。",
+    "现场已知父卡14baa1b不在上述3项内；本补丁不能还原该父卡完整变换链。",
+    "没有跨异步回调的上游事件或调用者ID，不能凭相邻时间建立车辆输入、页路由、Surface变化的因果。",
+    "所有View和缓存读取为顺序快照；私有字段访问与缓存新鲜度未经实车验证。",
+    "offset/holder/RT/native层身份、最终事务、RenderNode animationMatrix、合成像素和内部场景仍缺证。",
+    "真实sr_position正样本为0，未证明导出器现场接收通过，也未证明SR恢复。",
+    "静态DEX解码和ABI检查不等同于完整ART访问、数据流或运行时正确性证明。",
+    "本次仅确认既有音乐修复字节保留；新音源截图尚未定位根因，不作为已修复或运行验收通过。"
+  ],
+  "realSrPositionPositiveSamples": 0,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

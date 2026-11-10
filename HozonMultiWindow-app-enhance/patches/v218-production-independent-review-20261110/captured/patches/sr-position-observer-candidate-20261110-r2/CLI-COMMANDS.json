@@ -1,0 +1,189 @@
+[
+  {
+    "label": "position-no-args",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:19.474150+00:00",
+    "end": "2026-11-10T10:09:19.684178+00:00",
+    "exit": 3,
+    "expectedExit": 3,
+    "stdout": "cli/logs/position-no-args.stdout.txt",
+    "stderr": "cli/logs/position-no-args.stderr.txt"
+  },
+  {
+    "label": "position-relative-path",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "relative.log",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\relative.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:19.684865+00:00",
+    "end": "2026-11-10T10:09:19.876521+00:00",
+    "exit": 3,
+    "expectedExit": 3,
+    "stdout": "cli/logs/position-relative-path.stdout.txt",
+    "stderr": "cli/logs/position-relative-path.stderr.txt"
+  },
+  {
+    "label": "position-real-old-log",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\position.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:19.877273+00:00",
+    "end": "2026-11-10T10:09:20.058882+00:00",
+    "exit": 0,
+    "expectedExit": 0,
+    "stdout": "cli/logs/position-real-old-log.stdout.txt",
+    "stderr": "cli/logs/position-real-old-log.stderr.txt"
+  },
+  {
+    "label": "legacy-real-old-log",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\inputs\\scripts\\offline_sr_display_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\legacy.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.059557+00:00",
+    "end": "2026-11-10T10:09:20.233845+00:00",
+    "exit": 0,
+    "expectedExit": 0,
+    "stdout": "cli/logs/legacy-real-old-log.stdout.txt",
+    "stderr": "cli/logs/legacy-real-old-log.stderr.txt"
+  },
+  {
+    "label": "position-duplicate-input",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\duplicate.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.234585+00:00",
+    "end": "2026-11-10T10:09:20.381370+00:00",
+    "exit": 3,
+    "expectedExit": 3,
+    "stdout": "cli/logs/position-duplicate-input.stdout.txt",
+    "stderr": "cli/logs/position-duplicate-input.stderr.txt"
+  },
+  {
+    "label": "position-output-exists",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\position.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.393947+00:00",
+    "end": "2026-11-10T10:09:20.520510+00:00",
+    "exit": 3,
+    "expectedExit": 3,
+    "stdout": "cli/logs/position-output-exists.stdout.txt",
+    "stderr": "cli/logs/position-output-exists.stderr.txt"
+  },
+  {
+    "label": "position-alias-input",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\real-old-target-log.stdout"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.521425+00:00",
+    "end": "2026-11-10T10:09:20.680676+00:00",
+    "exit": 3,
+    "expectedExit": 3,
+    "stdout": "cli/logs/position-alias-input.stdout.txt",
+    "stderr": "cli/logs/position-alias-input.stderr.txt"
+  },
+  {
+    "label": "position-missing-input",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\absent-input.log",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\missing.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.681615+00:00",
+    "end": "2026-11-10T10:09:20.855049+00:00",
+    "exit": 2,
+    "expectedExit": 2,
+    "stdout": "cli/logs/position-missing-input.stdout.txt",
+    "stderr": "cli/logs/position-missing-input.stderr.txt"
+  },
+  {
+    "label": "position-directory-input",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts\\offline_sr_position_export.py",
+      "--input",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\candidate\\scripts",
+      "--output",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\cli\\output\\directory.ndjson"
+    ],
+    "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2",
+    "start": "2026-11-10T10:09:20.855786+00:00",
+    "end": "2026-11-10T10:09:21.051651+00:00",
+    "exit": 2,
+    "expectedExit": 2,
+    "stdout": "cli/logs/position-directory-input.stdout.txt",
+    "stderr": "cli/logs/position-directory-input.stderr.txt"
+  }
+]

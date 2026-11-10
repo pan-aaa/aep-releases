@@ -1,0 +1,207 @@
+{
+  "pins": {
+    "production-verification.json": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3",
+    "RECEPTION.json": "c77e70576ea5f3732eb7bd434af6aae660c0f6ed3ec138098d75ddcc3b777297",
+    "TOOLS-PREPARATION.json": "e28e58dce537f3800008d49b308eaaff46eee59a6a2b3cb280e59b173051b7b7"
+  },
+  "files": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\production-verification.json",
+      "copy": "sources/patches/v218-mainline-integration-20261110/production-verification.json",
+      "bytes": 2326818,
+      "sha256": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\RECEPTION.json",
+      "copy": "sources/patches/v218-mainline-integration-20261110/RECEPTION.json",
+      "bytes": 161076,
+      "sha256": "c77e70576ea5f3732eb7bd434af6aae660c0f6ed3ec138098d75ddcc3b777297"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\TOOLS-PREPARATION.json",
+      "copy": "sources/patches/v218-mainline-integration-20261110/TOOLS-PREPARATION.json",
+      "bytes": 1273,
+      "sha256": "e28e58dce537f3800008d49b308eaaff46eee59a6a2b3cb280e59b173051b7b7"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\INPUTS-BEFORE.json",
+      "copy": "sources/patches/v218-mainline-integration-20261110/INPUTS-BEFORE.json",
+      "bytes": 2289786,
+      "sha256": "cf1b0e58fab53461378abea9da8b3ba7c28c30bb75e77ef7f5f6d536403a2347"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\verification.json",
+      "copy": "sources/patches/v218-mainline-integration-20261110/verification.json",
+      "bytes": 176,
+      "sha256": "36d70d6b890d506429c837e0b6726accac17aeca12defd000df016aefc803783"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\DELIVERY-DRAFT.md",
+      "copy": "sources/patches/v218-mainline-integration-20261110/DELIVERY-DRAFT.md",
+      "bytes": 1484,
+      "sha256": "468fff71d245ff5e738c79e3d89b66b6d34e43017dd562c0e6629a273eb85eca"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\apply_reviewed.py",
+      "copy": "sources/patches/v218-mainline-integration-20261110/apply_reviewed.py",
+      "bytes": 8665,
+      "sha256": "b560760e5b6c158e368bbc6f8141e4848ee9d3e8d24a92710475fd3886a702a2"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\prepare_tools.py",
+      "copy": "sources/patches/v218-mainline-integration-20261110/prepare_tools.py",
+      "bytes": 5336,
+      "sha256": "23caad1045d173cc9c1983edcc0be1bb9aaab83694f6cea8300404a72eddc63b"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\verify_combined.py",
+      "copy": "sources/patches/v218-mainline-integration-20261110/verify_combined.py",
+      "bytes": 2789,
+      "sha256": "d9bd094b650ceb27144b32f40a2bf0a913c766bd98f378b1fd293bcb14cbcc86"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\finalize_production.py",
+      "copy": "sources/patches/v218-mainline-integration-20261110/finalize_production.py",
+      "bytes": 7855,
+      "sha256": "e3b6b522e10a0b03ae8094a32c8c8eaa019b614e91867c00452d94df742a7569"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\freeze_inputs.py",
+      "copy": "sources/patches/v218-mainline-integration-20261110/freeze_inputs.py",
+      "bytes": 7568,
+      "sha256": "47b04570f70a12770e02fb0adbf72b4b541b083a9686da0e294d603d937f277f"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\FREEZE.json",
+      "copy": "sources/patches/v217-mainline-integration-20261110/FREEZE.json",
+      "bytes": 2346147,
+      "sha256": "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\RECEPTION.json",
+      "copy": "sources/patches/v217-mainline-integration-20261110/RECEPTION.json",
+      "bytes": 150914,
+      "sha256": "6e6ca7050475016074957c4a4bd4090b44bfb166009518fc0bf3504821b0ee2e"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\verify_combined.py",
+      "copy": "sources/patches/v217-mainline-integration-20261110/verify_combined.py",
+      "bytes": 2789,
+      "sha256": "805fd5c41c8e8999bf00d2c4fcfe149be295bbea2b26c9f2671aebc01d99be14"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\finalize_production.py",
+      "copy": "sources/patches/v217-mainline-integration-20261110/finalize_production.py",
+      "bytes": 7770,
+      "sha256": "ea1b2f0ea542510724de20e803cbb4930aaed4b45a046f88da65050091269679"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\freeze_inputs.py",
+      "copy": "sources/patches/v217-mainline-integration-20261110/freeze_inputs.py",
+      "bytes": 7402,
+      "sha256": "5d7b8f36c0599b360f89b243492e1a336ec664363d1217e6a6d74c29584a565d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\feature-generation.json",
+      "copy": "sources/metadata/feature-generation.json",
+      "bytes": 31143,
+      "sha256": "b5e84965564727fe58fcf0af42a03419f5e69db30ba6f78fb2b426d6bb7d3386"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\release-plan.json",
+      "copy": "sources/metadata/release-plan.json",
+      "bytes": 96725,
+      "sha256": "dc46bb701fdf5d93ec16d619034b1d2d1b4faf63b076a613722700c864240805"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\aep.json",
+      "copy": "sources/metadata/aep.json",
+      "bytes": 9710,
+      "sha256": "fc7f86562d5a3953c1132d2fb0dc88f412bd9705abceb4ab951bceeaa85912cc"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\SHA256.json",
+      "copy": "sources/patches/sr-position-observer-candidate-20261110-r2/SHA256.json",
+      "bytes": 43461,
+      "sha256": "89874752c40ea956f61d54ca9a0261220d6fbe37b777d382efcf7b9655dece42"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\INTEGRATION.json",
+      "copy": "sources/patches/sr-position-observer-candidate-20261110-r2/INTEGRATION.json",
+      "bytes": 7748,
+      "sha256": "e3f7681985e579175ec5e32c29c630b519a1d8d1fd2e283c42c599bd8ce83509"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\EDITS.json",
+      "copy": "sources/patches/sr-position-observer-candidate-20261110-r2/EDITS.json",
+      "bytes": 3254,
+      "sha256": "bc16c565681058333c1fb7b546a6665041917c50998cbe52ad22eae12a3427f6"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\SCHEMA.json",
+      "copy": "sources/patches/sr-position-observer-candidate-20261110-r2/SCHEMA.json",
+      "bytes": 7780,
+      "sha256": "0715efd67f0e3e4b20620b31c5038e4709860d5972658826dea249f77431ad54"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-candidate-20261110-r2\\READING.md",
+      "copy": "sources/patches/sr-position-observer-candidate-20261110-r2/READING.md",
+      "bytes": 4536,
+      "sha256": "9a5e90074f59c9191a197a6e3b50f7ec4ad6b1a85415362faf22366e61d97386"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110-r2\\SHA256.json",
+      "copy": "sources/patches/sr-position-observer-independent-review-20261110-r2/SHA256.json",
+      "bytes": 58875,
+      "sha256": "7ccd613a9990f7f79b17fe4a71fa45503ac9e4c2f9f3d89b0660751f04bdaf69"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110-r2\\REVIEW.json",
+      "copy": "sources/patches/sr-position-observer-independent-review-20261110-r2/REVIEW.json",
+      "bytes": 7750,
+      "sha256": "7af2046a82e5278ffd5b9c45a2c35f0936af0a45570e50f691691c858d65bb1d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110-r2\\CLOSURE.json",
+      "copy": "sources/patches/sr-position-observer-independent-review-20261110-r2/CLOSURE.json",
+      "bytes": 23046,
+      "sha256": "af5d7d1091fe0e86a18d85193fc73ab7da0c79de1e8baeb7007500ca03329e6d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-observer-independent-review-20261110-r2\\REPORT.md",
+      "copy": "sources/patches/sr-position-observer-independent-review-20261110-r2/REPORT.md",
+      "bytes": 5375,
+      "sha256": "23ff43fc000e18d5c0780a67afa9dd98a5cfd5234a6ff658f8d4ea72408f0220"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+      "copy": "sources/standards/0-spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\code-review\\SKILL.md",
+      "copy": "sources/standards/1-SKILL.md",
+      "bytes": 6792,
+      "sha256": "3bff1d7db8a55036abd63f98d4a99c952e288ecc05f579f08b10532cedcef881"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\app-enhance\\SKILL.md",
+      "copy": "sources/standards/2-SKILL.md",
+      "bytes": 6686,
+      "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\sop.md",
+      "copy": "sources/standards/3-sop.md",
+      "bytes": 6176,
+      "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\smali.md",
+      "copy": "sources/standards/4-smali.md",
+      "bytes": 7112,
+      "sha256": "0159e12a17cc8e3eb07f2357310e309b1a8b9052cb269d7033661a5185263f23"
+    }
+  ]
+}

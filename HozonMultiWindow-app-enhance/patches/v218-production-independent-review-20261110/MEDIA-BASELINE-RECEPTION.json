@@ -1,0 +1,14 @@
+{
+  "status": "received-and-local-receipt-verified",
+  "sourceThread": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "verifiedExistingCommandOutputs": true,
+  "deviceCommandsRunHere": false,
+  "deviceWrites": false,
+  "mountedApkSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "baselineVersionAsMappedByMainline": "V2.0.15",
+  "baselineVersionMappingIndependentlyRepeated": false,
+  "observedAtUtc": "2026-11-10T12:27:43.491919+00:00",
+  "observedAtLocal": "2026-11-10 20:27:43 Asia/Shanghai",
+  "interpretation": "车1仍V215，未运行V217跟随修复；不能称V217/V218现场回归，也不能由版本核对推导V215根因。",
+  "screenshotFailureCauseEstablished": false
+}

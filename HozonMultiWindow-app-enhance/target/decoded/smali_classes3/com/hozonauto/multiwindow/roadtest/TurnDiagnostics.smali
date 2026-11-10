@@ -10,7 +10,8 @@
         Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;,
         Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;,
         Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;,
-        Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;
+        Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;,
+        Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;
     }
 .end annotation
 
@@ -2171,6 +2172,597 @@
     :cond_1b
     :goto_1b
     return-void
+.end method
+
+.method public static srPositionBegin(Ljava/lang/Object;)J
+    .registers 10
+
+    .line 425
+    const-wide/16 v0, 0x0
+
+    if-nez p0, :cond_5
+
+    return-wide v0
+
+    .line 426
+    :cond_5
+    :try_start_5
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->state()Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;
+
+    move-result-object v2
+
+    iget-object v2, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->sr:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
+
+    .line 427
+    iget-object v3, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v3}, Ljava/util/concurrent/locks/ReentrantLock;->tryLock()Z
+
+    move-result v3
+
+    if-nez v3, :cond_19
+
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lockDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_18
+    .catchall {:try_start_5 .. :try_end_18} :catchall_b2
+
+    return-wide v0
+
+    .line 429
+    :cond_19
+    :try_start_19
+    iget v3, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->positionOperations:I
+
+    const/16 v4, 0x10
+
+    if-lt v3, v4, :cond_2a
+
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->capDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_24
+    .catchall {:try_start_19 .. :try_end_24} :catchall_ab
+
+    .line 445
+    :try_start_24
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_29
+    .catchall {:try_start_24 .. :try_end_29} :catchall_b2
+
+    .line 429
+    return-wide v0
+
+    .line 430
+    :cond_2a
+    nop
+
+    .line 431
+    const/4 v3, -0x1
+
+    const/4 v4, 0x0
+
+    :goto_2d
+    :try_start_2d
+    iget-object v5, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slots:[Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
+
+    array-length v5, v5
+
+    const/4 v6, 0x0
+
+    if-ge v4, v5, :cond_4d
+
+    .line 432
+    iget-object v5, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slots:[Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
+
+    aget-object v5, v5, v4
+
+    .line 433
+    if-nez v5, :cond_3a
+
+    :goto_39
+    goto :goto_41
+
+    :cond_3a
+    iget-object v6, v5, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->object:Ljava/lang/ref/WeakReference;
+
+    invoke-virtual {v6}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object v6
+
+    goto :goto_39
+
+    .line 434
+    :goto_41
+    if-ne v6, p0, :cond_45
+
+    move-object v6, v5
+
+    goto :goto_4d
+
+    .line 435
+    :cond_45
+    if-nez v6, :cond_4a
+
+    if-gez v3, :cond_4a
+
+    move v3, v4
+
+    .line 431
+    :cond_4a
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_2d
+
+    .line 437
+    :cond_4d
+    :goto_4d
+    if-nez v6, :cond_74
+
+    .line 438
+    if-ltz v3, :cond_69
+
+    iget v4, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->ownerSequence:I
+
+    const v5, 0xffff
+
+    if-ne v4, v5, :cond_59
+
+    goto :goto_69
+
+    .line 439
+    :cond_59
+    new-instance v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
+
+    iget v4, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->ownerSequence:I
+
+    add-int/lit8 v4, v4, 0x1
+
+    iput v4, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->ownerSequence:I
+
+    invoke-direct {v6, p0, v4}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;-><init>(Ljava/lang/Object;I)V
+
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slots:[Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;
+
+    aput-object v6, p0, v3
+
+    goto :goto_74
+
+    .line 438
+    :cond_69
+    :goto_69
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slotDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_6e
+    .catchall {:try_start_2d .. :try_end_6e} :catchall_ab
+
+    .line 445
+    :try_start_6e
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_73
+    .catchall {:try_start_6e .. :try_end_73} :catchall_b2
+
+    .line 438
+    return-wide v0
+
+    .line 441
+    :cond_74
+    :goto_74
+    :try_start_74
+    iget p0, v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->positionOperations:I
+
+    const/4 v3, 0x2
+
+    if-lt p0, v3, :cond_84
+
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->capDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_7e
+    .catchall {:try_start_74 .. :try_end_7e} :catchall_ab
+
+    .line 445
+    :try_start_7e
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_83
+    .catchall {:try_start_7e .. :try_end_83} :catchall_b2
+
+    .line 441
+    return-wide v0
+
+    .line 442
+    :cond_84
+    :try_start_84
+    iget p0, v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->positionOperations:I
+
+    add-int/lit8 p0, p0, 0x1
+
+    iput p0, v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->positionOperations:I
+
+    .line 443
+    iget p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->positionOperations:I
+
+    add-int/lit8 p0, p0, 0x1
+
+    iput p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->positionOperations:I
+
+    .line 444
+    int-to-long v3, p0
+
+    const/16 p0, 0x30
+
+    shl-long/2addr v3, p0
+
+    iget p0, v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->id:I
+
+    int-to-long v7, p0
+
+    const/16 p0, 0x20
+
+    shl-long/2addr v7, p0
+
+    or-long/2addr v3, v7
+
+    iget p0, v6, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;->epoch:I
+    :try_end_9d
+    .catchall {:try_start_84 .. :try_end_9d} :catchall_ab
+
+    int-to-long v5, p0
+
+    const-wide v7, 0xffffffffL
+
+    and-long/2addr v5, v7
+
+    or-long/2addr v3, v5
+
+    .line 445
+    :try_start_a5
+    iget-object p0, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    .line 444
+    return-wide v3
+
+    .line 445
+    :catchall_ab
+    move-exception p0
+
+    iget-object v2, v2, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    throw p0
+    :try_end_b2
+    .catchall {:try_start_a5 .. :try_end_b2} :catchall_b2
+
+    .line 446
+    :catchall_b2
+    move-exception p0
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srFailed()V
+
+    return-wide v0
+.end method
+
+.method public static srPositionCommit(J[JII)Z
+    .registers 23
+
+    .line 451
+    move-object/from16 v12, p2
+
+    move/from16 v13, p3
+
+    const-wide/16 v0, 0x0
+
+    cmp-long v2, p0, v0
+
+    const/4 v15, 0x0
+
+    if-eqz v2, :cond_d9
+
+    if-eqz v12, :cond_d9
+
+    :try_start_d
+    array-length v2, v12
+
+    const/16 v3, 0x400
+
+    if-ne v2, v3, :cond_d9
+
+    const/4 v2, 0x1
+
+    if-lt v13, v2, :cond_d9
+
+    const/16 v3, 0x8
+
+    if-le v13, v3, :cond_1d
+
+    move/from16 v16, v15
+
+    goto/16 :goto_db
+
+    .line 452
+    :cond_1d
+    sget-object v3, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->state:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;
+
+    if-nez v3, :cond_22
+
+    return v15
+
+    .line 453
+    :cond_22
+    iget-object v4, v3, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->sr:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
+
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observed:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    .line 454
+    iget-object v5, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/locks/ReentrantLock;->tryLock()Z
+
+    move-result v5
+
+    if-nez v5, :cond_37
+
+    iget-object v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lockDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_36
+    .catchall {:try_start_d .. :try_end_36} :catchall_d2
+
+    return v15
+
+    .line 456
+    :cond_37
+    :try_start_37
+    iget-wide v5, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->attempts:J
+
+    const-wide/16 v7, 0x1000
+
+    cmp-long v5, v5, v7
+
+    if-ltz v5, :cond_4a
+
+    iget-object v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->capDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_44
+    .catchall {:try_start_37 .. :try_end_44} :catchall_c6
+
+    .line 468
+    :try_start_44
+    iget-object v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_49
+    .catchall {:try_start_44 .. :try_end_49} :catchall_d2
+
+    .line 456
+    return v15
+
+    .line 457
+    :cond_4a
+    :try_start_4a
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtimeNanos()J
+
+    move-result-wide v6
+
+    const-wide/32 v8, 0xf4240
+
+    div-long v8, v6, v8
+
+    .line 458
+    iget-wide v10, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->refilledAt:J
+
+    sub-long v10, v8, v10
+
+    invoke-static {v0, v1, v10, v11}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide v0
+
+    .line 459
+    iget-wide v10, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
+
+    move-object v14, v3
+
+    const-wide/16 v2, 0xfa0
+
+    invoke-static {v0, v1, v2, v3}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v0
+
+    const-wide/16 v2, 0x4
+
+    mul-long/2addr v0, v2
+
+    add-long/2addr v10, v0
+
+    const-wide/16 v0, 0x3e80
+
+    invoke-static {v0, v1, v10, v11}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide v0
+
+    iput-wide v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
+
+    .line 460
+    iput-wide v8, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->refilledAt:J
+
+    .line 461
+    iget-wide v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
+
+    const-wide/16 v2, 0x3e8
+
+    cmp-long v0, v0, v2
+
+    if-gez v0, :cond_85
+
+    iget-object v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->rateDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_7f
+    .catchall {:try_start_4a .. :try_end_7f} :catchall_c6
+
+    .line 468
+    :try_start_7f
+    iget-object v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_84
+    .catchall {:try_start_7f .. :try_end_84} :catchall_d2
+
+    .line 461
+    return v15
+
+    .line 462
+    :cond_85
+    :try_start_85
+    iget-wide v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
+
+    sub-long/2addr v0, v2
+
+    iput-wide v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
+
+    .line 463
+    iget-wide v0, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->attempts:J
+
+    const-wide/16 v2, 0x1
+
+    add-long/2addr v2, v0
+
+    iput-wide v2, v4, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->attempts:J
+
+    .line 464
+    new-instance v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;
+
+    .line 465
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v8
+
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Thread;->getId()J
+
+    move-result-wide v10
+    :try_end_9f
+    .catchall {:try_start_85 .. :try_end_9f} :catchall_c6
+
+    move-object v1, v14
+
+    move/from16 v16, v15
+
+    const/16 v17, 0x1
+
+    move/from16 v14, p4
+
+    move-object v15, v4
+
+    move-wide/from16 v4, p0
+
+    :try_start_a9
+    invoke-direct/range {v0 .. v14}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;-><init>(Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;JJJJJ[JII)V
+    :try_end_ac
+    .catchall {:try_start_a9 .. :try_end_ac} :catchall_c4
+
+    move-object v14, v1
+
+    .line 466
+    :try_start_ad
+    iget-object v1, v14, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->writer:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    invoke-virtual {v1, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+    :try_end_b2
+    .catchall {:try_start_ad .. :try_end_b2} :catchall_b8
+
+    .line 468
+    :try_start_b2
+    iget-object v0, v15, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+    :try_end_b7
+    .catchall {:try_start_b2 .. :try_end_b7} :catchall_d0
+
+    .line 466
+    return v17
+
+    .line 467
+    :catchall_b8
+    move-exception v0
+
+    :try_start_b9
+    iget-object v0, v15, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->queueDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_be
+    .catchall {:try_start_b9 .. :try_end_be} :catchall_c4
+
+    .line 468
+    :try_start_be
+    iget-object v0, v15, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    .line 467
+    return v16
+
+    .line 468
+    :catchall_c4
+    move-exception v0
+
+    goto :goto_ca
+
+    :catchall_c6
+    move-exception v0
+
+    move/from16 v16, v15
+
+    move-object v15, v4
+
+    :goto_ca
+    iget-object v1, v15, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
+
+    invoke-virtual {v1}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
+
+    throw v0
+    :try_end_d0
+    .catchall {:try_start_be .. :try_end_d0} :catchall_d0
+
+    .line 469
+    :catchall_d0
+    move-exception v0
+
+    goto :goto_d5
+
+    :catchall_d2
+    move-exception v0
+
+    move/from16 v16, v15
+
+    :goto_d5
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srFailed()V
+
+    return v16
+
+    .line 451
+    :cond_d9
+    move/from16 v16, v15
+
+    :goto_db
+    return v16
 .end method
 
 .method public static srRequest(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)J

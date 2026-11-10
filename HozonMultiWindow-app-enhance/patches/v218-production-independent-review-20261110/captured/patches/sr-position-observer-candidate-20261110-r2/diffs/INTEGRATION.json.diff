@@ -1,0 +1,112 @@
+--- sealed-r1/INTEGRATION.json.diff
++++ r2/INTEGRATION.json.diff
+@@ -63,82 +63,82 @@
+   ],
+   "generatedClasses": [
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+       "bytes": 402,
+       "sha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+       "bytes": 16173,
+       "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+       "bytes": 16964,
+       "sha256": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+       "bytes": 16396,
+       "sha256": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+       "bytes": 2761,
+       "sha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+       "bytes": 6633,
+       "sha256": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+       "bytes": 1416,
+       "sha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+       "bytes": 9780,
+       "sha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
++      "candidate": "build-r1/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+       "bytes": 70164,
+       "sha256": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
++      "candidate": "build-r1/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+       "bytes": 415,
+       "sha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
++      "candidate": "build-r1/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+       "bytes": 3410,
+-      "sha256": "8fb1fa08d2d16b453b19a0aff932547e3292cffd1389d7ba5b54a06322e73457"
++      "sha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
++      "candidate": "build-r1/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+       "bytes": 8070,
+-      "sha256": "a362071218ba657f6e5316f605d01da534adaee700713109ffb10875a4ec8d4f"
++      "sha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba"
+     },
+     {
+-      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
++      "candidate": "build-r1/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+       "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+-      "bytes": 50908,
+-      "sha256": "3ae43574b6876cc52c4bebd2d24a95d50b035ea4d4acd7d70e90975aea5c91b6"
++      "bytes": 51456,
++      "sha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56"
+     }
+   ],
+   "offlineCompanion": [
+@@ -153,5 +153,8 @@
+   "deviceRun": false,
+   "runtimeVerified": false,
+   "srRecoveryProven": false,
+-  "mergeRule": "recheck then-current source hashes; method-scoped edits and complete Java families only; future mainline owns metadata/generation and full release"
++  "mergeRule": "recheck then-current source hashes; method-scoped edits and complete Java families only; future mainline owns metadata/generation and full release",
++  "repairFinding": "SRPOS-SPEC-001",
++  "producerRevision": "r2-stage-aware-card-operands",
++  "requiresIndependentReview": true
+ }

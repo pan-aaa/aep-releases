@@ -3012,6 +3012,9 @@
 
     invoke-virtual {v0, p0}, Lorg/greenrobot/eventbus/EventBus;->unregister(Ljava/lang/Object;)V
 
+    # sr_position_003_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPositionDetach()V
+    # sr_position_003_end
     return-void
 .end method
 
@@ -3336,6 +3339,9 @@
     :cond_7
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->updateSrLoactionX()V
 
+    # sr_position_002_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPositionLayout()V
+    # sr_position_002_end
     return-void
 .end method
 
@@ -3702,6 +3708,9 @@
 
     .line 185
     iput p1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    # sr_position_001_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPositionRequest()V
+    # sr_position_001_end
     # sr_display_042_begin
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageWrite()V
     # sr_display_042_end
@@ -4121,6 +4130,75 @@
     .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
     return-void
     :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method final sPosition(I)V
+    .locals 7
+    :try_start_position
+    invoke-static {}, Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;->isUiThread()Z
+    move-result v0
+    if-eqz v0, :position_done
+    move-object v0, p0
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->fl_unity_frame:Landroid/widget/FrameLayout;
+    move v2, p1
+    iget v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    iget v4, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->overridePage:I
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isMoving()Z
+    move-result v5
+    iget-object v6, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+    if-eqz v6, :position_no_fling
+    invoke-virtual {v6}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->isFinished()Z
+    move-result v6
+    goto :position_fling_ready
+    :position_no_fling
+    const/4 v6, -0x1
+    :position_fling_ready
+    invoke-static/range {v0 .. v6}, Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;->card(Landroid/view/View;Landroid/view/View;IIIII)V
+    :position_done
+    :try_end_position
+    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
+    return-void
+    :catch_position
+    move-exception v0
+    return-void
+.end method
+
+.method private sPositionRequest()V
+    .locals 1
+    :try_start_position
+    const/4 v0, 1
+    invoke-virtual {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPosition(I)V
+    :try_end_position
+    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
+    return-void
+    :catch_position
+    move-exception v0
+    return-void
+.end method
+
+.method private sPositionLayout()V
+    .locals 1
+    :try_start_position
+    const/4 v0, 3
+    invoke-virtual {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPosition(I)V
+    :try_end_position
+    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
+    return-void
+    :catch_position
+    move-exception v0
+    return-void
+.end method
+
+.method private sPositionDetach()V
+    .locals 1
+    :try_start_position
+    invoke-static {p0}, Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;->detach(Ljava/lang/Object;)V
+    :try_end_position
+    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
+    return-void
+    :catch_position
     move-exception v0
     return-void
 .end method

@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\DIAGNOSTIC-CONTRACT.md",
+      "path": "inputs/mechanism/DIAGNOSTIC-CONTRACT.md",
+      "bytes": 11159,
+      "sha256": "e683d3e3c18019b15ab1b6b2f5ed6e81684787e2c72845fa895bee0010e751b0"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\REPORT.md",
+      "path": "inputs/mechanism/REPORT.md",
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\SEAL-RECEIPT.json",
+      "path": "inputs/mechanism/SEAL-RECEIPT.json",
+      "bytes": 207,
+      "sha256": "6d349e2b90f1da972de0db3e0955a65feb80f9f45b49af826a0f55c684b43719"
+    }
+  ]
+}

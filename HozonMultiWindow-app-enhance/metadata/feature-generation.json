@@ -6,7 +6,8 @@
     "com/hozonauto/multiwindow/collection/",
     "com/hozonauto/multiwindow/ui/",
     "com/hozonauto/netahome/dockcard/media/",
-    "com/hozonauto/multiwindow/roadtest/"
+    "com/hozonauto/multiwindow/roadtest/",
+    "com/hozonauto/sr/util/"
   ],
   "compileOnlyStubs": [
     {
@@ -402,6 +403,121 @@
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;",
       "sha256": "b4a03192bdcbddc6544deffc04ee37d5ba191fd4f00a45200c497a2ddd109128"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/-$$Lambda$SrUnityHelper$-oY6TWgpV0ClP2UwN4eS44oDhY4.smali",
+      "class": "Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$-oY6TWgpV0ClP2UwN4eS44oDhY4;",
+      "sha256": "f7e8b853402901de5544200e024a9cdc325e91790a17a2e6bf3fc0015ff8b62a"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/-$$Lambda$SrUnityHelper$2$t51go0dknp6KE2Qf4VUzDxllK5o.smali",
+      "class": "Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$2$t51go0dknp6KE2Qf4VUzDxllK5o;",
+      "sha256": "c5617484b8af7f5bfc196f24bba28f0c90f0b1153b361f6c4ffc20de1f51a787"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/-$$Lambda$SrUnityHelper$b0Wr-F5coVH0M4Rn85cH3Nm7CfM.smali",
+      "class": "Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$b0Wr-F5coVH0M4Rn85cH3Nm7CfM;",
+      "sha256": "1739e928936e1d62605f00b5be794362096178386ff69d1d31a43eff51a1a333"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/-$$Lambda$SrUnityHelper$rfMOqiDTd9zpRglQBNtJ4TCgNqE.smali",
+      "class": "Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$rfMOqiDTd9zpRglQBNtJ4TCgNqE;",
+      "sha256": "1bcbe61562fe39b1cf19b180a71fb47e5bb4039e8789f396f9d9412d3f4c08fc"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/-$$Lambda$wddj3-hVVrg0MkscpMtYt3BzY8Y.smali",
+      "class": "Lcom/hozonauto/sr/util/-$$Lambda$wddj3-hVVrg0MkscpMtYt3BzY8Y;",
+      "sha256": "87b0240f80c2df76929a193412c275118e12779c77a9962449b1f103ae5682b3"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/BaseUnityPlayer.smali",
+      "class": "Lcom/hozonauto/sr/util/BaseUnityPlayer;",
+      "sha256": "c6ecd965a55e2d824b1e5c266ca9237850a1022eb9b4faeb409f9cb5f8c310d6"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/BuriedPointUtils.smali",
+      "class": "Lcom/hozonauto/sr/util/BuriedPointUtils;",
+      "sha256": "b2d2a32f2f23d32032d6687727b77e02be31ee9d00c01934c671031e076014e8"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/FilePermissionHelper.smali",
+      "class": "Lcom/hozonauto/sr/util/FilePermissionHelper;",
+      "sha256": "1841eb3d16dcac576011652bd8182a07faf5e253af094c4113bab9381d5b55ef"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali",
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread$1;",
+      "sha256": "5f80d6f9bc32c6029461c3a552971667efb68d48a6e9caece1c1ce98c958cf47"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali",
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread;",
+      "sha256": "4c0eef90a84129a77edc2023bfd7bbe58ea42bf3530287710960c23acf4556f7"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali",
+      "class": "Lcom/hozonauto/sr/util/SrCardSwitcher;",
+      "sha256": "362eec924d2dca5adfec7b07ba73521e0d9223881c195c5445bcad7cc3df5a91"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrEnvDebugUtil$1.smali",
+      "class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil$1;",
+      "sha256": "c1db59276b8799d475e933521eaacb983ce2b831f7dec03d40a310673b8091f5"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrEnvDebugUtil$OnReceiveListener.smali",
+      "class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil$OnReceiveListener;",
+      "sha256": "18942a6b4d058623cf16b97fc658ddc7d976b72b95f3650d5349dcdcf571fc62"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugReceiver.smali",
+      "class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugReceiver;",
+      "sha256": "935ba015cbb2e260b35e5df93997aa4d5c427c350829d720079b9a7f0a4eb490"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugUtilHolder.smali",
+      "class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil$SrEnvDebugUtilHolder;",
+      "sha256": "3f2ac14034c94280cbffe7a9c5870a5bfc3b19571f4bb6a7a99ab29caf14930b"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrEnvDebugUtil.smali",
+      "class": "Lcom/hozonauto/sr/util/SrEnvDebugUtil;",
+      "sha256": "78777a080cd486742ca811b57d5da32bcdcae05e1dcfefdb9b4d99a7a5f5cab1"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$1.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$1;",
+      "sha256": "163ed818857e2ca4bd461b413ab0df2b71527edfc4449e2f5c4c54765619b888"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "sha256": "df60dee1a5e78d728ba8d0b3b99a4cbf06d9a5c8625189ba2084c37ee0bbd9f3"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$3.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$3;",
+      "sha256": "d53b6dcd3c7244ce8cdf0fa7d2aad1741fb6bea676d7a52c5a9a0f4ab905340c"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$LicenceContentObserver.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$LicenceContentObserver;",
+      "sha256": "309f80df810330ba0f28d1cc72b7e3a94b33d77c78e9b62905c041f202034848"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$SrUnityHelperHolder.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$SrUnityHelperHolder;",
+      "sha256": "6c99f7588f86711d6f54b83830afe2ac359dd986f4f312fae1db82df338bd36d"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "sha256": "6b6f8a076e1c1ff505240f5802bea16bc4ec2dbd4e9e0e5f8ffc749ccf8d6f89"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/UnityBroadcastReceiver.smali",
+      "class": "Lcom/hozonauto/sr/util/UnityBroadcastReceiver;",
+      "sha256": "e3d6d245fa50e0752f091d40edbc87761de03bbddb1b646d0a1bc3b07133db41"
     }
   ]
 }

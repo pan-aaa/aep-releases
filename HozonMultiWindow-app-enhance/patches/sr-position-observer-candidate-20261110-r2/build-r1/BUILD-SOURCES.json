@@ -1,0 +1,52 @@
+[
+  {
+    "path": "build.py",
+    "bytes": 11639,
+    "sha256": "57388bf1cdff1444d0af2a7d57e1e78d1bfbc039fcc1ec0e381381a0fcaec982"
+  },
+  {
+    "path": "make_candidate.py",
+    "bytes": 7134,
+    "sha256": "9c44c29d63dfad6d854e5bae905a412961b2d94c346a81e52c095e35520579f7"
+  },
+  {
+    "path": "position-writer.java.txt",
+    "bytes": 5868,
+    "sha256": "cf012e07db23415e6777fc9e0c8e54aa1d93f8380a0843a821d7231c645e88d5"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+    "bytes": 29231,
+    "sha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+    "bytes": 14609,
+    "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+    "bytes": 25940,
+    "sha256": "5ff61b0977d682906def712a9b41639c1952ff4bcef7c9b8b589a7e77a5d6518"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "bytes": 116595,
+    "sha256": "5b060998432b67a8c1fd89dc794502945036305a840a5391ac01d057b516ab58"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali",
+    "bytes": 4938,
+    "sha256": "f541a6b9c035e8d0b920e3c412b1557cb37d6e3562a83e45c9b9ffaf674a2e6e"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali",
+    "bytes": 4932,
+    "sha256": "2a02badc450c194a8ed455f81b28eefbac47db90843173c87db198893de7f4a9"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+    "bytes": 35818,
+    "sha256": "03623b0809ee7ce3573b66367a264567e56e1564803037c26a9ce6c228f14632"
+  }
+]

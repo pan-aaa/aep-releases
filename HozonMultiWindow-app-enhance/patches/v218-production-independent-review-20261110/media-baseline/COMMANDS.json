@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "label": "state",
+      "argv": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "get-state"
+      ],
+      "startUtc": "2026-11-10T12:27:40.861135+00:00",
+      "endUtc": "2026-11-10T12:27:41.018548+00:00",
+      "exitCode": 0,
+      "stdoutBytes": 8,
+      "stdoutSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c",
+      "stderrBytes": 0
+    },
+    {
+      "label": "mounted-sha256",
+      "argv": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "sha256sum",
+        "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk"
+      ],
+      "startUtc": "2026-11-10T12:27:41.018650+00:00",
+      "endUtc": "2026-11-10T12:27:43.491919+00:00",
+      "exitCode": 0,
+      "stdoutBytes": 122,
+      "stdoutSha256": "a05a76daedf4a73b014dc8b53d4639ba2de0161d98646fabec04508603a92bb7",
+      "stderrBytes": 0
+    }
+  ],
+  "deviceWrites": false,
+  "reason": "Verify running artifact baseline for newly reported source follow issue"
+}

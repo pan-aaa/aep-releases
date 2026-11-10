@@ -1,0 +1,12 @@
+{
+  "Standards": [],
+  "Spec": [],
+  "Tools": [],
+  "findings": [],
+  "closedOriginal": [
+    "SRPOS-SPEC-001"
+  ],
+  "closure": "CLOSURE.json",
+  "originalFailurePreserved": true,
+  "originalFindingSha256": "f9d349bc749ec47769b69099efbd7eda8572fc856f055a813d782f3c2cb9f1b0"
+}

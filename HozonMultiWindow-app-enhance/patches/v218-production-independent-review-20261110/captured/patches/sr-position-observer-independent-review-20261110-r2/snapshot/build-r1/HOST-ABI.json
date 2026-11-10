@@ -1,0 +1,65 @@
+[
+  {
+    "host": "smali/android/car/hardware/CarPropertyValue.smali",
+    "sha256": "1219bc9825f2bfec2f54eab67ba445e17e1928c9dd55230c2375cca59aaab27e",
+    "className": "android.car.hardware.CarPropertyValue",
+    "fields": [],
+    "methods": [
+      "getPropertyId()I",
+      "getAreaId()I",
+      "getStatus()I",
+      "getTimestamp()J",
+      "getValue()Ljava/lang/Object;"
+    ],
+    "stubSha256": "ebc7d8de636ceaddb1b57a814f069b442727147b1f54c4e402a1eac3831ec2e9"
+  },
+  {
+    "host": "smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+    "sha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+    "className": "com.hozonauto.bridge.bean.CarMapData",
+    "fields": [
+      "action:Ljava/lang/String;",
+      "activityState:Ljava/lang/String;",
+      "viewState:Ljava/lang/String;",
+      "canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;"
+    ],
+    "methods": [],
+    "stubSha256": "09502a2386f163d24ca178e776d74de039e9641ef64b85561f79568f5c30bdd4"
+  },
+  {
+    "host": "smali_classes2/com/hozonauto/bridge/bean/CarSettingData.smali",
+    "sha256": "4d80d8e408035ac464893e6238e124a12ed468f576454ea90dc692d613215bc3",
+    "className": "com.hozonauto.bridge.bean.CarSettingData",
+    "fields": [
+      "action:Ljava/lang/String;",
+      "value:Ljava/lang/String;"
+    ],
+    "methods": [],
+    "stubSha256": "2ee97881a06eb118a101ef5ec718fe4827256d341ef8efaa75488d1987bd3d4c"
+  },
+  {
+    "host": "smali_classes3/com/hozonauto/sr/unity/data/CarAdasValue.smali",
+    "sha256": "749c4558641b7917d207d88e7b587fbfcc17cb6d50337e62148e7ba9a2dc1ebc",
+    "className": "com.hozonauto.sr.unity.data.CarAdasValue",
+    "fields": [
+      "mPropertyId:I",
+      "mAreaId:I",
+      "mStatus:I",
+      "mTimestamp:J",
+      "mValue:Ljava/lang/String;"
+    ],
+    "methods": [],
+    "stubSha256": "5bf77f4a00c626b7a82d1a276e6f6c4dba2fa81f988a299819eb63e846cc0483"
+  },
+  {
+    "host": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+    "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170",
+    "className": "com.hozonauto.multiwindow.roadtest.RoadTestLog",
+    "fields": [],
+    "methods": [
+      "ssLog(Ljava/lang/String;Ljava/lang/String;)V",
+      "ssDiagnosticCounters()[J"
+    ],
+    "stubSha256": "c3a8f807679c89f6fbf41017d5301224a3eac8e58e34cd8fb54b7265f5da7df9"
+  }
+]

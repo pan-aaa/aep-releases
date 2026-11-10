@@ -1,0 +1,699 @@
+{
+  "status": "passed",
+  "tools": {
+    "apply_reviewed.py": {
+      "path": "patches/v218-mainline-integration-20261110/apply_reviewed.py",
+      "sha256": "b560760e5b6c158e368bbc6f8141e4848ee9d3e8d24a92710475fd3886a702a2",
+      "pythonAstParsed": true,
+      "executed": false,
+      "guards": [
+        {
+          "line": 40,
+          "kind": "assert",
+          "text": "assert sha(source) == sha(destination)"
+        },
+        {
+          "line": 47,
+          "kind": "assert",
+          "text": "assert Path.cwd().resolve() == ROOT.resolve()"
+        },
+        {
+          "line": 48,
+          "kind": "assert",
+          "text": "assert not (HERE / 'RECEPTION.json').exists()"
+        },
+        {
+          "line": 53,
+          "kind": "assert",
+          "text": "assert sha(REVIEW / name) == value"
+        },
+        {
+          "line": 55,
+          "kind": "assert",
+          "text": "assert review['completed'] and review['status'] == 'passed-with-explicit-static-runtime-boundaries'"
+        },
+        {
+          "line": 56,
+          "kind": "assert",
+          "text": "assert all(review['axes'][axis]['findings'] == 0 for axis in ('Standards', 'Spec', 'Tools'))"
+        },
+        {
+          "line": 58,
+          "kind": "assert",
+          "text": "assert sha(CANDIDATE / 'SHA256.json') == review['candidateManifestSha256'] == candidate_seal"
+        },
+        {
+          "line": 60,
+          "kind": "assert",
+          "text": "assert before == load(ROOT / 'patches/v217-mainline-integration-20261110/FREEZE.json')['inputs']"
+        },
+        {
+          "line": 62,
+          "kind": "assert",
+          "text": "assert plan['reviewed'] and plan['enhancementRevision'] == 'V2.0.17'"
+        },
+        {
+          "line": 64,
+          "kind": "assert",
+          "text": "assert sha(ROOT / plan['previousRecord']['path']) == plan['previousRecord']['sha256']"
+        },
+        {
+          "line": 70,
+          "kind": "assert",
+          "text": "assert (sha(target) if target.exists() else None) == row['beforeSha256']"
+        },
+        {
+          "line": 71,
+          "kind": "assert",
+          "text": "assert sha(source) == row['afterSha256']"
+        },
+        {
+          "line": 73,
+          "kind": "assert",
+          "text": "assert method_delta(target.read_bytes(), source.read_bytes()) == row['methods']"
+        },
+        {
+          "line": 74,
+          "kind": "assert",
+          "text": "assert {x['signature'] for x in row['methods']} == set(host_rows[row['target']]['methods'])"
+        },
+        {
+          "line": 75,
+          "kind": "assert",
+          "text": "assert outside_methods(target.read_bytes()) == outside_methods(source.read_bytes())"
+        },
+        {
+          "line": 77,
+          "kind": "assert",
+          "text": "assert sha(ROOT / row['candidate']) == row['afterSha256']"
+        },
+        {
+          "line": 84,
+          "kind": "assert",
+          "text": "assert before[target] == history[relative]"
+        },
+        {
+          "line": 87,
+          "kind": "assert",
+          "text": "assert sha(ROOT / origin) == history[target.removeprefix('target/decoded/')]"
+        },
+        {
+          "line": 90,
+          "kind": "assert",
+          "text": "assert prefix not in cfg['packagePrefixes']"
+        },
+        {
+          "line": 94,
+          "kind": "assert",
+          "text": "assert not owner.startswith('Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics')"
+        },
+        {
+          "line": 96,
+          "kind": "assert",
+          "text": "assert len(preserved) == 23"
+        },
+        {
+          "line": 109,
+          "kind": "assert",
+          "text": "assert metadata['description'].count(old_title) == 1"
+        },
+        {
+          "line": 130,
+          "kind": "assert",
+          "text": "assert sha(target) == row['afterSha256']"
+        }
+      ],
+      "reviewedGuardAnchors": [
+        {
+          "phrase": "review['completed']",
+          "line": 55
+        },
+        {
+          "phrase": "before == load(ROOT / 'patches/v217-mainline-integration-20261110/FREEZE.json')['inputs']",
+          "line": 60
+        },
+        {
+          "phrase": "method_delta(target.read_bytes(), source.read_bytes()) == row['methods']",
+          "line": 73
+        },
+        {
+          "phrase": "outside_methods(target.read_bytes()) == outside_methods(source.read_bytes())",
+          "line": 75
+        },
+        {
+          "phrase": "snapshot(row['target'], HERE / 'before-production' / row['target'])",
+          "line": 120
+        },
+        {
+          "phrase": "plan['reviewed'] = False",
+          "line": 131
+        },
+        {
+          "phrase": "'releaseApproved': False",
+          "line": 147
+        }
+      ]
+    },
+    "prepare_tools.py": {
+      "path": "patches/v218-mainline-integration-20261110/prepare_tools.py",
+      "sha256": "23caad1045d173cc9c1983edcc0be1bb9aaab83694f6cea8300404a72eddc63b",
+      "pythonAstParsed": true,
+      "executed": false,
+      "guards": [
+        {
+          "line": 20,
+          "kind": "assert",
+          "text": "assert text.count(before) == 1, before"
+        },
+        {
+          "line": 25,
+          "kind": "assert",
+          "text": "assert not (HERE / 'TOOLS-PREPARATION.json').exists()"
+        },
+        {
+          "line": 31,
+          "kind": "assert",
+          "text": "assert generation['status'] == 'passed' and generation['installed'] and generation['inputsUnchanged']"
+        },
+        {
+          "line": 32,
+          "kind": "assert",
+          "text": "assert len(generation['sources']) == expected['sources'] == 35"
+        },
+        {
+          "line": 33,
+          "kind": "assert",
+          "text": "assert len(generation['generated']) == len(generation['dexClasses']) == expected['classes'] == 136"
+        },
+        {
+          "line": 36,
+          "kind": "assert",
+          "text": "assert actual == expected[expected_field], field"
+        },
+        {
+          "line": 37,
+          "kind": "assert",
+          "text": "assert all(sha(ROOT / path) == value for path, value in actual.items())"
+        },
+        {
+          "line": 52,
+          "kind": "assert",
+          "text": "assert definition(path.read_bytes())['owner'] == row['class']"
+        },
+        {
+          "line": 55,
+          "kind": "assert",
+          "text": "assert sha(ROOT / surface['path']) == surface['sha256']"
+        },
+        {
+          "line": 62,
+          "kind": "assert",
+          "text": "assert not destination.exists()"
+        },
+        {
+          "line": 64,
+          "kind": "assert",
+          "text": "assert 'V217' in text or 'v217' in text or 'V2.0.17' in text"
+        }
+      ],
+      "reviewedGuardAnchors": [
+        {
+          "phrase": "generation['status'] == 'passed' and generation['installed'] and generation['inputsUnchanged']",
+          "line": 31
+        },
+        {
+          "phrase": "actual == expected[expected_field]",
+          "line": 36
+        },
+        {
+          "phrase": "'methods': None",
+          "line": 49
+        },
+        {
+          "phrase": "len(generation['sources']) == expected['sources'] == 35",
+          "line": 32
+        },
+        {
+          "phrase": "len(generation['generated']) == len(generation['dexClasses']) == expected['classes'] == 136",
+          "line": 33
+        },
+        {
+          "phrase": "assert text.count(before) == 1",
+          "line": 20
+        }
+      ]
+    },
+    "verify_combined.py": {
+      "path": "patches/v218-mainline-integration-20261110/verify_combined.py",
+      "sha256": "d9bd094b650ceb27144b32f40a2bf0a913c766bd98f378b1fd293bcb14cbcc86",
+      "pythonAstParsed": true,
+      "executed": false,
+      "guards": [
+        {
+          "line": 10,
+          "kind": "assert",
+          "text": "assert hashlib.sha256(raw).hexdigest() == '31cf21bf29e708bab9207813a77570ccabe6b8b53a32e406ddb15d6b41ee65aa'"
+        },
+        {
+          "line": 12,
+          "kind": "assert",
+          "text": "assert received['candidateAccepted'] is True"
+        },
+        {
+          "line": 14,
+          "kind": "assert",
+          "text": "assert scope and len({x['class'] for x in scope}) == len(scope)"
+        },
+        {
+          "line": 17,
+          "kind": "assert",
+          "text": "assert path.resolve().is_relative_to(ROOT.resolve())"
+        },
+        {
+          "line": 18,
+          "kind": "assert",
+          "text": "assert hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256']"
+        },
+        {
+          "line": 21,
+          "kind": "assert",
+          "text": "assert surface_path.resolve().is_relative_to(ROOT.resolve())"
+        },
+        {
+          "line": 22,
+          "kind": "assert",
+          "text": "assert hashlib.sha256(surface_path.read_bytes()).hexdigest() == surface['sha256']"
+        },
+        {
+          "line": 25,
+          "kind": "assert",
+          "text": "assert code.count(anchor) == 1"
+        },
+        {
+          "line": 28,
+          "kind": "assert",
+          "text": "assert code.count(anchor) == 1"
+        },
+        {
+          "line": 47,
+          "kind": "assert",
+          "text": "assert code.count(anchor) == 1"
+        }
+      ],
+      "reviewedGuardAnchors": [
+        {
+          "phrase": "31cf21bf29e708bab9207813a77570ccabe6b8b53a32e406ddb15d6b41ee65aa",
+          "line": 10
+        },
+        {
+          "phrase": "hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256']",
+          "line": 18
+        },
+        {
+          "phrase": "actual_surface['owner'] == 'Landroid/view/SurfaceView;'",
+          "line": 50
+        },
+        {
+          "phrase": "ART access unverified",
+          "line": 53
+        },
+        {
+          "phrase": "report['staticChecks']=check(collection,selected)",
+          "line": 46
+        }
+      ]
+    },
+    "finalize_production.py": {
+      "path": "patches/v218-mainline-integration-20261110/finalize_production.py",
+      "sha256": "e3b6b522e10a0b03ae8094a32c8c8eaa019b614e91867c00452d94df742a7569",
+      "pythonAstParsed": true,
+      "executed": false,
+      "guards": [
+        {
+          "line": 20,
+          "kind": "require",
+          "text": "require(Path.cwd().resolve() == ROOT.resolve(), 'Run from the actual mainline app root')"
+        },
+        {
+          "line": 21,
+          "kind": "require",
+          "text": "require(not (HERE / 'production-verification.json').exists(), 'Preserve completed production receipt')"
+        },
+        {
+          "line": 23,
+          "kind": "require",
+          "text": "require(received['status'] == 'reviewed-sources-applied-generation-pending', 'Unreviewed reception')"
+        },
+        {
+          "line": 24,
+          "kind": "require",
+          "text": "require(received['revision'] == 'V2.0.18', 'Unexpected revision')"
+        },
+        {
+          "line": 26,
+          "kind": "require",
+          "text": "require(sha(located(review['path'])) == review['sha256'], 'Review receipt changed')"
+        },
+        {
+          "line": 27,
+          "kind": "require",
+          "text": "require(received['candidateAccepted'] is True, 'Candidate not accepted by mainline')"
+        },
+        {
+          "line": 32,
+          "kind": "require",
+          "text": "require(generation['status'] == 'passed' and generation['installed'] and generation['inputsUnchanged'],\n        'Generation failed or was not installed')"
+        },
+        {
+          "line": 34,
+          "kind": "require",
+          "text": "require(len(generation['sources']) == expected['sources']\n        and len(generation['generated']) == len(generation['dexClasses']) == expected['classes'],\n        'Generation differs from the exact independently reviewed closure')"
+        },
+        {
+          "line": 39,
+          "kind": "require",
+          "text": "require(len(source_hashes) == expected['sources']\n        and source_hashes == expected['sourceSha256'], 'Reviewed Java source set/hash mismatch')"
+        },
+        {
+          "line": 41,
+          "kind": "require",
+          "text": "require(len(generated_hashes) == expected['classes']\n        and generated_hashes == expected['generatedSha256'], 'Reviewed generated class set/hash mismatch')"
+        },
+        {
+          "line": 44,
+          "kind": "require",
+          "text": "require(sha(located(path)) == value, 'Actual source/generated file differs from reviewed closure')"
+        },
+        {
+          "line": 45,
+          "kind": "require",
+          "text": "require(combined['status'] == 'passed' and combined['featureReportSha256'] == sha(generation_path),\n        'Actual production combined verification binding failed')"
+        },
+        {
+          "line": 47,
+          "kind": "require",
+          "text": "require(not combined['staticChecks']['errors']\n        and not combined['staticChecks']['unresolvedInheritedMembers'], 'Production platform checks failed')"
+        },
+        {
+          "line": 49,
+          "kind": "require",
+          "text": "require(all(x['exitCode'] == 0 for x in generation['commands'] + combined['commands']),\n        'A production tool command failed')"
+        },
+        {
+          "line": 51,
+          "kind": "require",
+          "text": "require(all(sha(ROOT / path) == value for path, value in combined['inputs'].items()),\n        'Production verification inputs drifted')"
+        },
+        {
+          "line": 55,
+          "kind": "require",
+          "text": "require(len(targets) == len(received['targets']), 'Duplicate accepted target')"
+        },
+        {
+          "line": 59,
+          "kind": "require",
+          "text": "require(delta <= allowed and not before.keys() - current.keys(), 'Unaccepted production mutation/deletion')"
+        },
+        {
+          "line": 61,
+          "kind": "require",
+          "text": "require(before.get(row['target']) == row['beforeSha256']\n            and sha(ROOT / row['target']) == row['afterSha256'], 'Accepted target hash differs')"
+        },
+        {
+          "line": 65,
+          "kind": "require",
+          "text": "require(not plan['reviewed'] and plan['enhancementRevision'] == received['revision'],\n        'Release preparation must remain unapproved')"
+        },
+        {
+          "line": 69,
+          "kind": "require",
+          "text": "require(sha(history_path) == plan['previousRecord']['sha256'], 'Historical release changed')"
+        },
+        {
+          "line": 73,
+          "kind": "require",
+          "text": "require(len(listed) == len(plan['allowedChanges']), 'Duplicate historical allowlist')"
+        },
+        {
+          "line": 81,
+          "kind": "require",
+          "text": "require(path in targets | generated, 'New release change absent from accepted application')"
+        },
+        {
+          "line": 84,
+          "kind": "require",
+          "text": "require(path in snapshots, 'Existing host needs a trusted historical preimage')"
+        },
+        {
+          "line": 86,
+          "kind": "require",
+          "text": "require(sha(preimage) == old[relative], 'New host preimage is not the actual historical input')"
+        },
+        {
+          "line": 95,
+          "kind": "require",
+          "text": "require(digest(left) == item['beforeSha256'], 'Never refresh trusted historical preimages')"
+        },
+        {
+          "line": 104,
+          "kind": "require",
+          "text": "require(meta['description'] == received['approvedDescription'], 'Description differs from accepted scope')"
+        },
+        {
+          "line": 109,
+          "kind": "require",
+          "text": "require(delta <= allowed and not before.keys() - current.keys(), 'Unexpected finalized production delta')"
+        }
+      ],
+      "reviewedGuardAnchors": [
+        {
+          "phrase": "source_hashes == expected['sourceSha256']",
+          "line": 40
+        },
+        {
+          "phrase": "generated_hashes == expected['generatedSha256']",
+          "line": 42
+        },
+        {
+          "phrase": "not combined['staticChecks']['unresolvedInheritedMembers']",
+          "line": 48
+        },
+        {
+          "phrase": "all(x['exitCode'] == 0",
+          "line": 49
+        },
+        {
+          "phrase": "delta <= allowed and not before.keys() - current.keys()",
+          "line": 59
+        },
+        {
+          "phrase": "Never refresh trusted historical preimages",
+          "line": 95
+        },
+        {
+          "phrase": "meta['description'] == received['approvedDescription']",
+          "line": 104
+        },
+        {
+          "phrase": "not plan['reviewed']",
+          "line": 65
+        }
+      ]
+    },
+    "freeze_inputs.py": {
+      "path": "patches/v218-mainline-integration-20261110/freeze_inputs.py",
+      "sha256": "47b04570f70a12770e02fb0adbf72b4b541b083a9686da0e294d603d937f277f",
+      "pythonAstParsed": true,
+      "executed": false,
+      "guards": [
+        {
+          "line": 24,
+          "kind": "require",
+          "text": "require(Path.cwd().resolve() == ROOT.resolve(), 'Run from actual mainline app root')"
+        },
+        {
+          "line": 31,
+          "kind": "require",
+          "text": "require(sha(located(relative)) == expected, 'Immutable evidence changed: ' + relative)"
+        },
+        {
+          "line": 35,
+          "kind": "require",
+          "text": "require(not args.review, 'Check uses fixed review')"
+        },
+        {
+          "line": 37,
+          "kind": "require",
+          "text": "require(frozen['frozen'] and frozen['revision'] == 'V2.0.18'\n            and frozen['sourceFollowIncluded'] and frozen['pauseRetentionIncluded']\n            and frozen['srPositionDiagnosticsIncluded']\n            and not frozen['srRepairIncluded'], 'Wrong freeze/scope')"
+        },
+        {
+          "line": 41,
+          "kind": "require",
+          "text": "require(inventory() == frozen['inputs'], 'Frozen production changed')"
+        },
+        {
+          "line": 44,
+          "kind": "require",
+          "text": "require(not destination.exists(), 'Preserve existing freeze')"
+        },
+        {
+          "line": 47,
+          "kind": "require",
+          "text": "require(receipt['status'] == 'passed' and receipt['revision'] == 'V2.0.18'\n            and not receipt['runtimeVerified'] and not receipt['fullBuildStarted']\n            and receipt['sourceFollowIncluded'] and receipt['pauseRetentionIncluded']\n            and receipt['srPositionDiagnosticsIncluded']\n            and not receipt['srRecoveryProven'], 'Wrong production verification')"
+        },
+        {
+          "line": 52,
+          "kind": "require",
+          "text": "require(sha(HERE / 'RECEPTION.json') == receipt['receptionSha256'], 'Reception changed')"
+        },
+        {
+          "line": 56,
+          "kind": "require",
+          "text": "require(sha(generated_path) == receipt['featureGeneration']['sha256']\n            and receipt['featureClasses'] == expected['classes'], 'Wrong final generation')"
+        },
+        {
+          "line": 58,
+          "kind": "require",
+          "text": "require({x['path']: x['sha256'] for x in generated['sources']} == expected['sourceSha256']\n            and {x['path']: x['sha256'] for x in generated['generated']} == expected['generatedSha256'],\n            'Generation differs from reviewed exact closure')"
+        },
+        {
+          "line": 62,
+          "kind": "require",
+          "text": "require(plan['enhancementRevision'] == 'V2.0.18', 'Wrong release revision')"
+        },
+        {
+          "line": 68,
+          "kind": "require",
+          "text": "require(args.review and not approval_path.exists() and not plan['reviewed'],\n                'Already approved or missing final production review')"
+        },
+        {
+          "line": 72,
+          "kind": "require",
+          "text": "require(independent['status'] == 'passed' and independent['finalReleaseReview'] is True\n                and independent['revision'] == 'V2.0.18', 'Not final V218 production review')"
+        },
+        {
+          "line": 76,
+          "kind": "require",
+          "text": "require(result['status'] == 'passed' and result['findingCount'] == 0\n                    and result['findings'] == [], 'Open final ' + axis + ' findings')"
+        },
+        {
+          "line": 79,
+          "kind": "require",
+          "text": "require(current == independent['inputs'] == receipt['inputs'], 'Reviewed production drift')"
+        },
+        {
+          "line": 80,
+          "kind": "require",
+          "text": "require(independent['productionVerificationSha256'] == sha(HERE / 'production-verification.json'),\n                'Review binds another production result')"
+        },
+        {
+          "line": 82,
+          "kind": "require",
+          "text": "require(not (set(independent['artifacts']) & current.keys()), 'Mutable production in review evidence')"
+        },
+        {
+          "line": 95,
+          "kind": "require",
+          "text": "require(not args.review, 'Freeze uses fixed approved review')"
+        },
+        {
+          "line": 97,
+          "kind": "require",
+          "text": "require(plan['reviewed'] and approval['status'] == 'passed'\n            and inventory() == approval['inputs'], 'Approved inputs changed')"
+        },
+        {
+          "line": 99,
+          "kind": "require",
+          "text": "require(sha(HERE / 'production-verification.json') == approval['productionVerificationSha256'],\n            'Production verification changed')"
+        },
+        {
+          "line": 102,
+          "kind": "require",
+          "text": "require(sha(located(review['path'])) == review['sha256'], 'Final review changed')"
+        }
+      ],
+      "reviewedGuardAnchors": [
+        {
+          "phrase": "add_mutually_exclusive_group(required=True)",
+          "line": 18
+        },
+        {
+          "phrase": "independent['finalReleaseReview'] is True",
+          "line": 72
+        },
+        {
+          "phrase": "for axis in ('standards', 'spec', 'tools')",
+          "line": 74
+        },
+        {
+          "phrase": "result['findingCount'] == 0",
+          "line": 76
+        },
+        {
+          "phrase": "current == independent['inputs'] == receipt['inputs']",
+          "line": 79
+        },
+        {
+          "phrase": "not (set(independent['artifacts']) & current.keys())",
+          "line": 82
+        },
+        {
+          "phrase": "bind(independent['artifacts'])",
+          "line": 83
+        },
+        {
+          "phrase": "inventory() == approval['inputs']",
+          "line": 98
+        },
+        {
+          "phrase": "sha(located(review['path'])) == review['sha256']",
+          "line": 102
+        },
+        {
+          "phrase": "'buildOwnerThread': '01a1b52c-b023-7ea1-a393-445e36c96569'",
+          "line": 115
+        },
+        {
+          "phrase": "'srRepairIncluded': False",
+          "line": 118
+        },
+        {
+          "phrase": "'deviceDeploymentApproved': False",
+          "line": 91
+        }
+      ]
+    }
+  },
+  "exactInheritedTransformations": {
+    "finalize_production.py": {
+      "source": "patches/v217-mainline-integration-20261110/finalize_production.py",
+      "sourceSha256": "ea1b2f0ea542510724de20e803cbb4930aaed4b45a046f88da65050091269679",
+      "exactExpectedBytes": true,
+      "revisionReplacement": true,
+      "boundedExtraReplacements": 2,
+      "diff": "tools-finalize_production.py.diff"
+    },
+    "freeze_inputs.py": {
+      "source": "patches/v217-mainline-integration-20261110/freeze_inputs.py",
+      "sourceSha256": "5d7b8f36c0599b360f89b243492e1a336ec664363d1217e6a6d74c29584a565d",
+      "exactExpectedBytes": true,
+      "revisionReplacement": true,
+      "boundedExtraReplacements": 3,
+      "diff": "tools-freeze_inputs.py.diff"
+    },
+    "verify_combined.py": {
+      "source": "patches/v217-mainline-integration-20261110/verify_combined.py",
+      "sourceSha256": "805fd5c41c8e8999bf00d2c4fcfe149be295bbea2b26c9f2671aebc01d99be14",
+      "exactExpectedBytes": true,
+      "revisionReplacement": true,
+      "boundedExtraReplacements": 0,
+      "diff": "tools-verify_combined.py.diff"
+    }
+  },
+  "baseCombinedVerifierSha256": "31cf21bf29e708bab9207813a77570ccabe6b8b53a32e406ddb15d6b41ee65aa",
+  "productionToolsExecuted": false,
+  "targetCodeExecuted": false,
+  "compilerInvocations": 0,
+  "unitTestsRun": false,
+  "scope": "源/AST与真实回执、已有DEX输出互证；未执行五个生产入口。"
+}

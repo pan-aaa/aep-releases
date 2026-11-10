@@ -81,6 +81,9 @@
 
     invoke-virtual {p1, v0}, Lorg/greenrobot/eventbus/EventBus;->post(Ljava/lang/Object;)V
 
+    # sr_position_009_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;->sPositionEnd()V
+    # sr_position_009_end
     return-void
 .end method
 
@@ -132,5 +135,19 @@
 
     invoke-virtual {p1, v0}, Lorg/greenrobot/eventbus/EventBus;->post(Ljava/lang/Object;)V
 
+    return-void
+.end method
+
+.method private sPositionEnd()V
+    .locals 2
+    :try_start_position
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+    invoke-static {v0, v1}, Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;->animationEnd(Ljava/lang/Object;Landroid/view/View;)V
+    :try_end_position
+    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
+    return-void
+    :catch_position
+    move-exception v0
     return-void
 .end method

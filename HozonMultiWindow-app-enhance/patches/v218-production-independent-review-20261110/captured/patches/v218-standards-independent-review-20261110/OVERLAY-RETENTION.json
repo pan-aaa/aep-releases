@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "hosts": [
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "replacedMethods": 3,
+      "addedMethods": 4,
+      "allOtherBytesPreserved": true,
+      "erasureRestoresOldMethodsIgnoringCrLf": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "replacedMethods": 1,
+      "addedMethods": 1,
+      "allOtherBytesPreserved": true,
+      "erasureRestoresOldMethodsIgnoringCrLf": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali",
+      "replacedMethods": 1,
+      "addedMethods": 1,
+      "allOtherBytesPreserved": true,
+      "erasureRestoresOldMethodsIgnoringCrLf": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali",
+      "replacedMethods": 1,
+      "addedMethods": 1,
+      "allOtherBytesPreserved": true,
+      "erasureRestoresOldMethodsIgnoringCrLf": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+      "replacedMethods": 1,
+      "addedMethods": 1,
+      "allOtherBytesPreserved": true,
+      "erasureRestoresOldMethodsIgnoringCrLf": true
+    }
+  ],
+  "replacedMethods": 7,
+  "addedMethods": 8,
+  "writesOnlyReviewDirectory": true,
+  "compiled": false,
+  "targetCodeExecuted": false
+}

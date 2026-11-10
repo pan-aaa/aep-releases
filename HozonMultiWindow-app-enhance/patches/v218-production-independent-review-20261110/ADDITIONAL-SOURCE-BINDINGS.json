@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "patches/v218-production-independent-review-20261110/PINS.json": {
+      "sha256": "2c501cefe2895406420291a10eacd8bdcdc310478d6c76bbf02be2d5ad855961",
+      "sizeBytes": 5302,
+      "captured": "captured-additional/patches/v218-production-independent-review-20261110/PINS.json"
+    },
+    "patches/v217-mainline-integration-20261110/finalize_production.py": {
+      "sha256": "ea1b2f0ea542510724de20e803cbb4930aaed4b45a046f88da65050091269679",
+      "sizeBytes": 7770,
+      "captured": "captured-additional/patches/v217-mainline-integration-20261110/finalize_production.py"
+    },
+    "patches/v217-mainline-integration-20261110/freeze_inputs.py": {
+      "sha256": "5d7b8f36c0599b360f89b243492e1a336ec664363d1217e6a6d74c29584a565d",
+      "sizeBytes": 7402,
+      "captured": "captured-additional/patches/v217-mainline-integration-20261110/freeze_inputs.py"
+    },
+    "patches/v217-mainline-integration-20261110/verify_combined.py": {
+      "sha256": "805fd5c41c8e8999bf00d2c4fcfe149be295bbea2b26c9f2671aebc01d99be14",
+      "sizeBytes": 2789,
+      "captured": "captured-additional/patches/v217-mainline-integration-20261110/verify_combined.py"
+    },
+    "patches/media-next-20261108/verify_combined.py": {
+      "sha256": "31cf21bf29e708bab9207813a77570ccabe6b8b53a32e406ddb15d6b41ee65aa",
+      "sizeBytes": 4882,
+      "captured": "captured-additional/patches/media-next-20261108/verify_combined.py"
+    },
+    "patches/v218-production-independent-review-20261110/PRODUCTION-CHECK.json": {
+      "sha256": "da582e24330a3da4ac85fce322fd73c05c94314f2b17e84cddd5457a05591283",
+      "sizeBytes": 3110,
+      "captured": "captured-additional/patches/v218-production-independent-review-20261110/PRODUCTION-CHECK.json"
+    },
+    "patches/v218-production-independent-review-20261110/READBACK-CHECK.json": {
+      "sha256": "5d911c565380d9b0534170f070abab12e9c456341dad1a1de556c8074247ada1",
+      "sizeBytes": 66239,
+      "captured": "captured-additional/patches/v218-production-independent-review-20261110/READBACK-CHECK.json"
+    },
+    "patches/sr-page-routing-recovery-plan-20261110/SHA256.json": {
+      "sha256": "4cb1963bfca6706ff71188aaf7432d409cea5f853a905b280ddeff6a6b68bf86",
+      "sizeBytes": 16502,
+      "captured": "captured-additional/patches/sr-page-routing-recovery-plan-20261110/SHA256.json"
+    },
+    "patches/sr-page-routing-recovery-plan-20261110/REPORT.md": {
+      "sha256": "df6a1cc8a9dde9cdbce3939a82af404a6398a299ffc8fcc3ebca4b9db11204e0",
+      "sizeBytes": 14018,
+      "captured": "captured-additional/patches/sr-page-routing-recovery-plan-20261110/REPORT.md"
+    },
+    "C:/Users/W/AppData/Local/Temp/codex-clipboard-6037a2ed-be4a-4d53-ac88-b7eba173251c.png": {
+      "sha256": "c3bd6bc457d47d12899e20601f731427d6f12b052b51711fa2c65cc6a1577eb2",
+      "sizeBytes": 497442,
+      "captured": "captured-additional/external/codex-clipboard-6037a2ed-be4a-4d53-ac88-b7eba173251c.png"
+    }
+  },
+  "productionInputsSeparate": true
+}

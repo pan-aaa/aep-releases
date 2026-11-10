@@ -1,0 +1,13 @@
+{
+  "status": "received-for-mainline-triage",
+  "originalRequest": "切换播放器播放后，卡片内的音源没有跟随桌面列表内应用切换呢？是新增列表后导致的bug吗？原厂是会跟随焦点切换的",
+  "screenshot": "C:/Users/W/AppData/Local/Temp/codex-clipboard-6037a2ed-be4a-4d53-ac88-b7eba173251c.png",
+  "observed": "截图右侧播放器显示暂停按钮，左侧卡片显示播放按钮；用户报告卡片音源未跟随切换。截图不能单独证明根因或安装版本。",
+  "causeEstablished": false,
+  "relatedToNewSourceListEstablished": false,
+  "ownerThread": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "currentReviewCancelled": false,
+  "productionChangesPerformed": false,
+  "deviceOperationsPerformed": false,
+  "disposition": "新现场单独交主线排查；先完成既定V218 Spec/Tools/REVIEW/seal，不重复开发已有音源跟随功能，不将静态保留核对冒充本现场已修复。"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-position-observer-independent-review-20261110-r2/finish_review.py",
+    "seal",
+    "--sources"
+  ],
+  "cwd": "E:\\muwindown",
+  "at": "2026-11-10T10:31:00.443763+00:00",
+  "operation": "seal completed r2 review then audit sources"
+}

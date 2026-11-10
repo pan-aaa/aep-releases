@@ -1,0 +1,157 @@
+{
+  "status": "isolated-observer-candidate-awaiting-review-not-production",
+  "javaSources": [
+    "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+    "candidate/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java"
+  ],
+  "hosts": [
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "sourceSha256": "04a1748ed513157d98e5603a464e2bd9704692307f29560a01ce6bc8720f3fbf",
+      "candidateSha256": "5b060998432b67a8c1fd89dc794502945036305a840a5391ac01d057b516ab58",
+      "methods": [
+        "onDetachedFromWindow()V",
+        "onLayout(ZIIII)V",
+        "setOverridePage(IZ)V",
+        "sPosition(I)V",
+        "sPositionRequest()V",
+        "sPositionLayout()V",
+        "sPositionDetach()V"
+      ],
+      "erasureRestoresOriginal": true
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "sourceSha256": "d396db12350a30a2e0f0dc073d49aae07964d396c80f1c98d1e1c9a430129686",
+      "candidateSha256": "5ff61b0977d682906def712a9b41639c1952ff4bcef7c9b8b589a7e77a5d6518",
+      "methods": [
+        "run()V",
+        "sPositionTerminal()V"
+      ],
+      "erasureRestoresOriginal": true
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali",
+      "sourceSha256": "ecd034845d630196e4928fa0f0f9effca7f850817efad8365c81878bf1e61d4b",
+      "candidateSha256": "2a02badc450c194a8ed455f81b28eefbac47db90843173c87db198893de7f4a9",
+      "methods": [
+        "onAnimationEnd(Landroid/animation/Animator;)V",
+        "sPositionEnd()V"
+      ],
+      "erasureRestoresOriginal": true
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali",
+      "sourceSha256": "277e07642e3c77916c80873c55b717a8c6b53cd5841788246dadc72280369382",
+      "candidateSha256": "f541a6b9c035e8d0b920e3c412b1557cb37d6e3562a83e45c9b9ffaf674a2e6e",
+      "methods": [
+        "onAnimationEnd(Landroid/animation/Animator;)V",
+        "sPositionEnd()V"
+      ],
+      "erasureRestoresOriginal": true
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+      "sourceSha256": "0aa8f750e4c9ea14f8c12472f1ae78bd2df242b78a1adfc1cf7c8836de08771f",
+      "candidateSha256": "03623b0809ee7ce3573b66367a264567e56e1564803037c26a9ce6c228f14632",
+      "methods": [
+        "showSurfaceView()V",
+        "sPositionShow(Landroid/view/SurfaceView;)V"
+      ],
+      "erasureRestoresOriginal": true
+    }
+  ],
+  "generatedClasses": [
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+      "bytes": 402,
+      "sha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "bytes": 16173,
+      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "bytes": 16964,
+      "sha256": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "bytes": 16396,
+      "sha256": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+      "bytes": 2761,
+      "sha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+      "bytes": 6633,
+      "sha256": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "bytes": 1416,
+      "sha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "bytes": 9780,
+      "sha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "bytes": 70164,
+      "sha256": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+      "bytes": 415,
+      "sha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+      "bytes": 3410,
+      "sha256": "8fb1fa08d2d16b453b19a0aff932547e3292cffd1389d7ba5b54a06322e73457"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+      "bytes": 8070,
+      "sha256": "a362071218ba657f6e5316f605d01da534adaee700713109ffb10875a4ec8d4f"
+    },
+    {
+      "candidate": "build-r3/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+      "target": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+      "bytes": 50908,
+      "sha256": "3ae43574b6876cc52c4bebd2d24a95d50b035ea4d4acd7d70e90975aea5c91b6"
+    }
+  ],
+  "offlineCompanion": [
+    "candidate/scripts/offline_sr_position_export.py",
+    "candidate/scripts/_sr_position_io.py",
+    "SCHEMA.json"
+  ],
+  "schema": "sr_position_v1",
+  "completeDexReplacementAllowed": false,
+  "metadataChanged": false,
+  "productionChanged": false,
+  "deviceRun": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false,
+  "mergeRule": "recheck then-current source hashes; method-scoped edits and complete Java families only; future mainline owns metadata/generation and full release"
+}
