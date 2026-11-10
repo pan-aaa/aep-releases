@@ -1,0 +1,11 @@
+*.apk
+*.aep
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+.local/
+__pycache__/
+*.pyc
+*.partial
