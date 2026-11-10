@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-observation-next-20261110\\verify_delivery.py",
+    "--manifest-sha256",
+    "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849"
+  ],
+  "exitCode": 0,
+  "stdout": "current-accepted-r2-verification.stdout.txt",
+  "stderr": "current-accepted-r2-verification.stderr.txt",
+  "candidateWrites": false,
+  "scope": "read-only verification of the unchanged accepted candidate"
+}
