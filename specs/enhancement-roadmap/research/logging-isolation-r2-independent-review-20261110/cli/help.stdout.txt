@@ -1,0 +1,15 @@
+usage: verify_logging_evidence.py [-h] [--root ROOT] [--manifest MANIFEST]
+                                  [--structure-only] [--check-definition]
+
+Read explicit evidence, never invoke writers or create/modify evidence files.
+Exit 0: explicitly requested structure/definition review only. Exit 2: invalid
+schema/path/digest/bundle. Exit 3: behavior unverified. Exit 4: a mechanically
+observed constraint was violated (not a root-cause claim). No invocation of
+this CLI yields a behavioral or performance pass.
+
+options:
+  -h, --help           show this help message and exit
+  --root ROOT          Absolute local evidence directory; no scanning
+  --manifest MANIFEST  Explicit portable relative manifest path under --root
+  --structure-only     Exit 0 means structure/integrity only
+  --check-definition   Read fixed schema, catalogue, anchors and six snapshots

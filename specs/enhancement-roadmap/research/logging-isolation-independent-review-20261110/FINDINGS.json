@@ -1,0 +1,26 @@
+{
+  "status": "open-independent-review-findings",
+  "scope": "fixed B author candidate only",
+  "findings": [
+    {
+      "id": "B-SPEC-001",
+      "priority": "P2",
+      "axis": "spec",
+      "title": "选卷断言须先满足前置清单完整性",
+      "file": "verify_logging_evidence.py",
+      "line": 375,
+      "relatedLines": [291, 292, 319, 364, 366, 375, 376, 549, 555, 622],
+      "spec": [
+        {"file": "README.md", "line": 47, "quote": "complete、canonical_child 和捕获归属仍是需要独审的原始观测声明。"},
+        {"file": "README.md", "line": 52, "quote": "缺 run 或缺必需 artifact 引用时，结构可以有效，材料仍是不完整、行为未验证"},
+        {"file": "inputs/recommendation.md", "line": 56, "quote": "缺运行材料返回未验证/缺证，不能自动填通过"}
+      ],
+      "cause": "inventory()将complete=false列为缺证，但analyze_inventories()的preexisting_volume_choice没有complete条件。它从可能不完整的managed_before裁剪和排序，直接将推导出的expected与实际selected_volume比较。",
+      "staticTrigger": "例如F1前置清单明确complete=false且只捕获较旧可容纳卷A、遗漏较新可容纳卷B；真实writer按合同正确选择B。现分支会推导expected=A并添加violated，最终behavior=failed_observation、exit4，而不是把无法确定的选卷留作缺证。此为解释代码路径，未创建或运行伪造日志/运行包。",
+      "impact": "接收合法但不完整的运行材料时，可把未验证误报成确定选卷违例；structure-only同样会返回4。不会产生behavior passed，但仍是错误的失败结论。",
+      "requestedCorrection": "只有具备足以确定候选集的完整且有效前置清单/捕获依据时才下选卷比较结论；不足时记录缺证/未验证。保留其他可由实际材料独立证实的约束检查。",
+      "evidenceLevel": "static source data-flow; runtime branch not exercised because no authorized real isolation-run evidence exists",
+      "candidateModified": false
+    }
+  ]
+}

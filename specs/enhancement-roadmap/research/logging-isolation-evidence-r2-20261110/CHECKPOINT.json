@@ -1,0 +1,20 @@
+{
+  "status": "B-SPEC-001-exact-r2-complete-awaiting-mainline-independent-review",
+  "scope": "before candidate selection completeness/validity gating only",
+  "sourceFinding": "B-SPEC-001",
+  "runtimeBranchExercised": false,
+  "ticket04": "open",
+  "oldCandidateModified": false,
+  "srCandidateModified": false,
+  "v217Modified": false,
+  "newToolSha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6",
+  "actualCliCommands": 8,
+  "actualCliExpectedExits": [0, 0, 0, 0, 3, 2, 2, 2],
+  "schemaCasesStaticAndSixSnapshotsByteEqual": true,
+  "selectionModelBodyAstUnchanged": true,
+  "independentAnalyzerStatementsUnchanged": true,
+  "unitTestsRun": false,
+  "runtimeRuns": 0,
+  "timingSamples": 0,
+  "next": "mainline exact r2 reception and independent review; no other finding scope"
+}

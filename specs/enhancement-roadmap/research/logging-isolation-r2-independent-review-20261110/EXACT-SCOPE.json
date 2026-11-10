@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "changedMethods": [
+    "__init__",
+    "inventory",
+    "analyze_inventories"
+  ],
+  "exactDiffMatchesSealedPatch": true,
+  "selectionBodyAstUnchanged": true,
+  "otherAnalyzeStatementsUnchangedInOrder": true,
+  "allNonBundleTopLevelAstUnchanged": true,
+  "allOtherBundleMethodsUnchanged": true,
+  "runtimeBranchExecuted": false
+}

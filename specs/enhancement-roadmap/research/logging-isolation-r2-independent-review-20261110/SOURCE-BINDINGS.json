@@ -1,0 +1,214 @@
+{
+  "status": "passed",
+  "originBindings": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\FINDINGS.json",
+      "path": "review-input/FINDINGS.json",
+      "size_bytes": 2095,
+      "sha256": "c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+      "path": "before/verify_logging_evidence.py",
+      "size_bytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\SHA256.json",
+      "path": "before/original-SHA256.json",
+      "size_bytes": 9299,
+      "sha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\CASES.json",
+      "path": "CASES.json",
+      "size_bytes": 30776,
+      "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\evidence.schema.json",
+      "path": "evidence.schema.json",
+      "size_bytes": 17100,
+      "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\INPUTS.json",
+      "path": "INPUTS.json",
+      "size_bytes": 2139,
+      "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\static-reference.evidence.json",
+      "path": "static-reference.evidence.json",
+      "size_bytes": 3099,
+      "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_seal.py",
+      "path": "verify_seal.py",
+      "size_bytes": 2282,
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\contract.md",
+      "path": "inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\ticket04.md",
+      "path": "inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\recommendation.md",
+      "path": "inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\static_receipt.json",
+      "path": "inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\f10_java.java",
+      "path": "inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\f1_java.java",
+      "path": "inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    }
+  ],
+  "oldPayloadRehashed": 53,
+  "oldSealSha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea",
+  "fixedDefinitionsByteEqual": [
+    "CASES.json",
+    "evidence.schema.json",
+    "INPUTS.json",
+    "static-reference.evidence.json"
+  ],
+  "fixedSourceSnapshots": [
+    {
+      "id": "contract",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\13-logging-isolation-contract.md",
+      "path": "inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "line_count": 50,
+      "currentOriginalSha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "currentOriginalByteEqual": true
+    },
+    {
+      "id": "ticket04",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\04-logging-reliability.md",
+      "path": "inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "line_count": 29,
+      "currentOriginalSha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "currentOriginalByteEqual": true
+    },
+    {
+      "id": "recommendation",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\static-remaining-audit-20261110\\REPORT.md",
+      "path": "inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "line_count": 66,
+      "currentOriginalSha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "currentOriginalByteEqual": true
+    },
+    {
+      "id": "static_receipt",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\evidence\\logging-contract-20261108\\receipt.json",
+      "path": "inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "line_count": 124,
+      "currentOriginalSha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "currentOriginalByteEqual": true
+    },
+    {
+      "id": "f10_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "path": "inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "line_count": 386,
+      "currentOriginalSha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "currentOriginalByteEqual": true
+    },
+    {
+      "id": "f1_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.java",
+      "path": "inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "line_count": 153,
+      "currentOriginalSha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "currentOriginalByteEqual": true
+    }
+  ],
+  "caseCount": 9,
+  "anchorCount": 55,
+  "authorCliBindings": [
+    {
+      "id": "old_seal",
+      "exitCode": 0,
+      "stdoutSha256": "599ce50a16ab9434b2fab244c0d4babb9f5f5f88a5d2d18270c4414bae439113",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "help",
+      "exitCode": 0,
+      "stdoutSha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "definition",
+      "exitCode": 0,
+      "stdoutSha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "static_structure",
+      "exitCode": 0,
+      "stdoutSha256": "499e538183520e1d9d32d6f1ca490d36b8692830c9c97722aaaa5a8403fd6b84",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "static_evidence",
+      "exitCode": 3,
+      "stdoutSha256": "c49c5a40f9fc15cd1a3bd042555df64abb579bc9e7b679b093d70056466fede3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "raw_receipt_control",
+      "exitCode": 2,
+      "stdoutSha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "parent_path_control",
+      "exitCode": 2,
+      "stdoutSha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "missing_manifest_control",
+      "exitCode": 2,
+      "stdoutSha256": "7e3a5143e320059d134d25c5d017eaefb6f4ef9c574acb76d5ba7bf245cec251",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "freshCliBindingsRecalculated": 11,
+  "candidateModified": false,
+  "oldFailurePreserved": true
+}

@@ -1,0 +1,454 @@
+{
+  "scope": "Explicit consumed immutable candidates, prior failed review and fixed spec/source originals; no evolving production inventory.",
+  "files": {
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java": {
+      "sizeBytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java": {
+      "sizeBytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    "specs/enhancement-roadmap/evidence/logging-contract-20261108/receipt.json": {
+      "sizeBytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    "specs/enhancement-roadmap/research/13-logging-isolation-contract.md": {
+      "sizeBytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/capture_sources.py": {
+      "sizeBytes": 2016,
+      "sha256": "a6975cba49161bcf923ba2261041a1a68c1c660b5a4955f52f1a02f85fe9175c"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/CASES.json": {
+      "sizeBytes": 30776,
+      "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/CHECKPOINT.md": {
+      "sizeBytes": 4987,
+      "sha256": "5ee5e8f09aac8d5221e8e7ebe0c9e27c14c53ade29249420771744139701d99f"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/definitions.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/definitions.stdout.txt": {
+      "sizeBytes": 273,
+      "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/help.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/help.stdout.txt": {
+      "sizeBytes": 879,
+      "sha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/missing_manifest_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/missing_manifest_rejection.stdout.txt": {
+      "sizeBytes": 225,
+      "sha256": "1fa244365f890c28b6d2a2e3ab2f8344fce413f694785a414a58dc7b24428088"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/parent_path_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/parent_path_rejection.stdout.txt": {
+      "sizeBytes": 186,
+      "sha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/raw_receipt_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/raw_receipt_rejection.stdout.txt": {
+      "sizeBytes": 259,
+      "sha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/static_evidence.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/static_evidence.stdout.txt": {
+      "sizeBytes": 13038,
+      "sha256": "89ceabd17cb028ba156c8174d9ff68c08f47ceb22a238b55bf030db32a51b4c7"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/static_structure.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance/static_structure.stdout.txt": {
+      "sizeBytes": 13044,
+      "sha256": "c694f4a4d7789a3a054c8e4541d7fbfd5f0a60f99c7c6538af2358b977aa368e"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/definitions.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/definitions.stdout.txt": {
+      "sizeBytes": 273,
+      "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/help.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/help.stdout.txt": {
+      "sizeBytes": 879,
+      "sha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/missing_manifest_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/missing_manifest_rejection.stdout.txt": {
+      "sizeBytes": 225,
+      "sha256": "1fa244365f890c28b6d2a2e3ab2f8344fce413f694785a414a58dc7b24428088"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/parent_path_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/parent_path_rejection.stdout.txt": {
+      "sizeBytes": 186,
+      "sha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/raw_receipt_rejection.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/raw_receipt_rejection.stdout.txt": {
+      "sizeBytes": 259,
+      "sha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/static_evidence.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/static_evidence.stdout.txt": {
+      "sizeBytes": 13153,
+      "sha256": "47889dc54ff36487248cf3a1a16eceafaa4e3f8cebb15dba38c52103f55726e4"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/static_structure.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/cli-acceptance-r2/static_structure.stdout.txt": {
+      "sizeBytes": 13159,
+      "sha256": "594706a90cd1b70719f4234a49a5dc3d7a5591fa95856a05a2eb513e58febb3d"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/CLI-ACCEPTANCE-R2.json": {
+      "sizeBytes": 41827,
+      "sha256": "1f4ccfe78066e33cf95cdc9df64175e9d32adfd5b567f7286aef530c07dc611e"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/CLI-ACCEPTANCE.json": {
+      "sizeBytes": 41418,
+      "sha256": "df2dd2287317bdfedfaa49e5131c3ac2f8430622ed870a31fcf189acd726e6b7"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/define_evidence.py": {
+      "sizeBytes": 14488,
+      "sha256": "4d73cc8f3657c66c695073e146e17766c790b7ae41fb4f69516a84623e7fbd6a"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/evidence.schema.json": {
+      "sizeBytes": 17100,
+      "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/FINAL-CHECK.json": {
+      "sizeBytes": 2504,
+      "sha256": "5b2b85d642321bf158750eb19c9df2300b6c0bcb74643d9fef3d9e071429eb61"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/contract.md": {
+      "sizeBytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/f10_java.java": {
+      "sizeBytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/f1_java.java": {
+      "sizeBytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/recommendation.md": {
+      "sizeBytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/static_receipt.json": {
+      "sizeBytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/inputs/ticket04.md": {
+      "sizeBytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/INPUTS.json": {
+      "sizeBytes": 2139,
+      "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/README.md": {
+      "sizeBytes": 12480,
+      "sha256": "21671d393b57accf92753c72ee0d5ab3e32b327a3c02a17d72d7332271eec63c"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/RECEIPT.json": {
+      "sizeBytes": 1165,
+      "sha256": "493908632f9c9e8892c12a0e10802382ed813570a6501561b13d81ef28a3b370"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/record_cli_acceptance.py": {
+      "sizeBytes": 5247,
+      "sha256": "3ce275cc8f2b32b29a6a1f9f5663d19c7dfcaadd651dd99f82dc793016246dcb"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/RESULT.md": {
+      "sizeBytes": 3671,
+      "sha256": "154769d13a8fe4f2fb7b3f0ec8ed09b6667b68609806b68c0dce0495978e835d"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/REVIEW.md": {
+      "sizeBytes": 2532,
+      "sha256": "1251e7c839446950fa975755dd4373ff5d268d8d1f4054ae5b9b67fc55b53e59"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/seal_delivery.py": {
+      "sizeBytes": 5856,
+      "sha256": "3868b53526ff1d3e60fe4b3114b98e00cfa44b33d79f00faf312f1ba8204e0f9"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/SESSION-COMMANDS.json": {
+      "sizeBytes": 3391,
+      "sha256": "cd5de9bd56e98c4c8af273c21e0081779af8c3709fb57d6c5103ea06785d6c5f"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/SHA256.json": {
+      "sizeBytes": 9299,
+      "sha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/static-reference.evidence.json": {
+      "sizeBytes": 3099,
+      "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/verify_logging_evidence.py": {
+      "sizeBytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/verify_seal.py": {
+      "sizeBytes": 2282,
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/before/original-SHA256.json": {
+      "sizeBytes": 9299,
+      "sha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/before/verify_logging_evidence.py": {
+      "sizeBytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/capture.py": {
+      "sizeBytes": 1736,
+      "sha256": "2ab8cfd7589948477ac831bb7fa034809001549ee3a619f5fb5b9c739a68dc90"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/CASES.json": {
+      "sizeBytes": 30776,
+      "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/CHECKPOINT.json": {
+      "sizeBytes": 806,
+      "sha256": "590d392e5395510520512c9f45b2215ea6540839cb9a5defdf35b994352bc1fb"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/definition.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/definition.stdout.txt": {
+      "sizeBytes": 273,
+      "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/help.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/help.stdout.txt": {
+      "sizeBytes": 879,
+      "sha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/missing_manifest_control.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/missing_manifest_control.stdout.txt": {
+      "sizeBytes": 347,
+      "sha256": "7e3a5143e320059d134d25c5d017eaefb6f4ef9c574acb76d5ba7bf245cec251"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/old_seal.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/old_seal.stdout.txt": {
+      "sizeBytes": 326,
+      "sha256": "599ce50a16ab9434b2fab244c0d4babb9f5f5f88a5d2d18270c4414bae439113"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/parent_path_control.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/parent_path_control.stdout.txt": {
+      "sizeBytes": 186,
+      "sha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/raw_receipt_control.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/raw_receipt_control.stdout.txt": {
+      "sizeBytes": 259,
+      "sha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/static_evidence.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/static_evidence.stdout.txt": {
+      "sizeBytes": 13151,
+      "sha256": "c49c5a40f9fc15cd1a3bd042555df64abb579bc9e7b679b093d70056466fede3"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/static_structure.stderr.txt": {
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/cli/static_structure.stdout.txt": {
+      "sizeBytes": 13157,
+      "sha256": "499e538183520e1d9d32d6f1ca490d36b8692830c9c97722aaaa5a8403fd6b84"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/CLI-ACCEPTANCE.json": {
+      "sizeBytes": 10286,
+      "sha256": "35326dffd0998059e6abdea3f65d82a5d1b0bb609a212be4aba2e81d8fdcfd50"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/evidence.schema.json": {
+      "sizeBytes": 17100,
+      "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/contract.md": {
+      "sizeBytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/f10_java.java": {
+      "sizeBytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/f1_java.java": {
+      "sizeBytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/recommendation.md": {
+      "sizeBytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/static_receipt.json": {
+      "sizeBytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/ticket04.md": {
+      "sizeBytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/INPUTS.json": {
+      "sizeBytes": 2139,
+      "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/ORIGIN.json": {
+      "sizeBytes": 4473,
+      "sha256": "ea56f0a31347041111326c650aa008ee9ac8cf298ffa84374544c2f1fd85aacd"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/PLAN.md": {
+      "sizeBytes": 1535,
+      "sha256": "29af15ed897f56606711d96f7e644ed7f2bf225d39c03633605a92aa10d338e0"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/README.md": {
+      "sizeBytes": 3819,
+      "sha256": "656b16f4b2c52cabb5774af6c0bc75dd1100af6b5867e03d70e4208733734cb6"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/record_cli.py": {
+      "sizeBytes": 5220,
+      "sha256": "6bb0cdf6d8de55ee30cc6cc0183f2a62797da5dabbfe69649c5e75a2fe9ea40e"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/RESULT.md": {
+      "sizeBytes": 1824,
+      "sha256": "b08214618b0453ca4f4fa09c6a081b616960a1ed4ea80d2f0bae3e8d87b99aea"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/review-input/FINDINGS.json": {
+      "sizeBytes": 2095,
+      "sha256": "c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/seal.py": {
+      "sizeBytes": 2172,
+      "sha256": "41e2808c49444556967e034ef6edb9d7c0fd7fa7b3e8e3aeee35dd8f7575ab4f"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/SELECTION-GATE.md": {
+      "sizeBytes": 1837,
+      "sha256": "2fd971f305557dc3ba837cc72bf2d1989a109be210784885a705ebfa5c764cd0"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/SHA256.json": {
+      "sizeBytes": 7138,
+      "sha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/static-reference.evidence.json": {
+      "sizeBytes": 3099,
+      "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/verify_logging_evidence.py": {
+      "sizeBytes": 39438,
+      "sha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/verify_logging_evidence.py.diff": {
+      "sizeBytes": 2984,
+      "sha256": "0720c92be27f71edec05b4b2c21d55c921ce8ea808b889a57a6287e3fd207512"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/verify_seal.py": {
+      "sizeBytes": 2282,
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/COVERAGE.json": {
+      "sizeBytes": 1856,
+      "sha256": "be6d089f8866546350c63d72ceda524e79e529f491f1213c297a2b0b9ed35ebf"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/FINDING-TRACE.json": {
+      "sizeBytes": 5833,
+      "sha256": "301707cacda693b5611a95bcca182c6ea20003075a512c69176cd898433d3a27"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/FINDINGS.json": {
+      "sizeBytes": 2095,
+      "sha256": "c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/REVIEW.json": {
+      "sizeBytes": 4230,
+      "sha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/SEAL-RECEIPT.json": {
+      "sizeBytes": 509,
+      "sha256": "6417f92fba84866ad1a125a0cfe8e5953fdaaa6ae7c77b1c42a9eff808901ad6"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/SOURCE-BINDINGS.json": {
+      "sizeBytes": 9273,
+      "sha256": "56e64df33cefdae1068b282db730e8891057b4cfc588ef835cf78117cd965418"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/SPEC.json": {
+      "sizeBytes": 3469,
+      "sha256": "0dff4b895d3903d3f3e24605e59164a5d8cb85117f2f8053c7b9164352852b77"
+    },
+    "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/STANDARDS.json": {
+      "sizeBytes": 1059,
+      "sha256": "70e2621e6cdec56498c887fa16c7f9dc485d14bff80b71b6f799e19869f9465a"
+    },
+    "specs/enhancement-roadmap/research/static-remaining-audit-20261110/REPORT.md": {
+      "sizeBytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    "specs/enhancement-roadmap/spec.md": {
+      "sizeBytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    "specs/enhancement-roadmap/tickets/04-logging-reliability.md": {
+      "sizeBytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    }
+  },
+  "candidateModified": false
+}

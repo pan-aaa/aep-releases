@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V217本地发行已接收）
 
+- B日志隔离r2离线工具正式独审三轴0项，主线实际`seal_review.py audit --sources --expected-seal-sha256 0d438134…`退出0，57审查文件/188225字节/112显式来源通过，已接收可复用工具及使用说明。`B-SPEC-001`仅按静态数据流关闭；11真实CLI，0隔离运行/0计时，行为和性能仍未验证，04保持open。接收见`evidence/logging-isolation-r2-mainline-20261110.json`，说明见工程`docs/logging-isolation-offline.md`。工具不进入APK、不因此重出V217；原r1失败保留。
+
 - SR位置观察r1正式独审已failed（规范0/规格1 P2/工具0），主线实际`finish_review.py audit --sources`退出0，550审查文件/25来源，完整性通过不等于候选接受。`SRPOS-SPEC-001`：未读取的页码/状态以-1冒充有效数值；真实page/override的合法-1不得全局归空。已拒绝并入，作者独占新r2返修，旧失败保持。正式接收见工程`patches/post-v217-release-reception-20261110/SR-OBSERVER-R1-INDEPENDENT-REJECTION.json`。SR恢复仍未证明，V217成品不受影响。现有另一分析线仅在明确校验异常降级标签下核真实OEM回调，不放宽严格reader或发行门禁。
 
 - **V217 已完成完整出包并由主线接收。** 唯一完整构建、最终签名 APK 核验、AEP 独立结构检查及冻结前后检查均退出0；主线实际独立验封退出0，28157文件/1193160765字节，seal `83a8674ab1aeae63aef7ad1de0e5397682749ae7bf6f1723c048109ad925db93`，4成品摘要一致。buildId `multiwindow-05.33.33-20261110-170916058`，APK `0a3ee23328cb69f65fd0c3fb18f7f12bc759c2d58374333200f8c98c6313b7f2`，AEP `aeeea55a4031ca4cab0278ede33f9a6ce647f8f7bbca1641114cc82ee90a4261`。已包含音源跟随、封面顺序、暂停保词r3和SR生命周期诊断；**未包含SR恢复及后续位置观察候选，未装车/发布**。接收见工程 `patches/post-v217-release-reception-20261110/FINAL-RELEASE-RECEPTION.json`，易读交付见 `docs/media-v217-package.md`。以下“尚在验包/待冻结”均为阶段历史。

@@ -1,0 +1,22 @@
+{
+  "name": "captured-with-no-runs",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\tool\\verify_logging_evidence.py",
+    "--root",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\bundle",
+    "--manifest",
+    "controls/captured-with-no-runs.json"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110",
+  "startedAt": "2026-11-10T09:37:48.377150+00:00",
+  "endedAt": "2026-11-10T09:37:48.819675+00:00",
+  "expectedExitCode": 2,
+  "actualExitCode": 2,
+  "toolSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "stdoutSha256": "0a584ed13a6c4714df356dde624b77b2e132f23b351d5a36d39c780f3c7f6a11",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

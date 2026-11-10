@@ -1,0 +1,28 @@
+{
+  "id": "definition_conflict_control",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+    "--check-definition",
+    "--root",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110"
+  ],
+  "cwd": "E:\\muwindown",
+  "startedUtc": "2026-11-10T09:54:05.697271+00:00",
+  "endedUtc": "2026-11-10T09:54:06.029345+00:00",
+  "exitCode": 2,
+  "expectedExitCode": 2,
+  "stdout": {
+    "path": "cli/definition_conflict_control.stdout.txt",
+    "sizeBytes": 228,
+    "sha256": "04907bddb90cd22306d02f29e5fb33b25d902d4e305f89b576ce7f33d4f82cbd"
+  },
+  "stderr": {
+    "path": "cli/definition_conflict_control.stderr.txt",
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

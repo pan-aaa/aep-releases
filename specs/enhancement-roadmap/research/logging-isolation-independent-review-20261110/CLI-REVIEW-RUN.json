@@ -1,0 +1,14 @@
+{
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/run_cli_review.py"
+  ],
+  "cwd": "E:/muwindown",
+  "startedUtc": "2026-11-10T09:37:45.2409893Z",
+  "endedUtc": "2026-11-10T09:37:49.2225503Z",
+  "exitCode": 0,
+  "productionWrites": false
+}

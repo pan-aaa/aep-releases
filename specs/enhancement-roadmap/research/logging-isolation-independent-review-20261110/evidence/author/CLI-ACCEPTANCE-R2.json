@@ -1,0 +1,1294 @@
+{
+  "at": "2026-11-10T17:08:09.760382+08:00",
+  "scope": "actual CLI seams + in-memory syntax compile + six original readbacks; no unit tests",
+  "syntax": [
+    {
+      "path": "capture_sources.py",
+      "sha256": "a6975cba49161bcf923ba2261041a1a68c1c660b5a4955f52f1a02f85fe9175c",
+      "compile": "passed",
+      "ast_nodes": 280
+    },
+    {
+      "path": "define_evidence.py",
+      "sha256": "4d73cc8f3657c66c695073e146e17766c790b7ae41fb4f69516a84623e7fbd6a",
+      "compile": "passed",
+      "ast_nodes": 1756
+    },
+    {
+      "path": "verify_logging_evidence.py",
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+      "compile": "passed",
+      "ast_nodes": 7348
+    },
+    {
+      "path": "record_cli_acceptance.py",
+      "sha256": "3ce275cc8f2b32b29a6a1f9f5663d19c7dfcaadd651dd99f82dc793016246dcb",
+      "compile": "passed",
+      "ast_nodes": 897
+    }
+  ],
+  "commands": [
+    {
+      "id": "help",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "cli-acceptance-r2/help.stdout.txt",
+        "size_bytes": 879,
+        "sha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/help.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "definitions",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--check-definition"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "cli-acceptance-r2/definitions.stdout.txt",
+        "size_bytes": 273,
+        "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/definitions.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "schema": "valid",
+        "case_count": 9,
+        "anchors_checked": 55,
+        "fixed_sources": 6,
+        "historical_runtime_scenarios": 0,
+        "scope": "syntax/structure/source binding only",
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "static_structure",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "--manifest",
+        "static-reference.evidence.json",
+        "--structure-only"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "cli-acceptance-r2/static_structure.stdout.txt",
+        "size_bytes": 13159,
+        "sha256": "594706a90cd1b70719f4234a49a5dc3d7a5591fa95856a05a2eb513e58febb3d"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/static_structure.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "tool": "verify_logging_evidence",
+        "version": 1,
+        "mode": "structure_only",
+        "structure": "valid",
+        "integrity": "valid",
+        "bundle_kind": "static_reference",
+        "root": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "manifest": "static-reference.evidence.json",
+        "manifest_sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8",
+        "artifacts": [
+          {
+            "id": "contract",
+            "path": "inputs/contract.md",
+            "role": "contract",
+            "size_bytes": 7251,
+            "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+            "integrity": "valid"
+          },
+          {
+            "id": "ticket04",
+            "path": "inputs/ticket04.md",
+            "role": "review_notes",
+            "size_bytes": 2514,
+            "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+            "integrity": "valid"
+          },
+          {
+            "id": "recommendation",
+            "path": "inputs/recommendation.md",
+            "role": "review_notes",
+            "size_bytes": 27064,
+            "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+            "integrity": "valid"
+          },
+          {
+            "id": "static_receipt",
+            "path": "inputs/static_receipt.json",
+            "role": "static_receipt",
+            "size_bytes": 6229,
+            "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+            "integrity": "valid"
+          },
+          {
+            "id": "f10_java",
+            "path": "inputs/f10_java.java",
+            "role": "source_java",
+            "size_bytes": 19102,
+            "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+            "integrity": "valid"
+          },
+          {
+            "id": "f1_java",
+            "path": "inputs/f1_java.java",
+            "role": "source_java",
+            "size_bytes": 7626,
+            "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+            "integrity": "valid"
+          }
+        ],
+        "declared_artifact_bytes": 69786,
+        "artifact_bytes_read_and_hashed": 139572,
+        "explicit_artifacts_and_manifest_final_hash_match_initial": true,
+        "cases": [
+          {
+            "case_id": "capacity_legacy",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "empty"
+              },
+              {
+                "channel": "F1",
+                "variant": "empty"
+              },
+              {
+                "channel": "F10",
+                "variant": "exact_fit"
+              },
+              {
+                "channel": "F1",
+                "variant": "exact_fit"
+              },
+              {
+                "channel": "F10",
+                "variant": "one_byte_short"
+              },
+              {
+                "channel": "F1",
+                "variant": "one_byte_short"
+              },
+              {
+                "channel": "F10",
+                "variant": "oversize"
+              },
+              {
+                "channel": "F1",
+                "variant": "oversize"
+              },
+              {
+                "channel": "F10",
+                "variant": "count_limit"
+              },
+              {
+                "channel": "F1",
+                "variant": "count_limit"
+              },
+              {
+                "channel": "F10",
+                "variant": "legacy_and_sentinel"
+              },
+              {
+                "channel": "F1",
+                "variant": "legacy_and_sentinel"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "删除失败、外部增写或中断时不套成功预算；不能把不增长当恢复成功"
+            ]
+          },
+          {
+            "case_id": "utf8",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "ascii"
+              },
+              {
+                "channel": "F1",
+                "variant": "ascii"
+              },
+              {
+                "channel": "F10",
+                "variant": "cjk"
+              },
+              {
+                "channel": "F1",
+                "variant": "cjk"
+              },
+              {
+                "channel": "F10",
+                "variant": "supplementary"
+              },
+              {
+                "channel": "F1",
+                "variant": "supplementary"
+              },
+              {
+                "channel": "F10",
+                "variant": "cr_lf"
+              },
+              {
+                "channel": "F1",
+                "variant": "cr_lf"
+              },
+              {
+                "channel": "F10",
+                "variant": "exact_budget"
+              },
+              {
+                "channel": "F1",
+                "variant": "exact_budget"
+              },
+              {
+                "channel": "F10",
+                "variant": "over_budget"
+              },
+              {
+                "channel": "F1",
+                "variant": "over_budget"
+              },
+              {
+                "channel": "F10",
+                "variant": "recovery_summary"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "Java孤立代理项可被编码器替换；失败部分末行允许，不冒充完整记录"
+            ]
+          },
+          {
+            "case_id": "clock_collision",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "clock_rollback"
+              },
+              {
+                "channel": "F1",
+                "variant": "clock_rollback"
+              },
+              {
+                "channel": "F10",
+                "variant": "mtime_name_tie"
+              },
+              {
+                "channel": "F1",
+                "variant": "mtime_name_tie"
+              },
+              {
+                "channel": "F10",
+                "variant": "name_collision"
+              },
+              {
+                "channel": "F1",
+                "variant": "name_collision"
+              },
+              {
+                "channel": "F10",
+                "variant": "conflict_exhaustion_32"
+              },
+              {
+                "channel": "F1",
+                "variant": "conflict_exhaustion_32"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "跨进程时间控制与完整重试归属须独立审阅"
+            ]
+          },
+          {
+            "case_id": "age",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "below_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "below_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "equal_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "equal_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "above_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "above_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "future_mtime"
+              },
+              {
+                "channel": "F1",
+                "variant": "future_mtime"
+              },
+              {
+                "channel": "F1",
+                "variant": "disabled"
+              },
+              {
+                "channel": "F1",
+                "variant": "no_append"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "失败或未获锁追加不保证清理完成；受管容量淘汰与年龄判据分开"
+            ]
+          },
+          {
+            "case_id": "lock",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "second_process"
+              },
+              {
+                "channel": "F1",
+                "variant": "second_process"
+              },
+              {
+                "channel": "F10",
+                "variant": "same_process_overlap"
+              },
+              {
+                "channel": "F1",
+                "variant": "same_process_overlap"
+              },
+              {
+                "channel": "F10",
+                "variant": "released_recovery"
+              },
+              {
+                "channel": "F1",
+                "variant": "released_recovery"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "tryLock不证明synchronized无等待；未遵守协议的写者不受其约束"
+            ]
+          },
+          {
+            "case_id": "failure_recovery",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "create_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "create_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "open_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "open_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "delete_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "delete_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "write_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "write_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "restored"
+              },
+              {
+                "channel": "F1",
+                "variant": "restored"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "无每次失败持久回执保证；允许失败部分末行；无事务或fsync保证"
+            ]
+          },
+          {
+            "case_id": "path",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "redirected_child"
+              },
+              {
+                "channel": "F1",
+                "variant": "redirected_child"
+              },
+              {
+                "channel": "F10",
+                "variant": "replacement_sequence"
+              },
+              {
+                "channel": "F1",
+                "variant": "replacement_sequence"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "工具路径校验不能证明writer消灭TOCTOU；未复现不等于竞态消除"
+            ]
+          },
+          {
+            "case_id": "lifecycle",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "stop"
+              },
+              {
+                "channel": "F1",
+                "variant": "stop"
+              },
+              {
+                "channel": "F10",
+                "variant": "resume"
+              },
+              {
+                "channel": "F1",
+                "variant": "resume"
+              },
+              {
+                "channel": "F10",
+                "variant": "counter_reset"
+              },
+              {
+                "channel": "F1",
+                "variant": "counter_reset"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "文件出现不等于每条完成；不模拟断电或声称持久性"
+            ]
+          },
+          {
+            "case_id": "io_latency",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "normal"
+              },
+              {
+                "channel": "F1",
+                "variant": "normal"
+              },
+              {
+                "channel": "F10",
+                "variant": "contention"
+              },
+              {
+                "channel": "F1",
+                "variant": "contention"
+              },
+              {
+                "channel": "F10",
+                "variant": "failure"
+              },
+              {
+                "channel": "F1",
+                "variant": "failure"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "性能阈值unknown；无设备预算不输出性能通过或卡顿已解决"
+            ]
+          }
+        ],
+        "case_count": 9,
+        "run_count": 0,
+        "missing_materials": [
+          "capacity_legacy: no real isolation run materials",
+          "utf8: no real isolation run materials",
+          "clock_collision: no real isolation run materials",
+          "age: no real isolation run materials",
+          "lock: no real isolation run materials",
+          "failure_recovery: no real isolation run materials",
+          "path: no real isolation run materials",
+          "lifecycle: no real isolation run materials",
+          "io_latency: no real isolation run materials"
+        ],
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "performance": "unverified",
+        "mechanical_constraints": "unverified",
+        "authenticity": "not established by digest; requires provenance and independent review",
+        "limits": {
+          "manifest_json_bytes": 4194304,
+          "artifact_bytes": 67108864,
+          "total_artifact_bytes": 268435456,
+          "cumulative_artifact_read_bytes": 1073741824,
+          "timing_samples_per_run": 200000
+        },
+        "scope_limits": [
+          "No writer executed; no collection or network; only declared paths read.",
+          "No automatic behavioral pass, TOCTOU elimination, power-loss guarantee or performance pass.",
+          "Inventory completeness, runtime attribution and clock observations are capture claims."
+        ],
+        "exit_code": 0
+      }
+    },
+    {
+      "id": "static_evidence",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "--manifest",
+        "static-reference.evidence.json"
+      ],
+      "exit_code": 3,
+      "stdout": {
+        "path": "cli-acceptance-r2/static_evidence.stdout.txt",
+        "size_bytes": 13153,
+        "sha256": "47889dc54ff36487248cf3a1a16eceafaa4e3f8cebb15dba38c52103f55726e4"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/static_evidence.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "tool": "verify_logging_evidence",
+        "version": 1,
+        "mode": "evidence",
+        "structure": "valid",
+        "integrity": "valid",
+        "bundle_kind": "static_reference",
+        "root": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "manifest": "static-reference.evidence.json",
+        "manifest_sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8",
+        "artifacts": [
+          {
+            "id": "contract",
+            "path": "inputs/contract.md",
+            "role": "contract",
+            "size_bytes": 7251,
+            "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+            "integrity": "valid"
+          },
+          {
+            "id": "ticket04",
+            "path": "inputs/ticket04.md",
+            "role": "review_notes",
+            "size_bytes": 2514,
+            "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+            "integrity": "valid"
+          },
+          {
+            "id": "recommendation",
+            "path": "inputs/recommendation.md",
+            "role": "review_notes",
+            "size_bytes": 27064,
+            "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+            "integrity": "valid"
+          },
+          {
+            "id": "static_receipt",
+            "path": "inputs/static_receipt.json",
+            "role": "static_receipt",
+            "size_bytes": 6229,
+            "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+            "integrity": "valid"
+          },
+          {
+            "id": "f10_java",
+            "path": "inputs/f10_java.java",
+            "role": "source_java",
+            "size_bytes": 19102,
+            "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+            "integrity": "valid"
+          },
+          {
+            "id": "f1_java",
+            "path": "inputs/f1_java.java",
+            "role": "source_java",
+            "size_bytes": 7626,
+            "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+            "integrity": "valid"
+          }
+        ],
+        "declared_artifact_bytes": 69786,
+        "artifact_bytes_read_and_hashed": 139572,
+        "explicit_artifacts_and_manifest_final_hash_match_initial": true,
+        "cases": [
+          {
+            "case_id": "capacity_legacy",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "empty"
+              },
+              {
+                "channel": "F1",
+                "variant": "empty"
+              },
+              {
+                "channel": "F10",
+                "variant": "exact_fit"
+              },
+              {
+                "channel": "F1",
+                "variant": "exact_fit"
+              },
+              {
+                "channel": "F10",
+                "variant": "one_byte_short"
+              },
+              {
+                "channel": "F1",
+                "variant": "one_byte_short"
+              },
+              {
+                "channel": "F10",
+                "variant": "oversize"
+              },
+              {
+                "channel": "F1",
+                "variant": "oversize"
+              },
+              {
+                "channel": "F10",
+                "variant": "count_limit"
+              },
+              {
+                "channel": "F1",
+                "variant": "count_limit"
+              },
+              {
+                "channel": "F10",
+                "variant": "legacy_and_sentinel"
+              },
+              {
+                "channel": "F1",
+                "variant": "legacy_and_sentinel"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "删除失败、外部增写或中断时不套成功预算；不能把不增长当恢复成功"
+            ]
+          },
+          {
+            "case_id": "utf8",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "ascii"
+              },
+              {
+                "channel": "F1",
+                "variant": "ascii"
+              },
+              {
+                "channel": "F10",
+                "variant": "cjk"
+              },
+              {
+                "channel": "F1",
+                "variant": "cjk"
+              },
+              {
+                "channel": "F10",
+                "variant": "supplementary"
+              },
+              {
+                "channel": "F1",
+                "variant": "supplementary"
+              },
+              {
+                "channel": "F10",
+                "variant": "cr_lf"
+              },
+              {
+                "channel": "F1",
+                "variant": "cr_lf"
+              },
+              {
+                "channel": "F10",
+                "variant": "exact_budget"
+              },
+              {
+                "channel": "F1",
+                "variant": "exact_budget"
+              },
+              {
+                "channel": "F10",
+                "variant": "over_budget"
+              },
+              {
+                "channel": "F1",
+                "variant": "over_budget"
+              },
+              {
+                "channel": "F10",
+                "variant": "recovery_summary"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "Java孤立代理项可被编码器替换；失败部分末行允许，不冒充完整记录"
+            ]
+          },
+          {
+            "case_id": "clock_collision",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "clock_rollback"
+              },
+              {
+                "channel": "F1",
+                "variant": "clock_rollback"
+              },
+              {
+                "channel": "F10",
+                "variant": "mtime_name_tie"
+              },
+              {
+                "channel": "F1",
+                "variant": "mtime_name_tie"
+              },
+              {
+                "channel": "F10",
+                "variant": "name_collision"
+              },
+              {
+                "channel": "F1",
+                "variant": "name_collision"
+              },
+              {
+                "channel": "F10",
+                "variant": "conflict_exhaustion_32"
+              },
+              {
+                "channel": "F1",
+                "variant": "conflict_exhaustion_32"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "跨进程时间控制与完整重试归属须独立审阅"
+            ]
+          },
+          {
+            "case_id": "age",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "below_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "below_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "equal_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "equal_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "above_age"
+              },
+              {
+                "channel": "F1",
+                "variant": "above_age"
+              },
+              {
+                "channel": "F10",
+                "variant": "future_mtime"
+              },
+              {
+                "channel": "F1",
+                "variant": "future_mtime"
+              },
+              {
+                "channel": "F1",
+                "variant": "disabled"
+              },
+              {
+                "channel": "F1",
+                "variant": "no_append"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "失败或未获锁追加不保证清理完成；受管容量淘汰与年龄判据分开"
+            ]
+          },
+          {
+            "case_id": "lock",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "second_process"
+              },
+              {
+                "channel": "F1",
+                "variant": "second_process"
+              },
+              {
+                "channel": "F10",
+                "variant": "same_process_overlap"
+              },
+              {
+                "channel": "F1",
+                "variant": "same_process_overlap"
+              },
+              {
+                "channel": "F10",
+                "variant": "released_recovery"
+              },
+              {
+                "channel": "F1",
+                "variant": "released_recovery"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "tryLock不证明synchronized无等待；未遵守协议的写者不受其约束"
+            ]
+          },
+          {
+            "case_id": "failure_recovery",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "create_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "create_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "open_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "open_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "delete_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "delete_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "write_denied"
+              },
+              {
+                "channel": "F1",
+                "variant": "write_denied"
+              },
+              {
+                "channel": "F10",
+                "variant": "restored"
+              },
+              {
+                "channel": "F1",
+                "variant": "restored"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "无每次失败持久回执保证；允许失败部分末行；无事务或fsync保证"
+            ]
+          },
+          {
+            "case_id": "path",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "redirected_child"
+              },
+              {
+                "channel": "F1",
+                "variant": "redirected_child"
+              },
+              {
+                "channel": "F10",
+                "variant": "replacement_sequence"
+              },
+              {
+                "channel": "F1",
+                "variant": "replacement_sequence"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "工具路径校验不能证明writer消灭TOCTOU；未复现不等于竞态消除"
+            ]
+          },
+          {
+            "case_id": "lifecycle",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "stop"
+              },
+              {
+                "channel": "F1",
+                "variant": "stop"
+              },
+              {
+                "channel": "F10",
+                "variant": "resume"
+              },
+              {
+                "channel": "F1",
+                "variant": "resume"
+              },
+              {
+                "channel": "F10",
+                "variant": "counter_reset"
+              },
+              {
+                "channel": "F1",
+                "variant": "counter_reset"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "文件出现不等于每条完成；不模拟断电或声称持久性"
+            ]
+          },
+          {
+            "case_id": "io_latency",
+            "declared_state": "not_run",
+            "behavior": "unverified",
+            "materials": "incomplete",
+            "uncovered_declared_variants": [
+              {
+                "channel": "F10",
+                "variant": "normal"
+              },
+              {
+                "channel": "F1",
+                "variant": "normal"
+              },
+              {
+                "channel": "F10",
+                "variant": "contention"
+              },
+              {
+                "channel": "F1",
+                "variant": "contention"
+              },
+              {
+                "channel": "F10",
+                "variant": "failure"
+              },
+              {
+                "channel": "F1",
+                "variant": "failure"
+              }
+            ],
+            "runs": [],
+            "unknown_boundaries": [
+              "性能阈值unknown；无设备预算不输出性能通过或卡顿已解决"
+            ]
+          }
+        ],
+        "case_count": 9,
+        "run_count": 0,
+        "missing_materials": [
+          "capacity_legacy: no real isolation run materials",
+          "utf8: no real isolation run materials",
+          "clock_collision: no real isolation run materials",
+          "age: no real isolation run materials",
+          "lock: no real isolation run materials",
+          "failure_recovery: no real isolation run materials",
+          "path: no real isolation run materials",
+          "lifecycle: no real isolation run materials",
+          "io_latency: no real isolation run materials"
+        ],
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "performance": "unverified",
+        "mechanical_constraints": "unverified",
+        "authenticity": "not established by digest; requires provenance and independent review",
+        "limits": {
+          "manifest_json_bytes": 4194304,
+          "artifact_bytes": 67108864,
+          "total_artifact_bytes": 268435456,
+          "cumulative_artifact_read_bytes": 1073741824,
+          "timing_samples_per_run": 200000
+        },
+        "scope_limits": [
+          "No writer executed; no collection or network; only declared paths read.",
+          "No automatic behavioral pass, TOCTOU elimination, power-loss guarantee or performance pass.",
+          "Inventory completeness, runtime attribution and clock observations are capture claims."
+        ],
+        "exit_code": 3
+      }
+    },
+    {
+      "id": "parent_path_rejection",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "--manifest",
+        "../13-logging-isolation-contract.md"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "path": "cli-acceptance-r2/parent_path_rejection.stdout.txt",
+        "size_bytes": 186,
+        "sha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/parent_path_rejection.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "structure": "invalid",
+        "integrity": "not_accepted",
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "error": "empty/dot file name",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "raw_receipt_rejection",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110",
+        "--manifest",
+        "inputs/static_receipt.json"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "path": "cli-acceptance-r2/raw_receipt_rejection.stdout.txt",
+        "size_bytes": 259,
+        "sha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/raw_receipt_rejection.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "structure": "invalid",
+        "integrity": "not_accepted",
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "error": "$: missing ['artifacts', 'cases', 'description', 'kind', 'performance_threshold', 'version']",
+        "exit_code": 2
+      }
+    },
+    {
+      "id": "missing_manifest_rejection",
+      "started_at": null,
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "path": "cli-acceptance-r2/missing_manifest_rejection.stdout.txt",
+        "size_bytes": 225,
+        "sha256": "1fa244365f890c28b6d2a2e3ab2f8344fce413f694785a414a58dc7b24428088"
+      },
+      "stderr": {
+        "path": "cli-acceptance-r2/missing_manifest_rejection.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reported": {
+        "structure": "invalid",
+        "integrity": "not_accepted",
+        "behavior": "unverified",
+        "performance_threshold": "unknown",
+        "error": "--root and --manifest are required for evidence validation",
+        "exit_code": 2
+      }
+    }
+  ],
+  "originals": [
+    {
+      "id": "contract",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\13-logging-isolation-contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "unchanged": true
+    },
+    {
+      "id": "ticket04",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\04-logging-reliability.md",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "unchanged": true
+    },
+    {
+      "id": "recommendation",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\static-remaining-audit-20261110\\REPORT.md",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "unchanged": true
+    },
+    {
+      "id": "static_receipt",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\evidence\\logging-contract-20261108\\receipt.json",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "unchanged": true
+    },
+    {
+      "id": "f10_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "unchanged": true
+    },
+    {
+      "id": "f1_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "unchanged": true
+    }
+  ],
+  "real_isolation_runs": 0,
+  "real_timing_samples": 0,
+  "unit_tests_added_or_run": false,
+  "recovery_note": "All seven child exits were actually printed by failed recorder in tool chunk 2e52cc; original stdout/stderr preserved. Per-call timestamps were not persisted and remain null. No child was rerun. Syntax entries describe recorder recovery-time source. Recovered return codes agree with original printed actual exits."
+}

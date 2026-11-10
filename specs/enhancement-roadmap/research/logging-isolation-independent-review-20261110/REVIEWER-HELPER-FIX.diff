@@ -1,0 +1,18 @@
+--- reviewer-helper-attempt1
++++ reviewer-helper-corrected
+@@ -55,7 +55,7 @@
+     for child in rule.get('anyOf', []):
+         inspect(child)
+ inspect(schema)
+-assert seen_keywords == constants['SCHEMA_KEYS']
++assert seen_keywords <= constants['SCHEMA_KEYS']
+ assert [x['id'] for x in catalogue['cases']] == list(constants['CASE_IDS'])
+ assert catalogue['contracts']['f10_exempt_legacy'] == sorted(constants['LEGACY_F10'])
+ assert catalogue['contracts']['f1_matching_legacy_exempt'] is False
+@@ -94,5 +94,5 @@
+         mode = ast.literal_eval(node.args[0]) if node.args else 'r'
+         explicit_opens.append({'line':node.lineno,'mode':mode})
+         assert mode == 'rb'
+-save('DEFINITION-REVIEW.json', {'status':'reviewed-actual-fixed-definitions', 'verifierSha256':sha(T/'verify_logging_evidence.py'), 'schemaSha256':sha(T/'evidence.schema.json'), 'caseCount':9, 'anchorCount':55, 'fixedSnapshotCount':6, 'keywordsInActualSchema':sorted(seen_keywords), 'allActualKeywordsHaveReviewedValidatorBranches':True, 'schemaObjectDefinitions':object_count, 'directLocalReferenceCount':reference_count, 'referenceSiblingKeywordsAbsent':True, 'openCalls':explicit_opens, 'imports':imports, 'cases':case_rows, 'anchors':anchor_rows, 'runtimeDataBranchExecuted':False, 'behavior':'unverified', 'performance_threshold':'unknown', 'performance':'unverified', 'note':'Structural definitions and full source reading do not prove the nine runtime scenarios; open Spec finding is recorded separately.'})
++save('DEFINITION-REVIEW.json', {'status':'reviewed-actual-fixed-definitions', 'verifierSha256':sha(T/'verify_logging_evidence.py'), 'schemaSha256':sha(T/'evidence.schema.json'), 'caseCount':9, 'anchorCount':55, 'fixedSnapshotCount':6, 'keywordsInActualSchema':sorted(seen_keywords), 'supportedButUnusedKeywords':sorted(constants['SCHEMA_KEYS']-seen_keywords), 'allActualKeywordsHaveReviewedValidatorBranches':True, 'schemaObjectDefinitions':object_count, 'directLocalReferenceCount':reference_count, 'referenceSiblingKeywordsAbsent':True, 'openCalls':explicit_opens, 'imports':imports, 'cases':case_rows, 'anchors':anchor_rows, 'runtimeDataBranchExecuted':False, 'behavior':'unverified', 'performance_threshold':'unknown', 'performance':'unverified', 'note':'Structural definitions and full source reading do not prove the nine runtime scenarios; open Spec finding is recorded separately.'})
+ print(json.dumps({'status':'reviewed-actual-fixed-definitions','cases':9,'anchors':55,'fixedSnapshots':6,'schemaKeywords':len(seen_keywords),'runtimeDataBranchExecuted':False}))

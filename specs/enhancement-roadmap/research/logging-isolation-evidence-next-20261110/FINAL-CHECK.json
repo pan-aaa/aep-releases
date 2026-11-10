@@ -1,0 +1,85 @@
+{
+  "at": "2026-11-10T17:17:45.324615+08:00",
+  "scope": "source/syntax/current CLI output integrity; not unit or runtime tests",
+  "syntax": [
+    {
+      "path": "capture_sources.py",
+      "sha256": "a6975cba49161bcf923ba2261041a1a68c1c660b5a4955f52f1a02f85fe9175c",
+      "in_memory_syntax": "valid"
+    },
+    {
+      "path": "define_evidence.py",
+      "sha256": "4d73cc8f3657c66c695073e146e17766c790b7ae41fb4f69516a84623e7fbd6a",
+      "in_memory_syntax": "valid"
+    },
+    {
+      "path": "verify_logging_evidence.py",
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+      "in_memory_syntax": "valid"
+    },
+    {
+      "path": "record_cli_acceptance.py",
+      "sha256": "3ce275cc8f2b32b29a6a1f9f5663d19c7dfcaadd651dd99f82dc793016246dcb",
+      "in_memory_syntax": "valid"
+    },
+    {
+      "path": "verify_seal.py",
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf",
+      "in_memory_syntax": "valid"
+    },
+    {
+      "path": "seal_delivery.py",
+      "sha256": "3868b53526ff1d3e60fe4b3114b98e00cfa44b33d79f00faf312f1ba8204e0f9",
+      "in_memory_syntax": "valid"
+    }
+  ],
+  "originals": [
+    {
+      "id": "contract",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "unchanged": true
+    },
+    {
+      "id": "ticket04",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "unchanged": true
+    },
+    {
+      "id": "recommendation",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "unchanged": true
+    },
+    {
+      "id": "static_receipt",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "unchanged": true
+    },
+    {
+      "id": "f10_java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "unchanged": true
+    },
+    {
+      "id": "f1_java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "unchanged": true
+    }
+  ],
+  "current_verifier_cli_binding": true,
+  "actual_cli_seams": 7,
+  "actual_exit_codes": {
+    "help": 0,
+    "definitions": 0,
+    "static_structure": 0,
+    "static_evidence": 3,
+    "parent_path_rejection": 2,
+    "raw_receipt_rejection": 2,
+    "missing_manifest_rejection": 2
+  },
+  "case_count": 9,
+  "anchors": 55,
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "real_isolation_runs": 0,
+  "real_timing_samples": 0
+}

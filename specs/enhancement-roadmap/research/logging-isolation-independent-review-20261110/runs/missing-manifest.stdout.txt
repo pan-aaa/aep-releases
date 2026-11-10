@@ -1,0 +1,8 @@
+{
+  "structure": "invalid",
+  "integrity": "not_accepted",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "error": "[WinError 2] 系统找不到指定的文件。: 'E:\\\\muwindown\\\\specs\\\\enhancement-roadmap\\\\research\\\\logging-isolation-independent-review-20261110\\\\bundle\\\\absent.evidence.json'",
+  "exit_code": 2
+}

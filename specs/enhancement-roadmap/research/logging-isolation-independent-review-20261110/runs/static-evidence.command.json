@@ -1,0 +1,22 @@
+{
+  "name": "static-evidence",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\tool\\verify_logging_evidence.py",
+    "--root",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\bundle",
+    "--manifest",
+    "static-reference.evidence.json"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110",
+  "startedAt": "2026-11-10T09:37:46.616713+00:00",
+  "endedAt": "2026-11-10T09:37:47.158451+00:00",
+  "expectedExitCode": 3,
+  "actualExitCode": 3,
+  "toolSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "stdoutSha256": "e051859777420ee1c45297357c5d3daf8ae68b6be6e1585f68ca133f7d2919be",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

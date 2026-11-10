@@ -1,0 +1,738 @@
+{
+  "status": "reviewed-actual-fixed-definitions",
+  "verifierSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "schemaSha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021",
+  "caseCount": 9,
+  "anchorCount": 55,
+  "fixedSnapshotCount": 6,
+  "keywordsInActualSchema": [
+    "$defs",
+    "$id",
+    "$ref",
+    "$schema",
+    "additionalProperties",
+    "anyOf",
+    "const",
+    "enum",
+    "items",
+    "maxItems",
+    "maxLength",
+    "maximum",
+    "minItems",
+    "minLength",
+    "minimum",
+    "pattern",
+    "properties",
+    "required",
+    "title",
+    "type"
+  ],
+  "supportedButUnusedKeywords": [
+    "description"
+  ],
+  "allActualKeywordsHaveReviewedValidatorBranches": true,
+  "schemaObjectDefinitions": 13,
+  "directLocalReferenceCount": 9,
+  "referenceSiblingKeywordsAbsent": true,
+  "openCalls": [
+    {
+      "line": 99,
+      "mode": "rb"
+    }
+  ],
+  "imports": [
+    "argparse",
+    "hashlib",
+    "json",
+    "math",
+    "os",
+    "re",
+    "stat",
+    "sys"
+  ],
+  "cases": [
+    {
+      "id": "capacity_legacy",
+      "sourceAnchors": 7,
+      "variants": [
+        "empty",
+        "exact_fit",
+        "one_byte_short",
+        "oversize",
+        "count_limit",
+        "legacy_and_sentinel"
+      ],
+      "variantChannelPairs": 12,
+      "criteria": [
+        "成功写入后每卷<=10000000B，F10<=2卷、F1<=5卷；目录总量不等于受管量",
+        "F10固定旧名不删除且不计预算；F1匹配旧卷计入预算",
+        "F10从新到旧找任一容纳卷，F1只尝试最新卷；F10空卷须含卷头开销"
+      ],
+      "unknownBoundaries": [
+        "删除失败、外部增写或中断时不套成功预算；不能把不增长当恢复成功"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "utf8",
+      "sourceAnchors": 5,
+      "variants": [
+        "ascii",
+        "cjk",
+        "supplementary",
+        "cr_lf",
+        "exact_budget",
+        "over_budget",
+        "recovery_summary"
+      ],
+      "variantChannelPairs": 13,
+      "criteria": [
+        "严格UTF-8；单条含时间戳/标签/截断标志/换行，F10<=32768B、F1<=262144B",
+        "F10恢复摘要包含在32768B内，卷头另计；CR/LF置空格，完整记录仅末尾换行"
+      ],
+      "unknownBoundaries": [
+        "Java孤立代理项可被编码器替换；失败部分末行允许，不冒充完整记录"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "clock_collision",
+      "sourceAnchors": 4,
+      "variants": [
+        "clock_rollback",
+        "mtime_name_tie",
+        "name_collision",
+        "conflict_exhaustion_32"
+      ],
+      "variantChannelPairs": 8,
+      "criteria": [
+        "mtime后文件名排序；F10分钟/F1秒命名，至多32次创建尝试",
+        "耗尽后本次终止并诊断；不能以文件名推断事件时间单调"
+      ],
+      "unknownBoundaries": [
+        "跨进程时间控制与完整重试归属须独立审阅"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "age",
+      "sourceAnchors": 4,
+      "variants": [
+        "below_age",
+        "equal_age",
+        "above_age",
+        "future_mtime",
+        "disabled",
+        "no_append"
+      ],
+      "variantChannelPairs": 10,
+      "criteria": [
+        "F1仅开启且非null消息的追加链清理，now-mtime严格>259200000才因年龄过期",
+        "等于阈值和未来mtime不因年龄清；F10不做年龄清理",
+        "容量/超大等其他删除原因须分别归属，不能把未来mtime解释成绝对禁止删除"
+      ],
+      "unknownBoundaries": [
+        "失败或未获锁追加不保证清理完成；受管容量淘汰与年龄判据分开"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "lock",
+      "sourceAnchors": 7,
+      "variants": [
+        "second_process",
+        "same_process_overlap",
+        "released_recovery"
+      ],
+      "variantChannelPairs": 6,
+      "criteria": [
+        "未获锁不写数据，释放后恢复；计数或节流诊断可追溯"
+      ],
+      "unknownBoundaries": [
+        "tryLock不证明synchronized无等待；未遵守协议的写者不受其约束"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "failure_recovery",
+      "sourceAnchors": 7,
+      "variants": [
+        "create_denied",
+        "open_denied",
+        "delete_denied",
+        "write_denied",
+        "restored"
+      ],
+      "variantChannelPairs": 10,
+      "criteria": [
+        "日志异常不传播宿主；F10恢复摘要可对账；F1诊断不递归"
+      ],
+      "unknownBoundaries": [
+        "无每次失败持久回执保证；允许失败部分末行；无事务或fsync保证"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "path",
+      "sourceAnchors": 5,
+      "variants": [
+        "redirected_child",
+        "replacement_sequence"
+      ],
+      "variantChannelPairs": 4,
+      "criteria": [
+        "已存在重定向拒绝或跳过；证据包自身拒绝越界/重解析路径"
+      ],
+      "unknownBoundaries": [
+        "工具路径校验不能证明writer消灭TOCTOU；未复现不等于竞态消除"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "lifecycle",
+      "sourceAnchors": 6,
+      "variants": [
+        "stop",
+        "resume",
+        "counter_reset"
+      ],
+      "variantChannelPairs": 6,
+      "criteria": [
+        "磁盘按现有规则续写，内存计数不跨进程承诺持久"
+      ],
+      "unknownBoundaries": [
+        "文件出现不等于每条完成；不模拟断电或声称持久性"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    },
+    {
+      "id": "io_latency",
+      "sourceAnchors": 6,
+      "variants": [
+        "normal",
+        "contention",
+        "failure"
+      ],
+      "variantChannelPairs": 6,
+      "criteria": [
+        "仅报告n/p50/p95/p99/max及可追溯原始分布，nearest-rank整数纳秒",
+        "entry_total包含调用前等待到close及诊断返回；stage分布不能冒充端到端"
+      ],
+      "unknownBoundaries": [
+        "性能阈值unknown；无设备预算不输出性能通过或卡顿已解决"
+      ],
+      "runtimeEvidenceRuns": 0,
+      "timingSamples": 0
+    }
+  ],
+  "anchors": [
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 13,
+      "end": 30,
+      "selectedTextSha256": "2fd38ccded622be7144b172169041f0fe8ec4ed0601e8665d3c4c4b2f2c9b9d3",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "ticket04",
+      "path": "inputs/ticket04.md",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "start": 1,
+      "end": 29,
+      "selectedTextSha256": "73aca0d9042f84decce1b36a4bad3b3c40a5cdd27211d5f4c8843daeeafb6dcb",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "recommendation",
+      "path": "inputs/recommendation.md",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "start": 51,
+      "end": 58,
+      "selectedTextSha256": "59da341f18471346ae99e5761d8e42c637013871f371d3fb2b54b5dadb57432d",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "static_receipt",
+      "path": "inputs/static_receipt.json",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "start": 1,
+      "end": 124,
+      "selectedTextSha256": "3c9aec7bf903b142b5a41322dd299d0f88ca2688ac9cc51186e4d656c970911d",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 36,
+      "end": 36,
+      "selectedTextSha256": "c613aa3dcfbecca59f6400e0f79b8eef3b3e0a74840321536760db16c95275c1",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 25,
+      "end": 29,
+      "selectedTextSha256": "e777d286ec6213f2173d220cd1afd0fbbe9ae4d87c907cd1058294e8422210a8",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 218,
+      "selectedTextSha256": "5f061726c87f714f7309852006c34d789b7f7051d6be7a716d9cfa6cc6dab528",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 238,
+      "end": 254,
+      "selectedTextSha256": "1a5daecba5a6ba480fbc568c8d9cd42e38353f188bb4784b171fa2f2ef111062",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 12,
+      "end": 15,
+      "selectedTextSha256": "e28cd6acbed9a4e3e49a44c63110d8f8735dbf96c1566faa79659cbce8b14ff7",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 67,
+      "end": 71,
+      "selectedTextSha256": "939beb3e427c3c781a271f1a197d2b0acafd697bcfbd18c3b6735a31f876e817",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 95,
+      "end": 134,
+      "selectedTextSha256": "b7c2b34289e16fd4780ff96b6f72b1c4a25512a8ccce409338aca4aae9449476",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 37,
+      "end": 37,
+      "selectedTextSha256": "0aa7ddd340a6a5a9d5589e4172a2eed8080bed2b18263cabf03d56efb2f79ca1",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 149,
+      "end": 164,
+      "selectedTextSha256": "bd753e7ec61a5d4af20bc59288294203c613658430572ec152debbb5f2d11542",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 274,
+      "end": 295,
+      "selectedTextSha256": "076bbc27bf18c2568411bf9424186d55a20390c43a48d5f02777a6fc81acdd58",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 92,
+      "end": 93,
+      "selectedTextSha256": "90056f45ebd736ee4abd7d36e98d359c81ab32bfc5a4c17d49e7ac6c7d78d6d6",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 133,
+      "end": 138,
+      "selectedTextSha256": "e110319ee597665cfc5eaa90b7d3dd0d80eacc83126ad0616d6c29b467783af6",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 38,
+      "end": 38,
+      "selectedTextSha256": "38b0b759c1a137ba0731fba9c4f7ade843c2b3cd869747c3a2fd18e29ed7e37f",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 177,
+      "end": 209,
+      "selectedTextSha256": "8f23836db7787aa1d2e9fd50014f20f6618f058f0855a0b57f4f1111ebeb85e6",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 245,
+      "end": 248,
+      "selectedTextSha256": "a0c62240bbc046c94dd9d2d87ab7c8f0d5e01ac41a13975ec191ecbd981f6772",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 104,
+      "end": 131,
+      "selectedTextSha256": "c60e916e7918ef97984cacc13b70c25c5c0fdb836e0a6168c02ce17a5e28e99b",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 39,
+      "end": 39,
+      "selectedTextSha256": "3b660d0e38a7edc3c70cccf4cea987ae1f178b5601d5d1bb33a7b073d3641364",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 199,
+      "selectedTextSha256": "b16d9e5788202dc61ae7af0a3ee52ee02a7e8e22c775507379c12ba44250cbd4",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 75,
+      "selectedTextSha256": "f841fba2a580a76218bc2e81972c5877dab643d3ac1d3a1759b885ffc99f1817",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 94,
+      "end": 102,
+      "selectedTextSha256": "3113e39a4252021145613cc5dba835e021546e0237f5e198f7fff995a7827f50",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 40,
+      "end": 40,
+      "selectedTextSha256": "8232631e719fa2e175ef2374accb0ddee2a9a77394d53367cde8e3f26dc136e8",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 120,
+      "end": 145,
+      "selectedTextSha256": "48e18f237486003d350b58e02bdb210d571ce59f0b58214de3ac4695fc000067",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 224,
+      "end": 227,
+      "selectedTextSha256": "cf72fced2113891742a9504994a31f03cc84fb50ba245cd152e718505a91619c",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 269,
+      "selectedTextSha256": "e0fc0b3d7818e5d83dc49959f64d3c46de75834bfe793b9c15f987b6df02fee4",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 61,
+      "end": 64,
+      "selectedTextSha256": "5666432a1c25bc809988e7b96421cc5388db99c6e2646a901a4628dd7f37a6b6",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 91,
+      "selectedTextSha256": "7514b69ab23d0e85235d78e08243180fe008df7f952c546bafe415a1fb35c9aa",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 140,
+      "end": 145,
+      "selectedTextSha256": "347a3b05fcafbbb828cb229be83f753917c1da9aa5a2520f2b6c4bf08cd8db80",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 41,
+      "end": 41,
+      "selectedTextSha256": "ced64a8b2ddc5d95d1c0caac5c311f5447699771ca6166ceffc3354cd4e08e3e",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 211,
+      "end": 227,
+      "selectedTextSha256": "1f496ab5a89be3e7bff56c38c695dc3b6ec5b12e068973226eed4cbe850a6e36",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 270,
+      "selectedTextSha256": "1e9048b397061e1f240a7214ec5990540c602bb253c7303ddbadcade10c77bf9",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 152,
+      "end": 164,
+      "selectedTextSha256": "b78146240355c1454ed29b2cfc9a13762bee76236de27d2baa088cd26782e080",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 34,
+      "end": 57,
+      "selectedTextSha256": "d6819f4c5d92a1deba293c2f6b6f4ab4e098b12d634b6a251e043561ff379389",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 116,
+      "end": 120,
+      "selectedTextSha256": "16911b905b0b1cdbc29f3acf928aa06ba375432b7318995452f8bde70bf837c7",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 133,
+      "end": 150,
+      "selectedTextSha256": "e2233603a75b533b6671d0adc365fefb0e66476470b0741e0fcbc200248a9ca1",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 42,
+      "end": 42,
+      "selectedTextSha256": "c7addd8f96e9fc11a3714b13382f71947e7a8c3e2bf085692f2e25bdeea3ff7e",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 123,
+      "end": 147,
+      "selectedTextSha256": "db65efa0ee0636e01e45d0fc62c83c4e634e8422bf3b30c89a78babb37644224",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 230,
+      "end": 253,
+      "selectedTextSha256": "827d61134f94973c2766b10cfa88dabff0bb515f094b3180ce9362e59b0e5d82",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 22,
+      "end": 31,
+      "selectedTextSha256": "c87a6bf7d0e5c3f69dedd43d4e110d42e76f09005fd8a5c988aa799b2a174105",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 67,
+      "end": 85,
+      "selectedTextSha256": "bc2e0de613a0244fb988c2d0df1676f6f10724844f4a76c78883fa4cfd703eec",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 43,
+      "end": 43,
+      "selectedTextSha256": "5e7d89da2bc16dd8a8a159f377d2112133cfd9da3fe78eaa9458383420bca41a",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 31,
+      "end": 44,
+      "selectedTextSha256": "60a8326424ed8fa3ac3125da09363bb3df0d260268b5ca4cae6fa2c7f6096c61",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 209,
+      "selectedTextSha256": "9154a79fcfbb9f0b0c5f6fcdd5445c2bb8a8f49203ec76878c68bd73aa918f32",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 223,
+      "end": 226,
+      "selectedTextSha256": "3c1166e9dec1e7297db2ddc86bcb36b454ad1da6abdb1e591062c42c099ddb66",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 16,
+      "end": 19,
+      "selectedTextSha256": "a2381f19ec2025d05168acc7082fcd076fd0b43b3bd19a429e8f9da441d7d0b8",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 95,
+      "end": 134,
+      "selectedTextSha256": "b7c2b34289e16fd4780ff96b6f72b1c4a25512a8ccce409338aca4aae9449476",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 44,
+      "end": 44,
+      "selectedTextSha256": "16c02cf0fcbb3e2586391b8f3c83f9ab3a0d45ae6bcb5ba94356e6bbf781c465",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 120,
+      "end": 145,
+      "selectedTextSha256": "48e18f237486003d350b58e02bdb210d571ce59f0b58214de3ac4695fc000067",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 222,
+      "selectedTextSha256": "c392ff110f91b57e23a241676b2bfc22bb2ec6d06249212dd6f69e7bbed0d966",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 270,
+      "selectedTextSha256": "1e9048b397061e1f240a7214ec5990540c602bb253c7303ddbadcade10c77bf9",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 34,
+      "end": 39,
+      "selectedTextSha256": "6068152c5813393fa8d66145dd2d4874c444d0fb353bf9d0363d075896492c48",
+      "lineRangeExists": true
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 150,
+      "selectedTextSha256": "142b9c087dba8a755b0911cafe887db09d7421eebb015b10886d6951bed854c7",
+      "lineRangeExists": true
+    }
+  ],
+  "runtimeDataBranchExecuted": false,
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "performance": "unverified",
+  "note": "Structural definitions and full source reading do not prove the nine runtime scenarios; open Spec finding is recorded separately."
+}

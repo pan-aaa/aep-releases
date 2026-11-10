@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-r2-independent-review-20261110/run_cli_review.py"
+  ],
+  "cwd": "E:/muwindown",
+  "startedAt": "2026-11-10T17:53:57.9947947+08:00",
+  "finishedAt": "2026-11-10T17:54:07.4289063+08:00",
+  "exitCode": 0,
+  "productionWrites": false,
+  "runtimeRuns": 0
+}

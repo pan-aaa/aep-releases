@@ -1,0 +1,1 @@
+{"status": "passed", "commandCount": 11, "definitionExit": 0, "structureExit": 0, "staticEvidenceExit": 3, "invalidControlsExit": 2, "candidateBeforeAfterEqual": true, "runtimeRuns": 0, "timingSamples": 0, "runtimeBranchExecuted": false}

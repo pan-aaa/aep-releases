@@ -1,0 +1,8 @@
+{
+  "structure": "invalid",
+  "integrity": "not_accepted",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "error": "$: missing ['artifacts', 'cases', 'description', 'kind', 'performance_threshold', 'version']",
+  "exit_code": 2
+}

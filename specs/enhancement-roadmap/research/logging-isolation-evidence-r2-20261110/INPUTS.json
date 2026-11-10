@@ -1,0 +1,54 @@
+{
+  "captured_at": "2026-11-10T16:51:59.732340+08:00",
+  "scope": "Six explicit files only; no generated closure, release or directory scan.",
+  "inputs": [
+    {
+      "id": "contract",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\13-logging-isolation-contract.md",
+      "path": "inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "line_count": 50
+    },
+    {
+      "id": "ticket04",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\04-logging-reliability.md",
+      "path": "inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "line_count": 29
+    },
+    {
+      "id": "recommendation",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\static-remaining-audit-20261110\\REPORT.md",
+      "path": "inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "line_count": 66
+    },
+    {
+      "id": "static_receipt",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\evidence\\logging-contract-20261108\\receipt.json",
+      "path": "inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "line_count": 124
+    },
+    {
+      "id": "f10_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "path": "inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "line_count": 386
+    },
+    {
+      "id": "f1_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.java",
+      "path": "inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "line_count": 153
+    }
+  ]
+}

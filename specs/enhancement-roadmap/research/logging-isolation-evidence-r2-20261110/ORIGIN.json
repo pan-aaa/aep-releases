@@ -1,0 +1,92 @@
+{
+  "captured_at": "2026-11-10T09:39:49.441809+00:00",
+  "scope": "B-SPEC-001 only; no runtime evidence",
+  "oldPayloadVerified": 53,
+  "oldSealSha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea",
+  "files": [
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\FINDINGS.json",
+      "path": "review-input/FINDINGS.json",
+      "size_bytes": 2095,
+      "sha256": "c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_logging_evidence.py",
+      "path": "before/verify_logging_evidence.py",
+      "size_bytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\SHA256.json",
+      "path": "before/original-SHA256.json",
+      "size_bytes": 9299,
+      "sha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\CASES.json",
+      "path": "CASES.json",
+      "size_bytes": 30776,
+      "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\evidence.schema.json",
+      "path": "evidence.schema.json",
+      "size_bytes": 17100,
+      "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\INPUTS.json",
+      "path": "INPUTS.json",
+      "size_bytes": 2139,
+      "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\static-reference.evidence.json",
+      "path": "static-reference.evidence.json",
+      "size_bytes": 3099,
+      "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\verify_seal.py",
+      "path": "verify_seal.py",
+      "size_bytes": 2282,
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\contract.md",
+      "path": "inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\ticket04.md",
+      "path": "inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\recommendation.md",
+      "path": "inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\static_receipt.json",
+      "path": "inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\f10_java.java",
+      "path": "inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "source": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-next-20261110\\inputs\\f1_java.java",
+      "path": "inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    }
+  ]
+}

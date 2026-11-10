@@ -1,0 +1,11 @@
+# r2交接结果
+
+B-SPEC-001的精确候选已实现，待主线再次独审。before候选集完整有效的捕获依据不足时，不再计算/判定preexisting_volume_choice，而保持missing/unverified。after完整性不能替代before；after不完整也不会屏蔽由有效before已可独立判定的选卷约束。其他原检查和选卷模型本体未改。
+
+实际验证通过：4份Python内存语法检查，定义9场景/55锚点/6固定来源，8次CLI及原stdout/stderr；原53文件seal核验退出0。真实静态not_run包在结构模式退出0、普通证据模式退出3，两者behavior/performance均unverified。raw receipt、越界相对路径、缺manifest控制分别退出2。没有isolation_run、故障/计时输入、单测、writer、设备或网络，不能说错误运行分支已动态复现。
+
+源级对照：仅Bundle.__init__、inventory、analyze_inventories改变；原选择if内部AST完全一致，analyze其余原语句逐项同序保留。CASES/schema/INPUTS/静态包/6来源快照与原候选字节一致。新增的内部依据索引仍受原显式artifact数量限制；不改变输入schema、路径、角色或摘要拒收规则。
+
+ORIGIN固定独审FINDINGS SHA256 `c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9`、原seal `34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea`、工具前像 `ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8`。r2工具SHA256 `53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6`。SHA256.json为本r2本地完整性清单，不是运行/来源真实性证明。
+
+只能把工具精确diff交主线接收，不能写回原53payload、独审记录或生产。SR封存、V217、metadata、Git及工单04全部未改；04保持open。本r2没有自行处理其他finding。

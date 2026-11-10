@@ -1,0 +1,11 @@
+{
+  "schema": "valid",
+  "case_count": 9,
+  "anchors_checked": 55,
+  "fixed_sources": 6,
+  "historical_runtime_scenarios": 0,
+  "scope": "syntax/structure/source binding only",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "exit_code": 0
+}

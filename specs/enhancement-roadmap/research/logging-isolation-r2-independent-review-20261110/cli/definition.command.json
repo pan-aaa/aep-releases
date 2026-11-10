@@ -1,0 +1,26 @@
+{
+  "id": "definition",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+    "--check-definition"
+  ],
+  "cwd": "E:\\muwindown",
+  "startedUtc": "2026-11-10T09:54:02.701382+00:00",
+  "endedUtc": "2026-11-10T09:54:03.117697+00:00",
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "stdout": {
+    "path": "cli/definition.stdout.txt",
+    "sizeBytes": 273,
+    "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+  },
+  "stderr": {
+    "path": "cli/definition.stderr.txt",
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

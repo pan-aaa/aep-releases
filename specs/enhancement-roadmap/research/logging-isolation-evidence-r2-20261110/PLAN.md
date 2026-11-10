@@ -1,0 +1,9 @@
+# B-SPEC-001 精确返修计划
+
+仅本r2目录可写。原候选53payload及独审失败材料只读，SR观察候选、V217与生产均不动。先固定FINDINGS/工具前像/原seal及6来源；仅修前置候选集完整有效的判定门控，不改变可独立机械判定的约束，不造运行包、日志或计时。
+
+原seal SHA256 `34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea`。已读finding B-SPEC-001，FINDINGS.json SHA256 `c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9`。工具前像SHA256 `ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8`。
+
+门控设计：inventory返回前记录该artifact的成功捕获命令及实际存在stdout/stderr、声明complete和已完整捕获/摘要一致的普通文件名称。选卷只依赖before的依据，所有managed_before必须有完整匹配捕获；after再完整也不能替代before。非受管条目的材料缺失仍列原missing，但不阻断已可确定的managed候选集。缺依据时不产生preexisting_volume_choice satisfied/violated，而列missing/unverified。路径/角色/摘要冲突仍按原Invalid拒收。容量、哨兵、删除名/年龄、记录格式、异常传播等原分支不改。
+
+验证限语法、定义、已有真实静态包及控制元数据CLI；可核对AST和精确diff，不执行或伪造isolation_run。静态not_run材料不经过运行选卷分支，不能声称动态复现。独审若追加finding则先固定检查点再交接，不扩范围。04保持open。

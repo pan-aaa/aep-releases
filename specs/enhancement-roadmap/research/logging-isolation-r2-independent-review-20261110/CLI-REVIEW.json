@@ -1,0 +1,332 @@
+{
+  "status": "passed",
+  "commandCount": 11,
+  "commands": [
+    {
+      "id": "seal_before",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_seal.py",
+        "--expected-seal-sha256",
+        "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:00.184860+00:00",
+      "endedUtc": "2026-11-10T09:54:02.424376+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": {
+        "path": "cli/seal_before.stdout.txt",
+        "sizeBytes": 326,
+        "sha256": "07bd596124e83f062a4b5bd94a8e55f8de78b4d5c4cb472f45e95c0e67576680"
+      },
+      "stderr": {
+        "path": "cli/seal_before.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "help",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--help"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:02.425137+00:00",
+      "endedUtc": "2026-11-10T09:54:02.699194+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": {
+        "path": "cli/help.stdout.txt",
+        "sizeBytes": 879,
+        "sha256": "54c443036dedc95b9e77fcce204152ea54fb351f97cd5e94752277943efa6161"
+      },
+      "stderr": {
+        "path": "cli/help.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "definition",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--check-definition"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:02.701382+00:00",
+      "endedUtc": "2026-11-10T09:54:03.117697+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": {
+        "path": "cli/definition.stdout.txt",
+        "sizeBytes": 273,
+        "sha256": "bb3375e3c01e0be462751beeed857f41b36547d3594e7d2e9bb4ea1cf791b982"
+      },
+      "stderr": {
+        "path": "cli/definition.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "static_structure",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+        "--manifest",
+        "static-reference.evidence.json",
+        "--structure-only"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:03.119862+00:00",
+      "endedUtc": "2026-11-10T09:54:03.850606+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": {
+        "path": "cli/static_structure.stdout.txt",
+        "sizeBytes": 13157,
+        "sha256": "499e538183520e1d9d32d6f1ca490d36b8692830c9c97722aaaa5a8403fd6b84"
+      },
+      "stderr": {
+        "path": "cli/static_structure.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "static_evidence",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+        "--manifest",
+        "static-reference.evidence.json"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:03.851495+00:00",
+      "endedUtc": "2026-11-10T09:54:04.561324+00:00",
+      "exitCode": 3,
+      "expectedExitCode": 3,
+      "stdout": {
+        "path": "cli/static_evidence.stdout.txt",
+        "sizeBytes": 13151,
+        "sha256": "c49c5a40f9fc15cd1a3bd042555df64abb579bc9e7b679b093d70056466fede3"
+      },
+      "stderr": {
+        "path": "cli/static_evidence.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "raw_receipt_control",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+        "--manifest",
+        "inputs/static_receipt.json"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:04.562198+00:00",
+      "endedUtc": "2026-11-10T09:54:04.958055+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": {
+        "path": "cli/raw_receipt_control.stdout.txt",
+        "sizeBytes": 259,
+        "sha256": "a2d8dfe625a6d507b46e8885379557182cf2526f91c6dd253766e966cbd8bf98"
+      },
+      "stderr": {
+        "path": "cli/raw_receipt_control.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "parent_path_control",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+        "--manifest",
+        "../static-reference.evidence.json"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:04.959299+00:00",
+      "endedUtc": "2026-11-10T09:54:05.338710+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": {
+        "path": "cli/parent_path_control.stdout.txt",
+        "sizeBytes": 186,
+        "sha256": "5e077df2db28764ab8e36a9b8d0cfb771bcab6041f6186a9c40b37717cbe6bc2"
+      },
+      "stderr": {
+        "path": "cli/parent_path_control.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "missing_manifest_control",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+        "--manifest",
+        "nonexistent.evidence.json"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:05.339964+00:00",
+      "endedUtc": "2026-11-10T09:54:05.696655+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": {
+        "path": "cli/missing_manifest_control.stdout.txt",
+        "sizeBytes": 347,
+        "sha256": "7e3a5143e320059d134d25c5d017eaefb6f4ef9c574acb76d5ba7bf245cec251"
+      },
+      "stderr": {
+        "path": "cli/missing_manifest_control.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "definition_conflict_control",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+        "--check-definition",
+        "--root",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:05.697271+00:00",
+      "endedUtc": "2026-11-10T09:54:06.029345+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": {
+        "path": "cli/definition_conflict_control.stdout.txt",
+        "sizeBytes": 228,
+        "sha256": "04907bddb90cd22306d02f29e5fb33b25d902d4e305f89b576ce7f33d4f82cbd"
+      },
+      "stderr": {
+        "path": "cli/definition_conflict_control.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "missing_argument_control",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:06.029902+00:00",
+      "endedUtc": "2026-11-10T09:54:06.376402+00:00",
+      "exitCode": 2,
+      "expectedExitCode": 2,
+      "stdout": {
+        "path": "cli/missing_argument_control.stdout.txt",
+        "sizeBytes": 225,
+        "sha256": "1fa244365f890c28b6d2a2e3ab2f8344fce413f694785a414a58dc7b24428088"
+      },
+      "stderr": {
+        "path": "cli/missing_argument_control.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "seal_after",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_seal.py",
+        "--expected-seal-sha256",
+        "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712"
+      ],
+      "cwd": "E:\\muwindown",
+      "startedUtc": "2026-11-10T09:54:06.378517+00:00",
+      "endedUtc": "2026-11-10T09:54:07.319900+00:00",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": {
+        "path": "cli/seal_after.stdout.txt",
+        "sizeBytes": 326,
+        "sha256": "07bd596124e83f062a4b5bd94a8e55f8de78b4d5c4cb472f45e95c0e67576680"
+      },
+      "stderr": {
+        "path": "cli/seal_after.stderr.txt",
+        "sizeBytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "definition": {
+    "schema": "valid",
+    "case_count": 9,
+    "anchors_checked": 55,
+    "fixed_sources": 6,
+    "historical_runtime_scenarios": 0,
+    "scope": "syntax/structure/source binding only",
+    "behavior": "unverified",
+    "performance_threshold": "unknown",
+    "exit_code": 0
+  },
+  "candidateBeforeAfterEqual": true,
+  "runtimeRuns": 0,
+  "timingSamples": 0,
+  "runtimeBranchExecuted": false,
+  "unitTestsRun": false,
+  "fabricatedEvidence": false,
+  "behavior": "unverified",
+  "performance": "unverified",
+  "performanceThreshold": "unknown",
+  "scope": "Fresh real CLI against sealed static definitions, existing not_run bundle and invalid control metadata only."
+}

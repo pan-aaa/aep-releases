@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "findingCount": 0,
+  "findings": [],
+  "candidateToolSha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6",
+  "exactScopeReceipt": "EXACT-SCOPE.json",
+  "sourceBindingReceipt": "SOURCE-BINDINGS.json",
+  "cliReceipt": "CLI-REVIEW.json",
+  "lineAnchors": {
+    "artifact_initial_actual_bytes_hash": [
+      242,
+      247,
+      257
+    ],
+    "artifact_role_check_and_missing": [
+      259,
+      271
+    ],
+    "inventory_success_stdout_stderr_basis": [
+      284,
+      298
+    ],
+    "inventory_each_regular_capture_hash_size": [
+      299,
+      316
+    ],
+    "managed_name_kind_canonical": [
+      318,
+      321
+    ],
+    "before_only_selection_gate": [
+      372,
+      378
+    ],
+    "original_selection_model_and_comparison": [
+      379,
+      392
+    ],
+    "final_artifact_and_manifest_rehash": [
+      612,
+      616
+    ],
+    "no_behavior_or_performance_pass_exit_mapping": [
+      617,
+      635
+    ],
+    "whole_after_artifact_still_required_by_existing_run_dispatch": [
+      530,
+      553
+    ]
+  },
+  "staticDataFlowChecks": [
+    {
+      "condition": "before inventory declares complete=false",
+      "staticResult": "selection_ready false; written record with length adds missing and emits no preexisting_volume_choice"
+    },
+    {
+      "condition": "capture command missing or exit != 0",
+      "staticResult": "capture_valid false; before basis cannot enable choice"
+    },
+    {
+      "condition": "successful capture lacks either stdout/stderr reference",
+      "staticResult": "need returns false; before basis remains false"
+    },
+    {
+      "condition": "stdout/stderr role wrong, declared entity absent or digest differs",
+      "staticResult": "Invalid rejection by role/path/actual-byte checks, not speculative choice violation"
+    },
+    {
+      "condition": "any managed regular file lacks full capture/hash",
+      "staticResult": "name absent from captured_regular; all(managed_before captured) false"
+    },
+    {
+      "condition": "only unrelated non-managed full file bytes missing",
+      "staticResult": "original missing remains; complete managed candidate basis can still enable comparison"
+    },
+    {
+      "condition": "after.complete false but sufficient before captured",
+      "staticResult": "after completeness does not enter selection_ready; original expected-vs-selected remains reachable"
+    },
+    {
+      "condition": "after inventory entire artifact absent",
+      "staticResult": "existing run dispatch requires before and after objects; no analyze invocation. Existing limitation outside exact B-SPEC-001 patch, not dynamic proof"
+    },
+    {
+      "condition": "other independent violation with selection basis missing",
+      "staticResult": "original independent check and any(violated) exit4 aggregation remain unchanged"
+    }
+  ],
+  "actualCliCalls": 11,
+  "authorExistingCliRecordsRehashed": 8,
+  "actualIsolationRuns": 0,
+  "actualTimingSamples": 0,
+  "runtimeBranchExercised": false,
+  "unitTestsRun": false,
+  "behavior": "unverified",
+  "performance": "unverified",
+  "performanceThreshold": "unknown",
+  "knownLimits": [
+    "Digest integrity does not establish capture truth, complete listing or writer attribution.",
+    "No real isolation_run evidence: new selection branches and dynamic violation exits were not executed.",
+    "After.complete does not gate choice; missing entire after artifact still skips existing analyze dispatch.",
+    "TOCTOU, power loss, lock contention, synchronous I/O, lifecycle and all nine runtime scenarios remain unverified.",
+    "Accepted static-only repair does not close ticket04 or approve production application/release."
+  ]
+}

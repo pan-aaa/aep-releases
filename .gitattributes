@@ -24,3 +24,7 @@ specs/enhancement-roadmap/evidence/car1-v212-deployment-20261109.json -text whit
 specs/enhancement-roadmap/evidence/unity-nnp-route-20261109-receipt.json -text whitespace=cr-at-eol
 specs/enhancement-roadmap/research/nav-quality-cli-20261110/** -text whitespace=cr-at-eol
 specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110/** -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110/** -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/** -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/** -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/logging-isolation-r2-independent-review-20261110/** -text whitespace=cr-at-eol

@@ -1,0 +1,10 @@
+{
+  "seal": "valid",
+  "seal_sha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712",
+  "payload_files": 42,
+  "payload_bytes": 279655,
+  "scope": "explicit payload only; unlisted additions are not discovered",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "exit_code": 0
+}

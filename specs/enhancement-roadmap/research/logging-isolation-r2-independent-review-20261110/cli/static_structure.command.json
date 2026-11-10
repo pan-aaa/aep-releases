@@ -1,0 +1,30 @@
+{
+  "id": "static_structure",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py",
+    "--root",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110",
+    "--manifest",
+    "static-reference.evidence.json",
+    "--structure-only"
+  ],
+  "cwd": "E:\\muwindown",
+  "startedUtc": "2026-11-10T09:54:03.119862+00:00",
+  "endedUtc": "2026-11-10T09:54:03.850606+00:00",
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "stdout": {
+    "path": "cli/static_structure.stdout.txt",
+    "sizeBytes": 13157,
+    "sha256": "499e538183520e1d9d32d6f1ca490d36b8692830c9c97722aaaa5a8403fd6b84"
+  },
+  "stderr": {
+    "path": "cli/static_structure.stderr.txt",
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

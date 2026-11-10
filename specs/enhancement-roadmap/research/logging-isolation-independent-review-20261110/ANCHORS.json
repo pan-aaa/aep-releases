@@ -1,0 +1,401 @@
+{
+  "count": 55,
+  "caseIds": [
+    "capacity_legacy",
+    "utf8",
+    "clock_collision",
+    "age",
+    "lock",
+    "failure_recovery",
+    "path",
+    "lifecycle",
+    "io_latency"
+  ],
+  "anchors": [
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 13,
+      "end": 30
+    },
+    {
+      "source_id": "ticket04",
+      "path": "inputs/ticket04.md",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "start": 1,
+      "end": 29
+    },
+    {
+      "source_id": "recommendation",
+      "path": "inputs/recommendation.md",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "start": 51,
+      "end": 58
+    },
+    {
+      "source_id": "static_receipt",
+      "path": "inputs/static_receipt.json",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "start": 1,
+      "end": 124
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 36,
+      "end": 36
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 25,
+      "end": 29
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 218
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 238,
+      "end": 254
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 12,
+      "end": 15
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 67,
+      "end": 71
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 95,
+      "end": 134
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 37,
+      "end": 37
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 149,
+      "end": 164
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 274,
+      "end": 295
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 92,
+      "end": 93
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 133,
+      "end": 138
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 38,
+      "end": 38
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 177,
+      "end": 209
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 245,
+      "end": 248
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 104,
+      "end": 131
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 39,
+      "end": 39
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 199
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 75
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 94,
+      "end": 102
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 40,
+      "end": 40
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 120,
+      "end": 145
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 224,
+      "end": 227
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 269
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 61,
+      "end": 64
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 91
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 140,
+      "end": 145
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 41,
+      "end": 41
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 211,
+      "end": 227
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 270
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 152,
+      "end": 164
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 34,
+      "end": 57
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 116,
+      "end": 120
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 133,
+      "end": 150
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 42,
+      "end": 42
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 123,
+      "end": 147
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 230,
+      "end": 253
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 22,
+      "end": 31
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 67,
+      "end": 85
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 43,
+      "end": 43
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 31,
+      "end": 44
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 209
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 223,
+      "end": 226
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 16,
+      "end": 19
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 95,
+      "end": 134
+    },
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 44,
+      "end": 44
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 120,
+      "end": 145
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 165,
+      "end": 222
+    },
+    {
+      "source_id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "start": 256,
+      "end": 270
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 34,
+      "end": 39
+    },
+    {
+      "source_id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "start": 74,
+      "end": 150
+    }
+  ]
+}

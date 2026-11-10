@@ -1,0 +1,51 @@
+--- sealed-before/verify_logging_evidence.py
++++ r2/verify_logging_evidence.py
+@@ -226,6 +226,7 @@
+         self.expected_java = expected_java
+         self.missing = []
+         self.checks = []
++        self.inventory_selection_basis = {}
+         self.artifact_results = []
+         for artifact in document['artifacts']:
+             aid = artifact['id']
+@@ -286,11 +287,17 @@
+             return None
+         commands = {c['id']:c for c in run['commands']}
+         command = commands.get(value['capture_command_id'])
++        capture_valid = command is not None and command['exit_code']==0
+         if command is None or command['exit_code']!=0:
+             self.missing.append(context+': successful inventory capture command missing')
++        else:
++            stdout_valid = self.need(command['stdout_id'],'command_stdout',context+'/capture stdout')
++            stderr_valid = self.need(command['stderr_id'],'command_stderr',context+'/capture stderr')
++            capture_valid = stdout_valid and stderr_valid
+         if not value['complete']:
+             self.missing.append(context+': inventory declares incomplete capture')
+         names = set()
++        captured_regular = set()
+         for entry in value['files']:
+             safe_name(entry['name'])
+             if entry['name'] in names:
+@@ -304,6 +311,8 @@
+                 actual = self.artifacts[entry['content_id']]
+                 if (actual['sha256'],actual['size_bytes'])!=(entry['sha256'],entry['size_bytes']):
+                     raise Invalid(context+': inventory differs from captured full file: '+entry['name'])
++                captured_regular.add(entry['name'])
++        self.inventory_selection_basis[aid] = (value['complete'] and capture_valid,captured_regular)
+         return value
+ 
+     def managed(self,entry,channel):
+@@ -361,7 +370,12 @@
+                             'comparison':'now - mtime > 259200000','same_name_recreation_allowed':True,
+                             'assumption':'single attributed append; reviewer must confirm raw trace'})
+         expected = None
+-        if obs['record_bytes'] is not None:
++        before_basis = self.inventory_selection_basis.get(run['before_id'],(False,set()))
++        selection_ready = before['complete'] and before_basis[0] and all(
++            f['name'] in before_basis[1] for f in managed_before)
++        if obs['outcome']=='written' and obs['record_bytes'] is not None and not selection_ready:
++            self.missing.append(context+': preexisting volume choice unverified: complete valid before candidate inventory/capture missing')
++        if obs['record_bytes'] is not None and selection_ready:
+             # Model only preexisting compliant candidates. Oversize/old volumes are pruned first.
+             candidates = [f for f in managed_before if f['size_bytes']<=VOLUME and
+                           not(channel=='F1' and obs['wall_clock_ms']-f['mtime_ms']>AGE)]

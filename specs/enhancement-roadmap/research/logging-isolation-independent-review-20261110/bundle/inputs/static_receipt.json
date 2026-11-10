@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "at": "2026-11-08T20:59:19.938330+08:00",
+  "scope": "Static contract receipt and preservation evidence; no fault injection or product execution.",
+  "contract": {
+    "path": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+    "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+  },
+  "currentInputs": [
+    {
+      "path": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "size_bytes": 19102,
+      "generated_classes": [
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;"
+      ],
+      "compiler_only_note": "javac --release 8实际产生RoadTestLog$1.class作为私有构造器访问标记；StateObservation的合成构造器描述符及RoadTestLog对该构造器的调用引用该类，D8保留其定义，当前decoded必须包含RoadTestLog$1.smali。D8输入必须递归收集本次两个源生成的全部class（含合成标记），禁止硬编码为四类或仅传顶层类；按generated_classes和generated_smali核对完整集合，集合变化必须停下审查。"
+    },
+    {
+      "path": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "size_bytes": 7626,
+      "generated_classes": [
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
+      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "39de030e6de4d892514156592c10707296f4580cc408696423adceed2b8dcde3"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "15b0b4802ef841cecf76f010c176a1e85bf91200a1673c70dfc96ea3b0ffda6e"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
+      "java": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
+      "java": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
+    }
+  ],
+  "sameAsV210AndV211FrozenInputs": true,
+  "generation": {
+    "path": ".work/logging-generation-r85lmcjf/report.json",
+    "sha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
+  },
+  "verifiedV210": {
+    "report": ".work/release-20261108T184124351/final-verification.json",
+    "sha256": "70ef341b2fbf4c90ff5be5340ad49095425d84daad8a0a590af48a287c208239",
+    "apkSha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4",
+    "loggerComparisons": [
+      {
+        "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+        "dex": "classes2.dex",
+        "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261108T184124351\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$1.smali",
+        "methods": 0,
+        "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "dex": "classes2.dex",
+        "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261108T184124351\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+        "methods": 23,
+        "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+        "dex": "classes2.dex",
+        "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261108T184124351\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$StateObservation.smali",
+        "methods": 3,
+        "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+        "dex": "classes2.dex",
+        "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261108T184124351\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali",
+        "methods": 8,
+        "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;",
+        "dex": "classes2.dex",
+        "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261108T184124351\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore$1.smali",
+        "methods": 3,
+        "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+      }
+    ]
+  },
+  "checkedStaticTopics": [
+    "volume_count_size",
+    "managed_and_legacy_names",
+    "mtime_age_and_order",
+    "32_create_attempts",
+    "utf8_record_budget",
+    "synchronization_and_lock",
+    "failure_recovery",
+    "path_check_limits",
+    "no_fsync_in_F1_F10"
+  ],
+  "runtimeScenariosExecuted": [],
+  "unitTestsRun": false,
+  "productionWrites": false,
+  "openItems": [
+    "fault_scenarios",
+    "performance_budget",
+    "runtime_path_races",
+    "power_loss",
+    "natural_long_term_behavior"
+  ]
+}

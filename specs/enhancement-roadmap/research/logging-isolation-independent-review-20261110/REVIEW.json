@@ -1,0 +1,88 @@
+{
+  "status": "failed",
+  "independentReview": true,
+  "scope": "B offline logging-isolation evidence tool only",
+  "candidateSealSha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea",
+  "candidateReceiptSha256": "493908632f9c9e8892c12a0e10802382ed813570a6501561b13d81ef28a3b370",
+  "verifierSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "standards": {
+    "status": "passed",
+    "findingCount": 0,
+    "findings": []
+  },
+  "spec": {
+    "status": "failed",
+    "findingCount": 1,
+    "findings": [
+      {
+        "id": "B-SPEC-001",
+        "priority": "P2",
+        "axis": "spec",
+        "title": "选卷断言须先满足前置清单完整性",
+        "file": "verify_logging_evidence.py",
+        "line": 375,
+        "relatedLines": [
+          291,
+          292,
+          319,
+          364,
+          366,
+          375,
+          376,
+          549,
+          555,
+          622
+        ],
+        "spec": [
+          {
+            "file": "README.md",
+            "line": 47,
+            "quote": "complete、canonical_child 和捕获归属仍是需要独审的原始观测声明。"
+          },
+          {
+            "file": "README.md",
+            "line": 52,
+            "quote": "缺 run 或缺必需 artifact 引用时，结构可以有效，材料仍是不完整、行为未验证"
+          },
+          {
+            "file": "inputs/recommendation.md",
+            "line": 56,
+            "quote": "缺运行材料返回未验证/缺证，不能自动填通过"
+          }
+        ],
+        "cause": "inventory()将complete=false列为缺证，但analyze_inventories()的preexisting_volume_choice没有complete条件。它从可能不完整的managed_before裁剪和排序，直接将推导出的expected与实际selected_volume比较。",
+        "staticTrigger": "例如F1前置清单明确complete=false且只捕获较旧可容纳卷A、遗漏较新可容纳卷B；真实writer按合同正确选择B。现分支会推导expected=A并添加violated，最终behavior=failed_observation、exit4，而不是把无法确定的选卷留作缺证。此为解释代码路径，未创建或运行伪造日志/运行包。",
+        "impact": "接收合法但不完整的运行材料时，可把未验证误报成确定选卷违例；structure-only同样会返回4。不会产生behavior passed，但仍是错误的失败结论。",
+        "requestedCorrection": "只有具备足以确定候选集的完整且有效前置清单/捕获依据时才下选卷比较结论；不足时记录缺证/未验证。保留其他可由实际材料独立证实的约束检查。",
+        "evidenceLevel": "static source data-flow; runtime branch not exercised because no authorized real isolation-run evidence exists",
+        "candidateModified": false
+      }
+    ]
+  },
+  "caseCount": 9,
+  "sourceAnchors": 55,
+  "fixedSourceSnapshots": 6,
+  "actualCliCalls": 10,
+  "cliRecorderExitCode": 0,
+  "actualIsolationRuns": 0,
+  "actualTimingSamples": 0,
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "performance": "unverified",
+  "productionApplicationApproved": false,
+  "finalReleaseReview": false,
+  "productionWrites": false,
+  "candidateModified": false,
+  "ticket04": "open; reviewer did not modify",
+  "evidence": {
+    "FINDINGS.json": "c827aef9e42160eb81abadfb700ce1d78850f52a4ca3b816261484286ba164d9",
+    "FINDING-TRACE.json": "301707cacda693b5611a95bcca182c6ea20003075a512c69176cd898433d3a27",
+    "STANDARDS.json": "70e2621e6cdec56498c887fa16c7f9dc485d14bff80b71b6f799e19869f9465a",
+    "SPEC.json": "0dff4b895d3903d3f3e24605e59164a5d8cb85117f2f8053c7b9164352852b77",
+    "DEFINITION-REVIEW.json": "bce49d24ea915933f45d270cd693d3fa87a2e91a6cfa29c707db793f332a1167",
+    "CLI-REVIEW.json": "cc41f56214ccb479e5d878b0e14b2bbf589e80f7e2aa8c3c09b04d79fbd7c951",
+    "CLI-REVIEW-RUN.json": "af16ed4be80a0b04d09f5e6e18006721a18281b1de14e0e58baf1c4ac4673fc4",
+    "COVERAGE.json": "be6d089f8866546350c63d72ceda524e79e529f491f1213c297a2b0b9ed35ebf",
+    "SOURCE-BINDINGS.json": "56e64df33cefdae1068b282db730e8891057b4cfc588ef835cf78117cd965418"
+  }
+}

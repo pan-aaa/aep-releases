@@ -1,0 +1,27 @@
+{
+  "id": "seal_after",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_seal.py",
+    "--expected-seal-sha256",
+    "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712"
+  ],
+  "cwd": "E:\\muwindown",
+  "startedUtc": "2026-11-10T09:54:06.378517+00:00",
+  "endedUtc": "2026-11-10T09:54:07.319900+00:00",
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "stdout": {
+    "path": "cli/seal_after.stdout.txt",
+    "sizeBytes": 326,
+    "sha256": "07bd596124e83f062a4b5bd94a8e55f8de78b4d5c4cb472f45e95c0e67576680"
+  },
+  "stderr": {
+    "path": "cli/seal_after.stderr.txt",
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

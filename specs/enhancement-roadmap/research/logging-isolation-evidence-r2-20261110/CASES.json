@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "performance_threshold": "unknown",
+  "contracts": {
+    "volume_bytes": 10000000,
+    "max_files": {
+      "F10": 2,
+      "F1": 5
+    },
+    "record_bytes": {
+      "F10": 32768,
+      "F1": 262144
+    },
+    "f1_age_ms": 259200000,
+    "age_operator": "strictly_greater",
+    "age_trigger": "F1 enabled, non-null append with lock acquired; successful cleanup",
+    "f10_managed_pattern": "mutwindown-[0-9]{8}-[0-9]{4}(?:-(?:0[1-9]|[1-9][0-9]+))?\\.log",
+    "f1_managed_pattern": "sr_full_log_[0-9_-]+\\.txt",
+    "f10_exempt_legacy": [
+      "mutwindown_1.log",
+      "mutwindown_2.log"
+    ],
+    "f1_matching_legacy_exempt": false,
+    "max_create_attempts": 32,
+    "f10_header": "# Mutwindown rolling log v1 | rotation=2 files | max_bytes=10000000 | line=timestamp | tag | params | output\n",
+    "performance_threshold": "unknown",
+    "behavior_auto_pass": false
+  },
+  "common_anchors": [
+    {
+      "source_id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "start": 13,
+      "end": 30
+    },
+    {
+      "source_id": "ticket04",
+      "path": "inputs/ticket04.md",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "start": 1,
+      "end": 29
+    },
+    {
+      "source_id": "recommendation",
+      "path": "inputs/recommendation.md",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "start": 51,
+      "end": 58
+    },
+    {
+      "source_id": "static_receipt",
+      "path": "inputs/static_receipt.json",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "start": 1,
+      "end": 124
+    }
+  ],
+  "cases": [
+    {
+      "id": "capacity_legacy",
+      "title": "容量与旧卷",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 36,
+          "end": 36
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 25,
+          "end": 29
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 165,
+          "end": 218
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 238,
+          "end": 254
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 67,
+          "end": 71
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 95,
+          "end": 134
+        }
+      ],
+      "variants": [
+        "empty",
+        "exact_fit",
+        "one_byte_short",
+        "oversize",
+        "count_limit",
+        "legacy_and_sentinel"
+      ],
+      "variant_channels": {
+        "empty": [
+          "F10",
+          "F1"
+        ],
+        "exact_fit": [
+          "F10",
+          "F1"
+        ],
+        "one_byte_short": [
+          "F10",
+          "F1"
+        ],
+        "oversize": [
+          "F10",
+          "F1"
+        ],
+        "count_limit": [
+          "F10",
+          "F1"
+        ],
+        "legacy_and_sentinel": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "前后完整卷清单和所有哨兵完整字节；输入/完整记录字节数；清理/选卷/创建顺序"
+      ],
+      "criteria": [
+        "成功写入后每卷<=10000000B，F10<=2卷、F1<=5卷；目录总量不等于受管量",
+        "F10固定旧名不删除且不计预算；F1匹配旧卷计入预算",
+        "F10从新到旧找任一容纳卷，F1只尝试最新卷；F10空卷须含卷头开销"
+      ],
+      "unknown_boundaries": [
+        "删除失败、外部增写或中断时不套成功预算；不能把不增长当恢复成功"
+      ],
+      "special_material_roles": []
+    },
+    {
+      "id": "utf8",
+      "title": "UTF-8与超长行",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 37,
+          "end": 37
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 149,
+          "end": 164
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 274,
+          "end": 295
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 92,
+          "end": 93
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 133,
+          "end": 138
+        }
+      ],
+      "variants": [
+        "ascii",
+        "cjk",
+        "supplementary",
+        "cr_lf",
+        "exact_budget",
+        "over_budget",
+        "recovery_summary"
+      ],
+      "variant_channels": {
+        "ascii": [
+          "F10",
+          "F1"
+        ],
+        "cjk": [
+          "F10",
+          "F1"
+        ],
+        "supplementary": [
+          "F10",
+          "F1"
+        ],
+        "cr_lf": [
+          "F10",
+          "F1"
+        ],
+        "exact_budget": [
+          "F10",
+          "F1"
+        ],
+        "over_budget": [
+          "F10",
+          "F1"
+        ],
+        "recovery_summary": [
+          "F10"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "真实入口原始输入与完整输出记录，截断预期；F10恢复摘要和独立卷头材料"
+      ],
+      "criteria": [
+        "严格UTF-8；单条含时间戳/标签/截断标志/换行，F10<=32768B、F1<=262144B",
+        "F10恢复摘要包含在32768B内，卷头另计；CR/LF置空格，完整记录仅末尾换行"
+      ],
+      "unknown_boundaries": [
+        "Java孤立代理项可被编码器替换；失败部分末行允许，不冒充完整记录"
+      ],
+      "special_material_roles": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "clock_collision",
+      "title": "墙钟回拨与同名",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 38,
+          "end": 38
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 177,
+          "end": 209
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 245,
+          "end": 248
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 104,
+          "end": 131
+        }
+      ],
+      "variants": [
+        "clock_rollback",
+        "mtime_name_tie",
+        "name_collision",
+        "conflict_exhaustion_32"
+      ],
+      "variant_channels": {
+        "clock_rollback": [
+          "F10",
+          "F1"
+        ],
+        "mtime_name_tie": [
+          "F10",
+          "F1"
+        ],
+        "name_collision": [
+          "F10",
+          "F1"
+        ],
+        "conflict_exhaustion_32": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "原始墙钟/mtime控制命令；选卷和创建尝试时序、32次耗尽的退出/诊断"
+      ],
+      "criteria": [
+        "mtime后文件名排序；F10分钟/F1秒命名，至多32次创建尝试",
+        "耗尽后本次终止并诊断；不能以文件名推断事件时间单调"
+      ],
+      "unknown_boundaries": [
+        "跨进程时间控制与完整重试归属须独立审阅"
+      ],
+      "special_material_roles": []
+    },
+    {
+      "id": "age",
+      "title": "年龄边界",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 39,
+          "end": 39
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 165,
+          "end": 199
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 74,
+          "end": 75
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 94,
+          "end": 102
+        }
+      ],
+      "variants": [
+        "below_age",
+        "equal_age",
+        "above_age",
+        "future_mtime",
+        "disabled",
+        "no_append"
+      ],
+      "variant_channels": {
+        "below_age": [
+          "F10",
+          "F1"
+        ],
+        "equal_age": [
+          "F10",
+          "F1"
+        ],
+        "above_age": [
+          "F10",
+          "F1"
+        ],
+        "future_mtime": [
+          "F10",
+          "F1"
+        ],
+        "disabled": [
+          "F1"
+        ],
+        "no_append": [
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "准确now与前置mtime；开启/关闭/无追加的操作链；删除原因及时间"
+      ],
+      "criteria": [
+        "F1仅开启且非null消息的追加链清理，now-mtime严格>259200000才因年龄过期",
+        "等于阈值和未来mtime不因年龄清；F10不做年龄清理",
+        "容量/超大等其他删除原因须分别归属，不能把未来mtime解释成绝对禁止删除"
+      ],
+      "unknown_boundaries": [
+        "失败或未获锁追加不保证清理完成；受管容量淘汰与年龄判据分开"
+      ],
+      "special_material_roles": []
+    },
+    {
+      "id": "lock",
+      "title": "文件锁",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 40,
+          "end": 40
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 120,
+          "end": 145
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 224,
+          "end": 227
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 256,
+          "end": 269
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 61,
+          "end": 64
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 74,
+          "end": 91
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 140,
+          "end": 145
+        }
+      ],
+      "variants": [
+        "second_process",
+        "same_process_overlap",
+        "released_recovery"
+      ],
+      "variant_channels": {
+        "second_process": [
+          "F10",
+          "F1"
+        ],
+        "same_process_overlap": [
+          "F10",
+          "F1"
+        ],
+        "released_recovery": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "锁持有/释放两进程或线程标识及原始轨迹；失败计数/节流诊断；恢复字节"
+      ],
+      "criteria": [
+        "未获锁不写数据，释放后恢复；计数或节流诊断可追溯"
+      ],
+      "unknown_boundaries": [
+        "tryLock不证明synchronized无等待；未遵守协议的写者不受其约束"
+      ],
+      "special_material_roles": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "failure_recovery",
+      "title": "写失败与恢复",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 41,
+          "end": 41
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 211,
+          "end": 227
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 256,
+          "end": 270
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 152,
+          "end": 164
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 34,
+          "end": 57
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 116,
+          "end": 120
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 133,
+          "end": 150
+        }
+      ],
+      "variants": [
+        "create_denied",
+        "open_denied",
+        "delete_denied",
+        "write_denied",
+        "restored"
+      ],
+      "variant_channels": {
+        "create_denied": [
+          "F10",
+          "F1"
+        ],
+        "open_denied": [
+          "F10",
+          "F1"
+        ],
+        "delete_denied": [
+          "F10",
+          "F1"
+        ],
+        "write_denied": [
+          "F10",
+          "F1"
+        ],
+        "restored": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "每个失败条件及恢复命令、宿主返回/异常观测；F10计数和恢复摘要；F1诊断调用链"
+      ],
+      "criteria": [
+        "日志异常不传播宿主；F10恢复摘要可对账；F1诊断不递归"
+      ],
+      "unknown_boundaries": [
+        "无每次失败持久回执保证；允许失败部分末行；无事务或fsync保证"
+      ],
+      "special_material_roles": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "path",
+      "title": "路径检查",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 42,
+          "end": 42
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 123,
+          "end": 147
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 230,
+          "end": 253
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 22,
+          "end": 31
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 67,
+          "end": 85
+        }
+      ],
+      "variants": [
+        "redirected_child",
+        "replacement_sequence"
+      ],
+      "variant_channels": {
+        "redirected_child": [
+          "F10",
+          "F1"
+        ],
+        "replacement_sequence": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "原始路径/规范路径/链接元数据、专项替换时序、哨兵摘要与原始操作轨迹"
+      ],
+      "criteria": [
+        "已存在重定向拒绝或跳过；证据包自身拒绝越界/重解析路径"
+      ],
+      "unknown_boundaries": [
+        "工具路径校验不能证明writer消灭TOCTOU；未复现不等于竞态消除"
+      ],
+      "special_material_roles": []
+    },
+    {
+      "id": "lifecycle",
+      "title": "生命周期",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 43,
+          "end": 43
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 31,
+          "end": 44
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 165,
+          "end": 209
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 223,
+          "end": 226
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 95,
+          "end": 134
+        }
+      ],
+      "variants": [
+        "stop",
+        "resume",
+        "counter_reset"
+      ],
+      "variant_channels": {
+        "stop": [
+          "F10",
+          "F1"
+        ],
+        "resume": [
+          "F10",
+          "F1"
+        ],
+        "counter_reset": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "隔离实例PID/代次及终止恢复命令；前后卷和内存计数、恢复材料"
+      ],
+      "criteria": [
+        "磁盘按现有规则续写，内存计数不跨进程承诺持久"
+      ],
+      "unknown_boundaries": [
+        "文件出现不等于每条完成；不模拟断电或声称持久性"
+      ],
+      "special_material_roles": [
+        "recovery"
+      ]
+    },
+    {
+      "id": "io_latency",
+      "title": "I/O时延",
+      "channels": [
+        "F10",
+        "F1"
+      ],
+      "anchors": [
+        {
+          "source_id": "contract",
+          "path": "inputs/contract.md",
+          "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+          "start": 44,
+          "end": 44
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 120,
+          "end": 145
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 165,
+          "end": 222
+        },
+        {
+          "source_id": "f10_java",
+          "path": "inputs/f10_java.java",
+          "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+          "start": 256,
+          "end": 270
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 34,
+          "end": 39
+        },
+        {
+          "source_id": "f1_java",
+          "path": "inputs/f1_java.java",
+          "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+          "start": 74,
+          "end": 150
+        }
+      ],
+      "variants": [
+        "normal",
+        "contention",
+        "failure"
+      ],
+      "variant_channels": {
+        "normal": [
+          "F10",
+          "F1"
+        ],
+        "contention": [
+          "F10",
+          "F1"
+        ],
+        "failure": [
+          "F10",
+          "F1"
+        ]
+      },
+      "required_materials": [
+        "environment + Android/API/ABI/filesystem/storage/app/private-directory",
+        "exact two Java files + actual runtime DEX + build/generation provenance + declared path-only differences",
+        "real argv + exit code + raw stdout/stderr for preparation/capture/invocation/recovery commands",
+        "complete before/after inventories with mtime/size/hash + full captured regular-file bytes",
+        "unmatched sentinel bytes/hashes; F10 fixed legacy sentinels; F1 matching legacy volumes stay managed",
+        "raw operation trace + structured observations, actual conditions and attribution",
+        "raw monotonic timing including entry wait and F1-to-F10 diagnostics; no invented samples",
+        "recovery material where required; independent contextual review still required",
+        "原始单调时钟样本/实际线程/锁等待/扫描/编码/清理/写入/诊断耗时，正常/争用/故障分组"
+      ],
+      "criteria": [
+        "仅报告n/p50/p95/p99/max及可追溯原始分布，nearest-rank整数纳秒",
+        "entry_total包含调用前等待到close及诊断返回；stage分布不能冒充端到端"
+      ],
+      "unknown_boundaries": [
+        "性能阈值unknown；无设备预算不输出性能通过或卡顿已解决"
+      ],
+      "special_material_roles": []
+    }
+  ]
+}

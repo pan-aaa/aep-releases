@@ -1,0 +1,698 @@
+{
+  "status": "passed",
+  "axis": "spec",
+  "independentReview": true,
+  "findingCount": 0,
+  "findings": [],
+  "scope": {
+    "date": "2026-11-10",
+    "candidate_root": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110",
+    "write_root": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-r2-independent-review-20261110/spec",
+    "fixed_point": "candidate before/verify_logging_evidence.py, not Git",
+    "reviewed_change": "B-SPEC-001 exact before/after diff and its explicit source contracts",
+    "evidence_level": "static source/data-flow, definition JSON review, hashes and AST only",
+    "candidateCliCallsByThisAxis": 0,
+    "actualIsolationRunsByThisAxis": 0,
+    "actualTimingSamplesByThisAxis": 0,
+    "newUnitTestsByThisAxis": 0
+  },
+  "B_SPEC_001": {
+    "original_id": "B-SPEC-001",
+    "closure": "closed_static",
+    "findingCount": 0,
+    "original_review": {
+      "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/REVIEW.json",
+      "size_bytes": 4230,
+      "sha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+      "expected_sha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+      "match": true
+    },
+    "original_finding": {
+      "id": "B-SPEC-001",
+      "priority": "P2",
+      "axis": "spec",
+      "title": "选卷断言须先满足前置清单完整性",
+      "file": "verify_logging_evidence.py",
+      "line": 375,
+      "relatedLines": [
+        291,
+        292,
+        319,
+        364,
+        366,
+        375,
+        376,
+        549,
+        555,
+        622
+      ],
+      "spec": [
+        {
+          "file": "README.md",
+          "line": 47,
+          "quote": "complete、canonical_child 和捕获归属仍是需要独审的原始观测声明。"
+        },
+        {
+          "file": "README.md",
+          "line": 52,
+          "quote": "缺 run 或缺必需 artifact 引用时，结构可以有效，材料仍是不完整、行为未验证"
+        },
+        {
+          "file": "inputs/recommendation.md",
+          "line": 56,
+          "quote": "缺运行材料返回未验证/缺证，不能自动填通过"
+        }
+      ],
+      "cause": "inventory()将complete=false列为缺证，但analyze_inventories()的preexisting_volume_choice没有complete条件。它从可能不完整的managed_before裁剪和排序，直接将推导出的expected与实际selected_volume比较。",
+      "staticTrigger": "例如F1前置清单明确complete=false且只捕获较旧可容纳卷A、遗漏较新可容纳卷B；真实writer按合同正确选择B。现分支会推导expected=A并添加violated，最终behavior=failed_observation、exit4，而不是把无法确定的选卷留作缺证。此为解释代码路径，未创建或运行伪造日志/运行包。",
+      "impact": "接收合法但不完整的运行材料时，可把未验证误报成确定选卷违例；structure-only同样会返回4。不会产生behavior passed，但仍是错误的失败结论。",
+      "requestedCorrection": "只有具备足以确定候选集的完整且有效前置清单/捕获依据时才下选卷比较结论；不足时记录缺证/未验证。保留其他可由实际材料独立证实的约束检查。",
+      "evidenceLevel": "static source data-flow; runtime branch not exercised because no authorized real isolation-run evidence exists",
+      "candidateModified": false
+    },
+    "copied_finding_equals_fixed_review": true,
+    "scope": "Incomplete/invalid before candidate inventory cannot produce a preexisting_volume_choice satisfied/violated result; valid before remains independently usable despite after.complete=false or unrelated unmanaged capture missing.",
+    "static_conclusion": "Every path that emits preexisting_volume_choice passes the complete valid before basis gate. Missing basis appends explicit unverified material. Selection-ready does not depend on after.complete or global missing.",
+    "trace": [
+      {
+        "condition": "before.complete=false",
+        "locations": [
+          297,
+          298,
+          315,
+          373,
+          374,
+          376,
+          377,
+          378,
+          389,
+          390
+        ],
+        "result": "selection_ready=false; expected model and preexisting_volume_choice emission are unreachable; explicit missing is appended when written and record_bytes is present. after.complete=true cannot change this.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "before capture command absent or exit_code != 0",
+        "locations": [
+          288,
+          289,
+          290,
+          291,
+          292,
+          315,
+          373,
+          374,
+          378
+        ],
+        "result": "capture_valid=false; missing retained; no selected-volume comparison.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "before capture stdout/stderr absent from declared artifacts",
+        "locations": [
+          259,
+          260,
+          261,
+          262,
+          294,
+          295,
+          296,
+          315,
+          374,
+          378
+        ],
+        "result": "need returns false, selection basis false; required role mismatch raises Invalid. Schema requires both ids as strings.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "declared stdout/stderr/file artifact entity absent or digest/size wrong",
+        "locations": [
+          231,
+          242,
+          247,
+          249,
+          252,
+          255,
+          256,
+          612,
+          613,
+          614
+        ],
+        "result": "constructor validates every explicitly declared entity and each bytes read validates digest/size; final rehash preserves Invalid rejection. No valid selection conclusion is returned from an Invalid bundle.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "a managed regular before entry lacks sha256/full content reference",
+        "locations": [
+          306,
+          307,
+          308,
+          309,
+          310,
+          311,
+          312,
+          313,
+          314,
+          315,
+          318,
+          319,
+          320,
+          321,
+          374,
+          375,
+          378
+        ],
+        "result": "entry is absent from captured_regular; managed_before membership requires its capture so selection_ready=false. Matching capture metadata mismatch raises Invalid. Zero-byte full captures are permitted.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "only unrelated unmanaged entry lacks full bytes/hash",
+        "locations": [
+          307,
+          309,
+          310,
+          318,
+          320,
+          321,
+          326,
+          374,
+          375
+        ],
+        "result": "original missing remains; all() uses managed_before only, so an otherwise valid managed candidate set remains available. F1 matching names remain managed even with sentinel=true.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "before complete and valid, after artifact present but after.complete=false",
+        "locations": [
+          328,
+          329,
+          344,
+          359,
+          373,
+          374,
+          375,
+          378,
+          389,
+          390,
+          552,
+          553
+        ],
+        "result": "post-state complete-dependent checks retain the original gate; selected-volume branch reads only the before basis and can independently append satisfied/violated.",
+        "evidence_level": "static source data-flow"
+      },
+      {
+        "condition": "selection source/order/capacity model",
+        "locations": [
+          318,
+          326,
+          378,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          387,
+          388,
+          389,
+          390
+        ],
+        "result": "unchanged model: regular canonical whitelist, oversize/expired removal, mtime/name sort, latest MAX_FILES; F10 newest fitting with empty-volume header, F1 latest only.",
+        "source_anchors": [
+          {
+            "file": "inputs/f10_java.java",
+            "start": 165,
+            "end": 208
+          },
+          {
+            "file": "inputs/f10_java.java",
+            "start": 238,
+            "end": 242
+          },
+          {
+            "file": "inputs/f1_java.java",
+            "start": 67,
+            "end": 71
+          },
+          {
+            "file": "inputs/f1_java.java",
+            "start": 95,
+            "end": 131
+          }
+        ],
+        "evidence_level": "static source/data contract comparison"
+      },
+      {
+        "condition": "missing selection basis plus independent observed violation",
+        "locations": [
+          329,
+          335,
+          349,
+          352,
+          356,
+          376,
+          377,
+          401,
+          426,
+          428,
+          546,
+          548,
+          549,
+          554,
+          564,
+          565,
+          571,
+          572,
+          617,
+          625,
+          635
+        ],
+        "result": "only the expected-selection block is gated. Existing checks continue according to their own old prerequisites; any emitted violated check still determines failed_observation and exit4, including structure-only mode. Otherwise behavior remains unverified, evidence mode exit3 and structure-only exit0.",
+        "evidence_level": "static source data-flow"
+      }
+    ],
+    "runtime_reproduction": "not performed; absence of authorized dynamic evidence does not block this static precise correction"
+  },
+  "spec_sources": [
+    {
+      "file": "user authorization / dispatched scope",
+      "line": null,
+      "quote": "重点独立追数据流：before.complete、capture命令存在/exit0、stdout/stderr引用/角色/实体/摘要、各受管普通文件捕获完整性；after不能替代before，也不能屏蔽已由完整before可独立判定项；无关非受管文件missing不应阻断受管候选集。"
+    },
+    {
+      "file": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/REVIEW.json",
+      "line": 56,
+      "quote": "只有具备足以确定候选集的完整且有效前置清单/捕获依据时才下选卷比较结论；不足时记录缺证/未验证。保留其他可由实际材料独立证实的约束检查。"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "quote": "r2仅修独审固定的B-SPEC-001。"
+    },
+    {
+      "file": "README.md",
+      "line": 5,
+      "quote": "r2在inventory内单独记住用于选卷的捕获依据：complete、对应capture命令确实存在且exit0、其stdout/stderr角色正确且实体存在，以及每个受管普通文件均有匹配的完整捕获/摘要/大小。"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "quote": "preexisting_volume_choice仅在上述**before**依据齐备时推导。"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "quote": "**after.complete不替代before**，也不阻断已由有效before可独立判定的选卷比较。"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "quote": "非受管条目的完整字节缺失仍保留原missing，但不会被用来阻断已可确定的受管候选集。"
+    },
+    {
+      "file": "README.md",
+      "line": 11,
+      "quote": "容量、哨兵、删除名/严格年龄、记录UTF-8/边界、冲突尝试、宿主异常、计时、路径、摘要和Invalid拒收逻辑未改。"
+    },
+    {
+      "file": "README.md",
+      "line": 13,
+      "quote": "其中not_run静态包不会进入analyze_inventories，不能宣称B-SPEC-001已动态复现。"
+    },
+    {
+      "file": "SELECTION-GATE.md",
+      "line": 12,
+      "quote": "| before完整且有效，after不完整 | 选卷推导不借用after；可独立比较 | 原后置容量/哨兵complete门控不改 |"
+    },
+    {
+      "file": "SELECTION-GATE.md",
+      "line": 18,
+      "quote": "该修复只关闭错误的候选集推导；selection source/operation attribution仍需独审，不由完整性元数据证明writer行为通过。"
+    },
+    {
+      "file": "inputs/contract.md",
+      "line": 14,
+      "quote": "匹配上述白名单的旧卷仍受管，不能套用 F10 的旧文件豁免"
+    },
+    {
+      "file": "inputs/recommendation.md",
+      "line": 56,
+      "quote": "缺运行材料返回未验证/缺证，不能自动填通过"
+    },
+    {
+      "file": "inputs/ticket04.md",
+      "line": 29,
+      "quote": "静态合同完成，隔离运行、性能阈值和长期观察未完成，工单保持open。"
+    },
+    {
+      "file": "E:/muwindown/specs/enhancement-roadmap/spec.md",
+      "line": 59,
+      "quote": "阈值尚未确定，不预填成功标准；canonical检查不等于彻底消除检查与打开间竞态。"
+    },
+    {
+      "file": "E:/muwindown/specs/enhancement-roadmap/spec.md",
+      "line": 95,
+      "quote": "不新增或运行单元测试。"
+    }
+  ],
+  "evidence": {
+    "fixed_identities": [
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/SHA256.json",
+        "size_bytes": 7138,
+        "sha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712",
+        "expected_sha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712",
+        "match": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/verify_logging_evidence.py",
+        "size_bytes": 39438,
+        "sha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6",
+        "expected_sha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6",
+        "match": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/REVIEW.json",
+        "size_bytes": 4230,
+        "sha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+        "expected_sha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+        "match": true
+      }
+    ],
+    "before_tool": {
+      "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/before/verify_logging_evidence.py",
+      "size_bytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    "ast": {
+      "both_parse": true,
+      "code_executed": false,
+      "changed_class_methods": [
+        "Bundle.__init__",
+        "Bundle.analyze_inventories",
+        "Bundle.inventory"
+      ],
+      "all_top_level_functions_unchanged": true,
+      "other_class_methods_unchanged": true
+    },
+    "exact_diff": {
+      "path": "verify_logging_evidence.py.diff",
+      "generated_from": "raw UTF-8 source lines with keepends=True",
+      "sha256": "510724fc8e05e78f7521c55071ea87fab152ec459594c1dadee0ebf5dc2357ee",
+      "size_bytes": 2933,
+      "hunks": [
+        "@@ -226,6 +226,7 @@",
+        "@@ -286,11 +287,17 @@",
+        "@@ -304,6 +311,8 @@",
+        "@@ -361,7 +370,12 @@"
+      ],
+      "added_lines": 15,
+      "removed_lines": 1,
+      "matches_candidate_supplied_diff_text": true,
+      "matches_candidate_supplied_diff_bytes": false
+    },
+    "unchanged_source_and_definition_files": [
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/CASES.json",
+        "size_bytes": 30776,
+        "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a",
+        "relative_path": "CASES.json",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/evidence.schema.json",
+        "size_bytes": 17100,
+        "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021",
+        "relative_path": "evidence.schema.json",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/INPUTS.json",
+        "size_bytes": 2139,
+        "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266",
+        "relative_path": "INPUTS.json",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/static-reference.evidence.json",
+        "size_bytes": 3099,
+        "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8",
+        "relative_path": "static-reference.evidence.json",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/contract.md",
+        "size_bytes": 7251,
+        "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+        "relative_path": "inputs/contract.md",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/ticket04.md",
+        "size_bytes": 2514,
+        "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+        "relative_path": "inputs/ticket04.md",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/recommendation.md",
+        "size_bytes": 27064,
+        "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+        "relative_path": "inputs/recommendation.md",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/static_receipt.json",
+        "size_bytes": 6229,
+        "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+        "relative_path": "inputs/static_receipt.json",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/f10_java.java",
+        "size_bytes": 19102,
+        "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+        "relative_path": "inputs/f10_java.java",
+        "byte_equal_to_original_candidate": true
+      },
+      {
+        "path": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110/inputs/f1_java.java",
+        "size_bytes": 7626,
+        "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+        "relative_path": "inputs/f1_java.java",
+        "byte_equal_to_original_candidate": true
+      }
+    ],
+    "spec_file": {
+      "path": "E:/muwindown/specs/enhancement-roadmap/spec.md",
+      "size_bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    }
+  },
+  "preserved_constraints": [
+    {
+      "constraint": "post-success managed count/size",
+      "tool_lines": [
+        25,
+        27,
+        328,
+        329,
+        330,
+        333
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 15,
+        "quote": "每卷 10,000,000 B、最多 2 卷"
+      },
+      "result": "unchanged outside the new selection gate; F10=2 and F1=5"
+    },
+    {
+      "constraint": "F10 legacy sentinels and F1 matching legacy not exempt",
+      "tool_lines": [
+        29,
+        30,
+        31,
+        318,
+        320,
+        337,
+        338,
+        339,
+        345,
+        346
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 14,
+        "quote": "匹配上述白名单的旧卷仍受管，不能套用 F10 的旧文件豁免"
+      },
+      "result": "unchanged; sentinel flag cannot exempt managed F1 entries"
+    },
+    {
+      "constraint": "deletion name and strict age",
+      "tool_lines": [
+        348,
+        349,
+        351,
+        352,
+        354,
+        355,
+        356,
+        359,
+        360,
+        367,
+        368
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 17,
+        "quote": "追加时删除 `now - mtime > 259200000` 的受管文件；等于边界不删除"
+      },
+      "result": "unchanged; exact threshold/future mtime and F10 age rejection preserved; deletion attribution remains a declared observation"
+    },
+    {
+      "constraint": "record UTF-8/byte/line/truncation/recovery/header boundaries",
+      "tool_lines": [
+        28,
+        401,
+        415,
+        417,
+        418,
+        422,
+        426,
+        428,
+        434,
+        435,
+        436,
+        437,
+        438,
+        443,
+        444
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 18,
+        "quote": "时间戳、标签、消息、截断标志、恢复摘要及换行总计 ≤ 32,768 B；卷头另计"
+      },
+      "result": "records method AST-identical; F1=262144, complete strict UTF-8/single newline, partial failed record allowance preserved"
+    },
+    {
+      "constraint": "32 create attempts and host exception",
+      "tool_lines": [
+        544,
+        546,
+        547,
+        548,
+        549,
+        550,
+        551
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 19,
+        "quote": "无后缀、01…31，共最多 32 次创建尝试"
+      },
+      "result": "run method AST-identical; attempt limit, explicit host failure and unknown observation missing remain"
+    },
+    {
+      "constraint": "path/digest/schema rejection and bounded explicit files",
+      "tool_lines": [
+        51,
+        61,
+        67,
+        76,
+        85,
+        98,
+        107,
+        127,
+        174,
+        231,
+        247,
+        259,
+        273,
+        575,
+        612,
+        657,
+        658,
+        659,
+        660
+      ],
+      "spec": {
+        "file": "inputs/recommendation.md",
+        "line": 56,
+        "quote": "只读取显式证据目录，校验schema、路径边界、摘要和必需材料"
+      },
+      "result": "all top-level functions and bytes/need/structured AST-identical; Invalid still exit2; no discovery or writer execution added"
+    },
+    {
+      "constraint": "timing threshold and behavior status",
+      "tool_lines": [
+        449,
+        474,
+        475,
+        478,
+        479,
+        483,
+        485,
+        486,
+        491,
+        571,
+        572,
+        607,
+        625,
+        626,
+        633,
+        635
+      ],
+      "spec": {
+        "file": "inputs/contract.md",
+        "line": 44,
+        "quote": "当前无数值门槛，不得填写性能通过"
+      },
+      "result": "timings/run/verify AST-identical; nearest-rank raw groups, missing wait/F1 diagnostics, threshold unknown, performance unverified and no behavior passed path preserved"
+    },
+    {
+      "constraint": "nine scenarios and fixed sources",
+      "tool_lines": [
+        33,
+        34,
+        179,
+        182,
+        183,
+        184,
+        185,
+        191,
+        194,
+        199,
+        202,
+        204,
+        208,
+        210,
+        212
+      ],
+      "spec": {
+        "file": "inputs/recommendation.md",
+        "line": 57,
+        "quote": "9/9场景均有可追溯合同锚点、必需证据和未知边界"
+      },
+      "result": "CASES/schema/static-reference/INPUTS and all six sources byte-identical to original candidate; 9 fixed cases and 6 source snapshots retained"
+    }
+  ],
+  "boundaries": [
+    "This is an independent static specification review. No candidate CLI, candidate functions, isolation_run, writer, fault log, timing sample or unit test was executed or constructed by this axis.",
+    "B-SPEC-001 is closed only for the static before-candidate completeness/validity data-flow defect; no claim of dynamic reproduction, runtime behavior pass or performance pass is made.",
+    "Inventory complete/canonical_child/mtime, capture provenance, single-append attribution, operation trace and observed record attribution remain declarations requiring independent contextual review; hashes only bind bytes.",
+    "The unchanged run guard requires both before and after structured artifacts (old lines 538-539, r2 lines 552-553). An entirely absent after artifact still skips analyze_inventories and yields missing evidence; the r2 after.complete=false guarantee is verified when an after artifact exists. Broadly decoupling all after-artifact absence/Invalid handling is not part of the exact B-SPEC-001 patch and is not reported as a new blocking finding.",
+    "Other checks retain their original individual prerequisites; complete-dependent post-state count/size/sentinel checks were not globally bypassed or globally enabled by selection_ready.",
+    "Only spec/SPEC.json, spec/REPORT.md and spec/verify_logging_evidence.py.diff are written. Candidate, original review, production, metadata, device, Git, release and network remain untouched.",
+    "Actual CLI verification belongs to the root reviewer; this axis does not reuse author CLI receipts as proof that the selection branch ran.",
+    "Ticket 04 remains open; runtime behavior unverified, performance_threshold unknown, performance unverified; no TOCTOU elimination or power-loss durability conclusion."
+  ],
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "performance": "unverified",
+  "ticket04": "open; not modified",
+  "productionApplicationApproved": false,
+  "finalReleaseReview": false
+}

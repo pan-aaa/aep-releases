@@ -1,0 +1,20 @@
+{
+  "status": "passed-review-integrity",
+  "independentReview": "passed",
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "toolsFindings": 0,
+  "payloadFiles": 57,
+  "payloadBytes": 188225,
+  "consumedSourceFilesChecked": 112,
+  "reviewSha256": "b8f010beeb444de28f48386be33977596271b85c9b574dad6d8019bca1711eab",
+  "sealSha256": "0d4381341a329125fc9be212415ce7b913752bc610f127c935bbbdd42c24c277",
+  "candidateSealSha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712",
+  "actualCliCalls": 11,
+  "runtimeRuns": 0,
+  "timingSamples": 0,
+  "unitTestsRun": false,
+  "productionWrites": false,
+  "readOnly": false,
+  "runtimeBranchExercised": false
+}

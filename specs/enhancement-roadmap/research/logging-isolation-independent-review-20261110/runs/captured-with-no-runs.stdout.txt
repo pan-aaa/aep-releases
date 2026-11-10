@@ -1,0 +1,8 @@
+{
+  "structure": "invalid",
+  "integrity": "not_accepted",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "error": "capacity_legacy: case state contradicts runs",
+  "exit_code": 2
+}

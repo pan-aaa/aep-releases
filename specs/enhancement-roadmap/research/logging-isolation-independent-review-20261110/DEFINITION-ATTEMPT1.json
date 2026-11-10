@@ -1,0 +1,13 @@
+{
+  "status": "reviewer-helper-failed-before-report",
+  "command": ["E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B", "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/review_definitions.py"],
+  "toolChunk": "2aa2f8",
+  "exitCode": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-independent-review-20261110\\review_definitions.py\", line 58, in <module>\n    assert seen_keywords == constants['SCHEMA_KEYS']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "cause": "Reviewer incorrectly required every supported schema keyword to occur in this actual schema. The required condition is that every occurring keyword is supported; optional unused supported keywords are valid.",
+  "correction": "Preserve original helper and replace equality with subset; every actual node already rejects unsupported keywords. Record supported-but-unused keywords separately.",
+  "originalHelper": "review_definitions.attempt1.py",
+  "candidateFinding": false,
+  "candidateModified": false,
+  "productionWrites": false
+}

@@ -1,0 +1,8 @@
+{
+  "structure": "invalid",
+  "integrity": "not_accepted",
+  "behavior": "unverified",
+  "performance_threshold": "unknown",
+  "error": "artifact size/digest mismatch: contract",
+  "exit_code": 2
+}

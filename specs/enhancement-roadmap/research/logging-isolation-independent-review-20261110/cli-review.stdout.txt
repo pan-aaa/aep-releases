@@ -1,0 +1,11 @@
+{"name": "help", "actual": 0, "expected": 0}
+{"name": "definitions", "actual": 0, "expected": 0}
+{"name": "static-structure", "actual": 0, "expected": 0}
+{"name": "static-evidence", "actual": 3, "expected": 3}
+{"name": "parent-path", "actual": 2, "expected": 2}
+{"name": "missing-manifest", "actual": 2, "expected": 2}
+{"name": "raw-static-receipt", "actual": 2, "expected": 2}
+{"name": "digest-mismatch", "actual": 2, "expected": 2}
+{"name": "captured-with-no-runs", "actual": 2, "expected": 2}
+{"name": "unexpected-property", "actual": 2, "expected": 2}
+{"status": "passed-listed-static-and-control-cli-seams", "commands": 10, "runtimeRuns": 0, "timingSamples": 0, "behavior": "unverified", "productionWrites": false}

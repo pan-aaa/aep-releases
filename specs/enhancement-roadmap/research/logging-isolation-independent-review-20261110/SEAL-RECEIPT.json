@@ -1,0 +1,16 @@
+{
+  "status": "passed-review-integrity",
+  "independentReview": "failed",
+  "standardsFindings": 0,
+  "specFindings": 1,
+  "payloadFiles": 83,
+  "payloadBytes": 484038,
+  "consumedSourceCopiesChecked": 27,
+  "reviewSha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+  "sealSha256": "c89cd5b84a3ca81ea72a23121d3726086ee41913fd17e1922c2b9fa6847e23cc",
+  "actualCliCalls": 10,
+  "runtimeRuns": 0,
+  "timingSamples": 0,
+  "productionWrites": false,
+  "readOnly": false
+}

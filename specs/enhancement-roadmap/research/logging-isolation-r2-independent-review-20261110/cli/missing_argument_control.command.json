@@ -1,0 +1,25 @@
+{
+  "id": "missing_argument_control",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\logging-isolation-evidence-r2-20261110\\verify_logging_evidence.py"
+  ],
+  "cwd": "E:\\muwindown",
+  "startedUtc": "2026-11-10T09:54:06.029902+00:00",
+  "endedUtc": "2026-11-10T09:54:06.376402+00:00",
+  "exitCode": 2,
+  "expectedExitCode": 2,
+  "stdout": {
+    "path": "cli/missing_argument_control.stdout.txt",
+    "sizeBytes": 225,
+    "sha256": "1fa244365f890c28b6d2a2e3ab2f8344fce413f694785a414a58dc7b24428088"
+  },
+  "stderr": {
+    "path": "cli/missing_argument_control.stderr.txt",
+    "sizeBytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

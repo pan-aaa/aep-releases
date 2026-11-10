@@ -1,0 +1,233 @@
+{
+  "candidate": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110",
+  "candidateSealSha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea",
+  "candidateReceiptSha256": "493908632f9c9e8892c12a0e10802382ed813570a6501561b13d81ef28a3b370",
+  "verifierSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "sealScope": "explicit_payload_only; unlisted additions not discovered by author verifier",
+  "authorListedPayloadFiles": 53,
+  "authorListedPayloadBytes": 361173,
+  "mainlineIntegrityAccepted": {
+    "wholeCandidateFileSetEqualsListed53ExceptSeal": true,
+    "sixOriginalsAndSnapshotsMatched": true,
+    "basis": "Trusted mainline delegation; this reviewer does not repeat broad original-source inventory."
+  },
+  "fixedSourceDeclarations": [
+    {
+      "id": "contract",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\13-logging-isolation-contract.md",
+      "path": "inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "line_count": 50
+    },
+    {
+      "id": "ticket04",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\04-logging-reliability.md",
+      "path": "inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "line_count": 29
+    },
+    {
+      "id": "recommendation",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\static-remaining-audit-20261110\\REPORT.md",
+      "path": "inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "line_count": 66
+    },
+    {
+      "id": "static_receipt",
+      "original": "E:\\muwindown\\specs\\enhancement-roadmap\\evidence\\logging-contract-20261108\\receipt.json",
+      "path": "inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "line_count": 124
+    },
+    {
+      "id": "f10_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "path": "inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "line_count": 386
+    },
+    {
+      "id": "f1_java",
+      "original": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.java",
+      "path": "inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "line_count": 153
+    }
+  ],
+  "copies": [
+    {
+      "candidateRelative": "verify_logging_evidence.py",
+      "copy": "tool/verify_logging_evidence.py",
+      "size_bytes": 38371,
+      "sha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8"
+    },
+    {
+      "candidateRelative": "evidence.schema.json",
+      "copy": "tool/evidence.schema.json",
+      "size_bytes": 17100,
+      "sha256": "99e436a44faa25ef3d4aece82848ffc2230f63cd20e1de811565b55349b64021"
+    },
+    {
+      "candidateRelative": "CASES.json",
+      "copy": "tool/CASES.json",
+      "size_bytes": 30776,
+      "sha256": "cf39394141af1cf1bab7bce9cadcbe987f108544953903469a3b41543886711a"
+    },
+    {
+      "candidateRelative": "INPUTS.json",
+      "copy": "tool/INPUTS.json",
+      "size_bytes": 2139,
+      "sha256": "99c9d806043a6eedc78dbc5146ed74b498d9cb8cc1c20ea9ce18547916a2e266"
+    },
+    {
+      "candidateRelative": "inputs/contract.md",
+      "copy": "tool/inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    {
+      "candidateRelative": "inputs/contract.md",
+      "copy": "bundle/inputs/contract.md",
+      "size_bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697"
+    },
+    {
+      "candidateRelative": "inputs/ticket04.md",
+      "copy": "tool/inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    {
+      "candidateRelative": "inputs/ticket04.md",
+      "copy": "bundle/inputs/ticket04.md",
+      "size_bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3"
+    },
+    {
+      "candidateRelative": "inputs/recommendation.md",
+      "copy": "tool/inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    {
+      "candidateRelative": "inputs/recommendation.md",
+      "copy": "bundle/inputs/recommendation.md",
+      "size_bytes": 27064,
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04"
+    },
+    {
+      "candidateRelative": "inputs/static_receipt.json",
+      "copy": "tool/inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    {
+      "candidateRelative": "inputs/static_receipt.json",
+      "copy": "bundle/inputs/static_receipt.json",
+      "size_bytes": 6229,
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb"
+    },
+    {
+      "candidateRelative": "inputs/f10_java.java",
+      "copy": "tool/inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "candidateRelative": "inputs/f10_java.java",
+      "copy": "bundle/inputs/f10_java.java",
+      "size_bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "candidateRelative": "inputs/f1_java.java",
+      "copy": "tool/inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    {
+      "candidateRelative": "inputs/f1_java.java",
+      "copy": "bundle/inputs/f1_java.java",
+      "size_bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    {
+      "candidateRelative": "static-reference.evidence.json",
+      "copy": "bundle/static-reference.evidence.json",
+      "size_bytes": 3099,
+      "sha256": "55b0b50750f12d31727190dcdccb79e7f369a583f9506183b135caa9e57806d8"
+    },
+    {
+      "candidateRelative": "SHA256.json",
+      "copy": "evidence/author/SHA256.json",
+      "size_bytes": 9299,
+      "sha256": "34254d940987d045bec64c39ee5a12deac7ec74e93433a4f8a9f4c19656ea6ea"
+    },
+    {
+      "candidateRelative": "RECEIPT.json",
+      "copy": "evidence/author/RECEIPT.json",
+      "size_bytes": 1165,
+      "sha256": "493908632f9c9e8892c12a0e10802382ed813570a6501561b13d81ef28a3b370"
+    },
+    {
+      "candidateRelative": "README.md",
+      "copy": "evidence/author/README.md",
+      "size_bytes": 12480,
+      "sha256": "21671d393b57accf92753c72ee0d5ab3e32b327a3c02a17d72d7332271eec63c"
+    },
+    {
+      "candidateRelative": "RESULT.md",
+      "copy": "evidence/author/RESULT.md",
+      "size_bytes": 3671,
+      "sha256": "154769d13a8fe4f2fb7b3f0ec8ed09b6667b68609806b68c0dce0495978e835d"
+    },
+    {
+      "candidateRelative": "REVIEW.md",
+      "copy": "evidence/author/REVIEW.md",
+      "size_bytes": 2532,
+      "sha256": "1251e7c839446950fa975755dd4373ff5d268d8d1f4054ae5b9b67fc55b53e59"
+    },
+    {
+      "candidateRelative": "SESSION-COMMANDS.json",
+      "copy": "evidence/author/SESSION-COMMANDS.json",
+      "size_bytes": 3391,
+      "sha256": "cd5de9bd56e98c4c8af273c21e0081779af8c3709fb57d6c5103ea06785d6c5f"
+    },
+    {
+      "candidateRelative": "CLI-ACCEPTANCE-R2.json",
+      "copy": "evidence/author/CLI-ACCEPTANCE-R2.json",
+      "size_bytes": 41827,
+      "sha256": "1f4ccfe78066e33cf95cdc9df64175e9d32adfd5b567f7286aef530c07dc611e"
+    },
+    {
+      "candidateRelative": "FINAL-CHECK.json",
+      "copy": "evidence/author/FINAL-CHECK.json",
+      "size_bytes": 2504,
+      "sha256": "5b2b85d642321bf158750eb19c9df2300b6c0bcb74643d9fef3d9e071429eb61"
+    },
+    {
+      "candidateRelative": "verify_seal.py",
+      "copy": "evidence/author/verify_seal.py",
+      "size_bytes": 2282,
+      "sha256": "f74789a75e6ac4fc03f78034942bc4acf2d620a9d1366b3f6d49f0f0bca8cabf"
+    },
+    {
+      "candidateRelative": "record_cli_acceptance.py",
+      "copy": "evidence/author/record_cli_acceptance.py",
+      "size_bytes": 5247,
+      "sha256": "3ce275cc8f2b32b29a6a1f9f5663d19c7dfcaadd651dd99f82dc793016246dcb"
+    }
+  ],
+  "toolBase": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/tool",
+  "explicitEvidenceRoot": "E:/muwindown/specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/bundle",
+  "definitionDependencyLayoutPreserved": true,
+  "runtimeRuns": 0,
+  "timingSamples": 0
+}

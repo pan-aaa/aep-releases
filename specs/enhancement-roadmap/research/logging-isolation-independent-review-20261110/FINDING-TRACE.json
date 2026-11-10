@@ -1,0 +1,39 @@
+{
+  "finding": "B-SPEC-001",
+  "verifierSha256": "ab924c9b02a337d8e10b9b0749c746c5b50235171c809d923b0063ec35e0a1f8",
+  "evidenceLevel": "static-data-flow-only",
+  "trace": [
+    {
+      "start": 284,
+      "end": 293,
+      "meaning": "Incomplete inventory records missing material and continues.",
+      "source": "284:         value = self.structured(aid,'inventory',context)\n285:         if value is None:\n286:             return None\n287:         commands = {c['id']:c for c in run['commands']}\n288:         command = commands.get(value['capture_command_id'])\n289:         if command is None or command['exit_code']!=0:\n290:             self.missing.append(context+': successful inventory capture command missing')\n291:         if not value['complete']:\n292:             self.missing.append(context+': inventory declares incomplete capture')\n293:         names = set()"
+    },
+    {
+      "start": 313,
+      "end": 326,
+      "meaning": "Complete flag protects post-success count and byte limits.",
+      "source": "313: \n314:     def analyze_inventories(self,before,after,obs,run,context):\n315:         channel = run['channel']\n316:         after_map = {f['name']:f for f in after['files']}\n317:         managed_before = [f for f in before['files'] if self.managed(f,channel)]\n318:         managed_after = [f for f in after['files'] if self.managed(f,channel)]\n319:         complete = before['complete'] and after['complete']\n320:         if obs['outcome']=='written' and complete:\n321:             self.check(context,'post_success_managed_count',len(managed_after)<=MAX_FILES[channel],\n322:                 {'observed':len(managed_after),'limit':MAX_FILES[channel],\n323:                  'basis':'declared complete inventory; F1 matching legacy included'})\n324:             self.check(context,'post_success_managed_volume_bytes',all(f['size_bytes']<=VOLUME for f in managed_after),\n325:                 {'limit_each':VOLUME,'files':[{'name':f['name'],'size_bytes':f['size_bytes']} for f in managed_after]})\n326:         for original in before['files']:"
+    },
+    {
+      "start": 363,
+      "end": 380,
+      "meaning": "Choice expectation and assertion have no completeness guard.",
+      "source": "363:         expected = None\n364:         if obs['record_bytes'] is not None:\n365:             # Model only preexisting compliant candidates. Oversize/old volumes are pruned first.\n366:             candidates = [f for f in managed_before if f['size_bytes']<=VOLUME and\n367:                           not(channel=='F1' and obs['wall_clock_ms']-f['mtime_ms']>AGE)]\n368:             candidates.sort(key=lambda f:(f['mtime_ms'],f['name']))\n369:             candidates = candidates[-MAX_FILES[channel]:]\n370:             if channel=='F10':\n371:                 expected = next((f['name'] for f in reversed(candidates) if\n372:                     f['size_bytes']+obs['record_bytes']+(len(HEADER) if f['size_bytes']==0 else 0)<=VOLUME),None)\n373:             elif candidates and candidates[-1]['size_bytes']+obs['record_bytes']<=VOLUME:\n374:                 expected = candidates[-1]['name']\n375:             if obs['outcome']=='written' and expected is not None:\n376:                 self.check(context,'preexisting_volume_choice',obs['selected_volume']==expected,\n377:                     {'expected':expected,'observed':obs['selected_volume'],\n378:                      'order':'mtime then Java digit/ASCII filename; newest first for F10, latest only for F1'})\n379:         return {'managed_before':len(managed_before),'managed_after':len(managed_after),\n380:                 'managed_bytes_after':sum(f['size_bytes'] for f in managed_after),"
+    },
+    {
+      "start": 548,
+      "end": 559,
+      "meaning": "Violated local check becomes failed_observation regardless of missing material.",
+      "source": "548:             for group in set(run['variant_ids'])-sample_groups:\n549:                 self.missing.append(context+': declared timing group has no raw sample: '+group)\n550:         local_checks=self.checks[start_checks:]\n551:         failed=any(c['status']=='violated' for c in local_checks)\n552:         return {'id':run['id'],'channel':run['channel'],'declared_variants':run['variant_ids'],\n553:                 'materials':'incomplete' if self.missing[start_missing:] else 'present_requires_review',\n554:                 'missing_materials':self.missing[start_missing:], 'environment':run['environment'],\n555:                 'runtime_origin':origin,'source_binding':origin_binding,'commands':run['commands'],\n556:                 'inventory':summary,'records':record_results,'timings':timing,\n557:                 'mechanical_constraints':'violated' if failed else ('satisfied_for_available_observations' if local_checks else 'unverified'),\n558:                 'checks':local_checks,'behavior':'failed_observation' if failed else 'unverified',\n559:                 'note':'Captures/claims need independent contextual review; static/structural validity is not runtime proof.'}"
+    },
+    {
+      "start": 618,
+      "end": 623,
+      "meaning": "Failed observed check selects exit4 even structure-only.",
+      "source": "618:         'scope_limits':['No writer executed; no collection or network; only declared paths read.',\n619:                         'No automatic behavioral pass, TOCTOU elimination, power-loss guarantee or performance pass.',\n620:                         'Inventory completeness, runtime attribution and clock observations are capture claims.']}\n621:     return report,4 if failed else (0 if structure_only else 3)\n622: \n623: def main():"
+    }
+  ],
+  "runtimeReproduction": "not attempted; no real isolation-run materials and synthetic logs/runs forbidden",
+  "candidateChanged": false
+}

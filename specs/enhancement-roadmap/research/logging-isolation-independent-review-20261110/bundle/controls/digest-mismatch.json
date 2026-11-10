@@ -1,0 +1,106 @@
+{
+  "version": "logging-isolation-evidence-v1",
+  "kind": "static_reference",
+  "description": "真实既有静态收据与六个定点来源的原字节回放；未创建运行记录、样本、计时或故障日志。",
+  "performance_threshold": "unknown",
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "inputs/contract.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size_bytes": 7251,
+      "role": "contract"
+    },
+    {
+      "id": "ticket04",
+      "path": "inputs/ticket04.md",
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "size_bytes": 2514,
+      "role": "review_notes"
+    },
+    {
+      "id": "recommendation",
+      "path": "inputs/recommendation.md",
+      "sha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+      "size_bytes": 27064,
+      "role": "review_notes"
+    },
+    {
+      "id": "static_receipt",
+      "path": "inputs/static_receipt.json",
+      "sha256": "6cc3ecffb3d88c1c61bcd9ae1f86c0c3d3ebae52d105fe9909958119fc40fcfb",
+      "size_bytes": 6229,
+      "role": "static_receipt"
+    },
+    {
+      "id": "f10_java",
+      "path": "inputs/f10_java.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "size_bytes": 19102,
+      "role": "source_java"
+    },
+    {
+      "id": "f1_java",
+      "path": "inputs/f1_java.java",
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "size_bytes": 7626,
+      "role": "source_java"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "capacity_legacy",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "utf8",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "clock_collision",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "age",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "lock",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "failure_recovery",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "path",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "lifecycle",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    },
+    {
+      "case_id": "io_latency",
+      "state": "not_run",
+      "runs": [],
+      "note": "只有静态合同，缺真实隔离运行材料；未验证。"
+    }
+  ]
+}

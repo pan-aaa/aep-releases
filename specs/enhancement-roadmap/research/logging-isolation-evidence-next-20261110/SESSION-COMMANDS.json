@@ -1,0 +1,65 @@
+{
+  "scope": "Actual session commands and failures; not logging runtime evidence. Complete CLI argv/output hashes are in CLI-ACCEPTANCE*.json.",
+  "python_prefix": ["E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B"],
+  "working_directory": "E:/muwindown",
+  "commands": [
+    {
+      "tool_chunk": "8ac797",
+      "command": "Get-ChildItem / Get-Content for CHECKPOINT under E:/muwindown/HozonMultiWindow-app-enhance/specs/enhancement-roadmap/research/logging-isolation-evidence-next-20261110",
+      "exit_code": 1,
+      "result": "Old project-root assumption was wrong; path did not exist. No write. Correct workspace-root specs/CHECKPOINT subsequently read."
+    },
+    {
+      "tool_chunk": "cfd439 + 0b0b60",
+      "command": "Get-Content with original one-based line numbers for exact production RoadTestLog.java and SrLogStore.java",
+      "exit_code": 0,
+      "result": "Read only; matched fixed sources and existing static receipt. No directory scan."
+    },
+    {
+      "tool_chunk": "02b03e",
+      "argv_tail": ["capture_sources.py"],
+      "exit_code": 0,
+      "result": "Captured exactly six enumerated sources into task directory; INPUTS.json retains hashes and time."
+    },
+    {
+      "tool_chunks": ["b5b7ed", "7e147a", "14f097"],
+      "argv_tail": ["define_evidence.py"],
+      "exit_codes": [0, 0, 0],
+      "result": "Authoring revisions before seal only; final outputs fixed in seal. No runtime material created."
+    },
+    {
+      "tool_chunk": "2f9ca5",
+      "argv_tail": ["record_cli_acceptance.py"],
+      "exit_code": 0,
+      "child_exit_codes": [0, 0, 0, 3, 2, 2, 2],
+      "result": "First seven actual CLI seams; preserved in CLI-ACCEPTANCE.json and cli-acceptance/. In-memory syntax compilation only; no unit tests."
+    },
+    {
+      "tool_chunk": "eb48cc",
+      "command": "Python stdin JSON review of actual acceptance statuses, missing materials and six original hash readbacks",
+      "exit_code": 0,
+      "result": "Nine cases unverified, zero runs, expected rejections, six originals unchanged."
+    },
+    {
+      "tool_chunk": "2e52cc",
+      "argv_tail": ["record_cli_acceptance.py", "--label", "r2"],
+      "exit_code": 1,
+      "child_exit_codes": [0, 0, 0, 3, 2, 2, 2],
+      "failure": "AttributeError: 'list' object has no attribute 'label' at summary_name after all seven subprocesses had completed. Local loop variable args shadowed argparse Namespace.",
+      "result": "All original child stdout/stderr persisted in cli-acceptance-r2/. No product/runtime failure; no log scenario executed."
+    },
+    {
+      "tool_chunk": "52196a",
+      "argv_tail": ["record_cli_acceptance.py", "--label", "r2", "--recover-r2"],
+      "exit_code": 0,
+      "result": "Renamed variables; recovered existing true outputs without child reruns. Per-child start timestamps were not saved and remain null. Actual child exits agree with original tool output. Current syntax compiled in memory."
+    }
+  ],
+  "read_scope": "Named ancestor AGENTS paths (none present), CHECKPOINT, contract, ticket04, recommendation report, receipt and exactly two authoritative Java files; applicable skill files. No broad source census.",
+  "runtime_runs": 0,
+  "timing_samples": 0,
+  "unit_tests_added_or_run": false,
+  "writer_modified": false,
+  "full_package_compile": false,
+  "device_network_fault_injection_git_new_threads_agents": false
+}

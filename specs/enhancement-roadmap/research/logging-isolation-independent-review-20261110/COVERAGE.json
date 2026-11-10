@@ -1,0 +1,36 @@
+{
+  "status": "explicit-limits",
+  "actualCliCalls": 10,
+  "actualIsolationRuns": 0,
+  "actualTimingSamples": 0,
+  "syntheticRuntimeRuns": 0,
+  "syntheticLogRecords": 0,
+  "unitTests": 0,
+  "runtimeVerified": [
+    "help",
+    "fixed definition/source snapshot and55-anchor structure",
+    "real static structure exit0",
+    "same static evidence exit3 with9unverified cases",
+    "parent-path/missing manifest/raw static receipt/digest mismatch/contradictory state/additional property refusal exit2"
+  ],
+  "staticallyReviewedOnly": [
+    "F1/F10 managed classification/legacy and capacity",
+    "volume selection with open B-SPEC-001",
+    "strict-age and future-mtime/deletion attribution",
+    "record UTF8/truncation/recovery/header/partial-failure handling",
+    "lock/failure/path/lifecycle role references and capture claims",
+    "runtime Java/DEX binding and environment",
+    "timing parse/group/percentile and waiting/F1 diagnostics requirements",
+    "all fixed schema keywords and path/reparse/budget guards"
+  ],
+  "notRuntimeVerified": [
+    "all nine isolation scenarios",
+    "runtime-run role links and mechanical violation exit4",
+    "timing parse/percentiles/end-to-end latency",
+    "record/age/count/selection behavior",
+    "active path changes/reparse races",
+    "performance threshold/power loss/whole-device/long-term behavior"
+  ],
+  "authorFailurePreservation": "R2 seven child CLI completed before recorder summary failed; original outputs and recovered null-timestamp record retained in author payload, not rerun or counted as scenario evidence.",
+  "reviewerHelperIncident": "DEFINITION-ATTEMPT1.json preserves overly strict supported-keyword equality failure exit1; original helper retained; actual-schema subset check corrected and executed exit0. No candidate or verifier change."
+}
