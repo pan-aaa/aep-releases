@@ -668,3 +668,6 @@ V218规范轴正式交回，主线实际audit --sources --expected-seal b8a3847d
 SR页路由正式收束，主线实际verify_delivery.py --manifest-sha256 4cb1963bfca6706ff71188aaf7432d409cea5f853a905b280ddeff6a6b68bf86退出0（7ddd2b），35快照/286方法索引/65完整摘录/122清单文件。已确认故障清除有条件返回，告警、尺寸、滚动和适配均有选页入口；尚无现场触发者或最小修复证明。诊断仅保留Surface及两级祖先，不含现场更远离屏父卡，异步无上游来源ID/SF回执；已送b023总审评估固定规格范围，未扩输入。RECOVERY-ACCEPTANCE未来流程未执行、不构成写设备授权。接收SR-ROUTING-RECEPTION.json。
 
 SR路由证据暂存全量diff --check退出1仅原始diff文本的上下文空格；保持封存字节未裁剪。实际124份封存目录暂存blob逐项与工作文件相同，对21份非输入/摘录作者md/json/py检查退出0（556fc7）。
+
+
+新音源不跟随现场由builder登记交主线。主线2026-11-10 20:27:40后实际只读get-state和挂载APK sha256sum均退出0，仍7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65=V215，尚未运行V217的跟随修复。证据patches/media-follow-live-baseline-20261110/保存原命令输出。不能将此现场认定V217/V218回归或已修复，未作包替换/重启。V218最终独审继续且尚无正式总审回执。

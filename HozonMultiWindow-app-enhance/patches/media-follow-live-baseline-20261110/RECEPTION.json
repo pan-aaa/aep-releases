@@ -1,0 +1,14 @@
+{
+  "status": "actual-readonly-baseline-confirmed",
+  "serial": "10.66.40.10:35555",
+  "mountedApkSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "matchesRevision": "V2.0.15",
+  "sourceFollowFixFirstReleasedRevision": "V2.0.17",
+  "sourceFollowFixRunningOnCar1": false,
+  "deviceWrites": false,
+  "issueCauseProven": false,
+  "v217OrV218RegressionProven": false,
+  "rootToolChunk": "0de4c1",
+  "newIssueSource": "patches/v218-production-independent-review-20261110/NEW-MEDIA-ISSUE-RECEPTION.json",
+  "note": "Read-only mounted-path hash comparison. Does not prove playback/session cause or repaired runtime behavior."
+}
