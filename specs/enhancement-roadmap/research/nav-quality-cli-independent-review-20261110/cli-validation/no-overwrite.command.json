@@ -1,0 +1,26 @@
+{
+  "name": "no-overwrite",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\runs\\tails"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:12.189954+00:00",
+  "endedAt": "2026-11-10T09:07:12.575476+00:00",
+  "expectedExitCode": 2,
+  "actualExitCode": 2,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "fb5f7b2d2f8107df46dd051529a9f1fe509dffd1fb27754d3f02eb29b0a6153a",
+  "outputs": {
+    "runs/tails/IDENTITIES.json": "0ce2830e7476d8c44fe595bc77a3bdc30b8697a209c0ca320c4339572bf3050f",
+    "runs/tails/REPORT.json": "2e34ec905a6d1a96a0d727b47db1e8378d2ac5d2d83eb0b4e0ebc210eac3b55b"
+  }
+}

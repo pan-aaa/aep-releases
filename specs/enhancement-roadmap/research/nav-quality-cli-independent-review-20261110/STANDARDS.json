@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "findingCount": 0,
+  "findings": [],
+  "reviewMode": "sequential-read-only-independent-review",
+  "fixedPoint": "Exact sealed author payload, not a Git branch",
+  "sources": [
+    "evidence/spec.md",
+    "evidence/author/CONTRACT.md",
+    "PLAN.md"
+  ],
+  "normativeConclusions": [
+    "Candidate and original bytes were fixed before reading and remain unchanged; execution used a byte-identical tool copy and exclusively reviewer-owned outputs.",
+    "Explicit local inputs, conservative attribution, no valid() rewrite and honest runtime/pixel/quality boundaries follow the existing project evidence rules.",
+    "Budget and exclusive-output behavior are explicit; command failures and incomplete processing remain machine-readable and do not become false quality passes.",
+    "Fowler smell heuristics found no actionable issue within this fixed candidate scope; no repository style rule was invented. No applicable AGENTS/CODING_STANDARDS/CONTRIBUTING files were found in the searched authored scope.",
+    "No candidate/production edits, unit tests, fabricated log records, device, network, Git, new chat or agent operations were performed."
+  ]
+}

@@ -1,0 +1,18 @@
+usage: nav_quality_report.py [-h] --manifest MANIFEST --output OUTPUT
+                             [--max-input-bytes MAX_INPUT_BYTES]
+                             [--max-total-bytes MAX_TOTAL_BYTES]
+                             [--max-records MAX_RECORDS]
+                             [--max-line-bytes MAX_LINE_BYTES]
+
+Report bounded observations from explicit local nav JSONL captures; no quality
+pass claim.
+
+options:
+  -h, --help            show this help message and exit
+  --manifest MANIFEST   Explicit local input paths, sizes, SHA256 and scope
+  --output OUTPUT       New directory under this candidate runs/ only
+  --max-input-bytes MAX_INPUT_BYTES
+  --max-total-bytes MAX_TOTAL_BYTES
+  --max-records MAX_RECORDS
+                        Physical-line parsing budget
+  --max-line-bytes MAX_LINE_BYTES

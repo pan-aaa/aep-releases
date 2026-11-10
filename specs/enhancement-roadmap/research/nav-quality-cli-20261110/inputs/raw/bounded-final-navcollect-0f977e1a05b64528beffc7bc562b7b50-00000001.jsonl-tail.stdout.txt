@@ -1,0 +1,1 @@
+sh: tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl | head -c 65536: inaccessible or not found

@@ -1,0 +1,22 @@
+{
+  "name": "unsupported-manifest",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\manifests\\unsupported-manifest.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\runs\\unsupported-manifest"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:13.591298+00:00",
+  "endedAt": "2026-11-10T09:07:13.838666+00:00",
+  "expectedExitCode": 2,
+  "actualExitCode": 2,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "ce48b3463420fe8d8d549b1282e789d2f80d4c09148072032b0594b9d5e5a43e"
+}

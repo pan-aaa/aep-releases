@@ -1,0 +1,21 @@
+{
+  "name": "digest-mismatch",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\digest-mismatch.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-digest-mismatch"
+  ],
+  "startedAt": "2026-11-10T08:11:30.149077+00:00",
+  "endedAt": "2026-11-10T08:11:30.303952+00:00",
+  "expectedExitCode": 3,
+  "actualExitCode": 3,
+  "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "1af1021f902a2eca2116b801c4772d3806a38aae88228f62c8dd9d4f528f5770",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

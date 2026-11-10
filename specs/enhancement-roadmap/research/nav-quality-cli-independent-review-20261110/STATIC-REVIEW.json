@@ -1,0 +1,223 @@
+{
+  "status": "read-in-full-and-cross-checked",
+  "toolLines": 450,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "guardEvidence": [
+    {
+      "category": "required_identity",
+      "line": 102,
+      "anchor": "type(item.get('schema_version')) is not int"
+    },
+    {
+      "category": "required_identity",
+      "line": 106,
+      "anchor": "if not integer(item.get('generation')):"
+    },
+    {
+      "category": "required_identity",
+      "line": 109,
+      "anchor": "if item.get('revision') != REVISION:"
+    },
+    {
+      "category": "required_identity",
+      "line": 111,
+      "anchor": "if not integer(item.get('seq'), 1):"
+    },
+    {
+      "category": "namespace_and_health",
+      "line": 288,
+      "anchor": "'input:' + r['id']"
+    },
+    {
+      "category": "namespace_and_health",
+      "line": 268,
+      "anchor": "fields['generation'], fields['elapsed_ms']"
+    },
+    {
+      "category": "namespace_and_health",
+      "line": 407,
+      "anchor": "'healthAnchorIsStrictEventId': False"
+    },
+    {
+      "category": "conflicts_and_duplicates",
+      "line": 293,
+      "anchor": "variants.setdefault(record['contentSha256']"
+    },
+    {
+      "category": "conflicts_and_duplicates",
+      "line": 297,
+      "anchor": "'conflicted': len(variants) > 1"
+    },
+    {
+      "category": "conflicts_and_duplicates",
+      "line": 316,
+      "anchor": "if len(variants) != 1:"
+    },
+    {
+      "category": "conflicts_and_duplicates",
+      "line": 315,
+      "anchor": "variant['fields'] if len(variants) == 1 else None"
+    },
+    {
+      "category": "original_valid_and_counts",
+      "line": 323,
+      "anchor": "value is True else 'false' if value is False else 'unknown'"
+    },
+    {
+      "category": "original_valid_and_counts",
+      "line": 138,
+      "anchor": "integer(group.get('truncated'))"
+    },
+    {
+      "category": "original_valid_and_counts",
+      "line": 337,
+      "anchor": "counts[name] > 0"
+    },
+    {
+      "category": "original_valid_and_counts",
+      "line": 406,
+      "anchor": "'validRecomputedOrModified': False"
+    },
+    {
+      "category": "time_and_intervals",
+      "line": 279,
+      "anchor": "'meaning': 'not observed in this supplied input; cause unknown'"
+    },
+    {
+      "category": "time_and_intervals",
+      "line": 315,
+      "anchor": "slice_rows[(location['inputId'], *group)]"
+    },
+    {
+      "category": "time_and_intervals",
+      "line": 357,
+      "anchor": "'physicalTimeUnit': 'unknown'"
+    },
+    {
+      "category": "time_and_intervals",
+      "line": 362,
+      "anchor": "'crossVolumeContinuity': 'not inferred'"
+    },
+    {
+      "category": "strict_parsing_and_fragments",
+      "line": 45,
+      "anchor": "object_pairs_hook=strict_pairs"
+    },
+    {
+      "category": "strict_parsing_and_fragments",
+      "line": 46,
+      "anchor": "parse_constant=reject_constant"
+    },
+    {
+      "category": "strict_parsing_and_fragments",
+      "line": 228,
+      "anchor": "'acquisition_command_text_not_log'"
+    },
+    {
+      "category": "strict_parsing_and_fragments",
+      "line": 239,
+      "anchor": "'tail_leading_fragment_or_invalid_json'"
+    },
+    {
+      "category": "strict_parsing_and_fragments",
+      "line": 241,
+      "anchor": "'head_trailing_fragment_or_invalid_json'"
+    },
+    {
+      "category": "integrity_and_budgets",
+      "line": 66,
+      "anchor": "source.read(524289)"
+    },
+    {
+      "category": "integrity_and_budgets",
+      "line": 73,
+      "anchor": "not 1 <= len(items) <= 128"
+    },
+    {
+      "category": "integrity_and_budgets",
+      "line": 185,
+      "anchor": "stream.readline(min(args.max_line_bytes + 1, remaining + 1))"
+    },
+    {
+      "category": "integrity_and_budgets",
+      "line": 172,
+      "anchor": "records = []"
+    },
+    {
+      "category": "integrity_and_budgets",
+      "line": 419,
+      "anchor": "return 3 if incomplete else 0"
+    },
+    {
+      "category": "output_and_no_quality_pass",
+      "line": 378,
+      "anchor": "output.exists()"
+    },
+    {
+      "category": "output_and_no_quality_pass",
+      "line": 374,
+      "anchor": "output_must_be_new_directory_under_candidate_runs"
+    },
+    {
+      "category": "output_and_no_quality_pass",
+      "line": 412,
+      "anchor": "output.mkdir(parents=True, exist_ok=False)"
+    },
+    {
+      "category": "output_and_no_quality_pass",
+      "line": 414,
+      "anchor": "open('xb')"
+    },
+    {
+      "category": "output_and_no_quality_pass",
+      "line": 395,
+      "anchor": "'dataQualityVerdict': 'not assessed as pass/fail'"
+    }
+  ],
+  "javaContractEvidence": [
+    {
+      "file": "evidence/source/NavSnapshot.java",
+      "lines": [
+        89,
+        90,
+        134,
+        135,
+        138,
+        148,
+        151,
+        157,
+        159
+      ],
+      "meaning": "Numeric truncated count, original valid gates, complete sample identity and unknown physical/render receipt fields."
+    },
+    {
+      "file": "evidence/source/NavCollector.java",
+      "lines": [
+        14,
+        236,
+        249,
+        366,
+        369,
+        424,
+        426,
+        442,
+        509,
+        511,
+        579,
+        580
+      ],
+      "meaning": "Session lifetime, reservation sequence and later losses, health lacks strict ID, actual diagnostic event columns and cumulative counters."
+    },
+    {
+      "file": "evidence/source/NavLogStore.java",
+      "lines": [
+        17,
+        18,
+        88,
+        89
+      ],
+      "meaning": "Volume rotation does not imply supplied file continuity."
+    }
+  ],
+  "unobservedBranchesWereNotExecuted": true
+}

@@ -1,0 +1,27 @@
+{"name": "candidate-integrity-before", "actual": 0, "expected": 0}
+{"name": "help", "actual": 0, "expected": 0}
+{"name": "tails", "actual": 0, "expected": 0}
+{"name": "heads", "actual": 0, "expected": 0}
+{"name": "combined", "actual": 0, "expected": 0}
+{"name": "repeat", "actual": 0, "expected": 0}
+{"name": "reverse", "actual": 0, "expected": 0}
+{"name": "unscoped-repeat", "actual": 0, "expected": 0}
+{"name": "separate-namespaces", "actual": 0, "expected": 0}
+{"name": "record-budget", "actual": 3, "expected": 3}
+{"name": "total-budget", "actual": 3, "expected": 3}
+{"name": "line-budget", "actual": 3, "expected": 3}
+{"name": "input-budget", "actual": 3, "expected": 3}
+{"name": "digest-mismatch", "actual": 3, "expected": 3}
+{"name": "missing-input", "actual": 3, "expected": 3}
+{"name": "command-text", "actual": 0, "expected": 0}
+{"name": "no-overwrite", "actual": 2, "expected": 2}
+{"name": "output-boundary", "actual": 2, "expected": 2}
+{"name": "duplicate-id", "actual": 2, "expected": 2}
+{"name": "input-count-over-hard-limit", "actual": 2, "expected": 2}
+{"name": "invalid-namespace", "actual": 2, "expected": 2}
+{"name": "unsupported-manifest", "actual": 2, "expected": 2}
+{"name": "hard-total-limit", "actual": 2, "expected": 2}
+{"name": "zero-record-budget", "actual": 2, "expected": 2}
+{"name": "reserved-output-name", "actual": 2, "expected": 2}
+{"name": "candidate-integrity-after", "actual": 0, "expected": 0}
+{"status": "passed-listed-independent-real-cli-checks", "commands": 26, "actualCliCommands": 24, "independentlyMeasuredReplays": 8, "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd", "productionWrites": false}

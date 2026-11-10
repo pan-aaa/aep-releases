@@ -1,0 +1,22 @@
+{
+  "name": "reserved-output-name",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\runs\\CON"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:14.301901+00:00",
+  "endedAt": "2026-11-10T09:07:14.541760+00:00",
+  "expectedExitCode": 2,
+  "actualExitCode": 2,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "7d5b596c840e05406ae815966914bece98d91b7df48c71a40bc1f4c218a3ce09"
+}

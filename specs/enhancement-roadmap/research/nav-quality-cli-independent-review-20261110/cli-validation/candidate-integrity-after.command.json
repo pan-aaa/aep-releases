@@ -1,0 +1,20 @@
+{
+  "name": "candidate-integrity-after",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\seal.py",
+    "audit",
+    "--sources"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:14.544957+00:00",
+  "endedAt": "2026-11-10T09:07:15.176679+00:00",
+  "expectedExitCode": 0,
+  "actualExitCode": 0,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "26db7491778fa3e2d4b87d4774a37f463bac474d5acea1625d153935b9df668b",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,6 @@
+usage: nav_quality_report.py [-h] --manifest MANIFEST --output OUTPUT
+                             [--max-input-bytes MAX_INPUT_BYTES]
+                             [--max-total-bytes MAX_TOTAL_BYTES]
+                             [--max-records MAX_RECORDS]
+                             [--max-line-bytes MAX_LINE_BYTES]
+nav_quality_report.py: error: argument --max-records: must be 1..100000

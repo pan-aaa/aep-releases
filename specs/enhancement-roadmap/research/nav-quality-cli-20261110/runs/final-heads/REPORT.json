@@ -1,0 +1,727 @@
+{
+  "report_schema_version": 1,
+  "analysisStatus": "completed-with-observation-gaps",
+  "dataQualityVerdict": "not assessed as pass/fail",
+  "scope": "explicit supplied captures only; no whole-trip or remote-file valid rate",
+  "manifest": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\heads.json",
+    "sha256": "7612466828153433ca8dfe70d6459ee94617764f978ac3831036956f4cc64ade"
+  },
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "budgets": {
+    "max_input_bytes": 8388608,
+    "max_total_bytes": 16777216,
+    "max_records": 10000,
+    "max_line_bytes": 32768
+  },
+  "processedBytes": 163866,
+  "physicalLinesEncountered": 62,
+  "inputs": [
+    {
+      "id": "head-01",
+      "bytes": 16394,
+      "sha256": "642b1f35d25b1abbd1b19b15752b58f0d0361b181bc6c1f2bfb88cc7d98c16e3",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16394,
+      "observedSha256": "642b1f35d25b1abbd1b19b15752b58f0d0361b181bc6c1f2bfb88cc7d98c16e3",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 11,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-01",
+          "line": 11,
+          "byteLength": 6167,
+          "rawLineSha256": "7daf6a9bad740f7bb76dbe8231bb2a3ca44236826cabdc1a594ba75d925e4460"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-01",
+          "line": 11,
+          "byteLength": 6167,
+          "rawLineSha256": "7daf6a9bad740f7bb76dbe8231bb2a3ca44236826cabdc1a594ba75d925e4460"
+        }
+      ],
+      "parsedOccurrences": {
+        "health": 9,
+        "sample": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-02",
+      "bytes": 16386,
+      "sha256": "69e5eb5e2a46fc1acebdaf5f3e7b9dd058562d94fdd042fa60b1fb131ac0cde9",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16386,
+      "observedSha256": "69e5eb5e2a46fc1acebdaf5f3e7b9dd058562d94fdd042fa60b1fb131ac0cde9",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-02",
+          "line": 3,
+          "byteLength": 5820,
+          "rawLineSha256": "59f36305389c9af1e3e2206880a6c5b6a38c1b49ceab94ef1201abec14808c3c"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-02",
+          "line": 3,
+          "byteLength": 5820,
+          "rawLineSha256": "59f36305389c9af1e3e2206880a6c5b6a38c1b49ceab94ef1201abec14808c3c"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-03",
+      "bytes": 16386,
+      "sha256": "7abf1ec4d4041641aca2dc7b8c8f5a1686c628ce08b5fa07af82551fb417110a",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16386,
+      "observedSha256": "7abf1ec4d4041641aca2dc7b8c8f5a1686c628ce08b5fa07af82551fb417110a",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-03",
+          "line": 3,
+          "byteLength": 5842,
+          "rawLineSha256": "731cee15d6d0ff9e84b9d5b47484922be0ce5ba8c2d7645dc755c4f5b89813ea"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-03",
+          "line": 3,
+          "byteLength": 5842,
+          "rawLineSha256": "731cee15d6d0ff9e84b9d5b47484922be0ce5ba8c2d7645dc755c4f5b89813ea"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-04",
+      "bytes": 16386,
+      "sha256": "b6e9b045b570c406f26ef4f27966dd4bc8633fbd407cd32f30e2997855487e0e",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16386,
+      "observedSha256": "b6e9b045b570c406f26ef4f27966dd4bc8633fbd407cd32f30e2997855487e0e",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-04",
+          "line": 3,
+          "byteLength": 5841,
+          "rawLineSha256": "cb3a7e27f9873c27e22ef2c9cc9828243b87da6604e4961cd9ad5be129e53054"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-04",
+          "line": 3,
+          "byteLength": 5841,
+          "rawLineSha256": "cb3a7e27f9873c27e22ef2c9cc9828243b87da6604e4961cd9ad5be129e53054"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-05",
+      "bytes": 16394,
+      "sha256": "f1cbc801f5269c87f103a3224cafe273f161786e1e06137bf8e954c2e2046b90",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16394,
+      "observedSha256": "f1cbc801f5269c87f103a3224cafe273f161786e1e06137bf8e954c2e2046b90",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 11,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-05",
+          "line": 11,
+          "byteLength": 6616,
+          "rawLineSha256": "9620833228c620816b3b032b51bb90f78fed44c07b8e25e3f606a65683a0f3d8"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-05",
+          "line": 11,
+          "byteLength": 6616,
+          "rawLineSha256": "9620833228c620816b3b032b51bb90f78fed44c07b8e25e3f606a65683a0f3d8"
+        }
+      ],
+      "parsedOccurrences": {
+        "health": 9,
+        "sample": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-06",
+      "bytes": 16384,
+      "sha256": "855988f5a91c78956c54afbcbe10a9b600faabeb9be59d0b7d5d856b57b8262b",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\r2-nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/r2-nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16384,
+      "observedSha256": "855988f5a91c78956c54afbcbe10a9b600faabeb9be59d0b7d5d856b57b8262b",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 11,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-06",
+          "line": 11,
+          "byteLength": 6167,
+          "rawLineSha256": "7daf6a9bad740f7bb76dbe8231bb2a3ca44236826cabdc1a594ba75d925e4460"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-06",
+          "line": 11,
+          "byteLength": 6167,
+          "rawLineSha256": "7daf6a9bad740f7bb76dbe8231bb2a3ca44236826cabdc1a594ba75d925e4460"
+        }
+      ],
+      "parsedOccurrences": {
+        "health": 9,
+        "sample": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-07",
+      "bytes": 16384,
+      "sha256": "2905cf06a4dedf47ae8f7d0cb8b17e57c3e9d59402fb714e1a19c71160b09396",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\r2-nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/r2-nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16384,
+      "observedSha256": "2905cf06a4dedf47ae8f7d0cb8b17e57c3e9d59402fb714e1a19c71160b09396",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-07",
+          "line": 3,
+          "byteLength": 5820,
+          "rawLineSha256": "59f36305389c9af1e3e2206880a6c5b6a38c1b49ceab94ef1201abec14808c3c"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-07",
+          "line": 3,
+          "byteLength": 5820,
+          "rawLineSha256": "59f36305389c9af1e3e2206880a6c5b6a38c1b49ceab94ef1201abec14808c3c"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-08",
+      "bytes": 16384,
+      "sha256": "5f5a0cca21dfdd3b21cad51e5c1c6f18941dfd7cbadd05e90bc937ec5da04f65",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\r2-nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/r2-nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16384,
+      "observedSha256": "5f5a0cca21dfdd3b21cad51e5c1c6f18941dfd7cbadd05e90bc937ec5da04f65",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-08",
+          "line": 3,
+          "byteLength": 5842,
+          "rawLineSha256": "731cee15d6d0ff9e84b9d5b47484922be0ce5ba8c2d7645dc755c4f5b89813ea"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-08",
+          "line": 3,
+          "byteLength": 5842,
+          "rawLineSha256": "731cee15d6d0ff9e84b9d5b47484922be0ce5ba8c2d7645dc755c4f5b89813ea"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-09",
+      "bytes": 16384,
+      "sha256": "f3116717451ba02afc7a91c08a2ef09f0a88b5a91d5e64009b656e0a4191bf79",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\r2-nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/r2-nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16384,
+      "observedSha256": "f3116717451ba02afc7a91c08a2ef09f0a88b5a91d5e64009b656e0a4191bf79",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 3,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-09",
+          "line": 3,
+          "byteLength": 5841,
+          "rawLineSha256": "cb3a7e27f9873c27e22ef2c9cc9828243b87da6604e4961cd9ad5be129e53054"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-09",
+          "line": 3,
+          "byteLength": 5841,
+          "rawLineSha256": "cb3a7e27f9873c27e22ef2c9cc9828243b87da6604e4961cd9ad5be129e53054"
+        }
+      ],
+      "parsedOccurrences": {
+        "sample": 1,
+        "health": 1
+      },
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "head-10",
+      "bytes": 16384,
+      "sha256": "2a9d8493357fe6c5810d0c4b5e924e42d25cafdba1d98814815c8a3e6d6c493b",
+      "scope": "head",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\r2-nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-head.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/r2-nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-head.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool"
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 16384,
+      "observedSha256": "2a9d8493357fe6c5810d0c4b5e924e42d25cafdba1d98814815c8a3e6d6c493b",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 11,
+      "issues": [
+        {
+          "issue": "eof_without_newline",
+          "inputId": "head-10",
+          "line": 11,
+          "byteLength": 6616,
+          "rawLineSha256": "9620833228c620816b3b032b51bb90f78fed44c07b8e25e3f606a65683a0f3d8"
+        },
+        {
+          "issue": "head_trailing_fragment_or_invalid_json",
+          "inputId": "head-10",
+          "line": 11,
+          "byteLength": 6616,
+          "rawLineSha256": "9620833228c620816b3b032b51bb90f78fed44c07b8e25e3f606a65683a0f3d8"
+        }
+      ],
+      "parsedOccurrences": {
+        "health": 9,
+        "sample": 1
+      },
+      "recordsNotParsedByBudget": 0
+    }
+  ],
+  "summary": {
+    "sample": {
+      "attributedIdentityAnchors": 5,
+      "conflictedAnchors": 0,
+      "contentVariants": 5,
+      "exactContentDuplicateOccurrences": 5
+    },
+    "health": {
+      "attributedIdentityAnchors": 21,
+      "conflictedAnchors": 0,
+      "contentVariants": 21,
+      "exactContentDuplicateOccurrences": 21
+    }
+  },
+  "issueCounts": {
+    "eof_without_newline": 10,
+    "head_trailing_fragment_or_invalid_json": 10
+  },
+  "sampleGroups": [
+    {
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0
+      ],
+      "samples": 2,
+      "recordedValid": {
+        "false": 1,
+        "true": 1
+      },
+      "observedGateProblems": {
+        "worker_no_overlap:false": 1
+      },
+      "diagnosticLossObserved": 1,
+      "diagnosticsUnknown": 0,
+      "workerOverlapTrue": 1,
+      "overlapWithParallelThreadEvidence": 1,
+      "inputGroupTruncationObserved": {
+        "dynamic": 2
+      }
+    },
+    {
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0
+      ],
+      "samples": 2,
+      "recordedValid": {
+        "false": 2
+      },
+      "observedGateProblems": {
+        "worker_no_overlap:false": 2,
+        "source_advanced:false": 1
+      },
+      "diagnosticLossObserved": 2,
+      "diagnosticsUnknown": 0,
+      "workerOverlapTrue": 2,
+      "overlapWithParallelThreadEvidence": 2,
+      "inputGroupTruncationObserved": {
+        "dynamic": 2
+      }
+    },
+    {
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0
+      ],
+      "samples": 1,
+      "recordedValid": {
+        "false": 1
+      },
+      "observedGateProblems": {
+        "worker_no_overlap:false": 1
+      },
+      "diagnosticLossObserved": 0,
+      "diagnosticsUnknown": 0,
+      "workerOverlapTrue": 1,
+      "overlapWithParallelThreadEvidence": 1,
+      "inputGroupTruncationObserved": {
+        "dynamic": 1
+      }
+    }
+  ],
+  "perInputObservedSequences": [
+    {
+      "inputId": "head-01",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-02",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          950,
+          950
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-03",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          10464,
+          10464
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-04",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          11414,
+          11414
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-05",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-06",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-07",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          950,
+          950
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-08",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          10464,
+          10464
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-09",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          11414,
+          11414
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    },
+    {
+      "inputId": "head-10",
+      "group": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0
+      ],
+      "observedSeqRanges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "conflictedSeqValues": [],
+      "unobservedIntervalsWithinSuppliedInput": [],
+      "rawSourceTimeComparisons": [],
+      "crossVolumeContinuity": "not inferred"
+    }
+  ],
+  "boundaries": {
+    "sourceTimeUnit": "unknown",
+    "inputAtomic": false,
+    "unity_ack": null,
+    "rendered": "unknown",
+    "crossVolumeContinuity": "not inferred",
+    "unobservedSeqMeansDroppedSample": false,
+    "missingIdentityIsDefaulted": false,
+    "validRecomputedOrModified": false,
+    "healthAnchorIsStrictEventId": false,
+    "conflictsChooseWinner": false,
+    "wholeTripRateAvailable": false
+  }
+}

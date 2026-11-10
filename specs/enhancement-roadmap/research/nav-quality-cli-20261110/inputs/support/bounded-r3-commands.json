@@ -1,0 +1,138 @@
+[
+  {
+    "name": "bounded-r3-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl | head -c 65536"
+    ],
+    "startedAt": "2026-11-09T13:38:46.131+08:00",
+    "endedAt": "2026-11-09T13:38:46.841+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550,
+    "transportCRLFCount": 14,
+    "normalizedBytes": 65536,
+    "remoteReadCap": 65536,
+    "completeJsonRecords": 13,
+    "partialBoundaryRecords": 1
+  },
+  {
+    "name": "bounded-r3-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl | head -c 65536"
+    ],
+    "startedAt": "2026-11-09T13:38:46.842+08:00",
+    "endedAt": "2026-11-09T13:38:47.464+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65549,
+    "transportCRLFCount": 13,
+    "normalizedBytes": 65536,
+    "remoteReadCap": 65536,
+    "completeJsonRecords": 12,
+    "partialBoundaryRecords": 1
+  },
+  {
+    "name": "bounded-r3-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl | head -c 65536"
+    ],
+    "startedAt": "2026-11-09T13:38:47.465+08:00",
+    "endedAt": "2026-11-09T13:38:48.043+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550,
+    "transportCRLFCount": 14,
+    "normalizedBytes": 65536,
+    "remoteReadCap": 65536,
+    "completeJsonRecords": 13,
+    "partialBoundaryRecords": 1
+  },
+  {
+    "name": "bounded-r3-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl | head -c 65536"
+    ],
+    "startedAt": "2026-11-09T13:38:48.044+08:00",
+    "endedAt": "2026-11-09T13:38:48.588+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550,
+    "transportCRLFCount": 14,
+    "normalizedBytes": 65536,
+    "remoteReadCap": 65536,
+    "completeJsonRecords": 13,
+    "partialBoundaryRecords": 1
+  },
+  {
+    "name": "bounded-r3-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl | head -c 65536"
+    ],
+    "startedAt": "2026-11-09T13:38:48.590+08:00",
+    "endedAt": "2026-11-09T13:38:49.179+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65549,
+    "transportCRLFCount": 13,
+    "normalizedBytes": 65536,
+    "remoteReadCap": 65536,
+    "completeJsonRecords": 12,
+    "partialBoundaryRecords": 1
+  },
+  {
+    "name": "bounded-r3-mutwindown-20261109-1236.log-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 131072 /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1236.log | head -c 131072"
+    ],
+    "startedAt": "2026-11-09T13:38:49.180+08:00",
+    "endedAt": "2026-11-09T13:38:50.306+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 131376,
+    "transportCRLFCount": 304,
+    "normalizedBytes": 131072,
+    "remoteReadCap": 131072
+  },
+  {
+    "name": "bounded-r3-mutwindown-20261109-1324.log-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "-T",
+      "tail -c 131072 /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1324.log | head -c 131072"
+    ],
+    "startedAt": "2026-11-09T13:38:50.307+08:00",
+    "endedAt": "2026-11-09T13:38:51.338+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 131383,
+    "transportCRLFCount": 311,
+    "normalizedBytes": 131072,
+    "remoteReadCap": 131072
+  }
+]

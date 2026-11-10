@@ -1,0 +1,76 @@
+{
+  "manifest_version": 1,
+  "description": "Existing real acquisition stdout only; originals copied verbatim. No synthetic log records.",
+  "inputs": [
+    {
+      "id": "tail-02",
+      "path": "../inputs/raw/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+      "bytes": 182,
+      "sha256": "92952c84deb69cc3cdf91e24364d3b96050a0d63d7ec73d7426dd46be4f52760",
+      "scope": "tail",
+      "identity_namespace": "existing-car1-v213-corpus",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    },
+    {
+      "id": "tail-03",
+      "path": "../inputs/raw/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail.stdout.txt",
+      "bytes": 182,
+      "sha256": "6585f42ab72e8efbcb1100a785fab6f8c11a8fd161d33800ee38c13d5532d2e8",
+      "scope": "tail",
+      "identity_namespace": "existing-car1-v213-corpus",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    },
+    {
+      "id": "tail-04",
+      "path": "../inputs/raw/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail.stdout.txt",
+      "bytes": 182,
+      "sha256": "40d1d4165ea9c364aa6df79f715147de8a36a4e0258afa6044ef453e268f9483",
+      "scope": "tail",
+      "identity_namespace": "existing-car1-v213-corpus",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    },
+    {
+      "id": "tail-05",
+      "path": "../inputs/raw/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail.stdout.txt",
+      "bytes": 182,
+      "sha256": "f52f4f474ad2cc7a71e7f0bf4d63475780ec86d3c95b88158227c0ff64b62f68",
+      "scope": "tail",
+      "identity_namespace": "existing-car1-v213-corpus",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    },
+    {
+      "id": "tail-06",
+      "path": "../inputs/raw/bounded-final-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail.stdout.txt",
+      "bytes": 182,
+      "sha256": "5167d89b47e5cb210b8e13ba192f405125774722a534197cfabfadd78865849f",
+      "scope": "tail",
+      "identity_namespace": "existing-car1-v213-corpus",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    }
+  ]
+}

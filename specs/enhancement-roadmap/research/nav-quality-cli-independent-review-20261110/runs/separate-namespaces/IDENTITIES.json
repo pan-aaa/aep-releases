@@ -1,0 +1,1404 @@
+{
+  "sample": [
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        944
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5ebf39f0d10c4bd844afc160affbe817108dc55b3a6b6ae42bf5598d9923578e",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 944,
+            "valid": false,
+            "source_time": 1794201756080840,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215990783,
+            "previous_write_seq": 943,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 106942,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 3,
+              "byteLength": 10224,
+              "rawLineSha256": "7990005a01d40576869eccb0f4bcf0c7a39add9745f688b0d7a6d5b034d49588"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        945
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "86898638f442b0e9c59e233a3699051c9d80aeb00520a69615dbce27e61ede12",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 945,
+            "valid": false,
+            "source_time": 1794201716968870,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215991846,
+            "previous_write_seq": 944,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107090,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 5,
+              "byteLength": 10211,
+              "rawLineSha256": "00f069c307548065e13882422f130bce5f59430318a31a858dc98d4781638af0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        946
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "6d92ba9139e698e75f8f3cef21052b6f0cf3577200360de9f261681c78c320d0",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 946,
+            "valid": false,
+            "source_time": 1794201858064260,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215992866,
+            "previous_write_seq": 945,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107169,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 7,
+              "byteLength": 10186,
+              "rawLineSha256": "f26b1c4bdf9e78896ca74ddb27a2a4afbb0fee60d5880ddb18acb77fbf4ef68b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        947
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5d54830ec88dec7f9ffa44a2e8e31267f5ce196a5fbfd7de1953a7eded728b43",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 947,
+            "valid": false,
+            "source_time": 1794201698994080,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215993979,
+            "previous_write_seq": 946,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107318,
+              "omitted": 170,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 9,
+              "byteLength": 10199,
+              "rawLineSha256": "15b20848fc7a4278ccee28b13e4655200c928a2758123f75218a559519faae9d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        948
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "8412e8ee3d972b1ff2ecb82ee43d4c5312d38bc428328c6a56fa366dcb730e7d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 948,
+            "valid": false,
+            "source_time": 1794202020013410,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215995020,
+            "previous_write_seq": 947,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107423,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 11,
+              "byteLength": 10221,
+              "rawLineSha256": "597c8ed33e8a4c76fc497a85802132008273ca1a5598a752cb6dc4ea9cd6f816"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        949
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "85002d5cd9d69038028d7c552752f069c2598779d80af69a59127933544380a6",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 949,
+            "valid": false,
+            "source_time": 1794201981050510,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215996020,
+            "previous_write_seq": 948,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107540,
+              "omitted": 169,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 13,
+              "byteLength": 10197,
+              "rawLineSha256": "d06ba8978f550adb0ad0891c6c1802bcc46e12eb38c7c8e777a4bfbd7472799f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        944
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5ebf39f0d10c4bd844afc160affbe817108dc55b3a6b6ae42bf5598d9923578e",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 944,
+            "valid": false,
+            "source_time": 1794201756080840,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215990783,
+            "previous_write_seq": 943,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 106942,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 3,
+              "byteLength": 10224,
+              "rawLineSha256": "7990005a01d40576869eccb0f4bcf0c7a39add9745f688b0d7a6d5b034d49588"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        945
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "86898638f442b0e9c59e233a3699051c9d80aeb00520a69615dbce27e61ede12",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 945,
+            "valid": false,
+            "source_time": 1794201716968870,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215991846,
+            "previous_write_seq": 944,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107090,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 5,
+              "byteLength": 10211,
+              "rawLineSha256": "00f069c307548065e13882422f130bce5f59430318a31a858dc98d4781638af0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        946
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "6d92ba9139e698e75f8f3cef21052b6f0cf3577200360de9f261681c78c320d0",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 946,
+            "valid": false,
+            "source_time": 1794201858064260,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215992866,
+            "previous_write_seq": 945,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107169,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 7,
+              "byteLength": 10186,
+              "rawLineSha256": "f26b1c4bdf9e78896ca74ddb27a2a4afbb0fee60d5880ddb18acb77fbf4ef68b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        947
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5d54830ec88dec7f9ffa44a2e8e31267f5ce196a5fbfd7de1953a7eded728b43",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 947,
+            "valid": false,
+            "source_time": 1794201698994080,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215993979,
+            "previous_write_seq": 946,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107318,
+              "omitted": 170,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 9,
+              "byteLength": 10199,
+              "rawLineSha256": "15b20848fc7a4278ccee28b13e4655200c928a2758123f75218a559519faae9d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        948
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "8412e8ee3d972b1ff2ecb82ee43d4c5312d38bc428328c6a56fa366dcb730e7d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 948,
+            "valid": false,
+            "source_time": 1794202020013410,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215995020,
+            "previous_write_seq": 947,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107423,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 11,
+              "byteLength": 10221,
+              "rawLineSha256": "597c8ed33e8a4c76fc497a85802132008273ca1a5598a752cb6dc4ea9cd6f816"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        949
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "85002d5cd9d69038028d7c552752f069c2598779d80af69a59127933544380a6",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 949,
+            "valid": false,
+            "source_time": 1794201981050510,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215996020,
+            "previous_write_seq": 948,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107540,
+              "omitted": 169,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 13,
+              "byteLength": 10197,
+              "rawLineSha256": "d06ba8978f550adb0ad0891c6c1802bcc46e12eb38c7c8e777a4bfbd7472799f"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "health": [
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215990768
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "3fa17923439f8be204826d551fa6b1b68576a6ac383d169cde243c3c91560dfc",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215990768,
+            "callback_count": 16572,
+            "worker_count": 16439,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107179,
+              "lost": 106923,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 2,
+              "byteLength": 331,
+              "rawLineSha256": "eecd4cbbf389df790d40a07d0aac3a6a0a083428a38f60b35d85c4a0812b1a02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215991825
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "73f0df8b8c137a085ea2bd096794d22cc7374a5e60855ab0cc9028f4e4e8e1d6",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215991825,
+            "callback_count": 16588,
+            "worker_count": 16455,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107284,
+              "lost": 107028,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 4,
+              "byteLength": 331,
+              "rawLineSha256": "8aaa017128da883e7b2ae0af5a9bfe5eb335f4fc3f58a745b4a89913325f10fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215992866
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "ec13529ed275ba1df96f8009c4cb5ccfb0e444e18f1aeec811c704f4c72523a0",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215992866,
+            "callback_count": 16607,
+            "worker_count": 16474,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107407,
+              "lost": 107151,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 6,
+              "byteLength": 331,
+              "rawLineSha256": "5aca403d7a4b8c390cd3b3d0a5beb52722f1c568d9f7d04b32239ad459a539a5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215993977
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "794d569c599ea25174a93c873b0f9ecab6020fbbefc6e2630d14bd44ea023aad",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215993977,
+            "callback_count": 16621,
+            "worker_count": 16488,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107500,
+              "lost": 107244,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 8,
+              "byteLength": 331,
+              "rawLineSha256": "e4f5cca52af29f72272716d0ac3dcbf444200400960c34acccd475a7f0818ad3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215995020
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "b083be35006326bc4fb358110e351aa8c7f213320694b5960716627062919291",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215995020,
+            "callback_count": 16643,
+            "worker_count": 16510,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107639,
+              "lost": 107383,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 10,
+              "byteLength": 331,
+              "rawLineSha256": "fcdda04764523bfaa381f129dc78dbef587587c88fff1c52aafdc4e768e785dd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215996020
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5ce270c3758544e5560ede2ae647ca18c25fd7423b3c966cdb2671caaa989b6d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215996020,
+            "callback_count": 16659,
+            "worker_count": 16526,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107746,
+              "lost": 107490,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 12,
+              "byteLength": 331,
+              "rawLineSha256": "d4034002cef9a9ec8230950aa87d9755a77c06798050bc1b8ac4c2d6c0ff4d6b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-A",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215997075
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "debc7714744aae6227cef80f8b7ec91a2c2c36c9f8a144390068f6e2052b9b6d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215997075,
+            "callback_count": 16677,
+            "worker_count": 16544,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107864,
+              "lost": 107608,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 14,
+              "byteLength": 331,
+              "rawLineSha256": "e59bc1251ac8959961c2d8e1abfeb5cd19518eaefa3b1d0b19dd818bb7117bab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215990768
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "3fa17923439f8be204826d551fa6b1b68576a6ac383d169cde243c3c91560dfc",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215990768,
+            "callback_count": 16572,
+            "worker_count": 16439,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107179,
+              "lost": 106923,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 2,
+              "byteLength": 331,
+              "rawLineSha256": "eecd4cbbf389df790d40a07d0aac3a6a0a083428a38f60b35d85c4a0812b1a02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215991825
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "73f0df8b8c137a085ea2bd096794d22cc7374a5e60855ab0cc9028f4e4e8e1d6",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215991825,
+            "callback_count": 16588,
+            "worker_count": 16455,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107284,
+              "lost": 107028,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 4,
+              "byteLength": 331,
+              "rawLineSha256": "8aaa017128da883e7b2ae0af5a9bfe5eb335f4fc3f58a745b4a89913325f10fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215992866
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "ec13529ed275ba1df96f8009c4cb5ccfb0e444e18f1aeec811c704f4c72523a0",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215992866,
+            "callback_count": 16607,
+            "worker_count": 16474,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107407,
+              "lost": 107151,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 6,
+              "byteLength": 331,
+              "rawLineSha256": "5aca403d7a4b8c390cd3b3d0a5beb52722f1c568d9f7d04b32239ad459a539a5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215993977
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "794d569c599ea25174a93c873b0f9ecab6020fbbefc6e2630d14bd44ea023aad",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215993977,
+            "callback_count": 16621,
+            "worker_count": 16488,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107500,
+              "lost": 107244,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 8,
+              "byteLength": 331,
+              "rawLineSha256": "e4f5cca52af29f72272716d0ac3dcbf444200400960c34acccd475a7f0818ad3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215995020
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "b083be35006326bc4fb358110e351aa8c7f213320694b5960716627062919291",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215995020,
+            "callback_count": 16643,
+            "worker_count": 16510,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107639,
+              "lost": 107383,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 10,
+              "byteLength": 331,
+              "rawLineSha256": "fcdda04764523bfaa381f129dc78dbef587587c88fff1c52aafdc4e768e785dd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215996020
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5ce270c3758544e5560ede2ae647ca18c25fd7423b3c966cdb2671caaa989b6d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215996020,
+            "callback_count": 16659,
+            "worker_count": 16526,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107746,
+              "lost": 107490,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 12,
+              "byteLength": 331,
+              "rawLineSha256": "d4034002cef9a9ec8230950aa87d9755a77c06798050bc1b8ac4c2d6c0ff4d6b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:review-B",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215997075
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "debc7714744aae6227cef80f8b7ec91a2c2c36c9f8a144390068f6e2052b9b6d",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215997075,
+            "callback_count": 16677,
+            "worker_count": 16544,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107864,
+              "lost": 107608,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "same-log-other-namespace",
+              "line": 14,
+              "byteLength": 331,
+              "rawLineSha256": "e59bc1251ac8959961c2d8e1abfeb5cd19518eaefa3b1d0b19dd818bb7117bab"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

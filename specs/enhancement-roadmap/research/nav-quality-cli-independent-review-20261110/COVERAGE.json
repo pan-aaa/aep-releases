@@ -1,0 +1,115 @@
+{
+  "status": "explicit-runtime-and-static-boundaries",
+  "syntheticLogRecords": 0,
+  "unitTests": 0,
+  "rows": [
+    {
+      "feature": "Real tail/head/combined ingestion, identity and all original line locations/digests",
+      "runtime": "verified",
+      "evidence": [
+        "reference/tails.json",
+        "reference/heads.json",
+        "reference/combined.json"
+      ]
+    },
+    {
+      "feature": "Duplicate contents with explicit common namespace, absent namespace isolation and distinct explicit namespaces",
+      "runtime": "verified",
+      "evidence": [
+        "reference/repeat.json",
+        "reference/unscoped-repeat.json",
+        "reference/separate-namespaces.json"
+      ]
+    },
+    {
+      "feature": "Input ordering stability and original valid/gates/numeric truncation/diagnostic counters",
+      "runtime": "verified-on-existing-real-captures",
+      "evidence": [
+        "reference/reverse.json",
+        "reference/tails.json"
+      ]
+    },
+    {
+      "feature": "Raw source time increased/decreased comparison without physical-unit conversion",
+      "runtime": "verified-on-existing-real-captures",
+      "evidence": [
+        "reference/tails.json"
+      ],
+      "note": "34 decreased and 47 increased per-input comparisons; no physical clock claim. Equal-value branch not demonstrated."
+    },
+    {
+      "feature": "Tail leading fragments, head trailing EOF fragments and acquisition command text",
+      "runtime": "verified",
+      "evidence": [
+        "reference/tails.json",
+        "reference/heads.json",
+        "reference/command-text.json"
+      ]
+    },
+    {
+      "feature": "Physical-line, line-byte, input-byte and total-byte budgets return 3 and expose incomplete processing",
+      "runtime": "verified",
+      "evidence": [
+        "runs/record-budget/REPORT.json",
+        "runs/line-budget/REPORT.json",
+        "runs/input-budget/REPORT.json",
+        "runs/total-budget/REPORT.json"
+      ]
+    },
+    {
+      "feature": "Digest mismatch and absent input exclude parsed records and return 3",
+      "runtime": "verified-control-metadata-only",
+      "evidence": [
+        "runs/digest-mismatch/REPORT.json",
+        "runs/missing-input/REPORT.json"
+      ]
+    },
+    {
+      "feature": "Existing output, output outside runs, duplicate IDs, count >128, bad namespace, manifest version, CLI hard limits, reserved output name",
+      "runtime": "verified-control-metadata-and-arguments-only",
+      "evidence": [
+        "CLI-REVIEW.json"
+      ]
+    },
+    {
+      "feature": "Same-key different-content conflict retention and exclusion",
+      "runtime": "unverified-no-real-positive-capture",
+      "static": "reviewed",
+      "evidence": [
+        "STATIC-REVIEW.json"
+      ]
+    },
+    {
+      "feature": "Complete JSON missing generation/revision/session; unsupported record schema/revision",
+      "runtime": "unverified-no-real-positive-capture",
+      "static": "reviewed",
+      "note": "Unsupported manifest version was exercised; it does not cover unsupported log-record schema."
+    },
+    {
+      "feature": "Duplicate JSON keys, invalid UTF8, nonstandard numeric constants, valid JSON at EOF without LF and interior malformed JSON",
+      "runtime": "unverified-no-real-positive-capture",
+      "static": "reviewed"
+    },
+    {
+      "feature": "Internal seq holes and source-time equal values",
+      "runtime": "unverified-no-real-positive-capture",
+      "static": "reviewed",
+      "note": "Conflict seq remains observed and no cross-input range is connected by code; no synthetic hole was created."
+    },
+    {
+      "feature": "Manifest 512KiB limit, unknown/full-file scopes and complete large/whole-trip files",
+      "runtime": "unverified-not-supplied",
+      "static": "limits-and-scope-handling-reviewed"
+    },
+    {
+      "feature": "Concurrent source edits/growth, filesystem races and hostile links",
+      "runtime": "unverified",
+      "static": "digest/stat checks and output resolution reviewed; no complete race-elimination claim"
+    },
+    {
+      "feature": "Collector production integration, vehicle runtime, Unity acknowledgement, pixels and whole-trip quality",
+      "runtime": "out-of-scope-unverified",
+      "note": "Offline tool review only; quality verdict remains unassessed."
+    }
+  ]
+}

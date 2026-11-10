@@ -1,0 +1,21 @@
+{
+  "name": "unscoped-repeat",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\unscoped-repeat.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-unscoped-repeat"
+  ],
+  "startedAt": "2026-11-10T08:11:29.263393+00:00",
+  "endedAt": "2026-11-10T08:11:29.428420+00:00",
+  "expectedExitCode": 0,
+  "actualExitCode": 0,
+  "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "4eb86fd8ecfd4d0e2fc7d0fcf7e24d86438120d7f3b8c144fdd75a94b5c79b1c",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

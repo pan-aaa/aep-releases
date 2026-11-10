@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "independentReview": true,
+  "scope": "isolated navigation quality CLI candidate only",
+  "candidateSealSha256": "749860cdcd18de16699863a6920f2f0276af7661e7630845caf1ffbf170790a6",
+  "candidateToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "candidatePayloadCount": 145,
+  "originalSourceCount": 41,
+  "standards": {
+    "status": "passed",
+    "findingCount": 0,
+    "findings": []
+  },
+  "spec": {
+    "status": "passed",
+    "findingCount": 0,
+    "findings": []
+  },
+  "actualCliCommands": 24,
+  "integrityCommands": 2,
+  "executionRecorderExitCode": 0,
+  "independentReferenceReplays": 8,
+  "referenceTailSummary": {
+    "sample": {
+      "attributedIdentityAnchors": 43,
+      "conflictedAnchors": 0,
+      "contentVariants": 43,
+      "exactContentDuplicateOccurrences": 54
+    },
+    "health": {
+      "attributedIdentityAnchors": 47,
+      "conflictedAnchors": 0,
+      "contentVariants": 47,
+      "exactContentDuplicateOccurrences": 61
+    }
+  },
+  "referenceHeadSummary": {
+    "sample": {
+      "attributedIdentityAnchors": 5,
+      "conflictedAnchors": 0,
+      "contentVariants": 5,
+      "exactContentDuplicateOccurrences": 5
+    },
+    "health": {
+      "attributedIdentityAnchors": 21,
+      "conflictedAnchors": 0,
+      "contentVariants": 21,
+      "exactContentDuplicateOccurrences": 21
+    }
+  },
+  "referenceCombinedSummary": {
+    "sample": {
+      "attributedIdentityAnchors": 48,
+      "conflictedAnchors": 0,
+      "contentVariants": 48,
+      "exactContentDuplicateOccurrences": 59
+    },
+    "health": {
+      "attributedIdentityAnchors": 68,
+      "conflictedAnchors": 0,
+      "contentVariants": 68,
+      "exactContentDuplicateOccurrences": 82
+    }
+  },
+  "evidence": {
+    "SOURCE-BINDINGS.json": "4deed5f4871e5d5deb12c65dcc1d1e53bfd3f134361ba800c7fb2ba2bdbe1924",
+    "CLI-REVIEW.json": "51eee297596bd58accf0f6c75ad6fc31773533c8306a26bf78fecec85360b015",
+    "CLI-REVIEW-RUN.json": "a86e050f5fb683fffa3de8e9946719857b4ed9bc42a3b0e9635bef987a66374f",
+    "STATIC-REVIEW.json": "5e7b28a1b4c78a8835ea0374a80c64e5bafb70fe1b6fbacc80741d6a18003020",
+    "COVERAGE.json": "94badd639f9d5329ef294caefb4de1bb4dbae441690e9ab3e61535024682945e",
+    "STANDARDS.json": "e1f4dea26228bb588510c02ea1b97001284ca4df11de12bc2b5ae59b1284dd30",
+    "SPEC.json": "83935edab0410c080440d76c10dc495e60cbeffa06fb3a4d32da272e8745466a"
+  },
+  "allClaimedCommandsActuallyExecuted": true,
+  "unobservedBranchesListed": true,
+  "productionApplicationApproved": false,
+  "finalReleaseReview": false,
+  "productionWrites": false,
+  "fullBuildStarted": false,
+  "runtimeOrPixelsVerified": false,
+  "dataQualityPassClaimed": false,
+  "syntheticLogRecords": 0,
+  "unitTests": 0
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "name": "inventory-t0",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "for f in /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-*.jsonl /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-*.log /storage/emulated/0/Download/zq-log/Mutwindown/sr_full_log_*.txt; do if [ -f \"$f\" ]; then stat -c \"%s|%Y|%n\" \"$f\"; fi; done"
+    ],
+    "startedAt": "2026-11-09T13:30:39.199+08:00",
+    "endedAt": "2026-11-09T13:30:40.083+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 993
+  },
+  {
+    "name": "process-t0",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "pidof",
+      "com.hozonauto.multiwindow"
+    ],
+    "startedAt": "2026-11-09T13:30:40.083+08:00",
+    "endedAt": "2026-11-09T13:30:40.373+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 6
+  },
+  {
+    "name": "clock-t0",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "date",
+      "+%Y-%m-%dT%H:%M:%S%z"
+    ],
+    "startedAt": "2026-11-09T13:30:40.373+08:00",
+    "endedAt": "2026-11-09T13:30:40.996+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 26
+  },
+  {
+    "name": "nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-head",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "head",
+      "-c",
+      "16384",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:40.997+08:00",
+    "endedAt": "2026-11-09T13:30:41.467+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 16386
+  },
+  {
+    "name": "nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "65536",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:41.467+08:00",
+    "endedAt": "2026-11-09T13:30:42.418+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550
+  },
+  {
+    "name": "nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-head",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "head",
+      "-c",
+      "16384",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:42.418+08:00",
+    "endedAt": "2026-11-09T13:30:43.001+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 16386
+  },
+  {
+    "name": "nav-t0-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "65536",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:43.001+08:00",
+    "endedAt": "2026-11-09T13:30:43.787+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550
+  },
+  {
+    "name": "nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-head",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "head",
+      "-c",
+      "16384",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:43.787+08:00",
+    "endedAt": "2026-11-09T13:30:44.342+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 16394
+  },
+  {
+    "name": "nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "65536",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:44.342+08:00",
+    "endedAt": "2026-11-09T13:30:45.115+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550
+  },
+  {
+    "name": "nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-head",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "head",
+      "-c",
+      "16384",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:45.115+08:00",
+    "endedAt": "2026-11-09T13:30:45.547+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 16386
+  },
+  {
+    "name": "nav-t0-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "65536",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:45.547+08:00",
+    "endedAt": "2026-11-09T13:30:46.239+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65549
+  },
+  {
+    "name": "nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-head",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "head",
+      "-c",
+      "16384",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:46.239+08:00",
+    "endedAt": "2026-11-09T13:30:46.759+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 16394
+  },
+  {
+    "name": "nav-t0-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "65536",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl"
+    ],
+    "startedAt": "2026-11-09T13:30:46.759+08:00",
+    "endedAt": "2026-11-09T13:30:47.562+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 65550
+  },
+  {
+    "name": "f10-t0-mutwindown-20261109-1236.log-tail",
+    "command": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "tail",
+      "-c",
+      "131072",
+      "/storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1236.log"
+    ],
+    "startedAt": "2026-11-09T13:30:47.562+08:00",
+    "endedAt": "2026-11-09T13:30:49.389+08:00",
+    "exitCode": 0,
+    "stdoutBytes": 131376
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "total-budget",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-total-budget",
+    "--max-total-bytes",
+    "1"
+  ],
+  "startedAt": "2026-11-10T08:11:29.618111+00:00",
+  "endedAt": "2026-11-10T08:11:29.782403+00:00",
+  "expectedExitCode": 3,
+  "actualExitCode": 3,
+  "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "b26b8f90b84edcf42afa4909b620fc84a7f2d442983e0e38ff8f943ba73b5ff6",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

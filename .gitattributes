@@ -22,3 +22,5 @@ specs/enhancement-roadmap/evidence/netease-clock-20261109-receipt.json -text whi
 
 specs/enhancement-roadmap/evidence/car1-v212-deployment-20261109.json -text whitespace=cr-at-eol
 specs/enhancement-roadmap/evidence/unity-nnp-route-20261109-receipt.json -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/nav-quality-cli-20261110/** -text whitespace=cr-at-eol
+specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110/** -text whitespace=cr-at-eol

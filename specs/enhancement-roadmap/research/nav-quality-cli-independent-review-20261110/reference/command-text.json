@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "sample": {
+      "attributedIdentityAnchors": 0,
+      "conflictedAnchors": 0,
+      "contentVariants": 0,
+      "exactContentDuplicateOccurrences": 0
+    },
+    "health": {
+      "attributedIdentityAnchors": 0,
+      "conflictedAnchors": 0,
+      "contentVariants": 0,
+      "exactContentDuplicateOccurrences": 0
+    }
+  },
+  "issueCounts": {
+    "acquisition_command_text_not_log": 5
+  },
+  "parsedOccurrences": {},
+  "processedBytes": 910,
+  "inputCount": 5,
+  "allOccurrenceLocationsAndDigestsMatched": 0,
+  "rawSourceComparisons": {},
+  "allMetricsAndPerInputSequencesMatched": true
+}

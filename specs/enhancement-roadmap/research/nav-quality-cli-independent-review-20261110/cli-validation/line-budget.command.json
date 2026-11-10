@@ -1,0 +1,28 @@
+{
+  "name": "line-budget",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\runs\\line-budget",
+    "--max-line-bytes",
+    "512"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:10.226426+00:00",
+  "endedAt": "2026-11-10T09:07:10.464629+00:00",
+  "expectedExitCode": 3,
+  "actualExitCode": 3,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "60ae50bf951a1bf76de306fca9f6015a28c82cc14654478c730a137e3b3785e1",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": {
+    "runs/line-budget/IDENTITIES.json": "6cb81c7f04f51ff8dc7fd338ef2188e28698f46ef11cc2bf2d07034bdba36673",
+    "runs/line-budget/REPORT.json": "d06c6b9af889e4c45c79f6efdb424f0153394e088f359be32f452d006a0c3345"
+  }
+}

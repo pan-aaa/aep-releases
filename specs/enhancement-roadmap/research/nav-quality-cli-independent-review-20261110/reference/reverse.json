@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "sample": {
+      "attributedIdentityAnchors": 43,
+      "conflictedAnchors": 0,
+      "contentVariants": 43,
+      "exactContentDuplicateOccurrences": 54
+    },
+    "health": {
+      "attributedIdentityAnchors": 47,
+      "conflictedAnchors": 0,
+      "contentVariants": 47,
+      "exactContentDuplicateOccurrences": 61
+    }
+  },
+  "issueCounts": {
+    "tail_leading_fragment_or_invalid_json": 16,
+    "acquisition_command_text_not_log": 5
+  },
+  "parsedOccurrences": {
+    "health": 108,
+    "sample": 97
+  },
+  "processedBytes": 1059867,
+  "inputCount": 21,
+  "allOccurrenceLocationsAndDigestsMatched": 205,
+  "rawSourceComparisons": {
+    "increased": 47,
+    "decreased": 34
+  },
+  "allMetricsAndPerInputSequencesMatched": true
+}

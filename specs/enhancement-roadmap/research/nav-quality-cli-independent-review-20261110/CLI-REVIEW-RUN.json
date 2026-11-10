@@ -1,0 +1,14 @@
+{
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110/run_real_cli_review.py"
+  ],
+  "cwd": "E:/muwindown",
+  "startedUtc": "2026-11-10T09:07:06.5512634Z",
+  "endedUtc": "2026-11-10T09:07:15.2124216Z",
+  "exitCode": 0,
+  "productionWrites": false
+}

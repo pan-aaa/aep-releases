@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "description": "Existing real acquisition stdout only; originals copied verbatim. No synthetic log records.",
+  "inputs": [
+    {
+      "id": "tail-01",
+      "path": "../inputs/raw/bounded-corrected-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+      "bytes": 65550,
+      "sha256": "f336177879b7437cbb95df6cb7ba3f66cdd2ad8c14dbf9e5d77f18c2e1f1cd76",
+      "scope": "tail",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-corrected-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    },
+    {
+      "id": "same-tail-unscoped",
+      "path": "../inputs/raw/bounded-corrected-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+      "bytes": 65550,
+      "sha256": "f336177879b7437cbb95df6cb7ba3f66cdd2ad8c14dbf9e5d77f18c2e1f1cd76",
+      "scope": "tail",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-corrected-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      }
+    }
+  ]
+}

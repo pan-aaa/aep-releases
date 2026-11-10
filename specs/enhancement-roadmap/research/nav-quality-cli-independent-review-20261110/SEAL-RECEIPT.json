@@ -1,0 +1,14 @@
+{
+  "status": "passed-independent-review-seal",
+  "payloadFiles": 150,
+  "payloadBytes": 1678544,
+  "candidatePayloadFiles": 145,
+  "originalSourceFiles": 41,
+  "reviewSha256": "06b8beb492f59ebe5d77f8ccec0ef3d68c1c6d383b19e2830aabeeaefc2aa69d",
+  "sealSha256": "62e202f29f7b99439b931ad75de150804ba6872e206056de27b7603346c21f56",
+  "actualCliCommands": 24,
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "productionWrites": false,
+  "readOnly": false
+}

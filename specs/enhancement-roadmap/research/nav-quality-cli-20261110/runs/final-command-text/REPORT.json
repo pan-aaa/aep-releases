@@ -1,0 +1,208 @@
+{
+  "report_schema_version": 1,
+  "analysisStatus": "completed-with-observation-gaps",
+  "dataQualityVerdict": "not assessed as pass/fail",
+  "scope": "explicit supplied captures only; no whole-trip or remote-file valid rate",
+  "manifest": {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\command-text.json",
+    "sha256": "4885761659530e4b58cd7a5cf141450a9118ff43ef37a48a1ba79a6f1066207e"
+  },
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "budgets": {
+    "max_input_bytes": 8388608,
+    "max_total_bytes": 16777216,
+    "max_records": 10000,
+    "max_line_bytes": 32768
+  },
+  "processedBytes": 910,
+  "physicalLinesEncountered": 5,
+  "inputs": [
+    {
+      "id": "tail-02",
+      "bytes": 182,
+      "sha256": "92952c84deb69cc3cdf91e24364d3b96050a0d63d7ec73d7426dd46be4f52760",
+      "scope": "tail",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 182,
+      "observedSha256": "92952c84deb69cc3cdf91e24364d3b96050a0d63d7ec73d7426dd46be4f52760",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 1,
+      "issues": [
+        {
+          "issue": "acquisition_command_text_not_log",
+          "inputId": "tail-02",
+          "line": 1,
+          "byteLength": 182,
+          "rawLineSha256": "92952c84deb69cc3cdf91e24364d3b96050a0d63d7ec73d7426dd46be4f52760"
+        }
+      ],
+      "parsedOccurrences": {},
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "tail-03",
+      "bytes": 182,
+      "sha256": "6585f42ab72e8efbcb1100a785fab6f8c11a8fd161d33800ee38c13d5532d2e8",
+      "scope": "tail",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 182,
+      "observedSha256": "6585f42ab72e8efbcb1100a785fab6f8c11a8fd161d33800ee38c13d5532d2e8",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 1,
+      "issues": [
+        {
+          "issue": "acquisition_command_text_not_log",
+          "inputId": "tail-03",
+          "line": 1,
+          "byteLength": 182,
+          "rawLineSha256": "6585f42ab72e8efbcb1100a785fab6f8c11a8fd161d33800ee38c13d5532d2e8"
+        }
+      ],
+      "parsedOccurrences": {},
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "tail-04",
+      "bytes": 182,
+      "sha256": "40d1d4165ea9c364aa6df79f715147de8a36a4e0258afa6044ef453e268f9483",
+      "scope": "tail",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 182,
+      "observedSha256": "40d1d4165ea9c364aa6df79f715147de8a36a4e0258afa6044ef453e268f9483",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 1,
+      "issues": [
+        {
+          "issue": "acquisition_command_text_not_log",
+          "inputId": "tail-04",
+          "line": 1,
+          "byteLength": 182,
+          "rawLineSha256": "40d1d4165ea9c364aa6df79f715147de8a36a4e0258afa6044ef453e268f9483"
+        }
+      ],
+      "parsedOccurrences": {},
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "tail-05",
+      "bytes": 182,
+      "sha256": "f52f4f474ad2cc7a71e7f0bf4d63475780ec86d3c95b88158227c0ff64b62f68",
+      "scope": "tail",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 182,
+      "observedSha256": "f52f4f474ad2cc7a71e7f0bf4d63475780ec86d3c95b88158227c0ff64b62f68",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 1,
+      "issues": [
+        {
+          "issue": "acquisition_command_text_not_log",
+          "inputId": "tail-05",
+          "line": 1,
+          "byteLength": 182,
+          "rawLineSha256": "f52f4f474ad2cc7a71e7f0bf4d63475780ec86d3c95b88158227c0ff64b62f68"
+        }
+      ],
+      "parsedOccurrences": {},
+      "recordsNotParsedByBudget": 0
+    },
+    {
+      "id": "tail-06",
+      "bytes": 182,
+      "sha256": "5167d89b47e5cb210b8e13ba192f405125774722a534197cfabfadd78865849f",
+      "scope": "tail",
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\inputs\\raw\\bounded-final-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail.stdout.txt",
+      "provenance": {
+        "kind": "existing-acquisition-stdout",
+        "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681/bounded-final-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail.stdout.txt",
+        "remoteFileIdentity": "not inferred by this tool",
+        "note": "Namespace explicitly declares the already-authorized single observation corpus; it does not assert full-file coverage or cross-volume continuity."
+      },
+      "identityNamespace": "existing-car1-v213-corpus",
+      "crossInputAttribution": "caller-declared-namespace",
+      "observedBytes": 182,
+      "observedSha256": "5167d89b47e5cb210b8e13ba192f405125774722a534197cfabfadd78865849f",
+      "completeLocalRead": true,
+      "inputTrusted": true,
+      "physicalLines": 1,
+      "issues": [
+        {
+          "issue": "acquisition_command_text_not_log",
+          "inputId": "tail-06",
+          "line": 1,
+          "byteLength": 182,
+          "rawLineSha256": "5167d89b47e5cb210b8e13ba192f405125774722a534197cfabfadd78865849f"
+        }
+      ],
+      "parsedOccurrences": {},
+      "recordsNotParsedByBudget": 0
+    }
+  ],
+  "summary": {
+    "sample": {
+      "attributedIdentityAnchors": 0,
+      "conflictedAnchors": 0,
+      "contentVariants": 0,
+      "exactContentDuplicateOccurrences": 0
+    },
+    "health": {
+      "attributedIdentityAnchors": 0,
+      "conflictedAnchors": 0,
+      "contentVariants": 0,
+      "exactContentDuplicateOccurrences": 0
+    }
+  },
+  "issueCounts": {
+    "acquisition_command_text_not_log": 5
+  },
+  "sampleGroups": [],
+  "perInputObservedSequences": [],
+  "boundaries": {
+    "sourceTimeUnit": "unknown",
+    "inputAtomic": false,
+    "unity_ack": null,
+    "rendered": "unknown",
+    "crossVolumeContinuity": "not inferred",
+    "unobservedSeqMeansDroppedSample": false,
+    "missingIdentityIsDefaulted": false,
+    "validRecomputedOrModified": false,
+    "healthAnchorIsStrictEventId": false,
+    "conflictsChooseWinner": false,
+    "wholeTripRateAvailable": false
+  }
+}

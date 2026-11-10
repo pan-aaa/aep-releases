@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V216诊断集成后）
 
+- V217 已批准提交43aca25、新冻结提交94f8943，freeze摘要08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0，14626输入/inputset61e76d97…；主线冻结检查退出0。原唯一builder已实际启动完整发行，buildId multiwindow-05.33.33-20261110-170916058，审计.work/release-20261110T170833840，尚在最终验包。A导航质量CLI独审规范/规格0项、24真实CLI符合预期；主线实际核150审查载荷/145候选/41来源退出0，已接收可复用离线工具与使用说明，见evidence/nav-quality-cli-mainline-20261110.json；不将工具接收当导航质量/Unity显示通过，08/09保持open。
+
 - V217 最终生产独审三轴0项，主线实际 `seal.py verify --sources` 退出0，核68载荷/42来源/14626输入/122不可变证据；REVIEW摘要834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2。主线已执行批准退出0，批准回执2c3cfca8f89a20762c8006675e4df4c5e18d3db559db2219b99d0d352f8d07ed，仅将reviewed置true；下一步精确提交与新冻结、原唯一builder完整出包。SR机制报告主线实际核12来源/19方法/3449 code units/23载荷退出0，已有最小位置观察候选另行实施，不纳入当前固定V217；恢复未证明。
 
 - V217 最终生产独审已因原 builder 网络协议错误转交现有独审会话，恢复目录 `patches/v217-production-independent-review-recovery-20261110` 已生成重定位检查脚本及固定来源清单，实际只读审查进行中。原 builder 仅保留后续唯一完整构建；生产及接收回执保持固定，尚未批准/冻结。SR 唯一机制分析已转交现有保词作者，`patches/sr-position-recovery-analysis-20261110` 已落盘机制报告；原动画已有布局请求，不能把补 requestLayout 当作确定恢复。A 导航离线 CLI 作者封存已由主线验完整性，独审排队；B 日志证据工具已唯一派给空闲累计作者，仅离线准备、不改 writer/生产或执行故障场景。详见分工表。

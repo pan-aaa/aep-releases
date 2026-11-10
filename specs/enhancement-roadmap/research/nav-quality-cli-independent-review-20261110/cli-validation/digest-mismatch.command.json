@@ -1,0 +1,26 @@
+{
+  "name": "digest-mismatch",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\digest-mismatch.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-independent-review-20261110\\runs\\digest-mismatch"
+  ],
+  "cwd": "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110",
+  "startedAt": "2026-11-10T09:07:10.775663+00:00",
+  "endedAt": "2026-11-10T09:07:11.177334+00:00",
+  "expectedExitCode": 3,
+  "actualExitCode": 3,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "a0371ae55ea9124bab85e1cc05608c40ef68a5981dd13b75233a503f62c5efe9",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": {
+    "runs/digest-mismatch/IDENTITIES.json": "58e0e6a8b8d33ad5e82383b3d9addf6f28221e0a63be841cc1125766bb230bbc",
+    "runs/digest-mismatch/REPORT.json": "4e99ba61cd0dab7d38117b435f008d1fb0d3a6985f360f8b230bbc7bf7cf47ff"
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "status": "passed-listed-real-cli-acceptance-checks",
+  "cliCommands": 17,
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "baselineSampleIdentities": 43,
+  "baselineHealthContentAnchors": 47,
+  "baselineLegacyUnparseableLines": 21,
+  "splitLegacyUnparseableLines": {
+    "tail_leading_fragment_or_invalid_json": 16,
+    "acquisition_command_text_not_log": 5
+  },
+  "realCombinedSummary": {
+    "sample": {
+      "attributedIdentityAnchors": 48,
+      "conflictedAnchors": 0,
+      "contentVariants": 48,
+      "exactContentDuplicateOccurrences": 59
+    },
+    "health": {
+      "attributedIdentityAnchors": 68,
+      "conflictedAnchors": 0,
+      "contentVariants": 68,
+      "exactContentDuplicateOccurrences": 82
+    }
+  },
+  "originalFilesRehashedUnchanged": 41,
+  "coverageNotClaimed": [
+    "same-key different-content conflicts (not observed in real captures)",
+    "complete JSON record missing generation/revision/session (not observed)",
+    "unknown schema/revision, duplicate JSON keys or invalid UTF8 (not observed)",
+    "oversized input growth, concurrent edits and malicious filesystem races",
+    "full-file/whole-trip ingestion, actual sixth-volume eviction or runtime quality"
+  ],
+  "controlledManifestCases": [
+    "digest mismatch",
+    "absent input path",
+    "duplicate input id"
+  ],
+  "syntheticLogRecords": 0,
+  "unitTests": 0,
+  "productionComplete": false,
+  "independentReview": "pending-mainline-assignment",
+  "commands": [
+    {
+      "name": "help",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--help"
+      ],
+      "startedAt": "2026-11-10T08:11:27.911729+00:00",
+      "endedAt": "2026-11-10T08:11:28.057791+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "54df933be389d120712c1de940843d27e2b7ae16efaf9610cbebf920464eb648",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tails",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-tails"
+      ],
+      "startedAt": "2026-11-10T08:11:28.059239+00:00",
+      "endedAt": "2026-11-10T08:11:28.264345+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "f12424f19bdc89a0c8227f34e7db1fcdb8afb8930143c14b564c479968a00c30",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "heads",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\heads.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-heads"
+      ],
+      "startedAt": "2026-11-10T08:11:28.274094+00:00",
+      "endedAt": "2026-11-10T08:11:28.598521+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "ccf2d76c46079dbb9eb87822e38d4e28f350d57df55a2b07274ba7b80e3bd999",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "combined",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\combined.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-combined"
+      ],
+      "startedAt": "2026-11-10T08:11:28.608408+00:00",
+      "endedAt": "2026-11-10T08:11:28.843019+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "896919158362517ebcfb6367426abfb2dfdb9aacd33eef3c07a060bcd70b92d3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "repeat",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\repeat-tail.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-repeat"
+      ],
+      "startedAt": "2026-11-10T08:11:28.851457+00:00",
+      "endedAt": "2026-11-10T08:11:29.009101+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "fa709a57e80756ab5cda6f734e300bb240f5d247513538785682f4e870024656",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "reverse",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\reverse-tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-reverse"
+      ],
+      "startedAt": "2026-11-10T08:11:29.018901+00:00",
+      "endedAt": "2026-11-10T08:11:29.243354+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "a337b0cd27efd205333f898b6261ea5de33eaf9e77c12d53968564a43b0a4464",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unscoped-repeat",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\unscoped-repeat.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-unscoped-repeat"
+      ],
+      "startedAt": "2026-11-10T08:11:29.263393+00:00",
+      "endedAt": "2026-11-10T08:11:29.428420+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "4eb86fd8ecfd4d0e2fc7d0fcf7e24d86438120d7f3b8c144fdd75a94b5c79b1c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "record-budget",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-record-budget",
+        "--max-records",
+        "2"
+      ],
+      "startedAt": "2026-11-10T08:11:29.439150+00:00",
+      "endedAt": "2026-11-10T08:11:29.608778+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "0b0a1d9632c44d2eb07b5868f1807d3fc787904da9ab37aeec51a8eb2158872e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "total-budget",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-total-budget",
+        "--max-total-bytes",
+        "1"
+      ],
+      "startedAt": "2026-11-10T08:11:29.618111+00:00",
+      "endedAt": "2026-11-10T08:11:29.782403+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "b26b8f90b84edcf42afa4909b620fc84a7f2d442983e0e38ff8f943ba73b5ff6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "line-budget",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-line-budget",
+        "--max-line-bytes",
+        "512"
+      ],
+      "startedAt": "2026-11-10T08:11:29.791845+00:00",
+      "endedAt": "2026-11-10T08:11:29.982055+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "74492efed2548f7312716d9e0df3e9c5a62d858b4823c6442c1920cd3f7ed2fb",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "input-budget",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-input-budget",
+        "--max-input-bytes",
+        "10000"
+      ],
+      "startedAt": "2026-11-10T08:11:29.993193+00:00",
+      "endedAt": "2026-11-10T08:11:30.139184+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "a2929baee293faa8763f4e16013fb473e1a816ea0028a44d98a2aeba1aff4881",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "digest-mismatch",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\digest-mismatch.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-digest-mismatch"
+      ],
+      "startedAt": "2026-11-10T08:11:30.149077+00:00",
+      "endedAt": "2026-11-10T08:11:30.303952+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "1af1021f902a2eca2116b801c4772d3806a38aae88228f62c8dd9d4f528f5770",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "missing-input",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\missing-input.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-missing-input"
+      ],
+      "startedAt": "2026-11-10T08:11:30.314211+00:00",
+      "endedAt": "2026-11-10T08:11:30.473629+00:00",
+      "expectedExitCode": 3,
+      "actualExitCode": 3,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "b6f2660ba749ba9226acd868b73c2c35c1d86cc963735add2aa76350ff6b3526",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "command-text",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\command-text.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-command-text"
+      ],
+      "startedAt": "2026-11-10T08:11:30.483472+00:00",
+      "endedAt": "2026-11-10T08:11:30.673112+00:00",
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "f6e515e28824241bf3815d171557c9159f2b4ae071c469641db22fdbc54f46fc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "no-overwrite",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-tails"
+      ],
+      "startedAt": "2026-11-10T08:11:30.682864+00:00",
+      "endedAt": "2026-11-10T08:11:30.840250+00:00",
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "fb5f7b2d2f8107df46dd051529a9f1fe509dffd1fb27754d3f02eb29b0a6153a"
+    },
+    {
+      "name": "output-boundary",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\tails.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\forbidden-output"
+      ],
+      "startedAt": "2026-11-10T08:11:30.841930+00:00",
+      "endedAt": "2026-11-10T08:11:31.013939+00:00",
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "dcfb804e4d532c90c73fed1698eb3b5980546e68c97ba6cf386f3743b587382f"
+    },
+    {
+      "name": "duplicate-id",
+      "argv": [
+        "E:/WorkBuddy/resources/vendor/python/python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+        "--manifest",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\duplicate-input-id.json",
+        "--output",
+        "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-duplicate-id"
+      ],
+      "startedAt": "2026-11-10T08:11:31.015280+00:00",
+      "endedAt": "2026-11-10T08:11:31.204388+00:00",
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "3abb07ef9ed06c1923a010cbd9a3fb7b515cc54f93c9b7abd95b39d589a4de9e"
+    }
+  ]
+}

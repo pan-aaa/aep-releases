@@ -1,0 +1,300 @@
+{
+  "status": "completed",
+  "at": "2026-11-09T13:35:49.710+08:00",
+  "pid": "5557",
+  "files": [
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl",
+      "name": "navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl",
+      "channel": "nav",
+      "size": 9999842,
+      "mtimeSeconds": 1794201655
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl",
+      "name": "navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl",
+      "channel": "nav",
+      "size": 3542894,
+      "mtimeSeconds": 1794202007
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl",
+      "name": "navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl",
+      "channel": "nav",
+      "size": 9996303,
+      "mtimeSeconds": 1794200555
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl",
+      "name": "navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl",
+      "channel": "nav",
+      "size": 936539,
+      "mtimeSeconds": 1794200651
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl",
+      "name": "navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl",
+      "channel": "nav",
+      "size": 5147421,
+      "mtimeSeconds": 1794202544
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1236.log",
+      "name": "mutwindown-20261109-1236.log",
+      "channel": "f10",
+      "size": 9999160,
+      "mtimeSeconds": 1794201895
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1324.log",
+      "name": "mutwindown-20261109-1324.log",
+      "channel": "f10",
+      "size": 2352274,
+      "mtimeSeconds": 1794202544
+    },
+    {
+      "path": "/storage/emulated/0/Download/zq-log/Mutwindown/sr_full_log_20261106-200915.txt",
+      "name": "sr_full_log_20261106-200915.txt",
+      "channel": "f1",
+      "size": 54731,
+      "mtimeSeconds": 1793966978
+    }
+  ],
+  "commands": [
+    {
+      "name": "inventory-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "for f in /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-*.jsonl /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-*.log /storage/emulated/0/Download/zq-log/Mutwindown/sr_full_log_*.txt; do if [ -f \"$f\" ]; then stat -c \"%s|%Y|%n\" \"$f\"; fi; done"
+      ],
+      "startedAt": "2026-11-09T13:35:42.891+08:00",
+      "endedAt": "2026-11-09T13:35:43.299+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 993
+    },
+    {
+      "name": "bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000001.jsonl | head -c 65536'"
+      ],
+      "startedAt": "2026-11-09T13:35:43.299+08:00",
+      "endedAt": "2026-11-09T13:35:43.588+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 182
+    },
+    {
+      "name": "bounded-final-navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-0f977e1a05b64528beffc7bc562b7b50-00000002.jsonl | head -c 65536'"
+      ],
+      "startedAt": "2026-11-09T13:35:43.588+08:00",
+      "endedAt": "2026-11-09T13:35:43.890+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 182
+    },
+    {
+      "name": "bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000012.jsonl | head -c 65536'"
+      ],
+      "startedAt": "2026-11-09T13:35:43.890+08:00",
+      "endedAt": "2026-11-09T13:35:44.569+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 182
+    },
+    {
+      "name": "bounded-final-navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-15aab8530d6d458a8b8a2aed69d0b699-00000013.jsonl | head -c 65536'"
+      ],
+      "startedAt": "2026-11-09T13:35:44.569+08:00",
+      "endedAt": "2026-11-09T13:35:44.874+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 182
+    },
+    {
+      "name": "bounded-final-navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 65536 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/navcollect-fab4c17f51c5436b8f8337941d14e10c-00000001.jsonl | head -c 65536'"
+      ],
+      "startedAt": "2026-11-09T13:35:44.874+08:00",
+      "endedAt": "2026-11-09T13:35:45.200+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 182
+    },
+    {
+      "name": "bounded-final-mutwindown-20261109-1236.log-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 131072 /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1236.log | head -c 131072'"
+      ],
+      "startedAt": "2026-11-09T13:35:45.200+08:00",
+      "endedAt": "2026-11-09T13:35:45.479+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 139
+    },
+    {
+      "name": "bounded-final-mutwindown-20261109-1324.log-tail",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "exec-out",
+        "sh",
+        "-c",
+        "'tail -c 131072 /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261109-1324.log | head -c 131072'"
+      ],
+      "startedAt": "2026-11-09T13:35:45.479+08:00",
+      "endedAt": "2026-11-09T13:35:45.759+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 139
+    },
+    {
+      "name": "process-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "pidof",
+        "com.hozonauto.multiwindow"
+      ],
+      "startedAt": "2026-11-09T13:35:45.759+08:00",
+      "endedAt": "2026-11-09T13:35:46.033+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 6
+    },
+    {
+      "name": "mounted-sha-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "sha256sum",
+        "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk"
+      ],
+      "startedAt": "2026-11-09T13:35:46.033+08:00",
+      "endedAt": "2026-11-09T13:35:47.349+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 122
+    },
+    {
+      "name": "clock-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "date",
+        "+%Y-%m-%dT%H:%M:%S%z"
+      ],
+      "startedAt": "2026-11-09T13:35:47.349+08:00",
+      "endedAt": "2026-11-09T13:35:47.641+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 26
+    },
+    {
+      "name": "nav-enabled-preference",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "cat",
+        "/data/user/0/com.hozonauto.multiwindow/shared_prefs/nav_collection_v1.xml"
+      ],
+      "startedAt": "2026-11-09T13:35:47.641+08:00",
+      "endedAt": "2026-11-09T13:35:47.924+08:00",
+      "exitCode": 1,
+      "stdoutBytes": 0
+    },
+    {
+      "name": "target-events-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "logcat -b events -d -t 5000 -v threadtime am_proc_start:I am_proc_died:I am_crash:I am_anr:I '*:S' | grep -F com.hozonauto.multiwindow"
+      ],
+      "startedAt": "2026-11-09T13:35:47.924+08:00",
+      "endedAt": "2026-11-09T13:35:48.875+08:00",
+      "exitCode": 1,
+      "stdoutBytes": 0
+    },
+    {
+      "name": "target-logcat-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "logcat",
+        "-d",
+        "-t",
+        "2000",
+        "--pid=5557",
+        "-v",
+        "threadtime"
+      ],
+      "startedAt": "2026-11-09T13:35:48.875+08:00",
+      "endedAt": "2026-11-09T13:35:49.428+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 14294
+    },
+    {
+      "name": "disk-space-final",
+      "command": [
+        "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+        "-s",
+        "10.66.40.10:35555",
+        "shell",
+        "df",
+        "-k",
+        "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection"
+      ],
+      "startedAt": "2026-11-09T13:35:49.429+08:00",
+      "endedAt": "2026-11-09T13:35:49.710+08:00",
+      "exitCode": 0,
+      "stdoutBytes": 129
+    }
+  ]
+}

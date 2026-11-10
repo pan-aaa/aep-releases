@@ -1,0 +1,31 @@
+{
+  "status": "passed-author-readiness-integrity-checks",
+  "at": "2026-11-10T08:19:49.176656+00:00",
+  "syntaxParsed": [
+    {
+      "path": "nav_quality_report.py",
+      "sha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd"
+    },
+    {
+      "path": "validate_real_cli.py",
+      "sha256": "e787e3d35b1b3ea5dfdba4693a3a8ea187623cffe4f076ebe280a5efa39d24aa"
+    },
+    {
+      "path": "seal.py",
+      "sha256": "0c744ee81a03133a73d13b3ef360140eae35476fb6e94012c62bda4076b91ae9"
+    }
+  ],
+  "finalCliCommandsWithVerifiedOutputDigests": 17,
+  "sourceOriginalsAndSnapshotsRehashedUnchanged": 41,
+  "trueBaselineReproduced": {
+    "sampleIdentities": 43,
+    "healthContentAnchors": 47,
+    "legacyUnparseableLines": 21
+  },
+  "independentReview": "pending-mainline-assignment",
+  "unitTests": 0,
+  "fullBuilds": 0,
+  "deviceOrNetworkActions": 0,
+  "productionComplete": false,
+  "scope": "Candidate integrity and listed actual CLI observations only; no product or runtime quality pass."
+}

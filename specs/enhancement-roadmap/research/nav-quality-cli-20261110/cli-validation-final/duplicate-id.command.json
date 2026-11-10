@@ -1,0 +1,21 @@
+{
+  "name": "duplicate-id",
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\nav_quality_report.py",
+    "--manifest",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\manifests\\duplicate-input-id.json",
+    "--output",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\research\\nav-quality-cli-20261110\\runs\\final-duplicate-id"
+  ],
+  "startedAt": "2026-11-10T08:11:31.015280+00:00",
+  "endedAt": "2026-11-10T08:11:31.204388+00:00",
+  "expectedExitCode": 2,
+  "actualExitCode": 2,
+  "executedToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "3abb07ef9ed06c1923a010cbd9a3fb7b515cc54f93c9b7abd95b39d589a4de9e"
+}

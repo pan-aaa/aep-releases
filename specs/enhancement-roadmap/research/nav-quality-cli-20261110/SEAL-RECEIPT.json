@@ -1,0 +1,18 @@
+{
+  "status": "sealed-author-candidate-awaiting-independent-review",
+  "at": "2026-11-10T08:20:44.249802+00:00",
+  "manifestSha256": "749860cdcd18de16699863a6920f2f0276af7661e7630845caf1ffbf170790a6",
+  "payloadFiles": 145,
+  "payloadBytes": 2892118,
+  "candidateToolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "actualFinalCliCommands": 17,
+  "sourceFilesVerifiedUnchanged": 41,
+  "realTailSamples": 43,
+  "realTailHealthContentAnchors": 47,
+  "unitTests": 0,
+  "syntheticLogRecords": 0,
+  "productionChanged": false,
+  "independentReview": "pending-mainline-assignment",
+  "runtimeOrPixelsVerified": false,
+  "wholeTripRateClaimed": false
+}

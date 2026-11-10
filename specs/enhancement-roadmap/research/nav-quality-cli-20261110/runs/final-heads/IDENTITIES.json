@@ -1,0 +1,1427 @@
+{
+  "sample": [
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        1
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "180ae868e1df6062fb03dd798cc8901ffa4f2fba73fddb58b53b3c19b38fc89b",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 1,
+            "valid": false,
+            "source_time": 1794201389222060,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215004684,
+            "previous_write_seq": 0,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 0,
+              "omitted": 0,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 9,
+              "byteLength": 7372,
+              "rawLineSha256": "e9dc5cef4c368ff31f84302ab230552c5f29be0b8343348070c21274c9c5e615"
+            },
+            {
+              "inputId": "head-06",
+              "line": 9,
+              "byteLength": 7371,
+              "rawLineSha256": "5bab53f0019fdf392d7ec805bb158a8334edb94dda5b2cf076b1b1cb1ec73445"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        950
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "8e8bda057f7274aef85fd2ed6a4dd844c1b1c9d45c058ea8a188afea9b4380b9",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 950,
+            "valid": true,
+            "source_time": 1794202062105130,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": false,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 215997076,
+            "previous_write_seq": 949,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 107620,
+              "omitted": 168,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-02",
+              "line": 1,
+              "byteLength": 10235,
+              "rawLineSha256": "f369ec5a489db2d5a8a0e79281fcbd6a778e0f6e4ee241389e673983d7524fb1"
+            },
+            {
+              "inputId": "head-07",
+              "line": 1,
+              "byteLength": 10234,
+              "rawLineSha256": "115beb3e548224b62d7dfa959e9c57b0cb37ee01e44d3d43efb8b8b5dfdee2e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0,
+        10464
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "59a9b7ba40ffa30ede7ff410b57a3f092455b0908420cb7cf5803592a7d24655",
+          "fields": {
+            "schema_version": 1,
+            "session": "15aab8530d6d458a8b8a2aed69d0b699",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 10464,
+            "valid": false,
+            "source_time": 1794200462755100,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 213902503,
+            "previous_write_seq": 10463,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 1191621,
+              "omitted": 175,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-03",
+              "line": 1,
+              "byteLength": 10209,
+              "rawLineSha256": "6e25b7cf2788f9d3c28844582313c355e4a690202b35ef147585cc8cd81637d6"
+            },
+            {
+              "inputId": "head-08",
+              "line": 1,
+              "byteLength": 10208,
+              "rawLineSha256": "fb1e1cc221e1626d641a8bc4bc591883f103e3086cb4526302ddd1b60d6c5a46"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0,
+        11414
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "90af248ff99f573d5a2893a838f7f922666c310b289074f80b734ffc39329d0c",
+          "fields": {
+            "schema_version": 1,
+            "session": "15aab8530d6d458a8b8a2aed69d0b699",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 11414,
+            "valid": false,
+            "source_time": 1794200598903480,
+            "source_time_unit": "unknown",
+            "source_advanced": false,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 214897758,
+            "previous_write_seq": 11413,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 1299657,
+              "omitted": 175,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-04",
+              "line": 1,
+              "byteLength": 10210,
+              "rawLineSha256": "4a515768e74fd2e2b421e6ddf189c4e67bbbd3e3b49890a1e22df8c3be58aae5"
+            },
+            {
+              "inputId": "head-09",
+              "line": 1,
+              "byteLength": 10209,
+              "rawLineSha256": "ae6f9744a6dfe17538a669a97081edd17873324f4358895e319ea137628fca77"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "V2.0.4-collection-1",
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        1
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "83feb25d5e92d2d5976bbc651ad903d57831c06245082f4a35efcbf5c7519781",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "revision": "V2.0.4-collection-1",
+            "seq": 1,
+            "valid": false,
+            "source_time": 1794202958677760,
+            "source_time_unit": "unknown",
+            "source_advanced": true,
+            "input_valid": true,
+            "send_returned": true,
+            "worker_returned": true,
+            "worker_overlap": true,
+            "worker_input_matched": true,
+            "input_atomic": false,
+            "association": "runnable_token",
+            "unity_ack": null,
+            "rendered": "unknown",
+            "callback_ms": 216360769,
+            "previous_write_seq": 0,
+            "dropped": 0,
+            "failures": 0,
+            "output_valid": true,
+            "diagnostics_present": true,
+            "diagnostic_counts": {
+              "v": 1,
+              "overwritten": 0,
+              "omitted": 0,
+              "records_omitted": 0,
+              "active_omitted": 0,
+              "slot_overflow": 0,
+              "errors": 0,
+              "unknown_active": 0
+            },
+            "parallel_threads_observed": true,
+            "input_group_truncation_counts": {
+              "dynamic": 48
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 10,
+              "byteLength": 6922,
+              "rawLineSha256": "f097146924c9e7466ea79440b5423956edc8f8941821484a4cf86e7f3d1f9a62"
+            },
+            {
+              "inputId": "head-10",
+              "line": 10,
+              "byteLength": 6921,
+              "rawLineSha256": "242c7e8d386b3ca74b37c9be1e22aee0878a784933e841aec2398d9e8806a8c1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "health": [
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        214996883
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "1f19f5efde5f58cefb7a1bff848f4b19ee883f49a58de584ce5ba9dc30b2b651",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 214996883,
+            "callback_count": 1,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 1,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 1,
+              "byteLength": 316,
+              "rawLineSha256": "7efe8cd9f0cd1b84d7f3d17aa0201bae673e465429801b254835ca678d79dcb9"
+            },
+            {
+              "inputId": "head-06",
+              "line": 1,
+              "byteLength": 315,
+              "rawLineSha256": "a21738f629d68f2199d1fb08c6cf44f396d710d33527f99cd69dde0bd818fc38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        214998025
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "e5db1c1db0f6d49381dc8ab2fbcd19d3e433b76b218add2b463da9bf8c15ce31",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 214998025,
+            "callback_count": 26,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 3,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 2,
+              "byteLength": 317,
+              "rawLineSha256": "8a1491bdf6313cb42150eeeadc95d83ecbfdf9495463da9640a1a82613113e6f"
+            },
+            {
+              "inputId": "head-06",
+              "line": 2,
+              "byteLength": 316,
+              "rawLineSha256": "e13cb841bbf39e2532dbbff1110fbb685a92af749b74c795c611ead543270dcd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        214999060
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "3540e00489ceb3907b5fc29eaa95321b04645566eda4d71ab9904777dd26e72c",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 214999060,
+            "callback_count": 45,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 5,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 3,
+              "byteLength": 317,
+              "rawLineSha256": "6c39b8913f63311a5b189fbfa18c54eb76c03b8d9835ffb07b81479989ec39c4"
+            },
+            {
+              "inputId": "head-06",
+              "line": 3,
+              "byteLength": 316,
+              "rawLineSha256": "8b854ec9710348b7d3fdf85bbae2c264f58ff5169534f15fa647e10edda3e469"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215000094
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "77087f4a7dd3cf70b72121b3b283f9b8a118de45cc491341d56d91d76dbcc2ff",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215000094,
+            "callback_count": 61,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 7,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 4,
+              "byteLength": 317,
+              "rawLineSha256": "5ef83648369b4260de71de352b469c8fee097e891e178d3af3d210370d0722ae"
+            },
+            {
+              "inputId": "head-06",
+              "line": 4,
+              "byteLength": 316,
+              "rawLineSha256": "8a373b729b53897a4019059838f85aafe42c47cdd647a7ce67e7b52c43741b05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215001170
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "f35deb28277b3913716ef2a10c5432fac9c9c42ced4d29b21dffcc17ba2511d8",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215001170,
+            "callback_count": 79,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 9,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 5,
+              "byteLength": 317,
+              "rawLineSha256": "e26374ff625667d99bd5b1af5a8950c820ab6c4874ab3dafc01687f70f1ee42b"
+            },
+            {
+              "inputId": "head-06",
+              "line": 5,
+              "byteLength": 316,
+              "rawLineSha256": "937bc6aa7d3d0d5f430dc45e6aaf7f2e65a560d299d6170350bb5f1c5b4f2584"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215002188
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "0eb1f837ffac3464ae3faf8a6a33791f66dc6147f2344f76aadacf9cc4936504",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215002188,
+            "callback_count": 93,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 11,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 6,
+              "byteLength": 318,
+              "rawLineSha256": "de1cd2d1ba027972b1172f867901636ce9acf311e1dd5fcc955a91801d8d85ed"
+            },
+            {
+              "inputId": "head-06",
+              "line": 6,
+              "byteLength": 317,
+              "rawLineSha256": "aaa63bc6fc235967948e4c6fd90ab7e6018870b25ef62217157c2ab5bda1079a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215003372
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "04076622b71381192d831a86c513fc78e1dc85b8c76fcc309587c1a0a09d7fd6",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215003372,
+            "callback_count": 108,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 13,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 7,
+              "byteLength": 319,
+              "rawLineSha256": "3382e408e0bee23a9e36a019aae5612e59d02a516abe54952d2eaeb8d1bf3b10"
+            },
+            {
+              "inputId": "head-06",
+              "line": 7,
+              "byteLength": 318,
+              "rawLineSha256": "1d9c249a5819809064b8863b1a0f046f9d37ef04712c691f3f086f4d25e38e88"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215004634
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "ddca159390a063205a1f49aa5f8764de1fc6034d7b0917a0d6ee244613a90d91",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215004634,
+            "callback_count": 132,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": true,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 15,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 8,
+              "byteLength": 318,
+              "rawLineSha256": "81593d54a3b6f6ba4ab2a5a647c5361ec9073c9f1344740d260576283a73e84d"
+            },
+            {
+              "inputId": "head-06",
+              "line": 8,
+              "byteLength": 317,
+              "rawLineSha256": "c294f0b22b723e98b81c3b0e8e0c8cecb325207e8005b095b76894550262b932"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215005957
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "072142ccb02ab3d826e77177b3d1327da9bd44b06bcce5457d6f036e5655aedf",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215005957,
+            "callback_count": 139,
+            "worker_count": 6,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 58,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-01",
+              "line": 10,
+              "byteLength": 316,
+              "rawLineSha256": "9de451a3f9645ed958124e64f41d1308cc9277ee0ef9bc2ed0a6d3a87e2d4309"
+            },
+            {
+              "inputId": "head-06",
+              "line": 10,
+              "byteLength": 315,
+              "rawLineSha256": "2367509d2c43cdc87ebffbb018dda040a35d82561a7ccfd4a32c2aecbdbcacc0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215998126
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "7f542e18434f8443e474446f3f4b4cacdf317edefcb17fa1c5f0eb835e33f69a",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215998126,
+            "callback_count": 16694,
+            "worker_count": 16561,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107975,
+              "lost": 107719,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-02",
+              "line": 2,
+              "byteLength": 331,
+              "rawLineSha256": "23b991b5e7fd88829515afb18d2d7be066d497c45445f57cd77361426e1940a0"
+            },
+            {
+              "inputId": "head-07",
+              "line": 2,
+              "byteLength": 330,
+              "rawLineSha256": "30abef071e2584c66209dfeac11c5a56ef37b15acfb667e03240dae82e98a406"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0,
+        213903513
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "4201e33ba47f99803dcb7e9eb5480c35406f50b06dfea9e41e0687a73f1437ae",
+          "fields": {
+            "schema_version": 1,
+            "session": "15aab8530d6d458a8b8a2aed69d0b699",
+            "generation": 0,
+            "elapsed_ms": 213903513,
+            "callback_count": 183333,
+            "worker_count": 182877,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 1191949,
+              "lost": 1191693,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-03",
+              "line": 2,
+              "byteLength": 335,
+              "rawLineSha256": "6887aa5dc741537be5f7e710c3c4f7e824321f13a4146ffee3f6707f1dac453c"
+            },
+            {
+              "inputId": "head-08",
+              "line": 2,
+              "byteLength": 334,
+              "rawLineSha256": "f781f753acc3f15413edf4d8951411cc59c381992ea92c91cc578693bd71781e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "15aab8530d6d458a8b8a2aed69d0b699",
+        0,
+        214898805
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "1a9a6ee1aebc23674f70f025c69558d44cf460b03de596a37fb2071e40a866c0",
+          "fields": {
+            "schema_version": 1,
+            "session": "15aab8530d6d458a8b8a2aed69d0b699",
+            "generation": 0,
+            "elapsed_ms": 214898805,
+            "callback_count": 199912,
+            "worker_count": 199456,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 1300018,
+              "lost": 1299762,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-04",
+              "line": 2,
+              "byteLength": 335,
+              "rawLineSha256": "7baaa464f253c6f41da6d82f1229402f132685c742b0d6f0e08be3a0a2612a0f"
+            },
+            {
+              "inputId": "head-09",
+              "line": 2,
+              "byteLength": 334,
+              "rawLineSha256": "7288e6dc71575a62b736d92de33ffeaace6dce338c7d320f9ff6753f35d1ee44"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216352592
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "f88bd0f54c05b72e22cc5bf3a73ea95a2b5ebcaf4dd3a61f4b822a65d214f33d",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216352592,
+            "callback_count": 1,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 1,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 1,
+              "byteLength": 316,
+              "rawLineSha256": "379d190afec44cc3181a95c227a380432ac2a83906494e516f3d3c37491f6671"
+            },
+            {
+              "inputId": "head-10",
+              "line": 1,
+              "byteLength": 315,
+              "rawLineSha256": "70d5c624f5aa1073b7fffa5f4163864b16df4ebe4da2e2db587cb9b862e9b805"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216353690
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "3244ef8aa8bc8daecbef9722b31c815755c72b4a4f1627ed8a7b045d1ac49d70",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216353690,
+            "callback_count": 14,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 3,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 2,
+              "byteLength": 317,
+              "rawLineSha256": "07d640df6451a5e8b55917c35c707e9057da9f4e38cba2b9042e6218301cd6bd"
+            },
+            {
+              "inputId": "head-10",
+              "line": 2,
+              "byteLength": 316,
+              "rawLineSha256": "45f09fc8cbcea9d0da0993fa528aac63fcadcd2910f0eff80f8bf699a57bde99"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216354693
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "6a8efa5e90094727376f7563f4e9bb36cbd7800656517fe48dcaff0956ae4de6",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216354693,
+            "callback_count": 30,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 5,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 3,
+              "byteLength": 317,
+              "rawLineSha256": "fb6fc67e7997a30b9b5d52f09c3e0022eb83534191a20a0e32135dd3eb7c8274"
+            },
+            {
+              "inputId": "head-10",
+              "line": 3,
+              "byteLength": 316,
+              "rawLineSha256": "590ca56f61ec98eaa7275108fee3f1d58f9e2781a2ace39a31badf4ca0b98106"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216355748
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "ea34910fb61e320055e7c57052da542397cbb8a1ea6624e1f94ab14e45ad28c7",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216355748,
+            "callback_count": 43,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 7,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 4,
+              "byteLength": 317,
+              "rawLineSha256": "ae73da159077fa04c2d69094d50d57a221cac7ce36a49cc53fbc1854a93e4c50"
+            },
+            {
+              "inputId": "head-10",
+              "line": 4,
+              "byteLength": 316,
+              "rawLineSha256": "82059a828846de2e30d718c6f272f7717f15ab813165994cbeb6b5b0a51951e5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216356777
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "cb0731a313c60975405b454ba386b72ef5b386c3f68ae79badc636a04bf887ac",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216356777,
+            "callback_count": 73,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 9,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 5,
+              "byteLength": 317,
+              "rawLineSha256": "2093e80067f7bb59050602d4237c241975ddbfae84a56741bd217774c28ca335"
+            },
+            {
+              "inputId": "head-10",
+              "line": 5,
+              "byteLength": 316,
+              "rawLineSha256": "6c89561f58b7e0ef17b8ff3b57b3a119dff0c844034eb2d3ff4adcdd0e8dd702"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216357794
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "716ea7a19d6879f901e33fead29e6cc710052343078ce7338e8226d3c3d26e23",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216357794,
+            "callback_count": 90,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 11,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 6,
+              "byteLength": 318,
+              "rawLineSha256": "f7777f5103a9fd7744df50fea6c0353e07df771e7e88e96390f38be46a557175"
+            },
+            {
+              "inputId": "head-10",
+              "line": 6,
+              "byteLength": 317,
+              "rawLineSha256": "d796d3dda4e8d19e5b5fe6a9983f1d3245034a6fedbf6f0684a5c548230b5c4b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216359181
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "361f2ba4040e28bc324ceab31bbe4343e5aef98fc5586b33e3131571fb06fd0a",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216359181,
+            "callback_count": 100,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 13,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 7,
+              "byteLength": 319,
+              "rawLineSha256": "e71b13ab1f70c26e92fbbdff451cddc2ffe373992a6cc8642863dfd068662df7"
+            },
+            {
+              "inputId": "head-10",
+              "line": 7,
+              "byteLength": 318,
+              "rawLineSha256": "6424ee22e851583fdf1eaf75dd43d5fd8d6c92e2fa421bd6bd4fc6facbb8ceca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216360240
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "d5666672591499629ca3da4368f7595ec4e7d81a1ad3ca319f854b9d3556871c",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216360240,
+            "callback_count": 107,
+            "worker_count": 0,
+            "gate": false,
+            "initialized": false,
+            "paused": false,
+            "current_sr": false,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 15,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 8,
+              "byteLength": 319,
+              "rawLineSha256": "d7df241beb34ef1619b7246043a85704be551bf5a7d787db5d5b6169dfd46407"
+            },
+            {
+              "inputId": "head-10",
+              "line": 8,
+              "byteLength": 318,
+              "rawLineSha256": "c3a8f87eb750576ab157b046a11adab54638fb16fd9053b2ae6acf4644bc4acb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "fab4c17f51c5436b8f8337941d14e10c",
+        0,
+        216361811
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "5f5474ec5442668702322923da849dfe3c65b4e116c38fb2334d3683a41ce7d0",
+          "fields": {
+            "schema_version": 1,
+            "session": "fab4c17f51c5436b8f8337941d14e10c",
+            "generation": 0,
+            "elapsed_ms": 216361811,
+            "callback_count": 124,
+            "worker_count": 2,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 31,
+              "lost": 0,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "head-05",
+              "line": 9,
+              "byteLength": 316,
+              "rawLineSha256": "cc380a2406bbe00340488e23419c985e2f76e6b94c57186da83480694e541e99"
+            },
+            {
+              "inputId": "head-10",
+              "line": 9,
+              "byteLength": 315,
+              "rawLineSha256": "f4a94f7cfabb74908c0bc83ee3939fa30635c820b5b82ef98371f2588a777406"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

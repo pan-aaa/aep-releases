@@ -1,0 +1,50 @@
+{
+  "sample": [],
+  "health": [
+    {
+      "identity": [
+        "declared:existing-car1-v213-corpus",
+        1,
+        "0f977e1a05b64528beffc7bc562b7b50",
+        0,
+        215990768
+      ],
+      "conflicted": false,
+      "variants": [
+        {
+          "contentSha256": "3fa17923439f8be204826d551fa6b1b68576a6ac383d169cde243c3c91560dfc",
+          "fields": {
+            "schema_version": 1,
+            "session": "0f977e1a05b64528beffc7bc562b7b50",
+            "generation": 0,
+            "elapsed_ms": 215990768,
+            "callback_count": 16572,
+            "worker_count": 16439,
+            "gate": true,
+            "initialized": true,
+            "paused": false,
+            "current_sr": true,
+            "failures": 0,
+            "dropped": 0,
+            "diagnostics": {
+              "v": 1,
+              "last": 107179,
+              "lost": 106923,
+              "slots": 0,
+              "omit": 0,
+              "err": 0
+            }
+          },
+          "locations": [
+            {
+              "inputId": "tail-01",
+              "line": 2,
+              "byteLength": 331,
+              "rawLineSha256": "eecd4cbbf389df790d40a07d0aac3a6a0a083428a38f60b35d85c4a0812b1a02"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

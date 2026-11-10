@@ -1,0 +1,10 @@
+{
+  "status": "passed-integrity-audit",
+  "manifestSha256": "749860cdcd18de16699863a6920f2f0276af7661e7630845caf1ffbf170790a6",
+  "payloadFiles": 145,
+  "payloadBytes": 2892118,
+  "sourceFilesRehashed": 41,
+  "readOnly": true,
+  "independentReviewPassed": false,
+  "productionComplete": false
+}
