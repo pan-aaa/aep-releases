@@ -1,0 +1,13 @@
+[
+  {
+    "file": "finalize_production.py",
+    "function": "main",
+    "name": "relative",
+    "callLine": 24,
+    "assignmentLines": [
+      53
+    ],
+    "localAssigned": true,
+    "global": false
+  }
+]

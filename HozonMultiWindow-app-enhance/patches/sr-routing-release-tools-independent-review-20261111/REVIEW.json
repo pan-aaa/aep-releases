@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "status": "changes_required",
+  "scope": "Independent read-only review of fixed V219 release tool candidate; no producer entry execution",
+  "candidateDirectory": "patches/sr-routing-release-tools-preparation-20261111",
+  "candidateManifestSha256": "264cc9ee91e56ee3f32ccc1f56d8e9a65631bf72fcb80b4c901f90ca4eed5f4c",
+  "baselineFreezeSha256": "0e447f595fa4a112f18778c88685fa8ef214d17431c5977b0dadb62d2242b2ed",
+  "acceptedPreparationReviewManifestSha256": "07dd189a4e662149021ee590cddcdd8e5a66365ef6e70d3fd108191a6a6d0ee5",
+  "axes": {
+    "Standards": {"status": "pass_static_scope", "findingCount": 0, "findings": []},
+    "Spec": {"status": "pass_static_scope", "findingCount": 0, "findings": []},
+    "Tools": {"status": "changes_required", "findingCount": 1, "findings": ["SR-TOOLS-001"]}
+  },
+  "findings": [
+    {
+      "id": "SR-TOOLS-001",
+      "priority": "P2",
+      "title": "Approval/freeze/check do not preserve the finalized combined-report binding",
+      "file": "patches/sr-routing-release-tools-preparation-20261111/freeze_inputs.py",
+      "sha256": "a5fc0b7279ba609b7fd34369392ffde95013a7e3cac874cb4e18b7b3d8bb881e",
+      "lines": [30, 37, 48, 50, 74, 75, 93, 94, 95, 96, 98, 99, 100],
+      "evidence": "Static path: combinedVerification.sha256 is never read; review artifacts may omit combined report or be empty; freeze resamples current combined report sha; --check binds only this resampled evidence.",
+      "impact": "A combined report changed after finalize can be approved and frozen without matching the original production-verification digest if absent from review artifacts.",
+      "requiredRevision": "Revalidate original core report/pointer/input/artifact bindings in approve/freeze/check; require nonempty final-review artifacts covering fixed core evidence; reject same-path evidence hash conflicts; use a new sealed revision.",
+      "dynamicProofExecuted": false,
+      "blocksCandidateAcceptance": true
+    }
+  ],
+  "counts": {
+    "candidatePayloadFiles": 24,
+    "candidatePayloadBytes": 2504198,
+    "productionInputs": 14634,
+    "directTargets": 8,
+    "hostFiles": 4,
+    "selectedHostMethods": 9,
+    "addedHelpers": 12,
+    "untouchedHostMethods": 114,
+    "expectedFeatureSources": 36,
+    "expectedFeatureClasses": 144,
+    "affectedFamilyClasses": 21,
+    "unchangedGenerated": 9,
+    "changedExistingGenerated": 4,
+    "newGenerated": 8,
+    "sourceSmaliScanned": 11241,
+    "protectedOemHosts": 81,
+    "cumulativeHostScopeEntries": 282,
+    "mainSourceSnapshots": 87,
+    "supplementSourceSnapshots": 29
+  },
+  "decision": {
+    "toolCandidateAccepted": false,
+    "productionApplicationApproved": false,
+    "releaseApproved": false,
+    "revisionPreapproved": false,
+    "nextStep": "Author new r2 tool candidate; independent review required before mainline execution; final actual production review still required after execution"
+  },
+  "limitations": {
+    "staticSourcePathEvidenceOnly": true,
+    "candidateEntryExecuted": false,
+    "producerImported": false,
+    "productionApplied": false,
+    "generationPerformed": false,
+    "compilationPerformed": false,
+    "assemblyPerformed": false,
+    "unitTestsRun": false,
+    "binaryDexVerified": false,
+    "finalAPKAccepted": false,
+    "aepAccepted": false,
+    "gitExecuted": false,
+    "deviceOperations": false,
+    "newAgents": false
+  },
+  "priorInterruption": {"reason": "429 Too Many Requests retries exhausted", "classification": "environment_rate_limit_not_code_failure"},
+  "runtimeVerified": false,
+  "srRootCauseProven": false,
+  "srRecoveryProven": false,
+  "realPositiveSamples": 0,
+  "report": "REPORT.md",
+  "auditResult": "AUDIT-RESULT.json",
+  "supplementResult": "SUPPLEMENT-RESULT.json"
+}

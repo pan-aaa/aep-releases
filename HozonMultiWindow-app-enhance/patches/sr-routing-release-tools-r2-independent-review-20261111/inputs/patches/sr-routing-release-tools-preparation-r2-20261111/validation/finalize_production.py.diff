@@ -1,0 +1,58 @@
+--- r1/finalize_production.py
++++ r2/finalize_production.py
+@@ -4,7 +4,8 @@
+ from common import (HERE, ROOT, RUN, PINS, REVISION, METADATA, sha, digest, load, located,
+                     environment, reception, check_generation, check_descriptors, inventory,
+                     require, file_map, method_delta, outside_methods, check_changes,
+-                    check_feature_generation, check_historical_hosts, verify_versions, save_new)
++                    check_feature_generation, check_historical_hosts, verify_versions, save_new,
++                    relative, check_combined_reports)
+ 
+ 
+ def main():
+@@ -18,16 +19,10 @@
+     received = reception(args.candidate_sha256)
+     generation_path, combined_path = located(args.generation), located(args.combined)
+     generation = check_generation(generation_path, received)
+-    combined = load(combined_path)
+-    pointer = load(RUN / 'verification.json')
+-    require(pointer['status'] == 'passed' and pointer['report'] == args.combined
+-            and pointer['sha256'] == sha(combined_path), 'Wrong actual combined report pointer')
+-    require(combined['status'] == 'passed' and combined['featureReport'] == args.generation
+-            and combined['featureReportSha256'] == sha(generation_path), 'Combined generation binding failed')
+-    require(not combined['staticChecks']['errors'] and not combined['staticChecks']['unresolvedInheritedMembers'],
+-            'Production platform/ABI checks failed')
+-    require(combined['commands'] and all(x['exitCode'] == 0 for x in combined['commands']), 'Combined command failed')
+-    require(all(sha(located(path)) == value for path, value in combined['inputs'].items()), 'Combined input drift')
++    generation_reference = {'report': args.generation, 'sha256': sha(generation_path)}
++    combined_reference = {'report': args.combined, 'sha256': sha(combined_path)}
++    pointer_reference = {'report': relative(RUN / 'verification.json'), 'sha256': sha(RUN / 'verification.json')}
++    check_combined_reports(generation_reference, combined_reference, pointer_reference)
+     descriptors = check_descriptors(after=True)
+     before = load(RUN / 'INPUTS-BEFORE.json')
+     current = inventory()
+@@ -44,7 +39,7 @@
+     require(not plan['reviewed'] and plan['enhancementRevision'] == REVISION
+             and plan['previousRecord'] == baseline_plan['previousRecord'] == PINS['previousRecord'],
+             'Release candidate approved early or historical record advanced')
+-    plan['featureGeneration'] = {'report': args.generation, 'sha256': sha(generation_path)}
++    plan['featureGeneration'] = generation_reference
+     history_path = located(plan['previousRecord']['path'])
+     require(sha(history_path) == plan['previousRecord']['sha256'], 'Actual historical release changed')
+     history = load(history_path)
+@@ -85,13 +80,14 @@
+     meta = load(ROOT / 'metadata/aep.json')
+     require(meta['description'] == received['approvedDescription'], 'Description differs from accepted scope')
+     verify_versions(plan, meta)
++    check_combined_reports(generation_reference, combined_reference, pointer_reference)
+     require(inventory() == current, 'Production changed during finalize checks')
+     plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+     current = inventory()
+     delta = {p for p in before.keys() | current.keys() if before.get(p) != current.get(p)}
+     require(delta <= allowed and not before.keys() - current.keys(), 'Unexpected finalized production delta')
+     result = {'status': 'passed', 'revision': REVISION, 'featureGeneration': plan['featureGeneration'],
+-              'combinedVerification': {'report': args.combined, 'sha256': sha(combined_path)},
++              'combinedVerification': combined_reference, 'combinedPointer': pointer_reference,
+               'featureClasses': len(generation['generated']), 'inputs': current,
+               'changedProductionFiles': {p: {'beforeSha256': before.get(p), 'afterSha256': current[p]} for p in sorted(delta)},
+               'preservedInputs': len(current) - len(delta), 'independentReviews': received['independentReviews'],

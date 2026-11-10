@@ -1,0 +1,23 @@
+{
+  "status": "completed_static_revision_review_changes_required",
+  "unchangedPayloads": 13,
+  "changedRuntimeFiles": 3,
+  "oldCommonPrefixPreserved": true,
+  "candidateASTAndSymbolTables": 11,
+  "importedHelperShadowFindings": 1,
+  "blockingFinding": "SR-TOOLS-002",
+  "prior001Implementation": "core_binding_guards_present_but_candidate_execution_blocked_by_002",
+  "prior001Closed": false,
+  "newCandidateAccepted": false,
+  "sharedCoreChainReachesAllModesStatically": true,
+  "conflictRejectingEvidenceMergePresent": true,
+  "requiredNonemptyCoreArtifactsPresent": true,
+  "historicalReportSchema": "actual_V218_read_only",
+  "historicalGenerationDexFilesRehashed": 1,
+  "historicalCombinedDexRehashed": true,
+  "v219BinaryDexChecked": false,
+  "candidateGateExecuted": false,
+  "productionApplied": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

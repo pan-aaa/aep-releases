@@ -1,0 +1,47 @@
+{
+  "status": "candidate-pending-independent-review",
+  "baseManifestSha256": "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849",
+  "finding": "SR-OBS-001",
+  "overlayFiles": [
+    {
+      "path": "candidate/scripts/offline_sr_observation_export.py",
+      "beforeImage": "inputs/base/candidate/scripts/offline_sr_observation_export.py",
+      "beforeSha256": "6c5134d5c25afea873a5e6ce09fcd97b431619ceaf1bf90d77e13a99c087f846",
+      "beforeBytes": 12737,
+      "replacement": "delta/candidate/scripts/offline_sr_observation_export.py",
+      "afterSha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f",
+      "afterBytes": 12983,
+      "diff": "diffs/candidate/scripts/offline_sr_observation_export.py.diff",
+      "role": "offline-consumer"
+    },
+    {
+      "path": "SCHEMA.json",
+      "beforeImage": "inputs/base/SCHEMA.json",
+      "beforeSha256": "1faded3be3e8882bd93092df5a567851c6529573e3801d527a411aba857be4ae",
+      "beforeBytes": 8562,
+      "replacement": "delta/SCHEMA.json",
+      "afterSha256": "653f6a9d18c97f504e06adeac7e9fbd6db49f4f3482238ec0f337042b32606ba",
+      "afterBytes": 9865,
+      "diff": "diffs/SCHEMA.json.diff",
+      "role": "contract-schema"
+    },
+    {
+      "path": "write_schema.py",
+      "beforeImage": "inputs/base/write_schema.py",
+      "beforeSha256": "bcac2e4b43469c44c1221166fa6ab2b55e27d641d5988316592d3a5f662bad3b",
+      "beforeBytes": 5789,
+      "replacement": "delta/write_schema.py",
+      "afterSha256": "7bd121dec645da8b19df2950bc71e335be3bac16f095f90a7931fcf62548b7b2",
+      "afterBytes": 6670,
+      "diff": "diffs/write_schema.py.diff",
+      "role": "schema-generator"
+    }
+  ],
+  "applicationSourceChanges": 0,
+  "hostChanges": 0,
+  "javaChanges": 0,
+  "oldDiagnosticChanges": 0,
+  "normalProductionApplyPerformed": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

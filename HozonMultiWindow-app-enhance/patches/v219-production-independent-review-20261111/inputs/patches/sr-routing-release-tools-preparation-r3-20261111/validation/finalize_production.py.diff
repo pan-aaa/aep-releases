@@ -1,0 +1,25 @@
+--- r2/finalize_production.py
++++ r3/finalize_production.py
+@@ -50,17 +50,17 @@
+     for path in sorted(delta):
+         if not path.startswith('target/decoded/'):
+             continue
+-        relative = path.removeprefix('target/decoded/')
+-        if relative in listed:
++        relative_path = path.removeprefix('target/decoded/')
++        if relative_path in listed:
+             continue
+         require(path in targets | generated, 'Unaccepted new release change')
+-        item = {'path': relative, 'beforeSha256': old.get(relative), 'afterSha256': current[path]}
++        item = {'path': relative_path, 'beforeSha256': old.get(relative_path), 'afterSha256': current[path]}
+         if item['beforeSha256'] is not None and path.endswith('.smali'):
+-            require(path in snapshots and sha(located(snapshots[path])) == old[relative],
++            require(path in snapshots and sha(located(snapshots[path])) == old[relative_path],
+                     'Existing host requires actual historical preimage')
+             item['beforeFile'] = snapshots[path]
+         plan['allowedChanges'].append(item)
+-        listed[relative] = item
++        listed[relative_path] = item
+     for item in plan['allowedChanges']:
+         path = located('target/decoded/' + item['path'])
+         item['afterSha256'] = sha(path)

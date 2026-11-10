@@ -1,0 +1,51 @@
+{
+  "status": "pass_read_only_preflight",
+  "directTargets": 8,
+  "unselectedMethodsPreserved": 114,
+  "expectedFeatureClasses": 144,
+  "expectedFeatureSources": 36,
+  "newHistoricalPreimages": [
+    "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali"
+  ],
+  "descriptorScan": {
+    "sourceSmaliFiles": 11241,
+    "allSourceDescriptorsUnique": true,
+    "generatedDescriptorsPresent": 136,
+    "newDescriptorsAbsent": 8,
+    "protectedOemHosts": 81,
+    "binaryDexChecked": false
+  },
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "productionApplied": false,
+  "generationPerformed": false,
+  "compilationPerformed": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false,
+  "releaseApproved": false,
+  "pythonAstParsed": [
+    "apply_reviewed.py",
+    "capture_inputs.py",
+    "common.py",
+    "finalize_production.py",
+    "freeze_inputs.py",
+    "inspect_candidate.py",
+    "seal_candidate.py",
+    "verify_combined.py",
+    "verify_delivery.py"
+  ],
+  "unitTestsRun": false,
+  "projectedMetadata": {
+    "revision": "V2.0.19",
+    "reviewed": false,
+    "previousRecord": {
+      "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+      "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+      "buildId": "multiwindow-05.33.33-20261106-185723972"
+    },
+    "descriptionTitle": "【增强修订】V2.0.19（SR路由与父链诊断）"
+  }
+}

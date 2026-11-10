@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Future actual V219 final independent production review receipt",
+  "description": "Structural contract only. Dynamic exact inputs/core artifact paths/hash equality are specified in FINAL-PRODUCTION-REVIEW-CONTRACT.md and enforced by the fixed r3 tool sources. This schema is not a passed receipt.",
+  "type": "object",
+  "required": ["status", "finalReleaseReview", "revision", "standards", "spec", "tools", "inputs", "productionVerificationSha256", "artifacts"],
+  "properties": {
+    "status": {"const": "passed"},
+    "finalReleaseReview": {"const": true},
+    "revision": {"const": "V2.0.19"},
+    "standards": {"$ref": "#/$defs/axis"},
+    "spec": {"$ref": "#/$defs/axis"},
+    "tools": {"$ref": "#/$defs/axis"},
+    "inputs": {"$ref": "#/$defs/hashMap"},
+    "productionVerificationSha256": {"$ref": "#/$defs/sha256"},
+    "artifacts": {"$ref": "#/$defs/hashMap"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "axis": {
+      "type": "object",
+      "required": ["status", "findingCount", "findings"],
+      "properties": {
+        "status": {"const": "passed"},
+        "findingCount": {"type": "integer", "const": 0},
+        "findings": {"type": "array", "maxItems": 0}
+      }
+    },
+    "hashMap": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"type": "string", "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)[.]{1,2}(?:/|$))[^:\\\\]+(?<!/)$"},
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    }
+  }
+}

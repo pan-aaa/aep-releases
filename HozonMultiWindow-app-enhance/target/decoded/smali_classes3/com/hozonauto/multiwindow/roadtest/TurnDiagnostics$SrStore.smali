@@ -27,6 +27,10 @@
 
 .field final lockDropped:Ljava/util/concurrent/atomic/AtomicLong;
 
+.field observationAttempts:I
+
+.field observationOutstanding:I
+
 .field final observed:Ljava/util/concurrent/atomic/AtomicLong;
 
 .field ownerSequence:I
@@ -120,7 +124,7 @@
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 378
+    .line 379
     const-wide/16 v1, 0x3e80
 
     iput-wide v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->credit:J
@@ -131,7 +135,7 @@
 
     iput-wide v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->refilledAt:J
 
-    .line 379
+    .line 380
     const-string v34, "unused31"
 
     const-string v35, "page_field_write"

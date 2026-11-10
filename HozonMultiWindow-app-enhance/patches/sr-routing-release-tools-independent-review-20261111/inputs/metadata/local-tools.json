@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "python": "E:/WorkBuddy/resources/vendor/python/python.exe",
+  "jdk": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot",
+  "sdk": "C:/Users/W/AppData/Local/Android/Sdk",
+  "buildTools": "36.1.0",
+  "androidJar": "C:/Users/W/AppData/Local/Android/Sdk/platforms/android-36.1/android.jar",
+  "toolRoot": ".tools/app-enhance",
+  "apktoolJar": ".tools/apktool/apktool-2.12.1.jar",
+  "apktoolSha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+  "cleanup": "retained"
+}

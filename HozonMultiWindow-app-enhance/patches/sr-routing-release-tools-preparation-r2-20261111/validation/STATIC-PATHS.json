@@ -1,0 +1,574 @@
+{
+  "status": "static-source-and-real-historical-schema-inspection",
+  "sourceSha256": {
+    "common.py": "34c45f1c4d8f3aadab791226cb332e4a1b61b349a282e40655aec36672419268",
+    "freeze_inputs.py": "6ace4424daf1d5e4da5893f2b3a4997a5255d74fd0a959d19242bdf93e235db5",
+    "finalize_production.py": "8743a498f1c03a847d75cfff33e05f2c5f0c9f2d6dd460e678ea296a5d004684"
+  },
+  "functionLocationsAndCalls": {
+    "common.py": {
+      "require": {
+        "line": 19,
+        "endLine": 21,
+        "calls": [
+          "ValueError"
+        ]
+      },
+      "digest": {
+        "line": 24,
+        "endLine": 25,
+        "calls": [
+          "hashlib.sha256",
+          "hashlib.sha256(raw).hexdigest"
+        ]
+      },
+      "sha": {
+        "line": 28,
+        "endLine": 29,
+        "calls": [
+          "digest",
+          "path.read_bytes"
+        ]
+      },
+      "load": {
+        "line": 32,
+        "endLine": 33,
+        "calls": [
+          "json.loads",
+          "path.read_bytes"
+        ]
+      },
+      "relative": {
+        "line": 36,
+        "endLine": 37,
+        "calls": [
+          "path.relative_to",
+          "path.relative_to(ROOT).as_posix"
+        ]
+      },
+      "path_at": {
+        "line": 40,
+        "endLine": 51,
+        "calls": [
+          "all",
+          "base.resolve",
+          "getattr",
+          "getattr(part, 'is_junction', lambda: False)",
+          "isinstance",
+          "part.is_symlink",
+          "path.resolve",
+          "path.resolve().is_relative_to",
+          "require",
+          "str",
+          "value.split"
+        ]
+      },
+      "located": {
+        "line": 54,
+        "endLine": 55,
+        "calls": [
+          "path_at"
+        ]
+      },
+      "save_new": {
+        "line": 58,
+        "endLine": 62,
+        "calls": [
+          "json.dump",
+          "path.open",
+          "path.parent.mkdir",
+          "stream.write"
+        ]
+      },
+      "snapshot": {
+        "line": 65,
+        "endLine": 70,
+        "calls": [
+          "destination.open",
+          "destination.parent.mkdir",
+          "path.read_bytes",
+          "require",
+          "sha",
+          "str",
+          "stream.write"
+        ]
+      },
+      "environment": {
+        "line": 83,
+        "endLine": 87,
+        "calls": [
+          "Path",
+          "Path(sys.executable).resolve",
+          "Path(tools['python']).resolve",
+          "Path.cwd",
+          "Path.cwd().resolve",
+          "ROOT.resolve",
+          "load",
+          "require"
+        ]
+      },
+      "check_candidate": {
+        "line": 90,
+        "endLine": 101,
+        "calls": [
+          "HERE.rglob",
+          "digest",
+          "len",
+          "load",
+          "p.is_file",
+          "p.relative_to",
+          "p.relative_to(HERE).as_posix",
+          "path_at",
+          "path_at(HERE, name).read_bytes",
+          "re.fullmatch",
+          "require",
+          "rows.items",
+          "set",
+          "sha"
+        ]
+      },
+      "check_sources": {
+        "line": 104,
+        "endLine": 132,
+        "calls": [
+          "PINS['combinedSupportPins'].items",
+          "PINS['readPins'].items",
+          "PINS['sourceSeals'].items",
+          "PREP.rglob",
+          "all",
+          "digest",
+          "len",
+          "load",
+          "load(manifest)['files'].items",
+          "located",
+          "p.is_file",
+          "p.relative_to",
+          "p.relative_to(PREP).as_posix",
+          "path_at",
+          "path_at(PREP, name).read_bytes",
+          "path_at(manifest.parent, value).read_bytes",
+          "pins.items",
+          "relative",
+          "require",
+          "set",
+          "sha",
+          "str"
+        ]
+      },
+      "descriptor": {
+        "line": 135,
+        "endLine": 138,
+        "calls": [
+          "len",
+          "owners[0].decode",
+          "re.findall",
+          "require"
+        ]
+      },
+      "expected_generation": {
+        "line": 141,
+        "endLine": 158,
+        "calls": [
+          "len",
+          "load",
+          "located",
+          "owners.values",
+          "require",
+          "row['target'].endswith",
+          "set"
+        ]
+      },
+      "check_descriptors": {
+        "line": 161,
+        "endLine": 196,
+        "calls": [
+          "(PREP / 'proposed' / row['target']).read_bytes",
+          "(ROOT / 'target/decoded').glob",
+          "all_owners.get",
+          "any",
+          "descriptor",
+          "expected['descriptors'].items",
+          "expected['descriptors'].values",
+          "expected_generation",
+          "folder.is_dir",
+          "folder.rglob",
+          "len",
+          "load",
+          "located",
+          "located(name).read_bytes",
+          "o.startswith",
+          "relative",
+          "require",
+          "set",
+          "sha",
+          "sorted"
+        ]
+      },
+      "proposals": {
+        "line": 199,
+        "endLine": 234,
+        "calls": [
+          "(PREP / 'before' / row['target']).read_bytes",
+          "(PREP / 'proposed' / row['target']).read_bytes",
+          "before.decode",
+          "digest",
+          "len",
+          "load",
+          "located",
+          "method_delta",
+          "old.keys",
+          "outside_methods",
+          "parse_methods",
+          "rebuilt.count",
+          "rebuilt.encode",
+          "rebuilt.replace",
+          "require",
+          "set",
+          "sha",
+          "sorted",
+          "target.exists",
+          "target.read_bytes"
+        ]
+      },
+      "historical_preimages": {
+        "line": 237,
+        "endLine": 252,
+        "calls": [
+          "file_map",
+          "load",
+          "located",
+          "relative",
+          "require",
+          "row['target'].removeprefix",
+          "sha",
+          "snapshots.items",
+          "target.removeprefix",
+          "x.get"
+        ]
+      },
+      "metadata_projection": {
+        "line": 255,
+        "endLine": 270,
+        "calls": [
+          "''.join",
+          "load",
+          "meta['description'].count",
+          "meta['description'].replace",
+          "meta['description'].splitlines",
+          "require",
+          "verify_versions"
+        ]
+      },
+      "preflight": {
+        "line": 273,
+        "endLine": 299,
+        "calls": [
+          "Path",
+          "ROOT.resolve",
+          "check_descriptors",
+          "check_sources",
+          "descriptor",
+          "digest",
+          "environment",
+          "expected_generation",
+          "historical_preimages",
+          "inventory",
+          "len",
+          "load",
+          "located",
+          "located(relative(source)).read_bytes",
+          "metadata_projection",
+          "path.exists",
+          "proposals",
+          "relative",
+          "require",
+          "sha",
+          "sorted",
+          "source.resolve",
+          "source.resolve().is_relative_to"
+        ]
+      },
+      "reception": {
+        "line": 302,
+        "endLine": 318,
+        "calls": [
+          "check_candidate",
+          "check_sources",
+          "expected_generation",
+          "load",
+          "located",
+          "metadata_projection",
+          "require",
+          "sha"
+        ]
+      },
+      "check_generation": {
+        "line": 321,
+        "endLine": 347,
+        "calls": [
+          "all",
+          "len",
+          "load",
+          "located",
+          "owners.values",
+          "require",
+          "set",
+          "sha",
+          "{**sources, **generated}.items"
+        ]
+      },
+      "merge_evidence": {
+        "line": 350,
+        "endLine": 358,
+        "calls": [
+          "isinstance",
+          "located",
+          "re.fullmatch",
+          "require",
+          "rows.items"
+        ]
+      },
+      "bind_evidence": {
+        "line": 361,
+        "endLine": 363,
+        "calls": [
+          "located",
+          "require",
+          "rows.items",
+          "sha"
+        ]
+      },
+      "bound_report": {
+        "line": 366,
+        "endLine": 371,
+        "calls": [
+          "digest",
+          "isinstance",
+          "json.loads",
+          "located",
+          "path.read_bytes",
+          "require",
+          "set"
+        ]
+      },
+      "check_combined_reports": {
+        "line": 374,
+        "endLine": 393,
+        "calls": [
+          "all",
+          "bind_evidence",
+          "bound_report",
+          "isinstance",
+          "located",
+          "relative",
+          "require",
+          "sha"
+        ]
+      },
+      "production_core_artifacts": {
+        "line": 396,
+        "endLine": 413,
+        "calls": [
+          "bind_evidence",
+          "check_combined_reports",
+          "located",
+          "merge_evidence",
+          "relative",
+          "sha"
+        ]
+      }
+    },
+    "freeze_inputs.py": {
+      "final_review": {
+        "line": 12,
+        "endLine": 30,
+        "calls": [
+          "bind_evidence",
+          "isinstance",
+          "merge_evidence",
+          "receipt['inputs'].keys",
+          "relative",
+          "require",
+          "set"
+        ]
+      },
+      "main": {
+        "line": 33,
+        "endLine": 156,
+        "calls": [
+          "(json.dumps(plan, ensure_ascii=False, indent=2) + '\\n').replace",
+          "(json.dumps(plan, ensure_ascii=False, indent=2) + '\\n').replace('\\n', ending).encode",
+          "HERE.rglob",
+          "approval_path.exists",
+          "argparse.ArgumentParser",
+          "bind_evidence",
+          "check_candidate",
+          "check_changes",
+          "check_feature_generation",
+          "check_generation",
+          "check_historical_hosts",
+          "check_sources",
+          "destination.exists",
+          "environment",
+          "final_review",
+          "hashlib.sha256",
+          "hashlib.sha256(json.dumps(current, sort_keys=True, separators=(',', ':')).encode()).hexdigest",
+          "inventory",
+          "isinstance",
+          "json.dumps",
+          "json.dumps(current, sort_keys=True, separators=(',', ':')).encode",
+          "len",
+          "load",
+          "located",
+          "merge_evidence",
+          "modes.add_argument",
+          "parser.add_argument",
+          "parser.add_mutually_exclusive_group",
+          "parser.parse_args",
+          "path.is_file",
+          "plan_path.read_bytes",
+          "plan_path.write_bytes",
+          "print",
+          "production_core_artifacts",
+          "reception",
+          "relative",
+          "require",
+          "save_new",
+          "set",
+          "sha",
+          "sorted",
+          "str",
+          "subprocess.check_output",
+          "subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip",
+          "verify_versions"
+        ]
+      }
+    },
+    "finalize_production.py": {
+      "main": {
+        "line": 11,
+        "endLine": 102,
+        "calls": [
+          "(RUN / 'production-verification.json').exists",
+          "actual.get",
+          "argparse.ArgumentParser",
+          "before.get",
+          "before.keys",
+          "check_changes",
+          "check_combined_reports",
+          "check_descriptors",
+          "check_feature_generation",
+          "check_generation",
+          "check_historical_hosts",
+          "current.get",
+          "current.keys",
+          "digest",
+          "environment",
+          "file_map",
+          "inventory",
+          "item.get",
+          "json.dumps",
+          "len",
+          "load",
+          "located",
+          "located(item['beforeFile']).read_bytes",
+          "method_delta",
+          "old.get",
+          "outside_methods",
+          "outside_methods(left).encode",
+          "outside_methods(right).encode",
+          "parser.add_argument",
+          "parser.parse_args",
+          "path.endswith",
+          "path.read_bytes",
+          "path.removeprefix",
+          "path.startswith",
+          "plan['allowedChanges'].append",
+          "plan_path.write_text",
+          "print",
+          "received['metadataAfterApply'].items",
+          "reception",
+          "relative",
+          "require",
+          "save_new",
+          "sha",
+          "sorted",
+          "verify_versions"
+        ]
+      }
+    }
+  },
+  "actualHistoricalSchema": {
+    "productionVerification": {
+      "path": "patches/v218-mainline-integration-20261110/production-verification.json",
+      "sha256": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3",
+      "keys": [
+        "status",
+        "revision",
+        "featureGeneration",
+        "combinedVerification",
+        "featureClasses",
+        "inputs",
+        "changedProductionFiles",
+        "preservedInputs",
+        "independentReviews",
+        "receptionSha256",
+        "reviewedReleaseApproved",
+        "fullBuildStarted",
+        "runtimeVerified",
+        "unitTestsRun",
+        "sourceFollowIncluded",
+        "pauseRetentionIncluded",
+        "srRecoveryProven",
+        "strictNativeSupplyComplete",
+        "srPositionDiagnosticsIncluded"
+      ]
+    },
+    "generationReport": {
+      "report": ".work/feature-generation-bwgs2wk8/report.json",
+      "sha256": "5383d34eb582ce4f7322016fd66fce9e9f4c7fbccf67ca7ee72e6f49f05560a4"
+    },
+    "generationDexKeys": [
+      [
+        "path",
+        "sha256",
+        "classes"
+      ]
+    ],
+    "combinedReport": {
+      "report": ".work/media-integration-check-zujv4m46/report.json",
+      "sha256": "f2a6fbcac37f8209b0cfef98af47e3fe9f5b43f09438686706f67ef748859ae9"
+    },
+    "combinedKeys": [
+      "status",
+      "featureReport",
+      "featureReportSha256",
+      "commands",
+      "unitTestsRun",
+      "runtimeVerified",
+      "productionWrites",
+      "frameworkScope",
+      "reviewedScopeClasses",
+      "staticChecks",
+      "checkedClasses",
+      "assembledDexSha256",
+      "inputs"
+    ],
+    "combinedPointer": {
+      "path": "patches/v218-mainline-integration-20261110/verification.json",
+      "sha256": "36d70d6b890d506429c837e0b6726accac17aeca12defd000df016aefc803783",
+      "keys": [
+        "status",
+        "report",
+        "sha256"
+      ]
+    },
+    "combinedActualInputCount": 290,
+    "actualHistoricalReportAndDexHashesChecked": true
+  },
+  "candidateGateFunctionsExecuted": false,
+  "approvalFixtureConstructed": false,
+  "unitTestsRun": false,
+  "generationPerformed": false,
+  "compilationPerformed": false
+}

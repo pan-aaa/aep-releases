@@ -1,0 +1,45 @@
+{
+  "status": "pass_manifest_consistency_only",
+  "createdAtUtc": "2026-11-10T15:26:56.139002+00:00",
+  "sourceFilesRehashed": 97,
+  "productionFiles": 8,
+  "modifiedSourceFiles": 5,
+  "newSourceOrCompanionFiles": 3,
+  "selectedMethods": 9,
+  "newHelpers": 12,
+  "unselectedMethodsInPriorEvidence": 114,
+  "generatedClosure": 21,
+  "recordedGeneratedBeforeImages": 13,
+  "changedExistingGenerated": 4,
+  "identicalGenerated": 9,
+  "newGenerated": 8,
+  "exactOverlays": 3,
+  "historicalCommandsListed": 12,
+  "historicalAllExitZero": true,
+  "newCompilations": 0,
+  "consumerExecutions": 0,
+  "unitTests": 0,
+  "deviceRuns": 0,
+  "productionReads": 0,
+  "productionWrites": 0,
+  "ownerResearchResumed": false,
+  "limits": [
+    "one-off manifest/hash consistency only; no independent code review or release acceptance",
+    "freeze records do not prove current production state"
+  ],
+  "preparationCorrections": [
+    {
+      "toolChunks": [
+        "74fb03",
+        "45be5c"
+      ],
+      "result": "feature-generation.json not present in release inputs/metadata; read probes exited1",
+      "resolution": "recorded SHA obtained from FREEZE.inputs; no replacement invented"
+    },
+    {
+      "toolChunk": "5054cc",
+      "result": "pre-output assertion stopped because position INTEGRATION was not directly in FREEZE.evidence; exclusive directory had not been created",
+      "resolution": "verified chain FREEZE.evidence -> RECEPTION.candidateSealSha256 -> position SHA256.files -> INTEGRATION; all references rehashed"
+    }
+  ]
+}

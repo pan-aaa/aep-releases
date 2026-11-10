@@ -1,0 +1,22 @@
+{
+  "schema": "sr-routing-v219-r3-static-author-checks-v1",
+  "cwd": "E:/muwindown/HozonMultiWindow-app-enhance",
+  "python": "E:/WorkBuddy/resources/vendor/python/python.exe",
+  "pythonFlags": ["-X", "utf8", "-B"],
+  "commands": [
+    {"entry": "inline immutable r2 seed", "exitCode": 0, "chunk": "c9f279", "priorPayloadsVerified": 35, "productionWrites": false},
+    {"entry": "inspect_symbols.py", "arguments": ["--report", "validation/SYMBOL-INVENTORY.json"], "exitCode": 0, "chunk": "47c02c", "producerEntryExecuted": false},
+    {"entry": "inspect_symbols.py", "arguments": ["--report", "validation/SYMBOL-INVENTORY-FINAL.json"], "exitCode": 0, "chunk": "ceb647", "scopes": 89, "providerSources": 17, "producerEntryExecuted": false},
+    {"entry": "inline exact six-name delta inspection", "exitCode": 0, "chunk": "30fc2f", "reverseRenameRestoresPriorBytes": true},
+    {"entry": "PowerShell Parser.ParseFile", "arguments": ["run_mainline.ps1"], "exitCode": 0, "chunk": "8f2450", "syntaxErrors": [], "statements": 24, "scriptExecuted": false},
+    {"entry": "inline formal r2 review capture", "exitCode": 0, "chunk": "24daa3", "payloadFiles": 171, "fullRelativePathsUsed": true},
+    {"entry": "inspect_candidate.py", "arguments": ["--report", "validation/read-only-preflight.json"], "exitCode": 0, "chunks": ["2fcd5f", "503864"], "productionWrites": false}
+  ],
+  "productionEntryRuns": 0,
+  "gitCommands": 0,
+  "deviceCommands": 0,
+  "unitTests": 0,
+  "generationPerformed": false,
+  "androidCompilationPerformed": false,
+  "finalSealVerificationRecordedInHandoff": true
+}

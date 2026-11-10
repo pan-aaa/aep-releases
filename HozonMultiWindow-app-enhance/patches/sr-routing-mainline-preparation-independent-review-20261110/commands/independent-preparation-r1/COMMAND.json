@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-mainline-preparation-independent-review-20261110/review_preparation.py"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-independent-review-20261110",
+  "startedAt": "2026-11-10T15:55:42.359011+00:00",
+  "endedAt": "2026-11-10T15:58:20.839334+00:00",
+  "exitCode": 0,
+  "stdout": {
+    "path": "commands/independent-preparation-r1/stdout.txt",
+    "bytes": 1169,
+    "sha256": "7457064afa1a7eb2c3fc3887fb3e3fcd9d20773a4c04df04e46358a0868b92a2"
+  },
+  "stderr": {
+    "path": "commands/independent-preparation-r1/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

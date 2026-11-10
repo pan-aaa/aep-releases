@@ -1,0 +1,13 @@
+{
+  "status": "PASS-final-read-only-review-consistency",
+  "sourceSnapshotsRechecked": 137,
+  "productionInputsRechecked": 14634,
+  "candidateManifestSha256": "516f9f2047c62adc1c7d54db5cebf8b92d8e2203cb31cf82a5bd0ead4b8d612a",
+  "reviewStatus": "changes_required",
+  "blockingFindings": 1,
+  "pythonReviewASTs": 9,
+  "candidateEntryExecuted": false,
+  "productionApplied": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

@@ -1,0 +1,10 @@
+{
+  "patches/sr-routing-release-tools-preparation-r3-20261111/execution/production-verification.json": "a7a64c849405a6e6fa17deb2285121e53d70260e1f628f96f9705a02f3bb3c3a",
+  "patches/sr-routing-release-tools-preparation-r3-20261111/execution/RECEPTION.json": "4fd7b012e3ff4ac4b4e035b2773a9657ce1ab82f192bb1f9e8a15fbb0439142a",
+  "patches/sr-routing-release-tools-preparation-r3-20261111/SHA256.json": "719d0431c268c32579210371339fd9fc1adc0f98c2cf871000fbdea498f988ab",
+  ".work/feature-generation-kkx1l7wj/report.json": "302346f23f14120b2e263f4387b3686d994ae2d105024814e9fca942f0d84510",
+  ".work/media-integration-check-g5fgg_da/report.json": "16d2ec7b9bf8a589cb2ac47d03a0222404e1dcf97691bd9c9627f7aa0d2ff484",
+  "patches/sr-routing-release-tools-preparation-r3-20261111/execution/verification.json": "a62fce7cd60a6da305e0391fed5b9a413e44216bb5a647aeb869aa2155f21c25",
+  ".work/media-integration-check-g5fgg_da/combined.dex": "52444010256c42fead10d25a58ba2810172d51e6656e7a91e997430291b82a11",
+  ".work/feature-generation-kkx1l7wj/dex/classes.dex": "c0f8e12a66daebc7f0b370acda83b845064d6b3564c61f256b0278be79b62e26"
+}

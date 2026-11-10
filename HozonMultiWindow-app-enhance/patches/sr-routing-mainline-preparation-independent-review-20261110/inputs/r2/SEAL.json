@@ -1,0 +1,13 @@
+{
+  "sealedAt": "2026-11-10T14:56:36.277474+00:00",
+  "manifestSha256": "63494254ffb12777a982db7b836a55308f7c53d47e50263c784e97aecf3b33f9",
+  "payloadFiles": 826,
+  "payloadBytes": 15178907,
+  "sourcePins": 795,
+  "baseManifestSha256": "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849",
+  "overlayFiles": 3,
+  "independentReview": "pending",
+  "runtimeVerified": false,
+  "realPositiveSamples": 0,
+  "srRecoveryProven": false
+}

@@ -1,0 +1,172 @@
+{
+  "status": "PASS-current-source-descriptors",
+  "scanFiles": 11241,
+  "scanRoots": 3,
+  "declarationErrors": [],
+  "closureEntries": [
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+      "observedPaths": [],
+      "newPathAbsent": true
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali"
+      ],
+      "newPathAbsent": false
+    },
+    {
+      "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;",
+      "expectedProductionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+      "observedPaths": [
+        "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali"
+      ],
+      "newPathAbsent": false
+    }
+  ],
+  "existingClassCount": 13,
+  "newClassCount": 8,
+  "byteIdenticalExisting": 9,
+  "changedExisting": 4,
+  "extraFamilyDescriptors": [],
+  "allRelevantDescriptorsUniqueOrAbsent": true,
+  "hostDescriptorsUnique": true,
+  "preparationClaimIsPathOnly": true,
+  "newEvidenceIsSmaliSourceClassOnly": true,
+  "binaryDEXDescriptorUniquenessVerified": false,
+  "generatedClassesNotCopiedOrRegenerated": true,
+  "finalGenerationAndReleasePending": true
+}

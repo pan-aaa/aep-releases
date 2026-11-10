@@ -1,0 +1,140 @@
+[
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\apply_reviewed.py",
+    "snapshot": "provider-inputs/00-apply_reviewed.py",
+    "bytes": 4891,
+    "sha256": "49d028ccc5a19ca1d4ba6d14f1e8c035df589e5d222ea3a5aec9f618190ce28e"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\capture_inputs.py",
+    "snapshot": "provider-inputs/01-capture_inputs.py",
+    "bytes": 5942,
+    "sha256": "0353108d6695f1f1059b34098f7972517c8d4d0504ad5cc52c3d4e09e419a8c8"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\common.py",
+    "snapshot": "provider-inputs/02-common.py",
+    "bytes": 22874,
+    "sha256": "34c45f1c4d8f3aadab791226cb332e4a1b61b349a282e40655aec36672419268"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\finalize_production.py",
+    "snapshot": "provider-inputs/03-finalize_production.py",
+    "bytes": 6857,
+    "sha256": "2f10d8869a524839136c7ab6859622961a766f375dbf3dfc967f7664f9278445"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\freeze_inputs.py",
+    "snapshot": "provider-inputs/04-freeze_inputs.py",
+    "bytes": 10111,
+    "sha256": "6ace4424daf1d5e4da5893f2b3a4997a5255d74fd0a959d19242bdf93e235db5"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\inspect_candidate.py",
+    "snapshot": "provider-inputs/05-inspect_candidate.py",
+    "bytes": 1516,
+    "sha256": "aaf781db804267700359d8bb18fdf8f18b51965c1d85ddb924a8e072aef53c72"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\inspect_symbols.py",
+    "snapshot": "provider-inputs/06-inspect_symbols.py",
+    "bytes": 9119,
+    "sha256": "5f012e4f9cf74274525e1c424cfa36ba8f82906d11268d965df2947ed34803cc"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\prepare_r2.py",
+    "snapshot": "provider-inputs/07-prepare_r2.py",
+    "bytes": 2793,
+    "sha256": "7dfc047f5bf73ca4885ec9dd2cc2b3d3727c47a82923520dbad9622416ca48d6"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\seal_candidate.py",
+    "snapshot": "provider-inputs/08-seal_candidate.py",
+    "bytes": 1318,
+    "sha256": "c2ec48df86e101443f3652d9ac7ba8a6c377deb14dc523e277943ffd55f2cc58"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\support\\platform_abi.py",
+    "snapshot": "provider-inputs/09-platform_abi.py",
+    "bytes": 1845,
+    "sha256": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\verify_combined.py",
+    "snapshot": "provider-inputs/10-verify_combined.py",
+    "bytes": 4075,
+    "sha256": "c8ae0600b843f0d601d8be570f92854b1dbfd3b2a6e96af23b72c2d37f95dd7b"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\verify_delivery.py",
+    "snapshot": "provider-inputs/11-verify_delivery.py",
+    "bytes": 1495,
+    "sha256": "1e760bb0d31c7ae275a2f293c6e05bc44e10c499713a62bc6a4300993fbf1c41"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\release_contract.py",
+    "snapshot": "provider-inputs/12-release_contract.py",
+    "bytes": 17003,
+    "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\reverify_release.py",
+    "snapshot": "provider-inputs/13-reverify_release.py",
+    "bytes": 23111,
+    "sha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\snapshot_log_methods.py",
+    "snapshot": "provider-inputs/14-snapshot_log_methods.py",
+    "bytes": 11184,
+    "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\regenerate_logging.py",
+    "snapshot": "provider-inputs/15-regenerate_logging.py",
+    "bytes": 22724,
+    "sha256": "54ae18e65616ee57ed8d353ba17d22be0286551440c81762f263595e002eade2"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\smali_static_checks.py",
+    "snapshot": "provider-inputs/16-smali_static_checks.py",
+    "bytes": 11767,
+    "sha256": "2f7482f078bb319c1f8097b31c6d0e93762088d7f79cfec761d95332bb7b25bc"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\production-verification.json",
+    "snapshot": "historical-chain-inputs/00-production-verification.json",
+    "bytes": 2326818,
+    "sha256": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-bwgs2wk8\\report.json",
+    "snapshot": "historical-chain-inputs/01-report.json",
+    "bytes": 366721,
+    "sha256": "5383d34eb582ce4f7322016fd66fce9e9f4c7fbccf67ca7ee72e6f49f05560a4"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-zujv4m46\\report.json",
+    "snapshot": "historical-chain-inputs/02-report.json",
+    "bytes": 53046,
+    "sha256": "f2a6fbcac37f8209b0cfef98af47e3fe9f5b43f09438686706f67ef748859ae9"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\verification.json",
+    "snapshot": "historical-chain-inputs/03-verification.json",
+    "bytes": 176,
+    "sha256": "36d70d6b890d506429c837e0b6726accac17aeca12defd000df016aefc803783"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-bwgs2wk8\\dex\\classes.dex",
+    "snapshot": "historical-chain-inputs/04-classes.dex",
+    "bytes": 254280,
+    "sha256": "af25ee1e83af89c293d439efb893646813b380a7194f89ab2d55ffabd00811e7"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-zujv4m46\\combined.dex",
+    "snapshot": "historical-chain-inputs/05-combined.dex",
+    "bytes": 530340,
+    "sha256": "1599e7f9556c42a45a624bd5b63b2dc72310b407cb35842135e60fd90ec6b0bb"
+  }
+]

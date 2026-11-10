@@ -1,0 +1,14 @@
+{
+  "manifestSha256": "d98bbb42ec9c6c039656e8ba0709e5a9d1447bc09f5c4dc4a365cdfaca98aee2",
+  "reviewSha256": "51f92014175f4d104e7864a89c032ec4ab02b22b8fe699386e334f6a2a9318c5",
+  "payloadFiles": 138,
+  "payloadBytes": 18359195,
+  "sealedAtUtc": "2026-11-10T16:58:15.647485+00:00",
+  "reviewStatus": "changes_required",
+  "findings": 1,
+  "highestPriority": "P2",
+  "candidateAccepted": false,
+  "productionApplied": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

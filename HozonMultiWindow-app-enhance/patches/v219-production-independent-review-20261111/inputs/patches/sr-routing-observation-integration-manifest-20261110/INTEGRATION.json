@@ -1,0 +1,850 @@
+{
+  "schema": "sr-observation-minimal-integration-manifest-v1",
+  "createdAtUtc": "2026-11-10T15:26:56.101614+00:00",
+  "status": "manifest-ready-await-mainline-integration",
+  "productionRoot": "E:/muwindown/HozonMultiWindow-app-enhance",
+  "scope": "read existing material; writes limited to this exclusive manifest directory",
+  "productionApplied": false,
+  "v218FreezeModified": false,
+  "ownerResearch": "paused",
+  "anchors": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/SHA256.json",
+      "bytes": 166846,
+      "sha256": "63494254ffb12777a982db7b836a55308f7c53d47e50263c784e97aecf3b33f9",
+      "role": "r2"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/SHA256.json",
+      "bytes": 151556,
+      "sha256": "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849",
+      "role": "original"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-independent-review-20261110/SHA256.json",
+      "bytes": 180428,
+      "sha256": "6ddc8fdb952a82ac8c5fddea5e68c33782196698b189f1a0d9332a080fee8296",
+      "role": "r2-independent-review"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-independent-review-20261110/SHA256.json",
+      "bytes": 170903,
+      "sha256": "b436a87d827ca04d3fe6f2dd77038de514e6a5c3f0497fa9a8b1e3e9f54a0e6b",
+      "role": "original-independent-review"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/v218-mainline-integration-20261110/FREEZE.json",
+      "bytes": 2981740,
+      "sha256": "d0b9a58e811bdd91a19fd81311bf9d1b54ed267bf1d992f88f528a11e28a0018",
+      "role": "recorded-V218-reference"
+    }
+  ],
+  "independentAcceptance": {
+    "review": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-independent-review-20261110/REVIEW.json",
+    "sha256": "4912d1bba47b02ae123d8856e42b9c2702140099746a6d290cb47502401d6bf8",
+    "status": "pass_static_revision",
+    "finding": "SR-OBS-001 closed in fixed r2 static contract only",
+    "releaseOrDeviceAcceptance": false
+  },
+  "recordedBaseline": {
+    "revision": "V2.0.18",
+    "sourceCommit": "68b96de0de35c436cbd087e021c4f9e18a27b8f8",
+    "inputSetSha256": "77cc03bcd0de4270345bb68f90d01f8913fbfd45054c3990c94cf71e9cc8dd8a",
+    "freshProductionReadPerformed": false,
+    "rule": "recorded freeze evidence only; current integration baseline must be rechecked"
+  },
+  "compositionOrder": [
+    "在新的隔离候选中固定原候选；可使用 r2 的 inputs/base/ 完整副本，核对原 SHA256.json。旧候选、r2 与独审封存原样保留。",
+    "按 overlays 顺序核对原字节并替换三文件：candidate/scripts/offline_sr_observation_export.py、SCHEMA.json、write_schema.py。不得在封存目录运行生成脚本。",
+    "生产源码采用原候选 Java、四个宿主及 IO，消费者采用 r2 版本。schema 与 schema 生成脚本留在新候选契约/证据范围，不映射生产根目录。",
+    "待主线结束 V218 冻结核对后，重新核对当前前像与新增路径。整文件复制须完全匹配前像；漂移时停止整文件覆盖，由主线重基九个选中方法及十二个 helper，保留其余方法并重新验证。",
+    "主线通过既有生成/发布流程绑定完整 Java 类族，核对 21 个描述符及跨 DEX 唯一性，保留无关/OEM 类并完成发布验收。禁止整体 DEX 替换。"
+  ],
+  "overlays": [
+    {
+      "order": 1,
+      "logicalCandidatePath": "candidate/scripts/offline_sr_observation_export.py",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/scripts/offline_sr_observation_export.py",
+      "beforeSha256": "6c5134d5c25afea873a5e6ce09fcd97b431619ceaf1bf90d77e13a99c087f846",
+      "replacementArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/delta/candidate/scripts/offline_sr_observation_export.py",
+      "afterSha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f",
+      "role": "offline-consumer",
+      "productionTarget": "scripts/offline_sr_observation_export.py"
+    },
+    {
+      "order": 2,
+      "logicalCandidatePath": "SCHEMA.json",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/SCHEMA.json",
+      "beforeSha256": "1faded3be3e8882bd93092df5a567851c6529573e3801d527a411aba857be4ae",
+      "replacementArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/delta/SCHEMA.json",
+      "afterSha256": "653f6a9d18c97f504e06adeac7e9fbd6db49f4f3482238ec0f337042b32606ba",
+      "role": "contract-schema",
+      "productionTarget": null
+    },
+    {
+      "order": 3,
+      "logicalCandidatePath": "write_schema.py",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/write_schema.py",
+      "beforeSha256": "bcac2e4b43469c44c1221166fa6ab2b55e27d641d5988316592d3a5f662bad3b",
+      "replacementArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/delta/write_schema.py",
+      "afterSha256": "7bd121dec645da8b19df2950bc71e335be3bac16f095f90a7931fcf62548b7b2",
+      "role": "schema-generator",
+      "productionTarget": null
+    }
+  ],
+  "productionFiles": [
+    {
+      "productionPath": "scripts/_sr_observation_io.py",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/scripts/_sr_observation_io.py",
+      "role": "offline-companion",
+      "beforeSha256": null,
+      "beforeArtifact": null,
+      "beforeEvidence": "not listed in recorded freeze; live absence not checked",
+      "newPathRequiresAbsent": true,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/scripts/_sr_observation_io.py",
+      "candidateSha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7",
+      "candidateBytes": 28397,
+      "action": "add only after current absence check"
+    },
+    {
+      "productionPath": "scripts/offline_sr_observation_export.py",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/scripts/offline_sr_observation_export.py",
+      "role": "offline-companion",
+      "beforeSha256": null,
+      "beforeArtifact": null,
+      "beforeEvidence": "not listed in recorded freeze; live absence not checked",
+      "newPathRequiresAbsent": true,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/delta/candidate/scripts/offline_sr_observation_export.py",
+      "candidateSha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f",
+      "candidateBytes": 12983,
+      "action": "add only after current absence check"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "role": "host-smali",
+      "beforeSha256": "da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "beforeEvidence": "fixed-original-input + recorded V218 freeze",
+      "newPathRequiresAbsent": false,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "candidateSha256": "2315be8b611a504c9b3afcf66bddb80ebded2b062563fb6fb7d41479a3ea3460",
+      "candidateBytes": 10927,
+      "action": "replace only at matching before image"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "role": "host-smali",
+      "beforeSha256": "81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "beforeEvidence": "fixed-original-input + recorded V218 freeze",
+      "newPathRequiresAbsent": false,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "candidateSha256": "a26bc716781a330271ccf78bc564dd25031d1859f7ca8df0662f8366b527366a",
+      "candidateBytes": 9453,
+      "action": "replace only at matching before image"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "role": "host-smali",
+      "beforeSha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "beforeEvidence": "fixed-original-input + recorded V218 freeze",
+      "newPathRequiresAbsent": false,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "candidateSha256": "57c4bc0c8eac5e834966bc29277d852c2c30e5b92176646ac1c435aca43b8742",
+      "candidateBytes": 169669,
+      "action": "replace only at matching before image"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "role": "host-smali",
+      "beforeSha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "beforeEvidence": "fixed-original-input + recorded V218 freeze",
+      "newPathRequiresAbsent": false,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "candidateSha256": "a83dd27c0ee0e9dc748eda17bedf8acca820eebefd41460c1896fa0f9c977c6c",
+      "candidateBytes": 124022,
+      "action": "replace only at matching before image"
+    },
+    {
+      "productionPath": "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "role": "java-source",
+      "beforeSha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16",
+      "beforeArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "beforeEvidence": "fixed-original-input + recorded V218 freeze",
+      "newPathRequiresAbsent": false,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "candidateSha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7",
+      "candidateBytes": 33551,
+      "action": "replace only at matching before image"
+    },
+    {
+      "productionPath": "target/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "role": "java-source",
+      "beforeSha256": null,
+      "beforeArtifact": null,
+      "beforeEvidence": "not listed in recorded freeze; live absence not checked",
+      "newPathRequiresAbsent": true,
+      "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/candidate/target/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "candidateSha256": "5e5eeed5d88f6d644ccf8803d6e96a21d789df50a69129a05f49f6fc309dcb8d",
+      "candidateBytes": 16022,
+      "action": "add only after current absence check"
+    }
+  ],
+  "unchangedDependencies": [
+    {
+      "productionPath": "target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/commonbase/utils/ThreadUtils.smali",
+      "sha256": "d29d4da20d984777f85f125cee79d38db489241bb81b5b3f2a0a2bd0b8ee10e3",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/commonbase/utils/ThreadUtils.smali",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "sha256": "9176f96288707e513c606125d6b185280dcb75d7c17bad0a2258b588aba92457",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+      "sha256": "5c783562ed36689999df5398c5f17fcac9f54e3cfa8f373b8f6b97229db1cfe2",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+      "sha256": "a576f94585a06e0d1ed8e3420c1e997ac8d8e7ef689d06bdfeb9f05fde913f1f",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+      "action": "preserve unchanged"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+      "sha256": "4c35740dac580baa9d636c40d8cd0074a307fa8486a9efc2645455450c8fa69d",
+      "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+      "action": "preserve unchanged"
+    }
+  ],
+  "hostScope": {
+    "selectedMethodCount": 9,
+    "addedHelperCount": 12,
+    "unselectedMethodCount": 114,
+    "selectedMethods": [
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+        "method": "updateFaultState(ZZ)V",
+        "beforeSha256": "94ec7d8a8a80dcf91b99bcc23393a267791b37c885170139cd3797008e0efe9f",
+        "afterSha256": "e3763f1d78d48050bdcca47231cf518b5b078681232ef288086da5ced24ab3a5",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+        "method": "refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V",
+        "beforeSha256": "30f5dd711a3d1543d60ec43ac91f54b28703ca73544235bc46d1b700746e2de6",
+        "afterSha256": "d493afd793b520109e4c0922c33d335a77ad11dbdb7a7d34e660eb8d09f1aa0c",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+        "method": "refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V",
+        "beforeSha256": "b9dd51ad6343868302714b74bb67c4ae65a42613b34c861bc79eb82cbf9d9f12",
+        "afterSha256": "97be331b83fa182e6ea91f345d4853a423aa2b2b49297ff215875a219796e558",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+        "method": "onSrCardSwitch(Z)V",
+        "beforeSha256": "1eed019dbdbfe596b86e0b8b7950cd8e9d475a3d2907679754a49296922d9366",
+        "afterSha256": "7aa23caeb9fdc0e8450353eb6c84770e32812947089ce993b35a3b11f20863b5",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+        "method": "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+        "beforeSha256": "422d65ac6443385e3158a79f690a439e6830d4d0c1a48ebfb1c38225c2ffa670",
+        "afterSha256": "037e36f49a6a9d27c1d6aff1ccb96f0c655608c935dace8efa24c31e6ce29b4a",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+        "method": "showFaultCard(ZZ)V",
+        "beforeSha256": "24367507b19e25423400ae5b12cec419f93f301fb71c4a0a65ac58788c76266b",
+        "afterSha256": "5e15551c1b287fbbed5c8efe47aef7e62db6ff69e81f4f2971ff1269331917a8",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+        "method": "showSmallFaultCard(Z)V",
+        "beforeSha256": "df57865d310418714c9a8d719c658c27c4d6ed3f03d7f5af3efe90171f5c5af1",
+        "afterSha256": "6ba1195c502d194f17b04dff0225430301d2624076beed29f7db4f11698a1bdb",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "setOverridePage(IZ)V",
+        "beforeSha256": "743caefb35e1f2697170de42cbf239d869ccde287ebcc0ae2b57b18ca0c11011",
+        "afterSha256": "f42cdc46cca5fe8fbb5e35023832202b8cc280133b2767962751da22354360ae",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "onLayout(ZIIII)V",
+        "beforeSha256": "00cc00eab9309fcdcf13f3557f1556679defe9f59390bc0daf7dad7926061d60",
+        "afterSha256": "f281c73d48f27dd6b5a7a0b3435b75b47c2170b3fdf915233700f1074bc2cf6f",
+        "originalInstructionsAndMetadataPreserved": true,
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      }
+    ],
+    "addedHelpers": [
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+        "method": "sRouteDispatched(Ljava/lang/Runnable;I)V",
+        "added": true,
+        "candidateSha256": "3526731e7fc9e643706e84c9147f380cd61bc54b329dc2127a65a020bb4fad0e",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+        "method": "sRoutePoint(II)V",
+        "added": true,
+        "candidateSha256": "3dea980782b2e5d0f87e98df5e16629991925abaa8218df80f2dcb4735ee866b",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+        "method": "sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;",
+        "added": true,
+        "candidateSha256": "76ab86e99477af0c2bed39227239d4e87eee21a4de0fee40eeee143ef1dd6ab5",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+        "method": "sRouteDispatched(Ljava/lang/Runnable;I)V",
+        "added": true,
+        "candidateSha256": "3526731e7fc9e643706e84c9147f380cd61bc54b329dc2127a65a020bb4fad0e",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+        "method": "sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;",
+        "added": true,
+        "candidateSha256": "76ab86e99477af0c2bed39227239d4e87eee21a4de0fee40eeee143ef1dd6ab5",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+        "method": "sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;",
+        "added": true,
+        "candidateSha256": "e1cd30471ae50d609abf04e6e6a8c045447b780f495d0d62f8714822ca161979",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+        "method": "sRouteExit(Ljava/lang/Object;I)V",
+        "added": true,
+        "candidateSha256": "d0031cdb42865e68b412bc5ec57d5e2348dd325bee44881062743223968afa56",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "sRouteCapture(Ljava/lang/Object;I)V",
+        "added": true,
+        "candidateSha256": "eb8f90da1da1cd908b0811c6960495d007ce053efbea98663f4da5f3dce54ff8",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;",
+        "added": true,
+        "candidateSha256": "e1cd30471ae50d609abf04e6e6a8c045447b780f495d0d62f8714822ca161979",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "sRouteExit(Ljava/lang/Object;I)V",
+        "added": true,
+        "candidateSha256": "d0031cdb42865e68b412bc5ec57d5e2348dd325bee44881062743223968afa56",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "sRouteLayout()V",
+        "added": true,
+        "candidateSha256": "89b589fe2d32caa6527cda7b4d1161fa855f43f213de3929341153b24bde19b8",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      },
+      {
+        "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "method": "sRoutePage(Ljava/lang/Object;II)V",
+        "added": true,
+        "candidateSha256": "fbd71f99aaa2a8754cd78b6ed0f91c63f4e0933aa4459241cd2d72277874d602",
+        "productionPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali"
+      }
+    ],
+    "preservationEvidence": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-independent-review-20261110/INDEPENDENT-METHOD-PRESERVATION.json",
+    "wholeFileCopyRequiresExactBeforeImage": true
+  },
+  "generatedJavaClosure": {
+    "count": 21,
+    "recordedBeforeImages": 13,
+    "changedExisting": 4,
+    "byteIdenticalExisting": 9,
+    "newClasses": 8,
+    "completeFamilyRequired": true,
+    "completeDexReplacementAllowed": false,
+    "entries": [
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+        "beforeSha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+        "candidateSha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa",
+        "candidateBytes": 402,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+        "beforeSha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+        "candidateSha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+        "candidateBytes": 16173,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+        "beforeSha256": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+        "candidateSha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a",
+        "candidateBytes": 16964,
+        "newPathRequiresAbsent": false,
+        "action": "replace as part of complete Java family",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+        "candidateSha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78",
+        "candidateBytes": 18661,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+        "beforeSha256": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+        "candidateSha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e",
+        "candidateBytes": 16396,
+        "newPathRequiresAbsent": false,
+        "action": "replace as part of complete Java family",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+        "beforeSha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+        "candidateSha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b",
+        "candidateBytes": 2761,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+        "beforeSha256": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+        "candidateSha256": "da265358e8f537cac5af2927e4136c6d5f07d13c2461eb984f512fe0c0c68146",
+        "candidateBytes": 6700,
+        "newPathRequiresAbsent": false,
+        "action": "replace as part of complete Java family",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+        "beforeSha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+        "candidateSha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d",
+        "candidateBytes": 1416,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+        "beforeSha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+        "candidateSha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851",
+        "candidateBytes": 9780,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+        "descriptor": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+        "beforeSha256": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+        "candidateSha256": "321a3b48dfbb7c898dcd06ffadfe1daa071356df52f515fee22137509e8a2e60",
+        "candidateBytes": 80185,
+        "newPathRequiresAbsent": false,
+        "action": "replace as part of complete Java family",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+        "candidateSha256": "95e665ba0ad3596bfa7d039cdbd3ef51746d8d199a7c2cc8a50538525e8fdc36",
+        "candidateBytes": 391,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+        "candidateSha256": "97c100ee1f7aeaaf07dada2e51e141d4fbdc30f5c65628806a4a5522be6e3f3e",
+        "candidateBytes": 8844,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+        "candidateSha256": "d9c4297ddfd153b949c549329eac58406c366f5f8108f24e739358270a577842",
+        "candidateBytes": 1635,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+        "candidateSha256": "711018459bf1406054c10658f861bb321960aadcf1a78a8f13aa6f123b96e59f",
+        "candidateBytes": 1560,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+        "candidateSha256": "8bbffa70433d9382fba0373a16423296a603309328e22a9e47a1ac788331c995",
+        "candidateBytes": 745,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+        "candidateSha256": "cf7416a7764ac3b4bf4592d788ef1aedd70af5ceee6f99c84ac6c9309a5eddc4",
+        "candidateBytes": 4524,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+        "beforeSha256": null,
+        "beforeEvidence": "not listed in recorded freeze; current absence not checked",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+        "candidateSha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758",
+        "candidateBytes": 58623,
+        "newPathRequiresAbsent": true,
+        "action": "new class; check absence",
+        "destinationEvidence": "proposed placement in existing smali_classes3 family/package; check descriptor uniqueness"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+        "beforeSha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+        "candidateSha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c",
+        "candidateBytes": 415,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+        "beforeSha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+        "candidateSha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b",
+        "candidateBytes": 3410,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+        "beforeSha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+        "candidateSha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba",
+        "candidateBytes": 8070,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      },
+      {
+        "productionPath": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+        "absoluteProductionPath": "E:/muwindown/HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+        "descriptor": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;",
+        "beforeSha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56",
+        "beforeEvidence": "recorded V218 freeze + prior position integration",
+        "candidateArtifact": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/generated/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+        "candidateSha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56",
+        "candidateBytes": 51456,
+        "newPathRequiresAbsent": false,
+        "action": "byte-identical; preserve",
+        "destinationEvidence": "exact existing family target in prior INTEGRATION"
+      }
+    ]
+  },
+  "mainlineMetadataResponsibilities": [
+    {
+      "productionPath": "metadata/feature-generation.json",
+      "recordedV218Sha256": "b5e84965564727fe58fcf0af42a03419f5e69db30ba6f78fb2b426d6bb7d3386",
+      "candidateReplacementProvided": false,
+      "mainlineResponsibility": "Bind the complete Java family through the existing generator; retain unrelated/OEM classes."
+    },
+    {
+      "productionPath": "metadata/release-plan.json",
+      "recordedV218Sha256": "b81b4be38285ceec9db15b0f05ad9f1e356d40eba3f447e6f937ae0d71bd201b",
+      "candidateReplacementProvided": false,
+      "mainlineResponsibility": "Pin the final reviewed delta and fresh generation report for the later release."
+    },
+    {
+      "productionPath": "metadata/aep.json",
+      "recordedV218Sha256": "fc7f86562d5a3953c1132d2fb0dc88f412bd9705abceb4ab951bceeaa85912cc",
+      "candidateReplacementProvided": false,
+      "mainlineResponsibility": "Mainline owns release identity and description; observation is not SR repair/recovery."
+    }
+  ],
+  "historicalBuild": {
+    "commandsFile": "BUILD-COMMANDS.json",
+    "executedNow": false,
+    "commandCount": 12,
+    "allHistoricalExitCodes": 0,
+    "result": {
+      "status": "PASS",
+      "classes": 21,
+      "generatedClasses": 21,
+      "hostClasses": 4,
+      "roundtripClasses": 25,
+      "roundtripEqual": true,
+      "hostStubsNotPackaged": true,
+      "unitTestsRun": false,
+      "deviceRun": false,
+      "apkProduced": false,
+      "reader": "apktool2.12.1 new Opcodes(28,-1) BaksmaliOptions default one thread",
+      "runtimeDexSourceUnchanged": true,
+      "staticCounts": {
+        "methods": 241,
+        "invoke": 2019,
+        "booleanFields": 91,
+        "wideOperands": 778,
+        "localMembers": 392
+      },
+      "unresolved": 0
+    },
+    "toolPins": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/TOOLS.json",
+    "sourcePins": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/inputs/base/build-r4/BUILD-SOURCES.json",
+    "scope": "javac --release8; D8 min-api28; 21 generated + 4 hosts assemble/disassemble/roundtrip only",
+    "replayRule": "old argv/cwd point to sealed build outputs; future builds require fresh isolated outputs/current pins"
+  },
+  "existingReadOnlyVerificationCommands": [
+    "& 'E:/WorkBuddy/resources/vendor/python/python.exe' -X utf8 -B 'E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/seal.py' audit --manifest-sha256 '63494254ffb12777a982db7b836a55308f7c53d47e50263c784e97aecf3b33f9'",
+    "& 'E:/WorkBuddy/resources/vendor/python/python.exe' -X utf8 -B 'E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-independent-review-20261110/verify_review.py' --manifest-sha256 '6ddc8fdb952a82ac8c5fddea5e68c33782196698b189f1a0d9332a080fee8296'"
+  ],
+  "staticHistory": {
+    "originalAuthorChecks": 339,
+    "originalChecksInsufficient": "SR-OBS-001 escaped these checks and was found independently",
+    "r2ContractChecks": 97,
+    "priorHelperCorrection": "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-r2-20261110/CORRECTION.json",
+    "newIndependentFindings": 0,
+    "consumerExecuted": false,
+    "unitTestsRun": false,
+    "newCompilationPerformed": false
+  },
+  "runtimeBounds": {
+    "tag": "sr_observation",
+    "version": 1,
+    "legacyTagsPreserved": [
+      "turn_diag",
+      "sr_display",
+      "sr_position"
+    ],
+    "sharedWriter": {
+      "existingWorker": true,
+      "newExecutor": false,
+      "queue": 64,
+      "sharedAttemptsPerProcess": 4096,
+      "burst": 16,
+      "refillPerSecond": 4,
+      "observerAttemptsPerProcess": 512,
+      "observerOutstanding": 8,
+      "oldDiagnosticAvailabilityMayReduce": true
+    },
+    "route": {
+      "requestsPerProcess": 128,
+      "callsPerRequest": 16,
+      "eventsPerRequest": 32,
+      "scopeDepth": 8,
+      "dispatchAcceptance": "unknown for void return",
+      "inlineMayPrecedeDispatchReturn": true,
+      "originalRunnable": "once per envelope invocation; reused invocation creates new diagnostic call; no business retry/gate/cancel",
+      "throwable": "identical object rethrown; no inferred async/EventBus lineage"
+    },
+    "geometry": {
+      "attemptsPerProcess": 16,
+      "weakOwners": 16,
+      "perOwnerPerPhase": 2,
+      "searchViews": 64,
+      "searchDepth": 8,
+      "retainedNodes": 24,
+      "metadataLongs": 32,
+      "nodeStrideLongs": 34,
+      "maxPayloadLongs": 848,
+      "maxPayloadBytes": 6784,
+      "textBytes": 20480,
+      "cooperativeBudgetNs": 2000000,
+      "hardLatencyBound": false,
+      "caveat": "getter internals cannot be preempted",
+      "phase2": "always unlinked layout; request/call zero",
+      "snapshot": "sequential getters with masks/partial fields; no pixel/native RT/SF proof"
+    },
+    "offline": {
+      "lineBytes": 24576,
+      "observations": 512,
+      "files": 16,
+      "readBytes": 33554432,
+      "physicalLines": 262144,
+      "processes": 32,
+      "outputBytes": 16777216,
+      "joins": "explicit process/request/call; no nearest-event join",
+      "missing": "only Long.MIN_VALUE becomes null; actual negative values retained"
+    },
+    "stage15": {
+      "a24": "EP32 after setOverridePage return; b is original page index 0/1, not a predicate",
+      "a20_21_22_37": "boolean 0/1",
+      "a101_102": "missing detail handled separately"
+    },
+    "runtimeVerified": false,
+    "realPositiveSamples": 0,
+    "srRootCauseProven": false,
+    "srRecoveryProven": false
+  },
+  "mainlineOutstandingGates": [
+    "Finish current V218 freeze checks before any integration; recheck live hashes and new-path/descriptor absence.",
+    "Pin the final rebased host/Java/consumer/schema as a new reviewed candidate.",
+    "Bind the existing generation/release pipeline and complete normal APK/AEP/signature/multidex acceptance.",
+    "Runtime/timing acceptance remains separate; no SR root-cause/recovery claim."
+  ],
+  "deliveryFiles": [
+    "README.md",
+    "INTEGRATION.json",
+    "BUILD-COMMANDS.json",
+    "SOURCE-PINS.json",
+    "VALIDATION.json",
+    "SHA256.json"
+  ]
+}

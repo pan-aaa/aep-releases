@@ -1,0 +1,18 @@
+{
+  "status": "completed_static_supplement",
+  "preparationFilesReverified": 23,
+  "sourceSnapshots": 29,
+  "relevantExistingFamilyDescriptors": 13,
+  "extraRelevantFamilyDescriptors": 0,
+  "historicalMain12BytesMatch": true,
+  "cumulativeScopeClasses": 282,
+  "inheritedScopeClasses": 282,
+  "cumulativeScopePreserved": true,
+  "completeGeneratedABIClasses": 144,
+  "combinedAdapterSha256": "b8ec49a42a2692c86d724ddefc75b156da364efb6b55e00e79038561d65ea32d",
+  "adapterASTParsed": true,
+  "adapterExecuted": false,
+  "producerImports": false,
+  "productionWrites": false,
+  "binaryDexChecked": false
+}

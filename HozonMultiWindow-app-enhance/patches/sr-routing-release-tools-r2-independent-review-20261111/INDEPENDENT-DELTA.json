@@ -1,0 +1,38 @@
+{
+  "unchangedFiles": [
+    "apply_reviewed.py",
+    "capture_inputs.py",
+    "inspect_candidate.py",
+    "verify_combined.py",
+    "verify_delivery.py",
+    "seal_candidate.py",
+    "run_mainline.ps1",
+    "baseline/aep.json",
+    "baseline/release-plan.json",
+    "baseline/feature-generation.json",
+    "baseline/INPUTS.json",
+    "support/platform_abi.py",
+    "support/CandidateAssembler.java"
+  ],
+  "commonPrefixUnchanged": true,
+  "changedRuntimeFiles": [
+    {
+      "file": "common.py",
+      "beforeSha256": "932766a0c615380d17f47bc4a8190c064f42535387588a1c7837abbefb24cc2d",
+      "afterSha256": "34c45f1c4d8f3aadab791226cb332e4a1b61b349a282e40655aec36672419268",
+      "diffSha256": "95e2644cf986554b2220808f644eccc427c1aa067588cf55e878c5ab309339ac"
+    },
+    {
+      "file": "finalize_production.py",
+      "beforeSha256": "9ad12e8b80aafd45197fbd5d66e24980b62319394bcc3ac9061653ef5e578062",
+      "afterSha256": "8743a498f1c03a847d75cfff33e05f2c5f0c9f2d6dd460e678ea296a5d004684",
+      "diffSha256": "357813783e59d168f3aac4bdc66f92716641414307471881a991975ffbbca537"
+    },
+    {
+      "file": "freeze_inputs.py",
+      "beforeSha256": "a5fc0b7279ba609b7fd34369392ffde95013a7e3cac874cb4e18b7b3d8bb881e",
+      "afterSha256": "6ace4424daf1d5e4da5893f2b3a4997a5255d74fd0a959d19242bdf93e235db5",
+      "diffSha256": "2289422bc77acbb1789b1dc37652055b2cfe20e26891796832a295105cd1a2a4"
+    }
+  ]
+}

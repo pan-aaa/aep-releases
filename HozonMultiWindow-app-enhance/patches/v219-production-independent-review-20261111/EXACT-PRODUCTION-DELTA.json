@@ -1,0 +1,90 @@
+{
+  "metadata/aep.json": {
+    "beforeSha256": "fc7f86562d5a3953c1132d2fb0dc88f412bd9705abceb4ab951bceeaa85912cc",
+    "afterSha256": "d38dcf893294c1609cd56e9afbcfd4356ea03ca762e7c3809bac42911888fa30"
+  },
+  "metadata/release-plan.json": {
+    "beforeSha256": "b81b4be38285ceec9db15b0f05ad9f1e356d40eba3f447e6f937ae0d71bd201b",
+    "afterSha256": "cb5c900d812500e1158edba2c6a8c270a8ffae6181ee45a353567d80692e02f8"
+  },
+  "scripts/_sr_observation_io.py": {
+    "beforeSha256": null,
+    "afterSha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+  },
+  "scripts/offline_sr_observation_export.py": {
+    "beforeSha256": null,
+    "afterSha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f"
+  },
+  "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali": {
+    "beforeSha256": "da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830",
+    "afterSha256": "afc4bc7bb6cfae9093d8f567aadc5c0862df927fd57238966209faa04401840f"
+  },
+  "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali": {
+    "beforeSha256": "81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353",
+    "afterSha256": "1c1e9ee10f1e70a65b2b124135962aa3ffbcdd32efec343e525ebc9f9e0bbe7d"
+  },
+  "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali": {
+    "beforeSha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4",
+    "afterSha256": "a86f431847dbae892d8252893e6fdb5c3761c14f5228890fb84eed0c9c0ffc80"
+  },
+  "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali": {
+    "beforeSha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed",
+    "afterSha256": "4d9be416c3be8d20a64c1ac25174dd7e4b86bdda77e4d0791a7ad6c1b0f7e9ec"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": {
+    "beforeSha256": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805",
+    "afterSha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali": {
+    "beforeSha256": null,
+    "afterSha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": {
+    "beforeSha256": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f",
+    "afterSha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": {
+    "beforeSha256": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567",
+    "afterSha256": "da265358e8f537cac5af2927e4136c6d5f07d13c2461eb984f512fe0c0c68146"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+    "beforeSha256": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019",
+    "afterSha256": "321a3b48dfbb7c898dcd06ffadfe1daa071356df52f515fee22137509e8a2e60"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali": {
+    "beforeSha256": null,
+    "afterSha256": "95e665ba0ad3596bfa7d039cdbd3ef51746d8d199a7c2cc8a50538525e8fdc36"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali": {
+    "beforeSha256": null,
+    "afterSha256": "97c100ee1f7aeaaf07dada2e51e141d4fbdc30f5c65628806a4a5522be6e3f3e"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali": {
+    "beforeSha256": null,
+    "afterSha256": "d9c4297ddfd153b949c549329eac58406c366f5f8108f24e739358270a577842"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali": {
+    "beforeSha256": null,
+    "afterSha256": "711018459bf1406054c10658f861bb321960aadcf1a78a8f13aa6f123b96e59f"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali": {
+    "beforeSha256": null,
+    "afterSha256": "8bbffa70433d9382fba0373a16423296a603309328e22a9e47a1ac788331c995"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali": {
+    "beforeSha256": null,
+    "afterSha256": "cf7416a7764ac3b4bf4592d788ef1aedd70af5ceee6f99c84ac6c9309a5eddc4"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali": {
+    "beforeSha256": null,
+    "afterSha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758"
+  },
+  "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java": {
+    "beforeSha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16",
+    "afterSha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7"
+  },
+  "target/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java": {
+    "beforeSha256": null,
+    "afterSha256": "5e5eeed5d88f6d644ccf8803d6e96a21d789df50a69129a05f49f6fc309dcb8d"
+  }
+}

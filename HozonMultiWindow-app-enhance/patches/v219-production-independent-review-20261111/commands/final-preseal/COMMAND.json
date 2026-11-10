@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-production-independent-review-20261111\\verify_review.py",
+    "--preseal",
+    "--live-production"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAtUtc": "2026-11-10T18:15:03.549318+00:00",
+  "finishedAtUtc": "2026-11-10T18:15:29.438731+00:00",
+  "exitCode": 0,
+  "stdout": {
+    "path": "commands/final-preseal/stdout.txt",
+    "bytes": 502,
+    "sha256": "267e3300a8cbc559128773cc6c46749dfd51e5af3c2d485b77df891e77cc0542"
+  },
+  "stderr": {
+    "path": "commands/final-preseal/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

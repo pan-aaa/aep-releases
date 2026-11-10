@@ -1,0 +1,176 @@
+[
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\PREPARATION.json",
+    "snapshot": "supplement-inputs/000-PREPARATION.json",
+    "bytes": 14477,
+    "sha256": "98ea69ad4ac3e704aa1fb00c84d424c9a157686f8456d13299dff8236b790f87"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\prepare_application.py",
+    "snapshot": "supplement-inputs/001-prepare_application.py",
+    "bytes": 6048,
+    "sha256": "88400d327130753f10a19bfa05ffa53225a1f23c39f25b0a9a96b60c2ca4212d"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\scripts\\offline_sr_observation_export.py",
+    "snapshot": "supplement-inputs/002-offline_sr_observation_export.py",
+    "bytes": 12983,
+    "sha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\scripts\\_sr_observation_io.py",
+    "snapshot": "supplement-inputs/003-_sr_observation_io.py",
+    "bytes": 28397,
+    "sha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\java\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics.java",
+    "snapshot": "supplement-inputs/004-SrRoutingDiagnostics.java",
+    "bytes": 16022,
+    "sha256": "5e5eeed5d88f6d644ccf8803d6e96a21d789df50a69129a05f49f6fc309dcb8d"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+    "snapshot": "supplement-inputs/005-TurnDiagnostics.java",
+    "bytes": 33551,
+    "sha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+    "snapshot": "supplement-inputs/006-MainActivity$10.smali",
+    "bytes": 10924,
+    "sha256": "afc4bc7bb6cfae9093d8f567aadc5c0862df927fd57238966209faa04401840f"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$12.smali",
+    "snapshot": "supplement-inputs/007-MainActivity$12.smali",
+    "bytes": 9451,
+    "sha256": "1c1e9ee10f1e70a65b2b124135962aa3ffbcdd32efec343e525ebc9f9e0bbe7d"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+    "snapshot": "supplement-inputs/008-MainActivity.smali",
+    "bytes": 169667,
+    "sha256": "a86f431847dbae892d8252893e6fdb5c3761c14f5228890fb84eed0c9c0ffc80"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\proposed\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+    "snapshot": "supplement-inputs/009-CardScrollLayout.smali",
+    "bytes": 124017,
+    "sha256": "4d9be416c3be8d20a64c1ac25174dd7e4b86bdda77e4d0791a7ad6c1b0f7e9ec"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\scripts\\offline_sr_observation_export.py.diff",
+    "snapshot": "supplement-inputs/010-offline_sr_observation_export.py.diff",
+    "bytes": 13302,
+    "sha256": "d8ff2eff2b29bb610489ab6b0975b830391ad09f4d898a133040913f930720fc"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\scripts\\_sr_observation_io.py.diff",
+    "snapshot": "supplement-inputs/011-_sr_observation_io.py.diff",
+    "bytes": 29070,
+    "sha256": "a184d1f0ce3d28bc9da1ce661f66b07d31c7d822272ce7ad6f4373e8ad5bcfa6"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\java\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics.java.diff",
+    "snapshot": "supplement-inputs/012-SrRoutingDiagnostics.java.diff",
+    "bytes": 16497,
+    "sha256": "af739835755fe583a7054d1708d066f2ff39cdec41e180055da7e12f47f2ee37"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java.diff",
+    "snapshot": "supplement-inputs/013-TurnDiagnostics.java.diff",
+    "bytes": 5092,
+    "sha256": "ab9fec1285aa5b83a7b0e97bea6c25976c495a61520f3293b836d33ed1c86922"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali.diff",
+    "snapshot": "supplement-inputs/014-MainActivity$10.smali.diff",
+    "bytes": 5374,
+    "sha256": "00aed864759cb2b1253ed1f7fca1d2548722088a8d6011672bbb8e615d4f40fd"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$12.smali.diff",
+    "snapshot": "supplement-inputs/015-MainActivity$12.smali.diff",
+    "bytes": 3934,
+    "sha256": "9750f3823ca182f36eb479c5fa67aa2335ede21d9f581b235dab2ce0fd034082"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali.diff",
+    "snapshot": "supplement-inputs/016-MainActivity.smali.diff",
+    "bytes": 6378,
+    "sha256": "75dfb83c504f6113b02a4276a1392e6b72fe1bbd5cf6fa9b0c08da4bf4ed29cf"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\diffs\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali.diff",
+    "snapshot": "supplement-inputs/017-CardScrollLayout.smali.diff",
+    "bytes": 5978,
+    "sha256": "a6a9a4efabfaedd8f0cf47b367ae8944f439750a3b4a60877b3caee39a85639d"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\before\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+    "snapshot": "supplement-inputs/018-TurnDiagnostics.java",
+    "bytes": 29231,
+    "sha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\before\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+    "snapshot": "supplement-inputs/019-MainActivity$10.smali",
+    "bytes": 7740,
+    "sha256": "da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\before\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$12.smali",
+    "snapshot": "supplement-inputs/020-MainActivity$12.smali",
+    "bytes": 6910,
+    "sha256": "81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\before\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+    "snapshot": "supplement-inputs/021-MainActivity.smali",
+    "bytes": 165680,
+    "sha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4"
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-mainline-preparation-20261110\\before\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+    "snapshot": "supplement-inputs/022-CardScrollLayout.smali",
+    "bytes": 119944,
+    "sha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed"
+  },
+  {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+    "snapshot": "supplement-inputs/023-spec.md",
+    "bytes": 16306,
+    "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+  },
+  {
+    "path": "E:\\muwindown\\specs\\enhancement-roadmap\\map.md",
+    "snapshot": "supplement-inputs/024-map.md",
+    "bytes": 69489,
+    "sha256": "4a157f5994f1241874143c569c3474280097945581cb9782131783137bf98b30"
+  },
+  {
+    "path": "C:\\Users\\W\\.agents\\skills\\code-review\\SKILL.md",
+    "snapshot": "supplement-inputs/025-SKILL.md",
+    "bytes": 6792,
+    "sha256": "3bff1d7db8a55036abd63f98d4a99c952e288ecc05f579f08b10532cedcef881"
+  },
+  {
+    "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\SKILL.md",
+    "snapshot": "supplement-inputs/026-SKILL.md",
+    "bytes": 6686,
+    "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+  },
+  {
+    "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\sop.md",
+    "snapshot": "supplement-inputs/027-sop.md",
+    "bytes": 6176,
+    "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+  },
+  {
+    "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\smali.md",
+    "snapshot": "supplement-inputs/028-smali.md",
+    "bytes": 7112,
+    "sha256": "0159e12a17cc8e3eb07f2357310e309b1a8b9052cb269d7033661a5185263f23"
+  }
+]

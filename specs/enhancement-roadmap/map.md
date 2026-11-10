@@ -6,6 +6,10 @@ tags:
 
 ## 当前推进点（2026-11-10，V218本地发行已接收）
 
+- **V219真实主线集成与生产验证已通过，待最终独审。** 唯一runner session21658实际exit0（b2d61c），36Java/144生成类/完整DEX集合通过，组合静态错误及未解析继承成员均0；22项输入变化，库存14645。实际production-verification摘要`a7a64c849405a6e6fa17deb2285121e53d70260e1f628f96f9705a02f3bb3c3a`，生成report `302346f2…`、组合report `16d2ec7b…`、pointer `a62fce7c…`均固定。已派原53de新目录`v219-production-independent-review-20261111`审实际生产，期间生产停止写入；reviewed=false、未批准/冻结/完整出包。以下runner进行中为历史。
+
+- V219工具r3正式独审0发现，主线实际验封0（0870b7），review seal `4e610773…`、candidate `719d0431…`；原001/002仅静态工具范围关闭，历史失败不改。主线唯一runner session21658已完成前检与8direct真实应用（4db679），36Java/144类完整生成及组合验证正在进行；reviewed=false，未批准/冻结/整包。接收工程`patches/v219-tool-review-reception-20261111/R3-ACCEPTANCE.json`。车1仍V218，下一诊断不是SR恢复。
+
 - V219路由/父链诊断生产执行尚未开始。工具候选`264cc9ee…`只读前检通过后，独审发现P2：approve/freeze未重核production-verification绑定的combined报告摘要，且空artifacts与evidence重采覆盖可漏过。主线已阻断候选接收，原封存保持，原builder另目录r2返修、原独审继续正式封存。记录工程`patches/v219-tool-review-reception-20261111/BLOCKED.json`；不是已应用生产的回归，不影响车1已挂载V218。
 
 - **车1已于2026-11-10 23:59:31成功启用V218。** 用户明确确认安全驻车、立即启用；主线唯一广播，增强成功终态与buildId匹配，挂载APK摘要`2395cecf…7a00e`，PID10410→14055，导入自动重启、无额外强制重启、沿用已有凭证。11-11拉回两份根日志及两个现有歌词文件，新PID有sr_display17/music_follow23等记录，本窗口sr_position0，待分析不据此定根因。实际power=Asleep/Display OFF，黑图不作SR无渲染或恢复证据。接收工程`patches/car1-v218-deployment-reception-20261111/`。SR/歌词等bug优先，优化与地图随后；新需求新对话交代必读文档，原未闭环需求沿用原会话。

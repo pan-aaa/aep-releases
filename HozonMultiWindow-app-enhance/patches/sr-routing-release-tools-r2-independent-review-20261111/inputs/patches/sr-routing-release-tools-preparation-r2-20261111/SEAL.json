@@ -1,0 +1,13 @@
+{
+  "manifestSha256": "516f9f2047c62adc1c7d54db5cebf8b92d8e2203cb31cf82a5bd0ead4b8d612a",
+  "payloadFiles": 35,
+  "payloadBytes": 2593520,
+  "sealedAtUtc": "2026-11-10T17:11:18.150492+00:00",
+  "status": "candidate-tools-await-mainline-review",
+  "productionApplied": false,
+  "generationPerformed": false,
+  "compilationPerformed": false,
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

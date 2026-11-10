@@ -1,0 +1,29 @@
+{
+  "schema": "sr-observation-integration-manifest-payload-v1",
+  "algorithm": "SHA-256",
+  "exclusions": [
+    "SHA256.json"
+  ],
+  "files": {
+    "BUILD-COMMANDS.json": {
+      "bytes": 26107,
+      "sha256": "8857d6239631519e0ce80a561659c2698c6e896dd5107a73f2500798ca3e6401"
+    },
+    "INTEGRATION.json": {
+      "bytes": 55809,
+      "sha256": "54c0398bc242325a226d65bb28e51a5792c1340e9436fc812ba262a16e3fc81c"
+    },
+    "README.md": {
+      "bytes": 13249,
+      "sha256": "6bd283edeaf1fe0270191ad37e8517bb8ea677255ccbf8b5b1d983157ced9880"
+    },
+    "SOURCE-PINS.json": {
+      "bytes": 35975,
+      "sha256": "eb82bd5125838c37d29cf88f741606d9a1f0fc4b211f22eacdf3ed788d9b99b7"
+    },
+    "VALIDATION.json": {
+      "bytes": 1536,
+      "sha256": "12365019d1cb782aed99a3d6e291bca618d95fbe4cc8ad28821cc3e738a4806c"
+    }
+  }
+}
