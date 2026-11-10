@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V217本地发行已接收）
 
+- 已准备SR观察r2的9直接目标应用副本，5宿主15方法严格按方法替换，保留未选方法原字节；作者候选的全LF换行不直接覆盖生产。准备首次断言失败及修订核对原样记入工程`patches/post-v217-sr-position-preflight-20261110/APPLICATION-PREPARATION-NOTES.md`，实际准备最终退出0，仍未应用生产。OEM回调降级取证主线实际核82载荷/28稳定来源/27快照退出0，4次严格SHA1失败保持；缓存先写、同值早退及lost空Surface路径可作假说，未证明现场触发/恢复。r2独审仍进行中。
+
 - SR位置观察r2已固定，主线实际`finalize.py audit`退出0：seal `89874752c40ea956f61d54ca9a0261220d6fbe37b777d382efcf7b9655dece42`、240载荷3034515字节，174基线+542返修检查，原449载荷不变。当前生产只读前像预检退出0：22来源/5宿主匹配、8新目标不存在；已交原独审者新目录审查，尚未生产应用或新冻结。接收工程`patches/post-v217-sr-position-preflight-20261110/`。修订只纠正诊断缺失值协议，不是SR恢复；真实OEM回调另路分析仍保留checksum异常与严格reader拒绝。
 
 - B日志隔离r2离线工具正式独审三轴0项，主线实际`seal_review.py audit --sources --expected-seal-sha256 0d438134…`退出0，57审查文件/188225字节/112显式来源通过，已接收可复用工具及使用说明。`B-SPEC-001`仅按静态数据流关闭；11真实CLI，0隔离运行/0计时，行为和性能仍未验证，04保持open。接收见`evidence/logging-isolation-r2-mainline-20261110.json`，说明见工程`docs/logging-isolation-offline.md`。工具不进入APK、不因此重出V217；原r1失败保留。

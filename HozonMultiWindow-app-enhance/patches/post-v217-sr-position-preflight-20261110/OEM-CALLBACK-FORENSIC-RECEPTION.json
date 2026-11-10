@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-10",
+  "status": "accepted-consistent-forensic-material-not-strict-authentication",
+  "directory": "patches/sr-oem-callback-forensic-20261110",
+  "manifestSha256": "9090652352c99fa632d8a6f2569537fc8e9c1e458f96e8c3bf4eadeddbf6831e",
+  "rootActualVerification": {
+    "command": ["E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B", "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-oem-callback-forensic-20261110/verify_evidence.py", "--expected-seal", "9090652352c99fa632d8a6f2569537fc8e9c1e458f96e8c3bf4eadeddbf6831e"],
+    "toolChunk": "49d8f7",
+    "exitCode": 0,
+    "manifestFiles": 82,
+    "manifestBytes": 93409547,
+    "stableSources": 28,
+    "mutableContextSnapshotsOnly": 3,
+    "inputSnapshots": 27,
+    "innerMethodExcerpts": 2,
+    "outerMethodExcerpts": 15
+  },
+  "authentication": "forensic hypothesis evidence: checksum anomaly unresolved; dexlib decode only; not independently authenticated; not packaging gate; not actual callback execution",
+  "strictReaderSha1FailuresPreserved": 4,
+  "conditionalFindings": [
+    "positionChanged sets RT handling before equal-rectangle early return; frame change alone does not retry the same rectangle.",
+    "RT rectangle cache is updated before transaction submission; a caught downstream Exception does not roll back that cache in the shown method.",
+    "positionLost clears rectangle cache before null-Surface early return; not every exit clears RT ownership or confirms a transaction."
+  ],
+  "historicalCauseProven": false,
+  "srRecoveryProven": false,
+  "productionChanged": false,
+  "deviceOperationsPerformed": false,
+  "supplementaryExistingSource": {
+    "path": "patches/sr-desktop-clip-analysis-20261110/analysis/encodedviews-r2/framework-format-byte-refs.json",
+    "state": "separate source-analysis author is binding existing instruction references to original JAR bytes",
+    "strictAuthenticated": false,
+    "note": "The forensic decoder's own offset output is null. Newly located pre-existing structural references are separate evidence, not offsets produced by that decoder."
+  }
+}

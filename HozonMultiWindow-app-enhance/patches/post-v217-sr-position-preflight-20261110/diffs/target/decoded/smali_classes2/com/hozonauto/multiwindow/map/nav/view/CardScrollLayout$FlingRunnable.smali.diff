@@ -1,0 +1,166 @@
+--- current/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali
++++ candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali
+@@ -358,74 +358,77 @@
+     return v0
+ .end method
+ 
+-.method public run()V
+-    .locals 5
+-
+-    .line 880
+-    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
+-
+-    invoke-virtual {v0}, Landroid/widget/Scroller;->computeScrollOffset()Z
+-
+-    move-result v0
+-
+-    .line 882
+-    iget-object v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
+-
+-    invoke-virtual {v1}, Landroid/widget/Scroller;->getCurrX()I
+-
+-    move-result v1
+-
+-    .line 883
+-    iget v2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mLastScrollX:I
+-
+-    sub-int v2, v1, v2
+-
+-    .line 889
+-    iget-object v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+-
+-    const/4 v4, 0x0
+-
+-    invoke-virtual {v3, v2, v4}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->trackMotionScroll(IZ)Z
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_0
+-
+-    if-eqz v0, :cond_0
+-
+-    .line 893
+-    iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mLastScrollX:I
+-
+-    .line 894
+-    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+-
+-    iget-object v0, v0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mainHandler:Landroid/os/Handler;
+-
+-    invoke-virtual {v0, p0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+-
+-    goto :goto_0
+-
+-    .line 896
+-    :cond_0
+-    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+-
+-    iget-object v0, v0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mainHandler:Landroid/os/Handler;
+-
+-    invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+-
+-    .line 897
+-    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
+-
+-    invoke-virtual {v0}, Landroid/widget/Scroller;->abortAnimation()V
+-
+-    .line 898
+-    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+-
+-    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->requestLayout()V
+-
+-    :goto_0
+-    return-void
+-.end method
++.method public run()V
++    .locals 5
++
++    .line 880
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
++
++    invoke-virtual {v0}, Landroid/widget/Scroller;->computeScrollOffset()Z
++
++    move-result v0
++
++    .line 882
++    iget-object v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
++
++    invoke-virtual {v1}, Landroid/widget/Scroller;->getCurrX()I
++
++    move-result v1
++
++    .line 883
++    iget v2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mLastScrollX:I
++
++    sub-int v2, v1, v2
++
++    .line 889
++    iget-object v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
++
++    const/4 v4, 0x0
++
++    invoke-virtual {v3, v2, v4}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->trackMotionScroll(IZ)Z
++
++    move-result v2
++
++    if-nez v2, :cond_0
++
++    if-eqz v0, :cond_0
++
++    .line 893
++    iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mLastScrollX:I
++
++    .line 894
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
++
++    iget-object v0, v0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mainHandler:Landroid/os/Handler;
++
++    invoke-virtual {v0, p0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    goto :goto_0
++
++    .line 896
++    :cond_0
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
++
++    iget-object v0, v0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mainHandler:Landroid/os/Handler;
++
++    invoke-virtual {v0, p0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
++
++    .line 897
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->mScroller:Landroid/widget/Scroller;
++
++    invoke-virtual {v0}, Landroid/widget/Scroller;->abortAnimation()V
++
++    .line 898
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
++
++    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->requestLayout()V
++    # sr_position_005_begin
++    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->sPositionTerminal()V
++    # sr_position_005_end
++
++    :goto_0
++    return-void
++.end method
+ 
+ .method start(I)V
+     .locals 4
+@@ -824,3 +827,17 @@
+     :goto_4
+     return-void
+ .end method
++
++.method private sPositionTerminal()V
++    .locals 2
++    :try_start_position
++    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
++    const/4 v1, 2
++    invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPosition(I)V
++    :try_end_position
++    .catch Ljava/lang/Throwable; {:try_start_position .. :try_end_position} :catch_position
++    return-void
++    :catch_position
++    move-exception v0
++    return-void
++.end method
