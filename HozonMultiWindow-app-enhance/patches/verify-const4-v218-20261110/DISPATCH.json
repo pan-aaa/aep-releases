@@ -1,0 +1,26 @@
+{
+  "status": "authorized-same-artifact-continuation",
+  "buildOwnerThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "buildId": "multiwindow-05.33.33-20261110-204843727",
+  "originalAudit": ".work/release-20261110T204757016",
+  "explicitSameArtifactContinuationAuthorized": true,
+  "verificationOnlyIndependentReviewReceived": true,
+  "mainlineActualValidateExitCode": 0,
+  "mainlineValidateCompletionChunk": "d89d7a",
+  "verificationFreezeSha256": "0e447f595fa4a112f18778c88685fa8ef214d17431c5977b0dadb62d2242b2ed",
+  "verificationFreeze": "patches/verify-const4-v218-20261110/FREEZE.json",
+  "evidenceDirectory": "patches/v218-same-artifact-reverification-20261110",
+  "allowedEntry": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B",
+    "E:/muwindown/HozonMultiWindow-app-enhance/scripts/build_release.py",
+    "--verify-existing-audit", ".work/release-20261110T204757016",
+    "--verification-freeze", "patches/verify-const4-v218-20261110/FREEZE.json"
+  ],
+  "fullBuildAuthorized": false,
+  "originalArtifactsMustRemainByteIdentical": true,
+  "originalFailureAuditMustRemainUnchanged": true,
+  "originalFailureDeliveryMustRemainUnchanged": true,
+  "deviceOperationAuthorized": false,
+  "releaseAccepted": false,
+  "srRecoveryProven": false
+}
