@@ -1,0 +1,27 @@
+{
+  "status": "accepted-offline-tool-and-independent-review",
+  "date": "2026-11-10",
+  "candidate": "research/nav-quality-cli-20261110",
+  "candidateSealSha256": "749860cdcd18de16699863a6920f2f0276af7661e7630845caf1ffbf170790a6",
+  "toolSha256": "e870773b13536a0093585e78a09096ed4111315fd5c9c1be30d084b63b5d0ecd",
+  "review": "research/nav-quality-cli-independent-review-20261110/REVIEW.json",
+  "reviewSha256": "06b8beb492f59ebe5d77f8ccec0ef3d68c1c6d383b19e2830aabeeaefc2aa69d",
+  "reviewSealSha256": "62e202f29f7b99439b931ad75de150804ba6872e206056de27b7603346c21f56",
+  "mainlineActualAudit": {
+    "command": ["E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B", "E:/muwindown/specs/enhancement-roadmap/research/nav-quality-cli-independent-review-20261110/seal_review.py", "audit", "--sources"],
+    "exitCode": 0,
+    "reviewPayloadFiles": 150,
+    "candidatePayloadFiles": 145,
+    "originalSourceFiles": 41,
+    "actualIndependentCliCommands": 24,
+    "standardsFindings": 0,
+    "specFindings": 0
+  },
+  "scope": "Reusable explicitly supplied local navigation log analysis; original input and valid values preserved.",
+  "usage": "HozonMultiWindow-app-enhance/docs/navigation-quality-offline.md",
+  "dataQualityPassed": false,
+  "runtimeVerified": false,
+  "unityConsumptionProven": false,
+  "productionOrV217InputsChanged": false,
+  "remaining": "Real conflict/missing-identity/schema/invalid-encoding branches and full-trip/runtime evidence remain unverified as listed in review COVERAGE.json."
+}

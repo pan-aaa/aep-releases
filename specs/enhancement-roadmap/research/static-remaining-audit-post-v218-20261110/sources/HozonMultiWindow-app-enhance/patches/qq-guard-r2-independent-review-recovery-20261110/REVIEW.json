@@ -1,0 +1,162 @@
+{
+  "status": "PASS_INDEPENDENT_STATIC_R2_REVISION_REVIEW",
+  "at": "2026-11-10T09:46:45.109208+00:00",
+  "candidate": {
+    "path": "patches/qq-guard-fail-closed-20261110-r2",
+    "sealSha256": "d10bf5f35513b40686ed6e7a21b92734116e16363aa122274a2fed874cf9bcd3",
+    "readOnlySealAuditExit": 0,
+    "payloadFiles": 1849
+  },
+  "fixedPoint": "Previously independently reviewed r1 (retains its SPEC-001/P2 failure); r2 insertion-only revision",
+  "originalP2": "closed_for_r2_static_v215_candidate_only",
+  "originalFinding": {
+    "snapshot": "input/independent-review/spec/SPEC-001.md",
+    "sha256": "25bf9cfe2205a63c3ea1d3d3b2ef01e20744da741469d754c426ee4c53dbdbe7",
+    "originalUnmodified": true,
+    "r1FailureNotRetroactivelyAccepted": true
+  },
+  "axes": {
+    "Standards": {
+      "unresolved": 0,
+      "findings": [],
+      "report": "standards/REPORT.md"
+    },
+    "Spec": {
+      "unresolved": 0,
+      "findings": [],
+      "report": "spec/REPORT.md"
+    },
+    "Tools": {
+      "unresolved": 0,
+      "findings": [],
+      "report": "ARTIFACT-VERIFICATION.json"
+    }
+  },
+  "independentEvidence": {
+    "fixedInputEntries": 11463,
+    "localV215Snapshots": 264,
+    "namedCapturedFiles": 299,
+    "sdkClasses": 6270,
+    "fixedHistoricalOemAbiClasses": 11199,
+    "realBuildToolCommands": 13,
+    "outerStageProcesses": 1,
+    "r2BuildRounds": 1,
+    "r1RebuildRounds": 0,
+    "modes": [
+      {
+        "mode": "historical-common",
+        "javaSourcesCompiled": 13,
+        "dexClasses": 68,
+        "candidateClasses": 18,
+        "checks": {
+          "methods": 298,
+          "invoke": 1315,
+          "booleanFields": 123,
+          "wideOperands": 825,
+          "localMembers": 1315
+        },
+        "candidateDexSha256": "9bd380facd73c589a24d80225930d705ac8f77df5ed35461b3193ec47651a16b"
+      },
+      {
+        "mode": "v215-combination",
+        "javaSourcesCompiled": 2,
+        "dexClasses": 112,
+        "candidateClasses": 18,
+        "checks": {
+          "methods": 706,
+          "invoke": 4236,
+          "booleanFields": 340,
+          "wideOperands": 2041,
+          "localMembers": 4236
+        },
+        "candidateDexSha256": "e2ba00c042aacf3f4d872dac79569b4712a5f2632077732d3f010279cc5ee6cd"
+      }
+    ],
+    "candidateClasses": 18,
+    "unchangedV215Classes": 94,
+    "changedExistingMethods": [
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;",
+        "method": "current()Z",
+        "beforeSha256": "2d30d04d44ff161502a198a7167f476de546dc5db7d82cc0f6de077705105046",
+        "afterSha256": "aacaa1606fd1f120e0d4282af3bac4df4642eb26df0a3da919d019502e9d91ab"
+      }
+    ],
+    "addedMethods": [
+      {
+        "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard;",
+        "method": "permitsValidation(Ljava/lang/Runnable;)Z",
+        "declaration": ".method permitsValidation(Ljava/lang/Runnable;)Z"
+      }
+    ],
+    "preservedMethods": 68,
+    "publicProtectedMethodsPreserved": 28,
+    "methodExcerpts": 139,
+    "criticalMethodCfgs": 10,
+    "exactCorrespondingArtifactFiles": 646
+  },
+  "pathConclusion": {
+    "gateBeforeAttemptParameterValidation": true,
+    "actualCurrentDexCodeUnitOffsets": {
+      "permitsValidation": 93,
+      "isCurrentWithAttemptArguments": 125
+    },
+    "otherSubscriberUsesCapturedSelectionParameters": true,
+    "validOwnerSecondAttemptRejectedWithoutEndingA": true,
+    "realOwnerLossStillTerminatesA": true,
+    "originalSyncRegistrationReentrancyCloseReleasePathsPreserved": true,
+    "evidence": "spec/REPORT.md and evidence/PATH-INDEX.json; static source + fresh real readback, no target execution"
+  },
+  "tooling": {
+    "byteIdenticalOriginalVerifierAndAssembler": true,
+    "byteIdenticalFourPythonReaderCheckers": true,
+    "onlyTwoOutputRootLiteralRelocations": true,
+    "originalNormalizerAstIdentical": true,
+    "errors": 0,
+    "unresolvedInheritedMembers": 0,
+    "twoFullClassReadbacksEqual": true,
+    "allFreshArtifactsEqualSealedR2": true,
+    "authorSelfReviewUsedAsProof": false
+  },
+  "sourceBoundary": {
+    "base": "fixed V215 snapshots",
+    "currentMainline": "V217",
+    "auditSourcesRun": false,
+    "currentProductionRestored": false,
+    "currentV217IntegrationVerified": false,
+    "currentV217MergeApproved": false,
+    "productionIntegrated": false,
+    "blocksCurrentPackage": false
+  },
+  "missingContracts": [
+    "authoritative Owner implementation",
+    "source5/holder/actual-user/concrete-token mapping and revocation facts",
+    "normal QQ API authorization for actual calling subject",
+    "strict occurrence/request/seek/atomic clock propagation"
+  ],
+  "runtimeVerified": false,
+  "strictProviderImplemented": false,
+  "strictProviderIntegrated": false,
+  "unitTestsRun": false,
+  "simulatedTargetExecution": false,
+  "targetJavaAppNativeJsExecuted": false,
+  "deviceNetworkQqRequestsGitNewThreadsAgents": false,
+  "fullApkAepBuilt": false,
+  "productionMetadataScriptsWrites": false,
+  "oldCandidatesOrReviewsModified": false,
+  "evidence": {
+    "commands": "COMMAND-INDEX.json",
+    "failures": "SESSION-COMMANDS.json",
+    "sourceToolBinding": "evidence/SOURCE-AND-TOOL-BINDING.json",
+    "correspondence": "evidence/EXACT-ARTIFACT-CORRESPONDENCE.json",
+    "methods": "evidence/METHODS.json",
+    "paths": "evidence/PATH-INDEX.json",
+    "offsets": "evidence/REVISION-REFERENCES.json"
+  },
+  "limitations": [
+    "Static revision proof only; ART callback scheduling unverified.",
+    "Owner must meet original synchronous local-main/no-side-effect/no-revival contract.",
+    "Current legitimate V217 integration not checked or approved.",
+    "No real Owner authority, QQ business authorization, strict provider or SR rendering repair claim."
+  ]
+}

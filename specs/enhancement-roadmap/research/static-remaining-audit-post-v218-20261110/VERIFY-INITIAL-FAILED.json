@@ -1,0 +1,38 @@
+{
+  "status": "failed",
+  "checkedAtUtc": "2026-11-10T11:45:27.466457+00:00",
+  "checks": 420,
+  "capturedSources": 135,
+  "historicControlSnapshots": 2,
+  "referenceIds": 52,
+  "lineReferences": 71,
+  "domains": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "failures": [
+    "Current source drifted: specs/enhancement-roadmap/map.md",
+    "Current source drifted: specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+    "Invalid line reference: FRESH:L19–28",
+    "Invalid line reference: T05:L21–43",
+    "Invalid line reference: T08:L29–47",
+    "Invalid line reference: T09:L33–53",
+    "Invalid line reference: TURN:L20–40",
+    "Invalid line reference: NCM:L5–17"
+  ],
+  "scope": "Explicit selected source/snapshot hashes, JSON parse, line bounds, fourteen-domain presence, selected comparison counts and V218 receipt digest only.",
+  "semanticIndependentReview": false,
+  "runtimeOrBuildVerification": false
+}

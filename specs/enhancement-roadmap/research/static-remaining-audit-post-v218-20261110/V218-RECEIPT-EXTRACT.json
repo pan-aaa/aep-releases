@@ -1,0 +1,126 @@
+{
+  "source": "HozonMultiWindow-app-enhance/patches/v218-mainline-integration-20261110/production-verification.json",
+  "sourceBytes": 2326818,
+  "sourceSha256": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3",
+  "selected": {
+    "status": "passed",
+    "revision": "V2.0.18",
+    "featureGeneration": {
+      "report": ".work/feature-generation-bwgs2wk8/report.json",
+      "sha256": "5383d34eb582ce4f7322016fd66fce9e9f4c7fbccf67ca7ee72e6f49f05560a4"
+    },
+    "combinedVerification": {
+      "report": ".work/media-integration-check-zujv4m46/report.json",
+      "sha256": "f2a6fbcac37f8209b0cfef98af47e3fe9f5b43f09438686706f67ef748859ae9"
+    },
+    "featureClasses": 136,
+    "changedProductionFiles": {
+      "metadata/aep.json": {
+        "beforeSha256": "5fce32f05dacf924bc10a8959898c5e17ac024ea59876667561836b8431aca74",
+        "afterSha256": "fc7f86562d5a3953c1132d2fb0dc88f412bd9705abceb4ab951bceeaa85912cc"
+      },
+      "metadata/feature-generation.json": {
+        "beforeSha256": "694a84b8efe4169f09990e4c6d38944f6ea38792e85e318e30f052f11d8d6aa9",
+        "afterSha256": "b5e84965564727fe58fcf0af42a03419f5e69db30ba6f78fb2b426d6bb7d3386"
+      },
+      "metadata/release-plan.json": {
+        "beforeSha256": "7a8e4dec0bea9d12dd8cecac542e0edf535b6448b5aef42cb45d5eed48a40f66",
+        "afterSha256": "dc46bb701fdf5d93ec16d619034b1d2d1b4faf63b076a613722700c864240805"
+      },
+      "scripts/_sr_position_io.py": {
+        "beforeSha256": null,
+        "afterSha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+      },
+      "scripts/offline_sr_position_export.py": {
+        "beforeSha256": null,
+        "afterSha256": "234472dbe1f540474c1ccaca741c34b7388f436a83caedf88eff0960e78130b7"
+      },
+      "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali": {
+        "beforeSha256": "d396db12350a30a2e0f0dc073d49aae07964d396c80f1c98d1e1c9a430129686",
+        "afterSha256": "9176f96288707e513c606125d6b185280dcb75d7c17bad0a2258b588aba92457"
+      },
+      "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali": {
+        "beforeSha256": "04a1748ed513157d98e5603a464e2bd9704692307f29560a01ce6bc8720f3fbf",
+        "afterSha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed"
+      },
+      "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali": {
+        "beforeSha256": "277e07642e3c77916c80873c55b717a8c6b53cd5841788246dadc72280369382",
+        "afterSha256": "dc496557b57817dfe0783484a99bf876547ce4b9473b62484aa51bd7500dc54b"
+      },
+      "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali": {
+        "beforeSha256": "ecd034845d630196e4928fa0f0f9effca7f850817efad8365c81878bf1e61d4b",
+        "afterSha256": "d6c33a31843cc4e28de14c061f62b59ebef86bca25ffe0fdbd6aca74890a17b9"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": {
+        "beforeSha256": "bd61034981a3c73f378003d6a3d89a82fdf45692cfad31f535c76cea1414c232",
+        "afterSha256": "97da8291be493b52c3951e19d847c936e12874612dd0ad05b378199f00cb9805"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": {
+        "beforeSha256": null,
+        "afterSha256": "4cc81663790d307f01c17a190c9ad5ca2a638782f3cfcfe400583f4fa8e4751f"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali": {
+        "beforeSha256": "d9d0294b86e2cdd0de0e06cc99bd24545c0d4ddf995516eab90172452473e81c",
+        "afterSha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": {
+        "beforeSha256": "d8cd03b20602b5bf957e32a0dfe003873d9a4876d3dcb7e3854df4942d68edb1",
+        "afterSha256": "e8dc95265078960482605c5f7c4fdb281fc71f8acc07965d32e208ed4e705567"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+        "beforeSha256": "903851037c84c68e9bbcd3af263b39deeb49b43b6fa9bf116e0219c24033dd9f",
+        "afterSha256": "4c6ab6b7972895648604bb46eb70b5a256e92ac846019037be3997495b910019"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali": {
+        "beforeSha256": null,
+        "afterSha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali": {
+        "beforeSha256": null,
+        "afterSha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali": {
+        "beforeSha256": null,
+        "afterSha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali": {
+        "beforeSha256": null,
+        "afterSha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56"
+      },
+      "target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali": {
+        "beforeSha256": "0aa8f750e4c9ea14f8c12472f1ae78bd2df242b78a1adfc1cf7c8836de08771f",
+        "afterSha256": "42f2641327019e656eb46b09dd40581442c7f3388a2dac808624ed09b52d5bef"
+      },
+      "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java": {
+        "beforeSha256": "d7f7fbe35a670bb0286903d231026f9e40978b78b1ba39f439666f6625891109",
+        "afterSha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16"
+      },
+      "target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java": {
+        "beforeSha256": null,
+        "afterSha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+      }
+    },
+    "preservedInputs": 14613,
+    "independentReviews": [
+      {
+        "path": "patches/sr-position-observer-independent-review-20261110-r2/SHA256.json",
+        "sha256": "7ccd613a9990f7f79b17fe4a71fa45503ac9e4c2f9f3d89b0660751f04bdaf69"
+      },
+      {
+        "path": "patches/sr-position-observer-independent-review-20261110-r2/REVIEW.json",
+        "sha256": "7af2046a82e5278ffd5b9c45a2c35f0936af0a45570e50f691691c858d65bb1d"
+      }
+    ],
+    "receptionSha256": "c77e70576ea5f3732eb7bd434af6aae660c0f6ed3ec138098d75ddcc3b777297",
+    "reviewedReleaseApproved": false,
+    "fullBuildStarted": false,
+    "runtimeVerified": false,
+    "unitTestsRun": false,
+    "sourceFollowIncluded": true,
+    "pauseRetentionIncluded": true,
+    "srRecoveryProven": false,
+    "strictNativeSupplyComplete": false,
+    "srPositionDiagnosticsIncluded": true
+  },
+  "notRerun": "No build, generation, validation or independent review executed by this audit."
+}

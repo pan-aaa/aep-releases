@@ -1,0 +1,17 @@
+{
+  "scope": "Two authoritative Java inputs only, no recompile or runtime isolation.",
+  "files": [
+    {
+      "path": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "expectedSha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "currentSha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "equal": true
+    },
+    {
+      "path": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "expectedSha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "currentSha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
+      "equal": true
+    }
+  ]
+}

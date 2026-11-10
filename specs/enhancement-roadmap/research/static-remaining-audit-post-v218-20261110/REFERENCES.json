@@ -1,0 +1,454 @@
+{
+  "A": {
+    "path": "specs/enhancement-roadmap/evidence/nav-quality-cli-mainline-20261110.json",
+    "snapshot": "sources/specs/enhancement-roadmap/evidence/nav-quality-cli-mainline-20261110.json",
+    "bytes": 1525,
+    "sha256": "99d2736228d16dcbd6af2b711f52cd0f143557b8e9b4aac77f92af62bdeec55a",
+    "lines": 27,
+    "capturedUtc": "2026-11-10T10:57:55.242988+00:00"
+  },
+  "ACTIVITY": {
+    "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "bytes": 165680,
+    "sha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4",
+    "lines": 5101,
+    "capturedUtc": "2026-11-10T11:12:43.302285+00:00"
+  },
+  "AVAILABILITY": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+    "bytes": 6446,
+    "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+    "lines": 89,
+    "capturedUtc": "2026-11-10T11:31:55.365451+00:00"
+  },
+  "B": {
+    "path": "specs/enhancement-roadmap/evidence/logging-isolation-r2-mainline-20261110.json",
+    "snapshot": "sources/specs/enhancement-roadmap/evidence/logging-isolation-r2-mainline-20261110.json",
+    "bytes": 2196,
+    "sha256": "075abdfdfc63f2197147b2606957cb612708808cd3959f141d9d2a1ad5d94fa3",
+    "lines": 37,
+    "capturedUtc": "2026-11-10T10:57:55.244422+00:00"
+  },
+  "BROADCAST": {
+    "path": "specs/enhancement-roadmap/research/08-broadcast-ui-integration.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/08-broadcast-ui-integration.md",
+    "bytes": 10234,
+    "sha256": "c9d0ee316a06bded5a8f6bb9440e1ad784fdbd0e93ea1514123fd5437c82f179",
+    "lines": 78,
+    "capturedUtc": "2026-11-10T11:12:43.228637+00:00"
+  },
+  "BROWSER": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+    "bytes": 14906,
+    "sha256": "d23dbbc37bddc1309cc7345eb6b2918bb459c86d80ecd1bd582f183d71d60e94",
+    "lines": 236,
+    "capturedUtc": "2026-11-10T11:12:43.289368+00:00"
+  },
+  "CATALOG": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+    "bytes": 4078,
+    "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72",
+    "lines": 66,
+    "capturedUtc": "2026-11-10T11:12:43.287825+00:00"
+  },
+  "DISPATCH": {
+    "path": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+    "snapshot": "source-updates/438790659e0bc11c/specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+    "bytes": 11639,
+    "sha256": "438790659e0bc11cbbaca0e1301000a717fe780e640c800633c0ccdf55a53148",
+    "lines": 65,
+    "capturedUtc": "2026-11-10T11:53:28.395111+00:00",
+    "previousSnapshots": [
+      {
+        "path": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+        "snapshot": "sources/specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+        "bytes": 10672,
+        "sha256": "dd693aa7110b4d9d00aa748641f19e199dbc1f2c566e987d324d2e7a760bce6c",
+        "lines": 61,
+        "capturedUtc": "2026-11-10T10:57:55.241502+00:00"
+      },
+      {
+        "path": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+        "snapshot": "source-updates/bab89efced472559/specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+        "bytes": 11103,
+        "sha256": "bab89efced47255936ec92562b96e614d12b40106c04193be475b8b2de9a910a",
+        "lines": 63,
+        "capturedUtc": "2026-11-10T11:24:45.429328+00:00"
+      }
+    ]
+  },
+  "EMPTY": {
+    "path": "specs/enhancement-roadmap/research/20-unity-empty-boundary-receipt.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/20-unity-empty-boundary-receipt.md",
+    "bytes": 1432,
+    "sha256": "808d8fb8729c628e5ebb7aba19173248f90676625c217598fe4857c344fff33b",
+    "lines": 9,
+    "capturedUtc": "2026-11-10T11:12:43.240726+00:00"
+  },
+  "ENGINE": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "bytes": 35696,
+    "sha256": "f268df1dd18f56855f26fdd5e1c124adc2d185f131687f5764dc6dd8c13bdaf8",
+    "lines": 636,
+    "capturedUtc": "2026-11-10T11:12:43.280695+00:00"
+  },
+  "ENVRECEIPT": {
+    "path": "specs/enhancement-roadmap/research/19-unity-environment-consumer-receipt.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/19-unity-environment-consumer-receipt.md",
+    "bytes": 1537,
+    "sha256": "b427245c5d6deecb478d0ca445596df6c3f7a825918ab060c128af9561401c74",
+    "lines": 9,
+    "capturedUtc": "2026-11-10T11:12:43.239899+00:00"
+  },
+  "FRESH": {
+    "path": "HozonMultiWindow-app-enhance/patches/post-v217-sr-position-preflight-20261110/FRESH-COMPARISON-RECEPTION.json",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/post-v217-sr-position-preflight-20261110/FRESH-COMPARISON-RECEPTION.json",
+    "bytes": 1466,
+    "sha256": "7bd1c45f05a7190a13ad96a0927c09e1d358421a726b3bf7b91462a6a402de22",
+    "lines": 25,
+    "capturedUtc": "2026-11-10T11:24:45.516342+00:00"
+  },
+  "LAMPOVERLAP": {
+    "path": "specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+    "bytes": 2457,
+    "sha256": "d6b56fb3a117df0403249920e32dde190b866235c0938f0d2ea3b92eb928c7ec",
+    "lines": 16,
+    "capturedUtc": "2026-11-10T11:12:43.231539+00:00"
+  },
+  "LAMPS": {
+    "path": "specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/RESULT.md",
+    "snapshot": "sources/specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/RESULT.md",
+    "bytes": 15588,
+    "sha256": "a1f36fc32be004464a3bd6b401b0fe3a990b27e003efbe7fdef679dae62f78e5",
+    "lines": 105,
+    "capturedUtc": "2026-11-10T11:12:43.246557+00:00"
+  },
+  "LOGCONTRACT": {
+    "path": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+    "bytes": 7251,
+    "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+    "lines": 50,
+    "capturedUtc": "2026-11-10T11:12:43.230404+00:00"
+  },
+  "LYRICPROTO": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+    "bytes": 3782,
+    "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30",
+    "lines": 76,
+    "capturedUtc": "2026-11-10T11:12:43.279451+00:00"
+  },
+  "MAP": {
+    "path": "specs/enhancement-roadmap/map.md",
+    "snapshot": "source-updates/8a325348825fe446/specs/enhancement-roadmap/map.md",
+    "bytes": 62808,
+    "sha256": "8a325348825fe4461316b5a05cd8f3d1cb6f08b70b6cf96e20c4698d7cfa267c",
+    "lines": 235,
+    "capturedUtc": "2026-11-10T11:53:28.387730+00:00",
+    "previousSnapshots": [
+      {
+        "path": "specs/enhancement-roadmap/map.md",
+        "snapshot": "sources/specs/enhancement-roadmap/map.md",
+        "bytes": 61597,
+        "sha256": "7b99fd1163136507ff93db18580a644f6ef1bfbdaffa0c32517329ceeb7f4f5a",
+        "lines": 231,
+        "capturedUtc": "2026-11-10T10:57:55.217890+00:00"
+      },
+      {
+        "path": "specs/enhancement-roadmap/map.md",
+        "snapshot": "source-updates/621790ae9ae568e6/specs/enhancement-roadmap/map.md",
+        "bytes": 62285,
+        "sha256": "621790ae9ae568e6c6e4ce2c07accb1fb13c4ca565859856357fef36236ab64b",
+        "lines": 233,
+        "capturedUtc": "2026-11-10T11:24:45.414114+00:00"
+      }
+    ]
+  },
+  "MUSICCONTROL": {
+    "path": "specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+    "bytes": 4979,
+    "sha256": "056d567a02f93c323212bb355e2fa75c44875a0fed1945c8aba9a5128d1ee4fa",
+    "lines": 40,
+    "capturedUtc": "2026-11-10T11:12:43.242162+00:00"
+  },
+  "NAVCOLLECT": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+    "bytes": 32462,
+    "sha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade",
+    "lines": 604,
+    "capturedUtc": "2026-11-10T11:12:43.294137+00:00"
+  },
+  "NAVSNAP": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+    "bytes": 9040,
+    "sha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36",
+    "lines": 163,
+    "capturedUtc": "2026-11-10T11:12:43.291967+00:00"
+  },
+  "NCM": {
+    "path": "specs/enhancement-roadmap/parallel-20261107/lyrics/netease-instance-clock-20261109/MISSING-CONTRACT.md",
+    "snapshot": "sources/specs/enhancement-roadmap/parallel-20261107/lyrics/netease-instance-clock-20261109/MISSING-CONTRACT.md",
+    "bytes": 2494,
+    "sha256": "727b9a15678d4b2b6ed66c8ce2aa43e3c152423f8db37577a7909d79bde99c24",
+    "lines": 15,
+    "capturedUtc": "2026-11-10T11:24:45.467877+00:00"
+  },
+  "NCMRECEIPT": {
+    "path": "specs/enhancement-roadmap/evidence/netease-clock-20261109-receipt.json",
+    "snapshot": "sources/specs/enhancement-roadmap/evidence/netease-clock-20261109-receipt.json",
+    "bytes": 855,
+    "sha256": "6fd331f5f8463167a2240f5e25ac58cb83aa01781c3c6c71c52d31f8197d5067",
+    "lines": 18,
+    "capturedUtc": "2026-11-10T11:24:45.469385+00:00"
+  },
+  "NNPROUTE": {
+    "path": "specs/enhancement-roadmap/evidence/unity-nnp-route-20261109-receipt.json",
+    "snapshot": "sources/specs/enhancement-roadmap/evidence/unity-nnp-route-20261109-receipt.json",
+    "bytes": 2151,
+    "sha256": "5be79688f04455e66be3cef53273cc8abe492b3832c5689db2b6fb18bd39c335",
+    "lines": 57,
+    "capturedUtc": "2026-11-10T11:12:43.244945+00:00"
+  },
+  "OWNERREPORT": {
+    "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+    "snapshot": "sources/specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+    "bytes": 9035,
+    "sha256": "cf06b5494b2719499524b42e847937c9344af40276bf85d75a0a749bca59948d",
+    "lines": 55,
+    "capturedUtc": "2026-11-10T10:57:55.246571+00:00"
+  },
+  "PROPAGATION": {
+    "path": "HozonMultiWindow-app-enhance/patches/strict-source-next-20261109/PROPAGATION.md",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/strict-source-next-20261109/PROPAGATION.md",
+    "bytes": 4078,
+    "sha256": "3a050318940b61d06d584fca0454045851190b66dec286605856699c097b2ac1",
+    "lines": 20,
+    "capturedUtc": "2026-11-10T11:12:43.251407+00:00"
+  },
+  "QQCONTRACT": {
+    "path": "HozonMultiWindow-app-enhance/patches/qq-guard-fail-closed-20261110-r2/CONTRACT.md",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/qq-guard-fail-closed-20261110-r2/CONTRACT.md",
+    "bytes": 6599,
+    "sha256": "8305ff17636e37dcbf4fde9c30256a5fb8e34340b810e53046b80e463590ab84",
+    "lines": 54,
+    "capturedUtc": "2026-11-10T11:12:43.254167+00:00"
+  },
+  "QQOWNER": {
+    "path": "HozonMultiWindow-app-enhance/patches/qq-guard-fail-closed-20261110-r2/java/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/qq-guard-fail-closed-20261110-r2/java/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.java",
+    "bytes": 6738,
+    "sha256": "013e2acef3de1f5e6e9041c5d7b71d1b7c1b139d4d44bd6cf2a5f26cec279d1e",
+    "lines": 140,
+    "capturedUtc": "2026-11-10T11:12:43.256364+00:00"
+  },
+  "QQREVIEW": {
+    "path": "HozonMultiWindow-app-enhance/patches/qq-guard-r2-independent-review-recovery-20261110/REVIEW.json",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/qq-guard-r2-independent-review-recovery-20261110/REVIEW.json",
+    "bytes": 5900,
+    "sha256": "e588b8c520c811ac2281f10e480d75f6515fb613e527afdda77198182dfa470e",
+    "lines": 162,
+    "capturedUtc": "2026-11-10T11:12:43.275727+00:00"
+  },
+  "QUALITY": {
+    "path": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.json",
+    "snapshot": "sources/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.json",
+    "bytes": 7474,
+    "sha256": "ba6311a1b10fbd840aee49f9c982834c41b1dff3a6fe40c7211b291c70e0bb7e",
+    "lines": 161,
+    "capturedUtc": "2026-11-10T11:24:45.487868+00:00"
+  },
+  "RECEIVER": {
+    "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "bytes": 22046,
+    "sha256": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144",
+    "lines": 743,
+    "capturedUtc": "2026-11-10T11:12:43.300757+00:00"
+  },
+  "RELEASETOOLS": {
+    "path": "HozonMultiWindow-app-enhance/docs/release-tools-implementation.md",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/docs/release-tools-implementation.md",
+    "bytes": 9985,
+    "sha256": "78c644c2f7a364298c7eb02051ba6768779786a9feb236f88231d225e903ed44",
+    "lines": 82,
+    "capturedUtc": "2026-11-10T11:12:43.220059+00:00"
+  },
+  "RUNTIME": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+    "bytes": 31972,
+    "sha256": "0c667ae37129fc6bf155b5e5acb101abe08ec85c55cfbb11b7dc1cafeb2a0284",
+    "lines": 485,
+    "capturedUtc": "2026-11-10T11:12:43.285018+00:00"
+  },
+  "SELECTION": {
+    "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+    "bytes": 3380,
+    "sha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336",
+    "lines": 64,
+    "capturedUtc": "2026-11-10T11:12:43.286369+00:00"
+  },
+  "SOURCEDECISION": {
+    "path": "specs/enhancement-roadmap/research/01-source-reconciliation.md",
+    "snapshot": "sources/specs/enhancement-roadmap/research/01-source-reconciliation.md",
+    "bytes": 11345,
+    "sha256": "7a621a36474207ed21e94deb35b72064170f43dac384bb0af7e8c03d0d0ca1c3",
+    "lines": 77,
+    "capturedUtc": "2026-11-10T11:12:43.227545+00:00"
+  },
+  "SPEC": {
+    "path": "specs/enhancement-roadmap/spec.md",
+    "snapshot": "sources/specs/enhancement-roadmap/spec.md",
+    "bytes": 16306,
+    "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "lines": 126,
+    "capturedUtc": "2026-11-10T10:57:55.220209+00:00"
+  },
+  "STRICT": {
+    "path": "HozonMultiWindow-app-enhance/patches/strict-source-next-20261109/RESULT.md",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/strict-source-next-20261109/RESULT.md",
+    "bytes": 3204,
+    "sha256": "4397da3b7e75224c993fbb05cde7b1d599be9a83e3ccbf0425ed0d84d1fb3154",
+    "lines": 23,
+    "capturedUtc": "2026-11-10T11:12:43.250227+00:00"
+  },
+  "T01": {
+    "path": "specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+    "bytes": 1613,
+    "sha256": "eb7a3504ea6a01955044f05f087a4610028f99916aa18cd9cad01b623f1c5f81",
+    "lines": 23,
+    "capturedUtc": "2026-11-10T10:57:55.222177+00:00"
+  },
+  "T02": {
+    "path": "specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+    "bytes": 2249,
+    "sha256": "0c5c45bf85f3ef97032165f3f9df377cca1ef2ef5c788dc01382c872428c9fc5",
+    "lines": 28,
+    "capturedUtc": "2026-11-10T10:57:55.223322+00:00"
+  },
+  "T03": {
+    "path": "specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+    "bytes": 3378,
+    "sha256": "fd018eb921237c72f7fa0f73f7eb9d11e8c12a7b6d1e25894a3eb1d11dd50ea8",
+    "lines": 30,
+    "capturedUtc": "2026-11-10T10:57:55.224659+00:00"
+  },
+  "T04": {
+    "path": "specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+    "bytes": 2514,
+    "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+    "lines": 29,
+    "capturedUtc": "2026-11-10T10:57:55.226073+00:00"
+  },
+  "T05": {
+    "path": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+    "bytes": 3980,
+    "sha256": "820db5320cc6b668b44b56b045d488ea1f663ef56e642e74d4cbc9fc6f62706a",
+    "lines": 36,
+    "capturedUtc": "2026-11-10T10:57:55.227137+00:00"
+  },
+  "T06": {
+    "path": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+    "bytes": 2232,
+    "sha256": "22c28e7f4caecfc8c643ae9c0863be91edcbbbccc101cf7468c7625f7074fe16",
+    "lines": 27,
+    "capturedUtc": "2026-11-10T10:57:55.228678+00:00"
+  },
+  "T07": {
+    "path": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+    "bytes": 3556,
+    "sha256": "1094f43efd0d3192bc247ca1c8dcfca00e32ef2b6729135cca1045c070be6e42",
+    "lines": 35,
+    "capturedUtc": "2026-11-10T10:57:55.229910+00:00"
+  },
+  "T08": {
+    "path": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+    "bytes": 4567,
+    "sha256": "27e287d3b1db4faed8bc9a6bdf60d4df162e46b26be3053e041155603116b899",
+    "lines": 41,
+    "capturedUtc": "2026-11-10T10:57:55.231285+00:00"
+  },
+  "T09": {
+    "path": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/09-collection-control.md",
+    "bytes": 4926,
+    "sha256": "1653df2b6aabdd3b907e57c8c459def9e110d46a743ca53cbc29bb2638173d06",
+    "lines": 44,
+    "capturedUtc": "2026-11-10T10:57:55.232368+00:00"
+  },
+  "T10": {
+    "path": "specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+    "bytes": 16398,
+    "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11",
+    "lines": 69,
+    "capturedUtc": "2026-11-10T10:57:55.233599+00:00"
+  },
+  "T11": {
+    "path": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+    "bytes": 2550,
+    "sha256": "3f37d88be41221adc06b1b2f25d0ecbabcfed79fe75c0c7eac2fe5fe3096400f",
+    "lines": 32,
+    "capturedUtc": "2026-11-10T10:57:55.234651+00:00"
+  },
+  "T12": {
+    "path": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+    "bytes": 4063,
+    "sha256": "0278c1ad4228ab417031ecbb18a60f00c8e5d955b4d90671cdf940eca26fe92a",
+    "lines": 38,
+    "capturedUtc": "2026-11-10T10:57:55.237154+00:00"
+  },
+  "T13": {
+    "path": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+    "bytes": 3960,
+    "sha256": "cd651c6b39e3350c16d24790c418cc39ace7749ce7696b7f431a1757b5c7f38e",
+    "lines": 38,
+    "capturedUtc": "2026-11-10T10:57:55.238532+00:00"
+  },
+  "T14": {
+    "path": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+    "snapshot": "sources/specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+    "bytes": 1864,
+    "sha256": "daaeea4efc976f1b706a3664ea75e14536263e0becc9c310a3a71ea780fb66fe",
+    "lines": 18,
+    "capturedUtc": "2026-11-10T10:57:55.239909+00:00"
+  },
+  "TURN": {
+    "path": "HozonMultiWindow-app-enhance/docs/turn-diagnostics-reading.md",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/docs/turn-diagnostics-reading.md",
+    "bytes": 3959,
+    "sha256": "f68bf682c44775e7c7a3be38bd8930eb1d936891a881f844842b3d044a642ef0",
+    "lines": 39,
+    "capturedUtc": "2026-11-10T11:24:45.491134+00:00"
+  },
+  "V217": {
+    "path": "HozonMultiWindow-app-enhance/patches/post-v217-release-reception-20261110/FINAL-RELEASE-RECEPTION.json",
+    "snapshot": "sources/HozonMultiWindow-app-enhance/patches/post-v217-release-reception-20261110/FINAL-RELEASE-RECEPTION.json",
+    "bytes": 2811,
+    "sha256": "a5248b3f8180846d914c22d06cc5f61e2a2cb714558e09136cb3a6e5d4783a46",
+    "lines": 51,
+    "capturedUtc": "2026-11-10T11:12:43.207368+00:00"
+  }
+}

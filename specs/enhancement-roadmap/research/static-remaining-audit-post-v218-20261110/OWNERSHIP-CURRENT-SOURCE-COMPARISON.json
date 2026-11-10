@@ -1,0 +1,486 @@
+{
+  "baselineManifest": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/V215-SNAPSHOT-MANIFEST.json",
+  "baselineManifestSha256": "b0604d7a76854745eaa42c8a9b37f39e1e93954c6e709ca751ae4d9de4122462",
+  "selectedManifestEntries": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "snapshot": "input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "sha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "bytes": 152084
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "snapshot": "input/v215/hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "sha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "bytes": 61787
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+      "snapshot": "input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "sha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+      "bytes": 33139
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+      "snapshot": "input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "sha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "bytes": 2023
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\task\\TaskProxy.smali",
+      "snapshot": "input/v215/hosts/smali_classes2/com/hozonauto/commonbase/task/TaskProxy.smali",
+      "sha256": "fdb1e3766367a969a5ce245675175d415d724e1f4868cab3e1ce6de29f204f4d",
+      "bytes": 7477
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\unitymessage\\AndroidToUnity.smali",
+      "snapshot": "input/v215/hosts/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "sha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "bytes": 3282
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\CarMapData.smali",
+      "snapshot": "input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "sha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "bytes": 9131
+    }
+  ],
+  "selectedClassCount": 7,
+  "methodCount": 43,
+  "equalCount": 41,
+  "changedCount": 2,
+  "normalization": "Strip blank lines, outer whitespace, full-line comments and debug directives only; no instruction, numeric, register or label rewrite.",
+  "scope": "Selected V215 source snapshots with independently received provenance, compared to current source; no final APK validation.",
+  "methods": [
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><clinit>()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 138,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 138,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 151,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 151,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>(Landroid/os/Parcel;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 160,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 160,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 414,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 414,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC123AndStore(II)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 538,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 538,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 618,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 618,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->getStringByLogType(ZF)Ljava/lang/String;",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 767,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 767,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->interpDiY(F)F",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 823,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 823,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->logSRFull()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 937,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 937,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeDecisionPts()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 2473,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 2473,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAppendSR(Ljava/lang/String;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3371,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3371,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sCleanupSR()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3502,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3502,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sEmitLogRows(Ljava/lang/String;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4016,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4016,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 900,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 900,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String;",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3946,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3946,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogZero(Ljava/lang/Object;I)Z",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3984,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3984,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sPrintLogRows(ZZLjava/lang/String;[Ljava/lang/Object;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4037,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4037,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sResolveLogPath()Ljava/lang/String;",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3566,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3566,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3294,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3294,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogGeom()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3386,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3386,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3663,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3663,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->describeContents()I",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 3938,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 3938,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printDynamicObjs(ZZ)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4182,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4182,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLanes(ZZ)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4228,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4228,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4280,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4280,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printSRLineObjs(ZZ)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4300,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4300,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printStaticObjs(ZZ)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4319,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4319,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->readFromParcel(Landroid/os/Parcel;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4344,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4344,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4595,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4595,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 4628,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 4628,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->writeToParcel(Landroid/os/Parcel;I)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "baselineLine": 5378,
+      "baselineFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "currentLine": 5378,
+      "currentFileSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/sr/util/SrUnityHelper;->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "baselineLine": 1562,
+      "baselineFileSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "currentLine": 1570,
+      "currentFileSha256": "6b6f8a076e1c1ff505240f5802bea16bc4ec2dbd4e9e0e5f8ffc749ccf8d6f89",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "baselineLine": 581,
+      "baselineFileSha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "currentLine": 581,
+      "currentFileSha256": "36281a6937305f56a938349da209ef9bd5d545bdae850d7228fd7cc9f7674b44",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "baselineLine": 27,
+      "baselineFileSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "currentLine": 29,
+      "currentFileSha256": "988004b1652d243bf4635caf0c443ab77c54f2a0abb8ec856fbf02e709c96206",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->run()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "baselineLine": 42,
+      "baselineFileSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "currentLine": 44,
+      "currentFileSha256": "988004b1652d243bf4635caf0c443ab77c54f2a0abb8ec856fbf02e709c96206",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/commonbase/task/TaskProxy.smali",
+      "baselineLine": 231,
+      "baselineFileSha256": "fdb1e3766367a969a5ce245675175d415d724e1f4868cab3e1ce6de29f204f4d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/commonbase/task/TaskProxy.smali",
+      "currentLine": 231,
+      "currentFileSha256": "fdb1e3766367a969a5ce245675175d415d724e1f4868cab3e1ce6de29f204f4d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/unitymessage/AndroidToUnity;->InitInterface(Lcom/hozonauto/unitymessage/SendStringToUnity;Lcom/hozonauto/unitymessage/SendObjectToUnity;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "baselineLine": 30,
+      "baselineFileSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "currentLine": 30,
+      "currentFileSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "baselineLine": 42,
+      "baselineFileSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "currentLine": 42,
+      "currentFileSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><clinit>()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "baselineLine": 50,
+      "baselineFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "currentLine": 50,
+      "currentFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "baselineLine": 63,
+      "baselineFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "currentLine": 63,
+      "currentFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><init>(Landroid/os/Parcel;)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "baselineLine": 72,
+      "baselineFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "currentLine": 72,
+      "currentFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;->describeContents()I",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "baselineLine": 209,
+      "baselineFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "currentLine": 209,
+      "currentFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;->writeToParcel(Landroid/os/Parcel;I)V",
+      "baseline": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/v215/hosts/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "baselineLine": 217,
+      "baselineFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "currentLine": 217,
+      "currentFileSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": true
+    }
+  ]
+}

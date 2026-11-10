@@ -1,0 +1,10 @@
+{
+  "status": "sealed",
+  "sealSha256": "7df4a6933a921c2b6045b7612d91a26f7e8c44371352c7ce41dbc18e1dc3f016",
+  "payloadFiles": 162,
+  "payloadBytes": 2695174,
+  "reportSha256": "d624267077cb93e5512e27737fe765dbde21c4f5a422cf1eed226dd2ac163a32",
+  "decisionSha256": "ba7ffd6a67c915104426812efe856490259a2724af9e45e9c9e356e85146daa8",
+  "verificationSha256": "fa6c0d09826db6264748f4b0d1405eb8898ffdb939d624fd7ccd042fb2db8061",
+  "verifyStatus": "passed"
+}

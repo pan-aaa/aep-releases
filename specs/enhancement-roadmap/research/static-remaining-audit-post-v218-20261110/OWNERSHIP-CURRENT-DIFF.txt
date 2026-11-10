@@ -1,0 +1,2865 @@
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;-><clinit>()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;-><clinit>()V current
+@@ -1,5 +1,5 @@
+ .method static constructor <clinit>()V
+-.registers 1
++.locals 1
+ new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData$1;
+ invoke-direct {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData$1;-><init>()V
+ sput-object v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->CREATOR:Landroid/os/Parcelable$Creator;
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>()V current
+@@ -1,5 +1,5 @@
+ .method public constructor <init>()V
+-.registers 1
++.locals 0
+ invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>(Landroid/os/Parcel;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>(Landroid/os/Parcel;)V current
+@@ -1,5 +1,5 @@
+ .method protected constructor <init>(Landroid/os/Parcel;)V
+-.registers 4
++.locals 2
+ invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
+ move-result-wide v0
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V current
+@@ -1,5 +1,5 @@
+ .method private computeBandC0AndStore()V
+-.registers 15
++.locals 14
+ const/4 v5, -0x1
+ const/4 v7, -0x1
+ const/4 v4, 0x0
+@@ -7,63 +7,63 @@
+ const v13, 0x40800000    # 4.0f
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC0:[F
+ iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+-if-eqz v0, :cond_51
+-if-eqz v1, :cond_51
++if-eqz v0, :cond_9
++if-eqz v1, :cond_9
+ array-length v2, v0
+-if-lez v2, :cond_51
++if-lez v2, :cond_9
+ const/4 v3, 0x0
+-:goto_13
+-if-ge v3, v2, :cond_40
++:goto_0
++if-ge v3, v2, :cond_6
+ aget-byte v9, v1, v3
+ const/4 v12, 0x1
+-if-ne v9, v12, :cond_3d
++if-ne v9, v12, :cond_5
+ aget v8, v0, v3
+ cmpl-float v12, v8, v13
+-if-lez v12, :cond_21
+-goto :goto_3d
+-:cond_21
++if-lez v12, :cond_0
++goto :goto_1
++:cond_0
+ neg-float v11, v13
+ cmpl-float v12, v8, v11
+-if-gez v12, :cond_27
+-goto :goto_3d
+-:cond_27
++if-gez v12, :cond_1
++goto :goto_1
++:cond_1
+ const/4 v10, 0x0
+ cmpl-float v12, v8, v10
+-if-lez v12, :cond_35
+-if-ltz v7, :cond_32
++if-lez v12, :cond_3
++if-ltz v7, :cond_2
+ cmpl-float v12, v8, v6
+-if-gez v12, :cond_3d
+-:cond_32
++if-gez v12, :cond_5
++:cond_2
+ move v6, v8
+ move v7, v3
+-goto :goto_3d
+-:cond_35
+-if-ltz v5, :cond_3b
++goto :goto_1
++:cond_3
++if-ltz v5, :cond_4
+ cmpl-float v12, v8, v4
+-if-lez v12, :cond_3d
+-:cond_3b
++if-lez v12, :cond_5
++:cond_4
+ move v4, v8
+ move v5, v3
+-:cond_3d
+-:goto_3d
++:cond_5
++:goto_1
+ add-int/lit8 v3, v3, 0x1
+-goto :goto_13
+-:cond_40
+-if-ltz v5, :cond_45
+-if-ltz v7, :cond_49
+-goto :goto_4a
+-:cond_45
+-if-ltz v7, :cond_51
++goto :goto_0
++:cond_6
++if-ltz v5, :cond_7
++if-ltz v7, :cond_8
++goto :goto_2
++:cond_7
++if-ltz v7, :cond_9
+ move v4, v6
+-goto :goto_51
+-:cond_49
+-goto :goto_51
+-:goto_4a
++goto :goto_3
++:cond_8
++goto :goto_3
++:goto_2
+ add-float v4, v4, v6
+ const v11, 0x3f000000    # 0.5f
+ mul-float v4, v4, v11
+-:cond_51
+-:goto_51
++:cond_9
++:goto_3
+ sput v4, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sBandC0:F
+ invoke-direct {p0, v5, v7}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC123AndStore(II)V
+ return-void
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC123AndStore(II)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC123AndStore(II)V current
+@@ -1,5 +1,5 @@
+ .method private computeBandC123AndStore(II)V
+-.registers 11
++.locals 8
+ const/4 v0, 0x0
+ int-to-float v0, v0
+ const/4 v1, 0x0
+@@ -9,16 +9,16 @@
+ iget-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
+ iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC2:[F
+ iget-object v5, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC3:[F
+-if-eqz v3, :cond_3a
+-if-eqz v4, :cond_3a
+-if-eqz v5, :cond_3a
+-if-ltz p1, :cond_1a
++if-eqz v3, :cond_2
++if-eqz v4, :cond_2
++if-eqz v5, :cond_2
++if-ltz p1, :cond_0
+ aget v0, v3, p1
+ aget v1, v4, p1
+ aget v2, v5, p1
+-:cond_1a
+-if-ltz p2, :cond_3a
+-if-ltz p1, :cond_34
++:cond_0
++if-ltz p2, :cond_2
++if-ltz p1, :cond_1
+ aget v6, v3, p2
+ add-float v0, v0, v6
+ const v7, 0x3f000000    # 0.5f
+@@ -29,13 +29,13 @@
+ aget v6, v5, p2
+ add-float v2, v2, v6
+ mul-float v2, v2, v7
+-goto :goto_3a
+-:cond_34
++goto :goto_0
++:cond_1
+ aget v0, v3, p2
+ aget v1, v4, p2
+ aget v2, v5, p2
+-:cond_3a
+-:goto_3a
++:cond_2
++:goto_0
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sBandC1:F
+ sput v1, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sBandC2:F
+ sput v2, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sBandC3:F
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V current
+@@ -1,12 +1,12 @@
+ .method private debugSRD()V
+-.registers 12
++.locals 11
+ sget v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDbgCnt:I
+ add-int/lit8 v0, v0, 0x1
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDbgCnt:I
+ rem-int/lit8 v0, v0, 0x14
+-if-nez v0, :cond_a4
++if-nez v0, :cond_0
+ sget v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiN:I
+-if-lez v0, :cond_a4
++if-lez v0, :cond_0
+ add-int/lit8 v1, v0, -0x1
+ new-instance v2, Ljava/lang/StringBuilder;
+ invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+@@ -71,6 +71,6 @@
+ move-result-object v2
+ const-string v5, "SRD"
+ invoke-static {v5, v2}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+-:cond_a4
++:cond_0
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->getStringByLogType(ZF)Ljava/lang/String; V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->getStringByLogType(ZF)Ljava/lang/String; current
+@@ -1,6 +1,6 @@
+ .method private getStringByLogType(ZF)Ljava/lang/String;
+-.registers 5
+-if-eqz p1, :cond_17
++.locals 2
++if-eqz p1, :cond_0
+ invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+ move-result-object p1
+ const/4 v0, 0x1
+@@ -13,17 +13,17 @@
+ invoke-static {p1, p2, v0}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+ move-result-object p1
+ return-object p1
+-:cond_17
++:cond_0
+ float-to-double v0, p2
+-:try_start_18
++:try_start_0
+ invoke-static {v0, v1}, Ljava/math/BigDecimal;->valueOf(D)Ljava/math/BigDecimal;
+ move-result-object p1
+ invoke-virtual {p1}, Ljava/math/BigDecimal;->toString()Ljava/lang/String;
+ move-result-object p1
+-:try_end_20
+-.catch Ljava/lang/Exception; {:try_start_18 .. :try_end_20} :catch_21
++:try_end_0
++.catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ return-object p1
+-:catch_21
++:catch_0
+ invoke-static {p2}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
+ move-result-object p1
+ return-object p1
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->interpDiY(F)F V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->interpDiY(F)F current
+@@ -1,20 +1,20 @@
+ .method private static interpDiY(F)F
+-.registers 10
++.locals 9
+ sget v1, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiN:I
+ const/4 v2, 0x2
+-if-lt v1, v2, :cond_3a
++if-lt v1, v2, :cond_3
+ sget-object v3, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiX:[F
+ sget-object v4, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiY:[F
+ const/4 v2, 0x0
+ aget v6, v3, v2
+ cmpl-float v7, p0, v6
+-if-ltz v7, :cond_32
+-:goto_10
++if-ltz v7, :cond_1
++:goto_0
+ add-int/lit8 v5, v2, 0x1
+-if-ge v5, v1, :cond_35
++if-ge v5, v1, :cond_2
+ aget v6, v3, v5
+ cmpl-float v7, p0, v6
+-if-gtz v7, :cond_2f
++if-gtz v7, :cond_0
+ aget v6, v3, v2
+ aget v7, v3, v5
+ aget v8, v4, v2
+@@ -26,17 +26,17 @@
+ mul-float v6, v6, v0
+ add-float v0, v6, v8
+ return v0
+-:cond_2f
++:cond_0
+ add-int/lit8 v2, v2, 0x1
+-goto :goto_10
+-:cond_32
++goto :goto_0
++:cond_1
+ aget v0, v4, v2
+ return v0
+-:cond_35
++:cond_2
+ add-int/lit8 v1, v1, -0x1
+ aget v0, v4, v1
+ return v0
+-:cond_3a
++:cond_3
+ const/high16 v0, 0x0
+ return v0
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->logSRFull()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->logSRFull()V current
+@@ -1,6 +1,6 @@
+ .method private logSRFull()V
+-.registers 16
+-:try_start_0
++.locals 15
++:sr_log_try_start
+ const/4 v9, 0x0
+ new-instance v0, Ljava/lang/StringBuilder;
+ invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+@@ -70,15 +70,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_a6
+-if-ge v5, v3, :cond_b5
++:goto_0
++if-ge v5, v3, :cond_0
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_a6
+-:cond_b5
++goto :goto_0
++:cond_0
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -94,15 +94,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_d6
+-if-ge v5, v3, :cond_e5
++:goto_1
++if-ge v5, v3, :cond_1
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_d6
+-:cond_e5
++goto :goto_1
++:cond_1
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -118,15 +118,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_106
+-if-ge v5, v3, :cond_115
++:goto_2
++if-ge v5, v3, :cond_2
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_106
+-:cond_115
++goto :goto_2
++:cond_2
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -142,15 +142,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_136
+-if-ge v5, v3, :cond_145
++:goto_3
++if-ge v5, v3, :cond_3
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_136
+-:cond_145
++goto :goto_3
++:cond_3
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -166,15 +166,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_166
+-if-ge v5, v3, :cond_175
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_166
+-:cond_175
++:goto_4
++if-ge v5, v3, :cond_4
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_4
++:cond_4
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -190,15 +190,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_196
+-if-ge v5, v3, :cond_1a5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_196
+-:cond_1a5
++:goto_5
++if-ge v5, v3, :cond_5
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_5
++:cond_5
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -214,15 +214,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_1c6
+-if-ge v5, v3, :cond_1d5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_1c6
+-:cond_1d5
++:goto_6
++if-ge v5, v3, :cond_6
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_6
++:cond_6
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -238,15 +238,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_1f6
+-if-ge v5, v3, :cond_205
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_1f6
+-:cond_205
++:goto_7
++if-ge v5, v3, :cond_7
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_7
++:cond_7
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -262,15 +262,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_226
+-if-ge v5, v3, :cond_235
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_226
+-:cond_235
++:goto_8
++if-ge v5, v3, :cond_8
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_8
++:cond_8
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -286,15 +286,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_256
+-if-ge v5, v3, :cond_265
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_256
+-:cond_265
++:goto_9
++if-ge v5, v3, :cond_9
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_9
++:cond_9
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -310,15 +310,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_286
+-if-ge v5, v3, :cond_295
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_286
+-:cond_295
++:goto_a
++if-ge v5, v3, :cond_a
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_a
++:cond_a
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -334,15 +334,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_2b6
+-if-ge v5, v3, :cond_2c5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_2b6
+-:cond_2c5
++:goto_b
++if-ge v5, v3, :cond_b
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_b
++:cond_b
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -358,15 +358,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_2e6
+-if-ge v5, v3, :cond_2f5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_2e6
+-:cond_2f5
++:goto_c
++if-ge v5, v3, :cond_c
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_c
++:cond_c
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -382,15 +382,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_316
+-if-ge v5, v3, :cond_325
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_316
+-:cond_325
++:goto_d
++if-ge v5, v3, :cond_d
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_d
++:cond_d
+ const-string v1, ""
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -406,15 +406,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_346
+-if-ge v5, v3, :cond_355
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_346
+-:cond_355
++:goto_e
++if-ge v5, v3, :cond_e
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_e
++:cond_e
+ const-string v1, ""
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -430,15 +430,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_376
+-if-ge v5, v3, :cond_385
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_376
+-:cond_385
++:goto_f
++if-ge v5, v3, :cond_f
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_f
++:cond_f
+ const-string v1, ""
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -454,15 +454,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_3a6
+-if-ge v5, v3, :cond_3b5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_3a6
+-:cond_3b5
++:goto_10
++if-ge v5, v3, :cond_10
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_10
++:cond_10
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -478,15 +478,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_3d6
+-if-ge v5, v3, :cond_3e5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_3d6
+-:cond_3e5
++:goto_11
++if-ge v5, v3, :cond_11
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_11
++:cond_11
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -502,15 +502,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_406
+-if-ge v5, v3, :cond_415
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_406
+-:cond_415
++:goto_12
++if-ge v5, v3, :cond_12
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_12
++:cond_12
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -526,15 +526,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_436
+-if-ge v5, v3, :cond_445
++:goto_13
++if-ge v5, v3, :cond_13
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_436
+-:cond_445
++goto :goto_13
++:cond_13
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -550,15 +550,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_466
+-if-ge v5, v3, :cond_475
++:goto_14
++if-ge v5, v3, :cond_14
+ aget v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_466
+-:cond_475
++goto :goto_14
++:cond_14
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -574,15 +574,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_496
+-if-ge v5, v3, :cond_4a5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_496
+-:cond_4a5
++:goto_15
++if-ge v5, v3, :cond_15
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_15
++:cond_15
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -598,15 +598,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_4c6
+-if-ge v5, v3, :cond_4d5
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_4c6
+-:cond_4d5
++:goto_16
++if-ge v5, v3, :cond_16
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_16
++:cond_16
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -622,15 +622,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_4f6
+-if-ge v5, v3, :cond_505
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_4f6
+-:cond_505
++:goto_17
++if-ge v5, v3, :cond_17
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_17
++:cond_17
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -646,15 +646,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_526
+-if-ge v5, v3, :cond_535
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_526
+-:cond_535
++:goto_18
++if-ge v5, v3, :cond_18
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_18
++:cond_18
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -670,15 +670,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_556
+-if-ge v5, v3, :cond_565
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_556
+-:cond_565
++:goto_19
++if-ge v5, v3, :cond_19
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_19
++:cond_19
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -694,15 +694,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_586
+-if-ge v5, v3, :cond_595
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_586
+-:cond_595
++:goto_1a
++if-ge v5, v3, :cond_1a
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_1a
++:cond_1a
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -718,15 +718,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_5b6
+-if-ge v5, v3, :cond_5c5
++:goto_1b
++if-ge v5, v3, :cond_1b
+ aget v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_5b6
+-:cond_5c5
++goto :goto_1b
++:cond_1b
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -742,15 +742,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_5e6
+-if-ge v5, v3, :cond_5f5
++:goto_1c
++if-ge v5, v3, :cond_1c
+ aget-byte v4, v2, v5
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ add-int/lit8 v5, v5, 0x1
+-goto :goto_5e6
+-:cond_5f5
++goto :goto_1c
++:cond_1c
+ const-string v1, ";"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -766,15 +766,15 @@
+ invoke-static {v2, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+ move-result v3
+ const/4 v5, 0x0
+-:goto_616
+-if-ge v5, v3, :cond_625
+-aget v4, v2, v5
+-const-string v1, ","
+-invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-add-int/lit8 v5, v5, 0x1
+-goto :goto_616
+-:cond_625
++:goto_1d
++if-ge v5, v3, :cond_1d
++aget v4, v2, v5
++const-string v1, ","
++invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
++add-int/lit8 v5, v5, 0x1
++goto :goto_1d
++:cond_1d
+ const-string v1, ""
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const-string v1, "\n"
+@@ -784,18 +784,18 @@
+ invoke-static {v12}, Lcom/hozonauto/multiwindow/roadtest/SrLogStore;->append(Ljava/lang/String;)V
+ const/4 v1, 0x0
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->setLength(I)V
+-:try_end_63a
+-.catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_63a} :catch_63b
++:sr_log_try_end
++.catch Ljava/lang/Throwable; {:sr_log_try_start .. :sr_log_try_end} :sr_log_failed
+ return-void
+-:catch_63b
++:sr_log_failed
+ move-exception v0
+ const-string v1, "sr_collect_error"
+ invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
+ move-result v2
+-if-eqz v2, :cond_64b
++if-eqz v2, :sr_log_return
+ invoke-virtual {v0}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
+ move-result-object v0
+ invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+-:cond_64b
++:sr_log_return
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeDecisionPts()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeDecisionPts()V current
+@@ -1,28 +1,28 @@
+ .method private makeDecisionPts()V
+-.registers 16
++.locals 15
+ sget v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sPilotState:I
+ sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
+ sget v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpState:I
+ sget-boolean v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
+ const/4 v4, 0x2
+-if-ne v2, v4, :cond_c
+-goto :goto_3a
+-:cond_c
+-if-ne v0, v4, :cond_11
+-if-eqz v1, :cond_11
+-goto :goto_3a
+-:cond_11
++if-ne v2, v4, :cond_0
++goto :goto_0
++:cond_0
++if-ne v0, v4, :cond_1
++if-eqz v1, :cond_1
++goto :goto_0
++:cond_1
+ const/4 v4, 0x3
+-if-ne v2, v4, :cond_17
+-if-eqz v3, :cond_17
+-goto :goto_3a
+-:cond_17
++if-ne v2, v4, :cond_2
++if-eqz v3, :cond_2
++goto :goto_0
++:cond_2
+ const/4 v4, 0x3
+-if-ne v0, v4, :cond_1f
+-if-eqz v1, :cond_1f
+-if-eqz v3, :cond_1f
+-goto :goto_3a
+-:cond_1f
++if-ne v0, v4, :cond_3
++if-eqz v1, :cond_3
++if-eqz v3, :cond_3
++goto :goto_0
++:cond_3
+ const/16 v0, 0x40
+ new-array v0, v0, [F
+ iput-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+@@ -36,7 +36,7 @@
+ invoke-direct {p0, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V
+ return-void
+-:goto_3a
++:goto_0
+ const/16 v0, 0x40
+ new-array v0, v0, [F
+ iput-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+@@ -49,41 +49,41 @@
+ const/4 v0, 0x0
+ sput-boolean v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSobHit:Z
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC0:[F
+-if-eqz v0, :cond_2c0
++if-eqz v0, :decision_c0_null
+ iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+-if-eqz v1, :cond_2c3
++if-eqz v1, :decision_lane_state_null
+ array-length v2, v0
+-if-lez v2, :cond_2c6
++if-lez v2, :decision_c0_empty
+ const/4 v3, 0x0
+ const v4, 0x7f7fffff    # Float.MAX_VALUE
+ const/4 v5, -0x1
+-:goto_5f
+-if-ge v3, v2, :cond_71
++:goto_1
++if-ge v3, v2, :cond_5
+ aget-byte v6, v1, v3
+ const/4 v7, 0x1
+-if-ne v6, v7, :cond_6e
++if-ne v6, v7, :cond_4
+ aget v6, v0, v3
+ cmpg-float v7, v6, v4
+-if-gez v7, :cond_6e
++if-gez v7, :cond_4
+ move v4, v6
+ move v5, v3
+-:cond_6e
++:cond_4
+ add-int/lit8 v3, v3, 0x1
+-goto :goto_5f
+-:cond_71
+-if-ltz v5, :cond_89
++goto :goto_1
++:cond_5
++if-ltz v5, :cond_6
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
+-if-eqz v0, :cond_89
++if-eqz v0, :cond_6
+ aget v1, v0, v5
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC2:[F
+-if-eqz v0, :cond_89
++if-eqz v0, :cond_6
+ aget v2, v0, v5
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC3:[F
+-if-eqz v0, :cond_89
++if-eqz v0, :cond_6
+ aget v3, v0, v5
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V
+-goto :goto_92
+-:cond_89
++goto :goto_2
++:cond_6
+ const/4 v1, 0x0
+ int-to-float v1, v1
+ const/4 v2, 0x0
+@@ -91,28 +91,28 @@
+ const/4 v3, 0x0
+ int-to-float v3, v3
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V
+-:goto_92
++:goto_2
+ const v11, 0x7f7fffff    # Float.MAX_VALUE
+ const/4 v12, 0x0
+ const/4 v13, 0x0
+ iget-object v6, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->x:[F
+-if-eqz v6, :cond_fc
++if-eqz v6, :cond_a
+ iget-object v7, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->y:[F
+-if-eqz v7, :cond_fc
++if-eqz v7, :cond_a
+ array-length v9, v6
+ array-length v0, v7
+-if-ne v9, v0, :cond_fc
++if-ne v9, v0, :cond_a
+ iget-object v8, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->length:[F
+ const/4 v10, 0x0
+-:goto_a6
+-if-ge v10, v9, :cond_fc
++:goto_3
++if-ge v10, v9, :cond_a
+ aget v4, v6, v10
+ const v0, 0x40000000    # 2.0f
+ cmpl-float v0, v4, v0
+-if-lez v0, :cond_f9
++if-lez v0, :cond_9
+ const v0, 0x43160000    # 150.0f
+ cmpg-float v0, v4, v0
+-if-gez v0, :cond_f9
++if-gez v0, :cond_9
+ mul-float v5, v4, v3
+ add-float/2addr v5, v2
+ mul-float/2addr v5, v4
+@@ -123,29 +123,29 @@
+ mul-float/2addr v14, v14
+ const v0, 0x40800000    # 4.0f
+ cmpg-float v0, v14, v0
+-if-gez v0, :cond_f9
++if-gez v0, :cond_9
+ cmpg-float v0, v4, v11
+-if-gez v0, :cond_f9
+-if-eqz v8, :cond_e2
++if-gez v0, :cond_9
++if-eqz v8, :cond_7
+ array-length v0, v8
+-if-ge v10, v0, :cond_e2
++if-ge v10, v0, :cond_7
+ aget v14, v8, v10
+ const/4 v0, 0x0
+ int-to-float v0, v0
+ cmpl-float v0, v14, v0
+-if-lez v0, :cond_e2
++if-lez v0, :cond_7
+ const v0, 0x3f000000    # 0.5f
+ mul-float v14, v14, v0
+ sub-float v14, v4, v14
+-goto :goto_e3
+-:cond_e2
++goto :goto_4
++:cond_7
+ move v14, v4
+-:goto_e3
++:goto_4
+ const v0, 0x43020000    # 130.0f
+ cmpg-float v0, v0, v14
+-if-gtz v0, :cond_ed
++if-gtz v0, :cond_8
+ const v14, 0x43020000    # 130.0f
+-:cond_ed
++:cond_8
+ move v11, v14
+ mul-float v12, v11, v3
+ add-float/2addr v12, v2
+@@ -155,75 +155,75 @@
+ const/4 v13, 0x1
+ sput v11, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLastZE:F
+ sput v12, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLastXE:F
+-:cond_f9
++:cond_9
+ add-int/lit8 v10, v10, 0x1
+-goto :goto_a6
+-:cond_fc
++goto :goto_3
++:cond_a
+ iget-object v6, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_x:[F
+-if-eqz v6, :cond_1cf
++if-eqz v6, :cond_15
+ iget-object v7, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_y:[F
+-if-eqz v7, :cond_1cf
++if-eqz v7, :cond_15
+ array-length v9, v6
+ array-length v0, v7
+-if-ne v9, v0, :cond_1cf
++if-ne v9, v0, :cond_15
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
+-if-eqz v0, :cond_1cf
++if-eqz v0, :cond_15
+ array-length v14, v0
+ array-length v10, v6
+-if-le v10, v14, :cond_1cb
++if-le v10, v14, :cond_14
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_z:[F
+-if-eqz v0, :cond_1cf
++if-eqz v0, :cond_15
+ array-length v14, v0
+-if-le v10, v14, :cond_1cb
++if-le v10, v14, :cond_14
+ const/4 v10, 0x0
+-:goto_118
+-if-ge v10, v9, :cond_1cf
++:goto_5
++if-ge v10, v9, :cond_15
+ aget v4, v6, v10
+ const v0, 0x40000000    # 2.0f
+ cmpl-float v0, v4, v0
+-if-lez v0, :cond_1cb
++if-lez v0, :cond_14
+ const v0, 0x43160000    # 150.0f
+ cmpg-float v0, v4, v0
+-if-gez v0, :cond_1cb
++if-gez v0, :cond_14
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
+ aget-byte v14, v0, v10
+ const/16 v0, 0xf
+-if-ne v14, v0, :cond_133
+-goto :goto_153
+-:cond_133
+-if-nez v14, :cond_1cb
++if-ne v14, v0, :cond_b
++goto :goto_7
++:cond_b
++if-nez v14, :cond_14
+ aget v0, v7, v10
+ const v5, 0x40100000    # 2.25f
+ cmpl-float v14, v0, v5
+-if-lez v14, :cond_143
++if-lez v14, :cond_c
+ cmpg-float v14, v0, v5
+-if-gez v14, :cond_1cb
+-goto :goto_148
+-:cond_143
++if-gez v14, :cond_14
++goto :goto_6
++:cond_c
+ neg-float v0, v0
+ cmpl-float v14, v0, v5
+-if-lez v14, :cond_1cb
+-:goto_148
++if-lez v14, :cond_14
++:goto_6
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_z:[F
+ aget v0, v0, v10
+ const v5, 0x3f000000    # 0.5f
+ cmpl-float v14, v0, v5
+-if-lez v14, :cond_1cb
+-:goto_153
++if-lez v14, :cond_14
++:goto_7
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
+ aget-byte v14, v0, v10
+ const/16 v0, 0xf
+-if-ne v14, v0, :cond_15f
++if-ne v14, v0, :cond_d
+ const v14, 0x41000000    # 8.0f
+-goto :goto_162
+-:cond_15f
++goto :goto_8
++:cond_d
+ const v14, 0x40000000    # 2.0f
+-:goto_162
++:goto_8
+ const v5, 0x41c80000    # 25.0f
+ cmpl-float v0, v14, v5
+-if-lez v0, :cond_16a
++if-lez v0, :cond_e
+ move v14, v5
+-:cond_16a
++:cond_e
+ mul-float v5, v4, v3
+ add-float/2addr v5, v2
+ mul-float/2addr v5, v4
+@@ -231,25 +231,25 @@
+ mul-float/2addr v5, v4
+ const v0, 0x40a00000    # 5.0f
+ cmpl-float v14, v5, v0
+-if-lez v14, :cond_17c
++if-lez v14, :cond_f
+ neg-float v14, v5
+ cmpl-float v14, v14, v0
+-if-lez v14, :cond_180
+-:cond_17c
++if-lez v14, :cond_10
++:cond_f
+ const v5, 0x40a00000    # 5.0f
+-goto :goto_183
+-:cond_180
++goto :goto_9
++:cond_10
+ const v5, -0x3f600000    # -5.0f
+-:goto_183
++:goto_9
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_y:[F
+ aget v14, v0, v10
+ sub-float/2addr v14, v5
+ mul-float/2addr v14, v14
+ const v0, 0x40800000    # 4.0f
+ cmpg-float v0, v14, v0
+-if-gez v0, :cond_1cb
++if-gez v0, :cond_14
+ cmpg-float v0, v4, v11
+-if-gez v0, :cond_1cb
++if-gez v0, :cond_14
+ const v0, 0x3f000000    # 0.5f
+ mul-float/2addr v14, v0
+ sub-float v14, v4, v14
+@@ -257,9 +257,9 @@
+ sub-float v14, v14, v0
+ const v5, 0x43020000    # 130.0f
+ cmpl-float v0, v5, v14
+-if-gtz v0, :cond_1a7
++if-gtz v0, :cond_11
+ move v14, v5
+-:cond_1a7
++:cond_11
+ move v11, v14
+ mul-float v12, v11, v3
+ add-float/2addr v12, v2
+@@ -268,34 +268,34 @@
+ mul-float/2addr v12, v11
+ const v0, 0x40a00000    # 5.0f
+ cmpl-float v14, v12, v0
+-if-lez v14, :cond_1ba
++if-lez v14, :cond_12
+ neg-float v14, v12
+ cmpl-float v14, v14, v0
+-if-lez v14, :cond_1be
+-:cond_1ba
++if-lez v14, :cond_13
++:cond_12
+ const v12, 0x40a00000    # 5.0f
+-goto :goto_1c1
+-:cond_1be
++goto :goto_a
++:cond_13
+ const v12, -0x3f600000    # -5.0f
+-:goto_1c1
++:goto_a
+ sput v11, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAvoidZE:F
+ sput v11, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSobZE:F
+ sput v12, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSobXE:F
+ const/4 v0, 0x1
+ sput-boolean v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSobHit:Z
+ const/4 v13, 0x1
+-:cond_1cb
++:cond_14
+ add-int/lit8 v10, v10, 0x1
+-goto/16 :goto_118
+-:cond_1cf
+-if-eqz v13, :cond_1d8
++goto/16 :goto_5
++:cond_15
++if-eqz v13, :cond_16
+ sput v11, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAvoidZE:F
+ const/16 v14, 0xa
+ sput v14, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sHoldCnt:I
+-goto :goto_1eb
+-:cond_1d8
++goto :goto_b
++:cond_16
+ sget v14, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sHoldCnt:I
+-if-lez v14, :cond_1eb
++if-lez v14, :cond_17
+ add-int/lit8 v14, v14, -0x1
+ sput v14, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sHoldCnt:I
+ sget v11, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLastZE:F
+@@ -303,10 +303,10 @@
+ const/4 v0, 0x0
+ int-to-float v0, v0
+ cmpl-float v0, v11, v0
+-if-lez v0, :cond_1eb
++if-lez v0, :cond_17
+ const/4 v13, 0x1
+-:cond_1eb
+-:goto_1eb
++:cond_17
++:goto_b
+ new-instance v0, Ljava/lang/StringBuilder;
+ invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ const-string v4, "[SR][STOP] hit="
+@@ -342,25 +342,25 @@
+ const-string v4, " sLen="
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_x:[F
+-if-eqz v4, :cond_26a
++if-eqz v4, :cond_18
+ array-length v5, v4
+ invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-if-lez v5, :cond_26a
++if-lez v5, :cond_18
+ const/4 v5, 0x0
+ aget v6, v4, v5
+ const-string v4, " sx0="
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+ iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
+-if-eqz v4, :cond_26a
++if-eqz v4, :cond_18
+ array-length v5, v4
+-if-lez v5, :cond_26a
++if-lez v5, :cond_18
+ const/4 v5, 0x0
+ aget-byte v6, v4, v5
+ const-string v4, " st0="
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-:cond_26a
++:cond_18
+ const-string v4, " gear="
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+@@ -368,17 +368,17 @@
+ const-string v5, "SR"
+ invoke-static {v5, v4}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+ const/4 v14, 0x0
+-if-eqz v13, :cond_281
++if-eqz v13, :cond_19
+ const v5, 0x427c0000    # 63.0f
+ div-float v5, v11, v5
+-goto :goto_284
+-:cond_281
++goto :goto_c
++:cond_19
+ const v5, 0x40000000    # 2.0f
+-:goto_284
++:goto_c
+ const/4 v10, 0x0
+-:goto_285
++:goto_d
+ const/16 v9, 0x40
+-if-ge v10, v9, :cond_2c9
++if-ge v10, v9, :decision_generated
+ int-to-float v0, v10
+ mul-float v6, v0, v5
+ add-float/2addr v6, v14
+@@ -388,47 +388,47 @@
+ add-float/2addr v0, v1
+ mul-float/2addr v0, v6
+ const/16 v9, 0x3f
+-if-ne v10, v9, :cond_29a
+-if-eqz v13, :cond_29a
++if-ne v10, v9, :cond_1a
++if-eqz v13, :cond_1a
+ move v0, v12
+-:cond_29a
++:cond_1a
+ iget-object v8, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+ aput v6, v8, v10
+ iget-object v8, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_y:[F
+-goto :goto_2b6
++goto :goto_e
+ const v1, 0x3e19999a    # 0.15f
+ mul-float v4, v6, v1
+ const v1, 0x3f4ccccd    # 0.8f
+ add-float/2addr v4, v1
+ neg-float v1, v4
+ cmpl-float v9, v0, v4
+-if-lez v9, :cond_2b1
++if-lez v9, :cond_1b
+ move v0, v4
+-goto :goto_2b6
+-:cond_2b1
++goto :goto_e
++:cond_1b
+ cmpl-float v9, v0, v1
+-if-gez v9, :cond_2b6
++if-gez v9, :cond_1c
+ move v0, v1
+-:cond_2b6
+-:goto_2b6
++:cond_1c
++:goto_e
+ aput v0, v8, v10
+ iget-object v8, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_z:[F
+ const/4 v9, 0x0
+ aput v9, v8, v10
+ add-int/lit8 v10, v10, 0x1
+-goto :goto_285
+-:cond_2c0
++goto :goto_d
++:decision_c0_null
+ const-string v0, "laneEquationC0_null"
+-goto :goto_2cb
+-:cond_2c3
++goto :cond_1d
++:decision_lane_state_null
+ const-string v0, "laneState_null"
+-goto :goto_2cb
+-:cond_2c6
++goto :cond_1d
++:decision_c0_empty
+ const-string v0, "laneEquationC0_empty"
+-goto :goto_2cb
+-:cond_2c9
++goto :cond_1d
++:decision_generated
+ const-string v0, "generated"
+-:goto_2cb
++:cond_1d
+ invoke-static {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V
+ invoke-direct {p0, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAppendSR(Ljava/lang/String;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAppendSR(Ljava/lang/String;)V current
+@@ -1,9 +1,9 @@
+ .method private static sAppendSR(Ljava/lang/String;)V
+-.registers 7
++.locals 6
+ sget-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sSrFileLogOn:Z
+-if-eqz v0, :cond_9
+-if-eqz p0, :cond_9
++if-eqz v0, :cond_1
++if-eqz p0, :cond_1
+ invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/SrLogStore;->append(Ljava/lang/String;)V
+-:cond_9
++:cond_1
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sCleanupSR()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sCleanupSR()V current
+@@ -1,35 +1,35 @@
+ .method private static sCleanupSR()V
+-.registers 9
++.locals 9
+ new-instance v0, Ljava/io/File;
+ const-string v1, "/sdcard/Download/sr/log"
+ invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+ invoke-virtual {v0}, Ljava/io/File;->exists()Z
+ move-result v1
+-if-eqz v1, :cond_36
++if-eqz v1, :cond_1
+ invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
+ move-result-object v0
+-if-eqz v0, :cond_36
++if-eqz v0, :cond_1
+ array-length v7, v0
+-if-nez v7, :cond_36
++if-nez v7, :cond_1
+ invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+ move-result-wide v2
+ const-wide v4, 0x240c8400
+ sub-long v2, v2, v4
+ const/4 v1, 0x0
+-:goto_22
+-if-ge v1, v7, :cond_36
++:goto_0
++if-ge v1, v7, :cond_1
+ aget-object v6, v0, v1
+ invoke-virtual {v6}, Ljava/io/File;->lastModified()J
+ move-result-wide v4
+ cmp-long v8, v4, v2
+-if-ltz v8, :cond_2f
+-goto :goto_33
+-:cond_2f
++if-ltz v8, :cond_0
++goto :goto_1
++:cond_0
+ invoke-virtual {v6}, Ljava/io/File;->delete()Z
+ move-result v8
+-:goto_33
++:goto_1
+ add-int/lit8 v1, v1, 0x1
+-goto :goto_22
+-:cond_36
++goto :goto_0
++:cond_1
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sEmitLogRows(Ljava/lang/String;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sEmitLogRows(Ljava/lang/String;)V current
+@@ -1,20 +1,19 @@
+ .method private static sEmitLogRows(Ljava/lang/String;)V
+-.registers 2
+-:try_start_0
++.locals 1
++:file_start
+ invoke-static {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAppendSR(Ljava/lang/String;)V
+-:try_end_3
+-.catch Ljava/lang/Exception; {:try_start_0 .. :try_end_3} :catch_4
+-goto :goto_5
+-:catch_4
++:file_end
++.catch Ljava/lang/Exception; {:file_start .. :file_end} :file_failed
++goto :console_start
++:file_failed
+ move-exception v0
+-:goto_5
+-:try_start_5
++:console_start
+ const-string v0, "EnvironmentData"
+ invoke-static {v0, p0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+-:try_end_a
+-.catch Ljava/lang/Exception; {:try_start_5 .. :try_end_a} :catch_b
++:console_end
++.catch Ljava/lang/Exception; {:console_start .. :console_end} :console_failed
+ return-void
+-:catch_b
++:console_failed
+ move-exception v0
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I current
+@@ -1,11 +1,11 @@
+ .method private static sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I
+-.registers 5
+-if-nez p0, :cond_9
++.locals 3
++if-nez p0, :log_array_present
+ const-string v0, " count=unknown recorded=0 missing=true values="
+ invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const/4 v0, 0x0
+ return v0
+-:cond_9
++:log_array_present
+ invoke-static {p0}, Ljava/lang/reflect/Array;->getLength(Ljava/lang/Object;)I
+ move-result v0
+ const/16 v1, 0x100
+@@ -19,12 +19,12 @@
+ invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ const-string v2, " truncated="
+ invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-if-le v0, v1, :cond_2c
++if-le v0, v1, :log_array_complete
+ const/4 v0, 0x1
+-goto :goto_2d
+-:cond_2c
++goto :log_array_mark
++:log_array_complete
+ const/4 v0, 0x0
+-:goto_2d
++:log_array_mark
+ invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ const-string v2, " values="
+ invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String; V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String; current
+@@ -1,34 +1,34 @@
+ .method private sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String;
+-.registers 5
+-if-eqz p1, :cond_29
++.locals 1
++if-eqz p1, :cell_null
+ invoke-static {p1}, Ljava/lang/reflect/Array;->getLength(Ljava/lang/Object;)I
+ move-result v0
+-if-ge p2, v0, :cond_2c
++if-ge p2, v0, :cell_short
+ instance-of v0, p1, [F
+-if-eqz v0, :cond_15
++if-eqz v0, :cell_integer
+ check-cast p1, [F
+ aget v0, p1, p2
+ invoke-direct {p0, p3, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->getStringByLogType(ZF)Ljava/lang/String;
+ move-result-object v0
+ return-object v0
+-:cond_15
++:cell_integer
+ instance-of v0, p1, [B
+-if-eqz v0, :cond_20
++if-eqz v0, :cell_int_array
+ check-cast p1, [B
+ aget-byte v0, p1, p2
+ and-int/lit16 v0, v0, 0xff
+-goto :goto_24
+-:cond_20
++goto :cell_int_text
++:cell_int_array
+ check-cast p1, [I
+ aget v0, p1, p2
+-:goto_24
++:cell_int_text
+ invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+ move-result-object v0
+ return-object v0
+-:cond_29
++:cell_null
+ const-string v0, "<null>"
+ return-object v0
+-:cond_2c
++:cell_short
+ const-string v0, "<short>"
+ return-object v0
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogZero(Ljava/lang/Object;I)Z V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogZero(Ljava/lang/Object;I)Z current
+@@ -1,30 +1,30 @@
+ .method private static sLogZero(Ljava/lang/Object;I)Z
+-.registers 4
+-if-eqz p0, :cond_25
++.locals 2
++if-eqz p0, :zero_unknown
+ invoke-static {p0}, Ljava/lang/reflect/Array;->getLength(Ljava/lang/Object;)I
+ move-result v0
+-if-ge p1, v0, :cond_25
++if-ge p1, v0, :zero_unknown
+ instance-of v0, p0, [F
+-if-eqz v0, :cond_14
++if-eqz v0, :zero_integer
+ check-cast p0, [F
+ aget v0, p0, p1
+ const/4 v1, 0x0
+ cmpl-float v0, v0, v1
+-goto :goto_21
+-:cond_14
++goto :zero_compare
++:zero_integer
+ instance-of v0, p0, [B
+-if-eqz v0, :cond_1d
++if-eqz v0, :zero_int_array
+ check-cast p0, [B
+ aget-byte v0, p0, p1
+-goto :goto_21
+-:cond_1d
++goto :zero_compare
++:zero_int_array
+ check-cast p0, [I
+ aget v0, p0, p1
+-:goto_21
+-if-nez v0, :cond_25
++:zero_compare
++if-nez v0, :zero_unknown
+ const/4 v0, 0x1
+ return v0
+-:cond_25
++:zero_unknown
+ const/4 v0, 0x0
+ return v0
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sPrintLogRows(ZZLjava/lang/String;[Ljava/lang/Object;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sPrintLogRows(ZZLjava/lang/String;[Ljava/lang/Object;)V current
+@@ -1,6 +1,6 @@
+ .method private sPrintLogRows(ZZLjava/lang/String;[Ljava/lang/Object;)V
+-.registers 15
+-:try_start_0
++.locals 10
++:rows_start
+ new-instance v0, Ljava/lang/StringBuilder;
+ invoke-direct {v0, p3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ const-string v1, " atomicFrame=false timestampObserved="
+@@ -12,27 +12,27 @@
+ array-length v3, p4
+ const/4 v4, 0x0
+ const/4 v5, 0x0
+-:goto_17
+-if-ge v4, v3, :cond_38
+-if-eqz v4, :cond_20
++:counts_loop
++if-ge v4, v3, :counts_done
++if-eqz v4, :count_value
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-:cond_20
++:count_value
+ aget-object v6, p4, v4
+-if-nez v6, :cond_2a
++if-nez v6, :count_present
+ const-string v1, "unknown(null)"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-goto :goto_35
+-:cond_2a
++goto :count_next
++:count_present
+ invoke-static {v6}, Ljava/lang/reflect/Array;->getLength(Ljava/lang/Object;)I
+ move-result v6
+ invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ invoke-static {v5, v6}, Ljava/lang/Math;->max(II)I
+ move-result v5
+-:goto_35
++:count_next
+ add-int/lit8 v4, v4, 0x1
+-goto :goto_17
+-:cond_38
++goto :counts_loop
++:counts_done
+ const-string v1, "] rowExtent=max(fieldCounts)="
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+@@ -44,47 +44,47 @@
+ const/4 v4, 0x0
+ const/4 v7, 0x0
+ const/4 v8, 0x0
+-:goto_4e
+-if-ge v4, v6, :cond_90
++:rows_loop
++if-ge v4, v6, :rows_done
+ invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+ move-result v1
+ const/16 v2, 0x3b00
+-if-gt v1, v2, :cond_90
+-if-eqz p2, :cond_66
++if-gt v1, v2, :rows_done
++if-eqz p2, :row_record
+ const/4 v1, 0x0
+ aget-object v1, p4, v1
+ invoke-static {v1, v4}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogZero(Ljava/lang/Object;I)Z
+ move-result v1
+-if-eqz v1, :cond_66
++if-eqz v1, :row_record
+ add-int/lit8 v7, v7, 0x1
+-goto :goto_8d
+-:cond_66
+-if-eqz v8, :cond_6d
++goto :row_next
++:row_record
++if-eqz v8, :row_index
+ const-string v1, "|"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-:cond_6d
++:row_index
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+ const-string v1, ":"
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const/4 v9, 0x0
+-:goto_76
+-if-ge v9, v3, :cond_8b
+-if-eqz v9, :cond_7f
++:cells_loop
++if-ge v9, v3, :row_recorded
++if-eqz v9, :cell_value
+ const-string v1, ","
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-:cond_7f
++:cell_value
+ aget-object v1, p4, v9
+ invoke-direct {p0, v1, v4, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String;
+ move-result-object v1
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ add-int/lit8 v9, v9, 0x1
+-goto :goto_76
+-:cond_8b
++goto :cells_loop
++:row_recorded
+ add-int/lit8 v8, v8, 0x1
+-:goto_8d
++:row_next
+ add-int/lit8 v4, v4, 0x1
+-goto :goto_4e
+-:cond_90
++goto :rows_loop
++:rows_done
+ const-string v1, "] scanned="
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+@@ -101,31 +101,31 @@
+ const-string v1, " truncated="
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const/4 v1, 0x0
+-if-eqz v2, :cond_bb
++if-eqz v2, :rows_mark
+ const/4 v1, 0x1
+-:cond_bb
++:rows_mark
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ const-string v1, " scanCapped="
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const/4 v1, 0x0
+-if-le v5, v6, :cond_c7
++if-le v5, v6, :scan_mark
+ const/4 v1, 0x1
+-:cond_c7
++:scan_mark
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ const-string v1, " textCapped="
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ const/4 v1, 0x0
+-if-ge v4, v6, :cond_d3
++if-ge v4, v6, :text_mark
+ const/4 v1, 0x1
+-:cond_d3
++:text_mark
+ invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+ invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ move-result-object v0
+-:try_end_da
+-.catch Ljava/lang/Exception; {:try_start_0 .. :try_end_da} :catch_de
++:rows_end
++.catch Ljava/lang/Exception; {:rows_start .. :rows_end} :rows_failed
+ invoke-static {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sEmitLogRows(Ljava/lang/String;)V
+ return-void
+-:catch_de
++:rows_failed
+ move-exception v0
+ const-string v0, " serializationError=true atomicFrame=false"
+ invoke-virtual {p3, v0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sResolveLogPath()Ljava/lang/String; V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sResolveLogPath()Ljava/lang/String; current
+@@ -1,5 +1,5 @@
+ .method private static sResolveLogPath()Ljava/lang/String;
+-.registers 9
++.locals 9
+ new-instance v0, Ljava/util/Date;
+ invoke-direct {v0}, Ljava/util/Date;-><init>()V
+ new-instance v1, Ljava/text/SimpleDateFormat;
+@@ -22,7 +22,7 @@
+ move-result-wide v2
+ const-wide v4, 0x4c4b40
+ cmp-long v6, v2, v4
+-if-lez v6, :cond_5e
++if-lez v6, :cond_0
+ new-instance v1, Ljava/util/Date;
+ invoke-direct {v1}, Ljava/util/Date;-><init>()V
+ new-instance v2, Ljava/text/SimpleDateFormat;
+@@ -39,7 +39,7 @@
+ invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+ move-result-object v0
+-:cond_5e
++:cond_0
+ new-instance v1, Ljava/io/File;
+ invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+ invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V current
+@@ -1,10 +1,10 @@
+ .method private ssLogDecisionPts(Ljava/lang/String;)V
+-.registers 5
+-:try_start_0
++.locals 3
++:decision_log_try_start
+ const-string v0, "geom_decision_pts"
+ invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
+ move-result v0
+-if-eqz v0, :cond_4a
++if-eqz v0, :decision_log_return
+ new-instance v0, Ljava/lang/StringBuilder;
+ invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ const-string v1, "source=makeDecisionPts result="
+@@ -32,12 +32,11 @@
+ move-result-object v1
+ const-string v2, "geom_decision_pts"
+ invoke-static {v2, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+-:try_end_48
+-.catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_48} :catch_49
+-goto :goto_4a
+-:catch_49
++:decision_log_try_end
++.catch Ljava/lang/Throwable; {:decision_log_try_start .. :decision_log_try_end} :decision_log_catch
++goto :decision_log_return
++:decision_log_catch
+ move-exception v0
+-:cond_4a
+-:goto_4a
++:decision_log_return
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogGeom()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogGeom()V current
+@@ -3,8 +3,8 @@
+ const-string v0, "geom_sample"
+ invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
+ move-result v0
+-if-eqz v0, :cond_7c
+-:try_start_8
++if-eqz v0, :cond_0
++:try_start_1
+ new-instance v0, Ljava/lang/StringBuilder;
+ invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+ const-string v1, "bandC0="
+@@ -51,12 +51,12 @@
+ move-result-object v0
+ const-string v1, "geom"
+ invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+-:try_end_7a
+-.catch Ljava/lang/Throwable; {:try_start_8 .. :try_end_7a} :catch_7b
+-goto :goto_7c
+-:catch_7b
++:try_end_0
++.catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_0} :catch_0
++goto :goto_0
++:catch_0
+ move-exception v0
+-:cond_7c
+-:goto_7c
++:goto_0
++:cond_0
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V current
+@@ -1,137 +1,137 @@
+ .method private static v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V
+-.registers 16
++.locals 15
+ const/4 v0, 0x0
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridLo:I
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridHi:I
+ iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_x:[F
+-if-eqz v1, :cond_ec
++if-eqz v1, :cond_a
+ iget-object v2, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_y:[F
+-if-eqz v2, :cond_ec
++if-eqz v2, :cond_a
+ iget-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_type:[B
+-if-eqz v3, :cond_ec
++if-eqz v3, :cond_a
+ iget-object v4, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_z:[F
+-if-eqz v4, :cond_ec
++if-eqz v4, :cond_a
+ array-length v5, v1
+ array-length v6, v2
+-if-ne v5, v6, :cond_ec
++if-ne v5, v6, :cond_a
+ array-length v6, v3
+-if-le v5, v6, :cond_ec
++if-le v5, v6, :cond_a
+ array-length v6, v4
+-if-le v5, v6, :cond_ec
++if-le v5, v6, :cond_a
+ const/4 v6, 0x0
+-:goto_20
+-if-ge v6, v5, :cond_a8
++:goto_0
++if-ge v6, v5, :cond_5
+ aget v7, v1, v6
+ const v0, 0x40000000    # 2.0f
+ cmpl-float v0, v7, v0
+-if-lez v0, :cond_a4
++if-lez v0, :cond_4
+ const v0, 0x42f00000    # 120.0f
+ cmpg-float v0, v7, v0
+-if-gez v0, :cond_a4
++if-gez v0, :cond_4
+ aget-byte v8, v3, v6
+ aget v9, v2, v6
+ const v10, 0x40a00000    # 5.0f
+ cmpl-float v0, v9, v10
+-if-lez v0, :cond_42
++if-lez v0, :cond_0
+ cmpg-float v0, v9, v10
+-if-gez v0, :cond_a4
+-goto :goto_47
+-:cond_42
++if-gez v0, :cond_4
++goto :goto_1
++:cond_0
+ neg-float v9, v9
+ cmpl-float v0, v9, v10
+-if-lez v0, :cond_a4
+-:goto_47
++if-lez v0, :cond_4
++:goto_1
+ aget v9, v4, v6
+ const v0, 0x3f000000    # 0.5f
+ cmpl-float v0, v9, v0
+-if-lez v0, :cond_a4
++if-lez v0, :cond_4
+ const/16 v0, 0xf
+-if-ne v8, v0, :cond_58
++if-ne v8, v0, :cond_1
+ const v9, 0x41000000    # 8.0f
+-goto :goto_5b
+-:cond_58
++goto :goto_2
++:cond_1
+ const v9, 0x40000000    # 2.0f
+-:goto_5b
++:goto_2
+ const v14, 0x3e800000    # 0.25f
+ const/4 v4, 0x0
+ int-to-float v10, v4
+-:goto_60
++:goto_3
+ cmpl-float v0, v10, v9
+-if-gez v0, :cond_a4
++if-gez v0, :cond_4
+ const v0, 0x3f000000    # 0.5f
+ mul-float/2addr v9, v0
+ sub-float v11, v7, v9
+ add-float/2addr v11, v10
+ const v0, 0x4099999a    # 4.8f
+ cmpl-float v0, v11, v0
+-if-lez v0, :cond_a2
++if-lez v0, :cond_3
+ const v0, 0x42f00000    # 120.0f
+ cmpg-float v0, v11, v0
+-if-gez v0, :cond_a2
++if-gez v0, :cond_3
+ const v8, 0x40000000    # 2.0f
+ const v0, 0x4099999a    # 4.8f
+ sub-float v12, v11, v0
+ div-float/2addr v12, v8
+ float-to-int v12, v12
+ const/16 v13, 0x0
+-if-ltz v12, :cond_a2
++if-ltz v12, :cond_3
+ const/16 v13, 0x20
+ const/16 v14, 0x1f
+-if-ge v12, v13, :cond_97
++if-ge v12, v13, :cond_2
+ and-int/lit8 v13, v12, 0x1f
+ sget v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridLo:I
+ shl-int v13, v13, v13
+ or-int/2addr v0, v13
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridLo:I
+-goto :goto_a2
+-:cond_97
++goto :goto_4
++:cond_2
+ add-int/lit8 v12, v12, -0x20
+ and-int/lit8 v13, v12, 0x1f
+ sget v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridHi:I
+ shl-int v13, v13, v13
+ or-int/2addr v0, v13
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridHi:I
+-:cond_a2
+-:goto_a2
++:cond_3
++:goto_4
+ add-float/2addr v10, v14
+-goto :goto_60
+-:cond_a4
++goto :goto_3
++:cond_4
+ add-int/lit8 v6, v6, 0x1
+-goto/16 :goto_20
+-:cond_a8
++goto/16 :goto_0
++:cond_5
+ sget v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridLo:I
+ sget v1, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridHi:I
+ or-int/2addr v0, v1
+-if-nez v0, :cond_b0
+-goto :goto_d6
+-:cond_b0
++if-nez v0, :cond_6
++goto :goto_7
++:cond_6
+ iget-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+ iget-object v2, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_y:[F
+ const/4 v3, 0x0
+-:goto_b5
++:goto_5
+ const/16 v4, 0x40
+-if-ge v3, v4, :cond_d6
++if-ge v3, v4, :cond_9
+ const/16 v4, 0x20
+-if-ge v3, v4, :cond_c4
++if-ge v3, v4, :cond_7
+ sget v4, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridLo:I
+ and-int/lit8 v5, v3, 0x1f
+ shl-int v5, v5, v5
+-goto :goto_cc
+-:cond_c4
++goto :goto_6
++:cond_7
+ add-int/lit8 v5, v3, -0x20
+ and-int/lit8 v5, v5, 0x1f
+ sget v4, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sGridHi:I
+ shl-int v5, v5, v5
+-:goto_cc
++:goto_6
+ and-int/2addr v4, v5
+-if-eqz v4, :cond_d3
++if-eqz v4, :cond_8
+ aget v6, v1, v3
+ aput v6, v1, v3
+-:cond_d3
++:cond_8
+ add-int/lit8 v3, v3, 0x1
+-goto :goto_b5
+-:cond_d6
+-:goto_d6
++goto :goto_5
++:cond_9
++:goto_7
+ iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+ const/16 v1, 0x3f
+ aget v2, v0, v1
+@@ -139,9 +139,9 @@
+ sub-float v4, v2, v3
+ const v5, 0x43020000    # 130.0f
+ cmpl-float v6, v4, v5
+-if-lez v6, :cond_ec
++if-lez v6, :cond_a
+ add-float v2, v3, v5
+ aput v2, v0, v1
+-:cond_ec
++:cond_a
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->describeContents()I V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->describeContents()I current
+@@ -1,5 +1,5 @@
+ .method public describeContents()I
+-.registers 2
++.locals 1
+ const/4 v0, 0x0
+ return v0
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->printDynamicObjs(ZZ)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->printDynamicObjs(ZZ)V current
+@@ -1,5 +1,5 @@
+ .method public printDynamicObjs(ZZ)V
+-.registers 6
++.locals 3
+ const/16 v0, 0xc
+ new-array v1, v0, [Ljava/lang/Object;
+ const/4 v0, 0x0
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLanes(ZZ)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLanes(ZZ)V current
+@@ -1,5 +1,5 @@
+ .method public printLanes(ZZ)V
+-.registers 6
++.locals 3
+ const/16 v0, 0xe
+ new-array v1, v0, [Ljava/lang/Object;
+ const/4 v0, 0x0
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V current
+@@ -1,11 +1,11 @@
+ .method public printLog(ZZ)V
+-.registers 4
++.locals 1
+ const-string v0, "env_print_sample"
+ invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
+ move-result v0
+-if-nez v0, :cond_9
++if-nez v0, :env_print_allowed
+ return-void
+-:cond_9
++:env_print_allowed
+ new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData$2;
+ invoke-direct {v0, p0, p1, p2}, Lcom/hozonauto/sr/unity/data/EnvironmentData$2;-><init>(Lcom/hozonauto/sr/unity/data/EnvironmentData;ZZ)V
+ invoke-static {v0}, Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->printSRLineObjs(ZZ)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->printSRLineObjs(ZZ)V current
+@@ -1,5 +1,5 @@
+ .method public printSRLineObjs(ZZ)V
+-.registers 6
++.locals 3
+ const/4 v0, 0x3
+ new-array v1, v0, [Ljava/lang/Object;
+ const/4 v0, 0x0
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->printStaticObjs(ZZ)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->printStaticObjs(ZZ)V current
+@@ -1,5 +1,5 @@
+ .method public printStaticObjs(ZZ)V
+-.registers 6
++.locals 3
+ const/4 v0, 0x5
+ new-array v1, v0, [Ljava/lang/Object;
+ const/4 v0, 0x0
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->readFromParcel(Landroid/os/Parcel;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->readFromParcel(Landroid/os/Parcel;)V current
+@@ -1,5 +1,5 @@
+ .method public readFromParcel(Landroid/os/Parcel;)V
+-.registers 4
++.locals 2
+ invoke-virtual {p1}, Landroid/os/Parcel;->readLong()J
+ move-result-wide v0
+ iput-wide v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->timestamp:J
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V current
+@@ -1,18 +1,18 @@
+ .method public sSrFrameTick()V
+-.registers 5
++.locals 4
+ const/4 v1, 0x0
+ const/16 v2, 0x0
+ const/4 v3, 0x0
+ sget-boolean v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sSrFileLogOn:Z
+-if-eqz v0, :cond_19
++if-eqz v0, :cond_0
+ sget v1, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameCnt:I
+ add-int/lit8 v1, v1, 0x1
+ sput v1, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameCnt:I
+ const-string v2, "sr_full_sample"
+ invoke-static {v2}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
+ move-result v3
+-if-eqz v3, :cond_19
++if-eqz v3, :cond_0
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->logSRFull()V
+-:cond_19
++:cond_0
+ return-void
+ .end method
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V current
+@@ -1,14 +1,14 @@
+ .method public setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+-.registers 10
++.locals 8
+ iget-object v0, p1, Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;->timestamp:Ljava/lang/Long;
+ invoke-virtual {v0}, Ljava/lang/Long;->longValue()J
+ move-result-wide v0
+ iput-wide v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->timestamp:J
+ iget-object v0, p1, Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;->laneData:Lap_datatype_package/datatypes/ics/IDT_LaneDataProperties_Array;
+ const/4 v1, 0x0
+-if-eqz v0, :cond_e3
++if-eqz v0, :cond_1
+ iget-object v0, v0, Lap_datatype_package/datatypes/ics/IDT_LaneDataProperties_Array;->data:[Lap_datatype_package/datatypes/ics/IDT_LaneData_Struct;
+-if-eqz v0, :cond_e3
++if-eqz v0, :cond_1
+ array-length v2, v0
+ new-array v3, v2, [B
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+@@ -39,8 +39,8 @@
+ new-array v3, v2, [F
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEndY:[F
+ move v3, v1
+-:goto_4b
+-if-ge v3, v2, :cond_e3
++:goto_0
++if-ge v3, v2, :cond_1
+ aget-object v4, v0, v3
+ iget-object v5, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+ iget-object v6, v4, Lap_datatype_package/datatypes/ics/IDT_LaneData_Struct;->lane_state:Ljava/lang/Byte;
+@@ -67,9 +67,9 @@
+ invoke-virtual {v6}, Ljava/lang/Float;->floatValue()F
+ move-result v6
+ aput v6, v5, v3
+-if-nez v3, :cond_85
++if-nez v3, :cond_0
+ sput v6, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLaneC0:F
+-:cond_85
++:cond_0
+ iget-object v5, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
+ iget-object v6, v4, Lap_datatype_package/datatypes/ics/IDT_LaneData_Struct;->lane_equation_C1:Ljava/lang/Float;
+ invoke-virtual {v6}, Ljava/lang/Float;->floatValue()F
+@@ -116,12 +116,12 @@
+ move-result v4
+ aput v4, v5, v3
+ add-int/lit8 v3, v3, 0x1
+-goto/16 :goto_4b
+-:cond_e3
++goto/16 :goto_0
++:cond_1
+ iget-object v0, p1, Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;->dynamicSRData:Lap_datatype_package/datatypes/ics/IDT_DynamicSRObject_Array;
+-if-eqz v0, :cond_1a1
++if-eqz v0, :cond_2
+ iget-object v0, v0, Lap_datatype_package/datatypes/ics/IDT_DynamicSRObject_Array;->data:[Lap_datatype_package/datatypes/ics/IDT_DynamicSRObject_Struct;
+-if-eqz v0, :cond_1a1
++if-eqz v0, :cond_2
+ array-length v2, v0
+ new-array v3, v2, [I
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->id:[I
+@@ -148,8 +148,8 @@
+ new-array v3, v2, [I
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->isHighlight:[I
+ move v3, v1
+-:goto_11d
+-if-ge v3, v2, :cond_1a1
++:goto_1
++if-ge v3, v2, :cond_2
+ aget-object v4, v0, v3
+ iget-object v5, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->id:[I
+ iget-object v6, v4, Lap_datatype_package/datatypes/ics/IDT_DynamicSRObject_Struct;->id:Ljava/lang/Integer;
+@@ -214,12 +214,12 @@
+ move-result v4
+ aput v4, v5, v3
+ add-int/lit8 v3, v3, 0x1
+-goto/16 :goto_11d
+-:cond_1a1
++goto/16 :goto_1
++:cond_2
+ iget-object v0, p1, Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;->staticSRData:Lap_datatype_package/datatypes/ics/IDT_StaticSRObject_Array;
+-if-eqz v0, :cond_1fe
++if-eqz v0, :cond_3
+ iget-object v0, v0, Lap_datatype_package/datatypes/ics/IDT_StaticSRObject_Array;->data:[Lap_datatype_package/datatypes/ics/IDT_StaticSRObject_Struct;
+-if-eqz v0, :cond_1fe
++if-eqz v0, :cond_3
+ array-length v2, v0
+ new-array v3, v2, [I
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_id:[I
+@@ -232,8 +232,8 @@
+ new-array v3, v2, [F
+ iput-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_z:[F
+ move v3, v1
+-:goto_1bf
+-if-ge v3, v2, :cond_1fe
++:goto_2
++if-ge v3, v2, :cond_3
+ aget-object v4, v0, v3
+ iget-object v5, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->s_id:[I
+ iget-object v6, v4, Lap_datatype_package/datatypes/ics/IDT_StaticSRObject_Struct;->id:Ljava/lang/Integer;
+@@ -264,12 +264,12 @@
+ move-result v4
+ aput v4, v5, v3
+ add-int/lit8 v3, v3, 0x1
+-goto :goto_1bf
+-:cond_1fe
++goto :goto_2
++:cond_3
+ iget-object p1, p1, Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;->decisionInfo:Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_Array;
+-if-eqz p1, :cond_26c
++if-eqz p1, :cond_5
+ iget-object p1, p1, Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_Array;->data:[Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_struct;
+-if-eqz p1, :cond_26c
++if-eqz p1, :cond_5
+ array-length v0, p1
+ new-array v2, v0, [F
+ iput-object v2, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+@@ -284,10 +284,10 @@
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiN:I
+ const/4 v3, 0x0
+ sput-boolean v3, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sUseDecisionInfo:Z
+-:goto_220
+-if-ge v1, v0, :cond_272
++:goto_3
++if-ge v1, v0, :cond_6
+ aget-object v2, p1, v1
+-if-lez v1, :cond_243
++if-lez v1, :cond_4
+ iget-object v3, v2, Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_struct;->posCoordLoca_X:Ljava/lang/Float;
+ invoke-virtual {v3}, Ljava/lang/Float;->floatValue()F
+ move-result v3
+@@ -295,16 +295,16 @@
+ const-wide/16 v5, 0x0
+ invoke-static {v3, v4, v5, v6}, Ljava/lang/Double;->compare(DD)I
+ move-result v3
+-if-nez v3, :cond_243
++if-nez v3, :cond_4
+ iget-object v3, v2, Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_struct;->posCoordLoca_Y:Ljava/lang/Float;
+ invoke-virtual {v3}, Ljava/lang/Float;->floatValue()F
+ move-result v3
+ float-to-double v3, v3
+ invoke-static {v3, v4, v5, v6}, Ljava/lang/Double;->compare(DD)I
+ move-result v3
+-if-nez v3, :cond_243
+-goto :goto_269
+-:cond_243
++if-nez v3, :cond_4
++goto :goto_4
++:cond_4
+ iget-object v3, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+ iget-object v4, v2, Lap_datatype_package/datatypes/ics/IDT_PosCoordLocal_struct;->posCoordLoca_X:Ljava/lang/Float;
+ invoke-virtual {v4}, Ljava/lang/Float;->floatValue()F
+@@ -324,16 +324,16 @@
+ invoke-virtual {v2}, Ljava/lang/Float;->floatValue()F
+ move-result v2
+ aput v2, v3, v1
+-:goto_269
++:goto_4
+ add-int/lit8 v1, v1, 0x1
+-goto :goto_220
+-:cond_26c
++goto :goto_3
++:cond_5
+ const/4 v0, 0x0
+ sput-boolean v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sUseDecisionInfo:Z
+ sput v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->sDiN:I
+-goto :goto_272
+-:cond_272
+-:goto_272
++goto :goto_5
++:cond_6
++:goto_5
+ invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeDecisionPts()V
+ invoke-static {}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogGeom()V
+ return-void
+
+--- Lcom/hozonauto/sr/unity/data/EnvironmentData;->writeToParcel(Landroid/os/Parcel;I)V V215
++++ Lcom/hozonauto/sr/unity/data/EnvironmentData;->writeToParcel(Landroid/os/Parcel;I)V current
+@@ -1,5 +1,5 @@
+ .method public writeToParcel(Landroid/os/Parcel;I)V
+-.registers 5
++.locals 2
+ iget-wide v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->timestamp:J
+ invoke-virtual {p1, v0, v1}, Landroid/os/Parcel;->writeLong(J)V
+ iget-object p2, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->id:[I
+
+--- Lcom/hozonauto/sr/util/SrUnityHelper;->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V V215
++++ Lcom/hozonauto/sr/util/SrUnityHelper;->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V current
+@@ -1,31 +1,31 @@
+ .method public sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+-.registers 7
++.locals 5
+ const-string v0, "sr_worker_enter"
+ const-string v1, "source=sendSRData phase=entry"
+ invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->isInit()Z
+ move-result v0
+-if-nez v0, :cond_15
++if-nez v0, :cond_0
+ const-string v0, "sr_skip_uninitialized"
+ const-string v1, "source=sendSRData initialized=false result=skipped unity_ack=none"
+ invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ return-void
+-:cond_15
+-if-nez p1, :cond_1f
++:cond_0
++if-nez p1, :cond_1
+ const-string v0, "sr_skip_null"
+ const-string v1, "source=sendSRData initialized=true frame=null result=skipped unity_ack=none"
+ invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+ return-void
+-:cond_1f
++:cond_1
+ iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+-if-nez v0, :cond_31
++if-nez v0, :cond_2
+ new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ invoke-direct {v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>()V
+ iput-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ sget-object v0, Lcom/hozonauto/sr/util/SrUnityHelper;->TAG:Ljava/lang/String;
+ const-string v1, "new EnvironmentData one time"
+ invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+-:cond_31
++:cond_2
+ iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ invoke-virtual {v0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
+ invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->captureOutput(Ljava/lang/Object;)V
+@@ -35,7 +35,7 @@
+ move-result-object p1
+ invoke-virtual {p1}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->isEnvLogEnable()Z
+ move-result p1
+-if-eqz p1, :cond_5d
++if-eqz p1, :cond_3
+ iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
+ invoke-static {}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->getInstance()Lcom/hozonauto/sr/util/SrEnvDebugUtil;
+ move-result-object v0
+@@ -46,16 +46,16 @@
+ invoke-virtual {v1}, Lcom/hozonauto/sr/util/SrEnvDebugUtil;->isEnvLogFilter()Z
+ move-result v1
+ invoke-virtual {p1, v0, v1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V
+-:cond_5d
++:cond_3
+ iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+-if-nez p1, :cond_6f
++if-nez p1, :cond_4
+ new-instance p1, Lcom/hozonauto/bridge/bean/CarMapData;
+ invoke-direct {p1}, Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V
+ iput-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ sget-object p1, Lcom/hozonauto/sr/util/SrUnityHelper;->TAG:Ljava/lang/String;
+ const-string v0, "new CarMapData one time"
+ invoke-static {p1, v0}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
+-:cond_6f
++:cond_4
+ iget-object p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mSrData:Lcom/hozonauto/bridge/bean/CarMapData;
+ const-string v0, "ENVIRONMENT_DATA"
+ iput-object v0, p1, Lcom/hozonauto/bridge/bean/CarMapData;->action:Ljava/lang/String;
+@@ -75,33 +75,33 @@
+ sget v2, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpState:I
+ sget-boolean v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
+ const/4 v4, 0x2
+-if-ne v2, v4, :cond_9a
+-goto :goto_ae
+-:cond_9a
+-if-ne v0, v4, :cond_9f
+-if-eqz v1, :cond_9f
+-goto :goto_ae
+-:cond_9f
++if-ne v2, v4, :cond_5
++goto :goto_0
++:cond_5
++if-ne v0, v4, :cond_6
++if-eqz v1, :cond_6
++goto :goto_0
++:cond_6
+ const/4 v4, 0x3
+-if-ne v2, v4, :cond_a5
+-if-eqz v3, :cond_a5
+-goto :goto_ae
+-:cond_a5
++if-ne v2, v4, :cond_7
++if-eqz v3, :cond_7
++goto :goto_0
++:cond_7
+ const/4 v4, 0x3
+-if-ne v0, v4, :cond_ad
+-if-eqz v1, :cond_ad
+-if-eqz v3, :cond_ad
+-goto :goto_ae
+-:cond_ad
+-goto :goto_b4
+-:goto_ae
++if-ne v0, v4, :cond_8
++if-eqz v1, :cond_8
++if-eqz v3, :cond_8
++goto :goto_0
++:cond_8
++goto :goto_1
++:goto_0
+ const-string v4, "2"
+ invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
+-goto :goto_b9
+-:goto_b4
++goto :goto_2
++:goto_1
+ const-string v4, "0"
+ invoke-static {v4}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendNnpStateOverride(Ljava/lang/String;)V
+-:goto_b9
++:goto_2
+ invoke-static {v4}, Lcom/hozonauto/multiwindow/collection/NavCollector;->overrideReturned(Ljava/lang/String;)V
+ return-void
+ .end method
+
+--- Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V V215
++++ Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V current
+@@ -1,5 +1,5 @@
+ .method public sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+-.registers 6
++.locals 3
+ new-instance v0, Lcom/google/gson/GsonBuilder;
+ invoke-direct {v0}, Lcom/google/gson/GsonBuilder;-><init>()V
+ invoke-virtual {v0}, Lcom/google/gson/GsonBuilder;->serializeSpecialFloatingPointValues()Lcom/google/gson/GsonBuilder;
+@@ -10,9 +10,9 @@
+ const-string v1, "SR"
+ invoke-static {p1, v1}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+ move-result v1
+-if-eqz v1, :cond_19
+-goto :goto_37
+-:cond_19
++if-eqz v1, :cond_0
++goto :goto_0
++:cond_0
+ new-instance v1, Ljava/lang/StringBuilder;
+ invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+ const-string v2, "sendData2Unity  :source ===="
+@@ -25,9 +25,14 @@
+ move-result-object v0
+ const-string v1, "MultiWindowDataManager"
+ invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-:goto_37
++:goto_0
+ new-instance v0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;
+ invoke-direct {v0, p0, p1, p2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V
++invoke-direct {p0, p1, p2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J
++move-result-wide v1
++iput-wide v1, v0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrDiagnosticRequest:J
+ invoke-static {v0}, Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V
++const/16 v0, 0xa
++invoke-static {v0, v1, v2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+ return-void
+ .end method
+
+--- Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V V215
++++ Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V current
+@@ -1,5 +1,5 @@
+ .method constructor <init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V
+-.registers 4
++.locals 0
+ iput-object p2, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->val$source:Ljava/lang/String;
+ iput-object p3, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->val$data:Ljava/lang/Object;
+ invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+--- Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->run()V V215
++++ Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->run()V current
+@@ -1,10 +1,15 @@
+ .method public run()V
+-.registers 4
++.locals 5
+ iget-object v0, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->val$source:Ljava/lang/String;
+ iget-object v1, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->val$data:Ljava/lang/Object;
+ const/16 v2, 0x1f
+ invoke-static {v2, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
++iget-wide v3, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrDiagnosticRequest:J
++const/16 v2, 0xb
++invoke-static {v2, v3, v4}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+ invoke-static {v0, v1}, Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V
++const/16 v2, 0xc
++invoke-static {v2, v3, v4}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+ const/16 v2, 0x20
+ invoke-static {v2, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
+ return-void
+
+--- Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V V215
++++ Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V current
+@@ -1,8 +1,8 @@
+ .method public static postBackgroundTask(Ljava/lang/Runnable;)V
+-.registers 4
+-if-nez p0, :cond_3
++.locals 3
++if-nez p0, :cond_0
+ return-void
+-:cond_3
++:cond_0
+ new-instance v0, Lcom/hozonauto/commonbase/task/TaskProxy$Task;
+ const/4 v1, 0x1
+ invoke-direct {v0, v1, p0}, Lcom/hozonauto/commonbase/task/TaskProxy$Task;-><init>(ILjava/lang/Runnable;)V
+
+--- Lcom/hozonauto/unitymessage/AndroidToUnity;->InitInterface(Lcom/hozonauto/unitymessage/SendStringToUnity;Lcom/hozonauto/unitymessage/SendObjectToUnity;)V V215
++++ Lcom/hozonauto/unitymessage/AndroidToUnity;->InitInterface(Lcom/hozonauto/unitymessage/SendStringToUnity;Lcom/hozonauto/unitymessage/SendObjectToUnity;)V current
+@@ -1,5 +1,5 @@
+ .method public static InitInterface(Lcom/hozonauto/unitymessage/SendStringToUnity;Lcom/hozonauto/unitymessage/SendObjectToUnity;)V
+-.registers 2
++.locals 0
+ sput-object p0, Lcom/hozonauto/unitymessage/AndroidToUnity;->sendStringToUnity:Lcom/hozonauto/unitymessage/SendStringToUnity;
+ sput-object p1, Lcom/hozonauto/unitymessage/AndroidToUnity;->sendObjectToUnity:Lcom/hozonauto/unitymessage/SendObjectToUnity;
+ return-void
+
+--- Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V V215
++++ Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V current
+@@ -1,20 +1,20 @@
+ .method public static SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V
+-.registers 3
+-if-eqz p0, :cond_14
+-if-eqz p1, :cond_14
++.locals 1
++if-eqz p0, :cond_1
++if-eqz p1, :cond_1
+ sget-object v0, Lcom/hozonauto/unitymessage/AndroidToUnity;->sendObjectToUnity:Lcom/hozonauto/unitymessage/SendObjectToUnity;
+-if-eqz v0, :cond_c
++if-eqz v0, :cond_0
+ invoke-interface {v0, p0, p1}, Lcom/hozonauto/unitymessage/SendObjectToUnity;->SendMsgToUnity(Ljava/lang/String;Ljava/lang/Object;)V
+-goto :goto_1b
+-:cond_c
++goto :goto_0
++:cond_0
+ sget-object p0, Lcom/hozonauto/unitymessage/AndroidToUnity;->TAG:Ljava/lang/String;
+ const-string p1, "sendObjectToUnity is null!"
+ invoke-static {p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+-goto :goto_1b
+-:cond_14
++goto :goto_0
++:cond_1
+ sget-object p0, Lcom/hozonauto/unitymessage/AndroidToUnity;->TAG:Ljava/lang/String;
+ const-string p1, "intent or message is null!"
+ invoke-static {p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+-:goto_1b
++:goto_0
+ return-void
+ .end method
+
+--- Lcom/hozonauto/bridge/bean/CarMapData;-><clinit>()V V215
++++ Lcom/hozonauto/bridge/bean/CarMapData;-><clinit>()V current
+@@ -1,5 +1,5 @@
+ .method static constructor <clinit>()V
+-.registers 1
++.locals 1
+ new-instance v0, Lcom/hozonauto/bridge/bean/CarMapData$1;
+ invoke-direct {v0}, Lcom/hozonauto/bridge/bean/CarMapData$1;-><init>()V
+ sput-object v0, Lcom/hozonauto/bridge/bean/CarMapData;->CREATOR:Landroid/os/Parcelable$Creator;
+
+--- Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V V215
++++ Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V current
+@@ -1,5 +1,5 @@
+ .method public constructor <init>()V
+-.registers 1
++.locals 0
+ invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ return-void
+ .end method
+
+--- Lcom/hozonauto/bridge/bean/CarMapData;-><init>(Landroid/os/Parcel;)V V215
++++ Lcom/hozonauto/bridge/bean/CarMapData;-><init>(Landroid/os/Parcel;)V current
+@@ -1,5 +1,5 @@
+ .method protected constructor <init>(Landroid/os/Parcel;)V
+-.registers 3
++.locals 1
+ .annotation build Landroidx/annotation/RequiresApi;
+ api = 0x1d
+ .end annotation
+
+--- Lcom/hozonauto/bridge/bean/CarMapData;->describeContents()I V215
++++ Lcom/hozonauto/bridge/bean/CarMapData;->describeContents()I current
+@@ -1,5 +1,5 @@
+ .method public describeContents()I
+-.registers 2
++.locals 1
+ const/4 v0, 0x0
+ return v0
+ .end method
+
+--- Lcom/hozonauto/bridge/bean/CarMapData;->writeToParcel(Landroid/os/Parcel;I)V V215
++++ Lcom/hozonauto/bridge/bean/CarMapData;->writeToParcel(Landroid/os/Parcel;I)V current
+@@ -1,5 +1,5 @@
+ .method public writeToParcel(Landroid/os/Parcel;I)V
+-.registers 4
++.locals 1
+ .annotation build Landroidx/annotation/RequiresApi;
+ api = 0x1d
+ .end annotation
+

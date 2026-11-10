@@ -1,0 +1,398 @@
+{
+  "scope": "Selected Java bridge/writer method text only; no native re-analysis or runtime execution.",
+  "baselineIndex": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/PREIMAGES.json",
+  "baselineIndexSha256": "f9816bd38a4b5df20502e6b3c29b936cc57b65546641075a4d0e587207695610",
+  "methodCount": 43,
+  "equalCount": 0,
+  "changedCount": 43,
+  "normalization": "Strip blank lines, outer whitespace, full-line comments and debug directives only; no instruction, numeric, register or label rewrite.",
+  "methods": [
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><clinit>()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/2d9abbb77e565546b06e.smali",
+      "baselineSha256": "2dc6c1ff8e9310eb6a4fafec8363174e6b31b744cdaf2f4d9d276aadb18e8dd7",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 138,
+      "currentMethodSha256": "122544181a66962c165c3ee79cad95aee9a543cc28e986df83fd569a68319ec0",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/64a52b9ab9ee5e0bc889.smali",
+      "baselineSha256": "9fe867efae59fad04af227d7569ed68f78e61c6b48a21421885aaba7f97382ce",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 151,
+      "currentMethodSha256": "2b2b4746133387520a1574263e3d7394d73272558f7c1ffb43119f9f68f5e24a",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;-><init>(Landroid/os/Parcel;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/2cecb0db296caad8a486.smali",
+      "baselineSha256": "afe66ebeea65d1de63cc04a2fd2b47650d657f7738f8f761951d8704c8575df1",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 160,
+      "currentMethodSha256": "7cb228e829ed47cfe7dd7cdd13ec19354dbed680085e01189605bdf85434f91e",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/b9e974668d4a4d373479.smali",
+      "baselineSha256": "598d18951066fc3043deca921de5588d14184ab2d5bcc14892f51efbb42086da",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 414,
+      "currentMethodSha256": "76220236db21abd47bc3075aa588152856f1eb1bce85cadc485148197bf658ef",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC123AndStore(II)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/1bab1f17b4e9e01393c6.smali",
+      "baselineSha256": "eac1dbabbc1bbbdf130dfb92ffa842957b106ed7771f3e7664ad5bb8fde8e55b",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 538,
+      "currentMethodSha256": "0fb6ac3880b0af6a5d2d60cbfc8a6e6b2897a21bf2a5dada9d6788af45781649",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->debugSRD()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/eb1809153eadb348f6cf.smali",
+      "baselineSha256": "db1cd5ba9cca551a5d3e7b84a850286d81bbe60fe72b2560fb256012f7578017",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 618,
+      "currentMethodSha256": "8c88a1b18e7b51dc3b866aed9107850e41d07ec8c44ac1339407e8f559312eeb",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->getStringByLogType(ZF)Ljava/lang/String;",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/a571a0e5c2b93d74ab36.smali",
+      "baselineSha256": "640ac396a11dc1c4c7c67cf9e3762206e62049b0b0473f1d1d64518ff73865dc",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 767,
+      "currentMethodSha256": "5076e9480ff03d560aed744caa6c5386521f1f6449782919a32961a34b6c7242",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->interpDiY(F)F",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/2c56da7bda6f73358d9b.smali",
+      "baselineSha256": "3d6d649a5cc817cf14d3bcd599e06969971f998afb1828e2879675a717e97ca9",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 823,
+      "currentMethodSha256": "0390f895d48d0a93c1d93a9690ee085de4ff228ef3a87f2b302b135d668d8b21",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->logSRFull()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/93de69b5ea159be0837a.smali",
+      "baselineSha256": "092ab138b3b01500f66c28ddd6e662d2ee647229f7e49b415d7fc6bc9a8b958d",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 937,
+      "currentMethodSha256": "fee05fdc5ac5937aa9426579df781c6f97528e170b1f62ce84a7234be08b35af",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->makeDecisionPts()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/3ac58bb75cf7958b118c.smali",
+      "baselineSha256": "d0ad9954f15e32b74af77ea7d0887eb119f1ba3914a3c7fef104d86737f8a1cf",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 2473,
+      "currentMethodSha256": "7c08b52c0f9a2483a3b7e5a50136d4ac9ff54da691e0a9cefa2dd3958bac07f4",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sAppendSR(Ljava/lang/String;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/3869f20e6757d3d71ec9.smali",
+      "baselineSha256": "7533df25fbcb99aae2d455062776c7821e6cba7101256c380eb992169fc02515",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3371,
+      "currentMethodSha256": "fd7341cbd4ff1e5db737c3b9ee80a350e439f17d0068daa50ec0cebcd648bf38",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sCleanupSR()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/22e26bc0c739a96358ec.smali",
+      "baselineSha256": "ce453bc431fa8fc5591be3409c88081eeced69c683aaddcdf395516e830c015c",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3502,
+      "currentMethodSha256": "2a333a694e2a7bf972809fe1dfd7d239c65f337273bb788a54b80dfb75c07a8e",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sEmitLogRows(Ljava/lang/String;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/158fc1c10f03e8d5600c.smali",
+      "baselineSha256": "d32ee4600d00fc3fe4132b1005b56722d73515be2b4410f434edd3ac130469c4",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4016,
+      "currentMethodSha256": "b224f541cd83d8c10060713a4d7094c86930450cf82ad94e11042b3c04b194d3",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogArrayLimit(Ljava/lang/Object;Ljava/lang/StringBuilder;)I",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/2b962a985d91440fa7e2.smali",
+      "baselineSha256": "1e092c26d3aaa5df062e5c061853ada0d3c37684feceeb1df3f12b036133f5ca",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 900,
+      "currentMethodSha256": "c5c747da238eb4d554781476db59c37f11f8d2d5c966db794277ada990c3e2e1",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogCell(Ljava/lang/Object;IZ)Ljava/lang/String;",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/062f6ae70fceedca3b1a.smali",
+      "baselineSha256": "c7c97a63518b434f45fb2233d77a966a435568f9c6eb887a63bd7aa609723b88",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3946,
+      "currentMethodSha256": "bb6db7310a116fc9bc9dc8bbcec28436396b6ef48d5dc387e53475e5a3e9568a",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sLogZero(Ljava/lang/Object;I)Z",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/af56a44dfab7f20abc6a.smali",
+      "baselineSha256": "fd617c908f0f571eed622f8bcf14eed25147820616460ec153d1b8dadb642120",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3984,
+      "currentMethodSha256": "9480ebc538e0d64e2796e5f2bb2d00d254785579567a7b0f05274cdddd27f5ce",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sPrintLogRows(ZZLjava/lang/String;[Ljava/lang/Object;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/0024b1165da873d3cf51.smali",
+      "baselineSha256": "8c98b1bdbe14188574eb699198ba28baa272d2caafdfbbd6c478620ae1739ab1",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4037,
+      "currentMethodSha256": "f31bfef03fcad4e99c1e2ff275199d833b30297ec06f6316e73b4479de0ce288",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sResolveLogPath()Ljava/lang/String;",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/62359bf97a2004e90436.smali",
+      "baselineSha256": "78b07020042c683b36007f343ebf74d3e0f8011fe0bb88146be73bb96a6b3845",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3566,
+      "currentMethodSha256": "e17cc45e13994adb82e955e18f8c67c87c66e1977e448e24abf5352ba2f134a1",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogDecisionPts(Ljava/lang/String;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/5e4938ed3c53ad56bb06.smali",
+      "baselineSha256": "64d728cbaa1925979c9a1f80372576a2dbba38d1fef6370cfd8d53a72c492e1e",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3294,
+      "currentMethodSha256": "20fb42bbaa2fc67dd540ad537559855ffad5aba35447ad3422ebdd559f46a96f",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssLogGeom()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/a30be59f658816d0223e.smali",
+      "baselineSha256": "b8da0aa2744d7765e2d2e5bff50e61e05efce7a5119c575749adadaa78e2901a",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3386,
+      "currentMethodSha256": "d99588570ea8abbd7d0dc2579ecd72b014d46d8851dc9c1d097bc432fe7a6904",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->v19GridClip(Lcom/hozonauto/sr/unity/data/EnvironmentData;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/0eed36349ac598a76369.smali",
+      "baselineSha256": "918099cb79bc4db642f7e928c94e520e4e06af7e81ec1998b15e2aac9801b2d5",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3663,
+      "currentMethodSha256": "36a33f4a32cdf2f2581d89639370473b0ee0f1d7b325755b2fde8b89f2bf28c5",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->describeContents()I",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/1b8bd582cba34b046390.smali",
+      "baselineSha256": "31f8026521e1404e5584cb1c0d3b4271e39ec322de716bc803b7552fafaf4b29",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 3938,
+      "currentMethodSha256": "7905e295839a5abc2d041633e7c04a4ba0487bb22d3fb6a0b0e6ca7adf32a69d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printDynamicObjs(ZZ)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/0dbe09f3e43baef2413b.smali",
+      "baselineSha256": "ce6d7467f0fcf4dd18da061abce699ce6eac98da69a163790a537783d9a50d45",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4182,
+      "currentMethodSha256": "6eb4b93ab2738ed5f9b7bc4becfcc8ec1159b9dfc627d93ea54134d94b51f076",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLanes(ZZ)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/9e098a426c7e9be7bf91.smali",
+      "baselineSha256": "f2864d7162e96da33225df0b63f447600206590ca15a8428abbb47434906abdf",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4228,
+      "currentMethodSha256": "51c697f62f1adaa3642b84ab205995cb2a2c07d67b0df20445bd6a761e458519",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printLog(ZZ)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/4bbcae5a87f40fa9a8d1.smali",
+      "baselineSha256": "2af427b8451b3e1a82569aaca4b0a6f1e5a2feff21690319612c4be38ba2a9d4",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4280,
+      "currentMethodSha256": "66de9ca20ddf2042a48007c89345dcb01b368eb0f8216613586526d789219a0a",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printSRLineObjs(ZZ)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/d8cd3560bc3774fa7869.smali",
+      "baselineSha256": "579afd2ca59e977d44b156dcfb909bac818b9d2040cfbaae7a84973ff5482fbe",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4300,
+      "currentMethodSha256": "119a3b6e9f541076cb60670adc5128d74e54dd7cce41300fd0a1261d949b71e7",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->printStaticObjs(ZZ)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/4e55e91d3c0a1e59911e.smali",
+      "baselineSha256": "e4b73ddb184b309442d30dcca0a5992bb2e7081a1422ff5bdabefcff34fc2cac",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4319,
+      "currentMethodSha256": "bbbfb0ff19b3584824cf71a60a3d61bf8b09ce4e53953934333049352d2e50ce",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->readFromParcel(Landroid/os/Parcel;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/49c16ef2ca92de49117d.smali",
+      "baselineSha256": "8d480bce02a544ca653c7e993c32a8ddce713bffd1df4afea4f84c02d979ae1e",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4344,
+      "currentMethodSha256": "70b35a85fc741a741c15c9ec37cccd06141fd98435cd663213f939ad9f384590",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->sSrFrameTick()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/dcfe2f62a03b96b98a0e.smali",
+      "baselineSha256": "11682be19bc1755d154534f359497ba31a7ac7a326dea0cae29ebfe1b78fd3cb",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4595,
+      "currentMethodSha256": "8437fc52e6acf794a095fb442b06b66023d42d2ac7acfff99cf2262f0860e6f8",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->setEnvironmentData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/5d99075d9c33d4295393.smali",
+      "baselineSha256": "8269a1520da33b1b4c4aa2e775bed2371e5c51771c6c9688683991f2d1ce1283",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 4628,
+      "currentMethodSha256": "156b5713bc87ab839fe3bb2f860e5f6ceb3c620cf3ab980cb35971689c25e136",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/unity/data/EnvironmentData;->writeToParcel(Landroid/os/Parcel;I)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/0c7953a2be05ebe9d26e.smali",
+      "baselineSha256": "f00a89839848adc78ebd4b15195d24047c5b6b0617a1d97016921aa1ccb950ac",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "line": 5378,
+      "currentMethodSha256": "edbb215919de29566821cbc1b67cd3f3f24b9f21192da1fe6255b0752a0c8c33",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/sr/util/SrUnityHelper;->sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/6d57f32e1b80fd1b47d9.smali",
+      "baselineSha256": "aece63fc51ef1c96110e629e5a9b4c7ee98f39677c56152ad9cd995fb2711bee",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "line": 1570,
+      "currentMethodSha256": "35f552a29313fe83c99334c97fbb0ca15cc6d66ff4779fa6d0470ed966c4aee1",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/ffdc900a1de1553df647.smali",
+      "baselineSha256": "db121ee257eec6ee94e36013ce7cc56e707dc98da6d46e9b8acc2a6c57defd3e",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "line": 581,
+      "currentMethodSha256": "abadd4b429edc12c0bdbbf8a67473f16c66ed9f0485291303f3bea8890f03bd5",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/76a88e83fd16ab2d75a1.smali",
+      "baselineSha256": "767825200f141a03ed6e59382ff7ed321d3404a6c9418c3cbfcc6f32e21bda14",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "line": 29,
+      "currentMethodSha256": "25a83f0bc92009e278129a0f7a950b007033df62b036c88d2364633451a4867b",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->run()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/3e7a07ded04a0955c96e.smali",
+      "baselineSha256": "1b09c53bc12071ccf8ad6089f21aee528b78dc1be294f3c894b193998c7f1b71",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "line": 44,
+      "currentMethodSha256": "604e140ebc2aa997b45852fa2999f556f1126fd9345e38dcb5bf6bd8604ce6c2",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/458898c4bbae55f4e1ee.smali",
+      "baselineSha256": "8982e1626ecc0942c398fe5b19bd046fe764d9452cf65ab1093092392e8cfe13",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/commonbase/task/TaskProxy.smali",
+      "line": 231,
+      "currentMethodSha256": "505da08a8d62eb78d5f67789dd0c1f1dea49d2e219f869458adeff4866a13643",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/unitymessage/AndroidToUnity;->InitInterface(Lcom/hozonauto/unitymessage/SendStringToUnity;Lcom/hozonauto/unitymessage/SendObjectToUnity;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/7e7326f6f8bf339e62e2.smali",
+      "baselineSha256": "44d37b14cec48e0068b4ecdd0d3e3a8c4bc8f0a98d83e01fc972d94556da3bc8",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "line": 30,
+      "currentMethodSha256": "30dcd116c49a584a6bc5315bea524b6c1cb1e21265b17ba503724c9d1aa9d8ad",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/2f6f6d965ed943233011.smali",
+      "baselineSha256": "026669f335acf92263a5fe3a37f1294bd5d31ab31860c8246400179420ea8003",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "line": 42,
+      "currentMethodSha256": "bbcf9a4bbbbcac899fc707b5859b62d2f5b214c6097c91a187bf47fea4dfc085",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><clinit>()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/8741f12b17adcd38e7cd.smali",
+      "baselineSha256": "0068a211af4c2bb951e2eb9a98ab66efc3884b1774199b48e72dcd9953b8d104",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "line": 50,
+      "currentMethodSha256": "6c252e2962a8dfaa0ce064818653e696025cb573b675f8abda80fbb1fe503b93",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/ce8c082e3600c9f489d6.smali",
+      "baselineSha256": "ab0459fd73da7e1cddd06f61287763d19a4c152bde18251f1c29056dbb21ce6c",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "line": 63,
+      "currentMethodSha256": "8677b405f0e1ed8915445d3f11de7ff016fe70f1ebcd6d8b580603af2b6ec272",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;-><init>(Landroid/os/Parcel;)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/32a3958603f1a387af70.smali",
+      "baselineSha256": "32f33d70aa63d5983cee1e2532c993937bb1d6e6896b8a5a8900e11e4a2c0e03",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "line": 72,
+      "currentMethodSha256": "98cfe1368f749433d9d9fa9ed395e0f7b4f3d466087d311c0bfe3d91427c4433",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;->describeContents()I",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/ed90a80f951e9ded0855.smali",
+      "baselineSha256": "31f8026521e1404e5584cb1c0d3b4271e39ec322de716bc803b7552fafaf4b29",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "line": 209,
+      "currentMethodSha256": "7905e295839a5abc2d041633e7c04a4ba0487bb22d3fb6a0b0e6ca7adf32a69d",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    },
+    {
+      "method": "Lcom/hozonauto/bridge/bean/CarMapData;->writeToParcel(Landroid/os/Parcel;I)V",
+      "baseline": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/METHODS/preimages/final/ef5f11c7656a115f61a6.smali",
+      "baselineSha256": "2f0a212051466957bd531e56094cb7dfe9b980071e1679ffdf27854acd0b05d9",
+      "current": "HozonMultiWindow-app-enhance/target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "line": 217,
+      "currentMethodSha256": "6ca469bf36b095751f948fbb6fb48cf5f93c021614472817d34b16e1ac3297b2",
+      "equalIgnoringWhitespaceCommentsAndDebugDirectivesOnly": false
+    }
+  ]
+}

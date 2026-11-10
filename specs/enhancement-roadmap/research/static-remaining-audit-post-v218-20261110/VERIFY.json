@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checkedAtUtc": "2026-11-10T11:55:23.058964+00:00",
+  "checks": 426,
+  "capturedSources": 135,
+  "historicControlSnapshots": 4,
+  "referenceIds": 52,
+  "lineReferences": 73,
+  "domains": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14"
+  ],
+  "failures": [],
+  "liveControlPlaneChangesAfterSnapshot": [],
+  "scope": "Explicit selected source/snapshot hashes, JSON parse, line bounds, fourteen-domain presence, selected comparison counts and V218 receipt digest only. Later map/dispatch changes are reported separately; other source drift fails.",
+  "semanticIndependentReview": false,
+  "runtimeOrBuildVerification": false
+}
