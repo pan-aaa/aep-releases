@@ -1,0 +1,43 @@
+{
+  "status": "received-current-review-outcomes",
+  "date": "2026-11-10",
+  "coverR2": {
+    "directory": "patches/oem-cover-ordering-independent-review-20261110-r2",
+    "command": "verify_review_seal.py",
+    "exitCode": 0,
+    "reviewOutcome": "passed-independent-static-review",
+    "payloadFiles": 964,
+    "candidatePayloadFiles": 498,
+    "standardsFindings": 0,
+    "specFindings": 0,
+    "priorFinding": "SPEC-001/P2 closed-independent-static-review",
+    "manifestSha256": "0870a1266a295ed77248d8b487a1f87a9892e00861cd3b85fa1e0dd8884bd6ef",
+    "receiptSha256": "61f2861f8cfc90fce000315c2fa7fe1c68a1c81a253272049c045107da521b7f",
+    "completionSha256": "37bf3a07690c9b3187f7ab23d37504c2f12c2264ebc3cbc5351ca510dbc8a758",
+    "next": "Finish separately captured V216 plus follower verification, then integrate reviewed cover methods in a new combined candidate."
+  },
+  "srExporter": {
+    "directory": "patches/sr-display-export-independent-review-20261110",
+    "command": "seal_review.py audit --sources",
+    "cwd": "E:/muwindown/HozonMultiWindow-app-enhance",
+    "firstObservation": "Wrong working directory rejected by verifier assertion; no candidate or production changes. Rerun in required cwd returned 0.",
+    "exitCode": 0,
+    "reviewOutcome": "failed",
+    "integrityOutcome": "passed-integrity-review-has-finding",
+    "files": 211,
+    "alternateDataStreams": 1,
+    "standardsFindings": 0,
+    "specFindings": 1,
+    "finding": "SPEC-01/P2 Windows NUL or ADS output accepted as success without an independent ordinary report file",
+    "realCliCommands": 11,
+    "realSrObservations": 0,
+    "manifestSha256": "ea6e7889cfb2ecbc9886497d7bae6309c28e5f7b48b2a233a2bd0e0f173374b8",
+    "reviewSha256": "39815ce6fcf9098ab29f11fe7fab903cfb9b0548b88ebbc31bd393a17d3f71a3",
+    "receiptSha256": "7d862d074cdb7c0b2056091271053f787ffac599fedb6938af14a27acb138ff5",
+    "next": "Author to fix in sr-display-export-candidate-20261110-r2; preserve failed evidence and obtain independent re-review."
+  },
+  "productionModified": false,
+  "v216FreezeChanged": false,
+  "newPackageProduced": false,
+  "runtimeVerified": false
+}

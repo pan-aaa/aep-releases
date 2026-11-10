@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "sourcesUnchanged": true,
+  "targetApplicationExecuted": false,
+  "deviceRun": false,
+  "productionModified": false,
+  "next": "Read concrete handlers and state publication; method names alone do not establish capabilities."
+}

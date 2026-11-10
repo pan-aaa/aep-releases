@@ -1,0 +1,44 @@
+[
+  {
+    "label": "compile",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "-encoding",
+      "UTF-8",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar",
+      "-d",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\driver",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\driver\\StaticDexSeams.java"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "luna",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\luna-scan-next-02\\dex-input\\classes3.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\luna",
+      "^Lcom/luna/(player/(api/remotecontrol/RemoteControlListener|impl/remotecontrol/(CoreRemoteControl|CompositeRemoteControlListener))|music/car/adaption/common/CustomMediaSessionCallback)",
+      "onSetRating|onSetRepeatMode|onSetShuffleMode|onCustomAction|setRepeatMode|setShuffleMode|setRating|USER_RATING|HEART|favorite|collect"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "fhl",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-continuation-20261109\\input\\apks\\fhl\\classes2.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-control-capability-20261110\\fhl",
+      "^L(com/fenghuolun/audio/player/service/MusicMediaService|N3/a;)",
+      "onSetRating|onSetRepeatMode|onSetShuffleMode|onCustomAction|setRepeatMode|setShuffleMode|setRating|USER_RATING|favorite|collect|remote-set-rating"
+    ],
+    "exitCode": 0
+  }
+]
