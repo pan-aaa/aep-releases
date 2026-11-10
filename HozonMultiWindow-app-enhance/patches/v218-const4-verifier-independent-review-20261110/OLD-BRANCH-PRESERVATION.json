@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "fullModuleAstEqualAfterOnlyV218AdditionRemoved": true,
+  "oldTextEqualAfterOnlyAdditionAndBoundaryBlankRemoved": true,
+  "preservedFunctions": [
+    "inventory",
+    "tree_digest",
+    "validate",
+    "validate_v213",
+    "run"
+  ],
+  "v212ContractUnchanged": true,
+  "v213ContractUnchanged": true,
+  "runFunctionUnchanged": true
+}

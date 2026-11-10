@@ -1,0 +1,29 @@
+--- preparation-inputs/candidate-work/sources/scripts/verify_release.py
++++ preparation-inputs/candidate-work/candidate/scripts/verify_release.py
+@@ -51,6 +51,26 @@
+ 
+ node=next(n for n in ast.parse(baseline['normalizedSource']).body if isinstance(n,ast.FunctionDef) and n.name=='normalized')
+ exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'metadata/build-baseline.json'),'exec'))
++
++# Keep the historical baseline bytes unchanged. Only const/4 spelling changes;
++# retain its opcode, register, signed nibble value, and all other normalized rows.
++_historical_normalized = normalized
++_const4_literal = re.compile(r'^(const/4 [vp][0-9]+, )(-?(?:0x[0-9a-fA-F]+|0|[1-9][0-9]*))$')
++
++def normalized(text, signature):
++    result, padding = _historical_normalized(text, signature)
++    rows = []
++    for line in result.splitlines():
++        matched = _const4_literal.fullmatch(line)
++        if matched:
++            literal = matched[2]
++            value = int(literal, 16 if '0x' in literal else 10)
++            if not -8 <= value <= 7:
++                raise ValueError('const/4 literal outside signed nibble: ' + signature)
++            line = matched[1] + str(value)
++        rows.append(line)
++    return '\n'.join(rows), padding
++
+ inv=json.loads((AUDIT/'invocation.json').read_text(encoding='utf-8'))
+ plan_path,plan,previous=load_plan(inv['releasePlan'])
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==inv['releasePlanSha256']

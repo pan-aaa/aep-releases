@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "inventoryItems": 14634,
+  "inputSetSha256": "69eaa971c9efb95422e3a7e2b09294a2ee8d9c3c65355c71e1f9296f92446a85",
+  "exactTwoFileDelta": [
+    "scripts/reverify_release.py",
+    "scripts/verify_release.py"
+  ],
+  "metadataAndApplicationInputsUnchanged": true,
+  "oldProtectedEntries": 14637,
+  "bothVerifierPreimagesProtected": true,
+  "contractExpectedExactFields": {
+    "revision": "V2.0.18",
+    "verificationOnlyReview": true,
+    "baseFreeze": {
+      "path": "patches/v218-mainline-integration-20261110/FREEZE.json",
+      "sha256": "d0b9a58e811bdd91a19fd81311bf9d1b54ed267bf1d992f88f528a11e28a0018"
+    },
+    "buildId": "multiwindow-05.33.33-20261110-204843727",
+    "changes": {
+      "scripts/verify_release.py": {
+        "beforeSha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+        "afterSha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de"
+      },
+      "scripts/reverify_release.py": {
+        "beforeSha256": "19247aedba98a26aae752f467967715256d830a292fa83fddf5e36692316eca8",
+        "afterSha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf"
+      }
+    },
+    "inputSetSha256": "69eaa971c9efb95422e3a7e2b09294a2ee8d9c3c65355c71e1f9296f92446a85"
+  },
+  "validateV218Executed": false,
+  "productionInventoryNotProjectedHere": true
+}

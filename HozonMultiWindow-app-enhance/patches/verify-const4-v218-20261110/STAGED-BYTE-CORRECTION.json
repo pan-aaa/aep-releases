@@ -1,0 +1,10 @@
+{
+  "status": "preserve-reviewed-verifier-bytes-in-git",
+  "firstStagedByteCheckChunk": "d45f1a",
+  "firstStagedByteCheckExitCode": 1,
+  "cause": "Git text normalization converted reviewed CRLF tool bytes to LF in the index.",
+  "correction": "Add exact two verifier paths as -text in root .gitattributes and restage; preserve actual reviewed tool bytes.",
+  "candidateBytesModified": false,
+  "runtimeInputsBeyondTwoVerifiersModified": false,
+  "newVerificationFreezeCreated": false
+}

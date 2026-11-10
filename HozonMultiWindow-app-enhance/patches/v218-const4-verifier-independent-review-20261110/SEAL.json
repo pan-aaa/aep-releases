@@ -1,0 +1,11 @@
+{
+  "manifestSha256": "c67faf32f85a0c98ecd8eedb2596c63390de665a08a4c90f9abf160c46002f34",
+  "files": 70,
+  "receipt": "REVIEW-RECEIPT.json",
+  "receiptSha256": "a3255e423e632b4ed563de850c461f19b224006f75b12eea196a794a0cfeaea9",
+  "candidateSealSha256": "229a153ca176c6416b69bbaab92d52c93f67d9ea84a98774af543465d02e9756",
+  "sealedAtAsiaShanghai": "2026-11-10T21:55:47.859384+08:00",
+  "axesStatus": "passed",
+  "fullVerificationResumed": false,
+  "postSealWritesAllowed": false
+}

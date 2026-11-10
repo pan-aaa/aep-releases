@@ -1,0 +1,33 @@
+{
+  "status": "fixed-audit-baseline-bound",
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-sr-position-diagnostics-release-20261110\\ORIGINAL-AUDIT-TREE.json",
+      "snapshot": "preparation-inputs/fixed-audit/ORIGINAL-AUDIT-TREE.json",
+      "sha256": "1466b4576c4f388f34f4f8b67409f35fceb80f0666a29e3ffda783b5ecbca228",
+      "bytes": 921
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-sr-position-diagnostics-release-20261110\\ORIGINAL-AUDIT-FILES.json",
+      "snapshot": "preparation-inputs/fixed-audit/ORIGINAL-AUDIT-FILES.json",
+      "sha256": "334eaf9548fe6ad10a364b48be457ad220485f9821e35776a3d7b0669aaafb40",
+      "bytes": 3821022
+    }
+  ],
+  "originalAudit": ".work/release-20261110T204757016",
+  "originalAuditTree": {
+    "sha256": "a287a12d751d62580451b19c026b6689e487208e06dfb92e3cada8448bd5c903",
+    "files": 22505
+  },
+  "totalBytesReportedByBuilder": 245096516,
+  "mapCanonicalDigestRecomputed": true,
+  "frozenFailureSnapshotsMatchMap": [
+    "entry-result.json",
+    "build-result.json",
+    "verify-console.log"
+  ],
+  "fullAuditRehashedHere": false,
+  "formalCandidateReview": "pending-final-seal",
+  "authoritativeCandidateApproval": false,
+  "capturedAtAsiaShanghai": "2026-11-10T21:25:43.797168+08:00"
+}

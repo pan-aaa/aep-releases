@@ -1,0 +1,30 @@
+{
+  "status": "applied-exact-independently-reviewed-verifier-only",
+  "independentReview": {
+    "path": "patches/v218-const4-verifier-independent-review-20261110/REVIEW-RECEIPT.json",
+    "sha256": "a3255e423e632b4ed563de850c461f19b224006f75b12eea196a794a0cfeaea9"
+  },
+  "rootReviewVerification": {
+    "chunk": "d1caa0",
+    "exitCode": 0
+  },
+  "candidateManifestSha256": "229a153ca176c6416b69bbaab92d52c93f67d9ea84a98774af543465d02e9756",
+  "changes": {
+    "scripts/verify_release.py": {
+      "beforeSha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+      "afterSha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de"
+    },
+    "scripts/reverify_release.py": {
+      "beforeSha256": "19247aedba98a26aae752f467967715256d830a292fa83fddf5e36692316eca8",
+      "afterSha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf"
+    }
+  },
+  "inputCount": 14634,
+  "inputSetSha256": "69eaa971c9efb95422e3a7e2b09294a2ee8d9c3c65355c71e1f9296f92446a85",
+  "applicationInputsUnchanged": true,
+  "originalAuditModified": false,
+  "artifactsModified": false,
+  "verificationFreezeCreated": false,
+  "fullVerifierResumed": false,
+  "sourceCommitBeforeApplication": "aed1993cd34cafff3f4a28663cea642e5d576fa4"
+}

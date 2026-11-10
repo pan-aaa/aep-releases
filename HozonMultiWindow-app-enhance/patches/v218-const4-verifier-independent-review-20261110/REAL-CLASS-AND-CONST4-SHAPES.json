@@ -1,0 +1,9 @@
+{
+  "status": "passed-real-materials",
+  "exactClassMethodSets": 175,
+  "methodPairs": 1579,
+  "realConst4Rows": 3816,
+  "unrecognizedRealConst4Spellings": [],
+  "syntheticInputsUsed": false,
+  "unitTestsRun": 0
+}

@@ -1,0 +1,32 @@
+{
+  "status": "passed-real-material-comparison",
+  "counts": {
+    "classes": 175,
+    "methodPairs": 1579,
+    "const4Rows": 3816,
+    "normalizedRows": 102496,
+    "unchangedNonConst4Rows": 98680,
+    "changedLiteralSpellings": 3813,
+    "negativeConst4Rows": 192,
+    "unchangedPaddingPairs": 1579
+  },
+  "mismatchesResolved": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPositionRequest()V"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPositionLayout()V"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "signature": "sPositionTerminal()V"
+    }
+  ],
+  "scopeReconstructedFromOriginalVerifierInputs": true,
+  "syntheticInputsUsed": false,
+  "unitTestsRun": 0,
+  "fullVerifierRun": false,
+  "noExtractions": true
+}

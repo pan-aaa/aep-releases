@@ -1,0 +1,62 @@
+{
+  "dexSha256": "23ee85f62875d8920b593588b8dabe7935bf600c8e38ac32f0ff12d52f73bc02",
+  "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+  "signature": "sPositionTerminal()V",
+  "code": {
+    "methodIndex": 4629,
+    "accessFlags": 2,
+    "codeOffset": 1829556,
+    "registers": 3,
+    "incoming": 1,
+    "outgoing": 2,
+    "codeUnits": [
+      8276,
+      64941,
+      8466,
+      8302,
+      4663,
+      16,
+      14,
+      13,
+      14
+    ],
+    "codeUnitsHex": [
+      "2054",
+      "fdad",
+      "2112",
+      "206e",
+      "1237",
+      "0010",
+      "000e",
+      "000d",
+      "000e"
+    ],
+    "debugOffset": 0,
+    "tryRegions": [
+      {
+        "start": 0,
+        "length": 6,
+        "handlers": [
+          {
+            "type": "Ljava/lang/Throwable;",
+            "target": 7
+          }
+        ]
+      }
+    ]
+  },
+  "exactField": {
+    "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+    "type": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+    "name": "this$0",
+    "index": 64941
+  },
+  "decodedExactShape": [
+    "iget-object v0, v2, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->this$0:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+    "const/4 v1, 2",
+    "invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPosition(I)V",
+    "return-void",
+    "move-exception v0",
+    "return-void"
+  ]
+}

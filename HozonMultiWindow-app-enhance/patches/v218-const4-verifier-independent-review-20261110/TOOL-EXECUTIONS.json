@@ -1,0 +1,22 @@
+{
+  "python": "E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B",
+  "formalCommands": [
+    {"name": "candidate seal audit with sources", "record": "commands/candidate-seal-audit-sources.json", "exitCode": 0},
+    {"name": "candidate r2 check on fixed real methods", "record": "commands/candidate-real-material-check.json", "exitCode": 0},
+    {"name": "independent real method, module preservation and projected schema checks", "script": "run_formal_checks.py", "toolChunks": ["d7ce25", "9255af"], "exitCode": 0},
+    {"name": "independent selected DEX reader first attempt", "scriptSnapshot": "commands/independent-dex-reader-initial.py.txt", "failureRecord": "commands/independent-dex-reader-initial-failure.json", "toolChunk": "f8a215", "exitCode": 1, "correctedReviewerToolLimitation": true, "candidateFinding": false},
+    {"name": "independent DEX, full audit tree, actual inventory and four original artifacts", "script": "review_fixed_contract.py", "toolChunks": ["3a9d8a", "ca9be3"], "exitCode": 0},
+    {"name": "exact real class method sets and const4 shape check", "evidence": "REAL-CLASS-AND-CONST4-SHAPES.json", "toolChunk": "1a0f0d", "exitCode": 0}
+  ],
+  "candidateFullVerifierExecuted": false,
+  "validateV218Executed": false,
+  "resumed": false,
+  "buildsRun": 0,
+  "androidCompilationsRun": 0,
+  "unitTestsRun": 0,
+  "syntheticInputsUsed": false,
+  "deviceCommandsRun": 0,
+  "gitCommandsRun": 0,
+  "newAgents": 0,
+  "writesOnlyThisReviewDirectory": true
+}

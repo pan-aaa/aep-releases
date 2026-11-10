@@ -1,0 +1,170 @@
+{
+  "status": "prepared-awaiting-mainline-seal",
+  "authoritativeForApproval": false,
+  "capturedAtAsiaShanghai": "2026-11-10T21:24:29.493778+08:00",
+  "sourcesStableOnlyDuringThisRead": true,
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\PLAN.md",
+      "snapshot": "preparation-inputs/candidate-work/PLAN.md",
+      "bytes": 964,
+      "sha256": "bce905aa7ae24bb87eb638bda51121e4b9ecb4c518b15396986205228daa1e6d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\CANDIDATE.json",
+      "snapshot": "preparation-inputs/candidate-work/CANDIDATE.json",
+      "bytes": 1314,
+      "sha256": "7d7cd344e970edaa3ac1f8de4262e03a0f20ea48ed9c2a6c023e77ebe6664170"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\RESULT.json",
+      "snapshot": "preparation-inputs/candidate-work/RESULT.json",
+      "bytes": 79740,
+      "sha256": "f09b345fd2a0c63fa8dc9994ccbb9931ab48b3000d03e5f0551abf9f78379f4a"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\DEX-METHODS.json",
+      "snapshot": "preparation-inputs/candidate-work/DEX-METHODS.json",
+      "bytes": 2749,
+      "sha256": "c1375a8076ec8672e6f6df6e47f1e15da0143c1435826e440ef6fefd4a3180e1"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\SOURCE-PINS.json",
+      "snapshot": "preparation-inputs/candidate-work/SOURCE-PINS.json",
+      "bytes": 204188,
+      "sha256": "cd137d8473122e37c0499850302543237745da80fd3a362b99e4ba216c100e27"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\original_normalized.py",
+      "snapshot": "preparation-inputs/candidate-work/original_normalized.py",
+      "bytes": 6184,
+      "sha256": "3ff2bbb6dfab7054d052e76e9db2483c02d239e487859eb91894faf7401ac0df"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\candidate\\scripts\\verify_release.py",
+      "snapshot": "preparation-inputs/candidate-work/candidate/scripts/verify_release.py",
+      "bytes": 19089,
+      "sha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\candidate\\scripts\\reverify_release.py",
+      "snapshot": "preparation-inputs/candidate-work/candidate/scripts/reverify_release.py",
+      "bytes": 22129,
+      "sha256": "f9542633d4835a9778b8a1a49cd786a21ada11f836cacbdfcf503baae7813dca"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\scripts\\verify_release.py",
+      "snapshot": "preparation-inputs/candidate-work/sources/scripts/verify_release.py",
+      "bytes": 18231,
+      "sha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\scripts\\reverify_release.py",
+      "snapshot": "preparation-inputs/candidate-work/sources/scripts/reverify_release.py",
+      "bytes": 14508,
+      "sha256": "19247aedba98a26aae752f467967715256d830a292fa83fddf5e36692316eca8"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\scripts\\release_contract.py",
+      "snapshot": "preparation-inputs/candidate-work/sources/scripts/release_contract.py",
+      "bytes": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\metadata\\build-baseline.json",
+      "snapshot": "preparation-inputs/candidate-work/sources/metadata/build-baseline.json",
+      "bytes": 10571,
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\patches\\v218-mainline-integration-20261110\\FREEZE.json",
+      "snapshot": "preparation-inputs/candidate-work/sources/patches/v218-mainline-integration-20261110/FREEZE.json",
+      "bytes": 2981740,
+      "sha256": "d0b9a58e811bdd91a19fd81311bf9d1b54ed267bf1d992f88f528a11e28a0018"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\.work\\release-20261110T204757016\\entry-result.json",
+      "snapshot": "preparation-inputs/candidate-work/sources/.work/release-20261110T204757016/entry-result.json",
+      "bytes": 233,
+      "sha256": "f0cb4234bdf1f3de9e7633944fb505181bae29a92085d11b86cf6dfab43cfc4d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\.work\\release-20261110T204757016\\build-result.json",
+      "snapshot": "preparation-inputs/candidate-work/sources/.work/release-20261110T204757016/build-result.json",
+      "bytes": 1290,
+      "sha256": "e9db027f3645787ee7b0d8524081a1aa278b029dcb2ed7f0ce9670595647eb8e"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\sources\\.work\\release-20261110T204757016\\verify-console.log",
+      "snapshot": "preparation-inputs/candidate-work/sources/.work/release-20261110T204757016/verify-console.log",
+      "bytes": 485,
+      "sha256": "a006e38c81db40a0ee71ad6f0d61668e3b95eeadd83f0942dd6d193558c924e2"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\agent-operating-memory.md",
+      "snapshot": "preparation-inputs/project/docs/agent-operating-memory.md",
+      "bytes": 635,
+      "sha256": "bb7bd4b62a2439668b4ed7d410afb8c08dd04219780b0d46ee30232b0376a03d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\release-tools-implementation.md",
+      "snapshot": "preparation-inputs/project/docs/release-tools-implementation.md",
+      "bytes": 9985,
+      "sha256": "78c644c2f7a364298c7eb02051ba6768779786a9feb236f88231d225e903ed44"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\app-enhance\\SKILL.md",
+      "snapshot": "preparation-inputs/rules/app-enhance/SKILL.md",
+      "bytes": 6686,
+      "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+    },
+    {
+      "source": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\sop.md",
+      "snapshot": "preparation-inputs/rules/app-enhance/references/sop.md",
+      "bytes": 6176,
+      "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+    }
+  ],
+  "candidateDiffs": [
+    {
+      "target": "scripts/verify_release.py",
+      "beforeSnapshot": "preparation-inputs/candidate-work/sources/scripts/verify_release.py",
+      "candidateSnapshot": "preparation-inputs/candidate-work/candidate/scripts/verify_release.py",
+      "beforeSha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+      "candidateSha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de",
+      "diff": "preparation-diffs/verify_release.py.diff"
+    },
+    {
+      "target": "scripts/reverify_release.py",
+      "beforeSnapshot": "preparation-inputs/candidate-work/sources/scripts/reverify_release.py",
+      "candidateSnapshot": "preparation-inputs/candidate-work/candidate/scripts/reverify_release.py",
+      "beforeSha256": "19247aedba98a26aae752f467967715256d830a292fa83fddf5e36692316eca8",
+      "candidateSha256": "f9542633d4835a9778b8a1a49cd786a21ada11f836cacbdfcf503baae7813dca",
+      "diff": "preparation-diffs/reverify_release.py.diff"
+    }
+  ],
+  "originalFailureEntry": {
+    "at": "2026-11-10T21:06:30.676+08:00",
+    "buildId": "multiwindow-05.33.33-20261110-204843727",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 1,
+    "exitCode": 1,
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "reviewAxes": {
+    "standards": "pending-final-seal",
+    "spec": "pending-final-seal",
+    "tools": "pending-final-seal"
+  },
+  "candidateExecuted": false,
+  "candidateImported": false,
+  "resumed": false,
+  "unitTestsRun": 0,
+  "buildsRun": 0,
+  "compilationsRun": 0,
+  "deviceCommandsRun": 0,
+  "gitCommandsRun": 0,
+  "newAgents": 0,
+  "writesOnlyThisDirectory": true
+}
