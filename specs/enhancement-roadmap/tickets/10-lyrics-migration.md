@@ -5,6 +5,8 @@ Claimed by: parallel-20261107/lyrics（独立候选，coordinator按方法集成
 ---
 # 接收历史歌词材料并确定多音源迁移范围
 
+2026-11-10 用户询问切换音源后循环/收藏按钮缺失。主线核实当前第三方路径直接隐藏两项，BrowserSession及SourceRuntime没有对应控制分支；原厂走媒体服务AIDL，USB/云听部分位置复用列表功能。详见[能力核查与待实施边界](../research/24-music-control-capabilities-20261110.md)。这是已确认的适配缺口，尚未实现，不把缺失等同播放器不支持；后续按具体软件核实命令、当前状态及反馈合同。
+
 Blocked by: 01 确认本会话范围与采集交互边界
 
 ## 问题

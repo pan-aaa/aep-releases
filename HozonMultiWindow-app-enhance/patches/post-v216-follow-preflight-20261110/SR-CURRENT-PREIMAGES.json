@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "observedAt": "2026-11-10T03:54:58.400940+00:00",
+  "candidateManifestSha256": "341d44e10ae9dd3463c89885ef828b0ef5a492d461c46c8bfd340c64b303d83d",
+  "hosts": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "currentSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "originalSha256": "40d015a18b83e01e36f492ef119b3e7b766e8790ff33a014d3f53be9bceaf8b4",
+      "candidateSha256": "a817e22ac337cdb657207c4fff46f9fd760a693e4fb292b42c833d91127848a9",
+      "wholeHostMatches": true,
+      "methodCount": 5,
+      "matchedMethods": [
+        "handleUnityReceiveMessage(Ljava/lang/String;)V",
+        "init()V",
+        "onDestroy()V",
+        "setCurrSrStatus(Z)V",
+        "setUnityPaused(Z)V"
+      ],
+      "allMethodPreimagesMatch": true,
+      "addedMethodsAbsent": true,
+      "addedFieldsAbsent": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "currentSha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+      "originalSha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef",
+      "candidateSha256": "f4c62f250de76a86e3e980f2a2b2d1fb3960b897cd4fb7fcc3f887943c262647",
+      "wholeHostMatches": true,
+      "methodCount": 1,
+      "matchedMethods": [
+        "sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V"
+      ],
+      "allMethodPreimagesMatch": true,
+      "addedMethodsAbsent": true,
+      "addedFieldsAbsent": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "currentSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "originalSha256": "58a456176944143cd8ce8dc443f7fc7cefd842bda9d689bd7ba31fdf4039f6a3",
+      "candidateSha256": "b20a42389f40e491901aa076c799acdaa0eeb87c6298b8946b784bfde75eb1ff",
+      "wholeHostMatches": true,
+      "methodCount": 1,
+      "matchedMethods": [
+        "run()V"
+      ],
+      "allMethodPreimagesMatch": true,
+      "addedMethodsAbsent": true,
+      "addedFieldsAbsent": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+      "currentSha256": "51f5817e80c16cafa15110e6f5209b4adb5469459267e39f1d1b105251d239ca",
+      "originalSha256": "51f5817e80c16cafa15110e6f5209b4adb5469459267e39f1d1b105251d239ca",
+      "candidateSha256": "94e20513178ea05dadcf0d413b5203ed38fa563211e202b15ca87d00e4e4da73",
+      "wholeHostMatches": true,
+      "methodCount": 7,
+      "matchedMethods": [
+        "hideSurfaceView()V",
+        "init(Landroid/widget/FrameLayout;Landroid/widget/FrameLayout;Landroid/app/Activity;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V",
+        "onDestroy()V",
+        "onPause()V",
+        "onResume()V",
+        "onWindowFocusChanged(Z)V",
+        "showSurfaceView()V"
+      ],
+      "allMethodPreimagesMatch": true,
+      "addedMethodsAbsent": true,
+      "addedFieldsAbsent": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "currentSha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717",
+      "originalSha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717",
+      "candidateSha256": "8a329113ea8866e1496895a8367d2fbc766d5fe752df74d3657c0f411c6807ea",
+      "wholeHostMatches": true,
+      "methodCount": 5,
+      "matchedMethods": [
+        "changeToBigCard()V",
+        "changeToSmallCard()V",
+        "onAttachedToWindow()V",
+        "onDetachedFromWindow()V",
+        "setOverridePage(IZ)V"
+      ],
+      "allMethodPreimagesMatch": true,
+      "addedMethodsAbsent": true,
+      "addedFieldsAbsent": true
+    }
+  ],
+  "java": {
+    "path": "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+    "currentSha256": "2adac4dc96cdb09bf825ddc187450d30cbf2270de46f8077c3289bb47461b77e",
+    "originalSha256": "2adac4dc96cdb09bf825ddc187450d30cbf2270de46f8077c3289bb47461b77e",
+    "matches": true
+  },
+  "currentCompileOnlyAbi": [
+    {
+      "path": "patches/diagnostics-next-20261108/compile-only/com/hozonauto/bridge/bean/CarMapData.java",
+      "sha256": "f62c2320d5ffc91c84ee6c9ece421b34b7052b8d273d9499932e01a0e19a7e99",
+      "hostPath": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+      "hostSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
+      "class": "Lcom/hozonauto/bridge/bean/CarMapData;",
+      "methods": [],
+      "fields": [
+        "action:Ljava/lang/String;",
+        "canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;"
+      ]
+    }
+  ],
+  "remaining": "Expand compile-only ABI and preserve per-method application; regenerate and verify complete current closure before production integration.",
+  "productionModified": false,
+  "integrationExecuted": false,
+  "runtimeVerified": false
+}

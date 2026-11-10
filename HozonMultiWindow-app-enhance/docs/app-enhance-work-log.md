@@ -597,3 +597,9 @@ SR独立会话继续本批日志的门控、零输出、异步归属及耗时分
 最终生产独审三轴0项，主线重算170审查文件/4095证据通过，批准7d6369f、冻结8883168。唯一build multiwindow-05.33.33-20261110-104404634于11:10:54完整入口exit0，build/final/AEP结构/前后freeze均0；会话期间429未中断底层进程，主线按原PID/审计观察，没有重复构建。主线实际verify_release_receipt.py --verify在11:23:31返回0，31291文件/815831655字节重算通过，seal0e07e71648cc9fab7b6e570ef8c5373e58fba929ec1bb495d191a11f2059b749。
 
 APK207235078B摘要c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f；AEP207247588B摘要755936ce629ef7049a2686445f83de1ca15126ae34ed5aa01081d3469d2e300a。三DEX11207类、133源/成品对照和101特性类通过；相对V215仅classes3.dex/签名变化，18既有类语义变化及7新增、11182既有类保持，资源/Manifest/全部10SO保持。未上车/远端发布，身份及激活沿用。交付patches/v216-health-release-20261110-r1/DELIVERY.md，主线接收post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json。布局、健康正样本、长期留存与偶发无词仍待实车，音源跟随/封面/SR/严格供词继续隔离，不关闭总体目标。
+
+## 2026-11-10 V216后SR集成前像预检及控制能力核查
+
+主线实际运行post-v216-follow-preflight-20261110/check_sr_preimages.py exit0。已审SR候选的5宿主19方法与当前生产原像一致，新增方法/字段不存在，TurnDiagnostics.java亦一致，结果SR-CURRENT-PREIMAGES.json。只读取候选及生产、写新增接收记录，没有应用SR或修改V216输入。原SR作者接续独占V216隔离集成，专用导出器独审移交原builder；封面r2与QQ授权守卫保持独立。音源跟随原会话429失败时，实际确认PID27460仍为同一capture_inputs.py，续接该进程而非重复启动。
+
+当前音乐控制核查确认第三方路径直接隐藏循环/收藏且没有对应命令分支；原厂由setRepeatMode/setFavState对接媒体服务，部分音源位置复用列表。能力合同、状态反馈和切源撤销待逐软件落实，research/24-music-control-capabilities-20261110.md记录静态证据及边界。未执行单元测试、设备或远端操作，本次没有新包，不将预检和派发称为功能完成。
