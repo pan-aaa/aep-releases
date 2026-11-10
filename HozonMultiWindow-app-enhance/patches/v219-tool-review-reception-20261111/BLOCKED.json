@@ -1,0 +1,22 @@
+{
+  "status": "formal-changes-required-review-received-awaiting-revision",
+  "candidateManifestSha256": "264cc9ee91e56ee3f32ccc1f56d8e9a65631bf72fcb80b4c901f90ca4eed5f4c",
+  "severity": "P2",
+  "finding": "Approval and freeze do not revalidate the combined report digest pinned by production-verification; empty final review artifacts are accepted; evidence merge can resample and overwrite report bindings.",
+  "evidenceBasis": "Formal independent review sealed and root verified read-only with actual exit 0, chunk e85bef; the candidate conclusion remains changes_required",
+  "reviewManifestSha256": "d98bbb42ec9c6c039656e8ba0709e5a9d1447bc09f5c4dc4a365cdfaca98aee2",
+  "reviewSha256": "51f92014175f4d104e7864a89c032ec4ab02b22b8fe699386e334f6a2a9318c5",
+  "reviewPayloadFiles": 138,
+  "reviewPayloadBytes": 18359195,
+  "findingId": "SR-TOOLS-001",
+  "productionApplied": false,
+  "generationPerformed": false,
+  "candidateAccepted": false,
+  "oldSealMustRemainUnchanged": true,
+  "authorThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "reviewerThread": "01a1bfa6-53de-7da2-9323-fabf8a7414f3",
+  "requestedRevisionDirectory": "patches/sr-routing-release-tools-preparation-r2-20261111",
+  "next": "Revise report binding and conflict checks in new candidate; independently review revision before production execution.",
+  "car1InstalledRevision": "V2.0.18",
+  "srRecoveryProven": false
+}
