@@ -32,3 +32,9 @@
 ## 已有播放器安装件的后续证据
 
 工程 `patches/music-control-capability-20261110/REPORT.md` 记录只读DEX提取和逐方法结论：汽水有heart收藏元数据路径，但接收端最终无参切换收藏；风火轮rating也转toggleLike，循环/随机有接收及内部转发。命令最终消费、状态反馈及具体权限仍未闭合，不能将这些线索报为可用适配或直接显示按钮。此处只调研，不实施。
+
+## 吒友爱听的新增安装件证据
+
+独立只读研究已用车1实际安装APK的aapt2标签确认“吒友爱听”为`io.neta.music`、0.0.4/code4，APK SHA256 `6f384090c2f9d9177a912088db1c80fbc6b98d3fb5a66c45cc87201134d86891`。这不是根据名称强映射的原厂sourceId。安装件声明Media3 `MediaSessionService`，当前系统会话声明的actions含repeat/shuffle/rating，但rating type为0、custom actions为空；仅凭能力声明不能认定命令执行或收藏状态反馈已闭环。
+
+该软件走当前通用外部入口时，循环与收藏位置也会被`SourceCard.external`主动隐藏；按钮缺失不能据此解释为吒友本身不支持。模式值映射、当前状态读取、权限及收藏业务语义仍待只读核实。资料见工程`patches/paused-lyrics-zhayou-research-20261110/REPORT.md`，原始媒体文字和安装件留在本地忽略目录，不入公开资料。未发送控制命令、修改按钮或实施第三方适配。
