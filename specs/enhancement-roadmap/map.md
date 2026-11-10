@@ -47,6 +47,8 @@ tags:
 
 ## 目标
 
+2026-11-10 最终发行格式接缝已前置关闭：主线实际用未改的V216最终`canonical_class`及`normalizedSource`重比新鲜汇编回读279类全部相等，无数值比较补充；37条整数const只对齐写法，DEX与封存SR累计仍逐字节同。真实最终签名包尚未生成，收据`FORMAT-STAGE-INDEPENDENT-MAINLINE-CHECK.json`不能替代最终APK核验。当前V216生产冻结14591输入和证据重核仍通过。暂停保词首轮又定位同曲同位置重复暂停回调误清保留文档的可用性缺陷，作者已修订，重新验证及独审接续；不得取未封存源码合包。SR导出器r2独审0/0及主线611载荷/43来源复核已通过，最终配套工具登记，真实SR正样本仍0。QQ r2独立候选1849载荷/11463来源主线核验通过但未独审，不抢入生产。
+
 2026-11-10 现场取证纠错：下段13:00:52的PID/安装路径补采误指定`com.hozonauto.netahome`，不能证明多窗口进程。主线13:48:54改为实际`com.hozonauto.multiwindow`重新只读采集，前后PID27122、挂载SHA匹配V215；两次目标日志均仅60字节缓冲头，没有暂停清词完整事件链。此前独立挂载核验仍有效，旧误采材料保留。收据`patches/post-v216-follow-preflight-20261110/PAUSED-CAR1-TARGET-CORRECTION.json`。
 
 2026-11-10 暂停保词现场与累计组合接续：用户确认车1网易云暂停约5秒后歌词消失。静态发现HistoricalLyricProvider对暂停样本同样施加5000ms新鲜度，observe拒收后close→Session.close→McLyricEngine.disconnect清providerDocument；这与时间吻合，但当前现场缺目标诊断行，尚未证明实车命中路径。独立会话在paused-lyrics-zhayou-research-20261110核对已签V215/V216和保词候选；“吒友爱听”加入按钮消失调研，控制适配仍无实施授权。主线13:00:52只读保存PID/安装路径，13:00:53目标日志仅缓冲头，未控制播放或重启。
