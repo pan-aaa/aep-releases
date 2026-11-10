@@ -1,0 +1,169 @@
+{
+  "utc": "2026-11-10T06:49:00.029924+00:00",
+  "directory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-desktop-20261110T144536",
+  "commands": [
+    {
+      "name": "state",
+      "args": [
+        "get-state"
+      ],
+      "startUtc": "2026-11-10T06:45:36.994167+00:00",
+      "endUtc": "2026-11-10T06:45:37.112612+00:00",
+      "exit": 0,
+      "bytes": 8,
+      "sha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c",
+      "stderrBytes": 0
+    },
+    {
+      "name": "date",
+      "args": [
+        "shell",
+        "date",
+        "+%Y-%m-%dT%H:%M:%S%z"
+      ],
+      "startUtc": "2026-11-10T06:45:37.117184+00:00",
+      "endUtc": "2026-11-10T06:45:37.463656+00:00",
+      "exit": 0,
+      "bytes": 26,
+      "sha256": "381888c2bd543732b8024cb10a9b0e974cd6f541eb50283d5412bf30af4b946c",
+      "stderrBytes": 0
+    },
+    {
+      "name": "pid-before",
+      "args": [
+        "shell",
+        "pidof",
+        "com.hozonauto.multiwindow"
+      ],
+      "startUtc": "2026-11-10T06:45:37.479920+00:00",
+      "endUtc": "2026-11-10T06:45:37.861216+00:00",
+      "exit": 0,
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "stderrBytes": 0
+    },
+    {
+      "name": "screen",
+      "args": [
+        "exec-out",
+        "screencap",
+        "-p"
+      ],
+      "startUtc": "2026-11-10T06:45:37.865750+00:00",
+      "endUtc": "2026-11-10T06:45:49.892104+00:00",
+      "exit": "timeout",
+      "bytes": 705606,
+      "sha256": "fb650c4e048ffbb5350e5799c8cc0589dcdb4f8d117383d432710ba406a30379",
+      "stderrBytes": 0
+    },
+    {
+      "name": "activity",
+      "args": [
+        "shell",
+        "dumpsys",
+        "activity",
+        "activities"
+      ],
+      "startUtc": "2026-11-10T06:45:49.909106+00:00",
+      "endUtc": "2026-11-10T06:45:50.850905+00:00",
+      "exit": 0,
+      "bytes": 103801,
+      "sha256": "57300956cd6a1e9c7f956e3d159684c2dcff1b191848b78db4dd16a04d5a7dd0",
+      "stderrBytes": 0
+    },
+    {
+      "name": "window",
+      "args": [
+        "shell",
+        "dumpsys",
+        "window",
+        "windows"
+      ],
+      "startUtc": "2026-11-10T06:45:50.868215+00:00",
+      "endUtc": "2026-11-10T06:45:51.528673+00:00",
+      "exit": 0,
+      "bytes": 75731,
+      "sha256": "9baaf6fc71ef0bc509971903061e858834cf8c310958d4e4e013876b54bfe6fc",
+      "stderrBytes": 0
+    },
+    {
+      "name": "surface",
+      "args": [
+        "shell",
+        "dumpsys",
+        "SurfaceFlinger"
+      ],
+      "startUtc": "2026-11-10T06:45:51.545615+00:00",
+      "endUtc": "2026-11-10T06:45:52.834681+00:00",
+      "exit": 0,
+      "bytes": 197724,
+      "sha256": "e1c3c90dfea0bb13dbef0c9711d2aeaa3035189775f75a7a3aa8f65c588a9804",
+      "stderrBytes": 0
+    },
+    {
+      "name": "target-log",
+      "args": [
+        "logcat",
+        "-d",
+        "-b",
+        "main",
+        "-b",
+        "system",
+        "-b",
+        "crash",
+        "-T",
+        "11-10 14:45:06.000",
+        "--pid=27122",
+        "-v",
+        "threadtime"
+      ],
+      "startUtc": "2026-11-10T06:45:52.883708+00:00",
+      "endUtc": "2026-11-10T06:45:53.305255+00:00",
+      "exit": 0,
+      "bytes": 6008,
+      "sha256": "9f6a83407e9c2c2146ba6d4958f961e579f005d4de0c20d300fb4daa8b357605",
+      "stderrBytes": 0
+    },
+    {
+      "name": "pid-after",
+      "args": [
+        "shell",
+        "pidof",
+        "com.hozonauto.multiwindow"
+      ],
+      "startUtc": "2026-11-10T06:45:53.320150+00:00",
+      "endUtc": "2026-11-10T06:45:53.697550+00:00",
+      "exit": 0,
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "stderrBytes": 0
+    }
+  ],
+  "screenRetry": {
+    "startUtc": "2026-11-10T06:47:28.469131+00:00",
+    "endUtc": "2026-11-10T06:47:42.106823+00:00",
+    "exit": 0,
+    "bytes": 848241,
+    "sha256": "2b80a8192555fb99617f41343d5616680cc126bdf7e9b54132cb92620088e4a2",
+    "hasIEND": true,
+    "modelLimit": 1048576
+  },
+  "viewedAfterSizeCheck": true,
+  "observed": "Normal split desktop; upper-left SR vehicle/scene region blank while indicators/page dots remain; lower-left music card and lyrics visible. Right-side music app.",
+  "surfaceClue": {
+    "file": "surface.stdout",
+    "line": 267,
+    "layer": "SurfaceView - com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0",
+    "geomBufferSize": "[0 0 582 648]",
+    "geomLayerBounds": "[582.000000 0.000000 582.000000 648.000000]",
+    "translation": [
+      -576,
+      6
+    ],
+    "bufferSlot": 2,
+    "meaning": "Potential degenerate horizontal layer/crop geometry; requires parent/visible-region and code interpretation; not yet a proven root cause"
+  },
+  "srRecoveryProven": false,
+  "deviceWrites": false,
+  "firstScreenshotTimeoutPreserved": true
+}
