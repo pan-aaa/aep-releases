@@ -1,0 +1,32 @@
+{
+  "screenReceiptCorrection": {
+    "status": "captured_and_viewed_after_size_check",
+    "bytes": 41419,
+    "sha256": "96bf24adbe2c1997da456a5ab680252e1b42cf3a8a29237e999f83fe9172f009",
+    "modelByteLimit": 1048576,
+    "observed": "Full-screen guardian camera configuration failure page; SR card not visible. No UI input performed.",
+    "previewAttempt": "PIL unavailable; no transform performed; original is below limit.",
+    "ownershipCorrection": "Later activity dump identifies focused io.github.netamade/.feature.guardian.ui.GuardianForegroundActivity; no OEM ownership inference."
+  },
+  "activityEvidence": {
+    "utc": "2026-11-10T06:24:31.928296+00:00",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "dumpsys",
+      "activity",
+      "activities"
+    ],
+    "exit": 0,
+    "bytes": 99433,
+    "sha256": "ddcf477baeb3ec9368e0aaeeb43ce293d6720c65f6a48d8691f886855ab43582",
+    "readOnly": true
+  },
+  "focusedActivity": "io.github.netamade/.feature.guardian.ui.GuardianForegroundActivity",
+  "multiwindowSeparateTaskStillResumed": true,
+  "noDeviceWrite": true,
+  "srCauseProven": false,
+  "earlierReceiptPreserved": true
+}
