@@ -1,0 +1,16 @@
+{
+  "status": "received-static-tools-review-only",
+  "reviewDirectory": "patches/lyrics-health-tools-recheck-20261110",
+  "actualReadOnlySealCommandExitCode": 0,
+  "sealedFiles": 17,
+  "sealSha256": "bbd23cf24c7a34659e77abc424a1c22addc96cc5ce2a063908a0667cca7a6b74",
+  "reviewSha256": "0130e13099ed0e598aab05e2e05919bd8343b6a0d2c9073a09fc618836c8d8f7",
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "closedFindings": ["TOOL-SPEC-01", "TOOL-SPEC-02"],
+  "productionInputs": 14582,
+  "productionUnchanged": true,
+  "boundary": "Covers only the prepared first-candidate integration tools. R7 overlay adaptation and final production still require review.",
+  "releaseApproved": false,
+  "productionApplied": false
+}

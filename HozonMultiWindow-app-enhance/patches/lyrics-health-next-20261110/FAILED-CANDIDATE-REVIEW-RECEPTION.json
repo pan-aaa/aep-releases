@@ -1,0 +1,15 @@
+{
+  "status": "received-failed-candidate-review",
+  "review": "patches/lyrics-stability-review-20261110/candidate-review-01/REVIEW.json",
+  "reviewSha256": "3d15938dd261613980cd197c26263c602e979faea85cea3513fe7f6c35459111",
+  "reviewSealSha256": "89942d6aee2f7af3f354d036c5df2d780058de5c9cf66b18c263cb2b0734e74b",
+  "actualReadOnlyVerificationExitCode": 0,
+  "reviewFilesVerified": 3490,
+  "standardsFindings": 0,
+  "specFindings": 2,
+  "candidateInputSetSha256": "9369b13b48012dc30936e0e11fef4b7f15d15aafd6f7677efcf709235356410b",
+  "candidateSealSha256": "f3c5c00ae8a13049dec28e539ca27cc5b3af0eaafc480a5e9db10993249644e3",
+  "productionApplied": false,
+  "releaseApproved": false,
+  "nextAction": "Receive and independently re-review the immutable R7 exporter overlay together with the unchanged original Java candidate."
+}
