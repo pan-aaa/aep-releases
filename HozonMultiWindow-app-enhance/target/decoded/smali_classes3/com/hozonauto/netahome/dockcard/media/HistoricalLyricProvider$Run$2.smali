@@ -98,53 +98,55 @@
 
     iget-object v3, v3, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;->cancellation:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;
 
-    invoke-virtual {v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->fetch(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
+    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->val$attempt:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    invoke-virtual {v1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->fetch(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
 
     move-result-object v1
-    :try_end_17
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_17} :catch_25
-    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_17} :catch_23
+    :try_end_19
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_19} :catch_27
+    .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_19} :catch_25
 
     .line 178
-    :try_start_17
+    :try_start_19
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->val$attempt:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     const/4 v3, 0x7
 
     invoke-static {v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
-    :try_end_1d
-    .catch Ljava/io/IOException; {:try_start_17 .. :try_end_1d} :catch_21
-    .catch Ljava/lang/RuntimeException; {:try_start_17 .. :try_end_1d} :catch_1f
+    :try_end_1f
+    .catch Ljava/io/IOException; {:try_start_19 .. :try_end_1f} :catch_23
+    .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_1f} :catch_21
 
     .line 184
     const/4 v2, 0x0
 
-    goto :goto_38
+    goto :goto_3a
 
     .line 180
-    :catch_1f
-    move-exception v2
-
-    goto :goto_27
-
     :catch_21
     move-exception v2
 
-    goto :goto_27
+    goto :goto_29
 
     :catch_23
     move-exception v2
 
-    goto :goto_26
+    goto :goto_29
 
     :catch_25
     move-exception v2
 
-    :goto_26
+    goto :goto_28
+
+    :catch_27
+    move-exception v2
+
+    :goto_28
     move-object v1, v0
 
     .line 181
-    :goto_27
+    :goto_29
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->val$attempt:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     const/4 v4, 0x6
@@ -167,7 +169,7 @@
     const/4 v2, 0x1
 
     .line 185
-    :goto_38
+    :goto_3a
     nop
 
     .line 186
@@ -179,12 +181,12 @@
     monitor-enter v3
 
     .line 188
-    :try_start_3d
+    :try_start_3f
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
     iget-boolean v4, v4, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;->cancelled:Z
 
-    if-eqz v4, :cond_4e
+    if-eqz v4, :cond_50
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->val$attempt:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -199,7 +201,7 @@
     return-object v0
 
     .line 189
-    :cond_4e
+    :cond_50
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
     new-instance v5, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;
@@ -230,12 +232,12 @@
     return-object v0
 
     .line 206
-    :catchall_68
+    :catchall_6a
     move-exception v0
 
     monitor-exit v3
-    :try_end_6a
-    .catchall {:try_start_3d .. :try_end_6a} :catchall_68
+    :try_end_6c
+    .catchall {:try_start_3f .. :try_end_6c} :catchall_6a
 
     throw v0
 .end method

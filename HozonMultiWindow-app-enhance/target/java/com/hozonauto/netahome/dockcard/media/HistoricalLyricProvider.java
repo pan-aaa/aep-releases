@@ -174,7 +174,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     HistoricalLyricsClient.Document answer = null;
                     boolean failed = false;
                     try {
-                        answer = client.fetch(track, cancellation);
+                        answer = client.fetch(track, cancellation, attempt);
                         LyricDiagnostics.record(LyricDiagnostics.REQUEST_MATCHED, attempt);
                     }
                     catch (IOException | RuntimeException unavailable) {

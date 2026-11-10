@@ -198,7 +198,7 @@ public final class ExternalLyrics {
             task = new FutureTask<Void>(new java.util.concurrent.Callable<Void>() {
                 @Override public Void call() {
                     HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0;
-                    try { result = new HistoricalLyricsClient().fetch(track, cancellation); }
+                    try { result = new HistoricalLyricsClient().fetch(track, cancellation, trace); }
                     catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = HistoricalLyricsClient.failureReason(error); }
                     final HistoricalLyricsClient.Document answer = result; final String reason = failure;
                     final int resultReason = diagnostic;

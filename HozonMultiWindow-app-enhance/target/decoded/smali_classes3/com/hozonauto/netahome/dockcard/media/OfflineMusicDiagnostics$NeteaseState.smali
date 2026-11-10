@@ -36,10 +36,10 @@
 .method constructor <init>(IIII)V
     .registers 6
 
-    .line 119
+    .line 120
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 120
+    .line 121
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$100()I
 
     move-result v0
@@ -50,12 +50,12 @@
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->helperAfter:I
 
-    .line 121
+    .line 122
     iput p3, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->sourceBefore:I
 
     iput p4, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->sourceAfter:I
 
-    .line 122
+    .line 123
     invoke-static {}, Landroid/os/Process;->myUid()I
 
     move-result p1
@@ -66,14 +66,14 @@
 
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->user:I
 
-    .line 123
+    .line 124
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$200()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->readSequence:J
 
-    .line 124
+    .line 125
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$300()J
 
     move-result-wide p1
@@ -86,7 +86,7 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$308()J
 
-    .line 125
+    .line 126
     :cond_31
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$300()J
 
@@ -94,7 +94,7 @@
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->eventSequence:J
 
-    .line 126
+    .line 127
     return-void
 .end method
 
@@ -103,7 +103,7 @@
 .method fields()Ljava/lang/String;
     .registers 4
 
-    .line 129
+    .line 130
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -150,7 +150,7 @@
 
     move-result-object v0
 
-    .line 130
+    .line 131
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$400()[Ljava/lang/String;
 
     move-result-object v1
@@ -187,7 +187,7 @@
 
     move-result-object v0
 
-    .line 131
+    .line 132
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$500()[Ljava/lang/String;
 
     move-result-object v1
@@ -224,7 +224,7 @@
 
     move-result-object v0
 
-    .line 132
+    .line 133
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$500()[Ljava/lang/String;
 
     move-result-object v1
@@ -241,14 +241,14 @@
 
     move-result-object v0
 
-    .line 129
+    .line 130
     return-object v0
 .end method
 
 .method fingerprint()I
     .registers 6
 
-    .line 127
+    .line 128
     iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->flag:I
 
     add-int/lit8 v0, v0, 0x1

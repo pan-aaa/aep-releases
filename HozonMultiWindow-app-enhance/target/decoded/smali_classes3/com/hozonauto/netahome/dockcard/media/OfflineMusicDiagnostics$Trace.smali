@@ -30,10 +30,10 @@
 .method private constructor <init>(IJJJJ)V
     .registers 10
 
-    .line 71
+    .line 72
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 72
+    .line 73
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     iput-wide p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->selection:J
@@ -44,14 +44,14 @@
 
     iput-wide p8, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->request:J
 
-    .line 73
+    .line 74
     return-void
 .end method
 
 .method synthetic constructor <init>(IJJJJLcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
     .registers 11
 
-    .line 68
+    .line 69
     invoke-direct/range {p0 .. p9}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJ)V
 
     return-void

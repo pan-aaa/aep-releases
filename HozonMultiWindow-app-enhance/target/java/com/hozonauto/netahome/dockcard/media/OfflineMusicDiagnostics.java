@@ -16,7 +16,8 @@ public final class OfflineMusicDiagnostics {
     public static final int SELECT=18, AVAILABILITY=19, BROWSER_CONNECT=20, BROWSER_CLOSE=21,
             CALLBACK_DROP=22, CLEAR=23, CAPABILITY=24, METADATA=25, PLAYBACK=26, PACKAGE_CHANGE=27,
             SESSION_COMPAT=28, EXTERNAL_METADATA=29, EXTERNAL_PLAYBACK=30,
-            NETEASE_FLAG_INIT=31, NETEASE_FLAG_CHANGE=32, NETEASE_HELPER=33, NETEASE_DIRECTORY=34;
+            NETEASE_FLAG_INIT=31, NETEASE_FLAG_CHANGE=32, NETEASE_HELPER=33, NETEASE_DIRECTORY=34,
+            SEARCH_DIAGNOSTIC=35;
     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
@@ -32,7 +33,7 @@ public final class OfflineMusicDiagnostics {
             "document_accepted","document_rejected","host_present","host_no_document","host_geometry",
             "host_hidden","external_route","cache_hit","sample_rejected","view_draw",
             "selection","availability","browser_connect","browser_close","callback_drop","clear","capability","metadata","playback","package_change","session_compat","external_metadata","external_playback",
-            "netease_flag_init","netease_flag_change","netease_helper","netease_directory"};
+            "netease_flag_init","netease_flag_change","netease_helper","netease_directory","search_diagnostic"};
     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
@@ -171,6 +172,34 @@ public final class OfflineMusicDiagnostics {
                     source(8),new NeteaseState(3,flag?1:0,boundedBefore,after?1:0));
         } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
     }
+    private static final String[] SEARCH_FIELDS={"title_chars","artist_chars","album_chars",
+            "title_cf","artist_cf","album_cf","title_controls","artist_controls","album_controls",
+            "title_edge_zwsp","artist_edge_zwsp","album_edge_zwsp","returned_bucket","examined",
+            "title_pass","valid_pass","artist_pass","duration_pass","match_outcome"};
+    private static final class SearchState {
+        final int[] values;
+        SearchState(int[] captured) { values=captured.clone(); }
+        String fields() {
+            StringBuilder text=new StringBuilder();
+            for(int i=0;i<values.length;i++) text.append(' ').append(SEARCH_FIELDS[i]).append('=').append(values[i]);
+            return text.toString();
+        }
+    }
+    /** Observes one real search attempt with the caller's captured request identity. */
+    public static void search(Trace trace,int[] values) {
+        try {
+            if(trace==null || trace.request<=0 || values==null || values.length!=SEARCH_FIELDS.length) return;
+            SearchState snapshot=new SearchState(values);
+            int[] v=snapshot.values;
+            for(int i=0;i<12;i++) if(v[i]<0 || v[i]>512) return;
+            for(int i=3;i<12;i++) if(v[i]>v[i%3]) return;
+            if(v[12]<-1 || v[12]>4 || v[13]<0 || v[13]>3 || v[18]<0 || v[18]>3) return;
+            if(v[12]<0 ? v[13]!=0 : v[13]>v[12]) return;
+            for(int i=14;i<=17;i++) if(v[i]<0 || v[i]>v[i-1]) return;
+            if((v[18]==2 || v[18]==3) && v[17]==0) return;
+            enqueue(SEARCH_DIAGNOSTIC,OBSERVED,trace,null,snapshot);
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
     private static final class Writer {
         static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
                 new ArrayBlockingQueue<Runnable>(128),new ThreadFactory() {
@@ -186,6 +215,9 @@ public final class OfflineMusicDiagnostics {
         enqueue(stage,reason,trace,null);
     }
     private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail) {
+        enqueue(stage,reason,trace,detail,null);
+    }
+    private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search) {
         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
@@ -207,12 +239,12 @@ public final class OfflineMusicDiagnostics {
         Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
                 long[] io=RoadTestLog.ssDiagnosticCounters();
-                RoadTestLog.ssLog("music_diag","v="+(detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                RoadTestLog.ssLog("music_diag","v="+(search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
-                        +" source_overflow="+overflow+(detail==null?"":detail.fields()));
+                        +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields()));
             } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
         }});
     }

@@ -1,0 +1,63 @@
+{
+  "status": "sources-applied-generation-pending",
+  "revision": "V2.0.16",
+  "targets": [
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "baseSha256": "da85acab2b2eb33d4f3e2664999dbbf7fd51f839266f70013c583cd7ef0e16c6",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "candidateSha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235",
+      "approval": "independent combination review passed"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "baseSha256": "1a04c1ff6866b7442647eaa3e46e31c21f9d87f2cc7434aeca0b231953e98a2e",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "candidateSha256": "5ef901a7f353d306a0326c4f4e6a9a9afbd5ec3c833812c53e6b20099dcdcb9a",
+      "approval": "independent combination review passed"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "baseSha256": "a4b3c2dceefa9a0a0909b736af549e5e5254153bcf152cb22cc0cf0be430464e",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "candidateSha256": "f395e6464f22cd06ccb8109dee91cc831ade05b137c213332951dcbb5bd8c4ab",
+      "approval": "independent combination review passed"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "baseSha256": "662dfdeff88680c27325dae2e12cfaeddcf376157b564ac81dba37c6cbc23e6a",
+      "candidateSource": "patches/search-diagnostics-20261109/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "candidateSha256": "79c056162321b353b3f659ae6add5db6d0453cf86dc75bfdbd90425c86c9736b",
+      "approval": "independent combination review passed"
+    },
+    {
+      "target": "scripts/offline_music_export.py",
+      "baseSha256": "f27cffa016d6effe1e5d664266321ead0f463984cbda5edbc308e5afb801bfd0",
+      "candidateSource": "patches/search-diagnostics-export-repair-20261109/scripts/offline_music_export.py",
+      "candidateSha256": "5d89f941dd1fcf7ef03d02eabfa51b6d2aa264f67b4f0f5012c3c7fcec1bd26b",
+      "approval": "independent combination review passed"
+    },
+    {
+      "target": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "baseSha256": "63d29a71e41f4ed3c6253f0acfdbdc6e5f7aee2e0e6a99835c49002caf244bb4",
+      "candidateSource": "patches/lyric-intro-preview-v2-20261109/review/integration/source-bar-20261109/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "candidateSha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a",
+      "approval": "independent source-bar candidate review passed"
+    }
+  ],
+  "candidateReceptionSha256": "dff32e7526324113dcd0834e955b0dce8e7c94dd4a67269ae8a4a2a3f9ac2c26",
+  "thawSha256": "bb9aedf817f21c09f36d3da6b41c46481c86b9795cb6fab80ac78e1630076c27",
+  "changedInputs": [
+    "metadata/release-plan.json",
+    "scripts/offline_music_export.py",
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java"
+  ],
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "sourceFollowIncluded": false,
+  "strictNativeSupplyComplete": false
+}
