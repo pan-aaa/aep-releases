@@ -1,0 +1,19 @@
+{
+  "directory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-paused-multiwindow-20261110T134854",
+  "pidBefore": "27122",
+  "pidAfter": "27122",
+  "pidUnchanged": true,
+  "mountedSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "matchesV215": true,
+  "deviceWrites": false,
+  "readOnly": true,
+  "oldIncorrectTarget": "com.hozonauto.netahome",
+  "oldDirectory": "car1-paused-netease-20261110T130052",
+  "oldEvidenceDoesNotProveTargetProcess": true,
+  "lyricEventChainProven": false,
+  "commandReceiptSha256": "16fde721fa33155a4ecacc849e47cb661eff88dd218de8e10273af30f03a07b6",
+  "rawLocalOnly": true,
+  "logcatBytes": 60,
+  "logcatSha256": "ad323468101e1b5e8d70c79a34db116ada20b2ed5eb48edd057d62690b5d2711",
+  "correction": "13:00 pid/path targeted OEM NetaHome and cannot establish multiwindow process; 13:48 corrected target confirms original V215/PID27122. Neither bounded target logcat contains a lyric event chain."
+}

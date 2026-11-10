@@ -47,6 +47,8 @@ tags:
 
 ## 目标
 
+2026-11-10 现场取证纠错：下段13:00:52的PID/安装路径补采误指定`com.hozonauto.netahome`，不能证明多窗口进程。主线13:48:54改为实际`com.hozonauto.multiwindow`重新只读采集，前后PID27122、挂载SHA匹配V215；两次目标日志均仅60字节缓冲头，没有暂停清词完整事件链。此前独立挂载核验仍有效，旧误采材料保留。收据`patches/post-v216-follow-preflight-20261110/PAUSED-CAR1-TARGET-CORRECTION.json`。
+
 2026-11-10 暂停保词现场与累计组合接续：用户确认车1网易云暂停约5秒后歌词消失。静态发现HistoricalLyricProvider对暂停样本同样施加5000ms新鲜度，observe拒收后close→Session.close→McLyricEngine.disconnect清providerDocument；这与时间吻合，但当前现场缺目标诊断行，尚未证明实车命中路径。独立会话在paused-lyrics-zhayou-research-20261110核对已签V215/V216和保词候选；“吒友爱听”加入按钮消失调研，控制适配仍无实施授权。主线13:00:52只读保存PID/安装路径，13:00:53目标日志仅缓冲头，未控制播放或重启。
 
 QQ guard独审完成但候选不通过：Standards0、Spec1/P2，第二绑定构造时可能误撤销有效首连接。主线实际verify_review.py --sources退出0，核13852审查文件及11433来源，材料完整不等于候选通过；收据QQ-GUARD-INDEPENDENT-REJECTION.json，不接生产。封面与音源跟随累计候选统一34源生成126类、155类组合汇编回读通过，仍待封存及累计独审。SR已形成CAR1-SR-DECISION.md故障/补救决策表及实际车1框架声明补证，根因和像素修复尚未证实；导出器r2交独立复审。整体目标保持开放。
