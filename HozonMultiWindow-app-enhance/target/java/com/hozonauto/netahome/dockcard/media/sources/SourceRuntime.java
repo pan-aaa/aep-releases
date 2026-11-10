@@ -24,6 +24,28 @@ public final class SourceRuntime {
     private static Context context;
     private static SourceCard card;
     private static BrowserSession browser;
+    private static volatile PlaybackSourceFollower follower;
+    private static android.media.session.MediaSession.Token followedToken;
+    private static boolean followedBinding;
+    private static WeakReference<View> directoryRoot = new WeakReference<View>(null);
+    private static OemNotice pendingOem;
+    private static volatile OemNotice latestOem;
+    private static volatile long explicitSelectionEpoch;
+    private static volatile SelectionGuard.Stamp oemAwaitingInfo;
+    private static long oemWaitAt;
+    private static final long OEM_PENDING_MS = 10000L;
+    private static final Runnable OEM_DELIVERY = new Runnable() {
+        @Override public void run() { deliverPendingOem(); }
+    };
+    static final class OemNotice {
+        final int id; final long explicitEpoch; final WeakReference<View> root;
+        final WeakReference<Object> manager, callback;
+        final boolean hadRoot; final long at = android.os.SystemClock.elapsedRealtime();
+        OemNotice(Object controller, Object sink, int source, View view) {
+            id = source; explicitEpoch = explicitSelectionEpoch; root = new WeakReference<View>(view); hadRoot = view != null;
+            manager = new WeakReference<Object>(controller); callback = new WeakReference<Object>(sink);
+        }
+    }
     private static MediaMetadata metadata;
     private static PlaybackState state;
     private static String status = "媒体信息未连接";
@@ -38,26 +60,32 @@ public final class SourceRuntime {
             SourceCatalog.Entry selected = SourceCatalog.byUi(SelectionGuard.current().uiId);
             boolean ours = false;
             for (SourceCatalog.Entry entry : SourceCatalog.entries()) if (entry.external() && entry.packageName.equals(pkg)) { ours = true; com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(27, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(entry.uiId)); }
-            if (!ours) { SourcePicker.packagesChanged(); return; }
+            if (!ours) { SourcePicker.packagesChanged(); PlaybackSourceFollower live = follower; if (live != null) live.packagesChanged(pkg); return; }
             if (selected != null && selected.packageName.equals(pkg)) {
                 closeBrowser(); SelectionGuard.reconnect(); clear("应用已变化，媒体信息已清空");
             }
             refreshDirectory();
             SourcePicker.packagesChanged();
+            PlaybackSourceFollower live = follower; if (live != null) live.packagesChanged(pkg);
         }
     };
     private SourceRuntime() { }
     public static void init(Object directoryHelper) {
-        SelectionGuard.main(); helper = new WeakReference<Object>(directoryHelper);
-        try { context = ((Context) SourceDirectory.field(directoryHelper, "mContext")).getApplicationContext(); }
+        SelectionGuard.main(); if (helper.get() != directoryHelper) stopFollower(); helper = new WeakReference<Object>(directoryHelper);
+        try {
+            context = ((Context) SourceDirectory.field(directoryHelper, "mContext")).getApplicationContext();
+            Object binding = SourceDirectory.field(directoryHelper, "mDockCardItemMediaBinding");
+            directoryRoot = new WeakReference<View>((View) SourceDirectory.invoke(binding, "getRoot", new Class<?>[0]));
+            startFollower();
+        }
         catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
     }
     public static void bind(Object owner) {
         SelectionGuard.main();
-        if (holder.get() == owner && card != null) return;
+        if (holder.get() == owner && card != null) { startFollower(); return; }
         View oldRoot = boundRoot.get();
         if (oldRoot != null && attachListener != null) oldRoot.removeOnAttachStateChangeListener(attachListener);
-        unregisterPackages(); closeBrowser();
+        stopFollower(); unregisterPackages(); closeBrowser();
         SelectionGuard.reconnect(); cancelSeek();
         holder = new WeakReference<Object>(owner);
         final SourceCard nextCard;
@@ -75,16 +103,17 @@ public final class SourceRuntime {
                 holder = new WeakReference<Object>(live);
                 registerPackages(); refreshDirectory();
                 if (SelectionGuard.externalSelected()) reconnect();
+                startFollower();
             }
             @Override public void onViewDetachedFromWindow(View view) {
                 if (boundRoot.get() != view) return;
-                closeBrowser(); SelectionGuard.reconnect(); clear("卡片已断开"); unregisterPackages();
+                stopFollower(); closeBrowser(); SelectionGuard.reconnect(); clear("卡片已断开"); unregisterPackages();
                 SourcePicker.dismissFor(view);
                 cancelSeek(); card = null; holder.clear();
             }
         };
         nextCard.root.addOnAttachStateChangeListener(attachListener);
-        if (card != null) { registerPackages(); if (SelectionGuard.externalSelected()) reconnect(); }
+        if (card != null) { registerPackages(); if (SelectionGuard.externalSelected()) reconnect(); startFollower(); }
     }
     static void directoryChanged(SourceCatalog.Entry fallback, Set<String> keys) {
         SelectionGuard.main(); SourceCatalog.Entry current = SourceCatalog.byUi(SelectionGuard.current().uiId);
@@ -113,7 +142,8 @@ public final class SourceRuntime {
     }
 
     public static void beforeSelect(int nextId) {
-        SelectionGuard.main(); SourceCatalog.Entry entry = SourceCatalog.byUi(nextId);
+        SelectionGuard.main(); explicitSelectionEpoch++; oemAwaitingInfo = null; OemMetadataSnapshot.cancel(); PlaybackSourceFollower live = follower; if (live != null) live.manualSelection();
+        followedBinding = false; followedToken = null; SourceCatalog.Entry entry = SourceCatalog.byUi(nextId);
         if (entry == null && nextId != 0) throw new IllegalArgumentException("Unknown source handle");
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
         if (nextId != 0 && previous != null && previous.external() && browser != null) browser.command(PAUSE, 0);
@@ -131,6 +161,164 @@ public final class SourceRuntime {
             Object manager = manager();
             SourceDirectory.invoke(manager, "removeMediaInfo", new Class<?>[]{int.class}, nextId);
         } catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }
+    }
+    private static void startFollower() {
+        if (follower == null && context != null && card != null && card.root.isAttachedToWindow() && directoryRoot.get() == card.root) {
+            follower = new PlaybackSourceFollower(context); follower.start();
+        }
+        if (card != null && card.root.isAttachedToWindow() && directoryRoot.get() == card.root) {
+            synchronized (SourceRuntime.class) { if (pendingOem != null) { MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY); } }
+        }
+    }
+    private static void stopFollower() {
+        PlaybackSourceFollower old = follower; follower = null;
+        if (old != null) old.close(); followedToken = null; followedBinding = false; oemAwaitingInfo = null; OemMetadataSnapshot.cancel();
+    }
+    static boolean followerActive(PlaybackSourceFollower value) {
+        return value != null && follower == value && card != null && card.root.isAttachedToWindow() && directoryRoot.get() == card.root && holder.get() != null;
+    }
+    static boolean followJoined(SourceCatalog.Entry entry) {
+        Object h = helper.get(); return entry != null && h != null && SourceDirectory.joined(h, entry);
+    }
+    /** Called only by the real OEM source notification, before its old selection-only filter. */
+    public static void onOemSourceChanged(Object controller, Object sink, int id) {
+        synchronized (SourceRuntime.class) {
+            latestOem = new OemNotice(controller, sink, id, directoryRoot.get());
+            if (!SourceCatalog.isOem(id)) { pendingOem = null; FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, id, 0, 0, 0); return; }
+            pendingOem = latestOem;
+            MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY);
+        }
+    }
+    public static boolean dispatchOemInfo(Object sink, Object value) {
+        return OemMetadataSnapshot.dispatchNative(sink, value);
+    }
+    static boolean latestOem(OemNotice notice) { return latestOem == notice && notice.explicitEpoch == explicitSelectionEpoch; }
+    static boolean snapshotCurrent(OemNotice notice, SelectionGuard.Stamp stamp, PlaybackSourceFollower caller,
+                                   Object owner, View root, Object directory) {
+        SelectionGuard.main();
+        if (!latestOem(notice) || !SelectionGuard.accepts(stamp) || stamp.uiId != notice.id
+                || !followerActive(caller) || holder.get() != owner || card.root != root || helper.get() != directory) return false;
+        SourceCatalog.Entry entry = SourceCatalog.byUi(notice.id);
+        if (entry == null || !followJoined(entry)) return false;
+        try {
+            java.util.List<?> rows = (java.util.List<?>) SourceDirectory.field(directory, "iconList");
+            return !rows.isEmpty() && ((Integer) SourceDirectory.invoke(rows.get(0), "getMediaSource", new Class<?>[0])).intValue() == notice.id
+                    && ((Integer) SourceDirectory.invoke(manager(), "getCurrentMode", new Class<?>[0])).intValue() == notice.id;
+        } catch (ReflectiveOperationException | RuntimeException unavailable) { return false; }
+    }
+    private static void deliverPendingOem() {
+        SelectionGuard.main();
+        final OemNotice notice;
+        synchronized (SourceRuntime.class) { notice = pendingOem; }
+        if (notice == null) return;
+        long remaining = OEM_PENDING_MS - (android.os.SystemClock.elapsedRealtime() - notice.at);
+        // Passive binds may occur between two actual notifications; only a new explicit selection retires them.
+        boolean fresh = notice.explicitEpoch == explicitSelectionEpoch;
+        if (remaining <= 0 || !fresh || (notice.hadRoot && notice.root.get() != directoryRoot.get())) {
+            synchronized (SourceRuntime.class) { if (pendingOem == notice) pendingOem = null; }
+            FollowDiagnostics.record(FollowDiagnostics.STALE, notice.id, 0, 0, 0); return;
+        }
+        PlaybackSourceFollower live = follower;
+        if (live == null || !followerActive(live)) {
+            FollowDiagnostics.record(FollowDiagnostics.OEM_PENDING, notice.id, 0, 0, 0);
+            synchronized (SourceRuntime.class) {
+                if (pendingOem == notice) { MAIN.removeCallbacks(OEM_DELIVERY); MAIN.postDelayed(OEM_DELIVERY, remaining); }
+            }
+            return;
+        }
+        synchronized (SourceRuntime.class) {
+            if (pendingOem != notice) return;
+            pendingOem = null;
+        }
+        SourceCatalog.Entry entry = SourceCatalog.byUi(notice.id);
+        if (entry == null || !followJoined(entry)) { FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
+        if (latestOem(notice) && live.acceptsOem(notice.id, SelectionGuard.externalSelected()) && followOem(live, notice.id)) {
+            FollowDiagnostics.record(FollowDiagnostics.OEM_BOUND, notice.id, 0, 0, 0);
+            OemMetadataSnapshot.request(notice, SelectionGuard.current(), live, holder.get(), card.root, helper.get());
+        }
+    }
+    static boolean followTokenValid(android.media.session.MediaController actual) {
+        PlaybackSourceFollower live = follower;
+        return live != null && followerActive(live) && live.permits(actual);
+    }
+    static void observeOemWait(PlaybackSourceFollower caller) {
+        SelectionGuard.Stamp waiting = oemAwaitingInfo;
+        if (!followerActive(caller) || waiting == null || !SelectionGuard.accepts(waiting)) return;
+        int reason = android.os.SystemClock.elapsedRealtime() - oemWaitAt >= 10000L
+                ? FollowDiagnostics.OEM_INFO_TIMEOUT : FollowDiagnostics.OEM_INFO_WAIT;
+        FollowDiagnostics.record(reason, waiting.uiId, 0, 0, 0);
+    }
+    static void followUnavailable(PlaybackSourceFollower caller) {
+        if (!followerActive(caller) || !followedBinding || followedToken == null) return;
+        com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
+        closeBrowser(); SelectionGuard.reconnect(); cancelSeek(); followedToken = null;
+        SourceCapabilities.begin(SelectionGuard.current());
+        SourceCapabilities.lyrics(SelectionGuard.current(), "自动跟随等待明确播放会话");
+        clear("自动跟随等待明确播放会话");
+    }
+    /** Passive path: deliberately never delegates to beforeSelect/onPageSelect/setCurrentMode. */
+    @SuppressWarnings("unchecked")
+    private static void followSelection(SourceCatalog.Entry entry) throws ReflectiveOperationException {
+        Object h = helper.get();
+        java.util.List<Object> rows = (java.util.List<Object>) SourceDirectory.field(h, "iconList");
+        if (rows.size() > 128) throw new IllegalStateException("Source list bound");
+        Object selectedBean = null;
+        for (Object bean : rows) if (bean != null && ((Integer) SourceDirectory.invoke(bean, "getMediaSource", new Class<?>[0])).intValue() == entry.uiId) { selectedBean = bean; break; }
+        if (selectedBean == null) throw new IllegalStateException("Source no longer joined");
+        SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
+        com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
+        closeBrowser(); cancelSeek(); followedToken = null; oemAwaitingInfo = null; OemMetadataSnapshot.cancel();
+        SelectionGuard.select(entry); followedBinding = true;
+        com.hozonauto.netahome.dockcard.media.McLyricEngine.onNativeIngress();
+        invalidateLyrics(previous, entry);
+        clear("等待新音源的实际媒体信息");
+        // Reorder only the existing bean before saving. This also works before the adapter is ready.
+        rows.remove(selectedBean); rows.add(0, selectedBean);
+        SourceDirectory.persist(h, entry.uiId); SourceDirectory.refreshView(h);
+        if (!entry.external()) {
+            Object manager = manager();
+            SourceDirectory.set(manager, "mCurrentMode", Integer.valueOf(entry.uiId));
+            SourceDirectory.invoke(manager, "removeMediaInfo", new Class<?>[]{int.class}, entry.uiId);
+            card.prepareOem();
+            // Real host empty UI is a display fallback, not a synthetic media snapshot or playback request.
+            Object owner = holder.get();
+            Method empty = owner.getClass().getDeclaredMethod("updateEmptyView", int.class);
+            empty.setAccessible(true); empty.invoke(owner, entry.uiId);
+            oemWaitAt = android.os.SystemClock.elapsedRealtime(); oemAwaitingInfo = SelectionGuard.current();
+            FollowDiagnostics.record(FollowDiagnostics.OEM_INFO_WAIT, entry.uiId, 0, 0, 0);
+        }
+        SourceBar.refreshOwner();
+    }
+    static boolean followPublic(PlaybackSourceFollower caller, SourceCatalog.Entry entry,
+                                android.media.session.MediaController actual) {
+        SelectionGuard.main();
+        if (!followerActive(caller) || !followJoined(entry) || !caller.permits(actual)) return false;
+        if (followedToken != null && followedToken.equals(actual.getSessionToken()) && browser != null && browser.matchesToken(actual.getSessionToken())) return true;
+        // Retain an explicit route only when its actual token and current identity match.
+        if (!followedBinding && SelectionGuard.current().uiId == entry.uiId && browser != null && browser.matchesToken(actual.getSessionToken())) return true;
+        try {
+            followSelection(entry);
+            followedToken = actual.getSessionToken();
+            SelectionGuard.Stamp stamp = SelectionGuard.current();
+            browser = new BrowserSession(context, entry, stamp, new BrowserSession.Sink() {
+                @Override public void changed(SelectionGuard.Stamp observed, MediaMetadata value, PlaybackState playback, String reason) {
+                    if (!SelectionGuard.accepts(observed)) return;
+                    if (metadata != value) cancelSeek(); metadata = value; state = playback; status = reason; render();
+                }
+            });
+            browser.connectObserved(actual); render(); return !browser.closed();
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            followUnavailable(caller); FollowDiagnostics.record(FollowDiagnostics.HOST, entry.uiId, 0, 0, 0); return false;
+        }
+    }
+    static boolean followOem(PlaybackSourceFollower caller, int id) {
+        SelectionGuard.main(); SourceCatalog.Entry entry = SourceCatalog.byUi(id);
+        if (!followerActive(caller) || entry == null || entry.external() || !followJoined(entry)) return false;
+        if (SelectionGuard.current().uiId == id) return true;
+        try { followSelection(entry); return true; }
+        catch (ReflectiveOperationException | RuntimeException error) {
+            FollowDiagnostics.record(FollowDiagnostics.HOST, id, 0, 0, 0); return false;
+        }
     }
     public static int selectedExternalId() { return SelectionGuard.externalSelected() ? SelectionGuard.current().uiId : 0; }
     /** Called from the holder selection callback. Returns true when external routing consumed it. */
@@ -268,6 +456,12 @@ public final class SourceRuntime {
         try {
             int id=((Integer) SourceDirectory.invoke(info, "getSourceType", new Class<?>[0])).intValue();
             boolean allowed=allowOemMetadata(id);
+            SelectionGuard.Stamp waiting = oemAwaitingInfo;
+            if (allowed && waiting != null && waiting.uiId == id && SelectionGuard.accepts(waiting)) {
+                // Ingress receipt only: the original host still owns cache population and UI delivery.
+                oemAwaitingInfo = null;
+                FollowDiagnostics.record(FollowDiagnostics.OEM_INFO_ACCEPTED, id, 0, 0, 0);
+            }
             com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,allowed?1:10,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(id));
             return allowed;
         }

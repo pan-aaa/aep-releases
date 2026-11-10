@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "scope": "exclusive analysis payload; not an APK or runtime certification",
+  "files": {
+    "capture_evidence.py": {
+      "bytes": 7560,
+      "sha256": "dbee4b3795a8a59db38fd3f9684f1a5e31114d4ab858a35957bdfeaaccece097"
+    },
+    "CHECKPOINT.json": {
+      "bytes": 1713,
+      "sha256": "48281598f9d90f3860b1b9d13a9f96ae488ed5b01a71c78353dcfefb7eed53e0"
+    },
+    "DIAGNOSTIC-CONTRACT.md": {
+      "bytes": 11159,
+      "sha256": "e683d3e3c18019b15ab1b6b2f5ed6e81684787e2c72845fa895bee0010e751b0"
+    },
+    "evidence/framework-method-index.json": {
+      "bytes": 4124,
+      "sha256": "b4234241423070ed888bb662c502482650803a08768e26e53e55c39d8caa8e14"
+    },
+    "evidence/framework-methods.txt": {
+      "bytes": 26080,
+      "sha256": "99416a97d7829b98846762cccb08fea87df2fbcfdd5a6e7aee0c29363cf3e960"
+    },
+    "evidence/framework-position-callback-declarations.txt": {
+      "bytes": 198,
+      "sha256": "84b41f50413f4ddd1d12266a33197338bc56d9965b1b45fbf0977ca5855bc170"
+    },
+    "evidence/unity-readback-method-index.json": {
+      "bytes": 1949,
+      "sha256": "fa9a6f4a4ee32252c46f9b09af9a8d941b10b2effee8c8ebb3f65165437a48f7"
+    },
+    "evidence/v215-method-index.json": {
+      "bytes": 7263,
+      "sha256": "05c6d91b8ece083f1c2aba06ffa434e2e5e578253ae1ece77056276f3cd2a7bf"
+    },
+    "evidence/v215-selected-methods.json": {
+      "bytes": 443488,
+      "sha256": "b1cc68ed01cd49c3c71523e15721780b0c6df3e0d38f46d085060a741de287cd"
+    },
+    "inputs/apk-page-comparison.json": {
+      "bytes": 36660,
+      "sha256": "978dc85bdb7f0a7e28da17c2f073ae8a889da82f8321b9bdf230bd7054a62620"
+    },
+    "inputs/CardScrollLayout.smali": {
+      "bytes": 115328,
+      "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f"
+    },
+    "inputs/CORRELATION.json": {
+      "bytes": 10661,
+      "sha256": "fb27214d5733bfdb2dfdd93310b7c20526f8b894049d490e3adf60e837721e36"
+    },
+    "inputs/existing-sr-diag-READING.md": {
+      "bytes": 5970,
+      "sha256": "bf43b67bf367c437708117c4d624e616cbc7fc83bfcaa8ddb9bc46b88e99ef74"
+    },
+    "inputs/existing-sr-diag-REPORT.md": {
+      "bytes": 6745,
+      "sha256": "d9cf17ff9abdcd8fa35a5426456e85b624c9fe8e0a018df2e530fb6cc6fb07fc"
+    },
+    "inputs/framework-dump-inspection-failure.json": {
+      "bytes": 1561,
+      "sha256": "3e20de6237e6a3f92c24cb5dc27166b585037ed68fac52d7c31f1f00c8c6e272"
+    },
+    "inputs/FRAMEWORK-INSPECTION.json": {
+      "bytes": 608,
+      "sha256": "2a1c63b2fd6fbe577a207fd47aff73cf442f385ba2b3304c97429c814258ccf4"
+    },
+    "inputs/smali-exact-comparison.json": {
+      "bytes": 1910,
+      "sha256": "a655ea1ad18256d8edc924618a1c100d197d9bbbe16933762e7a0e515351fe18"
+    },
+    "inputs/SurfaceView.smali": {
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    "inputs/UnityViewHelper.smali": {
+      "bytes": 32449,
+      "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1"
+    },
+    "REPORT.md": {
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086"
+    },
+    "SOURCE-PINS.json": {
+      "bytes": 4383,
+      "sha256": "69d37605caa18e74aa00ee5ddce656ca9931555609239db064189952869eb7ad"
+    },
+    "VERIFICATION.json": {
+      "bytes": 947,
+      "sha256": "4d4250c9cd9eca9cb449bcc7fa50b9d85b41963eca9bd23b4d4c8e93964a177b"
+    },
+    "verify_evidence.py": {
+      "bytes": 3048,
+      "sha256": "2eac9cb9578de59dbbd4242a434152241be62eb298857400570b445ec0c58f77"
+    }
+  }
+}

@@ -20,6 +20,8 @@ public final class McLyricEngine {
     private static boolean explicitPlayback, metadataFallback = true;
     private static final AtomicLong INGRESS = new AtomicLong();
     private static LyricDocument nativeWindow, providerDocument;
+    private static boolean providerDocumentPresented;
+    private static PausedDisplay pausedDisplay;
     private static int nativeIndex = -1;
     private static long nativeLineProgressMs;
     private static LyricProtocol.Session session;
@@ -27,6 +29,8 @@ public final class McLyricEngine {
     private static long historicalProgressReceiptMs = -1;
     private static boolean historicalAwaitProgress;
     private static HistoricalLyricProvider.Sample historicalSample;
+    private static HistoricalLyricProvider.Sample confirmedPause;
+    private static SelectionGuard.Stamp confirmedPauseSelection;
     // This registration belongs only to the existing historical implementation.
     private static final HistoricalLyricProvider HISTORICAL = new HistoricalLyricProvider(
             new HistoricalLyricProvider.PlaybackReader() {
@@ -86,10 +90,25 @@ public final class McLyricEngine {
                 clearTrack(9); diagnostic("playback_track", error); return;
             }
             if (update != null && update.identity == track && track != null && update.source == track.source) {
+                long age = SystemClock.elapsedRealtime() - update.receivedMs;
+                PausedDisplay held = retainedPause();
+                // Reject a late duplicate before it can change either the display or captured sample.
+                if (!update.playing && (age < 0 || age > 5000L)
+                        && pausedDocumentAt(update.positionMs)) return;
                 explicitPlayback = true;
-                long age = Math.max(0L, SystemClock.elapsedRealtime() - update.receivedMs);
+                age = Math.max(0L, age);
+                if (held == null || update.playing || update.positionMs != held.progressMs || age > 5000L)
+                    pausedDisplay = null;
+                confirmedPause = null; confirmedPauseSelection = null;
                 setPosition(update.positionMs + (update.playing ? age : 0L), update.playing);
-                captureHistorical(update.receivedMs, update.positionMs, update.playing); render();
+                captureHistorical(update.receivedMs, update.positionMs, update.playing);
+                // Metadata/progress getters alone cannot establish a real pause episode.
+                if (!update.playing && age <= 5000L && historicalSample != null
+                        && historicalSample.track == track && historicalSample.state == LyricProtocol.PAUSED
+                        && historicalSample.observedElapsedMs == update.receivedMs) {
+                    confirmedPause = historicalSample; confirmedPauseSelection = update.selection;
+                }
+                render();
             }
         }
     };
@@ -229,16 +248,20 @@ public final class McLyricEngine {
         try {
             refreshTrack();
             if (track == null) return;
+            long receivedMs = historicalProgressReceiptMs >= 0
+                    ? historicalProgressReceiptMs : SystemClock.elapsedRealtime();
+            long age = SystemClock.elapsedRealtime() - receivedMs;
+            PausedDisplay held = retainedPause();
+            if (!playing && (age < 0 || age > 5000L) && pausedDocumentAt(positionMs)) return;
+            age = Math.max(0L, age);
             // Native windows have no timestamps: discard them on a backwards seek or a large jump.
             long expected = positionNow();
             if (positionMs < progressMs || Math.abs(positionMs - expected) > 5000L) {
                 nativeWindow = null; nativeIndex = -1;
                 metadataFallback = true;
             }
-            long receivedMs = historicalProgressReceiptMs >= 0
-                    ? historicalProgressReceiptMs : SystemClock.elapsedRealtime();
-            long age = Math.max(0L, SystemClock.elapsedRealtime() - receivedMs);
             historicalAwaitProgress = false;
+            if (held == null || playing || positionMs != held.progressMs || age > 5000L) pausedDisplay = null;
             setPosition(positionMs + (playing ? age : 0L), playing);
             captureHistorical(receivedMs, positionMs, playing); render();
         } catch (ReflectiveOperationException | RuntimeException error) { diagnostic("progress", error); }
@@ -291,6 +314,8 @@ public final class McLyricEngine {
         generation++;
         track = null; trackIngress = -1; historicalSample = null; historicalAttempt = -1;
         nativeWindow = null; providerDocument = null; nativeIndex = -1;
+        providerDocumentPresented = false; pausedDisplay = null;
+        confirmedPause = null; confirmedPauseSelection = null;
         progressMs = 0; positionAtMs = 0; nativeAtMs = 0; nativeLineAtMs = 0;
         nativeLineProgressMs = 0; nativeDurationMs = 8000L; playing = false;
         explicitPlayback = false; metadataFallback = true;
@@ -313,6 +338,8 @@ public final class McLyricEngine {
     }
 
     private static void setPosition(long value, boolean active) {
+        if (active || Math.max(0L, value) != progressMs) pausedDisplay = null;
+        if (active) { confirmedPause = null; confirmedPauseSelection = null; }
         progressMs = Math.max(0L, value); playing = active; positionAtMs = SystemClock.elapsedRealtime();
     }
 
@@ -323,6 +350,7 @@ public final class McLyricEngine {
             throw new IllegalStateException("No attached current track");
         synchronized (McLyricEngine.class) {
             if (trackIngress != INGRESS.get()) throw new IllegalStateException("Ingress changed");
+            pausedDisplay = null; providerDocumentPresented = false;
             if (session != null) { session.closed = true; providerDocument = null; }
             session = new LyricProtocol.Session(provider, track, trackIngress);
         }
@@ -352,14 +380,16 @@ public final class McLyricEngine {
                     || now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS) return false;
             sender.lastSequence = sequence; sender.lastReceivedMs = now;
             if (kind != LyricProtocol.DISCONNECT) {
-                if (kind == LyricProtocol.DOCUMENT) providerDocument = document;
-                else if (kind == LyricProtocol.CLEAR) providerDocument = null;
+                pausedDisplay = null;
+                if (kind == LyricProtocol.DOCUMENT) { providerDocument = document; providerDocumentPresented = false; }
+                else if (kind == LyricProtocol.CLEAR) { providerDocument = null; providerDocumentPresented = false; }
                 if (position < progressMs || Math.abs(position - positionNow()) > 5000L) {
                     nativeWindow = null; nativeIndex = -1; metadataFallback = true;
                 }
                 setPosition(position, state == LyricProtocol.PLAYING);
                 if (state == LyricProtocol.STOPPED) {
                     providerDocument = null; nativeWindow = null; nativeIndex = -1; metadataFallback = true;
+                    providerDocumentPresented = false;
                 }
             }
         }
@@ -369,7 +399,76 @@ public final class McLyricEngine {
 
     static void disconnect(LyricProtocol.Session sender) {
         sender.closed = true;
-        if (sender == session) { session = null; providerDocument = null; restorePlayback(); render(); }
+        if (sender == session) {
+            session = null; providerDocument = null; providerDocumentPresented = false; pausedDisplay = null;
+            restorePlayback(); render();
+        } else if (pausedDisplay != null && pausedDisplay.owner == sender) {
+            pausedDisplay = null; restorePlayback(); render();
+        }
+    }
+
+    /** Retire only the historical Run's already accepted stale paused sample, without renewing a lease. */
+    static boolean retireHistoricalPause(LyricProtocol.Session sender, HistoricalLyricProvider.Sample sample) {
+        LyricProtocol.requireLocalMain();
+        synchronized (McLyricEngine.class) {
+            long now = SystemClock.elapsedRealtime();
+            if (sender == null || sender != session || sender.closed
+                    || !"historical.metadata.search".equals(sender.provider)
+                    || host == null || !host.root.isAttachedToWindow() || track == null
+                    || sender.track != track || sender.ingress != trackIngress || trackIngress != INGRESS.get()
+                    || sample == null || sample != historicalSample || sample.track != track
+                    || sample.state != LyricProtocol.PAUSED || sample.positionMs != progressMs
+                    || now < sample.observedElapsedMs || now - sample.observedElapsedMs <= 5000L
+                    || now < sender.lastReceivedMs || now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS
+                    || playing || !explicitPlayback || historicalAwaitProgress || confirmedPause == null
+                    || confirmedPause.track != track || confirmedPause.state != LyricProtocol.PAUSED
+                    || sample.sequence < confirmedPause.sequence
+                    || sample.observedElapsedMs < confirmedPause.observedElapsedMs
+                    || !SelectionGuard.accepts(confirmedPauseSelection) || !SelectionGuard.permitsAnonymousOem()
+                    || providerDocument == null || !providerDocumentPresented) return false;
+            pausedDisplay = new PausedDisplay(sender, sample, confirmedPauseSelection, documentPositionNow());
+            sender.closed = true; session = null; providerDocument = null; providerDocumentPresented = false;
+        }
+        render();
+        return true;
+    }
+
+    /** Read-only duplicate rejection also covers the interval before the first Run retirement. */
+    private static boolean pausedDocumentAt(long position) {
+        PausedDisplay held = retainedPause();
+        if (held != null) return position == held.progressMs;
+        return host != null && host.root.isAttachedToWindow() && track != null
+                && trackIngress == INGRESS.get() && !playing && explicitPlayback && !historicalAwaitProgress
+                && position == progressMs && session != null && !session.closed
+                && session.track == track && session.ingress == trackIngress
+                && "historical.metadata.search".equals(session.provider)
+                && providerDocument != null && providerDocumentPresented
+                && confirmedPause != null && confirmedPause.track == track
+                && confirmedPause.state == LyricProtocol.PAUSED
+                && SelectionGuard.accepts(confirmedPauseSelection) && SelectionGuard.permitsAnonymousOem()
+                && historicalSample != null && historicalSample.track == track
+                && historicalSample.state == LyricProtocol.PAUSED && historicalSample.positionMs == position
+                && historicalSample.sequence >= confirmedPause.sequence
+                && historicalSample.observedElapsedMs >= confirmedPause.observedElapsedMs;
+    }
+
+    private static PausedDisplay retainedPause() {
+        PausedDisplay held = pausedDisplay;
+        return held != null && held.host == host && host != null && host.root.isAttachedToWindow()
+                && held.track == track && held.ingress == trackIngress && trackIngress == INGRESS.get()
+                && historicalSample != null && historicalSample.track == track
+                && historicalSample.state == LyricProtocol.PAUSED && historicalSample.positionMs == held.progressMs
+                && historicalSample.sequence >= held.sample.sequence
+                && historicalSample.observedElapsedMs >= held.sample.observedElapsedMs
+                && !playing && held.progressMs == progressMs
+                && !historicalAwaitProgress && SelectionGuard.accepts(held.selection)
+                && SelectionGuard.permitsAnonymousOem() ? held : null;
+    }
+
+    private static LyricDocument displayDocument() {
+        PausedDisplay held = retainedPause();
+        return nativeWindow != null ? nativeWindow : providerDocument != null ? providerDocument
+                : held == null ? null : held.document;
     }
 
     private static void restorePlayback() {
@@ -391,7 +490,7 @@ public final class McLyricEngine {
         s.sampleAge=historicalAwaitProgress?6:historicalSample==null?0:
                 LyricHealth.age(historicalSample.observedElapsedMs,SystemClock.elapsedRealtime());
         HISTORICAL.healthState(s);
-        LyricDocument doc=nativeWindow!=null?nativeWindow:providerDocument;
+        LyricDocument doc=displayDocument();
         if(doc!=null) { s.document=doc==nativeWindow?1:2;s.rows=LyricHealth.bucket(doc.lines().size()); }
     }
     static void render() {
@@ -408,13 +507,16 @@ public final class McLyricEngine {
         long now = SystemClock.elapsedRealtime();
         if (session != null && now - session.lastReceivedMs >= LyricProtocol.LEASE_MS) {
             session.closed = true; session = null; providerDocument = null;
+            providerDocumentPresented = false;
             restorePlayback();
         }
         if (nativeWindow != null && now - nativeAtMs >= NATIVE_LEASE_MS) {
             nativeWindow = null; nativeIndex = -1; metadataFallback = true;
         }
-        LyricDocument selected = nativeWindow != null ? nativeWindow : providerDocument;
-        long lyricPosition = documentPositionNow();
+        PausedDisplay held = retainedPause();
+        if (held == null) pausedDisplay = null;
+        LyricDocument selected = displayDocument();
+        long lyricPosition = held != null && selected == held.document ? held.positionMs : documentPositionNow();
         int index = selected == null ? -1 : selected == nativeWindow ? nativeIndex : selected.indexAt(lyricPosition);
         long duration = selected == nativeWindow ? nativeDurationMs
                 : selected == null ? 8000L : selected.lineDuration(index, track == null ? 0 : track.durationMs);
@@ -422,8 +524,10 @@ public final class McLyricEngine {
                 : selected == null ? 0 : selected.elapsedInLine(index, lyricPosition);
         synchronized (McLyricEngine.class) {
             boolean current = track != null && trackIngress == INGRESS.get();
-            host.present(current ? selected : null, current ? index : -1, duration, elapsed, playing,
+            boolean presented = host.present(current ? selected : null, current ? index : -1, duration, elapsed, playing,
                     generation, metadataFallback || !current, track);
+            providerDocumentPresented = presented && current && selected != null && selected == providerDocument
+                    && session != null && !session.closed;
         }
         scheduleExpiry();
     }
@@ -454,6 +558,7 @@ public final class McLyricEngine {
     private static void ensureHistoricalProvider() {
         if (host == null || !host.root.isAttachedToWindow() || track == null || historicalAwaitProgress
                 || trackIngress != INGRESS.get() || historicalSample == null
+                || retainedPause() != null
                 || HISTORICAL.runningFor(track) || (session != null && !session.closed)
                 || historicalAttempt == historicalSample.sequence) return;
         historicalAttempt = historicalSample.sequence;
@@ -496,6 +601,23 @@ public final class McLyricEngine {
         PendingState(LyricProtocol.Track key, int src, boolean active) {
             identity = key; source = src; playing = active; revision = INGRESS.get();
             receivedMs = SystemClock.elapsedRealtime(); positionMs = positionNow();
+        }
+    }
+
+    /** One display-only record; it cannot submit, fetch, advance playback or schedule work. */
+    private static final class PausedDisplay {
+        final LyricProtocol.Session owner;
+        final LyricProtocol.Track track;
+        final LyricHost host;
+        final LyricDocument document;
+        final HistoricalLyricProvider.Sample sample;
+        final SelectionGuard.Stamp selection;
+        final long ingress, progressMs, positionMs;
+        PausedDisplay(LyricProtocol.Session retired, HistoricalLyricProvider.Sample accepted,
+                      SelectionGuard.Stamp selected, long position) {
+            owner = retired; track = McLyricEngine.track; host = McLyricEngine.host;
+            document = providerDocument; sample = accepted; selection = selected;
+            ingress = trackIngress; progressMs = McLyricEngine.progressMs; positionMs = position;
         }
     }
 

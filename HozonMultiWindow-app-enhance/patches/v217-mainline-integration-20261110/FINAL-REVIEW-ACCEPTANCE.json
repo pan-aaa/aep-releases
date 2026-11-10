@@ -1,0 +1,14 @@
+{
+  "status": "accepted-final-independent-production-review",
+  "revision": "V2.0.17",
+  "review": "patches/v217-production-independent-review-recovery-20261110/REVIEW.json",
+  "reviewSha256": "834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2",
+  "sealSha256": "e78f0b0b31c7c7bf1facb5e1c74212b7fc30113d536ec635c8fa389dc331851e",
+  "mainlineActualSealAudit": {"exitCode": 0, "payloadCount": 68, "sourcesChecked": 42, "inputCount": 14626, "artifactCount": 122},
+  "approvalExitCode": 0,
+  "approvalReceiptSha256": "2c3cfca8f89a20762c8006675e4df4c5e18d3db559db2219b99d0d352f8d07ed",
+  "srRepairIncluded": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "deviceDeploymentApproved": false
+}

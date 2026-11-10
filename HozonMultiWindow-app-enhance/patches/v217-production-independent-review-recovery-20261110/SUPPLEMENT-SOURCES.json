@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "path": "E:/muwindown/specs/enhancement-roadmap/spec.md",
+      "captured": "evidence/supplement/0-spec.md",
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/scripts/smali_static_checks.py",
+      "captured": "evidence/supplement/1-smali_static_checks.py",
+      "sha256": "2f7482f078bb319c1f8097b31c6d0e93762088d7f79cfec761d95332bb7b25bc"
+    },
+    {
+      "path": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/third-party-lyrics/implementation-20261108/platform_abi.py",
+      "captured": "evidence/supplement/2-platform_abi.py",
+      "sha256": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b"
+    },
+    {
+      "path": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/third-party-lyrics/implementation-20261108/CandidateAssembler.java",
+      "captured": "evidence/supplement/3-CandidateAssembler.java",
+      "sha256": "dd454265f5360ee578184bbf629cc16d1953473bcf1e7888c22d9eaaf3889a61"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-sr-framework-20261110T122639/classes3.dex-scan/smali/android/view/SurfaceView.smali",
+      "captured": "evidence/supplement/4-SurfaceView.smali",
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    }
+  ]
+}

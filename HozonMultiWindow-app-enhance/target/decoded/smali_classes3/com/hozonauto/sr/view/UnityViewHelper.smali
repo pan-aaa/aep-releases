@@ -368,6 +368,9 @@
 
     .line 123
     invoke-virtual {v0, v1}, Landroid/view/SurfaceView;->setVisibility(I)V
+    # sr_display_035_begin
+    invoke-direct {p0, v1}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrSurface(I)V
+    # sr_display_035_end
 
     :cond_0
     return-void
@@ -395,7 +398,13 @@
 .end method
 
 .method public init(Landroid/widget/FrameLayout;Landroid/widget/FrameLayout;Landroid/app/Activity;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V
-    .locals 0
+    # sr_display_018_begin
+    .locals 1
+    # sr_display_019_begin
+    const/16 v0, 0xd
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_019_end
+    # sr_display_018_end
 
     .line 68
     iput-object p3, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mContext:Landroid/app/Activity;
@@ -416,6 +425,10 @@
 
     if-nez p1, :cond_0
 
+    # sr_display_020_begin
+    const/16 v0, 0xe
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_020_end
     return-void
 
     .line 75
@@ -440,6 +453,10 @@
 
     invoke-virtual {p1, p4}, Lcom/hozonauto/sr/util/SrUnityHelper;->setCanSignalListener(Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;)V
 
+    # sr_display_021_begin
+    const/16 v0, 0xe
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_021_end
     return-void
 .end method
 
@@ -595,6 +612,10 @@
 
 .method public onDestroy()V
     .locals 3
+    # sr_display_026_begin
+    const/16 v0, 0x15
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_026_end
 
     const-string v0, "multiwindow-Unity"
 
@@ -637,6 +658,10 @@
     iget-object v1, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
 
     invoke-virtual {v1}, Lcom/unity3d/player/UnityPlayer;->destroy()V
+    # sr_display_030_begin
+    const/16 v2, 0x16
+    invoke-direct {p0, v2}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_030_end
 
     const-string v1, "unityplayer has destroy"
 
@@ -649,6 +674,10 @@
     .line 348
     iput-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityContainer:Landroid/widget/FrameLayout;
 
+    # sr_display_027_begin
+    const/16 v0, 0x17
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_027_end
     return-void
 .end method
 
@@ -683,6 +712,10 @@
 
 .method public onPause()V
     .locals 3
+    # sr_display_022_begin
+    const/16 v0, 0xf
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_022_end
 
     .line 382
     iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
@@ -700,6 +733,10 @@
     iget-object v1, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
 
     invoke-virtual {v1}, Lcom/unity3d/player/UnityPlayer;->pause()V
+    # sr_display_028_begin
+    const/16 v2, 0x10
+    invoke-direct {p0, v2}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_028_end
 
     .line 385
     invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
@@ -716,11 +753,19 @@
     invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_0
+    # sr_display_023_begin
+    const/16 v0, 0x11
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_023_end
     return-void
 .end method
 
 .method public onResume()V
     .locals 3
+    # sr_display_024_begin
+    const/16 v0, 0x12
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_024_end
 
     .line 357
     iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
@@ -756,6 +801,10 @@
     iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
 
     invoke-virtual {v0}, Lcom/unity3d/player/UnityPlayer;->resume()V
+    # sr_display_029_begin
+    const/16 v2, 0x13
+    invoke-direct {p0, v2}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_029_end
 
     .line 360
     invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
@@ -800,6 +849,10 @@
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->setDayNightMode(Z)V
 
+    # sr_display_025_begin
+    const/16 v0, 0x14
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrObserve(I)V
+    # sr_display_025_end
     return-void
 .end method
 
@@ -845,7 +898,9 @@
 .end method
 
 .method public onWindowFocusChanged(Z)V
-    .locals 2
+    # sr_display_031_begin
+    .locals 3
+    # sr_display_031_end
 
     .line 407
     iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
@@ -874,7 +929,15 @@
     .line 409
     iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
 
+    # sr_display_032_begin
+    const/16 v2, 0x18
+    invoke-direct {p0, v2, p1}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrFocus(IZ)V
+    # sr_display_032_end
     invoke-virtual {v0, p1}, Lcom/unity3d/player/UnityPlayer;->windowFocusChanged(Z)V
+    # sr_display_033_begin
+    const/16 v2, 0x19
+    invoke-direct {p0, v2, p1}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrFocus(IZ)V
+    # sr_display_033_end
 
     const-string p1, "unityplayer has windowFocusChanged"
 
@@ -979,6 +1042,9 @@
 
     .line 132
     invoke-virtual {v0, v1}, Landroid/view/SurfaceView;->setVisibility(I)V
+    # sr_display_034_begin
+    invoke-direct {p0, v1}, Lcom/hozonauto/sr/view/UnityViewHelper;->sSrSurface(I)V
+    # sr_display_034_end
 
     :cond_0
     return-void
@@ -1085,5 +1151,50 @@
 
     invoke-static {v0}, Lcom/hozonauto/commonbase/utils/StatusBarUtil;->showStatusBar(Landroid/app/Activity;)V
 
+    return-void
+.end method
+
+.method private sSrFocus(IZ)V
+    .locals 1
+    :try_start_sr
+    const/4 v0, -0x1
+    invoke-static {p0, p1, p2, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method private sSrObserve(I)V
+    .locals 2
+    :try_start_sr
+    iget-object v0, p0, Lcom/hozonauto/sr/view/UnityViewHelper;->mUnityPlayer:Lcom/hozonauto/sr/util/BaseUnityPlayer;
+    const/4 v1, 0x0
+    if-eqz v0, :absent_sr
+    const/4 v1, 0x1
+    :absent_sr
+    const/4 v0, -0x1
+    invoke-static {p0, p1, v1, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method private sSrSurface(I)V
+    .locals 2
+    :try_start_sr
+    const/16 v0, 0x1a
+    const/4 v1, -0x1
+    invoke-static {p0, v0, p1, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
     return-void
 .end method

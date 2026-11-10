@@ -1,0 +1,169 @@
+{
+  "status": "passed",
+  "findingCount": 0,
+  "findings": [],
+  "reviewMode": "full-source-reading-plus-actual-immutable-output-review",
+  "tools": [
+    {
+      "path": "patches/v217-mainline-integration-20261110/prepare_reception.py",
+      "sha256": "e996acadefe00317b860526ef594c2ea2333d095e548554d560ec2312e2c48fd",
+      "astParsed": true,
+      "readInFull": true,
+      "executedByReviewer": false,
+      "guardLocations": [
+        {
+          "anchor": "assert not destination.exists()",
+          "line": 26
+        },
+        {
+          "anchor": "'candidateAccepted': False",
+          "line": 59
+        },
+        {
+          "anchor": "'regenerate-from-reviewed-java'",
+          "line": 49
+        },
+        {
+          "anchor": "'wholeHostReplacementApproved': False",
+          "line": 60
+        }
+      ],
+      "conclusion": "Pins sealed candidate, derives exact preflight rows, separates excluded local-tools and regenerated classes, records host method/outside hashes, and grants no acceptance."
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/apply_reviewed.py",
+      "sha256": "58c843c773ad2a0189975eaefa7b28b8245599449db5af191e23ba802f78914c",
+      "astParsed": true,
+      "readInFull": true,
+      "executedByReviewer": false,
+      "guardLocations": [
+        {
+          "anchor": "sys.argv[1] == '--apply'",
+          "line": 48
+        },
+        {
+          "anchor": "before == old_freeze['inputs']",
+          "line": 64
+        },
+        {
+          "anchor": "old_out != new_out",
+          "line": 88
+        },
+        {
+          "anchor": "new_out.replace('\\n.field sSrDiagnosticRequest:J'",
+          "line": 90
+        },
+        {
+          "anchor": "if old != item['sha256']:",
+          "line": 143
+        },
+        {
+          "anchor": "for _, start, end, new_start, new_end in reversed(changed):",
+          "line": 160
+        },
+        {
+          "anchor": "plan['reviewed'] = False",
+          "line": 190
+        }
+      ],
+      "conclusion": "Pins prior passing cumulative review and V216 inventory; resolves true historical preimages first; records actual before snapshots; applies exact reviewed host hunks and source bytes; compile-only changes remain separate; leaves release unapproved."
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/verify_combined.py",
+      "sha256": "805fd5c41c8e8999bf00d2c4fcfe149be295bbea2b26c9f2671aebc01d99be14",
+      "astParsed": true,
+      "readInFull": true,
+      "executedByReviewer": false,
+      "guardLocations": [
+        {
+          "anchor": "'31cf21bf29e708bab9207813a77570ccabe6b8b53a32e406ddb15d6b41ee65aa'",
+          "line": 10
+        },
+        {
+          "anchor": "assert code.count(anchor) == 1",
+          "line": 25
+        },
+        {
+          "anchor": "ART access unverified",
+          "line": 53
+        }
+      ],
+      "conclusion": "Pins the original verifier hash and exact single replacement anchors, adds the exact reviewed owner/member scope and actual SurfaceView declaration, preserves original full-platform/static/assembly gates and records ART access as unverified."
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/finalize_production.py",
+      "sha256": "ea1b2f0ea542510724de20e803cbb4930aaed4b45a046f88da65050091269679",
+      "astParsed": true,
+      "readInFull": true,
+      "executedByReviewer": false,
+      "guardLocations": [
+        {
+          "anchor": "delta <= allowed and not before.keys() - current.keys()",
+          "line": 59
+        },
+        {
+          "anchor": "'Never refresh trusted historical preimages'",
+          "line": 95
+        },
+        {
+          "anchor": "check_historical_hosts(plan)",
+          "line": 101
+        },
+        {
+          "anchor": "'reviewedReleaseApproved': False",
+          "line": 119
+        }
+      ],
+      "conclusion": "Binds actual generation/combined report and every reviewed source/generated hash; enforces exact allowed production delta and no deletion; retains true historical preimages and final contract gates; emits unapproved, nonruntime receipt."
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/freeze_inputs.py",
+      "sha256": "5d7b8f36c0599b360f89b243492e1a336ec664363d1217e6a6d74c29584a565d",
+      "astParsed": true,
+      "readInFull": true,
+      "executedByReviewer": false,
+      "guardLocations": [
+        {
+          "anchor": "mode = parser.add_mutually_exclusive_group(required=True)",
+          "line": 18
+        },
+        {
+          "anchor": "current == independent['inputs'] == receipt['inputs']",
+          "line": 77
+        },
+        {
+          "anchor": "'Mutable production in review evidence'",
+          "line": 80
+        },
+        {
+          "anchor": "bind(independent['artifacts'])",
+          "line": 81
+        },
+        {
+          "anchor": "plan['reviewed'] = True",
+          "line": 82
+        },
+        {
+          "anchor": "'buildOwnerThread': '01a1b52c-b023-7ea1-a393-445e36c96569'",
+          "line": 113
+        },
+        {
+          "anchor": "'srRepairIncluded': False",
+          "line": 115
+        }
+      ],
+      "conclusion": "Separates approve/freeze/check; approval requires three zero-finding axes, exact production inputs/receipt and immutable artifacts without input overlap; freezing binds approved inventory/evidence and unique existing builder; does not claim SR repair or runtime proof."
+    }
+  ],
+  "executionBoundary": "Five production tools were read, not executed by reviewer. Only own read-only audit and evidence-writing scripts ran.",
+  "reviewHarnessIncident": {
+    "status": "corrected-and-reverified",
+    "firstAttemptExitCode": 1,
+    "secondAttemptExitCode": 0,
+    "cause": "Unchanged compile-only dependency checked for an intentionally absent changed-dependency snapshot before short circuit.",
+    "fix": "Require before snapshot only when before hash exists and differs from after; retain exact actual/candidate hashes and strict changed-dependency snapshot check.",
+    "originalAndFailurePreserved": true,
+    "evidence": "AUDITOR-FIX.json"
+  },
+  "productionGateRelaxationFound": false
+}

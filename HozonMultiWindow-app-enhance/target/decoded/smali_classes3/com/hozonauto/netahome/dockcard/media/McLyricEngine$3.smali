@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 46
+    .line 50
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .registers 9
 
-    .line 49
+    .line 53
     const-class v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
 
     monitor-enter v0
@@ -50,12 +50,12 @@
     :try_end_c
     .catchall {:try_start_3 .. :try_end_c} :catchall_a6
 
-    .line 50
+    .line 54
     if-nez v1, :cond_f
 
     return-void
 
-    .line 51
+    .line 55
     :cond_f
     iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->revision:J
 
@@ -81,14 +81,14 @@
 
     if-eqz v0, :cond_a0
 
-    .line 52
+    .line 56
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
 
     move-result v0
 
     if-eqz v0, :cond_a0
 
-    .line 53
+    .line 57
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v4
@@ -105,7 +105,7 @@
 
     goto/16 :goto_a0
 
-    .line 57
+    .line 61
     :cond_3b
     :try_start_3b
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$000()Lcom/hozonauto/netahome/dockcard/media/LyricHost;
@@ -116,7 +116,7 @@
 
     if-nez v0, :cond_5d
 
-    .line 58
+    .line 62
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     if-nez v0, :cond_5c
@@ -130,7 +130,7 @@
     :cond_4b
     iget v4, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->index:I
 
-    .line 59
+    .line 63
     :goto_4d
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
@@ -148,19 +148,19 @@
 
     goto :goto_51
 
-    .line 58
+    .line 62
     :goto_59
     invoke-static {v4, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->deliverNative(ILjava/util/List;)V
 
-    .line 60
+    .line 64
     :cond_5c
     return-void
 
-    .line 62
+    .line 66
     :cond_5d
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$700()V
 
-    .line 63
+    .line 67
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     if-eqz v0, :cond_91
@@ -175,7 +175,7 @@
 
     goto :goto_91
 
-    .line 66
+    .line 70
     :cond_6d
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
@@ -183,14 +183,14 @@
 
     invoke-static {v0, v3}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$800(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;I)V
 
-    .line 67
+    .line 71
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->diagnosticTrace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     const/4 v3, 0x1
 
     invoke-static {v3, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 68
+    .line 72
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     if-nez v0, :cond_7f
@@ -200,7 +200,7 @@
     :cond_7f
     iget v4, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->index:I
 
-    .line 69
+    .line 73
     :goto_81
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
@@ -218,14 +218,14 @@
 
     goto :goto_85
 
-    .line 68
+    .line 72
     :goto_8d
     invoke-static {v4, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->deliverNative(ILjava/util/List;)V
 
-    .line 72
+    .line 76
     goto :goto_9f
 
-    .line 64
+    .line 68
     :cond_91
     :goto_91
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->diagnosticTrace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -237,7 +237,7 @@
 
     return-void
 
-    .line 70
+    .line 74
     :catch_97
     move-exception v0
 
@@ -246,17 +246,17 @@
     :catch_99
     move-exception v0
 
-    .line 71
+    .line 75
     :goto_9a
     const-string v1, "native_delivery"
 
     invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->diagnostic(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 73
+    .line 77
     :goto_9f
     return-void
 
-    .line 54
+    .line 58
     :cond_a0
     :goto_a0
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->diagnosticTrace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -265,7 +265,7 @@
 
     return-void
 
-    .line 49
+    .line 53
     :catchall_a6
     move-exception v1
 

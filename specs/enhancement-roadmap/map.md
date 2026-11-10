@@ -6,6 +6,13 @@ tags:
 
 ## 当前推进点（2026-11-10，V216诊断集成后）
 
+- V217 最终生产独审三轴0项，主线实际 `seal.py verify --sources` 退出0，核68载荷/42来源/14626输入/122不可变证据；REVIEW摘要834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2。主线已执行批准退出0，批准回执2c3cfca8f89a20762c8006675e4df4c5e18d3db559db2219b99d0d352f8d07ed，仅将reviewed置true；下一步精确提交与新冻结、原唯一builder完整出包。SR机制报告主线实际核12来源/19方法/3449 code units/23载荷退出0，已有最小位置观察候选另行实施，不纳入当前固定V217；恢复未证明。
+
+- V217 最终生产独审已因原 builder 网络协议错误转交现有独审会话，恢复目录 `patches/v217-production-independent-review-recovery-20261110` 已生成重定位检查脚本及固定来源清单，实际只读审查进行中。原 builder 仅保留后续唯一完整构建；生产及接收回执保持固定，尚未批准/冻结。SR 唯一机制分析已转交现有保词作者，`patches/sr-position-recovery-analysis-20261110` 已落盘机制报告；原动画已有布局请求，不能把补 requestLayout 当作确定恢复。A 导航离线 CLI 作者封存已由主线验完整性，独审排队；B 日志证据工具已唯一派给空闲累计作者，仅离线准备、不改 writer/生产或执行故障场景。详见分工表。
+
+- V217累计独审正式passed，主线实际复核1186载荷/16574来源exit0（manifest94ebb459…、REVIEW8d523df4…）。主线接收19目标、8宿主精确差异，保留26旧历史前像并补4份真历史前像；统一34源码生成131类逐项等于已审候选，280类平台/汇编检查exit0且DEX58aa5a…与作者/独审相同；finalize实际exit0，14626输入中75变化、14551保持。production-verification摘要001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac；已交原builder最终生产/工具独审，reviewed仍false，未冻结/完整构建/装车。SR恢复未包含。
+- 车1 15:36只读编码View树与相邻Surface采集4命令均0、PID前后27122。专线实际解出249个View/160属性名，SR到窗口10级祖先scroll/translation/rotation为0、scale/alpha为1，SR局部首屏，Surface仍左偏582且有效可见面积0；已排除普通祖先滚动解释，继续追RT/Surface位置更新，触发根因仍未证实。用户15:36红框截图405278B已先检大小后查看，确认车模/道路/环境整体空白。证据工程patches/sr-desktop-clip-analysis-20261110/analysis/encodedviews-r2/CORRELATION.json；总体14票审计已实际核111引用，后续离线导航质量CLI另派独占研究，不重复紧急生产开发。
+
 - 用户再次纠正当前为正常桌面，主线已续派原 SR 专线查 `sr-desktop-clip-analysis-20261110`；该线实际活跃，正在补同刻子页位置/当前页/父裁剪，当前横向零宽和空可见区尚不足以确定根因。最终 r3 累计主线实际只读 verify_seal 退出0（16407载荷，seal 2d59cf0b…，34源码131生成类280检查类），原出包会话已开始 finalaudit；未应用生产或启动完整包。生产 ABI wrapper 准备工具已将 Python/JSON/框架声明移出汇编清单，保留在 watched 摘要监测中，语法检查通过，交既定工具审查。
 
 - 用户确认当前已正常桌面后，主线约14:45—47新取只读现场；完整截图848241B先检大小/IEND再查看，确认分屏桌面左上SR区域空白、音乐歌词正常。完整SurfaceFlinger目标SurfaceView有buffer，但geomLayerBounds横向[582,582]退化且translateX=-576；已交SR专线优先核父层裁剪/显隐/布局恢复，尚未证明根因或修复。首次截图timeout不完整已保留，不作视觉证据。暂停r3固定476载荷/48输入及r2的2040载荷主线实际audit通过（e73ea5c2…），已交新独审及另目录累计，不改旧r2失败。见工程patches/post-v216-follow-preflight-20261110/SR-DESKTOP-BLANK-OBSERVATION.json。

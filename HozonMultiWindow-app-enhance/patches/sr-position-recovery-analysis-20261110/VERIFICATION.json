@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "kind": "read-only evidence audit, not unit testing or target execution",
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B",
+    "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-position-recovery-analysis-20261110/verify_evidence.py"
+  ],
+  "exitCode": 0,
+  "sourcesUnchanged": 12,
+  "selectedMethodsExact": 19,
+  "instructionCodeUnitsVerifiedFromExistingRefs": 3449,
+  "preFinalPackagingAudit": {
+    "sealedPayloadFiles": 22,
+    "manifestSha256": "887742322c4404b160790407263ace34527e7a651c7f58964557b5b796e041e6"
+  },
+  "finalPackaging": "Final SHA256.json and SEAL-RECEIPT.json bind this record and the completed CHECKPOINT; the same read-only command is rerun after resealing.",
+  "zipOrDexReparsed": false,
+  "frameworkIntegrityRelaxed": false,
+  "diagnosticImplemented": false,
+  "runtimeVerified": false,
+  "triggerRootCauseProven": false,
+  "srRecoveryProven": false
+}

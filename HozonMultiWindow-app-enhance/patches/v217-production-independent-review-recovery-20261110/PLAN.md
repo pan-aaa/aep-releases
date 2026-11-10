@@ -1,0 +1,11 @@
+# V217生产独审恢复
+
+接续主线紧急委派，仅审固定生产接收、实际输入和五工具。原builder的productionaudit脚本未运行，本会话复制只读检查并记录唯一的R/ROOT/F显式路径重定位；五个接收/应用/验证/终结/批准冻结工具只读审查，不执行任何生产写入、批准、冻结或构建。
+
+固定production-verification.json=001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac；RECEPTION.json=6e6ca7050475016074957c4a4bd4090b44bfb166009518fc0bf3504821b0ee2e。复用已有finalaudit seal与REVIEW：94ebb4597face990ec35d27a2fd8f938b9f081ec5be6499cf5f471441b5c549b及8d523df4b31a74b7f4dfa9cee6db2d10cff3ff59abd0b331d86381f049955b05。无需重编、重审候选r3语义或重复finalaudit。
+
+核对实际14626输入、75变化/19直接目标/8宿主的逐方法与hunks/唯一新增long字段、26旧+4新历史前像、58preserved宿主、8compile-only、排除隔离local-tools、34源131生成类与280范围、实际生成与组合报告、同摘要58aa5a24…最终DEX、版本/身份/说明与原检查器；核五工具守卫及freeze_inputs.py所需审查schema。
+
+产物：原脚本和工具/证据来源摘要、显式重定位脚本、实际只读执行命令/退出码、PRODUCTION-CHECK及补充检查、STANDARDS/SPEC/TOOLS、符合主线冻结接收schema的REVIEW.json、封存与只读verify --sources。artifacts只含不可变证据，不含当前生产inputs。发现finding先报告不猜改。未运行或不能证明的ART/实车/SR恢复/最终签名包结论均保持未知。
+
+A独审和B均queued，不新建会话/代理，不Git/设备/网络/单测/完整包。只写本目录及A排队检查点；主线独占生产与接收目录保持只读。

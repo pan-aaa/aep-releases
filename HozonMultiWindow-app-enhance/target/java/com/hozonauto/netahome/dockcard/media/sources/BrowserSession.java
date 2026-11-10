@@ -28,7 +28,7 @@ final class BrowserSession {
     private MediaMetadata metadata;
     private PlaybackState state;
     private MediaSessionManager sessions;
-    private boolean closed, publicRoute, listening;
+    private boolean closed, publicRoute, listening, observedRoute;
     private String browserFailure;
     private final OfflineMusicDiagnostics.Trace diagnosticTrace;
     private void log(int stage, int reason) { OfflineMusicDiagnostics.record(stage, reason, diagnosticTrace); }
@@ -93,6 +93,21 @@ final class BrowserSession {
             browser.connect(); main.postDelayed(timeout, 10000L);
         } catch (RuntimeException error) { compatible("媒体服务不可连接"); }
     }
+    /** Bind exactly the observed public token; never connect a Browser or launch an app. */
+    void connectObserved(MediaController actual) {
+        SelectionGuard.main(); observedRoute = true; publicRoute = true; browserFailure = "实际播放自动跟随";
+        SourceCapabilities.begin(stamp);
+        if (!SourceRuntime.followTokenValid(actual)) { fail("自动跟随会话不再唯一或身份变化"); return; }
+        try {
+            sessions = (MediaSessionManager) context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if (sessions == null || !entry.packageName.equals(actual.getPackageName())) { fail("系统会话不可读取"); return; }
+            sessions.addOnActiveSessionsChangedListener(sessionListener, null, main); listening = true;
+            attach(actual);
+        } catch (RuntimeException unavailable) { fail("系统播放会话授权或身份已变化"); }
+    }
+    boolean matchesToken(MediaSession.Token expected) {
+        return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
+    }
     private void attach(MediaController next) {
         if (controller != null) controller.unregisterCallback(callback);
         controller = next; controller.registerCallback(callback, main);
@@ -151,6 +166,9 @@ final class BrowserSession {
         String rejected = publicRoute ? SourceAvailability.identityRejection(context, entry, expectedUid)
                 : SourceAvailability.browserRejection(context, entry, expectedUid);
         if (rejected != null) { fail(rejected); return false; }
+        if (observedRoute && controller != null && !SourceRuntime.followTokenValid(controller)) {
+            fail("自动跟随会话不再明确，媒体信息已清空"); return false;
+        }
         if (publicRoute && context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") != PackageManager.PERMISSION_GRANTED) {
             fail("系统播放会话授权已失效"); return false;
         }
@@ -196,10 +214,10 @@ final class BrowserSession {
     void close() {
         SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
         ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
-        if (controller != null) { controller.unregisterCallback(callback); controller = null; }
+        if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }
         if (listening && sessions != null) { try { sessions.removeOnActiveSessionsChangedListener(sessionListener); } catch (RuntimeException ignored) { } }
         listening = false; sessions = null;
-        if (browser != null) { MediaBrowser old = browser; browser = null; old.disconnect(); }
+        if (browser != null) { MediaBrowser old = browser; browser = null; try { old.disconnect(); } catch (RuntimeException ignored) { } }
         metadata = null; state = null;
     }
     private static int diagnosticReason(String reason) {

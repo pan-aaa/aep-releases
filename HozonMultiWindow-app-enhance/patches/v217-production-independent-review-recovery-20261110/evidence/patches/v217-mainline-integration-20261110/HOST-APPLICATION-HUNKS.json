@@ -1,0 +1,485 @@
+[
+  {
+    "path": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+    "hunks": [
+      [
+        "insert",
+        26,
+        26,
+        26,
+        28
+      ],
+      [
+        "replace",
+        41,
+        61,
+        43,
+        86
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "run()V",
+        "beforeSha256": "54971309e53b18e49967433644c16570082b5c6ec5a6f54d1ec947662f4ff3a1",
+        "afterSha256": "604e140ebc2aa997b45852fa2999f556f1126fd9345e38dcb5bf6bd8604ce6c2"
+      },
+      {
+        "signature": "sSrBoundary(IJ)V",
+        "beforeSha256": null,
+        "afterSha256": "120a457d949818dd7e852ae737ce5b425415012cdb322c47536a30f0d8e3e9b1"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+    "hunks": [
+      [
+        "replace",
+        580,
+        646,
+        580,
+        655
+      ],
+      [
+        "insert",
+        1088,
+        1088,
+        1097,
+        1111
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J",
+        "beforeSha256": null,
+        "afterSha256": "5502228da40a31a4385e2807265b6c7426ccde0e539005acf0fda7c182f286c6"
+      },
+      {
+        "signature": "sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V",
+        "beforeSha256": "a8101f7b9b12300184e639e43efa2a6258a4e35290e1ac196181249108b77bdc",
+        "afterSha256": "abadd4b429edc12c0bdbbf8a67473f16c66ed9f0485291303f3bea8890f03bd5"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "hunks": [
+      [
+        "replace",
+        352,
+        468,
+        352,
+        471
+      ],
+      [
+        "replace",
+        1954,
+        2053,
+        1957,
+        2059
+      ],
+      [
+        "replace",
+        2935,
+        2950,
+        2941,
+        2960
+      ],
+      [
+        "replace",
+        2987,
+        3002,
+        2997,
+        3016
+      ],
+      [
+        "replace",
+        3524,
+        3741,
+        3538,
+        3769
+      ],
+      [
+        "insert",
+        4058,
+        4058,
+        4086,
+        4126
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "changeToBigCard()V",
+        "beforeSha256": "2f91ccabd71d2fb05d21db64952eaa250fd3d897021bb1695beea51c0e56d494",
+        "afterSha256": "9b3725bee70dae15f41fd441b70d4802414206737469e99df94313c1740c8efe"
+      },
+      {
+        "signature": "changeToSmallCard()V",
+        "beforeSha256": "057d0c6eb0961b3a08d933c1527a15b965d837da9ece4317356e353a3e2a56ab",
+        "afterSha256": "51fd1b5b48b88707cd3e26a07a7572a6277d52ff1823722f3d4722ec0eb4f89f"
+      },
+      {
+        "signature": "onAttachedToWindow()V",
+        "beforeSha256": "54de2b894ec6c7e8463339b35d7e1f16b62e6094f08fad8fa92c1e154255b984",
+        "afterSha256": "063e49147df0dfe2eb1d579e40eb5c6ee2575610eb4a5f762c4d27055e9475ae"
+      },
+      {
+        "signature": "onDetachedFromWindow()V",
+        "beforeSha256": "48d29b49f45600de0566314f341d07a9e328c84dad77d22761f1b214dddb0ad8",
+        "afterSha256": "d40fb608b09567e4ac60dc8a66afe0dbeab57a74b4782e6badf873e8a8a47d0f"
+      },
+      {
+        "signature": "sSrPage(I)V",
+        "beforeSha256": null,
+        "afterSha256": "d0daf599b8af8243c6ffc3f2c948b5d7ea876cd0db6b910032cf6fa3c3b93e03"
+      },
+      {
+        "signature": "sSrPageRequest(IZ)V",
+        "beforeSha256": null,
+        "afterSha256": "c108367ce8d66c94ec1a065253674cf820177e094ed4906aec8a118d158b8d5a"
+      },
+      {
+        "signature": "sSrPageWrite()V",
+        "beforeSha256": null,
+        "afterSha256": "6ea6f71e1723696f3d6f541d1a993bb07590acb03ac013cc5364c04b8f0ef512"
+      },
+      {
+        "signature": "setOverridePage(IZ)V",
+        "beforeSha256": "d00ac5376fb3af25f69554837f211a349f6f4bb2800429756b45ec5ec2c1da72",
+        "afterSha256": "4a6c811e0e099f7d216fddbb582122e91902d05d40c08f79d383de67906100e0"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+    "hunks": [
+      [
+        "insert",
+        272,
+        272,
+        272,
+        274
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "reset()V",
+        "beforeSha256": "55546b5ba8a7d4c2d792935456f0bd75aded8784fefc867c0184abcb3444be3a",
+        "afterSha256": "f853385f0f2848fc0b61f94ac2f9c695278faae5eac389bb7724b6220ea8fe48"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+    "hunks": [
+      [
+        "insert",
+        205,
+        205,
+        205,
+        207
+      ],
+      [
+        "insert",
+        658,
+        658,
+        660,
+        662
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "addMediaInfo(ILcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+        "beforeSha256": "398ecc706e02d2b5b954d316c450f3bba78e30027f4c3aa9c52d243199e03e3a",
+        "afterSha256": "f184c16f64c8022902745472ffc36ea72bb86109db59d41082f7a08ab767ce53"
+      },
+      {
+        "signature": "removeMediaInfo(I)V",
+        "beforeSha256": "4b8bdf1261e3e43418eeefa08b9db20c2fdec32476a2ae85cfb6b4ffd983e6d8",
+        "afterSha256": "c1b49e128eb76ffe33ef1d5c21e667049d9f56454b901ee2fe9c1db683226c4e"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+    "hunks": [
+      [
+        "replace",
+        125,
+        126,
+        125,
+        126
+      ],
+      [
+        "replace",
+        127,
+        163,
+        127,
+        128
+      ],
+      [
+        "replace",
+        271,
+        272,
+        236,
+        237
+      ],
+      [
+        "insert",
+        278,
+        278,
+        243,
+        248
+      ],
+      [
+        "insert",
+        659,
+        659,
+        629,
+        640
+      ],
+      [
+        "replace",
+        713,
+        714,
+        694,
+        700
+      ],
+      [
+        "replace",
+        730,
+        731,
+        716,
+        722
+      ],
+      [
+        "delete",
+        732,
+        738,
+        723,
+        723
+      ],
+      [
+        "replace",
+        760,
+        761,
+        745,
+        750
+      ],
+      [
+        "replace",
+        773,
+        788,
+        762,
+        764
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "lambda$onMediaInfoChanged$2$MediaStatusManager$5(I[BZ)V",
+        "beforeSha256": "1f98509e407a2a0265eb3f31d8b5787144d481abff296a6973b0919143afcade",
+        "afterSha256": "435b9b1d4c2474c2124a5f8433f0a5fe0acbd7d44ab683d61d27391608249159"
+      },
+      {
+        "signature": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+        "beforeSha256": "e2d610eed7625caefae53d591705f8ba833ab4c49844ed7985161ed01678b449",
+        "afterSha256": "e029177558e3cd6df6ff92f1d305cccb88cba6df4a3b4907e34aeba532d88ea5"
+      },
+      {
+        "signature": "onMediaSourceChanged(I)V",
+        "beforeSha256": "831b4c1535f252c3cef4c3df449053c4c657de286a3267bd1f1f6d846f0ab14c",
+        "afterSha256": "cf3e4cdca295188b26d0f613345832b37ef2c5449c7a128ed848e3c3895112bf"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "hunks": [
+      [
+        "replace",
+        796,
+        798,
+        796,
+        1073
+      ],
+      [
+        "replace",
+        799,
+        1111,
+        1074,
+        1117
+      ],
+      [
+        "replace",
+        1141,
+        1197,
+        1147,
+        1205
+      ],
+      [
+        "replace",
+        1819,
+        1846,
+        1827,
+        1855
+      ],
+      [
+        "replace",
+        1988,
+        2015,
+        1997,
+        2052
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "handleUnityReceiveMessage(Ljava/lang/String;)V",
+        "beforeSha256": "7d5b2cf72f026d48c4f5238cb087ab39214eb7e0a110456dd21cc07d88fa5698",
+        "afterSha256": "e47ad11f49dd1b26a7291aba064e1e3d354d549e208d0f3af60a6592c895781d"
+      },
+      {
+        "signature": "init()V",
+        "beforeSha256": "84d68995af016ff3f88b9f6d741d79ee13cbc7b4b5d092a8c10838697c17d8f9",
+        "afterSha256": "54ca34190c0e7a33403a7a8143122bd1d0e6ef90df833d987bb25cc9f8121c9e"
+      },
+      {
+        "signature": "onDestroy()V",
+        "beforeSha256": "9da2402d83fc36bd5170c965ea4ca2af14a2202deee299640faef55b339f0043",
+        "afterSha256": "b6be81aab01d5010a925236780caa9aa31d7448290de90335ddcac0040ca0aed"
+      },
+      {
+        "signature": "sSrDisplay(I)V",
+        "beforeSha256": null,
+        "afterSha256": "dfb3c0defed40abe3802cd4b58f1ae8baceb7f29af5ca624f0378f45afbe2f8f"
+      },
+      {
+        "signature": "sSrDisplayCallback(Ljava/lang/Object;)V",
+        "beforeSha256": null,
+        "afterSha256": "a663a9b099576183800382ee20352314a0143b663bcfe992faafa1c00261fecc"
+      },
+      {
+        "signature": "setCurrSrStatus(Z)V",
+        "beforeSha256": "e7d7c78ff02d29864e89bc3c46a6f8a24ae2b2a28b94d32d083ac5b394ac44fc",
+        "afterSha256": "005c5e5e2259826752ea9019e7a89db3e8a7b61b45d271feca4d086a92030fbf"
+      },
+      {
+        "signature": "setUnityPaused(Z)V",
+        "beforeSha256": "7fbf1058cd500fc8db829b607b7a23ad655e3bd0878c6beae63e7efa28284ec6",
+        "afterSha256": "df6e2681e4251b56813e920671cbf0b1301a52810049f2dd79d9114eaab16fce"
+      }
+    ]
+  },
+  {
+    "path": "target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+    "hunks": [
+      [
+        "replace",
+        347,
+        374,
+        347,
+        377
+      ],
+      [
+        "replace",
+        396,
+        444,
+        399,
+        461
+      ],
+      [
+        "replace",
+        595,
+        653,
+        612,
+        682
+      ],
+      [
+        "replace",
+        683,
+        685,
+        712,
+        761
+      ],
+      [
+        "replace",
+        686,
+        804,
+        762,
+        857
+      ],
+      [
+        "replace",
+        846,
+        886,
+        899,
+        949
+      ],
+      [
+        "replace",
+        960,
+        985,
+        1023,
+        1051
+      ],
+      [
+        "insert",
+        1089,
+        1089,
+        1155,
+        1200
+      ]
+    ],
+    "methods": [
+      {
+        "signature": "hideSurfaceView()V",
+        "beforeSha256": "ae9fe536338ac41f6e7bd9944873bf6fcdf1e9c4d3e383424077745022a131b6",
+        "afterSha256": "73cbc477419fb89dd34da5d40a348d3002d11010861e999c149622ed5681e008"
+      },
+      {
+        "signature": "init(Landroid/widget/FrameLayout;Landroid/widget/FrameLayout;Landroid/app/Activity;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V",
+        "beforeSha256": "1d116f3f8b2957aa3491b861d84368443eeda6a675db894ab813eb21813ef508",
+        "afterSha256": "0d66bdcb08d05dbd2e8b0101f5f7e19c281d07e04e59f50ee6d6e89bf500315a"
+      },
+      {
+        "signature": "onDestroy()V",
+        "beforeSha256": "a01b4e535fe9dc11ebb0ab5754b3fe064a0ce7f110f58cfa58785ee6213fe76b",
+        "afterSha256": "5cc826a06ab49a1b364799182bec99586bffe97e6ad4bd30e4b2642fd77b0dad"
+      },
+      {
+        "signature": "onPause()V",
+        "beforeSha256": "23b7371f6c740b4395931a7ef0baceff9b98097733c1b1a9cb18cc9f8433b695",
+        "afterSha256": "6ff109d3bf36f65b2b199a9d0bdd7330fabe7712f808ea3276bd24915c77bf56"
+      },
+      {
+        "signature": "onResume()V",
+        "beforeSha256": "db3a81fd9564e30484bf92ef59b006fe60204a4644d467ae5ef5dff34af7b70f",
+        "afterSha256": "ec744889695f13c070b386f8c2fb08596d72d9ac02c979c8d418521f6a0e4527"
+      },
+      {
+        "signature": "onWindowFocusChanged(Z)V",
+        "beforeSha256": "433968cec31c031ad5d1b4b19e597be10ade95160ad9de6dbc218f42a1ef32c8",
+        "afterSha256": "84d976766eef94beb0c4183fe78a2a818e226b8fd059b7644ea81692c5c546bb"
+      },
+      {
+        "signature": "sSrFocus(IZ)V",
+        "beforeSha256": null,
+        "afterSha256": "ec0441c99b5e43a4c15aae44bc03067d09ac781cef2e059a96478e95202f27a3"
+      },
+      {
+        "signature": "sSrObserve(I)V",
+        "beforeSha256": null,
+        "afterSha256": "dae0f7bedbadfc3aa685a7632675697a95e9ee053bf58c2841afffff09088d98"
+      },
+      {
+        "signature": "sSrSurface(I)V",
+        "beforeSha256": null,
+        "afterSha256": "3cc297619ed59bbace79e7bc003f145b385ccce93522f8c4d9495a387ab2f64b"
+      },
+      {
+        "signature": "showSurfaceView()V",
+        "beforeSha256": "08ddce098ffff4f21d6f113474165910b7c08db11a208967544267dfcc0ded50",
+        "afterSha256": "0a83485c20eb023732af8aa8248422cb7e45437811982563ee958d258390d4e2"
+      }
+    ]
+  }
+]

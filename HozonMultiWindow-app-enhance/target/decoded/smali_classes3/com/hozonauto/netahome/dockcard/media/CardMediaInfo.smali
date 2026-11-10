@@ -271,6 +271,8 @@
 .method public reset()V
     .locals 2
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->invalidateTarget(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V
+
     const/4 v0, 0x0
 
     .line 192

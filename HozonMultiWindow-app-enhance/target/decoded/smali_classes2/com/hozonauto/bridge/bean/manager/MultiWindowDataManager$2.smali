@@ -24,6 +24,8 @@
 
 
 # direct methods
+.field sSrDiagnosticRequest:J
+
 .method constructor <init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V
     .locals 0
 
@@ -40,7 +42,9 @@
 
 # virtual methods
 .method public run()V
-    .locals 3
+    # sr_display_014_begin
+    .locals 5
+    # sr_display_014_end
 
     .line 123
     iget-object v0, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->val$source:Ljava/lang/String;
@@ -51,11 +55,32 @@
     const/16 v2, 0x1f
     invoke-static {v2, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
     # turn_diag_end
+    # sr_display_015_begin
+    iget-wide v3, p0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrDiagnosticRequest:J
+    const/16 v2, 0xb
+    invoke-static {v2, v3, v4}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+    # sr_display_015_end
     invoke-static {v0, v1}, Lcom/hozonauto/unitymessage/AndroidToUnity;->SendObjToUnity(Ljava/lang/String;Ljava/lang/Object;)V
+    # sr_display_016_begin
+    const/16 v2, 0xc
+    invoke-static {v2, v3, v4}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+    # sr_display_016_end
     # turn_diag_begin
     const/16 v2, 0x20
     invoke-static {v2, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->bridge(ILjava/lang/String;Ljava/lang/Object;)V
     # turn_diag_end
 
+    return-void
+.end method
+
+.method static sSrBoundary(IJ)V
+    .locals 1
+    :try_start_sr
+    invoke-static {p0, p1, p2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srBoundary(IJ)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
     return-void
 .end method

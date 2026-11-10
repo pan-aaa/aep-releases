@@ -37,6 +37,8 @@
 
 .field refilledAt:J
 
+.field final sr:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
+
 .field final stages:[Ljava/lang/String;
 
 .field final suppressed:Ljava/util/concurrent/atomic/AtomicLong;
@@ -48,7 +50,7 @@
 .method constructor <init>()V
     .registers 43
 
-    .line 178
+    .line 179
     move-object/from16 v0, p0
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
@@ -58,7 +60,7 @@
 
     new-array v1, v1, [I
 
-    fill-array-data v1, :array_f4
+    fill-array-data v1, :array_fc
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->properties:[I
 
@@ -247,7 +249,16 @@
 
     iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->last:[Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;
 
-    .line 177
+    .line 176
+    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v1, v3}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;-><init>(Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;)V
+
+    iput-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->sr:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
+
+    .line 178
     const-wide/32 v3, 0xfa00
 
     iput-wide v3, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->credit:J
@@ -258,7 +269,7 @@
 
     iput-wide v3, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->refilledAt:J
 
-    .line 179
+    .line 180
     new-instance v5, Ljava/util/concurrent/ThreadPoolExecutor;
 
     sget-object v10, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
@@ -287,15 +298,15 @@
 
     iput-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->writer:Ljava/util/concurrent/ThreadPoolExecutor;
 
-    .line 185
+    .line 186
     iget-object v1, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->writer:Ljava/util/concurrent/ThreadPoolExecutor;
 
     invoke-virtual {v1, v2}, Ljava/util/concurrent/ThreadPoolExecutor;->allowCoreThreadTimeOut(Z)V
 
-    .line 186
+    .line 187
     return-void
 
-    :array_f4
+    :array_fc
     .array-data 4
         0x26400826
         0x21400825

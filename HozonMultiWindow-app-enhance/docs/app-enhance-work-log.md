@@ -1,5 +1,11 @@
 # APK 增强工作记录
 
+## 2026-11-10 V217累计生产接收
+
+最终累计独审1186载荷与16574来源由主线实际复核exit0，规范/规格/累计工具0项。主线固定接收19目标、8宿主按精确文本差异应用（唯一新增long字段另核），26旧历史前像保持并补4份真实历史前像，隔离local-tools不接收，生成类不手工拼接。实际34源码统一生成131类与独审候选逐项同摘要；280类平台/汇编检查及finalize均exit0，组合DEX与作者/独审同为58aa5a246f8af7347b5f63a37ae7b7658acaac77be39b46c2b918732224f5e30。固定收据`patches/v217-mainline-integration-20261110/production-verification.json`摘要001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac，14626生产输入中75变化、14551保持。已交唯一原builder最终生产及5接收工具审查，reviewed=false，未冻结/完整构建。包含音源跟随、封面顺序、暂停保词r3及SR诊断；SR恢复、严格原生供词、第三方循环/收藏未完成或未授权实施。
+
+车1目标Activity客户端dump与编码View树均实际取回，编码249View/160属性；相邻Surface和PID记录保留。祖先标准scroll/translation/rotation=0、scale/alpha=1，View首屏但Surface左偏一页且可见区空，继续由SR专线追位置更新，不能报根因闭合。图片均先核1048576B限制，无配置写入/切页/重启/日志清除。
+
 本文件记录工具、环境与排错过程；功能行为、发布状态和实车结论只在对应功能文档或项目进度中维护，并在此处链接。
 
 ## 工具清单
@@ -603,3 +609,11 @@ APK207235078B摘要c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255
 主线实际运行post-v216-follow-preflight-20261110/check_sr_preimages.py exit0。已审SR候选的5宿主19方法与当前生产原像一致，新增方法/字段不存在，TurnDiagnostics.java亦一致，结果SR-CURRENT-PREIMAGES.json。只读取候选及生产、写新增接收记录，没有应用SR或修改V216输入。原SR作者接续独占V216隔离集成，专用导出器独审移交原builder；封面r2与QQ授权守卫保持独立。音源跟随原会话429失败时，实际确认PID27460仍为同一capture_inputs.py，续接该进程而非重复启动。
 
 当前音乐控制核查确认第三方路径直接隐藏循环/收藏且没有对应命令分支；原厂由setRepeatMode/setFavState对接媒体服务，部分音源位置复用列表。能力合同、状态反馈和切源撤销待逐软件落实，research/24-music-control-capabilities-20261110.md记录静态证据及边界。未执行单元测试、设备或远端操作，本次没有新包，不将预检和派发称为功能完成。
+
+## 2026-11-10 V217实际生产接收与独审恢复
+
+最终 r3 累计独审封存主线实际核验1186载荷及16574来源通过。按固定前像精确应用19目标和8宿主，保留26旧历史前像并补4份真历史前像，统一34源码生成131类与已审候选逐项同摘要；280类真实平台/汇编回读退出0，DEX58aa5a246f8af7347b5f63a37ae7b7658acaac77be39b46c2b918732224f5e30与作者及独审相同。finalize退出0，14626生产输入中75变化、14551保持；production-verification.json摘要001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac。范围为音源自动跟随、封面事件顺序、暂停保词r3、SR有界诊断与离线导出；没有SR恢复补丁或完整严格供词实现。
+
+原builder生产审查连续网络协议错误后，最终生产/五工具独审已唯一移交现有独审会话，恢复目录v217-production-independent-review-recovery-20261110；原builder只保留后续唯一完整构建。当前reviewed=false、未批准/冻结/完整出包/装车。SR既有实车证据表明View正常首屏但Surface左偏582像素、裁后可见宽度0；原动画已有surfaceViewRequestLayout，RT接管位置更新及缓存触发仍未闭环，唯一机制专线已落盘新报告。不把诊断当修复，无新增设备写入或远端发布。
+
+随后最终生产独审完成，三轴0项；主线实际seal.py verify --sources退出0，68载荷、42来源、14626输入及122不可变证据保持。REVIEW摘要834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2，seal e78f0b0b31c7c7bf1facb5e1c74212b7fc30113d536ec635c8fa389dc331851e。主线实际freeze_inputs.py --approve退出0，批准回执摘要2c3cfca8f89a20762c8006675e4df4c5e18d3db559db2219b99d0d352f8d07ed，reviewed已true，待精确提交/新冻结/完整包。首轮审查脚本未变依赖可选备份的求值错误及attempt2成功均原样封存；不涉及生产修复或弱化门禁。SR机制报告主线独立重核退出0，23载荷/12来源/19方法/3449 code units，接收SR-POSITION-MECHANISM-RECEPTION.json；最小位置观察候选在新隔离目录续作，未修改本次输入。

@@ -124,11 +124,20 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             long now = SystemClock.elapsedRealtime();
             if (!live() || sample == null || sample.track != track || sample.sequence <= 0
                     || sample.sequence < lastObservation || sample.observedElapsedMs < 0
-                    || now < sample.observedElapsedMs || now - sample.observedElapsedMs > MAX_AGE_MS
+                    || now < sample.observedElapsedMs
                     || sample.state < LyricProtocol.PLAYING || sample.state > LyricProtocol.STOPPED
                     || sample.positionMs < 0 || sample.positionMs > Integer.MAX_VALUE
                     || sample.positionMs > track.durationMs
                     || (last != null && sample.observedElapsedMs < last.observedElapsedMs)) {
+                LyricDiagnostics.record(LyricDiagnostics.SAMPLE_REJECTED, diagnosticRequest); return false;
+            }
+            if (now - sample.observedElapsedMs > MAX_AGE_MS) {
+                if (sample == last && documentSent && sample.state == LyricProtocol.PAUSED
+                        && McLyricEngine.retireHistoricalPause(session, sample)) {
+                    // The engine closed this session. Normal close below still cancels every Run task;
+                    // it must not issue a real disconnect for the separate display-only record.
+                    session = null;
+                }
                 LyricDiagnostics.record(LyricDiagnostics.SAMPLE_REJECTED, diagnosticRequest); return false;
             }
             if (sample.sequence == lastObservation) return sample == last;

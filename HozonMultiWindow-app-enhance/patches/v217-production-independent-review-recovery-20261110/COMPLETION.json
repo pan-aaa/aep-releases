@@ -1,0 +1,76 @@
+{
+  "status": "passed-final-production-independent-review",
+  "revision": "V2.0.17",
+  "review": "patches/v217-production-independent-review-recovery-20261110/REVIEW.json",
+  "reviewSha256": "834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2",
+  "seal": "patches/v217-production-independent-review-recovery-20261110/SHA256.json",
+  "sealSha256": "e78f0b0b31c7c7bf1facb5e1c74212b7fc30113d536ec635c8fa389dc331851e",
+  "productionVerificationSha256": "001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac",
+  "receptionSha256": "6e6ca7050475016074957c4a4bd4090b44bfb166009518fc0bf3504821b0ee2e",
+  "findings": {
+    "standards": 0,
+    "spec": 0,
+    "tools": 0
+  },
+  "actualReadOnlyVerification": {
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:/muwindown/HozonMultiWindow-app-enhance/patches/v217-production-independent-review-recovery-20261110/seal.py",
+      "verify",
+      "--sources"
+    ],
+    "cwd": "E:/muwindown/HozonMultiWindow-app-enhance",
+    "exitCode": 0,
+    "result": {
+      "status": "passed",
+      "operation": "verify",
+      "sourcesChecked": 42,
+      "payloadCount": 68,
+      "inputCount": 14626,
+      "artifactCount": 122,
+      "reviewSha256": "834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2",
+      "sealSha256": "e78f0b0b31c7c7bf1facb5e1c74212b7fc30113d536ec635c8fa389dc331851e",
+      "productionWrites": false,
+      "verificationWrites": false
+    }
+  },
+  "auditRuns": {
+    "original": 1,
+    "correctedAttempt2": 0,
+    "supplement": 0
+  },
+  "counts": {
+    "inputs": 14626,
+    "changed": 75,
+    "preserved": 14551,
+    "directTargets": 19,
+    "preflightRows": 74,
+    "hostFiles": 8,
+    "sources": 34,
+    "generatedClasses": 131,
+    "scopeClasses": 280,
+    "historicalPreimages": 30,
+    "preservedHistoricalPreimages": 26,
+    "newHistoricalPreimages": 4,
+    "preservedHostClasses": 58,
+    "compileOnlyDependencies": 8,
+    "payload": 68,
+    "sourceBindings": 42,
+    "immutableArtifacts": 122
+  },
+  "schemaCompatible": true,
+  "productionWrites": false,
+  "releaseApprovalPerformed": false,
+  "freezePerformed": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false,
+  "nextOwner": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "uniqueBuilder": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "queued": "A remains queued; B transferred by mainline and not started here.",
+  "excludedFromOwnSeal": true,
+  "orchestrationIncident": "Initial completion/handoff exec JavaScript had a SyntaxError before execution; no mutation or message occurred. Retried separately."
+}

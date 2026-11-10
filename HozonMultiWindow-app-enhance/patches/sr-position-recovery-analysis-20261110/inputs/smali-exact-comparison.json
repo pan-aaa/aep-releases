@@ -1,0 +1,52 @@
+[
+  {
+    "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+    "wholeFileByteEqual": true,
+    "previousComparisonMatches": true,
+    "files": [
+      {
+        "version": "oem",
+        "path": "inputs/compare/oem/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "bytes": 115328,
+        "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f"
+      },
+      {
+        "version": "v215",
+        "path": "inputs/v215-readback/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "bytes": 115328,
+        "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f"
+      },
+      {
+        "version": "v216",
+        "path": "inputs/compare/v216/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+        "bytes": 115328,
+        "sha256": "62b182085b08c90f2d82dd6054782693db9ee0db564c63097fc2d36e8f76b44f"
+      }
+    ]
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+    "wholeFileByteEqual": true,
+    "previousComparisonMatches": true,
+    "files": [
+      {
+        "version": "oem",
+        "path": "inputs/compare/oem/classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+        "bytes": 32449,
+        "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1"
+      },
+      {
+        "version": "v215",
+        "path": "inputs/v215-readback/classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+        "bytes": 32449,
+        "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1"
+      },
+      {
+        "version": "v216",
+        "path": "inputs/compare/v216/classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+        "bytes": 32449,
+        "sha256": "efe0b8d910a24786b248cb512435bb78cc02577f2296802c46b4ffc2bd4046f1"
+      }
+    ]
+  }
+]

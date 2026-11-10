@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 165
+    .line 184
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$revision:J
 
     iput-object p3, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -55,7 +55,7 @@
 .method public run()V
     .registers 5
 
-    .line 168
+    .line 187
     :try_start_0
     iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$revision:J
 
@@ -73,7 +73,7 @@
 
     return-void
 
-    .line 169
+    .line 188
     :cond_f
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$000()Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
@@ -92,11 +92,11 @@
     :cond_1e
     return-void
 
-    .line 170
+    .line 189
     :cond_1f
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$700()V
 
-    .line 174
+    .line 193
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$100()Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -119,15 +119,15 @@
 
     if-nez v0, :cond_4d
 
-    .line 175
+    .line 194
     iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;->val$receivedMs:J
 
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(J)J
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1802(J)J
     :try_end_3d
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_3d} :catch_50
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3d} :catch_4e
 
-    .line 176
+    .line 195
     const-wide/16 v0, -0x1
 
     :try_start_3f
@@ -138,21 +138,21 @@
     .catchall {:try_start_3f .. :try_end_44} :catchall_48
 
     :try_start_44
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(J)J
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1802(J)J
 
     goto :goto_4d
 
     :catchall_48
     move-exception v2
 
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(J)J
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1802(J)J
 
     throw v2
     :try_end_4d
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_44 .. :try_end_4d} :catch_50
     .catch Ljava/lang/RuntimeException; {:try_start_44 .. :try_end_4d} :catch_4e
 
-    .line 178
+    .line 197
     :cond_4d
     :goto_4d
     goto :goto_56
@@ -170,7 +170,7 @@
 
     invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->diagnostic(Ljava/lang/String;Ljava/lang/Throwable;)V
 
-    .line 179
+    .line 198
     :goto_56
     return-void
 .end method

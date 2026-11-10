@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "preinstall": {
+    "report": ".work/feature-generation-tn3o2uwg/report.json",
+    "sha256": "c527c654ec75f235caed1296ef1701f01f9b383fa565e0bc87436c4278cf4c2a",
+    "status": "passed",
+    "installed": false
+  },
+  "installed": {
+    "report": ".work/feature-generation-5y46avq_/report.json",
+    "sha256": "aa32d5080d323f944c3369f6c6fd96ee4754a20b32ef1d99f49b89c45511abcd",
+    "status": "passed",
+    "installed": true
+  },
+  "sourceCount": 34,
+  "generatedClasses": 131,
+  "srGeneratedClasses": 8,
+  "srGeneratedAllMatchSealedBase": true,
+  "nonEngineGeneratedClassesPreserved": 121,
+  "engineGeneratedClasses": 10,
+  "staleGeneratedRemoved": [],
+  "generatorUnmodified": true,
+  "allCurrentSourcesCompiledTogether": true,
+  "compileOnlyStubsInProgram": false,
+  "runtimeVerified": false,
+  "unitTestsRun": false
+}

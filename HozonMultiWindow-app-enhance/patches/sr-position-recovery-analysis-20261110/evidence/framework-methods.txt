@@ -1,0 +1,857 @@
+Source: E:\muwindown\HozonMultiWindow-app-enhance\.work\car1-sr-framework-20261110T122639\classes3.dex-scan\smali\android\view\SurfaceView.smali
+SHA256: ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0
+Legacy outer disassembly only; DEX SHA1 rejection remains in force. Line numbers, not invented DEX offsets.
+
+--- lines 457-482 ---
+457:     new-instance v1, Landroid/graphics/Rect;
+458: 
+459:     invoke-direct {v1}, Landroid/graphics/Rect;-><init>()V
+460: 
+461:     iput-object v1, p0, Landroid/view/SurfaceView;->mRTLastReportedPosition:Landroid/graphics/Rect;
+462: 
+463:     .line 1299
+464:     new-instance v1, Landroid/view/SurfaceView$1;
+465: 
+466:     invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V
+467: 
+468:     iput-object v1, p0, Landroid/view/SurfaceView;->mPositionListener:Landroid/graphics/RenderNode$PositionUpdateListener;
+469: 
+470:     .line 1440
+471:     new-instance v1, Landroid/view/SurfaceView$2;
+472: 
+473:     invoke-direct {v1, p0}, Landroid/view/SurfaceView$2;-><init>(Landroid/view/SurfaceView;)V
+474: 
+475:     iput-object v1, p0, Landroid/view/SurfaceView;->mSurfaceHolder:Landroid/view/SurfaceHolder;
+476: 
+477:     .line 256
+478:     iget-object v1, p0, Landroid/view/SurfaceView;->mRenderNode:Landroid/graphics/RenderNode;
+479: 
+480:     iget-object v2, p0, Landroid/view/SurfaceView;->mPositionListener:Landroid/graphics/RenderNode$PositionUpdateListener;
+481: 
+482:     invoke-virtual {v1, v2}, Landroid/graphics/RenderNode;->addPositionUpdateListener(Landroid/graphics/RenderNode$PositionUpdateListener;)V
+
+--- lines 494-524 ---
+494: .method static synthetic blacklist access$002(Landroid/view/SurfaceView;Z)Z
+495:     .registers 2
+496:     .param p0, "x0"    # Landroid/view/SurfaceView;
+497:     .param p1, "x1"    # Z
+498: 
+499:     .line 107
+500:     iput-boolean p1, p0, Landroid/view/SurfaceView;->mRtHandlingPositionUpdates:Z
+501: 
+502:     return p1
+503: .end method
+504: 
+505: .method static synthetic blacklist access$100(Landroid/view/SurfaceView;)Landroid/graphics/Rect;
+506:     .registers 2
+507:     .param p0, "x0"    # Landroid/view/SurfaceView;
+508: 
+509:     .line 107
+510:     iget-object v0, p0, Landroid/view/SurfaceView;->mRTLastReportedPosition:Landroid/graphics/Rect;
+511: 
+512:     return-object v0
+513: .end method
+514: 
+515: .method static synthetic blacklist access$200(Landroid/view/SurfaceView;Landroid/graphics/Rect;J)V
+516:     .registers 4
+517:     .param p0, "x0"    # Landroid/view/SurfaceView;
+518:     .param p1, "x1"    # Landroid/graphics/Rect;
+519:     .param p2, "x2"    # J
+520: 
+521:     .line 107
+522:     invoke-direct {p0, p1, p2, p3}, Landroid/view/SurfaceView;->setParentSpaceRectangle(Landroid/graphics/Rect;J)V
+523: 
+524:     return-void
+
+--- lines 590-677 ---
+590: .method private blacklist applySurfaceTransforms(Landroid/view/SurfaceControl;Landroid/view/SurfaceControl$Transaction;Landroid/graphics/Rect;J)V
+591:     .registers 15
+592:     .param p1, "surface"    # Landroid/view/SurfaceControl;
+593:     .param p2, "t"    # Landroid/view/SurfaceControl$Transaction;
+594:     .param p3, "position"    # Landroid/graphics/Rect;
+595:     .param p4, "frameNumber"    # J
+596: 
+597:     .line 1255
+598:     invoke-virtual {p0}, Landroid/view/SurfaceView;->getViewRootImpl()Landroid/view/ViewRootImpl;
+599: 
+600:     move-result-object v0
+601: 
+602:     .line 1256
+603:     .local v0, "viewRoot":Landroid/view/ViewRootImpl;
+604:     const-wide/16 v1, 0x0
+605: 
+606:     cmp-long v1, p4, v1
+607: 
+608:     if-lez v1, :cond_19
+609: 
+610:     if-eqz v0, :cond_19
+611: 
+612:     invoke-virtual {v0}, Landroid/view/ViewRootImpl;->isDrawingToBLASTTransaction()Z
+613: 
+614:     move-result v1
+615: 
+616:     if-nez v1, :cond_19
+617: 
+618:     .line 1257
+619:     invoke-virtual {v0}, Landroid/view/ViewRootImpl;->getRenderSurfaceControl()Landroid/view/SurfaceControl;
+620: 
+621:     move-result-object v1
+622: 
+623:     invoke-virtual {p2, p1, v1, p4, p5}, Landroid/view/SurfaceControl$Transaction;->deferTransactionUntil(Landroid/view/SurfaceControl;Landroid/view/SurfaceControl;J)Landroid/view/SurfaceControl$Transaction;
+624: 
+625:     .line 1261
+626:     :cond_19
+627:     iget v5, p3, Landroid/graphics/Rect;->left:I
+628: 
+629:     iget v6, p3, Landroid/graphics/Rect;->top:I
+630: 
+631:     .line 1264
+632:     invoke-virtual {p3}, Landroid/graphics/Rect;->width()I
+633: 
+634:     move-result v1
+635: 
+636:     int-to-float v1, v1
+637: 
+638:     iget v2, p0, Landroid/view/SurfaceView;->mSurfaceWidth:I
+639: 
+640:     int-to-float v2, v2
+641: 
+642:     div-float v7, v1, v2
+643: 
+644:     .line 1265
+645:     invoke-virtual {p3}, Landroid/graphics/Rect;->height()I
+646: 
+647:     move-result v1
+648: 
+649:     int-to-float v1, v1
+650: 
+651:     iget v2, p0, Landroid/view/SurfaceView;->mSurfaceHeight:I
+652: 
+653:     int-to-float v2, v2
+654: 
+655:     div-float v8, v1, v2
+656: 
+657:     .line 1261
+658:     move-object v2, p0
+659: 
+660:     move-object v3, p2
+661: 
+662:     move-object v4, p1
+663: 
+664:     invoke-virtual/range {v2 .. v8}, Landroid/view/SurfaceView;->onSetSurfacePositionAndScaleRT(Landroid/view/SurfaceControl$Transaction;Landroid/view/SurfaceControl;IIFF)V
+665: 
+666:     .line 1267
+667:     iget-boolean v1, p0, Landroid/view/SurfaceView;->mViewVisibility:Z
+668: 
+669:     if-eqz v1, :cond_3e
+670: 
+671:     .line 1268
+672:     invoke-virtual {p2, p1}, Landroid/view/SurfaceControl$Transaction;->show(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction;
+673: 
+674:     .line 1270
+675:     :cond_3e
+676:     return-void
+677: .end method
+
+--- lines 1324-1385 ---
+1324: .method private greylist-max-o setParentSpaceRectangle(Landroid/graphics/Rect;J)V
+1325:     .registers 13
+1326:     .param p1, "position"    # Landroid/graphics/Rect;
+1327:     .param p2, "frameNumber"    # J
+1328: 
+1329:     .line 1282
+1330:     invoke-virtual {p0}, Landroid/view/SurfaceView;->getViewRootImpl()Landroid/view/ViewRootImpl;
+1331: 
+1332:     move-result-object v0
+1333: 
+1334:     .line 1283
+1335:     .local v0, "viewRoot":Landroid/view/ViewRootImpl;
+1336:     invoke-virtual {v0}, Landroid/view/ViewRootImpl;->isDrawingToBLASTTransaction()Z
+1337: 
+1338:     move-result v1
+1339: 
+1340:     .line 1284
+1341:     .local v1, "useBLAST":Z
+1342:     if-eqz v1, :cond_f
+1343: 
+1344:     invoke-virtual {v0}, Landroid/view/ViewRootImpl;->getBLASTSyncTransaction()Landroid/view/SurfaceControl$Transaction;
+1345: 
+1346:     move-result-object v2
+1347: 
+1348:     goto :goto_11
+1349: 
+1350:     .line 1285
+1351:     :cond_f
+1352:     iget-object v2, p0, Landroid/view/SurfaceView;->mRtTransaction:Landroid/view/SurfaceControl$Transaction;
+1353: 
+1354:     :goto_11
+1355:     nop
+1356: 
+1357:     .line 1287
+1358:     .local v2, "t":Landroid/view/SurfaceControl$Transaction;
+1359:     iget-object v4, p0, Landroid/view/SurfaceView;->mSurfaceControl:Landroid/view/SurfaceControl;
+1360: 
+1361:     move-object v3, p0
+1362: 
+1363:     move-object v5, v2
+1364: 
+1365:     move-object v6, p1
+1366: 
+1367:     move-wide v7, p2
+1368: 
+1369:     invoke-direct/range {v3 .. v8}, Landroid/view/SurfaceView;->applySurfaceTransforms(Landroid/view/SurfaceControl;Landroid/view/SurfaceControl$Transaction;Landroid/graphics/Rect;J)V
+1370: 
+1371:     .line 1289
+1372:     iget-object v3, v0, Landroid/view/ViewRootImpl;->mSurface:Landroid/view/Surface;
+1373: 
+1374:     invoke-virtual {p0, v2, v3, p2, p3}, Landroid/view/SurfaceView;->applyChildSurfaceTransaction_renderWorker(Landroid/view/SurfaceControl$Transaction;Landroid/view/Surface;J)V
+1375: 
+1376:     .line 1292
+1377:     if-nez v1, :cond_25
+1378: 
+1379:     .line 1293
+1380:     invoke-virtual {v2}, Landroid/view/SurfaceControl$Transaction;->apply()V
+1381: 
+1382:     .line 1295
+1383:     :cond_25
+1384:     return-void
+1385: .end method
+
+--- lines 2331-2347 ---
+2331: .method public whitelist test-api getSurfaceControl()Landroid/view/SurfaceControl;
+2332:     .registers 2
+2333: 
+2334:     .line 1621
+2335:     iget-object v0, p0, Landroid/view/SurfaceView;->mSurfaceControl:Landroid/view/SurfaceControl;
+2336: 
+2337:     return-object v0
+2338: .end method
+2339: 
+2340: .method public blacklist getSurfaceRenderPosition()Landroid/graphics/Rect;
+2341:     .registers 2
+2342: 
+2343:     .line 1278
+2344:     iget-object v0, p0, Landroid/view/SurfaceView;->mRTLastReportedPosition:Landroid/graphics/Rect;
+2345: 
+2346:     return-object v0
+2347: .end method
+
+--- lines 2397-2430 ---
+2397: .method public synthetic blacklist lambda$new$0$SurfaceView()Z
+2398:     .registers 3
+2399: 
+2400:     .line 172
+2401:     invoke-virtual {p0}, Landroid/view/SurfaceView;->getWidth()I
+2402: 
+2403:     move-result v0
+2404: 
+2405:     const/4 v1, 0x1
+2406: 
+2407:     if-lez v0, :cond_f
+2408: 
+2409:     invoke-virtual {p0}, Landroid/view/SurfaceView;->getHeight()I
+2410: 
+2411:     move-result v0
+2412: 
+2413:     if-lez v0, :cond_f
+2414: 
+2415:     move v0, v1
+2416: 
+2417:     goto :goto_10
+2418: 
+2419:     :cond_f
+2420:     const/4 v0, 0x0
+2421: 
+2422:     :goto_10
+2423:     iput-boolean v0, p0, Landroid/view/SurfaceView;->mHaveFrame:Z
+2424: 
+2425:     .line 173
+2426:     invoke-virtual {p0}, Landroid/view/SurfaceView;->updateSurface()V
+2427: 
+2428:     .line 174
+2429:     return v1
+2430: .end method
+
+--- lines 3021-3053 ---
+3021: .method protected blacklist onSetSurfacePositionAndScaleRT(Landroid/view/SurfaceControl$Transaction;Landroid/view/SurfaceControl;IIFF)V
+3022:     .registers 15
+3023:     .param p1, "transaction"    # Landroid/view/SurfaceControl$Transaction;
+3024:     .param p2, "surface"    # Landroid/view/SurfaceControl;
+3025:     .param p3, "positionLeft"    # I
+3026:     .param p4, "positionTop"    # I
+3027:     .param p5, "postScaleX"    # F
+3028:     .param p6, "postScaleY"    # F
+3029: 
+3030:     .line 1235
+3031:     int-to-float v0, p3
+3032: 
+3033:     int-to-float v1, p4
+3034: 
+3035:     invoke-virtual {p1, p2, v0, v1}, Landroid/view/SurfaceControl$Transaction;->setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction;
+3036: 
+3037:     .line 1236
+3038:     const/4 v5, 0x0
+3039: 
+3040:     const/4 v6, 0x0
+3041: 
+3042:     move-object v2, p1
+3043: 
+3044:     move-object v3, p2
+3045: 
+3046:     move v4, p5
+3047: 
+3048:     move v7, p6
+3049: 
+3050:     invoke-virtual/range {v2 .. v7}, Landroid/view/SurfaceControl$Transaction;->setMatrix(Landroid/view/SurfaceControl;FFFF)Landroid/view/SurfaceControl$Transaction;
+3051: 
+3052:     .line 1238
+3053:     return-void
+
+--- lines 3086-3151 ---
+3086: .method public blacklist requestUpdateSurfacePositionAndScale()V
+3087:     .registers 8
+3088: 
+3089:     .line 1242
+3090:     iget-object v2, p0, Landroid/view/SurfaceView;->mSurfaceControl:Landroid/view/SurfaceControl;
+3091: 
+3092:     if-nez v2, :cond_5
+3093: 
+3094:     .line 1243
+3095:     return-void
+3096: 
+3097:     .line 1245
+3098:     :cond_5
+3099:     iget-object v1, p0, Landroid/view/SurfaceView;->mTmpTransaction:Landroid/view/SurfaceControl$Transaction;
+3100: 
+3101:     iget-object v0, p0, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+3102: 
+3103:     iget v3, v0, Landroid/graphics/Rect;->left:I
+3104: 
+3105:     iget-object v0, p0, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+3106: 
+3107:     iget v4, v0, Landroid/graphics/Rect;->top:I
+3108: 
+3109:     iget-object v0, p0, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+3110: 
+3111:     .line 1248
+3112:     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+3113: 
+3114:     move-result v0
+3115: 
+3116:     int-to-float v0, v0
+3117: 
+3118:     iget v5, p0, Landroid/view/SurfaceView;->mSurfaceWidth:I
+3119: 
+3120:     int-to-float v5, v5
+3121: 
+3122:     div-float v5, v0, v5
+3123: 
+3124:     iget-object v0, p0, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+3125: 
+3126:     .line 1249
+3127:     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
+3128: 
+3129:     move-result v0
+3130: 
+3131:     int-to-float v0, v0
+3132: 
+3133:     iget v6, p0, Landroid/view/SurfaceView;->mSurfaceHeight:I
+3134: 
+3135:     int-to-float v6, v6
+3136: 
+3137:     div-float v6, v0, v6
+3138: 
+3139:     .line 1245
+3140:     move-object v0, p0
+3141: 
+3142:     invoke-virtual/range {v0 .. v6}, Landroid/view/SurfaceView;->onSetSurfacePositionAndScaleRT(Landroid/view/SurfaceControl$Transaction;Landroid/view/SurfaceControl;IIFF)V
+3143: 
+3144:     .line 1250
+3145:     iget-object v0, p0, Landroid/view/SurfaceView;->mTmpTransaction:Landroid/view/SurfaceControl$Transaction;
+3146: 
+3147:     invoke-virtual {v0}, Landroid/view/SurfaceControl$Transaction;->apply()V
+3148: 
+3149:     .line 1251
+3150:     return-void
+3151: .end method
+
+--- lines 3796-3842 ---
+3796: .method protected greylist-max-o updateSurface()V
+3797:     .registers 29
+3798: 
+3799:     .line 897
+3800:     move-object/from16 v8, p0
+3801: 
+3802:     const-string v0, "SurfaceView.updateSurface"
+3803: 
+3804:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mHaveFrame:Z
+3805: 
+3806:     if-nez v1, :cond_9
+3807: 
+3808:     .line 901
+3809:     return-void
+3810: 
+3811:     .line 903
+3812:     :cond_9
+3813:     invoke-virtual/range {p0 .. p0}, Landroid/view/SurfaceView;->getViewRootImpl()Landroid/view/ViewRootImpl;
+3814: 
+3815:     move-result-object v9
+3816: 
+3817:     .line 905
+3818:     .local v9, "viewRoot":Landroid/view/ViewRootImpl;
+3819:     if-nez v9, :cond_10
+3820: 
+3821:     .line 906
+3822:     return-void
+3823: 
+3824:     .line 909
+3825:     :cond_10
+3826:     iget-object v1, v9, Landroid/view/ViewRootImpl;->mSurface:Landroid/view/Surface;
+3827: 
+3828:     if-eqz v1, :cond_3f1
+3829: 
+3830:     iget-object v1, v9, Landroid/view/ViewRootImpl;->mSurface:Landroid/view/Surface;
+3831: 
+3832:     invoke-virtual {v1}, Landroid/view/Surface;->isValid()Z
+3833: 
+3834:     move-result v1
+3835: 
+3836:     if-nez v1, :cond_1e
+3837: 
+3838:     goto/16 :goto_3f1
+3839: 
+3840:     .line 915
+3841:     :cond_1e
+3842:     iget-object v10, v9, Landroid/view/ViewRootImpl;->mTranslator:Landroid/content/res/CompatibilityInfo$Translator;
+
+--- lines 3909-4228 ---
+3909: 
+3910:     :goto_48
+3911:     move/from16 v16, v1
+3912: 
+3913:     .line 927
+3914:     .local v16, "formatChanged":Z
+3915:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mVisible:Z
+3916: 
+3917:     iget-boolean v2, v8, Landroid/view/SurfaceView;->mRequestedVisible:Z
+3918: 
+3919:     if-eq v1, v2, :cond_52
+3920: 
+3921:     move v1, v14
+3922: 
+3923:     goto :goto_53
+3924: 
+3925:     :cond_52
+3926:     move v1, v15
+3927: 
+3928:     :goto_53
+3929:     move/from16 v17, v1
+3930: 
+3931:     .line 928
+3932:     .local v17, "visibleChanged":Z
+3933:     iget v1, v8, Landroid/view/SurfaceView;->mSurfaceAlpha:F
+3934: 
+3935:     cmpl-float v1, v1, v13
+3936: 
+3937:     if-eqz v1, :cond_5d
+3938: 
+3939:     move v1, v14
+3940: 
+3941:     goto :goto_5e
+3942: 
+3943:     :cond_5d
+3944:     move v1, v15
+3945: 
+3946:     :goto_5e
+3947:     move/from16 v18, v1
+3948: 
+3949:     .line 929
+3950:     .local v18, "alphaChanged":Z
+3951:     iget-object v1, v8, Landroid/view/SurfaceView;->mSurfaceControl:Landroid/view/SurfaceControl;
+3952: 
+3953:     if-eqz v1, :cond_68
+3954: 
+3955:     if-nez v16, :cond_68
+3956: 
+3957:     if-eqz v17, :cond_6e
+3958: 
+3959:     :cond_68
+3960:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mRequestedVisible:Z
+3961: 
+3962:     if-eqz v1, :cond_6e
+3963: 
+3964:     move v1, v14
+3965: 
+3966:     goto :goto_6f
+3967: 
+3968:     :cond_6e
+3969:     move v1, v15
+3970: 
+3971:     :goto_6f
+3972:     move/from16 v19, v1
+3973: 
+3974:     .line 931
+3975:     .local v19, "creating":Z
+3976:     iget v1, v8, Landroid/view/SurfaceView;->mSurfaceWidth:I
+3977: 
+3978:     if-ne v1, v11, :cond_7c
+3979: 
+3980:     iget v1, v8, Landroid/view/SurfaceView;->mSurfaceHeight:I
+3981: 
+3982:     if-eq v1, v12, :cond_7a
+3983: 
+3984:     goto :goto_7c
+3985: 
+3986:     :cond_7a
+3987:     move v1, v15
+3988: 
+3989:     goto :goto_7d
+3990: 
+3991:     :cond_7c
+3992:     :goto_7c
+3993:     move v1, v14
+3994: 
+3995:     :goto_7d
+3996:     move/from16 v20, v1
+3997: 
+3998:     .line 932
+3999:     .local v20, "sizeChanged":Z
+4000:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mWindowVisibility:Z
+4001: 
+4002:     iget-boolean v2, v8, Landroid/view/SurfaceView;->mLastWindowVisibility:Z
+4003: 
+4004:     if-eq v1, v2, :cond_87
+4005: 
+4006:     move v1, v14
+4007: 
+4008:     goto :goto_88
+4009: 
+4010:     :cond_87
+4011:     move v1, v15
+4012: 
+4013:     :goto_88
+4014:     move/from16 v21, v1
+4015: 
+4016:     .line 933
+4017:     .local v21, "windowVisibleChanged":Z
+4018:     const/16 v22, 0x0
+4019: 
+4020:     .line 934
+4021:     .local v22, "redrawNeeded":Z
+4022:     iget-object v1, v8, Landroid/view/SurfaceView;->mLocation:[I
+4023: 
+4024:     invoke-virtual {v8, v1}, Landroid/view/SurfaceView;->getLocationInSurface([I)V
+4025: 
+4026:     .line 935
+4027:     iget v1, v8, Landroid/view/SurfaceView;->mWindowSpaceLeft:I
+4028: 
+4029:     iget-object v2, v8, Landroid/view/SurfaceView;->mLocation:[I
+4030: 
+4031:     aget v3, v2, v15
+4032: 
+4033:     if-ne v1, v3, :cond_a2
+4034: 
+4035:     iget v1, v8, Landroid/view/SurfaceView;->mWindowSpaceTop:I
+4036: 
+4037:     aget v2, v2, v14
+4038: 
+4039:     if-eq v1, v2, :cond_a0
+4040: 
+4041:     goto :goto_a2
+4042: 
+4043:     :cond_a0
+4044:     move v1, v15
+4045: 
+4046:     goto :goto_a3
+4047: 
+4048:     :cond_a2
+4049:     :goto_a2
+4050:     move v1, v14
+4051: 
+4052:     :goto_a3
+4053:     move/from16 v23, v1
+4054: 
+4055:     .line 937
+4056:     .local v23, "positionChanged":Z
+4057:     invoke-virtual/range {p0 .. p0}, Landroid/view/SurfaceView;->getWidth()I
+4058: 
+4059:     move-result v1
+4060: 
+4061:     iget-object v2, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4062: 
+4063:     invoke-virtual {v2}, Landroid/graphics/Rect;->width()I
+4064: 
+4065:     move-result v2
+4066: 
+4067:     if-ne v1, v2, :cond_c0
+4068: 
+4069:     .line 938
+4070:     invoke-virtual/range {p0 .. p0}, Landroid/view/SurfaceView;->getHeight()I
+4071: 
+4072:     move-result v1
+4073: 
+4074:     iget-object v2, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4075: 
+4076:     invoke-virtual {v2}, Landroid/graphics/Rect;->height()I
+4077: 
+4078:     move-result v2
+4079: 
+4080:     if-eq v1, v2, :cond_be
+4081: 
+4082:     goto :goto_c0
+4083: 
+4084:     :cond_be
+4085:     move v1, v15
+4086: 
+4087:     goto :goto_c1
+4088: 
+4089:     :cond_c0
+4090:     :goto_c0
+4091:     move v1, v14
+4092: 
+4093:     :goto_c1
+4094:     move/from16 v24, v1
+4095: 
+4096:     .line 941
+4097:     .local v24, "layoutSizeChanged":Z
+4098:     if-nez v19, :cond_d7
+4099: 
+4100:     if-nez v16, :cond_d7
+4101: 
+4102:     if-nez v20, :cond_d7
+4103: 
+4104:     if-nez v17, :cond_d7
+4105: 
+4106:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mUseAlpha:Z
+4107: 
+4108:     if-eqz v1, :cond_d1
+4109: 
+4110:     if-nez v18, :cond_d7
+4111: 
+4112:     :cond_d1
+4113:     if-nez v21, :cond_d7
+4114: 
+4115:     if-nez v23, :cond_d7
+4116: 
+4117:     if-eqz v24, :cond_3f0
+4118: 
+4119:     .line 944
+4120:     :cond_d7
+4121:     iget-object v1, v8, Landroid/view/SurfaceView;->mLocation:[I
+4122: 
+4123:     invoke-virtual {v8, v1}, Landroid/view/SurfaceView;->getLocationInWindow([I)V
+4124: 
+4125:     .line 956
+4126:     :try_start_dc
+4127:     iget-boolean v1, v8, Landroid/view/SurfaceView;->mRequestedVisible:Z
+4128: 
+4129:     iput-boolean v1, v8, Landroid/view/SurfaceView;->mVisible:Z
+4130: 
+4131:     move/from16 v25, v1
+4132: 
+4133:     .line 957
+4134:     .local v25, "visible":Z
+4135:     iget-object v1, v8, Landroid/view/SurfaceView;->mLocation:[I
+4136: 
+4137:     aget v1, v1, v15
+4138: 
+4139:     iput v1, v8, Landroid/view/SurfaceView;->mWindowSpaceLeft:I
+4140: 
+4141:     .line 958
+4142:     iget-object v2, v8, Landroid/view/SurfaceView;->mLocation:[I
+4143: 
+4144:     aget v2, v2, v14
+4145: 
+4146:     iput v2, v8, Landroid/view/SurfaceView;->mWindowSpaceTop:I
+4147: 
+4148:     .line 959
+4149:     iput v11, v8, Landroid/view/SurfaceView;->mSurfaceWidth:I
+4150: 
+4151:     .line 960
+4152:     iput v12, v8, Landroid/view/SurfaceView;->mSurfaceHeight:I
+4153: 
+4154:     .line 961
+4155:     iget v2, v8, Landroid/view/SurfaceView;->mRequestedFormat:I
+4156: 
+4157:     iput v2, v8, Landroid/view/SurfaceView;->mFormat:I
+4158: 
+4159:     .line 962
+4160:     iget-boolean v2, v8, Landroid/view/SurfaceView;->mWindowVisibility:Z
+4161: 
+4162:     iput-boolean v2, v8, Landroid/view/SurfaceView;->mLastWindowVisibility:Z
+4163: 
+4164:     .line 964
+4165:     iget-object v2, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4166: 
+4167:     iput v1, v2, Landroid/graphics/Rect;->left:I
+4168: 
+4169:     .line 965
+4170:     iget-object v1, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4171: 
+4172:     iget v2, v8, Landroid/view/SurfaceView;->mWindowSpaceTop:I
+4173: 
+4174:     iput v2, v1, Landroid/graphics/Rect;->top:I
+4175: 
+4176:     .line 966
+4177:     iget-object v1, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4178: 
+4179:     iget v2, v8, Landroid/view/SurfaceView;->mWindowSpaceLeft:I
+4180: 
+4181:     invoke-virtual/range {p0 .. p0}, Landroid/view/SurfaceView;->getWidth()I
+4182: 
+4183:     move-result v3
+4184: 
+4185:     add-int/2addr v2, v3
+4186: 
+4187:     iput v2, v1, Landroid/graphics/Rect;->right:I
+4188: 
+4189:     .line 967
+4190:     iget-object v1, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4191: 
+4192:     iget v2, v8, Landroid/view/SurfaceView;->mWindowSpaceTop:I
+4193: 
+4194:     invoke-virtual/range {p0 .. p0}, Landroid/view/SurfaceView;->getHeight()I
+4195: 
+4196:     move-result v3
+4197: 
+4198:     add-int/2addr v2, v3
+4199: 
+4200:     iput v2, v1, Landroid/graphics/Rect;->bottom:I
+4201: 
+4202:     .line 968
+4203:     if-eqz v10, :cond_121
+4204: 
+4205:     .line 969
+4206:     iget-object v1, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4207: 
+4208:     invoke-virtual {v10, v1}, Landroid/content/res/CompatibilityInfo$Translator;->translateRectInAppWindowToScreen(Landroid/graphics/Rect;)V
+4209: 
+4210:     .line 972
+4211:     :cond_121
+4212:     iget-object v1, v9, Landroid/view/ViewRootImpl;->mWindowAttributes:Landroid/view/WindowManager$LayoutParams;
+4213: 
+4214:     iget-object v1, v1, Landroid/view/WindowManager$LayoutParams;->surfaceInsets:Landroid/graphics/Rect;
+4215: 
+4216:     move-object v7, v1
+4217: 
+4218:     .line 973
+4219:     .local v7, "surfaceInsets":Landroid/graphics/Rect;
+4220:     iget-object v1, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4221: 
+4222:     iget v2, v7, Landroid/graphics/Rect;->left:I
+4223: 
+4224:     iget v3, v7, Landroid/graphics/Rect;->top:I
+4225: 
+4226:     invoke-virtual {v1, v2, v3}, Landroid/graphics/Rect;->offset(II)V
+4227: 
+4228:     .line 975
+
+--- lines 4570-4677 ---
+4570:     if-nez v20, :cond_256
+4571: 
+4572:     if-nez v19, :cond_256
+4573: 
+4574:     iget-boolean v0, v8, Landroid/view/SurfaceView;->mRtHandlingPositionUpdates:Z
+4575: 
+4576:     if-nez v0, :cond_23d
+4577: 
+4578:     goto :goto_256
+4579: 
+4580:     .line 1081
+4581:     :cond_23d
+4582:     if-nez v24, :cond_247
+4583: 
+4584:     if-nez v23, :cond_247
+4585: 
+4586:     if-eqz v17, :cond_244
+4587: 
+4588:     goto :goto_247
+4589: 
+4590:     :cond_244
+4591:     move-object/from16 v27, v7
+4592: 
+4593:     goto :goto_29e
+4594: 
+4595:     .line 1082
+4596:     :cond_247
+4597:     :goto_247
+4598:     invoke-virtual {v9}, Landroid/view/ViewRootImpl;->useBLAST()Z
+4599: 
+4600:     move-result v0
+4601: 
+4602:     if-eqz v0, :cond_253
+4603: 
+4604:     .line 1083
+4605:     invoke-virtual {v9}, Landroid/view/ViewRootImpl;->setUseBLASTSyncTransaction()V
+4606:     :try_end_250
+4607:     .catchall {:try_start_22b .. :try_end_250} :catchall_1ed
+4608: 
+4609:     move-object/from16 v27, v7
+4610: 
+4611:     goto :goto_29e
+4612: 
+4613:     .line 1082
+4614:     :cond_253
+4615:     move-object/from16 v27, v7
+4616: 
+4617:     goto :goto_29e
+4618: 
+4619:     .line 1065
+4620:     :cond_256
+4621:     :goto_256
+4622:     :try_start_256
+4623:     iget-object v2, v8, Landroid/view/SurfaceView;->mTmpTransaction:Landroid/view/SurfaceControl$Transaction;
+4624: 
+4625:     iget-object v3, v8, Landroid/view/SurfaceView;->mSurfaceControl:Landroid/view/SurfaceControl;
+4626: 
+4627:     iget-object v0, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4628: 
+4629:     iget v4, v0, Landroid/graphics/Rect;->left:I
+4630: 
+4631:     iget-object v0, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4632: 
+4633:     iget v5, v0, Landroid/graphics/Rect;->top:I
+4634: 
+4635:     iget-object v0, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4636: 
+4637:     .line 1068
+4638:     invoke-virtual {v0}, Landroid/graphics/Rect;->width()I
+4639: 
+4640:     move-result v0
+4641: 
+4642:     int-to-float v0, v0
+4643: 
+4644:     iget v1, v8, Landroid/view/SurfaceView;->mSurfaceWidth:I
+4645: 
+4646:     int-to-float v1, v1
+4647: 
+4648:     div-float v6, v0, v1
+4649: 
+4650:     iget-object v0, v8, Landroid/view/SurfaceView;->mScreenRect:Landroid/graphics/Rect;
+4651: 
+4652:     .line 1069
+4653:     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
+4654: 
+4655:     move-result v0
+4656: 
+4657:     int-to-float v0, v0
+4658: 
+4659:     iget v1, v8, Landroid/view/SurfaceView;->mSurfaceHeight:I
+4660:     :try_end_277
+4661:     .catchall {:try_start_256 .. :try_end_277} :catchall_3de
+4662: 
+4663:     int-to-float v1, v1
+4664: 
+4665:     div-float/2addr v0, v1
+4666: 
+4667:     .line 1065
+4668:     move-object/from16 v1, p0
+4669: 
+4670:     move-object/from16 v27, v7
+4671: 
+4672:     .end local v7    # "surfaceInsets":Landroid/graphics/Rect;
+4673:     .local v27, "surfaceInsets":Landroid/graphics/Rect;
+4674:     move v7, v0
+4675: 
+4676:     :try_start_27e
+4677:     invoke-virtual/range {v1 .. v7}, Landroid/view/SurfaceView;->onSetSurfacePositionAndScaleRT(Landroid/view/SurfaceControl$Transaction;Landroid/view/SurfaceControl;IIFF)V

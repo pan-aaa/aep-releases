@@ -824,6 +824,9 @@
     move-result-object v0
 
     check-cast v0, Lcom/hozonauto/bridge/bean/CarSettingData;
+    # sr_display_008_begin
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplayCallback(Ljava/lang/Object;)V
+    # sr_display_008_end
 
     if-nez v0, :cond_0
 
@@ -989,9 +992,10 @@
     .line 209
     iput-boolean v6, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->isUnityInitFinished:Z
 
-    const-string v1, "sr_init_finished"
-    const-string v2, "source=handleUnityReceiveMessage phase=LOADING_STATE_1_applied"
-    invoke-direct {p0, v1, v2}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_003_begin
+    const/16 v1, 0x3
+    invoke-direct {p0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_003_end
 
     .line 210
     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->setLicensePlate()V
@@ -1071,9 +1075,10 @@
 .method public init()V
     .locals 2
 
-    const-string v0, "sr_init_enter"
-    const-string v1, "source=init phase=entry"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_001_begin
+    const/16 v0, 0x1
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_001_end
 
     .line 116
     invoke-static {}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->getInstance()Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;
@@ -1103,9 +1108,10 @@
 
     invoke-virtual {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->initADASService(Lcom/hozonauto/commonbase/carservice/adas/ADASListener;)V
 
-    const-string v0, "sr_init_returned"
-    const-string v1, "source=init phase=returned"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_002_begin
+    const/16 v0, 0x2
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_002_end
 
     return-void
 .end method
@@ -1142,9 +1148,10 @@
 .method public onDestroy()V
     .locals 2
 
-    const-string v0, "sr_destroy_enter"
-    const-string v1, "source=onDestroy phase=entry"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_006_begin
+    const/16 v0, 0x6
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_006_end
 
     .line 160
     iget-object v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->licenceContentObserver:Lcom/hozonauto/sr/util/SrUnityHelper$LicenceContentObserver;
@@ -1189,9 +1196,10 @@
 
     invoke-virtual {v0}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->onDestroy()V
 
-    const-string v0, "sr_destroy_returned"
-    const-string v1, "source=onDestroy phase=returned initialized_not_reset_by_original_method=true"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_007_begin
+    const/16 v0, 0x7
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_007_end
 
     return-void
 .end method
@@ -1823,9 +1831,10 @@
     .line 476
     iput-boolean p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mCurrSrStatus:Z
 
-    const-string v0, "sr_current_status"
-    const-string v1, "source=setCurrSrStatus phase=applied"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_004_begin
+    const/16 v0, 0x4
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_004_end
 
     .line 477
     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->canSendData2Unity()Z
@@ -1992,9 +2001,10 @@
     .line 469
     iput-boolean p1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mIsUnityPaused:Z
 
-    const-string v0, "sr_pause_status"
-    const-string v1, "source=setUnityPaused phase=applied"
-    invoke-direct {p0, v0, v1}, Lcom/hozonauto/sr/util/SrUnityHelper;->sObserveSR(Ljava/lang/String;Ljava/lang/String;)V
+    # sr_display_005_begin
+    const/16 v0, 0x5
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sSrDisplay(I)V
+    # sr_display_005_end
 
     .line 470
     invoke-virtual {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->canSendData2Unity()Z
@@ -2011,5 +2021,32 @@
     invoke-virtual {p1}, Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;->reSendSRLastCan2Unity()V
 
     :cond_0
+    return-void
+.end method
+
+.method private sSrDisplay(I)V
+    .locals 3
+    :try_start_sr
+    iget-boolean v0, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->isUnityInitFinished:Z
+    iget-boolean v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mIsUnityPaused:Z
+    iget-boolean v2, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mCurrSrStatus:Z
+    invoke-static {p0, v0, v1, v2, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srState(Ljava/lang/Object;ZZZI)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method private sSrDisplayCallback(Ljava/lang/Object;)V
+    .locals 1
+    :try_start_sr
+    invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srCallback(Ljava/lang/Object;Ljava/lang/Object;)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
     return-void
 .end method

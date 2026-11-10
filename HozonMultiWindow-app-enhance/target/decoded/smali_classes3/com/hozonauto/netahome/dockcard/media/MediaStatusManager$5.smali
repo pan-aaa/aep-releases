@@ -123,44 +123,9 @@
 
 # virtual methods
 .method public synthetic lambda$onMediaInfoChanged$2$MediaStatusManager$5(I[BZ)V
-    .locals 3
+    .locals 0
 
-    .line 610
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemMetadata(I)Z
-    move-result v0
-    if-nez v0, :sources_oem_only
-    return-void
-    :sources_oem_only
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaManager;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getMediaInfo(I)Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;
-
-    move-result-object v0
-
-    if-nez v0, :cond_0
-
-    return-void
-
-    :cond_0
-    const/4 v1, 0x0
-
-    .line 614
-    array-length v2, p2
-
-    invoke-static {p2, v1, v2}, Landroid/graphics/BitmapFactory;->decodeByteArray([BII)Landroid/graphics/Bitmap;
-
-    move-result-object p2
-
-    .line 615
-    invoke-virtual {v0, p2}, Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;->setCover(Landroid/graphics/Bitmap;)V
-
-    .line 617
-    iget-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
-
-    invoke-static {p2, p1, p3}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->access$2400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZ)V
-
+    # Retired unversioned decode entry. Its sole constructor call is replaced by OemCoverGuard.work.
     return-void
 .end method
 
@@ -269,13 +234,18 @@
 .end method
 
 .method public onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
-    .locals 18
+    .locals 26
     .annotation system Ldalvik/annotation/Throws;
         value = {
             Landroid/os/RemoteException;
         }
     .end annotation
 
+    invoke-static/range {p0 .. p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->dispatchOemInfo(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :follow_metadata_main
+    return-void
+    :follow_metadata_main
     invoke-static/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemInfo(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :sources_oem_info
@@ -657,6 +627,17 @@
 
     .line 587
     :goto_a
+    move/from16 v18, v2
+    move-object/from16 v19, v14
+    move-object/from16 v20, v3
+    move-object/from16 v21, v4
+    move-object/from16 v22, v5
+    move-object/from16 v23, v6
+    move/from16 v24, v7
+    move/from16 v25, v16
+    invoke-static/range {v18 .. v25}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->begin(ILcom/hozonauto/netahome/dockcard/media/CardMediaInfo;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IZ)Ljava/lang/Object;
+    move-result-object v17
+
     invoke-virtual {v14, v3}, Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;->setId(Ljava/lang/String;)V
 
     .line 588
@@ -711,7 +692,12 @@
 
     invoke-virtual {v14, v1}, Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;->setHasNext(Z)V
 
-    if-eqz v15, :cond_12
+    if-nez v15, :cover_revision_decode
+    move-object/from16 v3, v17
+    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->replacesPending(Ljava/lang/Object;)Z
+    move-result v3
+    if-eqz v3, :cond_12
+    :cover_revision_decode
 
     if-eqz v12, :cond_11
 
@@ -728,14 +714,13 @@
     :cond_10
     iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
 
-    new-instance v3, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$qXV8c_YLSeNs_ILFM7i5GHyIvDQ;
-
-    move/from16 v15, v16
-
-    invoke-direct {v3, v0, v2, v12, v15}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$qXV8c_YLSeNs_ILFM7i5GHyIvDQ;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;I[BZ)V
-
-    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+    move-object v3, v1
+    move v4, v2
+    move-object v5, v12
+    move-object/from16 v6, v17
+    invoke-static/range {v3 .. v6}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->work(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I[BLjava/lang/Object;)Ljava/lang/Runnable;
     move-result-object v3
+
     invoke-static {v1, v3}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->access$2300(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Ljava/lang/Runnable;)V
 
     return-void
@@ -758,7 +743,11 @@
     :goto_c
     iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
 
-    invoke-static {v1, v2, v15}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->access$2400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZ)V
+    move-object v3, v1
+    move v4, v2
+    move v5, v15
+    move-object/from16 v6, v17
+    invoke-static/range {v3 .. v6}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->notifyCurrent(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZLjava/lang/Object;)V
 
     return-void
 .end method
@@ -771,21 +760,8 @@
         }
     .end annotation
 
-    .line 665
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemSource(I)Z
-    move-result v0
-    if-nez v0, :sources_source_ingress
-    return-void
-    :sources_source_ingress
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeIngress()V
-    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$CH69r2AFfR-hWVuzwa0gzlMxF84;
-
-    invoke-direct {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$5$CH69r2AFfR-hWVuzwa0gzlMxF84;-><init>(I)V
-
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->guardLegacy(Ljava/lang/Runnable;)Ljava/lang/Runnable;
-    move-result-object v0
-    invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
-
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+    invoke-static {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->onOemSourceChanged(Ljava/lang/Object;Ljava/lang/Object;I)V
     return-void
 .end method
 

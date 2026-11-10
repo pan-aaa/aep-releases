@@ -1,0 +1,16 @@
+{
+  "semanticChanges": false,
+  "changes": [
+    {
+      "old": "R=Path(__file__).resolve().parent;ROOT=R.parents[2]",
+      "new": "R=Path(__file__).resolve().parent;ROOT=Path('E:/muwindown/HozonMultiWindow-app-enhance')"
+    },
+    {
+      "old": "F=R.parent/'finalaudit'",
+      "new": "F=Path('E:/muwindown/HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit')"
+    }
+  ],
+  "originalSha256": "00e20d47850c3e5804e52fde94567d01d412d45641c5a3672170d814e30a6dab",
+  "relocatedSha256": "97394032e756b2fc6ebe5d99a87131167880e88c9315f72533aac380ac5dffc1",
+  "reviewWritesRestrictedTo": "E:/muwindown/HozonMultiWindow-app-enhance/patches/v217-production-independent-review-recovery-20261110"
+}

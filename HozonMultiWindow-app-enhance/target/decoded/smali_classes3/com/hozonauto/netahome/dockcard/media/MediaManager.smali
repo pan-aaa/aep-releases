@@ -204,6 +204,8 @@
 .method public addMediaInfo(ILcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V
     .locals 1
 
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->invalidateSource(I)V
+
     .line 138
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->mMediaInfoMap:Ljava/util/HashMap;
 
@@ -655,6 +657,8 @@
 
 .method public removeMediaInfo(I)V
     .locals 1
+
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;->invalidateSource(I)V
 
     .line 143
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataRemoved(I)V

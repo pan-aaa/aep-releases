@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;)V
     .registers 2
 
-    .line 180
+    .line 181
     iput-object p1, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;->this$0:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 4
 
-    .line 182
+    .line 183
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "TurnDiagnostics"

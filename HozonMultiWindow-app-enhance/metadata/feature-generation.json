@@ -38,14 +38,16 @@
     },
     {
       "path": "patches/diagnostics-next-20261108/compile-only/com/hozonauto/bridge/bean/CarMapData.java",
-      "sha256": "f62c2320d5ffc91c84ee6c9ece421b34b7052b8d273d9499932e01a0e19a7e99",
+      "sha256": "7f136abed79d26de6485ce0fcae3da96c4cea6680c1234c502a9eaec2a866bb6",
       "hostPath": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
       "hostSha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa",
       "class": "Lcom/hozonauto/bridge/bean/CarMapData;",
       "methods": [],
       "fields": [
         "action:Ljava/lang/String;",
-        "canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;"
+        "canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;",
+        "activityState:Ljava/lang/String;",
+        "viewState:Ljava/lang/String;"
       ]
     },
     {
@@ -62,6 +64,52 @@
         "mTimestamp:J",
         "mValue:Ljava/lang/String;"
       ]
+    },
+    {
+      "path": "patches/cover-r2-compile-only/com/hozonauto/netahome/dockcard/media/CardMediaInfo.java",
+      "sha256": "259b65cca45680e67da162d4c50d60eada692259807c5de3517c9761fc9929f7",
+      "hostPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+      "hostSha256": "bb706edcbd502e9fba29992a66e872f7ad1c68afbbe842cd0e650e890ff2ed71",
+      "methods": [
+        "setCover(Landroid/graphics/Bitmap;)V"
+      ],
+      "fields": [],
+      "class": "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;"
+    },
+    {
+      "path": "patches/cover-r2-compile-only/com/hozonauto/netahome/dockcard/media/MediaManager.java",
+      "sha256": "40257b835390139fc701a0f9f05da7ff4fb3900dc82b42ba5f7854eb1a90faa6",
+      "hostPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "hostSha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d",
+      "methods": [
+        "getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
+        "getMediaInfo(I)Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;"
+      ],
+      "fields": [],
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaManager;"
+    },
+    {
+      "path": "patches/cover-r2-compile-only/com/hozonauto/netahome/dockcard/media/MediaStatusManager.java",
+      "sha256": "7a539e5efbbe78b3e827231f8a47e0ea6eef3e698c3cac4e99878c05955da3f4",
+      "hostPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "hostSha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893",
+      "methods": [
+        "access$2400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZ)V"
+      ],
+      "fields": [],
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;"
+    },
+    {
+      "path": "patches/sr-isolated-abi/compile-only/com/hozonauto/bridge/bean/CarSettingData.java",
+      "sha256": "c49523bd1a063579f4e79980e2f5d414a8d32020cfa818078f44768064af45d8",
+      "hostPath": "target/decoded/smali_classes2/com/hozonauto/bridge/bean/CarSettingData.smali",
+      "hostSha256": "4d80d8e408035ac464893e6238e124a12ed468f576454ea90dc692d613215bc3",
+      "methods": [],
+      "fields": [
+        "action:Ljava/lang/String;",
+        "value:Ljava/lang/String;"
+      ],
+      "class": "Lcom/hozonauto/bridge/bean/CarSettingData;"
     }
   ],
   "preservedHostClasses": [
@@ -198,7 +246,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;",
-      "sha256": "af552c93512989695c44dc5f8b25881bcfa17a208d7bb249d2670dc2d1556098"
+      "sha256": "bb706edcbd502e9fba29992a66e872f7ad1c68afbbe842cd0e650e890ff2ed71"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.smali",
@@ -243,7 +291,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
-      "sha256": "f7269f464e37a77c8d88b083989046b4764bc9a256de870df3b8e25cd79f8ae6"
+      "sha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
@@ -268,7 +316,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
-      "sha256": "9e471bb65d87bf6d39bede1b5a82222f63967cbb8e41bdaed028976e8a809c6d"
+      "sha256": "f60209992bf02207c77b121de7d162e5fb52782eae060d6f318005acf4ea4e7f"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",

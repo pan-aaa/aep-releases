@@ -173,6 +173,7 @@ public final class TurnDiagnostics {
         final AtomicLong observed = new AtomicLong(), suppressed = new AtomicLong(), lockDropped = new AtomicLong(),
                 rateDropped = new AtomicLong(), queueDropped = new AtomicLong(), captureFailures = new AtomicLong();
         final Entry[] last = new Entry[(properties.length + 1) * stages.length * 4];
+        final SrStore sr = new SrStore();
         final ThreadPoolExecutor writer;
         long credit = 64000L, refilledAt = SystemClock.elapsedRealtime();
         State() {
@@ -215,4 +216,205 @@ public final class TurnDiagnostics {
             } catch (Throwable ignored) { owner.captureFailures.incrementAndGet(); }
         }
     }
+    // sr_display_begin: same writer and sink, independent fixed numeric capture budget.
+    public static void srState(Object owner, boolean initialized, boolean paused, boolean current, int stage) {
+        try {
+            if (stage < 1 || stage > 7) return;
+            srEmit(owner, stage, 0, -1, -1, (initialized ? 1 : 0) | (paused ? 2 : 0)
+                    | (current ? 4 : 0), -1, 0);
+        } catch (Throwable ignored) { srFailed(); }
+    }
+
+    public static void srCallback(Object owner, Object parsed) {
+        try {
+            if (!(parsed instanceof com.hozonauto.bridge.bean.CarSettingData)) return;
+            com.hozonauto.bridge.bean.CarSettingData data = (com.hozonauto.bridge.bean.CarSettingData) parsed;
+            int action = "SHOW_STATE".equals(data.action) ? 4 : "LOADING_STATE".equals(data.action) ? 5 : 0;
+            if (action == 0) return;
+            String value = data.value;
+            srEmit(owner, 8, action, srParam(value), srLength(value), -1, -1, 0);
+        } catch (Throwable ignored) { srFailed(); }
+    }
+
+    public static long srRequest(Object owner, String source, Object object) {
+        try {
+            int action = 0;
+            String value = null;
+            if ("MultiWindow".equals(source) && object instanceof com.hozonauto.bridge.bean.CarSettingData) {
+                com.hozonauto.bridge.bean.CarSettingData data = (com.hozonauto.bridge.bean.CarSettingData) object;
+                if ("switchwindow".equals(data.action)) { action = 1; value = data.value; }
+            } else if ("SR".equals(source) && object instanceof CarMapData) {
+                CarMapData data = (CarMapData) object;
+                if ("ACTIVITY_STATE".equals(data.action)) { action = 2; value = data.activityState; }
+                else if ("VIEW_STATE".equals(data.action)) { action = 3; value = data.viewState; }
+            }
+            if (action == 0) return 0;
+            return srEmit(owner, 9, action, srParam(value), srLength(value), -1, -1, 0);
+        } catch (Throwable ignored) { srFailed(); return 0; }
+    }
+
+    public static void srBoundary(int stage, long request) {
+        try {
+            if (request == 0 || stage < 10 || stage > 12) return;
+            srEmit(null, stage, (int) ((request >>> 20) & 15), (int) ((request >>> 16) & 15),
+                    ((int) request & 65535) - 1, -1, -1, request);
+        } catch (Throwable ignored) { srFailed(); }
+    }
+
+    public static void srPoint(Object owner, int stage, int value, int detail) {
+        try {
+            if (stage < 13 || stage > 32) return;
+            srEmit(owner, stage, 0, value, -1, -1, detail, 0);
+        } catch (Throwable ignored) { srFailed(); }
+    }
+
+    private static int srLength(String value) { return value == null ? -1 : Math.min(65534, value.length()); }
+    private static int srParam(String value) {
+        if (value == null) return 0;
+        if ("0".equals(value)) return 1;
+        if ("1".equals(value)) return 2;
+        if ("0,0".equals(value)) return 3;
+        if ("0,1".equals(value)) return 4;
+        if ("1,0".equals(value)) return 5;
+        if ("1,1".equals(value)) return 6;
+        if ("SR".equals(value)) return 7;
+        if ("VehicleSetting".equals(value)) return 8;
+        return 9;
+    }
+
+    private static void srFailed() {
+        State current = state;
+        if (current != null) current.sr.failures.incrementAndGet();
+    }
+
+    private static long srEmit(Object object, int stage, int action, int value, int length,
+                               int bits, int detail, long request) {
+        State current = state();
+        SrStore store = current.sr;
+        store.observed.incrementAndGet();
+        if (!store.lock.tryLock()) { store.lockDropped.incrementAndGet(); return 0; }
+        try {
+            long mono = SystemClock.elapsedRealtimeNanos();
+            long ms = mono / 1000000L;
+            SrSlot slot = null;
+            int ownerId = (int) ((request >>> 24) & 65535);
+            int epoch = 0; // Request boundary has no owner epoch encoded; 0 means unknown.
+            if (object != null) {
+                int vacant = -1;
+                for (int i = 0; i < store.slots.length; i++) {
+                    SrSlot item = store.slots[i];
+                    Object referent = item == null ? null : item.object.get();
+                    if (referent == object) { slot = item; break; }
+                    if (referent == null && vacant < 0) vacant = i;
+                }
+                if (slot == null) {
+                    if (vacant < 0 || store.ownerSequence == 65535) {
+                        store.slotDropped.incrementAndGet(); return 0;
+                    }
+                    slot = new SrSlot(object, ++store.ownerSequence);
+                    store.slots[vacant] = slot;
+                }
+                ownerId = slot.id;
+                if (stage == 1 || stage == 13 || stage == 27) slot.epoch++;
+                epoch = slot.epoch;
+                // Setter-only state transitions. Failed enqueue never advances remembered state.
+                if ((stage == 4 || stage == 5) && bits == slot.stateBits) {
+                    store.suppressed.incrementAndGet(); return 0;
+                }
+                if (slot.seen[stage] && ms - slot.time[stage] < 5000L
+                        && slot.action[stage] == action && slot.value[stage] == value
+                        && slot.length[stage] == length && slot.bits[stage] == bits
+                        && slot.detail[stage] == detail && slot.lastEpoch[stage] == epoch) {
+                    store.suppressed.incrementAndGet(); return 0;
+                }
+            }
+            if (store.attempts >= 4096) { store.capDropped.incrementAndGet(); return 0; }
+            long refill = Math.max(0L, ms - store.refilledAt);
+            store.credit = Math.min(16000L, store.credit + Math.min(refill, 4000L) * 4L);
+            store.refilledAt = ms;
+            if (store.credit < 1000L) { store.rateDropped.incrementAndGet(); return 0; }
+            store.credit -= 1000L;
+            long seq = ++store.attempts;
+            if (stage == 9) {
+                // Seq <=4096, id <=65535, action/param <=15, length+1 <=65535.
+                request = (seq << 40) | ((long) ownerId << 24) | ((long) action << 20)
+                        | ((long) value << 16) | (length + 1);
+            }
+            SrEntry entry = new SrEntry(current, seq, mono, System.currentTimeMillis(),
+                    Thread.currentThread().getId(), ownerId, epoch, stage, request,
+                    action, value, length, bits, detail);
+            try { current.writer.execute(entry); }
+            catch (Throwable ignored) { store.queueDropped.incrementAndGet(); return 0; }
+            if (slot != null) {
+                slot.seen[stage] = true; slot.time[stage] = ms; slot.action[stage] = action;
+                slot.value[stage] = value; slot.length[stage] = length; slot.bits[stage] = bits;
+                slot.detail[stage] = detail; slot.lastEpoch[stage] = epoch;
+                if (stage <= 7) slot.stateBits = bits;
+            }
+            return request;
+        } finally { store.lock.unlock(); }
+    }
+
+    private static final class SrSlot {
+        final java.lang.ref.WeakReference<Object> object;
+        final int id;
+        int epoch, stateBits = -1;
+        final boolean[] seen = new boolean[33];
+        final long[] time = new long[33];
+        final int[] action = new int[33], value = new int[33], length = new int[33],
+                bits = new int[33], detail = new int[33], lastEpoch = new int[33];
+        SrSlot(Object object, int id) { this.object = new java.lang.ref.WeakReference<Object>(object); this.id = id; }
+    }
+
+    private static final class SrStore {
+        final ReentrantLock lock = new ReentrantLock();
+        final SrSlot[] slots = new SrSlot[16];
+        final AtomicLong observed = new AtomicLong(), suppressed = new AtomicLong(),
+                lockDropped = new AtomicLong(), rateDropped = new AtomicLong(), queueDropped = new AtomicLong(),
+                slotDropped = new AtomicLong(), capDropped = new AtomicLong(), failures = new AtomicLong();
+        int ownerSequence;
+        long attempts, credit = 16000L, refilledAt = SystemClock.elapsedRealtime();
+        final String[] stages = {"unused", "helper_init_enter", "helper_init_return", "loading_applied",
+                "current_applied", "paused_applied", "helper_destroy_enter", "helper_destroy_return",
+                "callback_received", "request_captured", "post_return", "bridge_enter", "bridge_return",
+                "view_init_enter", "view_init_return", "view_pause_enter", "player_pause_return", "view_pause_return",
+                "view_resume_enter", "player_resume_return", "view_resume_return", "view_destroy_enter",
+                "player_destroy_return", "view_destroy_return", "focus_call", "focus_return", "surface_visibility_return",
+                "page_attach", "page_detach", "page_request", "page_method_return", "unused31", "page_field_write"};
+    }
+
+    private static final class SrEntry implements Runnable {
+        final State owner;
+        final long seq, mono, wall, thread, request;
+        final int ownerId, epoch, stage, action, value, length, bits, detail;
+        SrEntry(State owner, long seq, long mono, long wall, long thread, int ownerId, int epoch,
+                int stage, long request, int action, int value, int length, int bits, int detail) {
+            this.owner = owner; this.seq = seq; this.mono = mono; this.wall = wall; this.thread = thread;
+            this.ownerId = ownerId; this.epoch = epoch; this.stage = stage; this.request = request;
+            this.action = action; this.value = value; this.length = length; this.bits = bits; this.detail = detail;
+        }
+        public void run() {
+            SrStore s = owner.sr;
+            try {
+                long[] io = RoadTestLog.ssDiagnosticCounters();
+                RoadTestLog.ssLog("sr_display", "v=1 process=" + owner.process + " seq=" + seq
+                        + " mono_ns=" + mono + " wall_ms=" + wall + " thread=" + thread
+                        + " owner=" + ownerId + " owner_epoch=" + epoch + " stage=" + s.stages[stage]
+                        + " request=" + request + " action=" + action + " param=" + value
+                        + " param_len=" + length + " state_bits=" + bits + " detail=" + detail
+                        + " param_scope=" + (stage >= 10 && stage <= 12 ? "request_capture" : "local_capture")
+                        + " write_mono_ns=" + SystemClock.elapsedRealtimeNanos()
+                        + " observed=" + s.observed.get() + " suppressed=" + s.suppressed.get()
+                        + " lock_dropped=" + s.lockDropped.get() + " rate_dropped=" + s.rateDropped.get()
+                        + " queue_dropped=" + s.queueDropped.get() + " slot_dropped=" + s.slotDropped.get()
+                        + " cap_dropped=" + s.capDropped.get() + " capture_failures=" + s.failures.get()
+                        + " io_failures_before=" + io[0] + " lock_contentions_before=" + io[1]
+                        + " rotations_before=" + io[2]
+                        + " counters_at=write snapshot=non_atomic callback_link=unknown"
+                        + " native_show_hide=unknown native_camera=unknown rendered=unknown");
+            } catch (Throwable ignored) { s.failures.incrementAndGet(); }
+        }
+    }
+    // sr_display_end
+
 }

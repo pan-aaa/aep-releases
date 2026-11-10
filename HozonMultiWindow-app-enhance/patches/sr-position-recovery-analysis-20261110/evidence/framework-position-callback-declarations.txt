@@ -1,0 +1,3 @@
+Source pin: framework_methods; declarations only, no callback bodies
+23442: Landroid/view/SurfaceView$1;->positionChanged(JIIII)V	1	true
+23443: Landroid/view/SurfaceView$1;->positionLost(J)V	1	true

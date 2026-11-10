@@ -1,0 +1,40 @@
+{
+  "status": "not-parsed-integrity-check-failed",
+  "executedTargetCode": false,
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\framework-retry.jar",
+  "bytes": 30458335,
+  "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b",
+  "priorManifestMatches": true,
+  "dex": [
+    {
+      "member": "classes.dex",
+      "bytes": 9419916,
+      "sha256": "0fd0dd83181cd82d6225a5b92e2df0629825a925e0a80831514fb35271ff270c",
+      "adler32Valid": true,
+      "sha1SignatureValid": false
+    },
+    {
+      "member": "classes2.dex",
+      "bytes": 9676332,
+      "sha256": "89e95f91c7d370290a6ddcc269c373a9be38e004eca0ab3a3e593ebf0e5a7072",
+      "adler32Valid": true,
+      "sha1SignatureValid": false
+    },
+    {
+      "member": "classes3.dex",
+      "bytes": 9946556,
+      "sha256": "1db6eced8960d2cab2d40a0df40fe379e658248db788549ae0b0f9a827dcb30d",
+      "adler32Valid": true,
+      "sha1SignatureValid": false
+    },
+    {
+      "member": "classes4.dex",
+      "bytes": 1399140,
+      "sha256": "196466293025de2465b0dcd5bf628ec16a8a6fdd4e2eb23650aba114deeec4c6",
+      "adler32Valid": true,
+      "sha1SignatureValid": false
+    }
+  ],
+  "firstAttempt": "Strict offline reader stopped at DEX SHA1 assertion. No code parsed or integrity checks bypassed.",
+  "effect": "Cannot use this new framework inspection to prove dump availability/private fields. Actual 15:21 client dump is independent observed evidence."
+}

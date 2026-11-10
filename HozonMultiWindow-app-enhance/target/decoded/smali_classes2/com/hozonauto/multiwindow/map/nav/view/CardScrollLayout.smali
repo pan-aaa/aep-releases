@@ -422,6 +422,9 @@
 
     .line 144
     iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    # sr_display_040_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageWrite()V
+    # sr_display_040_end
 
     .line 145
     iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->lastPage:I
@@ -2007,6 +2010,9 @@
 
     .line 117
     iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    # sr_display_041_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageWrite()V
+    # sr_display_041_end
 
     .line 118
     iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->lastPage:I
@@ -2938,6 +2944,10 @@
 
     .line 667
     invoke-super {p0}, Landroid/widget/FrameLayout;->onAttachedToWindow()V
+    # sr_display_043_begin
+    const/16 v0, 0x1b
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+    # sr_display_043_end
 
     .line 668
     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
@@ -2990,6 +3000,10 @@
 
     .line 673
     invoke-super {p0}, Landroid/widget/FrameLayout;->onDetachedFromWindow()V
+    # sr_display_044_begin
+    const/16 v0, 0x1c
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+    # sr_display_044_end
 
     .line 674
     invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;
@@ -3524,6 +3538,9 @@
 
 .method public setOverridePage(IZ)V
     .locals 2
+    # sr_display_037_begin
+    invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageRequest(IZ)V
+    # sr_display_037_end
 
     .line 165
     new-instance v0, Ljava/lang/StringBuilder;
@@ -3578,6 +3595,10 @@
     if-ne p1, p2, :cond_1
 
     :cond_0
+    # sr_display_038_begin
+    const/16 v0, 0x1e
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+    # sr_display_038_end
     return-void
 
     .line 169
@@ -3681,6 +3702,9 @@
 
     .line 185
     iput p1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    # sr_display_042_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageWrite()V
+    # sr_display_042_end
 
     .line 186
     sget p1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
@@ -3737,6 +3761,10 @@
     invoke-interface {p1, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;->onPageChanged(I)V
 
     :cond_6
+    # sr_display_039_begin
+    const/16 v0, 0x1e
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+    # sr_display_039_end
     return-void
 .end method
 
@@ -4054,5 +4082,45 @@
     :cond_1
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->updateSrLoactionX()V
 
+    return-void
+.end method
+
+.method private sSrPage(I)V
+    .locals 2
+    :try_start_sr
+    iget v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    iget-boolean v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isInBigLayout:Z
+    invoke-static {p0, p1, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method private sSrPageRequest(IZ)V
+    .locals 1
+    :try_start_sr
+    const/16 v0, 0x1d
+    invoke-static {p0, v0, p1, p2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method
+
+.method private sSrPageWrite()V
+    .locals 1
+    :try_start_sr
+    const/16 v0, 0x20
+    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
     return-void
 .end method

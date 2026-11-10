@@ -639,8 +639,17 @@
     new-instance v0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;
 
     invoke-direct {v0, p0, p1, p2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;-><init>(Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;Ljava/lang/String;Ljava/lang/Object;)V
+    # sr_display_010_begin
+    invoke-direct {p0, p1, p2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J
+    move-result-wide v1
+    iput-wide v1, v0, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrDiagnosticRequest:J
+    # sr_display_010_end
 
     invoke-static {v0}, Lcom/hozonauto/commonbase/task/TaskProxy;->postBackgroundTask(Ljava/lang/Runnable;)V
+    # sr_display_011_begin
+    const/16 v0, 0xa
+    invoke-static {v0, v1, v2}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;->sSrBoundary(IJ)V
+    # sr_display_011_end
 
     return-void
 .end method
@@ -1085,4 +1094,18 @@
 
     :goto_0
     return-void
+.end method
+
+.method private sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J
+    .locals 2
+    :try_start_sr
+    invoke-static {p0, p1, p2}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srRequest(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)J
+    move-result-wide v0
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-wide v0
+    :catch_sr
+    move-exception v0
+    const-wide/16 v0, 0x0
+    return-wide v0
 .end method

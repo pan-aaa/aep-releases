@@ -1,0 +1,110 @@
+{
+  "sourcePin": "framework_smali",
+  "methods": [
+    {
+      "signature": "<init>(Landroid/content/Context;)V",
+      "startLine": 160,
+      "endLine": 171,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "<init>(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+      "startLine": 173,
+      "endLine": 185,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "<init>(Landroid/content/Context;Landroid/util/AttributeSet;I)V",
+      "startLine": 187,
+      "endLine": 200,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "<init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V",
+      "startLine": 202,
+      "endLine": 226,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "<init>(Landroid/content/Context;Landroid/util/AttributeSet;IIZ)V",
+      "startLine": 228,
+      "endLine": 492,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "applySurfaceTransforms(Landroid/view/SurfaceControl;Landroid/view/SurfaceControl$Transaction;Landroid/graphics/Rect;J)V",
+      "startLine": 590,
+      "endLine": 677,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "setParentSpaceRectangle(Landroid/graphics/Rect;J)V",
+      "startLine": 1324,
+      "endLine": 1385,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "getSurfaceRenderPosition()Landroid/graphics/Rect;",
+      "startLine": 2340,
+      "endLine": 2347,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "lambda$new$0$SurfaceView()Z",
+      "startLine": 2397,
+      "endLine": 2430,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "onAttachedToWindow()V",
+      "startLine": 2764,
+      "endLine": 2835,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "onDetachedFromWindow()V",
+      "startLine": 2837,
+      "endLine": 2927,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "onSetSurfacePositionAndScaleRT(Landroid/view/SurfaceControl$Transaction;Landroid/view/SurfaceControl;IIFF)V",
+      "startLine": 3021,
+      "endLine": 3054,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "requestUpdateSurfacePositionAndScale()V",
+      "startLine": 3086,
+      "endLine": 3151,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "setFrame(IIII)Z",
+      "startLine": 3420,
+      "endLine": 3438,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    },
+    {
+      "signature": "updateSurface()V",
+      "startLine": 3796,
+      "endLine": 5301,
+      "dexCodeOffset": null,
+      "offsetBoundary": "No independently strict-verified definition offset is present in supplied evidence"
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "apks": [
+    {
+      "version": "v215",
+      "sha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+      "dex": [
+        {
+          "member": "classes.dex",
+          "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+          "bytes": 6988652,
+          "checksumAndSignatureVerified": true
+        },
+        {
+          "member": "classes2.dex",
+          "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+          "bytes": 2039720,
+          "checksumAndSignatureVerified": true
+        },
+        {
+          "member": "classes3.dex",
+          "sha256": "4ab0d890c888c3b8ca57c2e0b96e86428a6d3352f20faaa0f50dbc7c603f7e7d",
+          "bytes": 5328328,
+          "checksumAndSignatureVerified": true
+        }
+      ],
+      "resourcesSha256": "9f5cec9fd5b1d3231e2e09bff4b8cf0456a7309e6f9e72e4cf1e2ee597d02582",
+      "layouts": [
+        {
+          "member": "res/layout/activity_main.xml",
+          "sha256": "fee02c80bf82ef162442098a22db7a7c7842978dc95e2c0969d12080de4eb06f"
+        }
+      ]
+    },
+    {
+      "version": "oem",
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+      "dex": [
+        {
+          "member": "classes.dex",
+          "sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27",
+          "bytes": 6978400,
+          "checksumAndSignatureVerified": true
+        },
+        {
+          "member": "classes2.dex",
+          "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c",
+          "bytes": 2016460,
+          "checksumAndSignatureVerified": true
+        },
+        {
+          "member": "classes3.dex",
+          "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592",
+          "bytes": 5138488,
+          "checksumAndSignatureVerified": true
+        }
+      ],
+      "resourcesSha256": "48f25881731865e4f20169be07f3dd9b690f6f9873c10a289082826b34e180c5",
+      "layouts": [
+        {
+          "member": "res/layout/activity_main.xml",
+          "sha256": "1fab2d72d0fdaeeffed40fa0e8bdcf09614bd7f15e622deda3a56c4300da4d08"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1828624,
+      "oemCodeOffset": 1019288
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$1;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1828692,
+      "oemCodeOffset": 1019356
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "access$100",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;)Landroid/widget/Scroller;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1828716,
+      "oemCodeOffset": 1019200
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "scrollToNext",
+      "prototype": "(I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1828740,
+      "oemCodeOffset": 1019508
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "scrollToPrev",
+      "prototype": "(I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1828932,
+      "oemCodeOffset": 1019700
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "setMoveFromUserTag",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829096,
+      "oemCodeOffset": 1019864
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "getIntervalWidth",
+      "prototype": "()I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829208,
+      "oemCodeOffset": 1019256
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "isFinished",
+      "prototype": "()Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829240,
+      "oemCodeOffset": 1019224
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "run",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829272,
+      "oemCodeOffset": 1019380
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "start",
+      "prototype": "(I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829400,
+      "oemCodeOffset": 1019976
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "name": "updateCurrentPage",
+      "prototype": "(I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1829636,
+      "oemCodeOffset": 1020212
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "<clinit>",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830060,
+      "oemCodeOffset": 1022300
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830080,
+      "oemCodeOffset": 1022320
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830200,
+      "oemCodeOffset": 1022440
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;Landroid/util/AttributeSet;I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830320,
+      "oemCodeOffset": 1022560
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "access$200",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;)I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830440,
+      "oemCodeOffset": 1022012
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "access$300",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;)I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830464,
+      "oemCodeOffset": 1022036
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "changeToBigCard",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830488,
+      "oemCodeOffset": 1022744
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "init",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830684,
+      "oemCodeOffset": 1023472
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "isMoving",
+      "prototype": "()Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830812,
+      "oemCodeOffset": 1021472
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "requestParentDisallowInterceptTouchEvent",
+      "prototype": "(Z)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830852,
+      "oemCodeOffset": 1024572
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "updateSrLoactionX",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1830888,
+      "oemCodeOffset": 1025152
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "cardSizeChanged",
+      "prototype": "(Lcom/hozonauto/commonbase/bean/CardSizeChangeBean;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1833404,
+      "oemCodeOffset": 1022680
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "changeToSmallCard",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1833468,
+      "oemCodeOffset": 1022940
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "dispatchDraw",
+      "prototype": "(Landroid/graphics/Canvas;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1833644,
+      "oemCodeOffset": 1023116
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "dispatchTouchEvent",
+      "prototype": "(Landroid/view/MotionEvent;)Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1834000,
+      "oemCodeOffset": 1020720
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "generateDefaultLayoutParams",
+      "prototype": "()Landroid/view/ViewGroup$LayoutParams;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1834752,
+      "oemCodeOffset": 1020636
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "generateLayoutParams",
+      "prototype": "(Landroid/util/AttributeSet;)Landroid/view/ViewGroup$LayoutParams;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1834780,
+      "oemCodeOffset": 1020664
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "getCurrentVisualPage",
+      "prototype": "()I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1834808,
+      "oemCodeOffset": 1022060
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "getOverlay",
+      "prototype": "()Landroid/view/ViewOverlay;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1834980,
+      "oemCodeOffset": 1020692
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "getPageAfterTbtChanged",
+      "prototype": "(Z)I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835008,
+      "oemCodeOffset": 1022232
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onAttachedToWindow",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835076,
+      "oemCodeOffset": 1023600
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onConfigurationChanged",
+      "prototype": "(Landroid/content/res/Configuration;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835116,
+      "oemCodeOffset": 1023640
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onDetachedFromWindow",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835192,
+      "oemCodeOffset": 1023716
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onFinishInflate",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835232,
+      "oemCodeOffset": 1023756
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onInterceptTouchEvent",
+      "prototype": "(Landroid/view/MotionEvent;)Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835420,
+      "oemCodeOffset": 1021512
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onLayout",
+      "prototype": "(ZIIII)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835472,
+      "oemCodeOffset": 1023944
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "onMeasure",
+      "prototype": "(II)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835780,
+      "oemCodeOffset": 1024252
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "requestLayout",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1835908,
+      "oemCodeOffset": 1024380
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "setCardScrollChangeListener",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1836100,
+      "oemCodeOffset": 1024608
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "setInterceptChildEvent",
+      "prototype": "(Z)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1836124,
+      "oemCodeOffset": 1024632
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "setOverridePage",
+      "prototype": "(IZ)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1836148,
+      "oemCodeOffset": 1024656
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "trackMotionScroll",
+      "prototype": "(IZ)Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1836568,
+      "oemCodeOffset": 1021564
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "name": "tryOffsetChildrenLeftAndRight",
+      "prototype": "(I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1837016,
+      "oemCodeOffset": 1025076
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$10;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;IIII)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853536,
+      "oemCodeOffset": 1044112
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$10;",
+      "name": "onAnimationUpdate",
+      "prototype": "(Landroid/animation/ValueAnimator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853580,
+      "oemCodeOffset": 1044156
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853752,
+      "oemCodeOffset": 1044328
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "name": "onAnimationCancel",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853780,
+      "oemCodeOffset": 1044356
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "name": "onAnimationEnd",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853800,
+      "oemCodeOffset": 1044376
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "name": "onAnimationRepeat",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853892,
+      "oemCodeOffset": 1044468
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "name": "onAnimationStart",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1853912,
+      "oemCodeOffset": 1044488
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$1;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854008,
+      "oemCodeOffset": 1044584
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$1;",
+      "name": "run",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854036,
+      "oemCodeOffset": 1044612
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$2;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854504,
+      "oemCodeOffset": 1045080
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$2;",
+      "name": "onAnimationUpdate",
+      "prototype": "(Landroid/animation/ValueAnimator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854540,
+      "oemCodeOffset": 1045116
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$3;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;F)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854620,
+      "oemCodeOffset": 1045196
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$3;",
+      "name": "onAnimationCancel",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854660,
+      "oemCodeOffset": 1045236
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$3;",
+      "name": "onAnimationEnd",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854680,
+      "oemCodeOffset": 1045256
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$3;",
+      "name": "onAnimationRepeat",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854728,
+      "oemCodeOffset": 1045304
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$3;",
+      "name": "onAnimationStart",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854748,
+      "oemCodeOffset": 1045324
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$4;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854768,
+      "oemCodeOffset": 1045344
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$4;",
+      "name": "onAnimationUpdate",
+      "prototype": "(Landroid/animation/ValueAnimator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854808,
+      "oemCodeOffset": 1045384
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$5;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;F)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854904,
+      "oemCodeOffset": 1045480
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$5;",
+      "name": "onAnimationCancel",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854944,
+      "oemCodeOffset": 1045520
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$5;",
+      "name": "onAnimationEnd",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1854964,
+      "oemCodeOffset": 1045540
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$5;",
+      "name": "onAnimationRepeat",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855012,
+      "oemCodeOffset": 1045588
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$5;",
+      "name": "onAnimationStart",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855032,
+      "oemCodeOffset": 1045608
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$6;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855052,
+      "oemCodeOffset": 1045628
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$6;",
+      "name": "onAnimationUpdate",
+      "prototype": "(Landroid/animation/ValueAnimator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855088,
+      "oemCodeOffset": 1045664
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$7;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855332,
+      "oemCodeOffset": 1045908
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$7;",
+      "name": "onAnimationCancel",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855364,
+      "oemCodeOffset": 1045940
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$7;",
+      "name": "onAnimationEnd",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855384,
+      "oemCodeOffset": 1045960
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$7;",
+      "name": "onAnimationRepeat",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855840,
+      "oemCodeOffset": 1046416
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$7;",
+      "name": "onAnimationStart",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855860,
+      "oemCodeOffset": 1046436
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$8;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;IIII)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855880,
+      "oemCodeOffset": 1046456
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$8;",
+      "name": "onAnimationUpdate",
+      "prototype": "(Landroid/animation/ValueAnimator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1855924,
+      "oemCodeOffset": 1046500
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856096,
+      "oemCodeOffset": 1046672
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "name": "onAnimationCancel",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856124,
+      "oemCodeOffset": 1046700
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "name": "onAnimationEnd",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856144,
+      "oemCodeOffset": 1046720
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "name": "onAnimationRepeat",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856240,
+      "oemCodeOffset": 1046816
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "name": "onAnimationStart",
+      "prototype": "(Landroid/animation/Animator;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856260,
+      "oemCodeOffset": 1046836
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$ThemeReceiver;",
+      "name": "<init>",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856352,
+      "oemCodeOffset": 1046928
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$ThemeReceiver;",
+      "name": "onReceive",
+      "prototype": "(Landroid/content/Context;Landroid/content/Intent;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856380,
+      "oemCodeOffset": 1046956
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856436,
+      "oemCodeOffset": 1047688
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;Landroid/util/AttributeSet;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856524,
+      "oemCodeOffset": 1047776
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "<init>",
+      "prototype": "(Landroid/content/Context;Landroid/util/AttributeSet;I)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856612,
+      "oemCodeOffset": 1047864
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "access$000",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Landroid/view/View;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856700,
+      "oemCodeOffset": 1047952
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "access$100",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856724,
+      "oemCodeOffset": 1047976
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "access$200",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856748,
+      "oemCodeOffset": 1047640
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "access$300",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)I",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856772,
+      "oemCodeOffset": 1047664
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "access$400",
+      "prototype": "(Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;)Landroid/content/SharedPreferences;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856796,
+      "oemCodeOffset": 1047012
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "animteChangeSize",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1856820,
+      "oemCodeOffset": 1048000
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "init",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1857312,
+      "oemCodeOffset": 1048492
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "registerThemeReceiver",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1857592,
+      "oemCodeOffset": 1049532
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "unityChangeCardSize",
+      "prototype": "(Z)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1857648,
+      "oemCodeOffset": 1050612
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "unregisterThemeReceiver",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1857776,
+      "oemCodeOffset": 1050740
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "dispatchTouchEvent",
+      "prototype": "(Landroid/view/MotionEvent;)Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1857812,
+      "oemCodeOffset": 1047092
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "generateLayoutParams",
+      "prototype": "(Landroid/util/AttributeSet;)Landroid/view/ViewGroup$LayoutParams;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1858212,
+      "oemCodeOffset": 1047036
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "getOverlay",
+      "prototype": "()Landroid/view/ViewOverlay;",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1858240,
+      "oemCodeOffset": 1047064
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "onAttachedToWindow",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1858268,
+      "oemCodeOffset": 1048772
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "onDetachedFromWindow",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1858312,
+      "oemCodeOffset": 1048816
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "onFinishInflate",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1858356,
+      "oemCodeOffset": 1048860
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "onInterceptTouchEvent",
+      "prototype": "(Landroid/view/MotionEvent;)Z",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859028,
+      "oemCodeOffset": 1047492
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "requestDisallowInterceptTouchEvent",
+      "prototype": "(Z)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859176,
+      "oemCodeOffset": 1049588
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "sendDuriedData",
+      "prototype": "()V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859252,
+      "oemCodeOffset": 1049664
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "setIsActivity",
+      "prototype": "(Z)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859328,
+      "oemCodeOffset": 1049740
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "splitDragEnd",
+      "prototype": "(FFLcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859352,
+      "oemCodeOffset": 1049764
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "splitDragStart",
+      "prototype": "(FFLcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859508,
+      "oemCodeOffset": 1049920
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "splitDragging",
+      "prototype": "(FFLcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1859620,
+      "oemCodeOffset": 1050032
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout;",
+      "name": "updateCardAnimator",
+      "prototype": "(Lcom/hozonauto/commonbase/bean/AutoChangeCardSizeBean;)V",
+      "referenceResolvedInstructionsEqual": true,
+      "v215CodeOffset": 1860200,
+      "oemCodeOffset": 1050776
+    }
+  ],
+  "comparisonNote": "Reference index words replaced by resolved identities; all remaining instruction words retained, including invocation register lists and branch offsets. Debug tables/try handlers/class data are outside this comparison.",
+  "allSelectedMethodsReferenceResolvedEqual": true
+}
