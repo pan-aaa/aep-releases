@@ -1,0 +1,32 @@
+{
+  "status": "integrity-verified-pending-independent-review",
+  "candidate": "patches/v218-final-method-mismatch-independent-20261110/CANDIDATE-r2.json",
+  "candidateSha256": "17c465ebec413bf49e38dad718387f01b125dd8c45dfcb454b942a8a3d53aacb",
+  "manifestSha256": "229a153ca176c6416b69bbaab92d52c93f67d9ea84a98774af543465d02e9756",
+  "rootSealVerification": {
+    "chunk": "273377",
+    "exitCode": 0,
+    "payloadFiles": 441,
+    "sourcePins": 372,
+    "originalSourcesChecked": true,
+    "writes": false
+  },
+  "rootCandidateReplay": {
+    "chunk": "898493",
+    "exitCode": 0,
+    "methods": 1579,
+    "const4Rows": 3816,
+    "normalizedTextRows": 102496,
+    "remainingMismatches": 0,
+    "originalNonConstRowsUnchanged": true,
+    "originalExceptionTableRowsUnchanged": true
+  },
+  "reviewThread": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+  "formalIndependentReviewDispatched": true,
+  "candidateApproved": false,
+  "productionApplied": false,
+  "verificationFreezeCreated": false,
+  "fullVerificationResumed": false,
+  "originalFinalVerificationExitCode": 1,
+  "srRecoveryProven": false
+}

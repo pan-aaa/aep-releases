@@ -1,0 +1,18 @@
+{
+  "status": "rejected-integrity-check",
+  "candidate": "patches/sr-routing-observation-next-20261110",
+  "withdrawnManifestSha256": "e3a29a3b1e6ac680ea438fee0568ad0c0bdb950f16963fdc7719d009595a067b",
+  "rootVerification": {
+    "command": "E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B patches/sr-routing-observation-next-20261110/verify_delivery.py --manifest-sha256 e3a29a3b1e6ac680ea438fee0568ad0c0bdb950f16963fdc7719d009595a067b",
+    "chunk": "4bca73",
+    "exitCode": 1,
+    "error": "AssertionError: payload file set mismatch"
+  },
+  "authorWithdrewOriginalPassReport": true,
+  "reportedCause": "Verifier excluded nested input SHA256.json and SEAL.json by basename instead of excluding only its root manifest and seal.",
+  "newFixedSealRequired": true,
+  "candidateAccepted": false,
+  "productionApplied": false,
+  "srRecoveryProven": false,
+  "originalFailureMustRemainHistorical": true
+}
