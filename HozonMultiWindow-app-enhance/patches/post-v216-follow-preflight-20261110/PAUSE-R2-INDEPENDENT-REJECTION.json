@@ -1,0 +1,157 @@
+{
+  "utc": "2026-11-10T06:42:34.664657+00:00",
+  "reviewDirectory": "patches/paused-lyrics-retain-independent-review-20261110",
+  "manifestSha256": "d3bfae5f56bfeecd107018755f27e44edd17a8b5b9d68ed6586b6666d88a35b7",
+  "rootActualAudit": {
+    "exit": 0,
+    "files": 951,
+    "sourceOriginsRechecked": 11337,
+    "integrity": "passed"
+  },
+  "reviewStatus": "failed_spec_requires_r3_revision",
+  "standardsFindings": 0,
+  "specFindings": [
+    {
+      "id": "P2-01",
+      "scope": "stale equal-value callback before first held retirement can replace accepted sample and clear an already presented paused document"
+    }
+  ],
+  "accepted": false,
+  "r3": "author actual correction and static verification in progress; no seal consumed",
+  "deviceEvidence": {
+    "directory": ".work/car1-sr-timewindow-20261110T144159",
+    "commands": [
+      {
+        "name": "state",
+        "args": [
+          "get-state"
+        ],
+        "startedUtc": "2026-11-10T06:41:59.405277+00:00",
+        "finishedUtc": "2026-11-10T06:41:59.519099+00:00",
+        "exit": 0,
+        "stdoutBytes": 8,
+        "stdoutSha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "device-date",
+        "args": [
+          "shell",
+          "date",
+          "+%Y-%m-%dT%H:%M:%S%z"
+        ],
+        "startedUtc": "2026-11-10T06:41:59.529418+00:00",
+        "finishedUtc": "2026-11-10T06:41:59.920618+00:00",
+        "exit": 0,
+        "stdoutBytes": 26,
+        "stdoutSha256": "acf6047ac815f30d0face705e979418474beacf9d2ab9a635647787c7249a1e5",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "uptime",
+        "args": [
+          "shell",
+          "cat",
+          "/proc/uptime"
+        ],
+        "startedUtc": "2026-11-10T06:41:59.930058+00:00",
+        "finishedUtc": "2026-11-10T06:42:00.163815+00:00",
+        "exit": 0,
+        "stdoutBytes": 21,
+        "stdoutSha256": "d49fdb48c3a99a2d323c2d6e5175c87b532db2676f2115fe4bb5ac1807695f9c",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "host-pid",
+        "args": [
+          "shell",
+          "pidof",
+          "com.hozonauto.multiwindow"
+        ],
+        "startedUtc": "2026-11-10T06:42:00.176311+00:00",
+        "finishedUtc": "2026-11-10T06:42:00.450234+00:00",
+        "exit": 0,
+        "stdoutBytes": 7,
+        "stdoutSha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "guardian-pid",
+        "args": [
+          "shell",
+          "pidof",
+          "io.github.netamade"
+        ],
+        "startedUtc": "2026-11-10T06:42:00.459246+00:00",
+        "finishedUtc": "2026-11-10T06:42:00.730454+00:00",
+        "exit": 0,
+        "stdoutBytes": 7,
+        "stdoutSha256": "628a43a83d5d65c3f9d794bf9a285bf3f5db27854f48ebc2292ec7977b7f0c11",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "guardian-log",
+        "args": [
+          "logcat",
+          "-d",
+          "-b",
+          "main",
+          "-b",
+          "system",
+          "-b",
+          "crash",
+          "-T",
+          "11-10 14:40:58.000",
+          "--pid=29125",
+          "-v",
+          "threadtime"
+        ],
+        "startedUtc": "2026-11-10T06:42:00.866050+00:00",
+        "finishedUtc": "2026-11-10T06:42:01.192790+00:00",
+        "exit": 0,
+        "stdoutBytes": 0,
+        "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      },
+      {
+        "name": "host-log",
+        "args": [
+          "logcat",
+          "-d",
+          "-b",
+          "main",
+          "-b",
+          "system",
+          "-b",
+          "crash",
+          "-T",
+          "11-10 14:40:58.000",
+          "--pid=27122",
+          "-v",
+          "threadtime"
+        ],
+        "startedUtc": "2026-11-10T06:42:00.865478+00:00",
+        "finishedUtc": "2026-11-10T06:42:01.296657+00:00",
+        "exit": 0,
+        "stdoutBytes": 4799,
+        "stdoutSha256": "ee9e2c41cf87d52da191ab7385add6ea89cab8fb6ae7a517f4ef5bf73f404653",
+        "stderrBytes": 0,
+        "timeout": false,
+        "truncated": false
+      }
+    ],
+    "guardianOutputEmptyIsNotCauseEvidence": true
+  }
+}

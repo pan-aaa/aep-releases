@@ -6,6 +6,7 @@ tags:
 
 ## 当前推进点（2026-11-10，V216诊断集成后）
 
+- 暂停r2正式独审已failed_spec_requires_r3_revision：Standards0/Spec1 P2（首次退休前主线程卡顿后的迟到同值事件覆盖sample）。主线实际audit --sources退出0、951载荷/11337来源，完整性通过不等于候选接受。r3另目录已修订并验证中，独审新目录复用r2固定基线、不读可变源。已有follower+cover+SR格式备用接收634载荷主线实际verify退出0，seal345aaba6b48b711ceb7fc6af51613c47f446923c9c4a93ec8fe6bf9d6541f333，不含保词、不算生产批准。V217生产finalize/approve/freeze入口仅准备及语法检查，未执行；原V216冻结主线再次实际check通过。见工程patches/post-v216-follow-preflight-20261110/PAUSE-R2-INDEPENDENT-REJECTION.json。
 - 暂停保词最终r2主线实际audit --sources退出0：2040载荷、43来源重核，manifest 67df96770eb70c1f690c59388a2ce0b216a2693ae2c4b3acf164814f31aa52f6；已交正式独审及累计作者接入，未生产应用。车1约14:15只读新窗口8命令均0、PID前后27122，存在目标窗口/SurfaceView；随后截图实际为乾坤守护摄像头配置切换失败红屏，未操作，不能当SR像素验证或根因。截图41419B先检查模型大小再查看；原件留本地。见工程patches/post-v216-follow-preflight-20261110/PAUSE-FINAL-RECEPTION-AND-SR-WINDOW.json。
 - 用户最新优先级为SR不渲染、切换音源卡片跟随等重要bug，优化逐步进行。主线核对实际会话状态和材料后建立[唯一分工与未闭环表](research/25-dispatch-ownership-20261110.md)：SR紧急根因线恢复原严格供词会话，QQ r2独审明确排队；保词作者、保词独审、累计集成、最终独审/唯一builder各守当前阶段。音源跟随已有独审候选但未进入新包；SR仅诊断与条件补救分析，未报修复。新派单不得覆盖旧待办；制品仓本地资料已完成但远端凭据/索引合同仍缺，不重做盘点或阻塞故障包。
 - V216+follower组合已封存，主线实际verify_seal退出0：51350文件、33源码120生成类/148组合类，SDK/OEM/反射与汇编回读通过，已交原builder独审；封面扩展另建组合。车1本轮只读连接成功，PID27122、挂载摘要仍V215；framework.jar完整拉取并比对拉前/本地/拉后摘要，实际SurfaceView确有public blacklist setCornerRadius(F)V，不能据此证明hidden API运行调用或SR像素。12:30:44 Unity日志报告51批/5s且车道408全invalid，已交SR责任线对照分析，不归因历史故障或修改valid。接收工程patches/car1-sr-framework-readonly-20261110/及post-v216-follow-preflight-20261110/FOLLOW-COMPOSITE-RECEPTION.json。
