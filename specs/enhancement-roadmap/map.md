@@ -6,6 +6,7 @@ tags:
 
 ## 当前推进点（2026-11-10，V216诊断集成后）
 
+- V216+follower组合已封存，主线实际verify_seal退出0：51350文件、33源码120生成类/148组合类，SDK/OEM/反射与汇编回读通过，已交原builder独审；封面扩展另建组合。车1本轮只读连接成功，PID27122、挂载摘要仍V215；framework.jar完整拉取并比对拉前/本地/拉后摘要，实际SurfaceView确有public blacklist setCornerRadius(F)V，不能据此证明hidden API运行调用或SR像素。12:30:44 Unity日志报告51批/5s且车道408全invalid，已交SR责任线对照分析，不归因历史故障或修改valid。接收工程patches/car1-sr-framework-readonly-20261110/及post-v216-follow-preflight-20261110/FOLLOW-COMPOSITE-RECEPTION.json。
 - QQ guard隔离切片主线实际verify --sources退出0：1432文件、11433来源无漂移，18候选/112固定V215组合类通过，原94生成类保持。作者自审不替代独审，已交封面独审原会话接续。生产Owner、source5真实user/token映射及QQ业务授权仍缺，严格provider未完成，不直接并入V216或正在运行的组合。接收工程patches/post-v216-follow-preflight-20261110/QQ-GUARD-CANDIDATE-RECEPTION.json。
 - 封面r2独审主线实际verify_review_seal退出0：964审查载荷、498候选，规范/规格均0，SPEC-001仅在静态范围关闭；待V216+follower组合验证后另建封面组合。SR导出独审主线实际audit --sources退出0但结果failed：SPEC-01/P2真实NUL/ADS输出路径错误，已交作者另建r2修订，旧失败封存不动；不接收该失败工具入生产。接收见工程patches/post-v216-follow-preflight-20261110/POST-V216-REVIEWS-RECEPTION.json。
 - 用户明确第三方循环/收藏只调研给结论，尚未要求适配方案实施；research/24与工单10已更正，原“待实施”措辞撤回。既有歌词与音源跟随开发范围不变；不能据总体静态落地目标扩大本项授权。

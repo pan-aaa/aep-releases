@@ -1,0 +1,23 @@
+{
+  "status": "passed-mainline-readonly-composite-integrity-awaiting-independent-review",
+  "date": "2026-11-10",
+  "candidate": "patches/v216-health-follow-isolated-20261110-r1",
+  "command": "verify_seal.py",
+  "exitCode": 0,
+  "files": 51350,
+  "sealSha256": "6b0c201651b445c1c100c9f5b99e08e86f804053a9bca687b4229a98cd1bbbb4",
+  "receiptSha256": "1d7a980876d01307c2efdaa885ae6252e941bafb6d71138d369c395730f6fad7",
+  "completionSha256": "8292dbbfe4aba597ed469c24866ddbf7edcd5cd8fc5bc9f46c5cb928161c2d14",
+  "sourceCount": 33,
+  "generatedClasses": 120,
+  "checkedClasses": 148,
+  "oemDefinitions": 11225,
+  "assembledDexSha256": "3727a8ce18ccdb26f1c2a7d7cd3638461b2804dff4ddeb040d38c8e2c97ba728",
+  "independentReviewAssigned": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "independentReviewCompleted": false,
+  "coverIncluded": false,
+  "srIncluded": false,
+  "productionIntegrated": false,
+  "newPackageProduced": false,
+  "runtimeVerified": false
+}
