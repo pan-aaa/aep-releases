@@ -4,7 +4,11 @@ tags:
 ---
 # 多窗口桌面增强共享决策地图
 
-## 当前推进点（2026-11-10，V217本地发行已接收）
+## 当前推进点（2026-11-10，V218本地发行已接收）
+
+- **V218同成品续验及主线接收完成。** 原唯一构建不重跑；最终核验、后置冻结、入口、V217差异比较均0。主线实际独立验封退出0（session17037/chunk8ee86d），59649不可变文件/1830567188字节，manifest `d2e7ebe0a90c2043e256f781a18ab2230e30956a4335f19ae7c905243c77e5d9`。原失败封存保持；旧cache目录漏封问题通过26项明确传递证据完成比较，另留工具修复待办。本包新增5类、既有变化8类，资源/Manifest/10SO不变。见[通俗更新说明](../../HozonMultiWindow-app-enhance/docs/media-v218-package.md)及工程`patches/post-v218-release-reception-20261110/FINAL-RELEASE-RECEPTION.json`。尚未装车，SR恢复、偶发歌词空白和严格供词仍开放。
+
+- 后续SR路由观察r2独审已正式通过并由主线实际验封0（960725）：seal `6ddc8fdb952a82ac8c5fddea5e68c33782196698b189f1a0d9332a080fee8296`，仅静态关闭SR-OBS-001，不证明画面恢复。最小集成清单seal `ae97740b59b35bc919097eceeeee7b608cdc0d6ec468df09d24abdd8cbd94736`主线实际核5载荷0（d4db5e）；8项源码/离线脚本当前前像或新增缺席全部匹配（5854af），生成闭包/跨DEX唯一性及后续完整生产验证仍待执行。尚未写生产，不包含在V218。以下条目均为此前阶段历史。
 
 - V218验证专用冻结的完整只读前检已真实退出0（session41822/chunkd89d7a）。主线提交`ed113f6`正式派发原唯一builder同成品续验；builder已于22:48:47实际启动session23923，仍用原buildId/四产物，仅`build_release.py --verify-existing-audit`，尚待新audit/最终entry成功终态，不重build或重签。SR观察r2按独审SR-OBS-001仅返修consumer/schema/generator，宿主及Java不动。车1get-state找不到设备，尝试connect报10060超时（命令进程虽0但连接失败），本次未补取安装身份/日志或写设备；证据工程`patches/post-v218-release-reception-20261110/CAR1-CONNECTION-UNAVAILABLE.json`。
 
