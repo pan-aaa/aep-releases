@@ -1,0 +1,23 @@
+{
+  "status": "connection-unavailable",
+  "recordedAtUtc": "2026-11-10T14:49:28.985278+00:00",
+  "device": "10.66.40.10:35555",
+  "getState": {
+    "chunk": "4e5de3",
+    "exitCode": 1,
+    "output": "error: device '10.66.40.10:35555' not found"
+  },
+  "connect": {
+    "session": 17045,
+    "completionChunk": "7a7f2a",
+    "exitCode": 0,
+    "reportedSuccess": false,
+    "error": "cannot connect; Windows socket timeout10060"
+  },
+  "deviceIdentityReconfirmed": false,
+  "deviceStateChanged": false,
+  "deviceRestarted": false,
+  "packageDeployed": false,
+  "enhancementDisabled": false,
+  "localReleaseVerificationContinues": true
+}
