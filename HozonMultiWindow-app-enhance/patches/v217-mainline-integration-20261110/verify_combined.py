@@ -34,11 +34,15 @@ for item in received['hostVerificationScope']:
     require(sha(path) == item['sha256'], 'Reviewed production ABI scope drift')
     selected[owner] = None if item['methods'] is None else set(item['methods'])
     paths.add(item['path'])
-paths.add('patches/v217-mainline-integration-20261110/verify_combined.py')
-paths.add('patches/v217-mainline-integration-20261110/RECEPTION.json')
-paths.add(received['actualFrameworkSurface']['path'])
 '''
-code = code.replace(anchor, extra + '\n' + anchor)
+watched_extra = '''
+watched.update({p:sha(ROOT/p) for p in [
+    'patches/v217-mainline-integration-20261110/verify_combined.py',
+    'patches/v217-mainline-integration-20261110/RECEPTION.json',
+    received['actualFrameworkSurface']['path'],
+]})
+'''
+code = code.replace(anchor, extra + '\n' + anchor + '\n' + watched_extra)
 anchor = "    report['staticChecks']=check(collection,selected)"
 assert code.count(anchor) == 1
 extra = '''
