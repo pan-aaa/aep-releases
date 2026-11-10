@@ -22,6 +22,12 @@ public final class SmallLyricView extends View implements Runnable {
     private String statusPreview = "";
     private boolean playing, big;
     private OfflineMusicDiagnostics.Trace diagnosticTrace;
+    private java.lang.ref.WeakReference<LyricHost> healthOwner;
+    private long healthRevision;
+    long healthRevision() { return healthRevision; }
+    void setHealthOwner(LyricHost owner) {
+        healthOwner=owner==null?null:new java.lang.ref.WeakReference<LyricHost>(owner);
+    }
     void setDiagnosticTrace(OfflineMusicDiagnostics.Trace trace) { diagnosticTrace=trace; }
 
     public SmallLyricView(Context context) {
@@ -36,6 +42,7 @@ public final class SmallLyricView extends View implements Runnable {
         long now = SystemClock.uptimeMillis();
         String line = text.get(row);
         boolean changed = !statusText.isEmpty() || generation != epoch || row != index || !line.equals(currentText);
+        if((changed || lines!=text) && healthRevision<Long.MAX_VALUE) healthRevision++;
         long effectiveElapsed = elapsedMs + (playing ? Math.max(0, now - anchorMs) : 0);
         boolean corrected = Math.abs(effectiveElapsed - elapsed) > 250;
         if (changed || corrected || active != playing) {
@@ -118,6 +125,9 @@ public final class SmallLyricView extends View implements Runnable {
         }
         LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW, diagnosticTrace);
         ExternalLyrics.frameDrawn(epoch);
+        try { LyricHost owner=healthOwner==null?null:healthOwner.get();
+            if(owner!=null) owner.health.drawn(healthRevision);
+        } catch(Throwable ignored) { }
     }
 
     // OverlayViewGroup has no normal parent chain, so isShown() is false here.
@@ -141,6 +151,9 @@ public final class SmallLyricView extends View implements Runnable {
     }
     @Override protected void onWindowVisibilityChanged(int visibility) {
         super.onWindowVisibilityChanged(visibility);
+        try { LyricHost owner=healthOwner==null?null:healthOwner.get();
+            if(owner!=null) owner.health.window(owner,visibility);
+        } catch(Throwable ignored) { }
         if (visibility != VISIBLE) removeCallbacks(this); else invalidate();
     }
     @Override public void run() { if (drawableNow()) invalidate(); }

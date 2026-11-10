@@ -1,0 +1,15 @@
+{
+  "status": "received-passed-static-five-tool-review",
+  "reviewDirectory": "patches/lyrics-health-r7-tools-review-20261110",
+  "actualAuditExitCode": 0,
+  "actualReadOnlySealVerificationExitCode": 0,
+  "sealedFiles": 20,
+  "sealSha256": "52b9a6801ed7c52e1ce277e4295d124a37cebc29492ed47a8d7fc9827f276960",
+  "checksSha256": "6b7577aeaa46004687495bdf38f45b34c986e283437865c16f8c4c4013fa1811",
+  "reportSha256": "9efee93501991c756a5e48e6eb34e34ed032128382b4684393a788ca07202edb",
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "scope": "receive_candidate, apply_sources, finalize, verify_combined, freeze_inputs",
+  "finalProductionReview": false,
+  "releaseApproved": false
+}

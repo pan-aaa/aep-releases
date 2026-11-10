@@ -75,6 +75,15 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         Run active = current; return active != null && active.track == expected && active.live();
     }
 
+    /** A snapshot never performs a cache lookup (which would alter LRU/expiry) or starts a Run. */
+    void healthState(LyricHealth.State s) {
+        Run active=current;
+        s.cacheEntries=LyricHealth.bucket(cache.size());
+        s.cacheState=active==null?0:active.diagnosticCache;
+        s.requestState=active==null?1:active.closed || active.cancelled?7:active.documentSent?4:
+                active.busy?2:SystemClock.elapsedRealtime()<retryAfter?5:6;
+        if(active!=null) s.trace=active.diagnosticRequest;
+    }
     private final class Run implements Runnable {
         final LyricProtocol.Track track;
         OfflineMusicDiagnostics.Trace diagnosticRequest;
@@ -85,6 +94,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         long eventSequence, lastObservation = -1;
         volatile boolean cancelled;
         boolean closed, busy, documentSent;
+        int diagnosticCache; // 0 unobserved, 1 hit, 2 miss
         volatile FutureTask<Void> task;
         Runnable delivery;
         long requestExpires;
@@ -157,11 +167,13 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             if (!live() || busy || documentSent) return;
             String hit = cached(key);
             if (hit != null) {
+                diagnosticCache=1;
                 LyricDiagnostics.record(LyricDiagnostics.CACHE_HIT, diagnosticRequest);
                 documentSent = send(LyricProtocol.DOCUMENT, hit);
                 if (!documentSent) close();
                 return;
             }
+            diagnosticCache=2;
             if (SystemClock.elapsedRealtime() < retryAfter) return;
             final OfflineMusicDiagnostics.Trace attempt=OfflineMusicDiagnostics.request(track);
             diagnosticRequest=attempt;

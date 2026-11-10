@@ -188,8 +188,10 @@ public final class ExternalLyrics {
         volatile boolean closed;
         LyricDocument document;
         boolean presented, displayed;
+        int healthStatus=1; // 1 inflight, 2 failed and held, 3 document, 4 closed. Diagnostics only.
         Request(Binding captured, LyricProtocol.Track identity) {
             binding = captured; track = identity; trace = OfflineMusicDiagnostics.request(track);
+            McLyricEngine.healthChanged();
         }
         boolean live() { return !closed && binding.valid() && binding.request == this; }
         void start() {
@@ -208,20 +210,24 @@ public final class ExternalLyrics {
                             delivery = null;
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
                             if (SystemClock.elapsedRealtime() >= deadline) {
+                                healthStatus=2;
                                 SourceCapabilities.lyrics(binding.stamp, "检索超时，重新选择可重试");
                                 OfflineMusicDiagnostics.record(6, 2, trace); return;
                             }
                             binding.refresh(); // Actual selected token, immutable metadata and original playback clock rechecked.
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
                             if (answer == null) {
+                                healthStatus=2;
                                 SourceCapabilities.lyrics(binding.stamp, reason == null ? "未匹配，显示媒体信息" : reason);
                                 OfflineMusicDiagnostics.record(6, resultReason == 0 ? 15 : resultReason, trace); return;
                             }
                             document = LyricDocument.parse(answer.lrc);
                             if (document == null) {
+                                healthStatus=2;
                                 SourceCapabilities.lyrics(binding.stamp, "无有效时间轴歌词，显示媒体信息");
                                 OfflineMusicDiagnostics.record(9, 14, trace); return;
                             }
+                            healthStatus=3;
                             SourceCapabilities.lyrics(binding.stamp, "已匹配，等待卡内显示");
                             OfflineMusicDiagnostics.record(7, 1, trace); OfflineMusicDiagnostics.record(8, 1, trace);
                             McLyricEngine.refreshExternal();
@@ -233,11 +239,13 @@ public final class ExternalLyrics {
             });
             try { WORK.execute(task); }
             catch (RuntimeException busy) {
+                healthStatus=2;
                 SourceCapabilities.lyrics(binding.stamp, "请求队列忙，重新选择可重试");
                 OfflineMusicDiagnostics.record(6, 23, trace);
             }
         }
         synchronized void close() {
+            healthStatus=4;
             closed = true; document = null; cancellation.cancel();
             if (task != null) task.cancel(true); if (delivery != null) MAIN.removeCallbacks(delivery);
             WORK.purge(); OfflineMusicDiagnostics.record(23, 16, trace);
@@ -259,6 +267,44 @@ public final class ExternalLyrics {
         if ("ambiguous_candidate".equals(reason)) return "候选不唯一，显示媒体信息";
         if ("no_lyrics".equals(reason) || "invalid_lrc".equals(reason)) return "没有可用时间轴歌词，显示媒体信息";
         return "检索未完成，重新选择可重试";
+    }
+    /** Read cached state only: no controller getters, identity checks, requests or retries. */
+    private static int healthGate(Binding value,long now) {
+        if(value.awaitUpdate!=0) return 11;
+        Song song=value.song;if(song==null) return 12;
+        PlaybackState state=value.playback;if(state==null) return 2;
+        long duration=song.duration;
+        if(duration<=0 || duration>Integer.MAX_VALUE) return 6;
+        int kind=state.getState();
+        if(kind==PlaybackState.STATE_STOPPED) return 3;
+        if(kind==PlaybackState.STATE_BUFFERING) return 4;
+        if(kind!=PlaybackState.STATE_PAUSED && kind!=PlaybackState.STATE_PLAYING) return 5;
+        if(state.getPosition()<0 || state.getPosition()>duration) return 7;
+        if(state.getLastPositionUpdateTime()<=0 || state.getLastPositionUpdateTime()>now) return 8;
+        float speed=state.getPlaybackSpeed();
+        if(Float.isNaN(speed) || Float.isInfinite(speed) || kind==PlaybackState.STATE_PLAYING && (speed<=0 || speed>4f)) return 9;
+        if(kind==PlaybackState.STATE_PLAYING && state.getPosition()+(now-state.getLastPositionUpdateTime())*(double)speed>duration+5000L) return 10;
+        return 1;
+    }
+    static void healthState(LyricHealth.State s) {
+        Binding value=current;
+        s.route=2;s.cacheState=4; // external path has no document cache
+        s.connectionState=value==null || value.closed?1:SelectionGuard.accepts(value.stamp)?2:3;
+        if(value==null || value.closed || !SelectionGuard.accepts(value.stamp)) {
+            s.metadata=1;s.requestState=1;return;
+        }
+        Song song=value.song;Request request=value.request;
+        s.trace=request==null?value.trace:request.trace;
+        s.metadata=song==null?1:song.title.isEmpty() || song.artist.isEmpty() || song.duration<=0 || song.duration>Integer.MAX_VALUE?2:3;
+        PlaybackState playback=value.playback;
+        long at=SystemClock.elapsedRealtime();s.playbackGate=healthGate(value,at);
+        s.playback=playback==null?1:playback.getState()==PlaybackState.STATE_PLAYING?3:
+                playback.getState()==PlaybackState.STATE_PAUSED?2:playback.getState()==PlaybackState.STATE_STOPPED?4:
+                playback.getState()==PlaybackState.STATE_BUFFERING?5:6;
+        s.sampleAge=playback==null?0:LyricHealth.age(playback.getLastPositionUpdateTime(),at);
+        s.requestState=value.awaitUpdate!=0?8:request==null?1:request.closed?7:
+                request.healthStatus==2?3:request.document!=null?4:2;
+        if(request!=null && request.document!=null) { s.document=3;s.rows=LyricHealth.bucket(request.document.lines().size()); }
     }
     static void present(LyricHost host) {
         Binding value = current; Request request = value == null ? null : value.request;

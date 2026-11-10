@@ -48,10 +48,10 @@
 
     monitor-exit v0
     :try_end_c
-    .catchall {:try_start_3 .. :try_end_c} :catchall_87
+    .catchall {:try_start_3 .. :try_end_c} :catchall_89
 
     .line 82
-    if-eqz v1, :cond_86
+    if-eqz v1, :cond_88
 
     iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->revision:J
 
@@ -65,7 +65,7 @@
 
     cmp-long v0, v2, v4
 
-    if-nez v0, :cond_86
+    if-nez v0, :cond_88
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
@@ -74,7 +74,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_86
+    if-eqz v0, :cond_88
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
 
@@ -82,7 +82,7 @@
 
     if-nez v0, :cond_2b
 
-    goto :goto_86
+    goto :goto_88
 
     .line 84
     :cond_2b
@@ -191,7 +191,9 @@
 
     .line 86
     :goto_7d
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$500()V
+    const/16 v1, 0x9
+
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$500(I)V
 
     const-string v1, "playback_track"
 
@@ -200,18 +202,18 @@
     return-void
 
     .line 83
-    :cond_86
-    :goto_86
+    :cond_88
+    :goto_88
     return-void
 
     .line 81
-    :catchall_87
+    :catchall_89
     move-exception v1
 
-    :try_start_88
+    :try_start_8a
     monitor-exit v0
-    :try_end_89
-    .catchall {:try_start_88 .. :try_end_89} :catchall_87
+    :try_end_8b
+    .catchall {:try_start_8a .. :try_end_8b} :catchall_89
 
     throw v1
 .end method

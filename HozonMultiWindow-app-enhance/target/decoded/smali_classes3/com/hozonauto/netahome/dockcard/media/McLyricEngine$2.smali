@@ -37,7 +37,7 @@
 
     move-result-object v0
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_1a
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$200()J
 
@@ -53,12 +53,14 @@
 
     cmp-long v0, v0, v2
 
-    if-eqz v0, :cond_19
+    if-eqz v0, :cond_1a
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$500()V
+    const/4 v0, 0x1
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$500(I)V
 
     .line 41
-    :cond_19
+    :cond_1a
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
 
     .line 42

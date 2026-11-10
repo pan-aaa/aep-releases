@@ -8,12 +8,18 @@ import java.util.LinkedHashMap;
 /** Runtime evidence for the picker. Discovery never upgrades a source to connected or lyrical. */
 public final class SourceCapabilities {
     private static final LinkedHashMap<String, Facts> FACTS = new LinkedHashMap<String, Facts>();
+    private static long nextHealthGeneration;
     private SourceCapabilities() { }
     private static final class Facts {
         final SelectionGuard.Stamp stamp;
         String media = "待选择验证", controls = "待连接", lyrics = "经验匹配：待连接";
         boolean nativeField;
-        Facts(SelectionGuard.Stamp value) { stamp = value; }
+        final long healthGeneration;
+        long lyricGeneration;
+        int healthState=1; // begin observed; does not prove Browser is currently connecting
+        Facts(SelectionGuard.Stamp value) {
+            stamp=value;healthGeneration=nextHealthGeneration==Long.MAX_VALUE?Long.MAX_VALUE:++nextHealthGeneration;
+        }
     }
     public static synchronized void begin(SelectionGuard.Stamp stamp) {
         if (!SelectionGuard.accepts(stamp)) return;
@@ -27,6 +33,7 @@ public final class SourceCapabilities {
     }
     static synchronized void connected(SelectionGuard.Stamp stamp, String route, MediaMetadata metadata, PlaybackState state) {
         Facts value = facts(stamp); if (value == null) return;
+        value.healthState=2;
         value.media = route;
         long actions = state == null ? 0 : state.getActions();
         StringBuilder controls = new StringBuilder();
@@ -46,6 +53,7 @@ public final class SourceCapabilities {
     }
     static synchronized void failed(SelectionGuard.Stamp stamp, String reason) {
         Facts value = facts(stamp); if (value == null) return;
+        value.healthState=3;
         value.media = reason; value.controls = "连接不可用"; value.lyrics = "经验匹配：待媒体连接";
         value.nativeField = false;
         SourcePicker.refreshStatus();
@@ -54,8 +62,14 @@ public final class SourceCapabilities {
         Facts value = facts(stamp);
         String next = "经验匹配：" + reason;
         if (value != null && !next.equals(value.lyrics)) {
+            if(value.lyricGeneration<Long.MAX_VALUE) value.lyricGeneration++;
             value.lyrics = next; SourceRuntime.refreshExternalStatus();
         }
+    }
+    /** No strings or identity lookup. No matching Facts is precisely the default-text condition. */
+    public static synchronized long[] diagnosticState(SelectionGuard.Stamp stamp) {
+        Facts value=facts(stamp);
+        return value==null?new long[]{0,0,0}:new long[]{value.healthState,value.healthGeneration,value.lyricGeneration};
     }
     public static synchronized String lyricStatus(SelectionGuard.Stamp stamp) {
         Facts value = facts(stamp);

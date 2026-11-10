@@ -28,6 +28,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
     private Integer previousProgress;
     private boolean disposed;
     private boolean lastBig;
+    final LyricHealth health=new LyricHealth();
 
     LyricHost(Object owner) throws ReflectiveOperationException {
         holder = new WeakReference<Object>(owner);
@@ -52,6 +53,8 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
         root.getOverlay().add(view);
         root.addOnAttachStateChangeListener(this);
         root.getViewTreeObserver().addOnPreDrawListener(this);
+        view.setHealthOwner(this);
+        health.created(this);
     }
 
     private View required(String name) {
@@ -86,11 +89,15 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
 
     private boolean present(LyricDocument doc, int index, long duration, long elapsed, boolean playing, long epoch,
                             boolean metadataFallback, LyricProtocol.Track track, String status) {
+        try {
         if (disposed || !root.isAttachedToWindow() || !root.isShown() || empty.isShown()
                 || !panel.isShown()) {
+            health.display=disposed?LyricHealth.DISPOSED:!root.isAttachedToWindow()?LyricHealth.NOT_ATTACHED:
+                    !root.isShown()?LyricHealth.ROOT_HIDDEN:empty.isShown()?LyricHealth.EMPTY_UI:LyricHealth.PANEL_HIDDEN;
             LyricDiagnostics.record(LyricDiagnostics.HOST_HIDDEN, OfflineMusicDiagnostics.track(track));
             restore(); view.clear(); return false;
         }
+        health.display=status==null?LyricHealth.NO_DOCUMENT:LyricHealth.STATUS;
         String statusPreview = "";
         boolean compact = false;
         try {
@@ -105,6 +112,7 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
                 while (firstText < doc.lines().size() && doc.lines().get(firstText).isEmpty()) firstText++;
                 if (firstText < doc.lines().size() && index < firstText) {
                     LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+                    health.display=LyricHealth.PRELUDE;
                     status = "等待歌词开始";
                     // Preview only: retain timed rests and the actual index until this first row starts.
                     statusPreview = doc.lines().get(firstText);
@@ -112,6 +120,8 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             }
             if (status == null && (doc == null || index < 0 || index >= doc.lines().size() || doc.lines().get(index).isEmpty())) {
                 LyricDiagnostics.record(LyricDiagnostics.HOST_NO_DOCUMENT, OfflineMusicDiagnostics.track(track));
+                health.display=doc==null?LyricHealth.NO_DOCUMENT:index<0 || index>=doc.lines().size()
+                        ?LyricHealth.ROW_INVALID:LyricHealth.ROW_EMPTY;
                 view.clear();
                 if (metadataFallback) metadata(track, big); else restoreOverlay();
                 return false;
@@ -161,16 +171,21 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
             if (status != null) { view.setStatus(status, statusPreview); return false; }
             view.setDiagnosticTrace(OfflineMusicDiagnostics.track(track));
             view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);
+            health.display=LyricHealth.SUBMITTED;health.frame(view.healthRevision());
             LyricDiagnostics.record(LyricDiagnostics.HOST_PRESENT, OfflineMusicDiagnostics.track(track));
             return true;
         } catch (ReflectiveOperationException | RuntimeException error) {
+            health.display=LyricHealth.EXCEPTION;
             restoreOverlay(); view.clear(); McLyricEngine.diagnostic("host_geometry", error); return false;
         } finally {
             applyProgressPolicy(compact);
         }
+        } finally { health.tick(this); }
     }
 
     private void geometry(int reason, LyricProtocol.Track track) {
+        health.display=reason==OfflineMusicDiagnostics.GEOMETRY_WIDTH?LyricHealth.WIDTH:
+                reason==OfflineMusicDiagnostics.GEOMETRY_HEIGHT?LyricHealth.HEIGHT:LyricHealth.DISC;
         OfflineMusicDiagnostics.Trace trace = OfflineMusicDiagnostics.track(track);
         LyricDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, trace);
         OfflineMusicDiagnostics.record(LyricDiagnostics.HOST_GEOMETRY, reason, trace);
@@ -222,10 +237,12 @@ final class LyricHost implements View.OnAttachStateChangeListener, ViewTreeObser
 
     void dispose(boolean reattach) {
         if (disposed) return;
+        health.stop(this,reattach);
         disposed = true;
         restore(); view.clear();
         root.removeOnAttachStateChangeListener(this);
         if (root.getViewTreeObserver().isAlive()) root.getViewTreeObserver().removeOnPreDrawListener(this);
+        view.setHealthOwner(null);
         root.getOverlay().remove(view);
         if (reattach) root.addOnAttachStateChangeListener(new Rebind(holder.get()));
         holder.clear();

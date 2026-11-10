@@ -140,14 +140,14 @@ public final class OfflineMusicDiagnostics {
             if(neteaseReadSequence<Long.MAX_VALUE) neteaseReadSequence++;
             enqueue(change?NETEASE_FLAG_CHANGE:NETEASE_FLAG_INIT,FLAG_MISSING+neteaseFlagValue,
                     source(8),new NeteaseState(3,3,3,3));
-        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
     }
     /** Called after the original boolean assignment; it neither changes nor derives the OEM flag. */
     public static synchronized void neteaseHelper(boolean before,boolean after) {
         try {
             enqueue(NETEASE_HELPER,after?HELPER_ENABLED:HELPER_DISABLED,source(8),
                     new NeteaseState(before?1:0,after?1:0,3,3));
-        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
     }
     /** Diagnostic-only bounded read of the existing icon list; unknown never means absent. */
     public static int neteaseSource8(Object helper) {
@@ -170,7 +170,7 @@ public final class OfflineMusicDiagnostics {
             int boundedBefore=before==0?0:before==1?1:2;
             enqueue(NETEASE_DIRECTORY,after?SOURCE8_PRESENT:flag?SOURCE8_MISSING:SOURCE8_FLAG_FILTERED,
                     source(8),new NeteaseState(3,flag?1:0,boundedBefore,after?1:0));
-        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
     }
     private static final String[] SEARCH_FIELDS={"title_chars","artist_chars","album_chars",
             "title_cf","artist_cf","album_cf","title_controls","artist_controls","album_controls",
@@ -198,7 +198,86 @@ public final class OfflineMusicDiagnostics {
             for(int i=14;i<=17;i++) if(v[i]<0 || v[i]>v[i-1]) return;
             if((v[18]==2 || v[18]==3) && v[17]==0) return;
             enqueue(SEARCH_DIAGNOSTIC,OBSERVED,trace,null,snapshot);
-        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
+    }
+    /** Fixed-field health rows share the existing bounded writer, and never retain a host. */
+    static void health(Trace trace,final String fields) {
+        try {
+            if(!LyricDiagnosticStore.healthAdmission()) return;
+            Trace selected=current();if(selected==null) return;
+            final Trace captured=trace!=null && trace.slot==selected.slot && trace.selection==selected.selection
+                    && trace.connection==selected.connection?trace:selected;
+            final long wall=System.currentTimeMillis(),mono=SystemClock.elapsedRealtime();
+            final long overflow=sourceOverflow;
+            final String failure=failureFields(captured);
+            Writer.QUEUE.execute(new Runnable() { public void run() {
+                try {
+                    long[] io=LyricDiagnosticStore.counters();
+                    String row="v=1 process="+PROCESS+" source="+KEYS[captured.slot]+" package="+PACKAGES[captured.slot]
+                            +" selection="+captured.selection+" connection="+captured.connection+" flow="+captured.flow
+                            +" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono+fields+failure
+                            +" queue_dropped="+DROPPED.get()+" source_overflow="+overflow
+                            +" store_failures_before="+io[0]+" store_contentions_before="+io[1]
+                            +" store_rotations_before="+io[2]+" store_budget_dropped_before="+io[3]
+                            +" health_budget_dropped_before="+io[4]+" health_enqueued_before="+io[5]
+                            +" health_queue_rejected_before="+io[6]+" event_queue_rejected_before="+io[7]
+                            +" health_appended_before="+io[8]+" event_appended_before="+io[9]
+                            +" writer_enqueued_before="+io[10]+" health_attempts_before="+io[11]
+                            +" append_attempts_before="+io[12]+" io_backoff_skipped_before="+io[13]
+                            +" store_event_suppressed_before="+RETAINED_SUPPRESSED.get();
+                    LyricDiagnosticStore.write("lyric_health",row);
+                    RoadTestLog.ssLog("lyric_health",row);
+                } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }
+            }});
+            LyricDiagnosticStore.enqueued(true);
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.rejected(true); }
+    }
+    private static final long[][][] RETAINED_AT=new long[KEYS.length][STAGES.length][REASONS.length];
+    private static final Trace[][][] RETAINED_TRACE=new Trace[KEYS.length][STAGES.length][REASONS.length];
+    private static final AtomicLong RETAINED_SUPPRESSED=new AtomicLong();
+    private static final class FailureObservation {
+        Trace trace;long first,last,count;int stage,reason;
+    }
+    private static final FailureObservation[][][] FAILURES=new FailureObservation[KEYS.length][STAGES.length][REASONS.length];
+    private static final FailureObservation[] LATEST_FAILURE=new FailureObservation[KEYS.length];
+    private static boolean sameTrace(Trace a,Trace b) {
+        return a!=null && b!=null && a.slot==b.slot && a.selection==b.selection && a.connection==b.connection
+                && a.flow==b.flow && a.request==b.request;
+    }
+    private static boolean isFailure(int stage,int reason) {
+        return !(stage>=31 && stage<=34) && (reason>OK || stage==2 || stage==4 || stage==6 || stage==9 || stage==12 || stage==16 || stage==22);
+    }
+    private static void observeFailure(int stage,int reason,Trace trace,long now) {
+        if(!isFailure(stage,reason)) return;
+        FailureObservation f=FAILURES[trace.slot][stage][reason];
+        if(f==null) { f=new FailureObservation();FAILURES[trace.slot][stage][reason]=f;f.stage=stage;f.reason=reason; }
+        if(!sameTrace(f.trace,trace)) { f.trace=trace;f.first=now;f.count=0; }
+        f.last=now;if(f.count<Long.MAX_VALUE) f.count++;
+        LATEST_FAILURE[trace.slot]=f;
+    }
+    private static synchronized String failureFields(Trace trace) {
+        FailureObservation f=LATEST_FAILURE[trace.slot];
+        boolean current=f!=null && sameTrace(f.trace,trace);
+        return " failure_stage="+(current?f.stage+1:0)+" failure_reason="+(current?f.reason+1:0)
+                +" failure_first_mono_ms="+(current?f.first:0)+" failure_last_mono_ms="+(current?f.last:0)
+                +" failure_count="+(current?f.count:0);
+    }
+    private static boolean retain(int stage,int reason,Trace trace,long now) {
+        boolean failure=isFailure(stage,reason);
+        boolean steady=stage<=1 || stage==10 || stage==11 || stage==13 || stage==14 || stage==15
+                || stage==17 || stage==24 || stage==26 || stage==30;
+        if(stage>=31 && stage<=34 || !failure && steady) {
+            LyricDiagnosticStore.increment(RETAINED_SUPPRESSED);return false;
+        }
+        Trace before=RETAINED_TRACE[trace.slot][stage][reason];
+        boolean same=before!=null && before.selection==trace.selection && before.connection==trace.connection
+                && before.flow==trace.flow && before.request==trace.request;
+        if(same && RETAINED_AT[trace.slot][stage][reason]!=0 && now-RETAINED_AT[trace.slot][stage][reason]<60000L) {
+            LyricDiagnosticStore.increment(RETAINED_SUPPRESSED);return false;
+        }
+        if(!LyricDiagnosticStore.eventAdmission(failure)) return false;
+        RETAINED_TRACE[trace.slot][stage][reason]=trace;RETAINED_AT[trace.slot][stage][reason]=now;
+        return true;
     }
     private static final class Writer {
         static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
@@ -209,7 +288,7 @@ public final class OfflineMusicDiagnostics {
     }
     public static void record(int stage,int reason,Trace trace) {
         if(stage>=NETEASE_FLAG_INIT) return; // v3 stages are reserved for the fixed-field observers.
-        try { enqueue(stage,reason,trace); } catch (Throwable ignored) { DROPPED.incrementAndGet(); }
+        try { enqueue(stage,reason,trace); } catch (Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
     }
     private static synchronized void enqueue(final int stage,final int reason,Trace trace) {
         enqueue(stage,reason,trace,null);
@@ -221,6 +300,7 @@ public final class OfflineMusicDiagnostics {
         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
+        observeFailure(stage,reason,captured,mono);
         long n=COUNTS[captured.slot][stage][reason];
         final long count=n==Long.MAX_VALUE ? n : n+1; COUNTS[captured.slot][stage][reason]=count;
         long last=LAST[captured.slot][stage][reason];
@@ -235,17 +315,25 @@ public final class OfflineMusicDiagnostics {
         LAST[captured.slot][stage][reason]=mono;
         final long dropped=DROPPED.get();
         final long overflow=sourceOverflow;
-        // No caller thread touches the filesystem or the synchronous RoadTestLog monitor.
-        Writer.QUEUE.execute(new Runnable() { public void run() {
+        // Eight waiting slots are reserved for health; admission never waits for disk.
+        if(Writer.QUEUE.getQueue().remainingCapacity()<=8) {
+            LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.rejected(false);return;
+        }
+        final boolean retained=retain(stage,reason,captured,mono);
+        try { Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
                 long[] io=RoadTestLog.ssDiagnosticCounters();
-                RoadTestLog.ssLog("music_diag","v="+(search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                String row="v="+(search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
-                        +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields()));
-            } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+                        +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields());
+                if(retained) LyricDiagnosticStore.write("music_diag",row);
+                RoadTestLog.ssLog("music_diag",row);
+            } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }
         }});
+        LyricDiagnosticStore.enqueued(false);
+        } catch(RuntimeException rejected) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.rejected(false); }
     }
 }

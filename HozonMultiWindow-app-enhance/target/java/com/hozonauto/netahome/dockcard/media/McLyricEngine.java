@@ -37,7 +37,7 @@ public final class McLyricEngine {
             });
     private static final Runnable INVALIDATE = new Runnable() {
         @Override public void run() {
-            if (track != null && trackIngress != INGRESS.get()) clearTrack();
+            if (track != null && trackIngress != INGRESS.get()) clearTrack(1);
             render();
         }
     };
@@ -83,7 +83,7 @@ public final class McLyricEngine {
                     || !SelectionGuard.accepts(update.selection) || !SelectionGuard.permitsAnonymousOem()) return;
             try { if (host != null) refreshTrack(); }
             catch (ReflectiveOperationException | RuntimeException error) {
-                clearTrack(); diagnostic("playback_track", error); return;
+                clearTrack(9); diagnostic("playback_track", error); return;
             }
             if (update != null && update.identity == track && track != null && update.source == track.source) {
                 explicitPlayback = true;
@@ -98,12 +98,14 @@ public final class McLyricEngine {
     /** Called after all holder fields have been initialized. Never throws into OEM playback. */
     public static void bind(Object owner) {
         if (!mainThread() || owner == null) return;
+        LyricHealth.startup();
         try {
             if (host != null && host.holder.get() != owner) release(host);
             if (host == null) host = new LyricHost(owner);
             refreshTrack(); render();
         } catch (ReflectiveOperationException | RuntimeException error) {
             if (host != null) release(host);
+            LyricHealth.failed();
             diagnostic("bind", error);
         }
     }
@@ -115,7 +117,7 @@ public final class McLyricEngine {
 
     public static void afterHostUpdate(Object owner) {
         if (!mainThread()) return;
-        try { if (host == null && !LyricHost.attached(owner)) return; }
+        try { if (host == null && !LyricHost.attached(owner)) { LyricHealth.unattached();return; } }
         catch (ReflectiveOperationException | RuntimeException error) { diagnostic("host_attach", error); return; }
         bind(owner);
     }
@@ -123,7 +125,7 @@ public final class McLyricEngine {
     /** Source selection signal invalidates immediately; metadata is accepted only from the current source. */
     public static void onSourceChanged(int source) {
         if (!mainThread()) return;
-        if (track != null && track.source != source) { historicalAwaitProgress = false; clearTrack(); }
+        if (track != null && track.source != source) { historicalAwaitProgress = false; clearTrack(3); }
         render();
     }
 
@@ -183,12 +185,12 @@ public final class McLyricEngine {
         try {
             if (source == LyricHost.source()) { refreshTrack(); render(); }
         } catch (ReflectiveOperationException | RuntimeException error) {
-            clearTrack(); diagnostic("metadata", error);
+            clearTrack(9); diagnostic("metadata", error);
         }
     }
 
     public static void onMetadataRemoved(int source) {
-        if (mainThread() && track != null && track.source == source) { clearTrack(); render(); }
+        if (mainThread() && track != null && track.source == source) { clearTrack(4); render(); }
     }
 
     /** Explicit OEM seek handles even sub-five-second jumps; no playback command is sent here. */
@@ -197,7 +199,7 @@ public final class McLyricEngine {
         INGRESS.incrementAndGet(); HISTORICAL.cancelPending();
         boolean active = playing;
         historicalAwaitProgress = true;
-        clearTrack();
+        clearTrack(5);
         try { refreshTrack(); }
         catch (ReflectiveOperationException | RuntimeException error) { diagnostic("historical_seek", error); }
         // The target is not an observed completion. Do not feed it to the provider.
@@ -255,15 +257,15 @@ public final class McLyricEngine {
     }
 
     private static void refreshTrack() throws ReflectiveOperationException {
-        if (SelectionGuard.externalSelected()) { if (track != null) clearTrack(); return; }
+        if (SelectionGuard.externalSelected()) { if (track != null) clearTrack(8); return; }
         long revision = INGRESS.get();
         int source = LyricHost.source();
         Object info = LyricHost.media(source);
         LyricProtocol.Track next = info == null ? null : LyricHost.track(source, info, generation + 1);
         if (revision != INGRESS.get()) return;
-        if (next == null) { if (track != null) clearTrack(); return; }
+        if (next == null) { if (track != null) clearTrack(6); return; }
         if (!next.sameSong(track) || trackIngress != revision) {
-            clearTrack();
+            clearTrack(7);
             long receivedMs = SystemClock.elapsedRealtime();
             long position = ((Integer) LyricHost.call(info, "getProgress")).longValue();
             boolean active = ((Boolean) LyricHost.call(info, "isPlaying")).booleanValue();
@@ -272,6 +274,7 @@ public final class McLyricEngine {
                 track = new LyricProtocol.Track(source, next.id, next.title, next.artist, next.album,
                         next.durationMs, generation);
                 trackIngress = revision;
+                healthChanged();
             }
             setPosition(position, active);
             // Historical receipt of OEM metadata, not a source-atomic sample for strict admission.
@@ -282,7 +285,8 @@ public final class McLyricEngine {
         }
     }
 
-    private static void clearTrack() {
+    private static void clearTrack(int diagnosticReason) {
+        if(host!=null) { host.health.lastClear=diagnosticReason;host.health.display=LyricHealth.CLEARED; }
         if (track != null) OfflineMusicDiagnostics.record(23,0,OfflineMusicDiagnostics.track(track));
         generation++;
         track = null; trackIngress = -1; historicalSample = null; historicalAttempt = -1;
@@ -330,7 +334,7 @@ public final class McLyricEngine {
                           long position, String lrc) {
         try { if (host != null) refreshTrack(); }
         catch (ReflectiveOperationException | RuntimeException error) {
-            clearTrack(); diagnostic("provider_track", error); return false;
+            clearTrack(9); diagnostic("provider_track", error); return false;
         }
         if (host == null || !host.root.isAttachedToWindow() || sender != session || sender.closed
                 || sender.track != track || sender.ingress != INGRESS.get()) return false;
@@ -370,19 +374,36 @@ public final class McLyricEngine {
 
     private static void restorePlayback() {
         try { if (host != null) refreshTrack(); }
-        catch (ReflectiveOperationException | RuntimeException error) { clearTrack(); diagnostic("playback_restore", error); }
+        catch (ReflectiveOperationException | RuntimeException error) { clearTrack(9); diagnostic("playback_restore", error); }
     }
 
+    /** Main-thread cached health only. Never refreshes metadata, samples a source or controls playback. */
+    static void healthChanged() { if(host!=null) host.health.changed(); }
+    static void healthState(LyricHealth.State s) {
+        long[] facts=com.hozonauto.netahome.dockcard.media.sources.SourceCapabilities.diagnosticState(SelectionGuard.current());
+        s.capabilityState=(int)facts[0];s.factsGeneration=facts[1];s.statusGeneration=facts[2];
+        if(SelectionGuard.externalSelected()) { ExternalLyrics.healthState(s);return; }
+        s.route=SelectionGuard.current().uiId==0?0:1;
+        LyricProtocol.Track current=track;
+        s.trace=current==null?OfflineMusicDiagnostics.current():OfflineMusicDiagnostics.track(current);
+        s.metadata=LyricHealth.readiness(current);
+        s.playback=current==null?1:playing?3:2;
+        s.sampleAge=historicalAwaitProgress?6:historicalSample==null?0:
+                LyricHealth.age(historicalSample.observedElapsedMs,SystemClock.elapsedRealtime());
+        HISTORICAL.healthState(s);
+        LyricDocument doc=nativeWindow!=null?nativeWindow:providerDocument;
+        if(doc!=null) { s.document=doc==nativeWindow?1:2;s.rows=LyricHealth.bucket(doc.lines().size()); }
+    }
     static void render() {
         if (!mainThread() || host == null) return;
         if (SelectionGuard.externalSelected()) {
-            if (track != null) clearTrack();
+            if (track != null) clearTrack(8);
             ExternalLyrics.present(host);
             LyricDiagnostics.record(LyricDiagnostics.EXTERNAL_ROUTE);
             return;
         }
         ExternalLyrics.stop();
-        if (track != null && trackIngress != INGRESS.get()) clearTrack();
+        if (track != null && trackIngress != INGRESS.get()) clearTrack(1);
         ensureHistoricalProvider();
         long now = SystemClock.elapsedRealtime();
         if (session != null && now - session.lastReceivedMs >= LyricProtocol.LEASE_MS) {
@@ -453,7 +474,7 @@ public final class McLyricEngine {
     static void release(LyricHost target, boolean reattach) {
         if (host != target) return;
         ExternalLyrics.stop();
-        clearTrack(); host = null; target.dispose(reattach);
+        clearTrack(10); host = null; target.dispose(reattach);
     }
 
     private static boolean mainThread() { return Looper.myLooper() == Looper.getMainLooper(); }
