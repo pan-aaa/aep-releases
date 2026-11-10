@@ -1,0 +1,254 @@
+[
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\log\\LogUtils.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/log/LogUtils.smali",
+    "bytes": 12232,
+    "sha256": "6a3564aa1272a8aed375f8030e24fdbb33e642388ea7c87e9f83202a9579ad7d"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$1.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$1.smali",
+    "bytes": 413,
+    "sha256": "826561bd1545757da7f2db411f5b19e82cba6997edc381a61eb73374164acc36"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\HandlerCenterView.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/HandlerCenterView.smali",
+    "bytes": 34743,
+    "sha256": "3728531312a55ef667957f1b94d3d933c44f1d803bea8a50cf4acef4d921347f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\CarAdasValue.smali",
+    "snapshot": "external/app/smali_classes3/com/hozonauto/sr/unity/data/CarAdasValue.smali",
+    "bytes": 4394,
+    "sha256": "749c4558641b7917d207d88e7b587fbfcc17cb6d50337e62148e7ba9a2dc1ebc"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+    "bytes": 1343,
+    "sha256": "4c35740dac580baa9d636c40d8cd0074a307fa8486a9efc2645455450c8fa69d"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$ICardScrollChangeListener.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener.smali",
+    "bytes": 554,
+    "sha256": "d3e9fc507e08699a52330f723874031d95434de74b98dd1aebcee57c3c646747"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\CarMapData.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/bridge/bean/CarMapData.smali",
+    "bytes": 9131,
+    "sha256": "799a8fb13941ce33ec6dc6de5eb6cda8fd76e94cedf51b7a088d8b5d1f1901fa"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+    "bytes": 1618,
+    "sha256": "a576f94585a06e0d1ed8e3420c1e997ac8d8e7ef689d06bdfeb9f05fde913f1f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\widget\\btn\\ContainerButton.smali",
+    "snapshot": "external/app/smali_classes3/com/hozonauto/widget/btn/ContainerButton.smali",
+    "bytes": 120646,
+    "sha256": "b23f1404fa480bd2c2fd200595cdd05e860e47f9fdb24444dddbfe15d7e2f80b"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+    "snapshot": "external/app/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+    "bytes": 170247,
+    "sha256": "e40f892276b1ae7de70f0a8336d7a312475d918b48fa904626f54443d4f7cefc"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\bean\\AutoChangeCardSizeBean.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/bean/AutoChangeCardSizeBean.smali",
+    "bytes": 465,
+    "sha256": "c3abdd09fd172985a2e1fae5a4b618c05f8d1f5d2483a345d558af34e4bc37de"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\bridge\\bean\\CarSettingData.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/bridge/bean/CarSettingData.smali",
+    "bytes": 2387,
+    "sha256": "4d80d8e408035ac464893e6238e124a12ed468f576454ea90dc692d613215bc3"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\com\\android\\car\\unity\\callback\\UnityMsgChangeListener.smali",
+    "snapshot": "external/app/smali/com/android/car/unity/callback/UnityMsgChangeListener.smali",
+    "bytes": 273,
+    "sha256": "28ebdd2d5e74186650e74b40a53955637f8e385d7b7ce0142a695b858cf0ba7f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\utils\\ThreadUtils.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/utils/ThreadUtils.smali",
+    "bytes": 1581,
+    "sha256": "d29d4da20d984777f85f125cee79d38db489241bb81b5b3f2a0a2bd0b8ee10e3"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\utils\\CarConfig.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/utils/CarConfig.smali",
+    "bytes": 26094,
+    "sha256": "ac5b31b4989ccfc05d331ae66bd2c400539b854ee9bb7dce972457c9fad5959e"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager.smali",
+    "bytes": 12362,
+    "sha256": "3b7da5f814591e181780a8bd9bd30d3ba602bd19bde99e83d1cc7ae3f0032d2a"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+    "bytes": 1339,
+    "sha256": "5c783562ed36689999df5398c5f17fcac9f54e3cfa8f373b8f6b97229db1cfe2"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\bean\\CardSizeChange40Bean.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/bean/CardSizeChange40Bean.smali",
+    "bytes": 636,
+    "sha256": "034633bf4d416df0365fc149a233bbb5145e038a1cd408d710cd7182406b3517"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\maplibs\\tbtfloatcard\\SplitGuidanceTbtFloatingView$ICardScrollListsener.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$ICardScrollListsener.smali",
+    "bytes": 642,
+    "sha256": "deabcdc16b087c5eeecd16d93cb418e3540906f59462c9fd38945587ed8e5494"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\android\\car\\hardware\\CarPropertyValue.smali",
+    "snapshot": "external/app/smali/android/car/hardware/CarPropertyValue.smali",
+    "bytes": 12875,
+    "sha256": "1219bc9825f2bfec2f54eab67ba445e17e1928c9dd55230c2375cca59aaab27e"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\org\\greenrobot\\eventbus\\EventBus.smali",
+    "snapshot": "external/app/smali_classes3/org/greenrobot/eventbus/EventBus.smali",
+    "bytes": 59610,
+    "sha256": "6951ecc1dded51e63fdb9fff330f29a9f5e83d86f6658e35ff187c0d0904326e"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\fragment\\app\\FragmentActivity.smali",
+    "snapshot": "external/app/smali/androidx/fragment/app/FragmentActivity.smali",
+    "bytes": 62558,
+    "sha256": "56a6e98545c74a1dae7d030012968045638ec2056718f66d2b13f8ce342a3103"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+    "bytes": 80516,
+    "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout.smali",
+    "bytes": 61408,
+    "sha256": "5b027504fed9e3efd0f202896fc54c37921753e9eb25e55a306c59d98ab115db"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$FlingRunnable.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+    "bytes": 26644,
+    "sha256": "9176f96288707e513c606125d6b185280dcb75d7c17bad0a2258b588aba92457"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\maplibs\\navi\\manager\\CardShowManager.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/maplibs/navi/manager/CardShowManager.smali",
+    "bytes": 18637,
+    "sha256": "6b49ab4edcaa54bc08011578884b54e7d4d3a6a82f95ad5cbc1292224915bd70"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\unity3d\\player\\IUnityPlayerLifecycleEvents.smali",
+    "snapshot": "external/app/smali_classes3/com/unity3d/player/IUnityPlayerLifecycleEvents.smali",
+    "bytes": 327,
+    "sha256": "f0c44a3d73f00799bc2665a33572f297301ea96ba345566b2f3aadfe1bf423f9"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\WidgetVScrollLayout.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout.smali",
+    "bytes": 110172,
+    "sha256": "e6b7f851e500a8b163351fd54473a1f3b2bc00228c6810443d157195fe8d24d2"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\org\\greenrobot\\eventbus\\ThreadMode.smali",
+    "snapshot": "external/app/smali_classes3/org/greenrobot/eventbus/ThreadMode.smali",
+    "bytes": 4591,
+    "sha256": "14de837cb18321b3180033602d612b925783a5d545f87b3bc6765749c0993992"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoUtil$FaultStateCallBack.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$FaultStateCallBack.smali",
+    "bytes": 615,
+    "sha256": "72bf66df3f9419c7f6e73421741b5ce64f27388f54f52c72a04f5076d2b6c01d"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper$SendCanSignalListener.smali",
+    "snapshot": "external/app/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener.smali",
+    "bytes": 531,
+    "sha256": "98c9f50b687e3a7443116a4dcecd05156f229b5db385320f15e8945279ff775f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\core\\app\\ActivityCompat$OnRequestPermissionsResultCallback.smali",
+    "snapshot": "external/app/smali/androidx/core/app/ActivityCompat$OnRequestPermissionsResultCallback.smali",
+    "bytes": 1102,
+    "sha256": "e0f63962228ef8a11a9a99bee2fb2eeb21d81db2f6c4d117588aa1de8e07e07d"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\base\\BaseHolder.smali",
+    "snapshot": "external/app/smali_classes2/com/hozonauto/commonbase/base/BaseHolder.smali",
+    "bytes": 4593,
+    "sha256": "729fa1911cabd5e2f3260e86ca0076556d85f52ec385e957db82ea384b4c7564"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\activity\\ComponentActivity.smali",
+    "snapshot": "external/app/smali/androidx/activity/ComponentActivity.smali",
+    "bytes": 13927,
+    "sha256": "7f5ae5d47a8a534756f8433e9add538f7512af0ced72d5ccf0e0ae4724263d1e"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\core\\app\\ActivityCompat$RequestPermissionsRequestCodeValidator.smali",
+    "snapshot": "external/app/smali/androidx/core/app/ActivityCompat$RequestPermissionsRequestCodeValidator.smali",
+    "bytes": 956,
+    "sha256": "8f448ff4095496160aca1e31120281ec113e50d808c2a59dac080d01b1938b1b"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\activity\\OnBackPressedDispatcherOwner.smali",
+    "snapshot": "external/app/smali/androidx/activity/OnBackPressedDispatcherOwner.smali",
+    "bytes": 427,
+    "sha256": "99bfea3cf8957ad03622c25cf2ef5621074b5a0664a69538418df9e15f3bf563"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\recyclerview\\widget\\RecyclerView$ViewHolder.smali",
+    "snapshot": "external/app/smali/androidx/recyclerview/widget/RecyclerView$ViewHolder.smali",
+    "bytes": 36383,
+    "sha256": "b30980ebbca51b6038a73472eac928eeb0230c38724b0245e93f9ace5ed0cdab"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\lifecycle\\ViewModelStoreOwner.smali",
+    "snapshot": "external/app/smali/androidx/lifecycle/ViewModelStoreOwner.smali",
+    "bytes": 328,
+    "sha256": "4e44df6bceb3ddaeaea7c2af3b71f04fa2d2983991139703188175d7b1c405cc"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\core\\app\\ComponentActivity.smali",
+    "snapshot": "external/app/smali/androidx/core/app/ComponentActivity.smali",
+    "bytes": 9021,
+    "sha256": "dcf0399c94b163f8212d6ee540f1b6de7590a23cd6a109f4a8f6b763b9e14be2"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\savedstate\\SavedStateRegistryOwner.smali",
+    "snapshot": "external/app/smali/androidx/savedstate/SavedStateRegistryOwner.smali",
+    "bytes": 411,
+    "sha256": "c16fe3fed4de392fe2b077b640edeb29f23338f65ce491eff4cd52514abc32c6"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\lifecycle\\LifecycleOwner.smali",
+    "snapshot": "external/app/smali/androidx/lifecycle/LifecycleOwner.smali",
+    "bytes": 308,
+    "sha256": "102e7b0031954226d9e14b0267e623c4f0fa0120fe0d7c9d2f523322c2a10a9c"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali\\androidx\\core\\view\\KeyEventDispatcher$Component.smali",
+    "snapshot": "external/app/smali/androidx/core/view/KeyEventDispatcher$Component.smali",
+    "bytes": 704,
+    "sha256": "6787ee141b28b794eb2df46780ab6abf01fe9ae2d39cd8ef3cbe80887e3fa7dc"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "path": "patches/v218-sr-position-diagnostics-release-20261110/ORIGINAL-AUDIT-TREE.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-sr-position-diagnostics-release-20261110\\ORIGINAL-AUDIT-TREE.json",
+      "snapshot": "sources/patches/v218-sr-position-diagnostics-release-20261110/ORIGINAL-AUDIT-TREE.json",
+      "bytes": 921,
+      "sha256": "1466b4576c4f388f34f4f8b67409f35fceb80f0666a29e3ffda783b5ecbca228"
+    },
+    {
+      "path": "patches/v218-sr-position-diagnostics-release-20261110/ORIGINAL-AUDIT-FILES.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-sr-position-diagnostics-release-20261110\\ORIGINAL-AUDIT-FILES.json",
+      "snapshot": "sources/patches/v218-sr-position-diagnostics-release-20261110/ORIGINAL-AUDIT-FILES.json",
+      "bytes": 3821022,
+      "sha256": "334eaf9548fe6ad10a364b48be457ad220485f9821e35776a3d7b0669aaafb40"
+    },
+    {
+      "path": "scripts/reverify_release.py",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\reverify_release.py",
+      "snapshot": "sources/scripts/reverify_release.py",
+      "bytes": 14508,
+      "sha256": "19247aedba98a26aae752f467967715256d830a292fa83fddf5e36692316eca8"
+    }
+  ]
+}

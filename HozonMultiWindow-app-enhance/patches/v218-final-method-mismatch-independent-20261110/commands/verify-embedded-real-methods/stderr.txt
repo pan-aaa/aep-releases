@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\muwindown\HozonMultiWindow-app-enhance\patches\v218-final-method-mismatch-independent-20261110\verify_candidate.py", line 141, in <module>
+    main()
+    ~~~~^^
+  File "E:\muwindown\HozonMultiWindow-app-enhance\patches\v218-final-method-mismatch-independent-20261110\verify_candidate.py", line 45, in main
+    assert removed.replace('\r\n', '\n').replace('\n\n\n', '\n\n') == original_text.replace('\r\n', '\n').replace('\n\n\n', '\n\n')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,52 @@
+[
+  {
+    "path": "build.py",
+    "bytes": 11862,
+    "sha256": "142c72b62dee5cb1634fb350a37cfd8b5b3fe3bba50a8e08641fbd1a1e4491b3"
+  },
+  {
+    "path": "make_candidate.py",
+    "bytes": 11480,
+    "sha256": "900a8bc739e78f5792a8343e3b49db5568dd52a83ed5573b82b87cf7de08766a"
+  },
+  {
+    "path": "observation-writer.java.txt",
+    "bytes": 4234,
+    "sha256": "048a6e21b17ea1363347485c3ef5a5b12270b569fe42701d9b1f5389d89a53fc"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+    "bytes": 33551,
+    "sha256": "3f04add3443649b0b2356b02bd56adaeeadc6fc11bf372abcccd8679ebd56c64"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+    "bytes": 15094,
+    "sha256": "da2d0922fc5d5643dc1ac751a37006d3ef954b15b614508e6ab734b30e0a8263"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+    "bytes": 14609,
+    "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+    "bytes": 10927,
+    "sha256": "2315be8b611a504c9b3afcf66bddb80ebded2b062563fb6fb7d41479a3ea3460"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+    "bytes": 9453,
+    "sha256": "a26bc716781a330271ccf78bc564dd25031d1859f7ca8df0662f8366b527366a"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "bytes": 169669,
+    "sha256": "57c4bc0c8eac5e834966bc29277d852c2c30e5b92176646ac1c435aca43b8742"
+  },
+  {
+    "path": "candidate/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "bytes": 123876,
+    "sha256": "2af3741f67f7f4aa2d98a2ddcfd83343d31afcf55f8fbb3ee229685f55215c92"
+  }
+]

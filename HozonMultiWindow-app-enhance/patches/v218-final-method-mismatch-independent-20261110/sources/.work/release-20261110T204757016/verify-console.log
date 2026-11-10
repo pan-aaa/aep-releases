@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\muwindown\HozonMultiWindow-app-enhance\scripts\verify_release.py", line 104, in <module>
+    assert normalized(source[signature]['text'],signature)[0]==normalized(final[signature]['text'],signature)[0],(owner,signature)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;', 'sPositionRequest()V')

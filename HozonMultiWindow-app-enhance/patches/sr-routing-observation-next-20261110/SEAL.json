@@ -1,0 +1,12 @@
+{
+  "manifest": "SHA256.json",
+  "manifestSha256": "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849",
+  "fileCount": 787,
+  "payloadBytes": 13917680,
+  "sealedAtAsiaShanghai": "2026-11-10T21:38:30.013158+08:00",
+  "validation": "build-r4;339 static checks; candidate25-class scope only",
+  "runtimeVerified": false,
+  "srRootCauseDetermined": false,
+  "srRecoveryProven": false,
+  "authenticity": "Integrity hash only, not a signature or runtime/authenticity proof."
+}

@@ -1,0 +1,215 @@
+{
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-165052822.json",
+      "snapshot": "inputs/V215-build-receipt.json",
+      "bytes": 2157229,
+      "sha256": "91985c9812ff0909097af375d1173a089580d68fbd7fbb949b8576921a869fe2"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\production-verification.json",
+      "snapshot": "inputs/V218-production-receipt.json",
+      "bytes": 2326818,
+      "sha256": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\App.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/App.smali",
+      "bytes": 10462,
+      "sha256": "bc96fc263f387b0281727694777af13e2a37faee3a06d62c6f69a372cb89f71a"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "bytes": 165680,
+      "sha256": "4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "bytes": 7740,
+      "sha256": "da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$12.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "bytes": 6910,
+      "sha256": "81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+      "bytes": 1618,
+      "sha256": "a576f94585a06e0d1ed8e3420c1e997ac8d8e7ef689d06bdfeb9f05fde913f1f"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "bytes": 119944,
+      "sha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$FlingRunnable.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "bytes": 26644,
+      "sha256": "9176f96288707e513c606125d6b185280dcb75d7c17bad0a2258b588aba92457"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\SplitConstraintLayout.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout.smali",
+      "bytes": 61408,
+      "sha256": "5b027504fed9e3efd0f202896fc54c37921753e9eb25e55a306c59d98ab115db"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+      "snapshot": "inputs/target/decoded/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali",
+      "bytes": 13042,
+      "sha256": "362eec924d2dca5adfec7b07ba73521e0d9223881c195c5445bcad7cc3df5a91"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+      "snapshot": "inputs/target/decoded/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+      "bytes": 29986,
+      "sha256": "7224f2930e72803d461b0740a57254f8f2abdcc275438f26adbd5b318b63447c"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager.smali",
+      "bytes": 12362,
+      "sha256": "3b7da5f814591e181780a8bd9bd30d3ba602bd19bde99e83d1cc7ae3f0032d2a"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoController.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController.smali",
+      "bytes": 7160,
+      "sha256": "3a76dc2f7b884e81f9885b99f35d33090a24c3e3d12777cd873bd47fc1ea4d54"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoController$1.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$1.smali",
+      "bytes": 7930,
+      "sha256": "d01220c1844d77a4b6881422a73d28ad2c5ab78473dec9558ee064bbd4bbfe3c"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoController$LeftCardCarInfoListener.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LeftCardCarInfoListener.smali",
+      "bytes": 14513,
+      "sha256": "6d205ade579e65583646675c7b59f90366bcd7aad5ff89a8be63a33d89ff3cba"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoManager$1.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager$1.smali",
+      "bytes": 3810,
+      "sha256": "90331cdf82d66280f856f342788ac47b3d6c022d797900f82ee7f2076abbe975"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoUtil.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil.smali",
+      "bytes": 230577,
+      "sha256": "c061fe54b4f35528914511d8f194cf39711f6e374b9173cbdebff4f3685e5865"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoUtil$1.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$1.smali",
+      "bytes": 10897,
+      "sha256": "f2045ded66ac5c4fae014da54c755b4728ed6eef5b7765bbcc6bafbaa8dcfd7f"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\fault\\DockCardCarInfoUtil$FaultStateCallBack.smali",
+      "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$FaultStateCallBack.smali",
+      "bytes": 615,
+      "sha256": "72bf66df3f9419c7f6e73421741b5ce64f27388f54f52c72a04f5076d2b6c01d"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "snapshot": "inputs/target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "bytes": 29231,
+      "sha256": "2ffcef9ba634db58f2f841658b8f97de8d2292f98fde8ef35b34eec890128b16"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.java",
+      "snapshot": "inputs/target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics.java",
+      "snapshot": "inputs/target/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "bytes": 14609,
+      "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\turn-diagnostics-reading.md",
+      "snapshot": "inputs/docs/turn-diagnostics-reading.md",
+      "bytes": 3959,
+      "sha256": "f68bf682c44775e7c7a3be38bd8930eb1d936891a881f844842b3d044a642ef0"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\turn-diagnostics-20261108\\SCHEMA.md",
+      "snapshot": "inputs/patches/turn-diagnostics-20261108/SCHEMA.md",
+      "bytes": 5442,
+      "sha256": "d2631ff11ef457b2c1075851906681e54122ccbdccda0d5fb3d96ec5670f1779"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\REPORT.md",
+      "snapshot": "inputs/patches/sr-position-recovery-analysis-20261110/REPORT.md",
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\SOURCE-PINS.json",
+      "snapshot": "inputs/patches/sr-position-recovery-analysis-20261110/SOURCE-PINS.json",
+      "bytes": 4383,
+      "sha256": "69d37605caa18e74aa00ee5ddce656ca9931555609239db064189952869eb7ad"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110\\REPORT.md",
+      "snapshot": "inputs/patches/sr-position-fresh-comparison-20261110/REPORT.md",
+      "bytes": 9540,
+      "sha256": "15a9c19f8ab803ad10140eada0a5b2fbc7bf9d436fc7486bd233fe04df9dac46"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110\\SEAL.json",
+      "snapshot": "inputs/patches/sr-position-fresh-comparison-20261110/SEAL.json",
+      "bytes": 541,
+      "sha256": "8e2f03364d8780383668dee58c8c72e07400ae9545e5371c71b8d6b912d80531"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110\\SHA256.json",
+      "snapshot": "inputs/patches/sr-position-fresh-comparison-20261110/SHA256.json",
+      "bytes": 9892,
+      "sha256": "ee9d443ca1d4115867c023427d9638e58791981566edf3a99da8c166787ff02e"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110\\COMPARISON.json",
+      "snapshot": "inputs/patches/sr-position-fresh-comparison-20261110/COMPARISON.json",
+      "bytes": 401485,
+      "sha256": "165f252275b21df77ff4e4d2a1e15d36e3bfe39a2c58e1809d54fa3cf4a661ce"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\v215-page-byte-refs.json",
+      "snapshot": "inputs/patches/sr-desktop-clip-analysis-20261110/analysis/v215-page-byte-refs.json",
+      "bytes": 1023749,
+      "sha256": "828aea88bed29eb5c4a7b1545631eef10d0e8ac8f6bf443a3c08f11e6d18dfb3"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\historical-preimages\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+      "snapshot": "inputs/patches/v217-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "bytes": 114908,
+      "sha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\historical-preimages\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$FlingRunnable.smali",
+      "snapshot": "inputs/patches/v218-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "bytes": 25982,
+      "sha256": "d396db12350a30a2e0f0dc073d49aae07964d396c80f1c98d1e1c9a430129686"
+    }
+  ],
+  "capturedAtAsiaShanghai": "2026-11-10T19:56:32.581431+08:00",
+  "stableSourcesRehashedAfterCapture": true,
+  "writesOnlyThisDirectory": true,
+  "deviceCommandsRun": 0,
+  "gitCommandsRun": 0,
+  "buildsRun": 0,
+  "callbacksDecoded": 0
+}

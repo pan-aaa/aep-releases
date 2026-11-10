@@ -1,0 +1,79 @@
+[
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "updateFaultState(ZZ)V",
+    "exitSite": 4,
+    "source": 4,
+    "precedingOriginalText": "dow/map/nav/view/CardScrollLayout;->lastPage:I\r\n\r\n    goto :goto_3\r\n\r\n    :cond_a\r\n    move p1, v1\r\n\r\n    :goto_3\r\n    if-le p1, v1, :cond_b\r\n\r\n    .line 1070\r\n    iget-object p2, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;\r\n\r\n    invoke-virtual {p2, v2}, Landroid/widget/RelativeLayout;->getChildAt(I)Landroid/view/View;\r\n\r\n    move-result-object p2\r\n\r\n    check-cast p2, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;\r\n\r\n    invoke-virtual {p2, p1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setOverridePage(IZ)V\r\n\r\n    :cond_b\r\n    :goto_4\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "updateFaultState(ZZ)V",
+    "exitSite": 3,
+    "source": 4,
+    "precedingOriginalText": " Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\r\n\r\n    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\r\n\r\n    const-string v4, \" index:\"\r\n\r\n    invoke-virtual {p2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\r\n\r\n    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;\r\n\r\n    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\r\n\r\n    move-result-object p2\r\n\r\n    invoke-static {v1, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\r\n\r\n    if-ne p1, v0, :cond_6\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "updateFaultState(ZZ)V",
+    "exitSite": 2,
+    "source": 4,
+    "precedingOriginalText": "traintLayout;\r\n\r\n    invoke-virtual {p1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V\r\n\r\n    goto/16 :goto_4\r\n\r\n    .line 1042\r\n    :cond_3\r\n    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp32()Z\r\n\r\n    move-result p2\r\n\r\n    if-eqz p2, :cond_b\r\n\r\n    .line 1043\r\n    iget-object p2, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;\r\n\r\n    const v0, 0x7f0902d5\r\n\r\n    invoke-virtual {p2, v0}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;\r\n\r\n    move-result-object p2\r\n\r\n    if-nez p2, :cond_4\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "updateFaultState(ZZ)V",
+    "exitSite": 1,
+    "source": 4,
+    "precedingOriginalText": "ean p2, p0, Lcom/hozonauto/multiwindow/MainActivity;->isBigCardSize:Z\r\n\r\n    if-eqz p2, :cond_0\r\n\r\n    move p2, v2\r\n\r\n    goto :goto_0\r\n\r\n    :cond_0\r\n    const/16 p2, 0x8\r\n\r\n    :goto_0\r\n    invoke-virtual {v0, p2}, Landroid/widget/LinearLayout;->setVisibility(I)V\r\n\r\n    .line 1033\r\n    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp41()Z\r\n\r\n    move-result p2\r\n\r\n    if-eqz p2, :cond_3\r\n\r\n    .line 1034\r\n    sget p2, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I\r\n\r\n    sget v0, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->SMALL_CARD:I\r\n\r\n    if-eq p2, v0, :cond_1\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V",
+    "exitSite": 1,
+    "source": 6,
+    "precedingOriginalText": "ke-virtual {p1, v1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setOverridePage(IZ)V\r\n\r\n    goto :goto_0\r\n\r\n    .line 566\r\n    :cond_0\r\n    iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;\r\n\r\n    check-cast p1, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;\r\n\r\n    const/4 v0, 0x2\r\n\r\n    invoke-virtual {p1, v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->setOverridePage(IZ)V\r\n\r\n    .line 568\r\n    :goto_0\r\n    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/MainActivity;->sendCompassWidgetBroadcast()V\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V",
+    "exitSite": 2,
+    "source": 7,
+    "precedingOriginalText": "f-eq v0, v1, :cond_16\r\n\r\n    move v0, v5\r\n\r\n    goto :goto_7\r\n\r\n    :cond_16\r\n    move v0, v4\r\n\r\n    :goto_7\r\n    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;\r\n\r\n    check-cast v1, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;\r\n\r\n    invoke-virtual {v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->getCurrentVisualPage()I\r\n\r\n    move-result v1\r\n\r\n    if-nez v1, :cond_17\r\n\r\n    move v4, v5\r\n\r\n    :cond_17\r\n    invoke-virtual {p1, v0, v4}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateSRCardExpandStatus(ZZ)V\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "method": "refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V",
+    "exitSite": 1,
+    "source": 7,
+    "precedingOriginalText": ", Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;\r\n\r\n    iget-boolean v1, p1, Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;->statusChanged:Z\r\n\r\n    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;\r\n\r\n    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;\r\n\r\n    move-result-object v0\r\n\r\n    const-string v1, \"zzy\"\r\n\r\n    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\r\n\r\n    .line 593\r\n    iget-boolean v0, p1, Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;->statusChanged:Z\r\n\r\n    if-nez v0, :cond_0\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+    "method": "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+    "exitSite": 2,
+    "code": 102,
+    "precedingOriginalText": "o/multiwindow/roadtest/TurnDiagnostics;->card(II)V\r\n    # turn_diag_end\r\n\r\n    if-eqz p1, :cond_3\r\n\r\n    .line 935\r\n    invoke-static {}, Lorg/greenrobot/eventbus/EventBus;->getDefault()Lorg/greenrobot/eventbus/EventBus;\r\n\r\n    move-result-object p1\r\n\r\n    new-instance v0, Lcom/hozonauto/commonbase/bean/AutoChangeCardSizeBean;\r\n\r\n    invoke-direct {v0, v1}, Lcom/hozonauto/commonbase/bean/AutoChangeCardSizeBean;-><init>(Z)V\r\n\r\n    invoke-virtual {p1, v0}, Lorg/greenrobot/eventbus/EventBus;->post(Ljava/lang/Object;)V\r\n\r\n    :cond_3\r\n    :goto_1\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+    "method": "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+    "exitSite": 1,
+    "code": 101,
+    "precedingOriginalText": "iwindow/MainActivity$10;->this$0:Lcom/hozonauto/multiwindow/MainActivity;\r\n\r\n    iget-object v0, v0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;\r\n\r\n    const v3, 0x7f0902d5\r\n\r\n    invoke-virtual {v0, v3}, Landroid/widget/RelativeLayout;->findViewById(I)Landroid/view/View;\r\n\r\n    move-result-object v0\r\n    # turn_diag_begin\r\n    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->view(Ljava/lang/Object;)V\r\n    # turn_diag_end\r\n\r\n    if-nez v0, :cond_1\r\n\r\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "method": "setOverridePage(IZ)V",
+    "exitSite": 2,
+    "source": 5,
+    "precedingOriginalText": "ozonauto/multiwindow/map/nav/view/CardScrollLayout;->cardScrollChangeListener:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;\n\n    if-eqz p1, :cond_6\n\n    .line 193\n    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->getCurrentVisualPage()I\n\n    move-result p2\n\n    invoke-interface {p1, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;->onPageChanged(I)V\n\n    :cond_6\n    # sr_display_039_begin\n    const/16 v0, 0x1e\n    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V\n    # sr_display_039_end\n"
+  },
+  {
+    "file": "decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "method": "setOverridePage(IZ)V",
+    "exitSite": 1,
+    "source": 5,
+    "precedingOriginalText": "ilder;->toString()Ljava/lang/String;\n\n    move-result-object v0\n\n    const-string v1, \"zzy\"\n\n    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I\n\n    if-nez p2, :cond_1\n\n    .line 166\n    iget-boolean p2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isMoveFromUser:Z\n\n    if-nez p2, :cond_0\n\n    iget p2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I\n\n    if-ne p1, p2, :cond_1\n\n    :cond_0\n    # sr_display_038_begin\n    const/16 v0, 0x1e\n    invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V\n    # sr_display_038_end\n"
+  }
+]

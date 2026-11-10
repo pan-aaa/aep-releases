@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-10T21:06:30.676+08:00",
+  "buildId": "multiwindow-05.33.33-20261110-204843727",
+  "buildExitCode": 0,
+  "finalVerificationExitCode": 1,
+  "exitCode": 1,
+  "cleanup": "retained",
+  "runtimeVerified": false
+}

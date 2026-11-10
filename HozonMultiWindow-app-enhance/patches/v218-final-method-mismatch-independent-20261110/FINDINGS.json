@@ -1,0 +1,24 @@
+{
+  "status": "diagnosed-candidate-pending-independent-review",
+  "findingCount": 1,
+  "findings": [
+    {
+      "id": "V218-CONST4-001",
+      "kind": "verifier-representation-false-negative",
+      "location": "scripts/verify_release.py:104 via frozen normalizedSource",
+      "rootCause": "const/4 decimal/hex literals retain different spelling despite equal signed nibble encoding",
+      "actualApplicationCodeDefectProven": false,
+      "affectedMethods": [
+        "CardScrollLayout.sPositionRequest()V",
+        "CardScrollLayout.sPositionLayout()V",
+        "CardScrollLayout$FlingRunnable.sPositionTerminal()V"
+      ],
+      "originalComparisonClasses": 175,
+      "originalComparisonMethods": 1579,
+      "candidateR2RemainingMismatches": 0,
+      "candidateIndependentReviewPending": true
+    }
+  ],
+  "fullReleaseVerificationPassed": false,
+  "srRecoveryProven": false
+}

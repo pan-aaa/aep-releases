@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110\\verify_candidate.py",
+    "r2",
+    "--check",
+    "--snapshots-only"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-final-method-mismatch-independent-20261110",
+  "startedAt": "2026-11-10T13:35:03.789121+00:00",
+  "endedAt": "2026-11-10T13:35:10.484807+00:00",
+  "exitCode": 0,
+  "stdout": {
+    "path": "commands/replay-final-r2-read-only/stdout.txt",
+    "bytes": 1326,
+    "sha256": "d5d9de9ea214d051630149a989aa3030205b3d9f8f1fc189b2ac0d538bc92d36"
+  },
+  "stderr": {
+    "path": "commands/replay-final-r2-read-only/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
