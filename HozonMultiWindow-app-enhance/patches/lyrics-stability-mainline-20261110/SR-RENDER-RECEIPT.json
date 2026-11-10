@@ -1,0 +1,23 @@
+{
+  "status": "received-independent-static-investigation",
+  "source": "patches/sr-render-failure-conditions-20261110",
+  "manifestSha256": "ccde60d6098b691bb476b23ed4dc641e69a35e4c67a8401926fe7aa70c5fdead",
+  "mainlineCommand": "finalize.py audit --sources",
+  "actualExitCode": 0,
+  "manifestFiles": 83,
+  "totalBytes": 51872286,
+  "sourceFiles": 29,
+  "methods": 18,
+  "nativeWords": 2387,
+  "selectedPcAssertions": 57,
+  "conclusions": [
+    "Unity receive counts are incremented before conversion and do not prove rendering.",
+    "Show callbacks can report true when the camera is absent; Hide may disable the camera without unregistering the environment listener.",
+    "Invalid-object counts are not frame-render failure counts.",
+    "Historical rendering failure root cause remains unknown; no runtime-proven repair is available."
+  ],
+  "nextAction": "Independently inspect existing Java display lifecycle logging and prepare a bounded observational candidate only where genuine gaps exist.",
+  "productionChanged": false,
+  "deviceOperations": 0,
+  "renderingVerified": false
+}
