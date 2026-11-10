@@ -1,0 +1,362 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali
+SHA256 4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4
+LINES 1038-1396
+.method private initRightFaultView()V
+    .locals 4
+
+    const v0, 0x7f090138
+
+    .line 951
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/widget/FrameLayout;
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    new-instance v0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v2, 0x32
+
+    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v2, 0x5a
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    const/16 v2, 0x230
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sAdasAlwaysOn:Z
+
+    if-eqz v1, :ss_adas_initial_off
+
+    const v1, 0x7f070564
+
+    goto :ss_adas_initial_apply
+
+    :ss_adas_initial_off
+    const v1, 0x7f070565
+
+    :ss_adas_initial_apply
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x0
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+
+    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;
+
+    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;-><init>(Landroid/widget/ImageView;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    new-instance v0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v2, 0x32
+
+    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v2, 0xd2
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    const/16 v2, 0x230
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNnpIconOn:Z
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->iconOf(Z)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+
+    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;
+
+    invoke-direct {v1}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;-><init>()V
+
+    invoke-virtual {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;->attachBtn(Landroid/widget/ImageView;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    new-instance v0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v2, 0x32
+
+    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v2, 0x14a
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    const/16 v2, 0x230
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    sget v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;->iconOfMode(I)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x2
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+
+    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;
+
+    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;-><init>(Landroid/widget/ImageView;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    new-instance v0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/16 v2, 0x32
+
+    invoke-direct {v1, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
+
+    const/16 v2, 0x1c2
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
+
+    const/16 v2, 0x230
+
+    iput v2, v1, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
+
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;->iconOf(Z)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    const/4 v1, 0x3
+
+    invoke-static {p0, v0, v1}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->bind(Landroid/app/Activity;Landroid/widget/ImageView;I)V
+
+    new-instance v1, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;
+
+    invoke-direct {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;-><init>(Landroid/widget/ImageView;)V
+
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v0}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    const v0, 0x7f090137
+
+    .line 952
+    invoke-virtual {p0, v0}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/map/nav/fault/RightFaultView;
+
+    .line 953
+    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isFaultEnable()Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_2
+
+    .line 954
+    new-instance v1, Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;
+
+    invoke-direct {v1, p0}, Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;-><init>(Landroid/content/Context;)V
+
+    iput-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->smallFaultCardView:Lcom/hozonauto/multiwindow/map/nav/fault/SmallFaultCardView;
+
+    .line 955
+    iget-object v3, p0, Lcom/hozonauto/multiwindow/MainActivity;->faultBigCardLayout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v3, v1}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;)V
+
+    .line 957
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1, v2}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    const v1, 0x7f090184
+
+    .line 958
+    invoke-virtual {p0, v1}, Landroid/app/Activity;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    check-cast v1, Lcom/hozonauto/widget/btn/ContainerButton;
+
+    iput-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+
+    .line 959
+    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isParallelOutlet()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    .line 960
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+
+    invoke-virtual {v1}, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    move-result-object v1
+
+    check-cast v1, Landroid/widget/FrameLayout$LayoutParams;
+
+    const/4 v3, -0x2
+
+    .line 961
+    iput v3, v1, Landroid/widget/FrameLayout$LayoutParams;->width:I
+
+    .line 962
+    iput v3, v1, Landroid/widget/FrameLayout$LayoutParams;->height:I
+
+    .line 964
+    :cond_0
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->ignore_btn:Lcom/hozonauto/widget/btn/ContainerButton;
+
+    new-instance v3, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;
+
+    invoke-direct {v3, p0}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$-tOCegkRiqA7tCvoGRRv27Uvi_g;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+
+    invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 969
+    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp40OrEp41()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    .line 970
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+
+    invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->faultViewHide(Z)V
+
+    .line 972
+    :cond_1
+    new-instance v1, Lcom/hozonauto/multiwindow/MainActivity$11;
+
+    invoke-direct {v1, p0}, Lcom/hozonauto/multiwindow/MainActivity$11;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+
+    invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/map/nav/fault/RightFaultView;->setListener(Lcom/hozonauto/multiwindow/map/nav/fault/RightFaultView$CardSizeChangeListener;)V
+
+    .line 992
+    invoke-static {}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;->getInstance()Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;
+
+    move-result-object v1
+
+    new-instance v2, Lcom/hozonauto/multiwindow/MainActivity$12;
+
+    invoke-direct {v2, p0}, Lcom/hozonauto/multiwindow/MainActivity$12;-><init>(Lcom/hozonauto/multiwindow/MainActivity;)V
+
+    invoke-virtual {v1, v2}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoManager;->setFaultStateCallBack(Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil$FaultStateCallBack;)V
+
+    .line 1015
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/MainActivity;->splitFloatView:Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;
+
+    new-instance v2, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$5B28btp0Mgxyu6v5hcCEeXFDda4;
+
+    invoke-direct {v2, p0, v0}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$5B28btp0Mgxyu6v5hcCEeXFDda4;-><init>(Lcom/hozonauto/multiwindow/MainActivity;Lcom/hozonauto/multiwindow/map/nav/fault/RightFaultView;)V
+
+    invoke-virtual {v1, v2}, Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView;->addChangeListener(Lcom/hozonauto/maplibs/tbtfloatcard/SplitGuidanceTbtFloatingView$ViewVisibilityChangeListener;)V
+
+    .line 1021
+    invoke-static {}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->getInstance()Lcom/hozonauto/maplibs/navi/manager/CardShowManager;
+
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-virtual {v0, v1}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+
+    goto :goto_0
+
+    .line 1023
+    :cond_2
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    const/16 v1, 0x8
+
+    invoke-virtual {v0, v1}, Landroid/widget/FrameLayout;->setVisibility(I)V
+
+    .line 1024
+    invoke-static {}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->getInstance()Lcom/hozonauto/maplibs/navi/manager/CardShowManager;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateFaultCardShow(Z)V
+
+    :goto_0
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity;->fault_root_layout:Landroid/widget/FrameLayout;
+
+    invoke-static {p0, v0}, Lcom/hozonauto/multiwindow/collection/NavCollectionButton;->bind(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
+
+    return-void
+.end method

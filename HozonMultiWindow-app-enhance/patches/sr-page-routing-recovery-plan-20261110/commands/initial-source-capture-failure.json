@@ -1,0 +1,8 @@
+{
+  "label": "initial-source-capture",
+  "exitCode": 1,
+  "toolChunk": "2bcab9",
+  "reason": "Expected V215 CardScroll historical source was under v217 integration, not v218; existing partial snapshots preserved and byte-checked on resume",
+  "originalMissingPath": "patches/v218-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+  "fabricatedSubprocessOutput": false
+}

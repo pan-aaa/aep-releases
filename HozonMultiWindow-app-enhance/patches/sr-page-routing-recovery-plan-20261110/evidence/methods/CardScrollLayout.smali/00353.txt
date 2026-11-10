@@ -1,0 +1,122 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali
+SHA256 2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed
+LINES 353-471
+.method private changeToBigCard()V
+    .locals 4
+
+    const/4 v0, 0x1
+
+    .line 128
+    iput-boolean v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isInBigLayout:Z
+
+    .line 130
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->tbtLayout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v1}, Landroid/widget/FrameLayout;->getVisibility()I
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    .line 131
+    iget v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+
+    const/4 v2, 0x2
+
+    const/4 v3, 0x0
+
+    if-ne v1, v2, :cond_0
+
+    move v1, v0
+
+    goto :goto_0
+
+    :cond_0
+    move v1, v3
+
+    .line 136
+    :goto_0
+    iput-boolean v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isMoveFromUser:Z
+
+    goto :goto_1
+
+    .line 138
+    :cond_1
+    iget v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+
+    .line 140
+    :goto_1
+    iget-object v2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->tbtLayout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v2}, Landroid/widget/FrameLayout;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v2
+
+    check-cast v2, Landroid/view/ViewGroup;
+
+    iget-object v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->tbtLayout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v2, v3}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
+
+    .line 141
+    iget-object v2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->srRootLayout:Landroid/view/ViewGroup;
+
+    iget-object v3, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->tbtLayout:Landroid/widget/FrameLayout;
+
+    invoke-virtual {v2, v3, v0}, Landroid/view/ViewGroup;->addView(Landroid/view/View;I)V
+
+    .line 142
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->requestLayout()V
+
+    .line 143
+    iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->overridePage:I
+
+    .line 144
+    iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    # sr_display_040_begin
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageWrite()V
+    # sr_display_040_end
+
+    .line 145
+    iput v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->lastPage:I
+
+    .line 146
+    sget v0, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+
+    sget v1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->SMALL_CARD:I
+
+    if-ne v0, v1, :cond_2
+
+    .line 147
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->getCurrentVisualPage()I
+
+    move-result v1
+
+    const-string v2, "smallCardIndex"
+
+    invoke-static {v0, v2, v1}, Landroid/provider/Settings$Global;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
+
+    .line 149
+    :cond_2
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->cardScrollChangeListener:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;
+
+    if-eqz v0, :cond_3
+
+    .line 150
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->getCurrentVisualPage()I
+
+    move-result v1
+
+    invoke-interface {v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$ICardScrollChangeListener;->onPageChanged(I)V
+
+    :cond_3
+    return-void
+.end method

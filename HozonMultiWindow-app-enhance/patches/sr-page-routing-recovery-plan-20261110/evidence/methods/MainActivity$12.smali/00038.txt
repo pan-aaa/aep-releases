@@ -1,0 +1,18 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali
+SHA256 81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353
+LINES 38-52
+.method public synthetic lambda$showFaultCard$0$MainActivity$12(ZZ)V
+    .locals 1
+
+    .line 996
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity$12;->this$0:Lcom/hozonauto/multiwindow/MainActivity;
+
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/MainActivity;->access$1002(Lcom/hozonauto/multiwindow/MainActivity;Z)Z
+
+    .line 997
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity$12;->this$0:Lcom/hozonauto/multiwindow/MainActivity;
+
+    invoke-static {v0, p2, p1}, Lcom/hozonauto/multiwindow/MainActivity;->access$1300(Lcom/hozonauto/multiwindow/MainActivity;ZZ)V
+
+    return-void
+.end method

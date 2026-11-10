@@ -1,0 +1,44 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController.smali
+SHA256 3a76dc2f7b884e81f9885b99f35d33090a24c3e3d12777cd873bd47fc1ea4d54
+LINES 119-159
+.method public addListener(Lcom/hozonauto/libs/carmanager/CarServiceListener;)V
+    .locals 2
+
+    .line 41
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "addListener:"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "DockCardCarInfoControl"
+
+    invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 42
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;->dockCardCarInfoConnection:Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+
+    if-eqz v0, :cond_0
+
+    .line 43
+    invoke-virtual {v0, p1}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->addListener(Lcom/hozonauto/libs/carmanager/CarServiceListener;)Z
+
+    goto :goto_0
+
+    :cond_0
+    const-string p1, "addListener:leftCardCarInfoConnection == null"
+
+    .line 45
+    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    :goto_0
+    return-void
+.end method

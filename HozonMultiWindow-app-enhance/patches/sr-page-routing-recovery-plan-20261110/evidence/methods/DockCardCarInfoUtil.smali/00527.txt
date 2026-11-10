@@ -1,0 +1,275 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil.smali
+SHA256 c061fe54b4f35528914511d8f194cf39711f6e374b9173cbdebff4f3685e5865
+LINES 527-798
+.method private checkCarInfo()V
+    .locals 13
+
+    .line 978
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tirePressureFault()Z
+
+    move-result v0
+
+    .line 980
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->doorFault()Z
+
+    move-result v1
+
+    .line 982
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->coverFault()Z
+
+    move-result v2
+
+    .line 984
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->frontSeatBeltFault()Z
+
+    move-result v3
+
+    .line 986
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->checkBackSeatBelt()V
+
+    .line 988
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tireLowBatteryFault()Z
+
+    move-result v4
+
+    .line 991
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tireLeakFault()Z
+
+    move-result v5
+
+    .line 994
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tirePressureInvalidFault()Z
+
+    move-result v6
+
+    .line 997
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tireTempInvalidFault()Z
+
+    move-result v7
+
+    .line 1000
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tirePressureSensorFault()Z
+
+    move-result v8
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x1
+
+    if-nez v0, :cond_1
+
+    if-nez v1, :cond_1
+
+    if-nez v2, :cond_1
+
+    if-nez v3, :cond_1
+
+    if-nez v4, :cond_1
+
+    if-nez v5, :cond_1
+
+    if-nez v6, :cond_1
+
+    if-nez v7, :cond_1
+
+    if-eqz v8, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    move v11, v9
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    move v11, v10
+
+    .line 1003
+    :goto_1
+    iput-boolean v11, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->showCardByOtherFault:Z
+
+    .line 1004
+    new-instance v11, Ljava/lang/StringBuilder;
+
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v12, "pressure_abnormal\uff1a"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " door:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " cover:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " frontSeat:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v3}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " low_battery\uff1a"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " leak:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v5}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " pressure_invalid:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v6}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " temp_invalid:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    const-string v12, " sensorFail:"
+
+    invoke-virtual {v11, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11, v8}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v11
+
+    const-string v12, "DockCardCarInfoUtil"
+
+    invoke-static {v12, v11}, Lcom/hozonauto/commonbase/log/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    if-nez v0, :cond_3
+
+    if-nez v4, :cond_3
+
+    if-nez v5, :cond_3
+
+    if-nez v6, :cond_3
+
+    if-nez v7, :cond_3
+
+    if-eqz v8, :cond_2
+
+    goto :goto_2
+
+    :cond_2
+    move v1, v9
+
+    goto :goto_3
+
+    :cond_3
+    :goto_2
+    move v1, v10
+
+    :goto_3
+    if-nez v0, :cond_5
+
+    if-nez v3, :cond_5
+
+    if-nez v4, :cond_5
+
+    if-nez v5, :cond_5
+
+    if-nez v6, :cond_5
+
+    if-nez v7, :cond_5
+
+    if-eqz v8, :cond_4
+
+    goto :goto_4
+
+    :cond_4
+    move v0, v9
+
+    goto :goto_5
+
+    :cond_5
+    :goto_4
+    move v0, v10
+
+    .line 1015
+    :goto_5
+    iput-boolean v0, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->showSmallCardByOtherFault:Z
+
+    .line 1017
+    invoke-static {}, Lcom/hozonauto/commonbase/utils/CarConfig;->isEp32()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_a
+
+    .line 1019
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->tirePressureNotLearnFault()Z
+
+    move-result v0
+
+    .line 1020
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, " learn:"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-static {v12, v2}, Lcom/hozonauto/commonbase/log/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    if-nez v1, :cond_7
+
+    if-eqz v0, :cond_6
+
+    goto :goto_6
+
+    :cond_6
+    move v1, v9
+
+    goto :goto_7
+
+    :cond_7
+    :goto_6
+    move v1, v10
+
+    .line 1023
+    :goto_7
+    iget-boolean v2, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->showCardByOtherFault:Z
+
+    if-nez v2, :cond_8
+
+    if-eqz v0, :cond_9
+
+    :cond_8
+    move v9, v10
+
+    :cond_9
+    iput-boolean v9, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->showCardByOtherFault:Z
+
+    .line 1025
+    :cond_a
+    invoke-direct {p0, v1}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->handleDisplayMessage(Z)V
+
+    return-void
+.end method

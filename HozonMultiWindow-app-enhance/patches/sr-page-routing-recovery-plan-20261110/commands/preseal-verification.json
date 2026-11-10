@@ -1,0 +1,30 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-page-routing-recovery-plan-20261110\\verify_delivery.py"
+  ],
+  "cwd": "E:/muwindown",
+  "exitCode": 0,
+  "stdout": "commands/preseal-verification.stdout.txt",
+  "stderr": "commands/preseal-verification.stderr.txt",
+  "stdoutSha256": "281b2624933f433abb43702331e03fc0e055847860b5024b6ad2bbc74916b02a",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": {
+    "status": "PASS",
+    "mode": "preseal",
+    "sourceSnapshots": 35,
+    "v215ExactTexts": 16,
+    "boundSmali": 18,
+    "indexedMethods": 286,
+    "completeMethodExcerpts": 65,
+    "diagnosticTextComparisons": 2,
+    "manifestFiles": null,
+    "verifierWrites": 0,
+    "deviceCommands": 0,
+    "builds": 0,
+    "gitCommands": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "received-readonly-integrity-verified",
+  "receivedAtUtc": "2026-11-10T12:20:45.750615+00:00",
+  "report": "patches/sr-page-routing-recovery-plan-20261110/REPORT.md",
+  "reportSha256": "df6a1cc8a9dde9cdbce3939a82af404a6398a299ffc8fcc3ebca4b9db11204e0",
+  "manifestSha256": "4cb1963bfca6706ff71188aaf7432d409cea5f853a905b280ddeff6a6b68bf86",
+  "actualRootVerificationExitCode": 0,
+  "actualRootToolChunk": "7ddd2b",
+  "sourceSnapshots": 35,
+  "indexedMethods": 286,
+  "completeMethodExcerpts": 65,
+  "manifestFiles": 122,
+  "srRecoveryProven": false,
+  "minimalRepairProven": false,
+  "diagnosticLimitations": [
+    "No upstream causal identifier for asynchronous page callbacks",
+    "V218 position retains Surface and two ancestors; observed farther offscreen parent is outside those three retained nodes",
+    "No SF/RT transaction or internal scene rendering receipt"
+  ],
+  "deviceWriteAuthorizedByThisReceipt": false,
+  "next": "Assess fixed V218 specification boundary in final review. Recovery device steps remain unexecuted."
+}

@@ -1,0 +1,11 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController.smali
+SHA256 3a76dc2f7b884e81f9885b99f35d33090a24c3e3d12777cd873bd47fc1ea4d54
+LINES 57-64
+.method synthetic constructor <init>(Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$1;)V
+    .locals 0
+
+    .line 14
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;-><init>()V
+
+    return-void
+.end method

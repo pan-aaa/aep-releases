@@ -1,0 +1,107 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali
+SHA256 2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed
+LINES 3422-3525
+.method public requestLayout()V
+    .locals 4
+
+    .line 225
+    invoke-super {p0}, Landroid/widget/FrameLayout;->requestLayout()V
+
+    .line 226
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    if-nez v0, :cond_0
+
+    .line 227
+    new-instance v0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    const/4 v1, 0x0
+
+    invoke-direct {v0, p0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;-><init>(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$1;)V
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    .line 231
+    :cond_0
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->access$100(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;)Landroid/widget/Scroller;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Scroller;->isFinished()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isMoving()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    goto :goto_0
+
+    .line 234
+    :cond_1
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mainHandler:Landroid/os/Handler;
+
+    if-eqz v0, :cond_2
+
+    .line 235
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    .line 237
+    :cond_2
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->access$100(Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;)Landroid/widget/Scroller;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/widget/Scroller;->abortAnimation()V
+
+    .line 238
+    iget-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->mFlingRunnable:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;
+
+    const/4 v1, 0x0
+
+    invoke-virtual {v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;->updateCurrentPage(I)V
+
+    .line 239
+    iget v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+
+    iput v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->overridePage:I
+
+    .line 240
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getHeight()I
+
+    move-result v0
+
+    add-int/lit8 v0, v0, -0xc
+
+    iget v2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->SmallHalfLength:I
+
+    mul-int/lit8 v2, v2, 0x2
+
+    sub-int/2addr v0, v2
+
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getWidth()I
+
+    move-result v2
+
+    invoke-virtual {p0}, Landroid/widget/FrameLayout;->getHeight()I
+
+    move-result v3
+
+    add-int/lit8 v3, v3, -0xc
+
+    invoke-virtual {p0, v1, v0, v2, v3}, Landroid/widget/FrameLayout;->invalidate(IIII)V
+
+    :cond_3
+    :goto_0
+    return-void
+.end method

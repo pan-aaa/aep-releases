@@ -1,0 +1,16 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali
+SHA256 2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed
+LINES 4097-4109
+.method private sSrPage(I)V
+    .locals 2
+    :try_start_sr
+    iget v0, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
+    iget-boolean v1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isInBigLayout:Z
+    invoke-static {p0, p1, v0, v1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->srPoint(Ljava/lang/Object;III)V
+    :try_end_sr
+    .catch Ljava/lang/Throwable; {:try_start_sr .. :try_end_sr} :catch_sr
+    return-void
+    :catch_sr
+    move-exception v0
+    return-void
+.end method

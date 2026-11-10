@@ -1,0 +1,41 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali
+SHA256 4993c76f629672e38cb36f669f211946170b73baac4536303bfb1af9947d5cb4
+LINES 4085-4122
+.method public refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V
+    .locals 2
+    .annotation runtime Lorg/greenrobot/eventbus/Subscribe;
+        threadMode = .enum Lorg/greenrobot/eventbus/ThreadMode;->MAIN:Lorg/greenrobot/eventbus/ThreadMode;
+    .end annotation
+
+    .line 563
+    sget p1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+
+    sget v0, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->SMALL_CARD:I
+
+    const/4 v1, 0x1
+
+    if-ne p1, v0, :cond_0
+
+    .line 564
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->dockCardScrollLayout:Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;
+
+    invoke-virtual {p1, v1, v1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->setOverridePage(IZ)V
+
+    goto :goto_0
+
+    .line 566
+    :cond_0
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/MainActivity;->srLayout:Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;
+
+    check-cast p1, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;
+
+    const/4 v0, 0x2
+
+    invoke-virtual {p1, v0, v1}, Lcom/hozonauto/multiwindow/map/nav/view/WidgetVScrollLayout;->setOverridePage(IZ)V
+
+    .line 568
+    :goto_0
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/MainActivity;->sendCompassWidgetBroadcast()V
+
+    return-void
+.end method

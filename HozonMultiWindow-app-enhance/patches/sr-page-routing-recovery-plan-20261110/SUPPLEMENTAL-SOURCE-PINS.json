@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\values\\public.xml",
+      "snapshot": "inputs/target/decoded/res/values/public.xml",
+      "bytes": 881564,
+      "sha256": "73159d2fe17bd7328c8550cb876749e6a4ccad3543c51e928b326f866bf370ee"
+    }
+  ],
+  "purpose": "Resolve only id 0x7f0902d5; no resource/layout decode"
+}

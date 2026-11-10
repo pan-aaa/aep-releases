@@ -1,0 +1,80 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil.smali
+SHA256 c061fe54b4f35528914511d8f194cf39711f6e374b9173cbdebff4f3685e5865
+LINES 7676-7752
+.method public requestRefresh()V
+    .locals 3
+
+    const-string v0, "DockCardCarInfoUtil"
+
+    const-string v1, "requestRefresh()---------begin"
+
+    .line 120
+    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 121
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTirePresWarn()V
+
+    .line 122
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTireLowBattery()V
+
+    .line 123
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTirePressure()V
+
+    .line 124
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTireTempWarn()V
+
+    .line 125
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTireQuickLeak()V
+
+    .line 126
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTireSensorFailure()V
+
+    .line 127
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchTireTemp()V
+
+    .line 128
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchLearnSts()V
+
+    .line 129
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchDoorStatus()V
+
+    .line 130
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchSeatStatus()V
+
+    .line 131
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchFrontCover()V
+
+    .line 132
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchBackCover()V
+
+    .line 133
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->fetchGearStatus()V
+
+    .line 134
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "requestRefresh()---------finish---------"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object v2, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->initLogBuilder:Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/log/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 136
+    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;->checkCarInfo()V
+
+    return-void
+.end method

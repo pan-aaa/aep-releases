@@ -1,0 +1,35 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController.smali
+SHA256 3a76dc2f7b884e81f9885b99f35d33090a24c3e3d12777cd873bd47fc1ea4d54
+LINES 24-55
+.method private constructor <init>()V
+    .locals 1
+
+    .line 29
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 30
+    invoke-static {}, Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;->getInstance()Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;->setConnect(Lcom/hozonauto/commonbase/carservice/connect/CarServiceConnection;)V
+
+    .line 31
+    new-instance v0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;
+
+    invoke-direct {v0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;-><init>()V
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;->dockCardCarInfoUtil:Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoUtil;
+
+    .line 32
+    new-instance v0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LeftCardCarInfoListener;
+
+    invoke-direct {v0, p0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LeftCardCarInfoListener;-><init>(Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;)V
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;->dockCardCarInfoListener:Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController$LeftCardCarInfoListener;
+
+    .line 33
+    invoke-virtual {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/fault/DockCardCarInfoController;->addListener(Lcom/hozonauto/libs/carmanager/CarServiceListener;)V
+
+    return-void
+.end method

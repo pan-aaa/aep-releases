@@ -1,0 +1,23 @@
+SOURCE inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali
+SHA256 da924ee94f44001f5c0e855d37939ba37067fa1b6fbee23b9d989dbd7f325830
+LINES 220-239
+.method public onSrCardSwitch(Z)V
+    .locals 1
+    # turn_diag_begin
+    const/16 v0, 0x12
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
+    # turn_diag_end
+
+    .line 915
+    new-instance v0, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8;
+
+    invoke-direct {v0, p0, p1}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8;-><init>(Lcom/hozonauto/multiwindow/MainActivity$10;Z)V
+
+    invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
+    # turn_diag_begin
+    const/16 v0, 0x13
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
+    # turn_diag_end
+
+    return-void
+.end method
