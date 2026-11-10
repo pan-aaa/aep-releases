@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V217本地发行已接收）
 
+- V218验证专用冻结的完整只读前检已真实退出0（session41822/chunkd89d7a）。主线提交`ed113f6`正式派发原唯一builder同成品续验；builder已于22:48:47实际启动session23923，仍用原buildId/四产物，仅`build_release.py --verify-existing-audit`，尚待新audit/最终entry成功终态，不重build或重签。SR观察r2按独审SR-OBS-001仅返修consumer/schema/generator，宿主及Java不动。车1get-state找不到设备，尝试connect报10060超时（命令进程虽0但连接失败），本次未补取安装身份/日志或写设备；证据工程`patches/post-v218-release-reception-20261110/CAR1-CONNECTION-UNAVAILABLE.json`。
+
 - V218验证器r2独审已正式接收：主线实际验封退出0（d1caa0），三轴0项，70独审载荷/14634投影输入/81证据。两脚本精确应用并核实际库存仅两项变化，提交`48f6cd3`；Git暂存换行转换曾被原字节检查拒绝，按精确两路径`-text`与renormalize恢复到已审摘要，未改候选或应用。验证专用新冻结`d0f3d19`，SHA`0e447f595fa4a112f18778c88685fa8ef214d17431c5977b0dadb62d2242b2ed`，inputset`69eaa971…`；完整只读validate正在运行，未启动续验。SR新观察候选独审有SR-OBS-001/P2：EP32页返回a24日志被自己的导出器拒收，已退回新r2目录修订，生产未合入。原厂对照/进程重建方案仅静态文件，尚未执行，SR恢复仍未证。
 
 - **V218唯一完整构建已完成，但原最终验包失败，暂不可交付。** build `multiwindow-05.33.33-20261110-204843727`，build0/final1、冻结前后0。主线实际核验失败封存退出0：25260不可变文件/1179874236字节/14634当前输入一致，失败证据提交`aaeb76c`，接收见工程`patches/post-v218-release-reception-20261110/FAILED-RELEASE-RECEPTION.json`。原失败audit全树与四成品保持。独立调查在175类1579方法内仅发现三处`const/4`十进制/十六进制写法差异；两验证脚本r2候选待最终封存和独审，尚未应用或续验，不重做完整构建。SR诊断另线继续补远父链与显式请求关联，SR空白尚未修复。
