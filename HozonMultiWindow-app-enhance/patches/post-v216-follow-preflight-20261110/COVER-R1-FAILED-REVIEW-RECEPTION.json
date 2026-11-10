@@ -1,0 +1,18 @@
+{
+  "status": "passed-integrity-reception-of-failed-review",
+  "command": "patches/oem-cover-ordering-independent-review-20261110-r1/verify_review_seal.py",
+  "exitCode": 0,
+  "payloadFiles": 924,
+  "reviewStatus": "failed",
+  "standardsFindings": 0,
+  "specFindings": 1,
+  "finding": "SPEC-001 / P2",
+  "reason": "Same-track duplicate metadata can cancel the only pending newSong=true notification.",
+  "reviewSealSha256": "45b266c539f6b7ae4ad157bea72bdb532966cdcf59eb3f5ce42e2e2df30853b7",
+  "receiptSha256": "86fd03fa900166f32f5169241833ab7faa7376a5b61cf72f3832bbd0c2ef0c19",
+  "completionSha256": "53bf054611421aa1a698a80e83d0944bd026655504b47ff4639b2ea849246734",
+  "candidateApproved": false,
+  "newRevisionAssigned": true,
+  "productionModified": false,
+  "includedInV216": false
+}
