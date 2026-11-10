@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-10，V217本地发行已接收）
 
+- SR位置观察r1正式独审已failed（规范0/规格1 P2/工具0），主线实际`finish_review.py audit --sources`退出0，550审查文件/25来源，完整性通过不等于候选接受。`SRPOS-SPEC-001`：未读取的页码/状态以-1冒充有效数值；真实page/override的合法-1不得全局归空。已拒绝并入，作者独占新r2返修，旧失败保持。正式接收见工程`patches/post-v217-release-reception-20261110/SR-OBSERVER-R1-INDEPENDENT-REJECTION.json`。SR恢复仍未证明，V217成品不受影响。现有另一分析线仅在明确校验异常降级标签下核真实OEM回调，不放宽严格reader或发行门禁。
+
 - **V217 已完成完整出包并由主线接收。** 唯一完整构建、最终签名 APK 核验、AEP 独立结构检查及冻结前后检查均退出0；主线实际独立验封退出0，28157文件/1193160765字节，seal `83a8674ab1aeae63aef7ad1de0e5397682749ae7bf6f1723c048109ad925db93`，4成品摘要一致。buildId `multiwindow-05.33.33-20261110-170916058`，APK `0a3ee23328cb69f65fd0c3fb18f7f12bc759c2d58374333200f8c98c6313b7f2`，AEP `aeeea55a4031ca4cab0278ede33f9a6ce647f8f7bbca1641114cc82ee90a4261`。已包含音源跟随、封面顺序、暂停保词r3和SR生命周期诊断；**未包含SR恢复及后续位置观察候选，未装车/发布**。接收见工程 `patches/post-v217-release-reception-20261110/FINAL-RELEASE-RECEPTION.json`，易读交付见 `docs/media-v217-package.md`。以下“尚在验包/待冻结”均为阶段历史。
 
 - 后续唯一分工：SR位置观察候选固定seal `34161ba0…` 正在独审；原作者续查真实OEM位置回调内层的来源/数据流，不猜写坐标或强刷。B日志工具r1独审规格P2失败已保留，r2固定seal `78865269…` 主线实际核42载荷/279655字节退出0、已交原builder独审；工具不关闭04。QQ guard r2固定V215独审三轴0项，主线实际核1189载荷退出0，但没有当前V217接合证据、真实Owner及source5授权合同，不并本包或称严格供词完成。接收见工程 `patches/post-v217-release-reception-20261110/PENDING-REVIEWS-RECEPTION.json`；A离线导航CLI已接收，08/09仍open。

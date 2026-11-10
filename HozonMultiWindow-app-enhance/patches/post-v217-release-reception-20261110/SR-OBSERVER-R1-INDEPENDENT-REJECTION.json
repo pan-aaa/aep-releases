@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-10",
+  "candidate": "patches/sr-position-observer-candidate-20261110",
+  "candidateSealSha256": "34161ba0a45cb61d910d9f30739fdfd2257531bf6f20d4443d9b634ada47c922",
+  "review": "patches/sr-position-observer-independent-review-20261110/REVIEW.json",
+  "reviewSha256": "e30b385514fb68a4ba936e760b7fa18fe199971209fe750b123d1929acb88ae5",
+  "reviewSealSha256": "25a0cabfa489d5968bcd2012e946ed82aa1f2b7f2e458fab77f73f983009548e",
+  "findingsSha256": "f9d349bc749ec47769b69099efbd7eda8572fc856f055a813d782f3c2cb9f1b0",
+  "rootActualVerification": {
+    "command": ["E:/WorkBuddy/resources/vendor/python/python.exe", "-X", "utf8", "-B", "E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-position-observer-independent-review-20261110/finish_review.py", "audit", "--sources"],
+    "toolChunk": "c6827b",
+    "exitCode": 0,
+    "payloadFiles": 550,
+    "payloadBytes": 7051174,
+    "explicitSources": 25,
+    "integrity": "passed",
+    "reviewStatus": "failed"
+  },
+  "standardsFindings": 0,
+  "specFindings": 1,
+  "toolsFindings": 0,
+  "blockingFinding": {
+    "id": "SRPOS-SPEC-001",
+    "priority": "P2",
+    "cause": "Unread page/state operands use -1 and overwrite missing-initialized scalar slots; exporter only maps Long.MIN_VALUE to null.",
+    "requiredCorrection": "Preserve actual signed page/override values including -1. Encode unread operands as missing; absent Scroller finished must remain unavailable. Keep schema and exporter consistent."
+  },
+  "disposition": "rejected for production integration; author assigned separate r2 directory",
+  "revisionDirectory": "patches/sr-position-observer-candidate-20261110-r2",
+  "originalCandidateAndFailurePreserved": true,
+  "originalV217ReleaseUnaffected": true,
+  "realPositiveSamples": 0,
+  "runtimeVerified": false,
+  "srRecoveryProven": false,
+  "remainingObserverLimits": ["offset events", "holder events", "RenderThread events and final transactions", "complete ancestor transforms", "RenderNode animationMatrix", "Surface and native generation", "actual pixels"],
+  "productionChanged": false,
+  "deviceOperationsPerformed": false
+}
