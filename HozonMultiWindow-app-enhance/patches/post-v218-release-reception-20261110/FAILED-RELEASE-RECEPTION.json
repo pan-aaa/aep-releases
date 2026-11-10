@@ -1,0 +1,42 @@
+{
+  "status": "accepted-evidence-of-failed-release",
+  "revision": "V2.0.18",
+  "buildId": "multiwindow-05.33.33-20261110-204843727",
+  "releaseAccepted": false,
+  "manifestSha256": "7698ab1ab9b10203065256dbc05be00218480b842142cf83aa0683acbd0a8cdb",
+  "receiptSha256": "1e766dc7d071defa356783788bb6459da3d35ea70c761829e12db24fe118ba7a",
+  "receipt": "patches/v218-sr-position-diagnostics-release-20261110/FAILED-RELEASE-RECEIPT.json",
+  "rootVerification": {
+    "command": "E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B patches/v218-sr-position-diagnostics-release-20261110/verify_failed_receipt.py --verify --expected-sha256 7698ab1ab9b10203065256dbc05be00218480b842142cf83aa0683acbd0a8cdb --sources",
+    "workingDirectory": "E:/muwindown/HozonMultiWindow-app-enhance",
+    "session": 44762,
+    "completionChunk": "8dfd2c",
+    "completedAtUtc": "2026-11-10T13:27:41.206523+00:00",
+    "exitCode": 0,
+    "immutableFiles": 25260,
+    "immutableBytes": 1179874236,
+    "currentSourcesChecked": true,
+    "inputCount": 14634
+  },
+  "originalAudit": ".work/release-20261110T204757016",
+  "originalAuditTree": {
+    "sha256": "a287a12d751d62580451b19c026b6689e487208e06dfb92e3cada8448bd5c903",
+    "files": 22505
+  },
+  "exitCodes": {
+    "fullBuild": 0,
+    "originalFinalVerification": 1,
+    "independentAepStructure": 0,
+    "freezeBefore": 0,
+    "freezeAfter": 0
+  },
+  "fullBuildInvocations": 1,
+  "originalFailurePreserved": true,
+  "verifierRepairReviewPending": true,
+  "sameArtifactReverificationAuthorized": false,
+  "srRepairIncluded": false,
+  "runtimeVerified": false,
+  "deviceDeployed": false,
+  "remotelyPublished": false,
+  "overallRoadmapComplete": false
+}

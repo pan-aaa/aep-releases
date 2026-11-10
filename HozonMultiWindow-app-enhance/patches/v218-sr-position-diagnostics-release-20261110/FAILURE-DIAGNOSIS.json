@@ -1,0 +1,269 @@
+{
+  "status": "diagnosed-final-gate-failure-not-release-accepted",
+  "checkedAtUtc": "2026-11-10T13:11:04.134213+00:00",
+  "buildId": "multiwindow-05.33.33-20261110-204843727",
+  "failingVerifier": "scripts/verify_release.py",
+  "failingVerifierSha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+  "line": 104,
+  "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+  "signature": "sPositionRequest()V",
+  "sourcePath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+  "sourceSha256": "2d0f710ac3b86ab914dbce6c98c946230a63ade8c12e4cceb14aea89bda723ed",
+  "actualReadbackPath": ".work/release-20261110T204757016/final-extracted/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+  "actualReadbackSha256": "467440b6b2688793c851e0182400f1fae57259af9b587e6c93ca0a0c31696f4f",
+  "sourceImmediate": "1",
+  "finalImmediate": "0x1",
+  "literalValuesEqual": true,
+  "originalNormalizerReproducesFailure": true,
+  "singleExactLiteralSpellingDifference": true,
+  "pinnedNormalizerDoesNotNormalizeInstructionIntegerRadix": true,
+  "interpretation": "原固定规范化函数保留指令立即数进制字面写法；此失败方法除了1/0x1表示差异外，原规范化结果完全相同。原最终门禁仍失败，未修改/重跑，不能据此宣告整个包通过。",
+  "selectedHostMethods": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "onDetachedFromWindow()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "8d1543a24ece7b8844ad2b9b0284882f1441a4f26044cb4cb7ce84d06f903d77",
+      "finalNormalizedSha256": "8d1543a24ece7b8844ad2b9b0284882f1441a4f26044cb4cb7ce84d06f903d77"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "onLayout(ZIIII)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "0e8203f93510765f99c4452db095bfd68a3a55e2295b31cdbd4bde6f01705332",
+      "finalNormalizedSha256": "0e8203f93510765f99c4452db095bfd68a3a55e2295b31cdbd4bde6f01705332"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "setOverridePage(IZ)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "1d3d82df7a8cd6b849ff31c4248161e98b305ae4800002d42f30b3d6642c2748",
+      "finalNormalizedSha256": "1d3d82df7a8cd6b849ff31c4248161e98b305ae4800002d42f30b3d6642c2748"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPosition(I)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "b235b872069f85bad7b2ba99ae8861f6e0a3f6d3583dfb9819ec6e3da2a22e07",
+      "finalNormalizedSha256": "b235b872069f85bad7b2ba99ae8861f6e0a3f6d3583dfb9819ec6e3da2a22e07"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPositionRequest()V",
+      "originalGateEqual": false,
+      "exactDecimalConst4V0OnlyEquivalent": true,
+      "sourceNormalizedSha256": "531fa7fe4eeccf80308d27969c8f597a3131bec7f21b58ec7a224043621b26ac",
+      "finalNormalizedSha256": "d27be47b97086cf5d0634a98b43df3f39546006489ec792112869ce5e6f9c005"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPositionLayout()V",
+      "originalGateEqual": false,
+      "exactDecimalConst4V0OnlyEquivalent": true,
+      "sourceNormalizedSha256": "f053db4fe3748cc698f0c1782b62211f2d9a7c5e95515fd9e3b5c9f5ac729d1d",
+      "finalNormalizedSha256": "c0fee03f3fb4fefebef8a8430c6f231c14a544c45c7566b3065e102074446dff"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "signature": "sPositionDetach()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "22dd08903fe4ad1e07a01c07adf2a56de840efd5068eec384f7615ffa18f55ab",
+      "finalNormalizedSha256": "22dd08903fe4ad1e07a01c07adf2a56de840efd5068eec384f7615ffa18f55ab"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "signature": "run()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "b875163b5add3a162d43f3f288a4d9aed1329bb5e427708a16d3d468bee56b4a",
+      "finalNormalizedSha256": "b875163b5add3a162d43f3f288a4d9aed1329bb5e427708a16d3d468bee56b4a"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "signature": "sPositionTerminal()V",
+      "originalGateEqual": false,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "93821ac3d49c26d3e8ea6cf96e5ff8b2d2d0dec4cfdca252d90736d599ce706a",
+      "finalNormalizedSha256": "11c0839054500e9dc7d8de6b4d82645e66926db106a0916105ff790432f737b4"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "signature": "onAnimationEnd(Landroid/animation/Animator;)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "4582b4c84080161d0b1407d19d9fe1ad4c01c4428fd60e02908ad42eaefe6eba",
+      "finalNormalizedSha256": "4582b4c84080161d0b1407d19d9fe1ad4c01c4428fd60e02908ad42eaefe6eba"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "signature": "sPositionEnd()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "6456b056308cad1ebfc927fc4692f270b36790d688eab15eecbe4f90dc59ad06",
+      "finalNormalizedSha256": "6456b056308cad1ebfc927fc4692f270b36790d688eab15eecbe4f90dc59ad06"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "signature": "onAnimationEnd(Landroid/animation/Animator;)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "7a3538fd1df220f0843cb36dcfae7093e585c68d00eeac483d25e8c60d4d8226",
+      "finalNormalizedSha256": "7a3538fd1df220f0843cb36dcfae7093e585c68d00eeac483d25e8c60d4d8226"
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "signature": "sPositionEnd()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "77ea2e815eb7062e13345853380e4a30556e42f2162702d8daf2645f86d3572b",
+      "finalNormalizedSha256": "77ea2e815eb7062e13345853380e4a30556e42f2162702d8daf2645f86d3572b"
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "signature": "showSurfaceView()V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "a8fa74a98225478b8cdbe9a8a1d5017dc6acf75667e2ac94e6a9902463e58076",
+      "finalNormalizedSha256": "a8fa74a98225478b8cdbe9a8a1d5017dc6acf75667e2ac94e6a9902463e58076"
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "signature": "sPositionShow(Landroid/view/SurfaceView;)V",
+      "originalGateEqual": true,
+      "exactDecimalConst4V0OnlyEquivalent": false,
+      "sourceNormalizedSha256": "811ddbd92b180ac3e5d433096aa54bab8b0a302105a9af78c5a0c0bc9a341e07",
+      "finalNormalizedSha256": "811ddbd92b180ac3e5d433096aa54bab8b0a302105a9af78c5a0c0bc9a341e07"
+    }
+  ],
+  "selectedHostMethodCount": 15,
+  "completeExistingDexOwnerReadbacks": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503,
+      "completeExistingReadbackOwnerSet": true,
+      "v217ByteEqual": true
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "23ee85f62875d8920b593588b8dabe7935bf600c8e38ac32f0ff12d52f73bc02",
+      "classes": 772,
+      "completeExistingReadbackOwnerSet": true,
+      "v217ByteEqual": false
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "7ff0ad4bf72851a2ae74562a57326dc6b64eb12d1ac3834870c31dd7dc3de5dd",
+      "classes": 4967,
+      "completeExistingReadbackOwnerSet": true,
+      "v217ByteEqual": false
+    }
+  ],
+  "nativeLibraries": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libaep.so",
+      "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+      "v217Equal": true,
+      "stockPresent": false,
+      "stockEqual": false
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "v217Equal": true,
+      "stockPresent": true,
+      "stockEqual": true
+    }
+  ],
+  "signedV217ArchiveChangedEntries": [
+    "META-INF/APP-ENHA.RSA",
+    "META-INF/APP-ENHA.SF",
+    "META-INF/MANIFEST.MF",
+    "classes2.dex",
+    "classes3.dex"
+  ],
+  "signedV217ArchivePreservedEntries": 3106,
+  "resourcesManifestAndNativeBytePreserved": true,
+  "stableIdentity": {
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "authorProfileSha256": "2cba9f5fb32ab6a9e59af805ff99bcff74472033f5dc507ed67af6cc9974383b",
+    "platformPublicKeySha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+    "platformConfigSha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41"
+  },
+  "buildExitCode": 0,
+  "finalVerificationExitCode": 1,
+  "fullBuildInvocations": 1,
+  "originalFinalGatePassed": false,
+  "furtherFinalVerificationStagesNotReached": true,
+  "supplementalSignedV217SemanticComparisonNotPerformed": true,
+  "compilerInvocations": 0,
+  "targetCodeExecuted": false,
+  "sourceChanged": false,
+  "unitTestsRun": false,
+  "deviceRun": false,
+  "runtimeVerified": false,
+  "srRepairIncluded": false
+}

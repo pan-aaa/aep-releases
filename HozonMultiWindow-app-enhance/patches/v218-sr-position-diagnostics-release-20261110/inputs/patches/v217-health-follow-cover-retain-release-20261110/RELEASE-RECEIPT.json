@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T17:35:26.960+08:00",
+  "revision": "V2.0.17",
+  "originalVersion": "V1.3.1",
+  "buildId": "multiwindow-05.33.33-20261110-170916058",
+  "project": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "target": "ep32-2.0.0",
+  "approvedSourceCommit": "43aca25f330565c778337c8652459f40c6a6c0eb",
+  "freezeCommit": "94f8943",
+  "gitOperationsPerformed": false,
+  "fullBuildInvocations": 1,
+  "buildAudit": ".work/release-20261110T170833840",
+  "exclusiveBuilderEvidence": "patches/v217-health-follow-cover-retain-release-20261110",
+  "freeze": {
+    "path": "patches/v217-mainline-integration-20261110/FREEZE.json",
+    "sha256": "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0",
+    "inputCount": 14626,
+    "inputSetSha256": "61e76d971ab7432ad038f58d26d8811677519f13d4421d1b02259e4201eb99e0",
+    "boundEvidenceCount": 148,
+    "precheckExitCode": 0,
+    "postcheckExitCode": 0,
+    "unchanged": true
+  },
+  "exitCodes": {
+    "uniqueEntry": 0,
+    "fullBuild": 0,
+    "finalVerification": 0,
+    "independentAepStructure": 0
+  },
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261110-170916058.apk",
+      "size": 207267846,
+      "sha256": "0a3ee23328cb69f65fd0c3fb18f7f12bc759c2d58374333200f8c98c6313b7f2"
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1709.aep",
+      "size": 207281095,
+      "sha256": "aeeea55a4031ca4cab0278ede33f9a6ce647f8f7bbca1641114cc82ee90a4261"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261110-170916058.json",
+      "size": 2163471,
+      "sha256": "dfa7d9e699d6d0aa64fea7b159f384f8af69507461ac5270232762dfc97c3bf3"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261110-170916058.aep.json",
+      "size": 1228,
+      "sha256": "b9debfe79e28ed078e840934d357d6d185b0db7665f5dcedad6d00f643ed969a"
+    }
+  ],
+  "finalDex": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "657531ceae00fa843de69894ef19504ede393cd94acce48f5910926338de0a1d",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "d7c4c40db361148237149261b313b28ca085b005166ef150d39a3ffe08b2ca78",
+      "classes": 4962
+    }
+  ],
+  "verifiedSourceClassCount": 167,
+  "featureClassCount": 131,
+  "finalFeatureStaticErrors": 0,
+  "oemNativeLibraryCount": 9,
+  "identityAndCompatibilityUnchanged": true,
+  "authorCredentialsRegenerated": false,
+  "activationCodeRegenerated": false,
+  "enhancementId": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "v216Comparison": {
+    "path": "patches/v217-health-follow-cover-retain-release-20261110/V216-DELTA.json",
+    "sha256": "8f55414415fbd1ed2074932c39850d3abbb68475533e620ba71e167e01e3f4f1",
+    "sourceInputChanges": 75,
+    "changedExistingClasses": 21,
+    "addedClasses": 30,
+    "semanticUnchangedExistingClasses": 11186,
+    "archiveChangedEntries": [
+      "META-INF/APP-ENHA.RSA",
+      "META-INF/APP-ENHA.SF",
+      "META-INF/MANIFEST.MF",
+      "classes2.dex",
+      "classes3.dex"
+    ],
+    "resourcesManifestAndNativePreserved": true
+  },
+  "sourceBarLayoutRepairIncluded": true,
+  "searchDiagnosticsIncluded": true,
+  "healthDiagnosticsIncluded": true,
+  "healthExporterR7Included": true,
+  "sourceFollowIncluded": true,
+  "coverRaceRepairIncluded": true,
+  "pauseRetentionIncluded": true,
+  "srDiagnosticsIncluded": true,
+  "strictNativeComplete": false,
+  "srRepairIncluded": false,
+  "historicalOutUnchanged": true,
+  "frozenInputsUnchanged": true,
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "deviceDeployed": false,
+  "remotelyPublished": false,
+  "validation": "patches/v217-health-follow-cover-retain-release-20261110/VALIDATION.md",
+  "limitations": [
+    "No vehicle/ART/pixel/long-term performance or lifecycle verification.",
+    "Health rows are callback opportunities, not a persistent heartbeat.",
+    "No positive vehicle health samples or storage permission/retention verification.",
+    "Source following, pause retention, and cover order still require parked vehicle validation; intermittent blank lyrics, strict native supply and SR recovery are not proven fixed."
+  ]
+}

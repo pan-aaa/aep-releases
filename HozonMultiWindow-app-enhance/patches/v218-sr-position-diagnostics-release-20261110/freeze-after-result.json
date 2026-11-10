@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v218-mainline-integration-20261110\\freeze_inputs.py",
+    "--check"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAtUtc": "2026-11-10T13:06:30.833407+00:00",
+  "endedAtUtc": "2026-11-10T13:06:46.422165+00:00",
+  "exitCode": 0,
+  "stdoutSha256": "afbfc87db1ee78e235fe65c6db082cb2749bd23b047b278a88f2555a09729260",
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 328,
+  "stderrBytes": 0,
+  "mergedStderr": false
+}

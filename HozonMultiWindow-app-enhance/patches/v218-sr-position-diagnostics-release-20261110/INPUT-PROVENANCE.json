@@ -1,0 +1,61 @@
+{
+  "sources": {
+    "patches/v218-mainline-integration-20261110/FREEZE.json": {
+      "sha256": "d0b9a58e811bdd91a19fd81311bf9d1b54ed267bf1d992f88f528a11e28a0018",
+      "sizeBytes": 2981740,
+      "snapshot": "inputs/patches/v218-mainline-integration-20261110/FREEZE.json"
+    },
+    "patches/v218-mainline-integration-20261110/REVIEW-RECEIPT.json": {
+      "sha256": "a2b3ff47c31ff59b5d5b4a0bde4b802b9f172faed9102960b787b002925173a3",
+      "sizeBytes": 5333719,
+      "snapshot": "inputs/patches/v218-mainline-integration-20261110/REVIEW-RECEIPT.json"
+    },
+    "patches/v217-mainline-integration-20261110/FREEZE.json": {
+      "sha256": "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0",
+      "sizeBytes": 2346147,
+      "snapshot": "inputs/patches/v217-mainline-integration-20261110/FREEZE.json"
+    },
+    "patches/v217-health-follow-cover-retain-release-20261110/RELEASE-RECEIPT.json": {
+      "sha256": "166a0bd0e99a00d876f87e04e9d6e5502eee6915c135a406a88fc821bb78d02d",
+      "sizeBytes": 4388,
+      "snapshot": "inputs/patches/v217-health-follow-cover-retain-release-20261110/RELEASE-RECEIPT.json"
+    },
+    "scripts/build_release.py": {
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6",
+      "sizeBytes": 12144,
+      "snapshot": "inputs/scripts/build_release.py"
+    },
+    "scripts/verify_release.py": {
+      "sha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+      "sizeBytes": 18231,
+      "snapshot": "inputs/scripts/verify_release.py"
+    },
+    "scripts/release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "sizeBytes": 17003,
+      "snapshot": "inputs/scripts/release_contract.py"
+    },
+    "metadata/aep.json": {
+      "sha256": "fc7f86562d5a3953c1132d2fb0dc88f412bd9705abceb4ab951bceeaa85912cc",
+      "sizeBytes": 9710,
+      "snapshot": "inputs/metadata/aep.json"
+    },
+    "metadata/release-plan.json": {
+      "sha256": "b81b4be38285ceec9db15b0f05ad9f1e356d40eba3f447e6f937ae0d71bd201b",
+      "sizeBytes": 96724,
+      "snapshot": "inputs/metadata/release-plan.json"
+    },
+    "metadata/local-tools.json": {
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e",
+      "sizeBytes": 516,
+      "snapshot": "inputs/metadata/local-tools.json"
+    }
+  },
+  "freezeSha256": "d0b9a58e811bdd91a19fd81311bf9d1b54ed267bf1d992f88f528a11e28a0018",
+  "approvalSha256": "a2b3ff47c31ff59b5d5b4a0bde4b802b9f172faed9102960b787b002925173a3",
+  "inputSetSha256": "77cc03bcd0de4270345bb68f90d01f8913fbfd45054c3990c94cf71e9cc8dd8a",
+  "sourceCommit": "68b96de0de35c436cbd087e021c4f9e18a27b8f8",
+  "freezeCommitAsDispatched": "4c19b56",
+  "gitOperationsPerformed": false,
+  "exclusiveBuilderThread": "01a1b52c-b023-7ea1-a393-445e36c96569"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "sealed-failed-release",
+  "sealedAtUtc": "2026-11-10T13:21:02.051878+00:00",
+  "releaseStatus": "failed",
+  "releaseAccepted": false,
+  "revision": "V2.0.18",
+  "buildId": "multiwindow-05.33.33-20261110-204843727",
+  "manifestSha256": "7698ab1ab9b10203065256dbc05be00218480b842142cf83aa0683acbd0a8cdb",
+  "receiptSha256": "1e766dc7d071defa356783788bb6459da3d35ea70c761829e12db24fe118ba7a",
+  "immutableFiles": 25260,
+  "immutableBytes": 1179874236,
+  "fullBuildInvocations": 1,
+  "finalVerificationExitCode": 1,
+  "runtimeVerified": false,
+  "integrityOnlyNotSignatureAuthentication": true
+}
