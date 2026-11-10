@@ -1,0 +1,611 @@
+Compiled from "ComponentCallbacks.java"
+public interface android.content.ComponentCallbacks {
+  public abstract void onConfigurationChanged(android.content.res.Configuration);
+    descriptor: (Landroid/content/res/Configuration;)V
+
+  public abstract void onLowMemory();
+    descriptor: ()V
+}
+Compiled from "ContextWrapper.java"
+public class android.content.ContextWrapper extends android.content.Context {
+  public android.content.ContextWrapper(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  protected void attachBaseContext(android.content.Context);
+    descriptor: (Landroid/content/Context;)V
+
+  public boolean bindIsolatedService(android.content.Intent, int, java.lang.String, java.util.concurrent.Executor, android.content.ServiceConnection);
+    descriptor: (Landroid/content/Intent;ILjava/lang/String;Ljava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
+
+  public boolean bindService(android.content.Intent, android.content.Context$BindServiceFlags, java.util.concurrent.Executor, android.content.ServiceConnection);
+    descriptor: (Landroid/content/Intent;Landroid/content/Context$BindServiceFlags;Ljava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
+
+  public boolean bindService(android.content.Intent, android.content.ServiceConnection, android.content.Context$BindServiceFlags);
+    descriptor: (Landroid/content/Intent;Landroid/content/ServiceConnection;Landroid/content/Context$BindServiceFlags;)Z
+
+  public boolean bindService(android.content.Intent, android.content.ServiceConnection, int);
+    descriptor: (Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z
+
+  public boolean bindService(android.content.Intent, int, java.util.concurrent.Executor, android.content.ServiceConnection);
+    descriptor: (Landroid/content/Intent;ILjava/util/concurrent/Executor;Landroid/content/ServiceConnection;)Z
+
+  public boolean bindServiceAsUser(android.content.Intent, android.content.ServiceConnection, android.content.Context$BindServiceFlags, android.os.UserHandle);
+    descriptor: (Landroid/content/Intent;Landroid/content/ServiceConnection;Landroid/content/Context$BindServiceFlags;Landroid/os/UserHandle;)Z
+
+  public boolean bindServiceAsUser(android.content.Intent, android.content.ServiceConnection, int, android.os.UserHandle);
+    descriptor: (Landroid/content/Intent;Landroid/content/ServiceConnection;ILandroid/os/UserHandle;)Z
+
+  public int checkCallingOrSelfPermission(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+
+  public int checkCallingOrSelfUriPermission(android.net.Uri, int);
+    descriptor: (Landroid/net/Uri;I)I
+
+  public int[] checkCallingOrSelfUriPermissions(java.util.List<android.net.Uri>, int);
+    descriptor: (Ljava/util/List;I)[I
+
+  public int checkCallingPermission(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+
+  public int checkCallingUriPermission(android.net.Uri, int);
+    descriptor: (Landroid/net/Uri;I)I
+
+  public int[] checkCallingUriPermissions(java.util.List<android.net.Uri>, int);
+    descriptor: (Ljava/util/List;I)[I
+
+  public int checkContentUriPermissionFull(android.net.Uri, int, int, int);
+    descriptor: (Landroid/net/Uri;III)I
+
+  public int checkPermission(java.lang.String, int, int);
+    descriptor: (Ljava/lang/String;II)I
+
+  public int checkSelfPermission(java.lang.String);
+    descriptor: (Ljava/lang/String;)I
+
+  public int checkUriPermission(android.net.Uri, int, int, int);
+    descriptor: (Landroid/net/Uri;III)I
+
+  public int checkUriPermission(android.net.Uri, java.lang.String, java.lang.String, int, int, int);
+    descriptor: (Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;III)I
+
+  public int[] checkUriPermissions(java.util.List<android.net.Uri>, int, int, int);
+    descriptor: (Ljava/util/List;III)[I
+
+  public void clearWallpaper() throws java.io.IOException;
+    descriptor: ()V
+
+  public android.content.Context createAttributionContext(java.lang.String);
+    descriptor: (Ljava/lang/String;)Landroid/content/Context;
+
+  public android.content.Context createConfigurationContext(android.content.res.Configuration);
+    descriptor: (Landroid/content/res/Configuration;)Landroid/content/Context;
+
+  public android.content.Context createContext(android.content.ContextParams);
+    descriptor: (Landroid/content/ContextParams;)Landroid/content/Context;
+
+  public android.content.Context createContextForSplit(java.lang.String) throws android.content.pm.PackageManager$NameNotFoundException;
+    descriptor: (Ljava/lang/String;)Landroid/content/Context;
+
+  public android.content.Context createDeviceContext(int);
+    descriptor: (I)Landroid/content/Context;
+
+  public android.content.Context createDeviceProtectedStorageContext();
+    descriptor: ()Landroid/content/Context;
+
+  public android.content.Context createDisplayContext(android.view.Display);
+    descriptor: (Landroid/view/Display;)Landroid/content/Context;
+
+  public android.content.Context createPackageContext(java.lang.String, int) throws android.content.pm.PackageManager$NameNotFoundException;
+    descriptor: (Ljava/lang/String;I)Landroid/content/Context;
+
+  public android.content.Context createWindowContext(android.view.Display, int, android.os.Bundle);
+    descriptor: (Landroid/view/Display;ILandroid/os/Bundle;)Landroid/content/Context;
+
+  public android.content.Context createWindowContext(int, android.os.Bundle);
+    descriptor: (ILandroid/os/Bundle;)Landroid/content/Context;
+
+  public java.lang.String[] databaseList();
+    descriptor: ()[Ljava/lang/String;
+
+  public boolean deleteDatabase(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public boolean deleteFile(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public boolean deleteSharedPreferences(java.lang.String);
+    descriptor: (Ljava/lang/String;)Z
+
+  public void enforceCallingOrSelfPermission(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public void enforceCallingOrSelfUriPermission(android.net.Uri, int, java.lang.String);
+    descriptor: (Landroid/net/Uri;ILjava/lang/String;)V
+
+  public void enforceCallingPermission(java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;)V
+
+  public void enforceCallingUriPermission(android.net.Uri, int, java.lang.String);
+    descriptor: (Landroid/net/Uri;ILjava/lang/String;)V
+
+  public void enforcePermission(java.lang.String, int, int, java.lang.String);
+    descriptor: (Ljava/lang/String;IILjava/lang/String;)V
+
+  public void enforceUriPermission(android.net.Uri, int, int, int, java.lang.String);
+    descriptor: (Landroid/net/Uri;IIILjava/lang/String;)V
+
+  public void enforceUriPermission(android.net.Uri, java.lang.String, java.lang.String, int, int, int, java.lang.String);
+    descriptor: (Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;IIILjava/lang/String;)V
+
+  public java.lang.String[] fileList();
+    descriptor: ()[Ljava/lang/String;
+
+  public android.content.Context getApplicationContext();
+    descriptor: ()Landroid/content/Context;
+
+  public android.content.pm.ApplicationInfo getApplicationInfo();
+    descriptor: ()Landroid/content/pm/ApplicationInfo;
+
+  public android.content.res.AssetManager getAssets();
+    descriptor: ()Landroid/content/res/AssetManager;
+
+  public android.content.AttributionSource getAttributionSource();
+    descriptor: ()Landroid/content/AttributionSource;
+
+  public java.lang.String getAttributionTag();
+    descriptor: ()Ljava/lang/String;
+
+  public android.content.Context getBaseContext();
+    descriptor: ()Landroid/content/Context;
+
+  public java.io.File getCacheDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.lang.ClassLoader getClassLoader();
+    descriptor: ()Ljava/lang/ClassLoader;
+
+  public java.io.File getCodeCacheDir();
+    descriptor: ()Ljava/io/File;
+
+  public android.content.ContentResolver getContentResolver();
+    descriptor: ()Landroid/content/ContentResolver;
+
+  public java.io.File getDataDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.io.File getDatabasePath(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/io/File;
+
+  public int getDeviceId();
+    descriptor: ()I
+
+  public java.io.File getDir(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Ljava/io/File;
+
+  public android.view.Display getDisplay();
+    descriptor: ()Landroid/view/Display;
+
+  public java.io.File getExternalCacheDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.io.File[] getExternalCacheDirs();
+    descriptor: ()[Ljava/io/File;
+
+  public java.io.File getExternalFilesDir(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/io/File;
+
+  public java.io.File[] getExternalFilesDirs(java.lang.String);
+    descriptor: (Ljava/lang/String;)[Ljava/io/File;
+
+  public java.io.File[] getExternalMediaDirs();
+    descriptor: ()[Ljava/io/File;
+
+  public java.io.File getFileStreamPath(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/io/File;
+
+  public java.io.File getFilesDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.util.concurrent.Executor getMainExecutor();
+    descriptor: ()Ljava/util/concurrent/Executor;
+
+  public android.os.Looper getMainLooper();
+    descriptor: ()Landroid/os/Looper;
+
+  public java.io.File getNoBackupFilesDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.io.File getObbDir();
+    descriptor: ()Ljava/io/File;
+
+  public java.io.File[] getObbDirs();
+    descriptor: ()[Ljava/io/File;
+
+  public java.lang.String getOpPackageName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getPackageCodePath();
+    descriptor: ()Ljava/lang/String;
+
+  public android.content.pm.PackageManager getPackageManager();
+    descriptor: ()Landroid/content/pm/PackageManager;
+
+  public java.lang.String getPackageName();
+    descriptor: ()Ljava/lang/String;
+
+  public java.lang.String getPackageResourcePath();
+    descriptor: ()Ljava/lang/String;
+
+  public android.content.ContextParams getParams();
+    descriptor: ()Landroid/content/ContextParams;
+
+  public android.content.res.Resources getResources();
+    descriptor: ()Landroid/content/res/Resources;
+
+  public android.content.SharedPreferences getSharedPreferences(java.lang.String, int);
+    descriptor: (Ljava/lang/String;I)Landroid/content/SharedPreferences;
+
+  public java.lang.Object getSystemService(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/Object;
+
+  public java.lang.String getSystemServiceName(java.lang.Class<?>);
+    descriptor: (Ljava/lang/Class;)Ljava/lang/String;
+
+  public android.content.res.Resources$Theme getTheme();
+    descriptor: ()Landroid/content/res/Resources$Theme;
+
+  public android.graphics.drawable.Drawable getWallpaper();
+    descriptor: ()Landroid/graphics/drawable/Drawable;
+
+  public int getWallpaperDesiredMinimumHeight();
+    descriptor: ()I
+
+  public int getWallpaperDesiredMinimumWidth();
+    descriptor: ()I
+
+  public void grantUriPermission(java.lang.String, android.net.Uri, int);
+    descriptor: (Ljava/lang/String;Landroid/net/Uri;I)V
+
+  public boolean isDeviceProtectedStorage();
+    descriptor: ()Z
+
+  public boolean isRestricted();
+    descriptor: ()Z
+
+  public boolean isUiContext();
+    descriptor: ()Z
+
+  public boolean moveDatabaseFrom(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)Z
+
+  public boolean moveSharedPreferencesFrom(android.content.Context, java.lang.String);
+    descriptor: (Landroid/content/Context;Ljava/lang/String;)Z
+
+  public java.io.FileInputStream openFileInput(java.lang.String) throws java.io.FileNotFoundException;
+    descriptor: (Ljava/lang/String;)Ljava/io/FileInputStream;
+
+  public java.io.FileOutputStream openFileOutput(java.lang.String, int) throws java.io.FileNotFoundException;
+    descriptor: (Ljava/lang/String;I)Ljava/io/FileOutputStream;
+
+  public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(java.lang.String, int, android.database.sqlite.SQLiteDatabase$CursorFactory);
+    descriptor: (Ljava/lang/String;ILandroid/database/sqlite/SQLiteDatabase$CursorFactory;)Landroid/database/sqlite/SQLiteDatabase;
+
+  public android.database.sqlite.SQLiteDatabase openOrCreateDatabase(java.lang.String, int, android.database.sqlite.SQLiteDatabase$CursorFactory, android.database.DatabaseErrorHandler);
+    descriptor: (Ljava/lang/String;ILandroid/database/sqlite/SQLiteDatabase$CursorFactory;Landroid/database/DatabaseErrorHandler;)Landroid/database/sqlite/SQLiteDatabase;
+
+  public android.graphics.drawable.Drawable peekWallpaper();
+    descriptor: ()Landroid/graphics/drawable/Drawable;
+
+  public void registerComponentCallbacks(android.content.ComponentCallbacks);
+    descriptor: (Landroid/content/ComponentCallbacks;)V
+
+  public void registerDeviceIdChangeListener(java.util.concurrent.Executor, java.util.function.IntConsumer);
+    descriptor: (Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V
+
+  public android.content.Intent registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter);
+    descriptor: (Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;
+
+  public android.content.Intent registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter, int);
+    descriptor: (Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;I)Landroid/content/Intent;
+
+  public android.content.Intent registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter, java.lang.String, android.os.Handler);
+    descriptor: (Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;)Landroid/content/Intent;
+
+  public android.content.Intent registerReceiver(android.content.BroadcastReceiver, android.content.IntentFilter, java.lang.String, android.os.Handler, int);
+    descriptor: (Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+
+  public void removeStickyBroadcast(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)V
+
+  public void removeStickyBroadcastAsUser(android.content.Intent, android.os.UserHandle);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;)V
+
+  public void revokeSelfPermissionsOnKill(java.util.Collection<java.lang.String>);
+    descriptor: (Ljava/util/Collection;)V
+
+  public void revokeUriPermission(android.net.Uri, int);
+    descriptor: (Landroid/net/Uri;I)V
+
+  public void revokeUriPermission(java.lang.String, android.net.Uri, int);
+    descriptor: (Ljava/lang/String;Landroid/net/Uri;I)V
+
+  public void sendBroadcast(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)V
+
+  public void sendBroadcast(android.content.Intent, java.lang.String);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;)V
+
+  public void sendBroadcast(android.content.Intent, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendBroadcastAsUser(android.content.Intent, android.os.UserHandle);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;)V
+
+  public void sendBroadcastAsUser(android.content.Intent, android.os.UserHandle, java.lang.String);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;Ljava/lang/String;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, int, java.lang.String, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, java.lang.String, android.os.Bundle, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;ILjava/lang/String;Ljava/lang/String;Landroid/content/BroadcastReceiver;Landroid/os/Handler;Ljava/lang/String;Landroid/os/Bundle;Landroid/os/Bundle;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, java.lang.String);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, java.lang.String, android.os.Bundle, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendOrderedBroadcast(android.content.Intent, java.lang.String, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Ljava/lang/String;Ljava/lang/String;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendOrderedBroadcastAsUser(android.content.Intent, android.os.UserHandle, java.lang.String, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;Ljava/lang/String;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendStickyBroadcast(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)V
+
+  public void sendStickyBroadcast(android.content.Intent, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Landroid/os/Bundle;)V
+
+  public void sendStickyBroadcastAsUser(android.content.Intent, android.os.UserHandle);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;)V
+
+  public void sendStickyOrderedBroadcast(android.content.Intent, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void sendStickyOrderedBroadcastAsUser(android.content.Intent, android.os.UserHandle, android.content.BroadcastReceiver, android.os.Handler, int, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Landroid/os/UserHandle;Landroid/content/BroadcastReceiver;Landroid/os/Handler;ILjava/lang/String;Landroid/os/Bundle;)V
+
+  public void setTheme(int);
+    descriptor: (I)V
+
+  public void setWallpaper(android.graphics.Bitmap) throws java.io.IOException;
+    descriptor: (Landroid/graphics/Bitmap;)V
+
+  public void setWallpaper(java.io.InputStream) throws java.io.IOException;
+    descriptor: (Ljava/io/InputStream;)V
+
+  public void startActivities(android.content.Intent[]);
+    descriptor: ([Landroid/content/Intent;)V
+
+  public void startActivities(android.content.Intent[], android.os.Bundle);
+    descriptor: ([Landroid/content/Intent;Landroid/os/Bundle;)V
+
+  public void startActivity(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)V
+
+  public void startActivity(android.content.Intent, android.os.Bundle);
+    descriptor: (Landroid/content/Intent;Landroid/os/Bundle;)V
+
+  public android.content.ComponentName startForegroundService(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)Landroid/content/ComponentName;
+
+  public boolean startInstrumentation(android.content.ComponentName, java.lang.String, android.os.Bundle);
+    descriptor: (Landroid/content/ComponentName;Ljava/lang/String;Landroid/os/Bundle;)Z
+
+  public void startIntentSender(android.content.IntentSender, android.content.Intent, int, int, int) throws android.content.IntentSender$SendIntentException;
+    descriptor: (Landroid/content/IntentSender;Landroid/content/Intent;III)V
+
+  public void startIntentSender(android.content.IntentSender, android.content.Intent, int, int, int, android.os.Bundle) throws android.content.IntentSender$SendIntentException;
+    descriptor: (Landroid/content/IntentSender;Landroid/content/Intent;IIILandroid/os/Bundle;)V
+
+  public android.content.ComponentName startService(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)Landroid/content/ComponentName;
+
+  public boolean stopService(android.content.Intent);
+    descriptor: (Landroid/content/Intent;)Z
+
+  public void unbindService(android.content.ServiceConnection);
+    descriptor: (Landroid/content/ServiceConnection;)V
+
+  public void unregisterComponentCallbacks(android.content.ComponentCallbacks);
+    descriptor: (Landroid/content/ComponentCallbacks;)V
+
+  public void unregisterDeviceIdChangeListener(java.util.function.IntConsumer);
+    descriptor: (Ljava/util/function/IntConsumer;)V
+
+  public void unregisterReceiver(android.content.BroadcastReceiver);
+    descriptor: (Landroid/content/BroadcastReceiver;)V
+
+  public void updateServiceGroup(android.content.ServiceConnection, int, int);
+    descriptor: (Landroid/content/ServiceConnection;II)V
+}
+Compiled from "BaseColumns.java"
+public interface android.provider.BaseColumns {
+  public static final java.lang.String _COUNT;
+    descriptor: Ljava/lang/String;
+  public static final java.lang.String _ID;
+    descriptor: Ljava/lang/String;
+}
+Compiled from "LayoutInflater.java"
+public interface android.view.LayoutInflater$Factory {
+  public abstract android.view.View onCreateView(java.lang.String, android.content.Context, android.util.AttributeSet);
+    descriptor: (Ljava/lang/String;Landroid/content/Context;Landroid/util/AttributeSet;)Landroid/view/View;
+}
+Compiled from "Appendable.java"
+public interface java.lang.Appendable {
+  public abstract java.lang.Appendable append(java.lang.CharSequence) throws java.io.IOException;
+    descriptor: (Ljava/lang/CharSequence;)Ljava/lang/Appendable;
+
+  public abstract java.lang.Appendable append(java.lang.CharSequence, int, int) throws java.io.IOException;
+    descriptor: (Ljava/lang/CharSequence;II)Ljava/lang/Appendable;
+
+  public abstract java.lang.Appendable append(char) throws java.io.IOException;
+    descriptor: (C)Ljava/lang/Appendable;
+}
+Compiled from "TypeDescriptor.java"
+public interface java.lang.invoke.TypeDescriptor {
+  public abstract java.lang.String descriptorString();
+    descriptor: ()Ljava/lang/String;
+}
+Compiled from "AbstractCollection.java"
+public abstract class java.util.AbstractCollection<E> implements java.util.Collection<E> {
+  protected java.util.AbstractCollection();
+    descriptor: ()V
+
+  public abstract java.util.Iterator<E> iterator();
+    descriptor: ()Ljava/util/Iterator;
+
+  public abstract int size();
+    descriptor: ()I
+
+  public boolean isEmpty();
+    descriptor: ()Z
+
+  public boolean contains(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public java.lang.Object[] toArray();
+    descriptor: ()[Ljava/lang/Object;
+
+  public <T> T[] toArray(T[]);
+    descriptor: ([Ljava/lang/Object;)[Ljava/lang/Object;
+
+  public boolean add(E);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean remove(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public boolean containsAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public boolean addAll(java.util.Collection<? extends E>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public boolean removeAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public boolean retainAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public void clear();
+    descriptor: ()V
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+}
+Compiled from "Collection.java"
+public interface java.util.Collection<E> extends java.lang.Iterable<E> {
+  public abstract int size();
+    descriptor: ()I
+
+  public abstract boolean isEmpty();
+    descriptor: ()Z
+
+  public abstract boolean contains(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public abstract java.util.Iterator<E> iterator();
+    descriptor: ()Ljava/util/Iterator;
+
+  public abstract java.lang.Object[] toArray();
+    descriptor: ()[Ljava/lang/Object;
+
+  public abstract <T> T[] toArray(T[]);
+    descriptor: ([Ljava/lang/Object;)[Ljava/lang/Object;
+
+  public default <T> T[] toArray(java.util.function.IntFunction<T[]>);
+    descriptor: (Ljava/util/function/IntFunction;)[Ljava/lang/Object;
+
+  public abstract boolean add(E);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public abstract boolean remove(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public abstract boolean containsAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public abstract boolean addAll(java.util.Collection<? extends E>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public abstract boolean removeAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public default boolean removeIf(java.util.function.Predicate<? super E>);
+    descriptor: (Ljava/util/function/Predicate;)Z
+
+  public abstract boolean retainAll(java.util.Collection<?>);
+    descriptor: (Ljava/util/Collection;)Z
+
+  public abstract void clear();
+    descriptor: ()V
+
+  public abstract boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+
+  public abstract int hashCode();
+    descriptor: ()I
+
+  public default java.util.Spliterator<E> spliterator();
+    descriptor: ()Ljava/util/Spliterator;
+
+  public default java.util.stream.Stream<E> stream();
+    descriptor: ()Ljava/util/stream/Stream;
+
+  public default java.util.stream.Stream<E> parallelStream();
+    descriptor: ()Ljava/util/stream/Stream;
+}
+Compiled from "ExecutorService.java"
+public interface java.util.concurrent.ExecutorService extends java.util.concurrent.Executor {
+  public abstract void shutdown();
+    descriptor: ()V
+
+  public abstract java.util.List<java.lang.Runnable> shutdownNow();
+    descriptor: ()Ljava/util/List;
+
+  public abstract boolean isShutdown();
+    descriptor: ()Z
+
+  public abstract boolean isTerminated();
+    descriptor: ()Z
+
+  public abstract boolean awaitTermination(long, java.util.concurrent.TimeUnit) throws java.lang.InterruptedException;
+    descriptor: (JLjava/util/concurrent/TimeUnit;)Z
+
+  public abstract <T> java.util.concurrent.Future<T> submit(java.util.concurrent.Callable<T>);
+    descriptor: (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+
+  public abstract <T> java.util.concurrent.Future<T> submit(java.lang.Runnable, T);
+    descriptor: (Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/util/concurrent/Future;
+
+  public abstract java.util.concurrent.Future<?> submit(java.lang.Runnable);
+    descriptor: (Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+
+  public abstract <T> java.util.List<java.util.concurrent.Future<T>> invokeAll(java.util.Collection<? extends java.util.concurrent.Callable<T>>) throws java.lang.InterruptedException;
+    descriptor: (Ljava/util/Collection;)Ljava/util/List;
+
+  public abstract <T> java.util.List<java.util.concurrent.Future<T>> invokeAll(java.util.Collection<? extends java.util.concurrent.Callable<T>>, long, java.util.concurrent.TimeUnit) throws java.lang.InterruptedException;
+    descriptor: (Ljava/util/Collection;JLjava/util/concurrent/TimeUnit;)Ljava/util/List;
+
+  public abstract <T> T invokeAny(java.util.Collection<? extends java.util.concurrent.Callable<T>>) throws java.lang.InterruptedException, java.util.concurrent.ExecutionException;
+    descriptor: (Ljava/util/Collection;)Ljava/lang/Object;
+
+  public abstract <T> T invokeAny(java.util.Collection<? extends java.util.concurrent.Callable<T>>, long, java.util.concurrent.TimeUnit) throws java.lang.InterruptedException, java.util.concurrent.ExecutionException, java.util.concurrent.TimeoutException;
+    descriptor: (Ljava/util/Collection;JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+}

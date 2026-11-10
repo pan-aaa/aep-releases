@@ -1,0 +1,40 @@
+Compiled from "SourceFile"
+public final class brut.androlib.src.SmaliBuilder {
+  public static final java.util.logging.Logger LOGGER;
+  public final brut.directory.ExtFile mSmaliDir;
+  public final int mApiLevel;
+  public brut.androlib.src.SmaliBuilder(java.io.File, int);
+  static {};
+  public final void buildFile(java.lang.String, com.android.tools.smali.dexlib2.writer.builder.DexBuilder);
+}
+Compiled from "SourceFile"
+public final class com.android.tools.smali.dexlib2.Opcodes {
+  public final int api;
+  public final int artVersion;
+  public final com.android.tools.smali.dexlib2.Opcode[] opcodesByValue;
+  public final java.util.EnumMap opcodeValues;
+  public final java.util.HashMap opcodesByName;
+  public com.android.tools.smali.dexlib2.Opcodes(int, int);
+}
+Compiled from "SourceFile"
+public final class com.android.tools.smali.dexlib2.writer.builder.DexBuilder extends com.android.tools.smali.dexlib2.writer.DexWriter {
+  public final java.util.List internMethodParameters(java.util.List);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderEncodedValues$BuilderArrayEncodedValue internArrayEncodedValue(com.android.tools.smali.dexlib2.iface.value.ArrayEncodedValue);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderEncodedValues$BuilderEncodedValue lambda$internArrayEncodedValue$2(com.android.tools.smali.dexlib2.iface.value.EncodedValue);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderAnnotationElement lambda$internAnnotationElements$1(com.android.tools.smali.dexlib2.base.BaseAnnotationElement);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderMethodParameter lambda$internMethodParameters$0(com.android.tools.smali.dexlib2.base.BaseMethodParameter);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderCallSiteReference internCallSite(com.android.tools.smali.dexlib2.base.reference.BaseCallSiteReference);
+  public final java.util.Set internAnnotationElements(java.util.Set);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderEncodedValues$BuilderEncodedValue internEncodedValue(com.android.tools.smali.dexlib2.iface.value.EncodedValue);
+  public final void writeEncodedValue(com.android.tools.smali.dexlib2.writer.DexWriter$InternalEncodedValueWriter, java.lang.Object);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderField internField(java.lang.String, java.lang.String, java.lang.String, int, com.android.tools.smali.dexlib2.immutable.value.ImmutableEncodedValue, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableSet);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderMethod internMethod(java.lang.String, java.lang.String, java.util.ArrayList, java.lang.String, int, com.google.common.collect.ImmutableSet, com.google.common.collect.ImmutableSet, com.android.tools.smali.dexlib2.builder.MutableMethodImplementation);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderClassDef internClassDef(java.lang.String, int, java.lang.String, java.util.ArrayList, java.lang.String, com.google.common.collect.ImmutableSet, java.util.ArrayList, java.util.ArrayList);
+  public final com.android.tools.smali.dexlib2.writer.builder.BuilderReference internReference(com.android.tools.smali.dexlib2.base.reference.BaseReference);
+  public com.android.tools.smali.dexlib2.writer.builder.DexBuilder(com.android.tools.smali.dexlib2.Opcodes);
+}
+Compiled from "SourceFile"
+public final class com.android.tools.smali.dexlib2.writer.io.FileDataStore {
+  public final java.io.RandomAccessFile raf;
+  public com.android.tools.smali.dexlib2.writer.io.FileDataStore(java.io.File);
+}

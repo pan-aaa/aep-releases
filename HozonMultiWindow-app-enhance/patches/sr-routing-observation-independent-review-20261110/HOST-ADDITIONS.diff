@@ -1,0 +1,431 @@
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali::lambda$onSrCardSwitch$0$MainActivity$10(Z)V
++++ candidate
+@@ -3,6 +3,9 @@
+     # turn_diag_begin
+     const/16 v0, 0x25
+     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # sr_route_candidate_begin
++    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     # turn_diag_end
+ 
+     .line 916
+@@ -16,6 +19,9 @@
+     # turn_diag_begin
+     const/16 v5, 0x14
+     invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # sr_route_candidate_begin
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     # turn_diag_end
+ 
+     .line 917
+@@ -46,6 +52,9 @@
+     # turn_diag_begin
+     const/16 v5, 0x15
+     invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # sr_route_candidate_begin
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     # turn_diag_end
+ 
+     const/4 v1, 0x1
+@@ -73,6 +82,9 @@
+     # turn_diag_begin
+     const/16 v5, 0x16
+     invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # sr_route_candidate_begin
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     # turn_diag_end
+ 
+     if-eqz v0, :cond_3
+@@ -93,6 +105,11 @@
+ 
+     if-nez v0, :cond_1
+ 
++    # sr_route_candidate_begin
++    const/16 v5, 101
++    const/4 v0, -0x1
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     return-void
+ 
+     .line 926
+@@ -160,6 +177,9 @@
+     # turn_diag_begin
+     const/16 v5, 0x18
+     invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
++    # sr_route_candidate_begin
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     # turn_diag_end
+ 
+     if-eqz p1, :cond_3
+@@ -177,5 +197,10 @@
+ 
+     :cond_3
+     :goto_1
++    # sr_route_candidate_begin
++    const/16 v5, 102
++    const/4 v0, -0x1
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRoutePoint(II)V
++    # sr_route_candidate_end
+     return-void
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali::onSrCardSwitch(Z)V
++++ candidate
+@@ -1,5 +1,5 @@
+ .method public onSrCardSwitch(Z)V
+-    .locals 1
++    .locals 4
+     # turn_diag_begin
+     const/16 v0, 0x12
+     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
+@@ -10,7 +10,27 @@
+ 
+     invoke-direct {v0, p0, p1}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8;-><init>(Lcom/hozonauto/multiwindow/MainActivity$10;Z)V
+ 
++    # sr_route_candidate_begin
++    const/4 v1, 1
++    const/4 v2, -0x1
++    invoke-static {v0, p0, v1, p1, v2}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;
++    move-result-object v0
++    :sr_dispatch_start
++    # sr_route_candidate_end
+     invoke-static {v0}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
++    # sr_route_candidate_begin
++    :sr_dispatch_end
++    .catchall {:sr_dispatch_start .. :sr_dispatch_end} :sr_dispatch_throw
++    const/4 v2, 0x0
++    invoke-static {v0, v2}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    goto :sr_dispatch_done
++    :sr_dispatch_throw
++    move-exception v3
++    const/4 v2, 0x1
++    invoke-static {v0, v2}, Lcom/hozonauto/multiwindow/MainActivity$10;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    throw v3
++    :sr_dispatch_done
++    # sr_route_candidate_end
+     # turn_diag_begin
+     const/16 v0, 0x13
+     invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;->card(II)V
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali::showFaultCard(ZZ)V
++++ candidate
+@@ -1,5 +1,5 @@
+ .method public showFaultCard(ZZ)V
+-    .locals 2
++    .locals 4
+ 
+     .line 995
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity$12;->this$0:Lcom/hozonauto/multiwindow/MainActivity;
+@@ -8,7 +8,26 @@
+ 
+     invoke-direct {v1, p0, p2, p1}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20;-><init>(Lcom/hozonauto/multiwindow/MainActivity$12;ZZ)V
+ 
++    # sr_route_candidate_begin
++    const/4 v2, 2
++    invoke-static {v1, p0, v2, p1, p2}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;
++    move-result-object v1
++    :sr_dispatch_start
++    # sr_route_candidate_end
+     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
++    # sr_route_candidate_begin
++    :sr_dispatch_end
++    .catchall {:sr_dispatch_start .. :sr_dispatch_end} :sr_dispatch_throw
++    const/4 v2, 0x0
++    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    goto :sr_dispatch_done
++    :sr_dispatch_throw
++    move-exception v3
++    const/4 v2, 0x1
++    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    throw v3
++    :sr_dispatch_done
++    # sr_route_candidate_end
+ 
+     return-void
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali::showSmallFaultCard(Z)V
++++ candidate
+@@ -1,5 +1,5 @@
+ .method public showSmallFaultCard(Z)V
+-    .locals 2
++    .locals 4
+ 
+     .line 1003
+     iget-object v0, p0, Lcom/hozonauto/multiwindow/MainActivity$12;->this$0:Lcom/hozonauto/multiwindow/MainActivity;
+@@ -8,7 +8,27 @@
+ 
+     invoke-direct {v1, p0, p1}, Lcom/hozonauto/multiwindow/-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54;-><init>(Lcom/hozonauto/multiwindow/MainActivity$12;Z)V
+ 
++    # sr_route_candidate_begin
++    const/4 v2, 3
++    const/4 v3, -0x1
++    invoke-static {v1, p0, v2, p1, v3}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;
++    move-result-object v1
++    :sr_dispatch_start
++    # sr_route_candidate_end
+     invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
++    # sr_route_candidate_begin
++    :sr_dispatch_end
++    .catchall {:sr_dispatch_start .. :sr_dispatch_end} :sr_dispatch_throw
++    const/4 v2, 0x0
++    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    goto :sr_dispatch_done
++    :sr_dispatch_throw
++    move-exception v3
++    const/4 v2, 0x1
++    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/MainActivity$12;->sRouteDispatched(Ljava/lang/Runnable;I)V
++    throw v3
++    :sr_dispatch_done
++    # sr_route_candidate_end
+ 
+     return-void
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali::updateFaultState(ZZ)V
++++ candidate
+@@ -1,6 +1,12 @@
+ .method private updateFaultState(ZZ)V
+-    .locals 5
+-
++    .locals 7
++
++    # sr_route_candidate_begin
++    const/16 v6, 4
++    invoke-static {p0, v6, p1, p2}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;
++    move-result-object v5
++    :sr_business_start
++    # sr_route_candidate_end
+     .line 1029
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+@@ -72,6 +78,10 @@
+ 
+     if-eq p2, v0, :cond_1
+ 
++    # sr_route_candidate_begin
++    const/16 v6, 1
++    invoke-static {v5, v6}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
+ 
+     :cond_1
+@@ -111,6 +121,10 @@
+ 
+     if-nez p2, :cond_4
+ 
++    # sr_route_candidate_begin
++    const/16 v6, 2
++    invoke-static {v5, v6}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
+ 
+     :cond_4
+@@ -182,6 +196,10 @@
+ 
+     if-ne p1, v0, :cond_6
+ 
++    # sr_route_candidate_begin
++    const/16 v6, 3
++    invoke-static {v5, v6}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
+ 
+     .line 1055
+@@ -292,5 +310,18 @@
+ 
+     :cond_b
+     :goto_4
++    # sr_route_candidate_begin
++    const/16 v6, 4
++    invoke-static {v5, v6}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
++    # sr_route_candidate_begin
++    :sr_business_end
++    .catchall {:sr_business_start .. :sr_business_end} :sr_business_throw
++    :sr_business_throw
++    move-exception v6
++    const/4 v0, -0x1
++    invoke-static {v5, v0}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    throw v6
++    # sr_route_candidate_end
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali::refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V
++++ candidate
+@@ -1,9 +1,16 @@
+ .method public refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V
+-    .locals 2
++    .locals 4
+     .annotation runtime Lorg/greenrobot/eventbus/Subscribe;
+         threadMode = .enum Lorg/greenrobot/eventbus/ThreadMode;->MAIN:Lorg/greenrobot/eventbus/ThreadMode;
+     .end annotation
+ 
++    # sr_route_candidate_begin
++    const/16 v3, 6
++    const/4 v0, -0x1
++    invoke-static {p0, v3, v0, v0}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;
++    move-result-object v2
++    :sr_business_start
++    # sr_route_candidate_end
+     .line 563
+     sget p1, Lcom/hozonauto/multiwindow/map/nav/view/SplitConstraintLayout;->isSmallCard:I
+ 
+@@ -34,5 +41,18 @@
+     :goto_0
+     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/MainActivity;->sendCompassWidgetBroadcast()V
+ 
++    # sr_route_candidate_begin
++    const/16 v3, 1
++    invoke-static {v2, v3}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
++    # sr_route_candidate_begin
++    :sr_business_end
++    .catchall {:sr_business_start .. :sr_business_end} :sr_business_throw
++    :sr_business_throw
++    move-exception v3
++    const/4 v0, -0x1
++    invoke-static {v2, v0}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    throw v3
++    # sr_route_candidate_end
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali::refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V
++++ candidate
+@@ -1,9 +1,16 @@
+ .method public refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V
+-    .locals 7
++    .locals 9
+     .annotation runtime Lorg/greenrobot/eventbus/Subscribe;
+         threadMode = .enum Lorg/greenrobot/eventbus/ThreadMode;->MAIN:Lorg/greenrobot/eventbus/ThreadMode;
+     .end annotation
+ 
++    # sr_route_candidate_begin
++    const/16 v8, 7
++    const/4 v0, -0x1
++    invoke-static {p0, v8, v0, v0}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;
++    move-result-object v7
++    :sr_business_start
++    # sr_route_candidate_end
+     .line 592
+     new-instance v0, Ljava/lang/StringBuilder;
+ 
+@@ -38,6 +45,10 @@
+ 
+     if-nez v0, :cond_0
+ 
++    # sr_route_candidate_begin
++    const/16 v8, 1
++    invoke-static {v7, v8}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
+ 
+     .line 596
+@@ -545,5 +556,18 @@
+     :cond_17
+     invoke-virtual {p1, v0, v4}, Lcom/hozonauto/maplibs/navi/manager/CardShowManager;->updateSRCardExpandStatus(ZZ)V
+ 
++    # sr_route_candidate_begin
++    const/16 v8, 2
++    invoke-static {v7, v8}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
++    # sr_route_candidate_begin
++    :sr_business_end
++    .catchall {:sr_business_start .. :sr_business_end} :sr_business_throw
++    :sr_business_throw
++    move-exception v8
++    const/4 v0, -0x1
++    invoke-static {v7, v0}, Lcom/hozonauto/multiwindow/MainActivity;->sRouteExit(Ljava/lang/Object;I)V
++    throw v8
++    # sr_route_candidate_end
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali::onLayout(ZIIII)V
++++ candidate
+@@ -192,5 +192,8 @@
+     # sr_position_002_begin
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPositionLayout()V
+     # sr_position_002_end
++    # sr_route_candidate_begin
++    invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteLayout()V
++    # sr_route_candidate_end
+     return-void
+ .end method
+--- decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali::setOverridePage(IZ)V
++++ candidate
+@@ -1,5 +1,11 @@
+ .method public setOverridePage(IZ)V
+-    .locals 2
++    .locals 4
++    # sr_route_candidate_begin
++    const/16 v3, 5
++    invoke-static {p0, v3, p1, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;
++    move-result-object v2
++    :sr_business_start
++    # sr_route_candidate_end
+     # sr_display_037_begin
+     invoke-direct {p0, p1, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPageRequest(IZ)V
+     # sr_display_037_end
+@@ -49,10 +55,18 @@
+ 
+     .line 166
+     iget-boolean p2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->isMoveFromUser:Z
++    # sr_route_candidate_begin
++    const/16 v3, 10
++    invoke-static {v2, v3, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRoutePage(Ljava/lang/Object;II)V
++    # sr_route_candidate_end
+ 
+     if-nez p2, :cond_0
+ 
+     iget p2, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
++    # sr_route_candidate_begin
++    const/16 v3, 11
++    invoke-static {v2, v3, p2}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRoutePage(Ljava/lang/Object;II)V
++    # sr_route_candidate_end
+ 
+     if-ne p1, p2, :cond_1
+ 
+@@ -61,6 +75,10 @@
+     const/16 v0, 0x1e
+     invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+     # sr_display_038_end
++    # sr_route_candidate_begin
++    const/16 v3, 1
++    invoke-static {v2, v3}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
+ 
+     .line 169
+@@ -164,6 +182,12 @@
+ 
+     .line 185
+     iput p1, p0, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->currentPage:I
++    # sr_route_candidate_begin
++    const/16 v3, 12
++    invoke-static {v2, v3, p1}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRoutePage(Ljava/lang/Object;II)V
++    const/4 v3, 0x1
++    invoke-direct {p0, v2, v3}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteCapture(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     # sr_position_001_begin
+     invoke-direct {p0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPositionRequest()V
+     # sr_position_001_end
+@@ -230,5 +254,18 @@
+     const/16 v0, 0x1e
+     invoke-direct {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sSrPage(I)V
+     # sr_display_039_end
++    # sr_route_candidate_begin
++    const/16 v3, 2
++    invoke-static {v2, v3}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteExit(Ljava/lang/Object;I)V
++    # sr_route_candidate_end
+     return-void
++    # sr_route_candidate_begin
++    :sr_business_end
++    .catchall {:sr_business_start .. :sr_business_end} :sr_business_throw
++    :sr_business_throw
++    move-exception v3
++    const/4 v0, -0x1
++    invoke-static {v2, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sRouteExit(Ljava/lang/Object;I)V
++    throw v3
++    # sr_route_candidate_end
+ .end method

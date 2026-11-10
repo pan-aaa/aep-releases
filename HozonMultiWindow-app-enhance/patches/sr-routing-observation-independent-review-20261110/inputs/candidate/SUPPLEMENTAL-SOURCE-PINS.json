@@ -1,0 +1,26 @@
+[
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+    "snapshot": "inputs/target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+    "bytes": 19102,
+    "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+    "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$10$GAFY3Xj_8m2ETX1xQeS7_92L4B8.smali",
+    "bytes": 1339,
+    "sha256": "5c783562ed36689999df5398c5f17fcac9f54e3cfa8f373b8f6b97229db1cfe2"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+    "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$-egD0yZlgzNKaeKt9xDpwzx9i20.smali",
+    "bytes": 1618,
+    "sha256": "a576f94585a06e0d1ed8e3420c1e997ac8d8e7ef689d06bdfeb9f05fde913f1f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+    "snapshot": "inputs/target/decoded/smali_classes2/com/hozonauto/multiwindow/-$$Lambda$MainActivity$12$bPezMG0aixCuVnRcOSyLkjwjO54.smali",
+    "bytes": 1343,
+    "sha256": "4c35740dac580baa9d636c40d8cd0074a307fa8486a9efc2645455450c8fa69d"
+  }
+]

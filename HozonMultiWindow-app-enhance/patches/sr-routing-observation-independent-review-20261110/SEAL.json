@@ -1,0 +1,10 @@
+{
+  "manifestSha256": "b436a87d827ca04d3fe6f2dd77038de514e6a5c3f0497fa9a8b1e3e9f54a0e6b",
+  "payloadFiles": 826,
+  "payloadBytes": 17629073,
+  "sealedAt": "2026-11-10T14:26:27.255091+00:00",
+  "reviewStatus": "changes_required",
+  "finding": "SR-OBS-001",
+  "runtimeVerified": false,
+  "srRecoveryVerified": false
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "classes": 21,
+  "generatedClasses": 21,
+  "hostClasses": 4,
+  "roundtripClasses": 25,
+  "roundtripEqual": true,
+  "hostStubsNotPackaged": true,
+  "unitTestsRun": false,
+  "deviceRun": false,
+  "apkProduced": false,
+  "reader": "apktool2.12.1 new Opcodes(28,-1) BaksmaliOptions default one thread",
+  "runtimeDexSourceUnchanged": true,
+  "staticCounts": {
+    "methods": 239,
+    "invoke": 1980,
+    "booleanFields": 91,
+    "wideOperands": 725,
+    "localMembers": 356
+  },
+  "unresolved": 0
+}

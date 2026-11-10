@@ -1,0 +1,61 @@
+{
+  "status": "FAIL",
+  "analysis": "source/AST only; no exporter execution, synthetic log, unit test or device",
+  "producedPointStages": [
+    {
+      "stage": 37,
+      "line": 44,
+      "constantLine": 41
+    },
+    {
+      "stage": 20,
+      "line": 60,
+      "constantLine": 57
+    },
+    {
+      "stage": 21,
+      "line": 93,
+      "constantLine": 90
+    },
+    {
+      "stage": 22,
+      "line": 123,
+      "constantLine": 120
+    },
+    {
+      "stage": 101,
+      "line": 148,
+      "constantLine": 146
+    },
+    {
+      "stage": 24,
+      "line": 218,
+      "constantLine": 215
+    },
+    {
+      "stage": 102,
+      "line": 240,
+      "constantLine": 238
+    }
+  ],
+  "consumerPointStages": [
+    20,
+    21,
+    22,
+    37,
+    101,
+    102
+  ],
+  "unacceptedProducedPoints": [
+    {
+      "stage": 24,
+      "line": 218,
+      "constantLine": 215
+    }
+  ],
+  "generatedPointExists": "srObservation stage15 carries originalStage unchanged and original detail unless stage>=100",
+  "trigger": "EP32, no fault, split_float_layout exists, original setOverridePage returns",
+  "detail": "original page index v0 is 0 or 1; no predicate conversion",
+  "effect": "admitted stage15/a24 row is rejected invalid_stage_fields; exporter marks validationClean false and returns 2",
+  "findingId": "SR-OBS-001"
+}
