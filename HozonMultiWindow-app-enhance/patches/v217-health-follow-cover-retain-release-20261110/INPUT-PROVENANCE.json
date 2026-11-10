@@ -1,0 +1,32 @@
+{
+  "freeze": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\FREEZE.json",
+    "sha256": "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0",
+    "inputCount": 14626,
+    "inputSetSha256": "61e76d971ab7432ad038f58d26d8811677519f13d4421d1b02259e4201eb99e0",
+    "sourceCommit": "43aca25f330565c778337c8652459f40c6a6c0eb",
+    "freezeCommit": "94f8943"
+  },
+  "approvalReceipt": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-mainline-integration-20261110\\REVIEW-RECEIPT.json",
+    "sha256": "2c3cfca8f89a20762c8006675e4df4c5e18d3db559db2219b99d0d352f8d07ed"
+  },
+  "independentReview": {
+    "path": "patches/v217-production-independent-review-recovery-20261110/REVIEW.json",
+    "sha256": "834a50ed3ffade83510bbc6b335e06c7831d1a7ff2343f5327b3a61499bb09f2"
+  },
+  "originalEntry": {
+    "path": "scripts/build_release.py",
+    "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6"
+  },
+  "originalFinalVerifier": {
+    "path": "scripts/verify_release.py",
+    "sha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8"
+  },
+  "acceptedV216Receipt": {
+    "path": "patches/v216-health-release-20261110-r1/RELEASE-RECEIPT.json",
+    "sha256": "0876d5f80b2e56a97995047fab2a2f80af7be8c9dc95eb867c9759e737f084bd"
+  },
+  "productionModified": false,
+  "deviceOperationPerformed": false
+}

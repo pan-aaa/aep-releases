@@ -1,0 +1,141 @@
+{
+  "reusedComparison": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v216-health-builder-20261110-r1\\compare_v215.py",
+  "changes": [
+    [
+      "actual signed V215/V216 comparison",
+      "actual signed V216/V217 comparison"
+    ],
+    [
+      "patches/v215-final-mainline-reception-20261109/RECEPTION.json",
+      "patches/v216-health-release-20261110-r1/RELEASE-RECEIPT.json"
+    ],
+    [
+      "multiwindow-05.33.33-20261109-165052822.apk",
+      "multiwindow-05.33.33-20261110-104404634.apk"
+    ],
+    [
+      "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+      "c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f"
+    ],
+    [
+      "old_freeze_path = ROOT / 'patches/intro-preview-next-20261109/FREEZE.json'",
+      "old_freeze_path = ROOT / 'patches/lyrics-health-r7-next-20261110/FREEZE.json'"
+    ],
+    [
+      "new_freeze_path = ROOT / 'patches/lyrics-health-r7-next-20261110/FREEZE.json'",
+      "new_freeze_path = ROOT / 'patches/v217-mainline-integration-20261110/FREEZE.json'"
+    ],
+    [
+      "sha(old_freeze_path) == '958931f0b4c2da6c06b34d04078812088cf6a17ff453958c4766fe83d5212e04'",
+      "sha(old_freeze_path) == '93452d3a84be01f8b9a59551376cad653bd20954a738ca74be16a0c352b17520'"
+    ],
+    [
+      "sha(new_freeze_path) == '93452d3a84be01f8b9a59551376cad653bd20954a738ca74be16a0c352b17520'",
+      "sha(new_freeze_path) == '08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0'"
+    ],
+    [
+      "len(source_deltas) == 52",
+      "len(source_deltas) == 75"
+    ],
+    [
+      "{'classes3.dex', 'META-INF/APP-ENHA.RSA'",
+      "{'classes2.dex', 'classes3.dex', 'META-INF/APP-ENHA.RSA'"
+    ],
+    [
+      "11200",
+      "11207"
+    ],
+    [
+      "len(expected_additions) == 7",
+      "len(expected_additions) == 30"
+    ],
+    [
+      "baselineRevision='V2.0.15', revision='V2.0.16'",
+      "baselineRevision='V2.0.16', revision='V2.0.17'"
+    ],
+    [
+      "previousFailure='v215-comparison-attempt1-failure.json',",
+      "adaptedFrom=str(source_script), adaptationRecord='PROCESS-ADAPTATION.json',"
+    ],
+    [
+      "V215 changed DEX freshly disassembled with the same pinned API; V216 uses",
+      "V216 changed DEX freshly disassembled with the same pinned API; V217 uses"
+    ],
+    [
+      "v215-comparison-r2",
+      "v216-comparison"
+    ],
+    [
+      "v215-",
+      "v216-"
+    ],
+    [
+      "V215-DELTA",
+      "V216-DELTA"
+    ]
+  ],
+  "additionalBinding": "source_script records unchanged original V216 comparator",
+  "buildEntryChanged": false,
+  "productionModified": false,
+  "releaseRebuilt": false,
+  "reusedReceipt": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-release-20261110-r1\\verify_release_receipt.py",
+  "receiptChanges": [
+    [
+      ".work/v216-health-builder-20261110-r1",
+      "patches/v217-health-follow-cover-retain-release-20261110"
+    ],
+    [
+      "patches/v216-health-release-20261110-r1",
+      "patches/v217-health-follow-cover-retain-release-20261110"
+    ],
+    [
+      "patches/lyrics-health-r7-next-20261110/FREEZE.json",
+      "patches/v217-mainline-integration-20261110/FREEZE.json"
+    ],
+    [
+      "93452d3a84be01f8b9a59551376cad653bd20954a738ca74be16a0c352b17520",
+      "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0"
+    ],
+    [
+      "assert Path.cwd() == ROOT and not DEST.exists(), 'Preserve existing release receipt'",
+      "assert Path.cwd() == ROOT and DEST.is_dir() and not (DEST / 'RELEASE-RECEIPT.json').exists(), 'Preserve existing release receipt'"
+    ],
+    [
+      "DEST.mkdir()\nshutil.copyfile(BUILDER / 'VALIDATION.md', DEST / 'VALIDATION.md')\nshutil.copyfile(BUILDER / 'DELIVERY.md', DEST / 'DELIVERY.md')\nshutil.copyfile(Path(__file__), DEST / 'verify_release_receipt.py')",
+      "assert (DEST / 'VALIDATION.md').is_file() and (DEST / 'DELIVERY.md').is_file()"
+    ],
+    [
+      "revision='V2.0.16'",
+      "revision='V2.0.17'"
+    ],
+    [
+      "freezeCommit='8883168'",
+      "freezeCommit='94f8943'"
+    ],
+    [
+      "workspaceHeadAtSealing=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),",
+      "gitOperationsPerformed=False,"
+    ],
+    [
+      "V215-DELTA.json",
+      "V216-DELTA.json"
+    ],
+    [
+      "v215Comparison=",
+      "v216Comparison="
+    ],
+    [
+      "sourceFollowIncluded=False, coverRaceRepairIncluded=False, strictNativeComplete=False,",
+      "sourceFollowIncluded=True, coverRaceRepairIncluded=True, pauseRetentionIncluded=True, srDiagnosticsIncluded=True, strictNativeComplete=False,"
+    ],
+    [
+      "No claim that intermittent blank lyrics or playback-source following is fixed.",
+      "Source following, pause retention, and cover order still require parked vehicle validation; intermittent blank lyrics, strict native supply and SR recovery are not proven fixed."
+    ]
+  ],
+  "receiptNote": "Inherited local reception and seal only; original builder/verifier/frozen inputs unchanged. V216 comparison facts are recomputed after final pass.",
+  "receiptAdditionalImmutableBindings": [
+    "Accepted V216 receipt, recorded freeze and four historical products (read-only; no old freeze --check)",
+    "Existing buildId-logs directory, preserving underlying tool stdout/stderr"
+  ]
+}

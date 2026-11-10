@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T17:39:11.761+08:00",
+  "immutableFiles": 28157,
+  "immutableBytes": 1193160765,
+  "manifestSha256": "83a8674ab1aeae63aef7ad1de0e5397682749ae7bf6f1723c048109ad925db93",
+  "receiptSha256": "166a0bd0e99a00d876f87e04e9d6e5502eee6915c135a406a88fc821bb78d02d",
+  "revision": "V2.0.17",
+  "buildId": "multiwindow-05.33.33-20261110-170916058",
+  "runtimeVerified": false,
+  "independentReadbackExitCode": 0,
+  "independentReadbackCommand": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\verify_release_receipt.py",
+    "--verify",
+    "--expected-sha256",
+    "83a8674ab1aeae63aef7ad1de0e5397682749ae7bf6f1723c048109ad925db93"
+  ],
+  "stderrSize": 0,
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialSealHistory": "seal-generation/"
+}

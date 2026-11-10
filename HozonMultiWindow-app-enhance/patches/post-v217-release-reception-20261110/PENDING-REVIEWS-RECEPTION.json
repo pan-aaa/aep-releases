@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-10",
+  "qqGuardR2": {
+    "review": "patches/qq-guard-r2-independent-review-recovery-20261110/REVIEW.json",
+    "reviewSha256": "e588b8c520c811ac2281f10e480d75f6515fb613e527afdda77198182dfa470e",
+    "manifestSha256": "abf3e158526bc0fb28993e7642ebbce4c9fb6b26530ce1e2471c3907946c2132",
+    "rootVerificationToolChunk": "602ce1",
+    "rootVerificationExitCode": 0,
+    "payloadFiles": 1189,
+    "standardsFindings": 0,
+    "specFindings": 0,
+    "toolFindings": 0,
+    "acceptedScope": "independent review of fixed V215 isolated candidate only",
+    "currentV217IntegrationVerified": false,
+    "productionIntegrationApproved": false,
+    "strictProviderComplete": false,
+    "runtimeVerified": false,
+    "originalR1FailurePreserved": true,
+    "nextDependency": "authoritative Owner/source5 actual user-token-generation-revocation and QQ business authorization contract"
+  },
+  "loggingEvidenceR1": {
+    "review": "specs/enhancement-roadmap/research/logging-isolation-independent-review-20261110/REVIEW.json",
+    "reviewSha256": "0362f90bb73134bc8af411226efaee3ba5a5b706f6cf30be62470a5b7d6f62d9",
+    "manifestSha256": "c89cd5b84a3ca81ea72a23121d3726086ee41913fd17e1922c2b9fa6847e23cc",
+    "rootSealAuditExitCode": 0,
+    "reviewResult": "failed",
+    "finding": "B-SPEC-001/P2: incomplete before inventory cannot determine volume choice",
+    "candidateAcceptedForUse": false
+  },
+  "loggingEvidenceR2": {
+    "candidate": "specs/enhancement-roadmap/research/logging-isolation-evidence-r2-20261110",
+    "manifestSha256": "7886526900da7da66f5725f1aae759fb2f961aed5d5d8acea45202c4b598e712",
+    "toolSha256": "53e76ea16b1dcbfa43806a9b1082cca1d221393e373baf0e8fc89e681f55b7b6",
+    "rootVerificationToolChunk": "684403",
+    "rootVerificationExitCode": 0,
+    "payloadFiles": 42,
+    "payloadBytes": 279655,
+    "verificationScope": "explicit payload only; unlisted additions not discovered by this verifier",
+    "independentReview": "dispatched to existing release chat in separate directory",
+    "candidateAcceptedForUse": false,
+    "behavior": "unverified",
+    "ticket04": "open"
+  },
+  "srPositionObserver": {
+    "candidate": "patches/sr-position-observer-candidate-20261110",
+    "manifestSha256": "34161ba0a45cb61d910d9f30739fdfd2257531bf6f20d4443d9b634ada47c922",
+    "rootAuthorAuditExitCode": 0,
+    "independentReview": "in progress",
+    "productionIntegrationApproved": false,
+    "includedInV217": false,
+    "srRecoveryProven": false
+  },
+  "productionModified": false,
+  "frozenV217Modified": false,
+  "deviceOperationsPerformed": false
+}

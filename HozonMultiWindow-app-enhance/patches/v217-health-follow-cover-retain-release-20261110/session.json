@@ -1,0 +1,26 @@
+{
+  "sessionId": 20338,
+  "shellPid": 27460,
+  "buildEntryPid": 27548,
+  "originalBuilderPid": 30220,
+  "buildId": "multiwindow-05.33.33-20261110-170916058",
+  "audit": ".work/release-20261110T170833840",
+  "observedAt": "2026-11-10T17:12:12.3103769+08:00",
+  "processes": [
+    {
+      "ProcessId": 27548,
+      "ParentProcessId": 27460,
+      "Name": "python.exe"
+    },
+    {
+      "ProcessId": 30220,
+      "ParentProcessId": 27548,
+      "Name": "python.exe"
+    },
+    {
+      "ProcessId": 26912,
+      "ParentProcessId": 30220,
+      "Name": "java.exe"
+    }
+  ]
+}

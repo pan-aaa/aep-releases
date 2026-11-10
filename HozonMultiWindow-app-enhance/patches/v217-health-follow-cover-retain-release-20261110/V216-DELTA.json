@@ -1,0 +1,622 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T17:34:26.531+08:00",
+  "baselineRevision": "V2.0.16",
+  "revision": "V2.0.17",
+  "oldApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-104404634.apk",
+  "oldSha256": "c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f",
+  "newApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-170916058.apk",
+  "newSha256": "0a3ee23328cb69f65fd0c3fb18f7f12bc759c2d58374333200f8c98c6313b7f2",
+  "oldReleaseReceiptSha256": "0876d5f80b2e56a97995047fab2a2f80af7be8c9dc95eb867c9759e737f084bd",
+  "newFinalVerificationSha256": "e93345990eaffdaac90485c194b9d7c55220e3a366b67ce9632f12bdcb2835ab",
+  "sourceInputChanges": [
+    "metadata/aep.json",
+    "metadata/feature-generation.json",
+    "metadata/release-plan.json",
+    "scripts/offline_sr_display_export.py",
+    "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+    "target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+    "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+    "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+    "target/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/OemCoverGuard.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java"
+  ],
+  "sourceInputChangeCount": 75,
+  "sourceClassesWithByteChanges": [
+    "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;",
+    "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+    "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+    "Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
+    "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+    "Lcom/hozonauto/sr/util/SrUnityHelper;",
+    "Lcom/hozonauto/sr/view/UnityViewHelper;"
+  ],
+  "sourceClassAdditions": [
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;"
+  ],
+  "archiveChangedEntries": [
+    "META-INF/APP-ENHA.RSA",
+    "META-INF/APP-ENHA.SF",
+    "META-INF/MANIFEST.MF",
+    "classes2.dex",
+    "classes3.dex"
+  ],
+  "archivePreservedEntryCount": 3106,
+  "resourcesManifestAndNativePreserved": true,
+  "nativeLibraryCount": 10,
+  "dexBindings": [
+    {
+      "dex": "classes.dex",
+      "oldSha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "newSha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "oldClasses": 5503,
+      "newClasses": 5503,
+      "byteEqual": true
+    },
+    {
+      "dex": "classes2.dex",
+      "oldSha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+      "newSha256": "657531ceae00fa843de69894ef19504ede393cd94acce48f5910926338de0a1d",
+      "oldClasses": 772,
+      "newClasses": 772,
+      "byteEqual": false
+    },
+    {
+      "dex": "classes3.dex",
+      "oldSha256": "c6e6095de81c50d7feca861c67e2ec0f9b3504dd1a09d8e9fcc6ccea14bfa6a8",
+      "newSha256": "d7c4c40db361148237149261b313b28ca085b005166ef150d39a3ffe08b2ca78",
+      "oldClasses": 4932,
+      "newClasses": 4962,
+      "byteEqual": false
+    }
+  ],
+  "existingClassCount": 11207,
+  "existingClassesInUnchangedDex": 5503,
+  "freshlyComparedExistingClasses": 5704,
+  "changedClasses": [
+    {
+      "owner": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;",
+      "dex": "classes2.dex",
+      "changedMethods": [
+        "run()V",
+        "sSrBoundary(IJ)V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "dex": "classes2.dex",
+      "changedMethods": [
+        "sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J",
+        "sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "dex": "classes2.dex",
+      "changedMethods": [
+        "changeToBigCard()V",
+        "changeToSmallCard()V",
+        "onAttachedToWindow()V",
+        "onDetachedFromWindow()V",
+        "sSrPage(I)V",
+        "sSrPageRequest(IZ)V",
+        "sSrPageWrite()V",
+        "setOverridePage(IZ)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>()V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "srBoundary(IJ)V",
+        "srCallback(Ljava/lang/Object;Ljava/lang/Object;)V",
+        "srEmit(Ljava/lang/Object;IIIIIIJ)J",
+        "srFailed()V",
+        "srLength(Ljava/lang/String;)I",
+        "srParam(Ljava/lang/String;)I",
+        "srPoint(Ljava/lang/Object;III)V",
+        "srRequest(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)J",
+        "srState(Ljava/lang/Object;ZZZI)V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "reset()V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "observe()Z"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "run()V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "run()V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;IZ)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "access$1000()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+        "access$1002(Z)Z",
+        "access$1100(J)Z",
+        "access$1100(JZ)V",
+        "access$1200(JJZ)V",
+        "access$1202(Z)Z",
+        "access$1302(J)J",
+        "access$1302(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;)Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+        "access$1400()J",
+        "access$1402(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;",
+        "access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+        "access$1600(JZ)V",
+        "access$1700(JJZ)V",
+        "access$1802(J)J",
+        "access$1900()J",
+        "access$2000()Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+        "access$2100()J",
+        "clearTrack(I)V",
+        "connect(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+        "disconnect(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;)V",
+        "displayDocument()Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+        "ensureHistoricalProvider()V",
+        "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V",
+        "onProgress(I)V",
+        "pausedDocumentAt(J)Z",
+        "render()V",
+        "retainedPause()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+        "retireHistoricalPause(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Z",
+        "setPosition(JZ)V",
+        "submit(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;JIIJLjava/lang/String;)Z"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "addMediaInfo(ILcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+        "removeMediaInfo(I)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "lambda$onMediaInfoChanged$2$MediaStatusManager$5(I[BZ)V",
+        "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+        "onMediaSourceChanged(I)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "close()V",
+        "connectObserved(Landroid/media/session/MediaController;)V",
+        "matchesToken(Landroid/media/session/MediaSession$Token;)Z",
+        "valid()Z"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>()V",
+        "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "run()V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>()V",
+        "<init>(Ljava/lang/ref/WeakReference;)V",
+        "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "onViewAttachedToWindow(Landroid/view/View;)V",
+        "onViewDetachedFromWindow(Landroid/view/View;)V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>()V",
+        "<init>(Ljava/lang/ref/WeakReference;)V",
+        "changed(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;Ljava/lang/String;)V",
+        "onViewAttachedToWindow(Landroid/view/View;)V",
+        "onViewDetachedFromWindow(Landroid/view/View;)V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<init>()V",
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;III)V",
+        "changed(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;Ljava/lang/String;)V",
+        "run()V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "<clinit>()V",
+        "access$000()V",
+        "access$100()J",
+        "access$100(Ljava/lang/String;)V",
+        "access$1000()Landroid/media/MediaMetadata;",
+        "access$1000()V",
+        "access$1002(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;",
+        "access$1100()V",
+        "access$1102(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;",
+        "access$1200()V",
+        "access$1202(Ljava/lang/String;)Ljava/lang/String;",
+        "access$1300()V",
+        "access$1400()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+        "access$1400()V",
+        "access$1500()Landroid/media/MediaMetadata;",
+        "access$1502(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;",
+        "access$1602(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;",
+        "access$1702(Ljava/lang/String;)Ljava/lang/String;",
+        "access$1800()V",
+        "access$1900()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+        "access$200()Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+        "access$200()V",
+        "access$300()Ljava/lang/ref/WeakReference;",
+        "access$300()V",
+        "access$400(Ljava/lang/String;)V",
+        "access$402(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+        "access$500()Ljava/lang/ref/WeakReference;",
+        "access$500()V",
+        "access$502(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;",
+        "access$600()Ljava/lang/ref/WeakReference;",
+        "access$600()V",
+        "access$700()V",
+        "access$702(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+        "access$800()Ljava/lang/ref/WeakReference;",
+        "access$800()V",
+        "access$802(Ljava/lang/ref/WeakReference;)Ljava/lang/ref/WeakReference;",
+        "access$900()V",
+        "allowOemInfo(Ljava/lang/Object;)Z",
+        "beforeSelect(I)V",
+        "bind(Ljava/lang/Object;)V",
+        "control(III)V",
+        "deliverPendingOem()V",
+        "dispatchOemInfo(Ljava/lang/Object;Ljava/lang/Object;)Z",
+        "followJoined(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z",
+        "followOem(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;I)Z",
+        "followPublic(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;Landroid/media/session/MediaController;)Z",
+        "followSelection(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)V",
+        "followTokenValid(Landroid/media/session/MediaController;)Z",
+        "followUnavailable(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)V",
+        "followerActive(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Z",
+        "init(Ljava/lang/Object;)V",
+        "latestOem(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;)Z",
+        "observeOemWait(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)V",
+        "onOemSourceChanged(Ljava/lang/Object;Ljava/lang/Object;I)V",
+        "reconnect()V",
+        "snapshotCurrent(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;Ljava/lang/Object;Landroid/view/View;Ljava/lang/Object;)Z",
+        "startFollower()V",
+        "stopFollower()V"
+      ],
+      "fieldsOrClassMetadataChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "handleUnityReceiveMessage(Ljava/lang/String;)V",
+        "init()V",
+        "onDestroy()V",
+        "sSrDisplay(I)V",
+        "sSrDisplayCallback(Ljava/lang/Object;)V",
+        "setCurrSrStatus(Z)V",
+        "setUnityPaused(Z)V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "dex": "classes3.dex",
+      "changedMethods": [
+        "hideSurfaceView()V",
+        "init(Landroid/widget/FrameLayout;Landroid/widget/FrameLayout;Landroid/app/Activity;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V",
+        "onDestroy()V",
+        "onPause()V",
+        "onResume()V",
+        "onWindowFocusChanged(Z)V",
+        "sSrFocus(IZ)V",
+        "sSrObserve(I)V",
+        "sSrSurface(I)V",
+        "showSurfaceView()V"
+      ],
+      "fieldsOrClassMetadataChanged": false
+    }
+  ],
+  "addedClasses": [
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;"
+  ],
+  "semanticUnchangedExistingClasses": 11186,
+  "stableIdentityAndCompatibility": {
+    "target": "ep32-2.0.0",
+    "originalApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "authorProfileSha256": "2cba9f5fb32ab6a9e59af805ff99bcff74472033f5dc507ed67af6cc9974383b",
+    "platformPublicKeySha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+    "platformConfigSha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41",
+    "certificateSha256": [
+      "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+    ]
+  },
+  "pinnedVerifierSha256": "44d8f281090081749cb5bf414e8e8180d588dbb9aeef4a4191ea714c6ea798e8",
+  "toolCommands": [
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-version"
+      ],
+      "startedAt": "2026-11-10T17:30:49.759+08:00",
+      "endedAt": "2026-11-10T17:30:49.848+08:00",
+      "exitCode": 0,
+      "output": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\command-00.log",
+      "outputSha256": "8c758fdfc0a30ce9211b6797e39c0691330c9b9de7bcea78286cfab2abb37c19"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-version"
+      ],
+      "startedAt": "2026-11-10T17:30:49.859+08:00",
+      "endedAt": "2026-11-10T17:30:50.023+08:00",
+      "exitCode": 0,
+      "output": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\command-01.log",
+      "outputSha256": "c34545a3d62b014e720eac612a3a3ed4d3d053bfd550257835c9b75a3e4acf8d"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\dex-helper",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java"
+      ],
+      "startedAt": "2026-11-10T17:30:50.039+08:00",
+      "endedAt": "2026-11-10T17:30:50.904+08:00",
+      "exitCode": 0,
+      "output": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\command-02.log",
+      "outputSha256": "a878c101160440b4282823c136ae91364c77c33ffec0c2115f0c224df6604172"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\dex-helper",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\v216-classes2.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\v216-classes2"
+      ],
+      "startedAt": "2026-11-10T17:30:50.991+08:00",
+      "endedAt": "2026-11-10T17:30:58.946+08:00",
+      "exitCode": 0,
+      "output": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\command-03.log",
+      "outputSha256": "4bcdbccfb54b4040467769ef4a53390aad57fac6b2f1726040171541018fbe9b"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\dex-helper",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\v216-classes3.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\v216-classes3"
+      ],
+      "startedAt": "2026-11-10T17:31:25.490+08:00",
+      "endedAt": "2026-11-10T17:32:04.557+08:00",
+      "exitCode": 0,
+      "output": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\command-04.log",
+      "outputSha256": "4c1d515f1da4c1a01772fcbf38c2704152b11aaf48ccac4a67a9711d245d9193"
+    }
+  ],
+  "runtimeVerified": false,
+  "deviceDeployed": false,
+  "remotelyPublished": false,
+  "scope": "Signed APK entry comparison. V216 changed DEX freshly disassembled with the same pinned API; V217 uses the unique final verifier readback, byte-bound to its signed DEX. Byte-identical DEX are retained without redundant disassembly. No runtime or pixel claim."
+}
