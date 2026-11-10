@@ -1,0 +1,72 @@
+[
+  {
+    "label": "compile-framework-reader",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "-encoding",
+      "UTF-8",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar",
+      "-d",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver\\StaticDexSeams.java"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "inspect-classes.dex",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes.dex-scan",
+      "^Landroid/view/SurfaceView;$",
+      "Landroid/view/SurfaceView;->setCornerRadius"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "inspect-classes2.dex",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes2.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes2.dex-scan",
+      "^Landroid/view/SurfaceView;$",
+      "Landroid/view/SurfaceView;->setCornerRadius"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "inspect-classes3.dex",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan",
+      "^Landroid/view/SurfaceView;$",
+      "Landroid/view/SurfaceView;->setCornerRadius"
+    ],
+    "exitCode": 0
+  },
+  {
+    "label": "inspect-classes4.dex",
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver",
+      "StaticDexSeams",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes4.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes4.dex-scan",
+      "^Landroid/view/SurfaceView;$",
+      "Landroid/view/SurfaceView;->setCornerRadius"
+    ],
+    "exitCode": 0
+  }
+]

@@ -1,5 +1,21 @@
 # APK 增强工作记录
 
+## 2026-11-10 SR新旧现场对照接收
+
+本次证据暂存后的全范围git diff --cached --check退出2：原始javap输出及SF转储含原生尾空白，原始字节受seal保护，不能格式化原证据消除。未执行提交；后续只对本次人工维护说明/脚本/接收JSON执行空白检查，并独立核全部原始证据的Git index字节与工作树相同，不改变任何发行校验条件。
+
+主线18:54:26–31只读6命令均0、PID前后27122，encodedviews8771298f…/SFc2d517b6…；已有decoder定义解析新252View并逐字节重建原成员。新SR父卡片left=-582，与SF position(-576,6)及窗口原点(6,6)相符，不能把新离屏解释倒填旧15:36父卡片首屏/SF左偏的不一致。当前挂载sha256sum实际exit0，7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65仍V215。19:05有限目标页日志exit0/29B/0关键词匹配，不证明历史无切页。
+
+ff85新独占比较已封存；主线实际verify_evidence.py --expected-seal ee9d443ca1d4115867c023427d9638e58791981566edf3a99da8c166787ff02e退出0（ea3674），59载荷2228273B、50来源40快照81选中记录2364标量字节64行SF均一致，verifierWrites=false。另一卡片fault_root_layout位于当前窗口仅为几何/标识结论，不能据此称用户面对错误页。触发根因、间隔事件、RT缓存/最终事务、内部场景及SR恢复仍未证明。主线先前口述19:54为换算错误，已更正北京18:54并保留原始UTC时间及纠正记录；没有改原COMMANDS或旧封存。接收FRESH-COMPARISON-RECEPTION.json；没有设备写入/新包部署/修复或单测。
+
+## 2026-11-10 V218位置诊断实际生成与生产验证
+
+接续ce7ec15后的已审r2逐方法应用，实际9直接目标/5宿主15方法（7替换8新增），保留所有未选方法原字节。保留原30历史前像并补3份真历史前像；新增sr/util生成范围固定23个OEM宿主，未覆盖其原字节。V218保持reviewed=false，仅新增被动位置诊断，不是SR恢复。
+
+实际regenerate_features.py --install会话16396退出0，报告.work/feature-generation-bwgs2wk8/report.json摘要5383d34eb582ce4f7322016fd66fce9e9f4c7fbccf67ca7ee72e6f49f05560a4，35Java/136类逐项等于已审闭包。prepare_tools.py退出0，固定旧V217验证链并准备新目录工具，282宿主检查范围；verify_combined.py会话51444退出0，总287类/1662方法/11978调用，静态错误及未解析继承成员均0，真实组合汇编DEX1599e7f9556c42a45a624bd5b63b2dc72310b407cb35842135e60fd90ec6b0bb。finalize_production.py会话92984退出0，21生产输入变化，收据patches/v218-mainline-integration-20261110/production-verification.json摘要d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3。仍未批准/提交新生产/冻结/完整构建/装车，0真实sr_position正样本，无设备写入/单元测试/远端操作。
+
+已正式交原b023会话在新独占目录v218-production-independent-review-20261110最终生产及工具三轴独审，完整构建继续等待新批准/提交/冻结；c7b8接新目录14域剩余静态审计，已完成A/B不重复。OEM回调来源分析此前主线实际finalize.py audit退出0，seal ecf4ce153129147843988c9c707b910b418edbdf0635f04a0520615ec072d90d，既有structural refs完整指令字绑定原JAR；仍缺严格SHA1认证、异常handler独立核验与现场时序，不能称SR恢复。
+
 ## 2026-11-10 V217累计生产接收
 
 最终累计独审1186载荷与16574来源由主线实际复核exit0，规范/规格/累计工具0项。主线固定接收19目标、8宿主按精确文本差异应用（唯一新增long字段另核），26旧历史前像保持并补4份真实历史前像，隔离local-tools不接收，生成类不手工拼接。实际34源码统一生成131类与独审候选逐项同摘要；280类平台/汇编检查及finalize均exit0，组合DEX与作者/独审同为58aa5a246f8af7347b5f63a37ae7b7658acaac77be39b46c2b918732224f5e30。固定收据`patches/v217-mainline-integration-20261110/production-verification.json`摘要001b12891d21f516538fab4027f88ffa396e9091011de1df33a25fb45eeea4ac，14626生产输入中75变化、14551保持。已交唯一原builder最终生产及5接收工具审查，reviewed=false，未冻结/完整构建。包含音源跟随、封面顺序、暂停保词r3及SR诊断；SR恢复、严格原生供词、第三方循环/收藏未完成或未授权实施。

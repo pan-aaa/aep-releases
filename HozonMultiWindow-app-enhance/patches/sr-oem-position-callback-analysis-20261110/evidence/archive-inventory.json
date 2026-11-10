@@ -1,0 +1,20 @@
+[
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework.jar",
+    "bytes": 17823616,
+    "sha256": "464dfddecad40b7daeb3440f5798f6fdb4bb2e59b4d08f3e81c9d43d40060df6",
+    "zipReadable": false
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-retry.jar",
+    "bytes": 30458335,
+    "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b",
+    "zipReadable": true
+  },
+  {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\framework-retry.jar",
+    "bytes": 30458335,
+    "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b",
+    "zipReadable": true
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\encodedviews.stdout",
+  "bytes": 61139,
+  "sha256": "3ec5a21035fea001e4f2fcfe968156f215bea0d80826ad248a7f2c2c77d8d772",
+  "format": "ZIP of ViewHierarchyEncoder typed property maps",
+  "zipAllCrcsValid": true,
+  "entries": [
+    {
+      "member": "dc082af com.android.vicelauncher/com.android.vicelauncher.MainActivity",
+      "bytes": 50817,
+      "compressedBytes": 4405,
+      "crc32": "0x34185665"
+    },
+    {
+      "member": "73528be com.mojoxing.light",
+      "bytes": 82353,
+      "compressedBytes": 6750,
+      "crc32": "0x255d3236"
+    },
+    {
+      "member": "a884f83 TopCarSystemBar",
+      "bytes": 3223,
+      "compressedBytes": 1525,
+      "crc32": "0x1fcc3758"
+    },
+    {
+      "member": "ff660df BottomCarSystemBar",
+      "bytes": 50231,
+      "compressedBytes": 3646,
+      "crc32": "0x9b2cc2b2"
+    },
+    {
+      "member": "dab520 Wallpaper_launcher",
+      "bytes": 9155,
+      "compressedBytes": 2393,
+      "crc32": "0xe0620294"
+    },
+    {
+      "member": "965899c com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity",
+      "bytes": 218404,
+      "compressedBytes": 15419,
+      "crc32": "0x3732bb13"
+    },
+    {
+      "member": "331e58b io.neta.music/io.neta.music.MainActivity",
+      "bytes": 14787,
+      "compressedBytes": 2631,
+      "crc32": "0x840f4202"
+    },
+    {
+      "member": "929b201 HzStatusBar",
+      "bytes": 43184,
+      "compressedBytes": 4803,
+      "crc32": "0x961bb013"
+    },
+    {
+      "member": "11c9455 com.hozonauto.splitscreenmanager",
+      "bytes": 4195,
+      "compressedBytes": 1791,
+      "crc32": "0x804011c3"
+    },
+    {
+      "member": "65586fe Launcher NavBar",
+      "bytes": 47086,
+      "compressedBytes": 4596,
+      "crc32": "0x3e89deb5"
+    },
+    {
+      "member": "8d1104 com.aispeech.lyra.view",
+      "bytes": 5269,
+      "compressedBytes": 1866,
+      "crc32": "0x681cf657"
+    },
+    {
+      "member": "1996ed2 语音形象",
+      "bytes": 9230,
+      "compressedBytes": 2363,
+      "crc32": "0xa29dfe3"
+    },
+    {
+      "member": "3a9def7 语音形象",
+      "bytes": 37279,
+      "compressedBytes": 4693,
+      "crc32": "0xe02ea5f4"
+    },
+    {
+      "member": "9e5d758 com.aispeech.lyra.view",
+      "bytes": 5435,
+      "compressedBytes": 2006,
+      "crc32": "0x17f7c2a0"
+    }
+  ],
+  "targetMember": "965899c com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity",
+  "targetBytes": 218404,
+  "targetSha256": "2abff827a347113e9deeaac95ad89ececfa56619dec96ae85c476373ed9c7bce",
+  "targetAllBytesConsumed": true,
+  "exactOriginalByteReconstruction": true,
+  "propertyNameCount": 160,
+  "viewNodeCount": 249,
+  "mapCount": 748,
+  "typedValueCount": 51858,
+  "targetPreamble": [
+    {
+      "keyId": 1,
+      "name": "window:left",
+      "keyOffset": 0,
+      "data": {
+        "offset": 3,
+        "endOffset": 8,
+        "type": "I",
+        "value": 6
+      }
+    },
+    {
+      "keyId": 2,
+      "name": "window:top",
+      "keyOffset": 8,
+      "data": {
+        "offset": 11,
+        "endOffset": 16,
+        "type": "I",
+        "value": 6
+      }
+    }
+  ],
+  "formatSource": "framework-format-byte-refs.json",
+  "formatSourceCaveat": "Hash-pinned actual framework original DEX structurally read; stored SHA1 mismatch explicitly retained, no target execution/header rewrite."
+}

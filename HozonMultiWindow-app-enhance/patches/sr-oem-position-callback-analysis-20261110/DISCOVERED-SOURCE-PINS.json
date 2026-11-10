@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\framework-format-byte-refs.json",
+      "bytes": 791624,
+      "sha256": "c4a5dd401c5d54678773e4437aede01df72e184d5ba0ae9c447f031de10690d0",
+      "snapshot": "inputs/existing-framework-format-byte-refs.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\framework-format-byte-refs.txt",
+      "bytes": 200164,
+      "sha256": "65cbd4af393090474fd22cc89b5397d3ea2e9b9fe187bb782250ee9bb7fc36ce",
+      "snapshot": "inputs/existing-framework-format-byte-refs.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inspect_encoder_format.py",
+      "bytes": 5332,
+      "sha256": "439509f99a5c0c42e63d9ecff2405806cf3434df9403158dcc563b7a8ac3eb80",
+      "snapshot": "inputs/existing-inspect_encoder_format.py.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\zip-and-format-receipt.json",
+      "bytes": 3562,
+      "sha256": "3c7f324acaad0bb2b8f8d3b7606a9d809dc44505cf695a9d5d0a46b2c9319133",
+      "snapshot": "inputs/existing-format-receipt.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\fields.tsv",
+      "bytes": 3118532,
+      "sha256": "6b9065fa96cf463b498b5c4d292ff1a90a6f3d9274bdeba914a7720d66a6c44f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\inspect-classes3.dex.stdout.txt",
+      "bytes": 39,
+      "sha256": "c60342ea0bcc34a07b8acbd160dd380d3d5dd76ae05cd1d3ada25b7358a2dd3c",
+      "snapshot": "inputs/legacy-classes3-scan.stdout.txt"
+    }
+  ]
+}

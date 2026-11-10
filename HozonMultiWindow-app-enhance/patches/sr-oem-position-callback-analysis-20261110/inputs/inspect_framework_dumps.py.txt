@@ -1,0 +1,66 @@
+"""Inspect already collected Android framework DEX as data, without loading it."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import re
+import struct
+import zlib
+import zipfile
+
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT.parents[1]
+manifest = json.loads((ROOT/'inputs/v216-reference/SHA256.json').read_text(encoding='utf-8'))
+member = 'framework-supplement/inputs/framework-retry.jar'
+row = next(r for r in manifest['files'] if r['path'] == member)
+source = BASE/'patches/v216-sr-display-isolated-20261110'/member
+raw = source.read_bytes()
+assert len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256']
+spec = importlib.util.spec_from_file_location('offline_reader', ROOT/'inputs/previous-stage/offline_dex_refs.py')
+reader = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(reader)
+reader.WANTED = {
+    'Landroid/app/Activity;': {'dump','dumpInner','dumpViewHierarchy'},
+    'Landroid/app/ActivityThread;': {'dumpActivity','handleDumpActivity'},
+    'Landroid/view/View;': {'toString','encodeProperties'},
+    'Landroid/view/ViewGroup;': {'encodeProperties'},
+    'Landroid/view/ViewDebug;': {'dump','dumpv2','dumpViewHierarchy','dumpView','dumpViewProperties','exportFields','exportMethods','dispatchCommand'},
+    'Landroid/view/ViewRootImpl;': {'dump'},
+}
+out = {'status':'static-byte-inspection-only','executedTargetCode':False,'source':str(source),
+       'bytes':len(raw),'sha256':row['sha256'],'priorManifestMatches':True,'dex':[],'methods':[]}
+with zipfile.ZipFile(source) as z:
+    integrity = []
+    for member in z.namelist():
+        if re.fullmatch(r'classes\d*\.dex', member):
+            dexraw = z.read(member)
+            integrity.append({'member':member,'bytes':len(dexraw),'sha256':hashlib.sha256(dexraw).hexdigest(),
+                'adler32Valid':struct.unpack_from('<I',dexraw,8)[0] == zlib.adler32(dexraw[12:]) & 0xffffffff,
+                'sha1SignatureValid':dexraw[12:32] == hashlib.sha1(dexraw[32:]).digest()})
+    if not all(r['adler32Valid'] and r['sha1SignatureValid'] for r in integrity):
+        failure = {k:v for k,v in out.items() if k not in ['dex','methods']}
+        failure.update({'status':'not-parsed-integrity-check-failed','dex':integrity,
+                        'firstAttempt':'Strict offline reader stopped at DEX SHA1 assertion. No code parsed or integrity checks bypassed.',
+                        'effect':'Cannot use this new framework inspection to prove dump availability/private fields. Actual 15:21 client dump is independent observed evidence.'})
+        (ROOT/'analysis/framework-dump-inspection-failure.json').write_text(json.dumps(failure,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps({'status':failure['status'],'dex':len(integrity),'signatureFailures':sum(not r['sha1SignatureValid'] for r in integrity)}))
+        raise SystemExit(2)
+    for member in z.namelist():
+        if not re.fullmatch(r'classes\d*\.dex', member):
+            continue
+        dexraw = z.read(member)
+        dex = reader.Dex(dexraw)
+        out['dex'].append({'member':member,'sha256':hashlib.sha256(dexraw).hexdigest(),'checksumAndSignatureVerified':True})
+        for index,identity,flags,code in dex.definitions():
+            out['methods'].append({'dex':member,'owner':identity[0],'name':identity[1],'prototype':identity[2],
+                                  'accessFlags':flags,'codeOffset':code,'code':dex.instructions(code)})
+assert set(reader.WANTED) == {m['owner'] for m in out['methods']}
+(ROOT/'analysis/framework-dump-byte-refs.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+lines = []
+for m in out['methods']:
+    lines.append(f"METHOD {m['dex']} {m['owner']}->{m['name']}{m['prototype']} codeOffset={m['codeOffset']:#x}")
+    for r in m['code']['instructions'] if m['code'] else []:
+        refs = {k:v for k,v in r.items() if k in ['string','field','invoke','type']}
+        lines.append(f"  +{r['codeUnit']:04x} {r['opcode']:>4} {' '.join(r['raw'])} "+json.dumps(refs,ensure_ascii=False))
+(ROOT/'analysis/framework-dump-byte-refs.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+print(json.dumps({'sourceSha256':row['sha256'],'selectedMethods':len(out['methods']),'owners':len(reader.WANTED),'dexCount':len(out['dex']),'staticOnly':True}))

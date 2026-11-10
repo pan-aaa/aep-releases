@@ -1,0 +1,353 @@
+{
+  "status": "observed-standard-view-properties-in-window-surface-offscreen",
+  "sourceCommands": [
+    {
+      "name": "pid-before",
+      "args": [
+        "shell",
+        "pidof",
+        "com.hozonauto.multiwindow"
+      ],
+      "startUtc": "2026-11-10T07:36:39.454427+00:00",
+      "endUtc": "2026-11-10T07:36:39.944119+00:00",
+      "exitCode": 0,
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77"
+    },
+    {
+      "name": "encodedviews",
+      "args": [
+        "exec-out",
+        "cmd",
+        "window",
+        "dump-visible-window-views"
+      ],
+      "startUtc": "2026-11-10T07:36:39.944875+00:00",
+      "endUtc": "2026-11-10T07:36:41.110244+00:00",
+      "exitCode": 0,
+      "bytes": 61139,
+      "sha256": "3ec5a21035fea001e4f2fcfe968156f215bea0d80826ad248a7f2c2c77d8d772"
+    },
+    {
+      "name": "surface",
+      "args": [
+        "shell",
+        "dumpsys",
+        "SurfaceFlinger"
+      ],
+      "startUtc": "2026-11-10T07:36:41.110871+00:00",
+      "endUtc": "2026-11-10T07:36:42.687628+00:00",
+      "exitCode": 0,
+      "bytes": 194821,
+      "sha256": "53f0b6dd3293f68a84671a7998ace151854db5036d6864b830a2ab93b33cdbbf"
+    },
+    {
+      "name": "pid-after",
+      "args": [
+        "shell",
+        "pidof",
+        "com.hozonauto.multiwindow"
+      ],
+      "startUtc": "2026-11-10T07:36:42.688425+00:00",
+      "endUtc": "2026-11-10T07:36:43.082295+00:00",
+      "exitCode": 0,
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77"
+    }
+  ],
+  "pid": "27122",
+  "encodedWindowOrigin": {
+    "window:left": 6,
+    "window:top": 6
+  },
+  "ancestorCountIncludingSurface": 10,
+  "standardScrollTranslationRotationZero": true,
+  "standardScaleAlphaTransitionAlphaOne": true,
+  "viewVisibilityAllVisible": true,
+  "viewExplicitClipBoundsAllNullEncoding": true,
+  "parentClipChildrenToPaddingTrueZeroPadding": true,
+  "surfaceViewLocalBounds": [
+    0,
+    0,
+    582,
+    648
+  ],
+  "standardPropertiesDerivedScreenBounds": [
+    6,
+    6,
+    588,
+    654
+  ],
+  "surfaceObservedScreenBoundsBeforeCrop": [
+    -576,
+    6,
+    6,
+    654
+  ],
+  "surfaceParentWindowCrop": [
+    6,
+    6,
+    588,
+    1080
+  ],
+  "surfaceVisibleRegionEmpty": true,
+  "surfaceEffectiveLayerBounds": [
+    582,
+    0,
+    582,
+    648
+  ],
+  "targetSurfaceInOutputLayers": false,
+  "differenceX": -582,
+  "plainPageOrAncestorScrollExplainsDisplacement": false,
+  "viewSurfaceStandardGeometryMismatchObserved": true,
+  "unexportedPropertyNames": {
+    "currentPage": [],
+    "overridePage": [],
+    "isMoveFromUser": [],
+    "mScreenRect": [],
+    "mRTLastReportedPosition": [],
+    "mRTHandlingPositionUpdates": [],
+    "mClipSurfaceToBounds": [],
+    "clipToOutline": [],
+    "animationMatrix": []
+  },
+  "sameAtomicInstant": false,
+  "collectedSequentially": true,
+  "boundary": "Standard runtime View geometry is within window, adjacent composition Surface is one page left. Unexported render/animation matrix, outline state and private SurfaceView position fields are not proven by this data.",
+  "triggerRootCauseProven": false,
+  "nativeFullSceneRenderingProven": false,
+  "repairCandidateCreated": false,
+  "surfaceComposition": [
+    {
+      "line": 265,
+      "text": "* Layer 0xb400007ec90c5e00 (SurfaceView - com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0)"
+    },
+    {
+      "line": 266,
+      "text": "      isSecure=false geomUsesSourceCrop=true geomBufferUsesDisplayInverseTransform=false geomLayerTransform 0x00000000 (ROT_0 ) 0x01 (TRANSLATE )"
+    },
+    {
+      "line": 267,
+      "text": "    1.0000  0.0000  -576.0000"
+    },
+    {
+      "line": 268,
+      "text": "    0.0000  1.0000  6.0000"
+    },
+    {
+      "line": 269,
+      "text": "    0.0000  0.0000  1.0000"
+    },
+    {
+      "line": 270,
+      "text": ""
+    },
+    {
+      "line": 271,
+      "text": "      geomBufferSize=[0 0 582 648] geomContentCrop=[0 0 582 648] geomCrop=[0 0 582 648] geomBufferTransform=0 "
+    },
+    {
+      "line": 272,
+      "text": "        Region transparentRegionHint (this=0xb400007e1907e240, count=1)"
+    },
+    {
+      "line": 273,
+      "text": "    [  0,   0,   0,   0]"
+    },
+    {
+      "line": 274,
+      "text": "      geomLayerBounds=[582.000000 0.000000 582.000000 648.000000]       shadowRadius=0.000000 "
+    },
+    {
+      "line": 275,
+      "text": "      blend=NONE (1) alpha=1.000000 backgroundBlurRadius=0 "
+    },
+    {
+      "line": 276,
+      "text": "      type=0 appId=0 composition type=DEVICE (2) "
+    },
+    {
+      "line": 277,
+      "text": "      buffer: slot=2 buffer=0xb400007dd907a930 "
+    },
+    {
+      "line": 278,
+      "text": "      sideband stream=0x0 "
+    },
+    {
+      "line": 279,
+      "text": "      color=[0.000000 0.000000 0.000000] "
+    },
+    {
+      "line": 280,
+      "text": "      isOpaque=true hasProtectedContent=false isColorspaceAgnostic=false dataspace=UNKNOWN (0) hdr metadata types=0 colorTransform=[[1.000,0.000,0.000,0.000][0.000,1.000,0.000,0.000][0.000,0.000,1.000,0.000][0.000,0.000,0.000,1.000]]"
+    }
+  ],
+  "surfaceTree": [
+    {
+      "line": 1687,
+      "text": "+ BufferQueueLayer (SurfaceView - com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0)"
+    },
+    {
+      "line": 1688,
+      "text": "  Region TransparentRegion (this=0 count=0)"
+    },
+    {
+      "line": 1689,
+      "text": "  Region VisibleRegion (this=0 count=0)"
+    },
+    {
+      "line": 1690,
+      "text": "  Region SurfaceDamageRegion (this=0 count=0)"
+    },
+    {
+      "line": 1691,
+      "text": "      layerStack=   0, z=       -2, pos=(-576,6), size=( 582, 648), crop=[  0,   0, 582, 648], cornerRadius=0.000000, isProtected=0, isOpaque=1, invalidate=0, dataspace=Default, defaultPixelFormat=RGBA_8888, backgroundBlurRadius=0, color=(0.000,0.000,0.000,1.000), flags=0x00000002, tr=[0.00, 0.00][0.00, 0.00]"
+    },
+    {
+      "line": 1692,
+      "text": "      parent=Bounds for - com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0"
+    },
+    {
+      "line": 1693,
+      "text": "      zOrderRelativeOf=com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0"
+    },
+    {
+      "line": 1694,
+      "text": "      activeBuffer=[ 582x 648: 640,RGBA_8888], tr=[0.00, 0.00][0.00, 0.00] queued-frames=0, mRefreshPending=1, metadata={}, cornerRadiusCrop=[0.00, 0.00, 0.00, 0.00],  shadowRadius=0.000, "
+    }
+  ],
+  "boundsTree": [
+    {
+      "line": 1704,
+      "text": "+ ContainerLayer (Bounds for - com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0)"
+    },
+    {
+      "line": 1705,
+      "text": "  Region TransparentRegion (this=0 count=0)"
+    },
+    {
+      "line": 1706,
+      "text": "  Region VisibleRegion (this=0 count=0)"
+    },
+    {
+      "line": 1707,
+      "text": "  Region SurfaceDamageRegion (this=0 count=0)"
+    },
+    {
+      "line": 1708,
+      "text": "      layerStack=   0, z=        0, pos=(6,6), size=(   0,   0), crop=[  0,   0, 582, 1074], cornerRadius=0.000000, isProtected=0, isOpaque=0, invalidate=1, dataspace=Default, defaultPixelFormat=Unknown/None, backgroundBlurRadius=0, color=(0.000,0.000,0.000,1.000), flags=0x00000000, tr=[0.00, 0.00][0.00, 0.00]"
+    },
+    {
+      "line": 1709,
+      "text": "      parent=com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0"
+    },
+    {
+      "line": 1710,
+      "text": "      zOrderRelativeOf=none"
+    },
+    {
+      "line": 1711,
+      "text": "      activeBuffer=[   0x   0:   0,Unknown/None], tr=[0.00, 0.00][0.00, 0.00] queued-frames=0, mRefreshPending=0, metadata={}, cornerRadiusCrop=[0.00, 0.00, 0.00, 0.00],  shadowRadius=0.000, "
+    }
+  ],
+  "allOutputLayerEntries": [
+    {
+      "line": 792,
+      "text": "  - Output Layer 0xb400007e49090c10(com.android.vicelauncher/com.android.vicelauncher.MainActivity#0)"
+    },
+    {
+      "line": 807,
+      "text": "  - Output Layer 0xb400007e4908e320(#7)"
+    },
+    {
+      "line": 820,
+      "text": "  - Output Layer 0xb400007e49081ea0(TopCarSystemBar#0)"
+    },
+    {
+      "line": 833,
+      "text": "  - Output Layer 0xb400007e490a63f0(BottomCarSystemBar#0)"
+    },
+    {
+      "line": 876,
+      "text": "  - Output Layer 0xb400007e49097680(Wallpaper_launcher#0)"
+    },
+    {
+      "line": 895,
+      "text": "  - Output Layer 0xb400007e49093d30(com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0)"
+    },
+    {
+      "line": 908,
+      "text": "  - Output Layer 0xb400007e4909afd0(io.neta.music/io.neta.music.MainActivity#0)"
+    },
+    {
+      "line": 921,
+      "text": "  - Output Layer 0xb400007e4908a9d0(HzStatusBar#0)"
+    },
+    {
+      "line": 934,
+      "text": "  - Output Layer 0xb400007e490b2040(#2)"
+    },
+    {
+      "line": 948,
+      "text": "  - Output Layer 0xb400007e49089970(Launcher NavBar#0)"
+    },
+    {
+      "line": 961,
+      "text": "  - Output Layer 0xb400007e490aef20(#1)"
+    },
+    {
+      "line": 974,
+      "text": "  - Output Layer 0xb400007e490880e0(语音形象#0)"
+    },
+    {
+      "line": 987,
+      "text": "  - Output Layer 0xb400007e490a1a40(语音形象#1)"
+    },
+    {
+      "line": 1000,
+      "text": "  - Output Layer 0xb400007e490924a0(#0)"
+    },
+    {
+      "line": 1030,
+      "text": "  - Output Layer 0xb400007e49096620(Wallpaper_launcher#0)"
+    },
+    {
+      "line": 1048,
+      "text": "  - Output Layer 0xb400007e490a01b0(com.hozonauto.multiwindow/com.hozonauto.multiwindow.MainActivity#0)"
+    },
+    {
+      "line": 1060,
+      "text": "  - Output Layer 0xb400007e490b1810(io.neta.music/io.neta.music.MainActivity#0)"
+    },
+    {
+      "line": 1072,
+      "text": "  - Output Layer 0xb400007e49096e50(HzStatusBar#0)"
+    },
+    {
+      "line": 1084,
+      "text": "  - Output Layer 0xb400007e490adec0(#2)"
+    },
+    {
+      "line": 1097,
+      "text": "  - Output Layer 0xb400007e49083f60(Launcher NavBar#0)"
+    },
+    {
+      "line": 1109,
+      "text": "  - Output Layer 0xb400007e490857f0(#1)"
+    },
+    {
+      "line": 1121,
+      "text": "  - Output Layer 0xb400007e49095df0(语音形象#0)"
+    },
+    {
+      "line": 1133,
+      "text": "  - Output Layer 0xb400007e49079370(语音形象#1)"
+    },
+    {
+      "line": 1145,
+      "text": "  - Output Layer 0xb400007e490a84b0(#0)"
+    }
+  ]
+}

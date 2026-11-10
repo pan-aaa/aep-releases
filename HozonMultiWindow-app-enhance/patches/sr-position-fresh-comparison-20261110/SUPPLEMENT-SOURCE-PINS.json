@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\read_page_log.py",
+      "bytes": 1331,
+      "sha256": "d372398d788e030bcce4416457481d09de011d71b2f2a5a019e2a8769d6a2916",
+      "snapshot": "inputs/fresh/read_page_log.py"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\PAGE-LOG-RECEIPT.json",
+      "bytes": 602,
+      "sha256": "e0333b3d6629fdc3c1d59fc145cca263355c92aa1e992bd64ff068ee74c2e83b",
+      "snapshot": "inputs/fresh/PAGE-LOG-RECEIPT.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\page-log.stdout.bin",
+      "bytes": 29,
+      "sha256": "1a817bd8dcdb385d84f5f164b69d7d2c8ec45883dea5e3326936746fb6749a2b",
+      "snapshot": "inputs/fresh/page-log.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\page-log.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/page-log.stderr.bin"
+    }
+  ],
+  "scope": "existing page-log result only; capture script not run by this task",
+  "historicalCompletenessProven": false
+}

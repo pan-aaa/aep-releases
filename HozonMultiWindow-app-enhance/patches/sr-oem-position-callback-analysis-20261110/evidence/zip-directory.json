@@ -1,0 +1,184 @@
+[
+  {
+    "name": "classes.dex",
+    "bytes": 9419916,
+    "compressedBytes": 9419916,
+    "crc32": "6916accd",
+    "compression": 0
+  },
+  {
+    "name": "classes2.dex",
+    "bytes": 9676332,
+    "compressedBytes": 9676332,
+    "crc32": "47feb532",
+    "compression": 0
+  },
+  {
+    "name": "classes3.dex",
+    "bytes": 9946556,
+    "compressedBytes": 9946556,
+    "crc32": "0c9130ee",
+    "compression": 0
+  },
+  {
+    "name": "classes4.dex",
+    "bytes": 1399140,
+    "compressedBytes": 1399140,
+    "crc32": "bda24e51",
+    "compression": 0
+  },
+  {
+    "name": "res/vendor.mime.types",
+    "bytes": 0,
+    "compressedBytes": 2,
+    "crc32": "00000000",
+    "compression": 8
+  },
+  {
+    "name": "res/debian.mime.types",
+    "bytes": 12022,
+    "compressedBytes": 3703,
+    "crc32": "34deb1f6",
+    "compression": 8
+  },
+  {
+    "name": "res/android.mime.types",
+    "bytes": 2150,
+    "compressedBytes": 793,
+    "crc32": "4d645d5e",
+    "compression": 8
+  },
+  {
+    "name": "android/widget/Toast_compat_config.xml",
+    "bytes": 438,
+    "compressedBytes": 317,
+    "crc32": "06a00366",
+    "compression": 8
+  },
+  {
+    "name": "android/telephony/TelephonyRegistryManager_compat_config.xml",
+    "bytes": 404,
+    "compressedBytes": 281,
+    "crc32": "8f0286e2",
+    "compression": 8
+  },
+  {
+    "name": "android/telephony/TelephonyManager_compat_config.xml",
+    "bytes": 862,
+    "compressedBytes": 410,
+    "crc32": "849b1c8b",
+    "compression": 8
+  },
+  {
+    "name": "android/telephony/SmsManager_compat_config.xml",
+    "bytes": 406,
+    "compressedBytes": 280,
+    "crc32": "179c8641",
+    "compression": 8
+  },
+  {
+    "name": "android/telephony/PreciseDataConnectionState_compat_config.xml",
+    "bytes": 482,
+    "compressedBytes": 307,
+    "crc32": "a358a3d9",
+    "compression": 8
+  },
+  {
+    "name": "android/telephony/PhoneStateListener_compat_config.xml",
+    "bytes": 719,
+    "compressedBytes": 428,
+    "crc32": "a9178663",
+    "compression": 8
+  },
+  {
+    "name": "android/provider/Telephony.Carriers_compat_config.xml",
+    "bytes": 628,
+    "compressedBytes": 411,
+    "crc32": "c4811a6e",
+    "compression": 8
+  },
+  {
+    "name": "android/permission/PermissionControllerService_compat_config.xml",
+    "bytes": 565,
+    "compressedBytes": 365,
+    "crc32": "14467705",
+    "compression": 8
+  },
+  {
+    "name": "android/os/Environment_compat_config.xml",
+    "bytes": 2175,
+    "compressedBytes": 763,
+    "crc32": "3f220c77",
+    "compression": 8
+  },
+  {
+    "name": "android/location/LocationManager_compat_config.xml",
+    "bytes": 1583,
+    "compressedBytes": 555,
+    "crc32": "f93fabc8",
+    "compression": 8
+  },
+  {
+    "name": "android/database/ContentObserver_compat_config.xml",
+    "bytes": 704,
+    "compressedBytes": 446,
+    "crc32": "a724c959",
+    "compression": 8
+  },
+  {
+    "name": "android/content/pm/parsing/result/ParseInput.DeferredError_compat_config.xml",
+    "bytes": 1553,
+    "compressedBytes": 686,
+    "crc32": "b214bdfe",
+    "compression": 8
+  },
+  {
+    "name": "android/content/pm/PackageManager_compat_config.xml",
+    "bytes": 563,
+    "compressedBytes": 380,
+    "crc32": "988a2e58",
+    "compression": 8
+  },
+  {
+    "name": "android/content/om/OverlayManager_compat_config.xml",
+    "bytes": 897,
+    "compressedBytes": 547,
+    "crc32": "167c79d8",
+    "compression": 8
+  },
+  {
+    "name": "android/app/backup/BackupManager_compat_config.xml",
+    "bytes": 547,
+    "compressedBytes": 365,
+    "crc32": "29e4d170",
+    "compression": 8
+  },
+  {
+    "name": "android/app/SharedPreferencesImpl_compat_config.xml",
+    "bytes": 620,
+    "compressedBytes": 343,
+    "crc32": "97c70b90",
+    "compression": 8
+  },
+  {
+    "name": "android/app/AppOpsManager_compat_config.xml",
+    "bytes": 589,
+    "compressedBytes": 387,
+    "crc32": "6409384f",
+    "compression": 8
+  },
+  {
+    "name": "android/accessibilityservice/AccessibilityServiceInfo_compat_config.xml",
+    "bytes": 613,
+    "compressedBytes": 382,
+    "crc32": "61da4f1c",
+    "compression": 8
+  },
+  {
+    "name": "META-INF/MANIFEST.MF",
+    "bytes": 45,
+    "compressedBytes": 47,
+    "crc32": "9966cae3",
+    "compression": 8
+  }
+]

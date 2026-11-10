@@ -1,0 +1,56 @@
+[
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-retry.jar",
+    "path": "framework-supplement/inputs/framework-retry.jar",
+    "bytes": 30458335,
+    "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\FRAMEWORK-INSPECTION.json",
+    "path": "framework-supplement/inputs/FRAMEWORK-INSPECTION.json",
+    "bytes": 608,
+    "sha256": "2a1c63b2fd6fbe577a207fd47aff73cf442f385ba2b3304c97429c814258ccf4"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\INSPECTION-COMMANDS.json",
+    "path": "framework-supplement/inputs/INSPECTION-COMMANDS.json",
+    "bytes": 3668,
+    "sha256": "7613e7ea5629b02c8b6a02fb5c64eab5fe39e89cdd138c3d96bc771a531e822c"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\COMMANDS.json",
+    "path": "framework-supplement/inputs/COMMANDS.json",
+    "bytes": 2319,
+    "sha256": "a1023549f69b16ba9f512db4853b8aeab77541f2a2b5916f6d7fc8c25793cd16"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-sha256-before.stdout.txt",
+    "path": "framework-supplement/inputs/framework-sha256-before.stdout.txt",
+    "bytes": 99,
+    "sha256": "2ef33e6680bd0602a3f33308599a28c4b63cfd6c287f700332a85c57dd850d5f"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\mounted-apk-sha256.stdout.txt",
+    "path": "framework-supplement/inputs/mounted-apk-sha256.stdout.txt",
+    "bytes": 122,
+    "sha256": "a05a76daedf4a73b014dc8b53d4639ba2de0161d98646fabec04508603a92bb7"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\pid-before.stdout.txt",
+    "path": "framework-supplement/inputs/pid-before.stdout.txt",
+    "bytes": 7,
+    "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\sr-live-logcat.txt",
+    "path": "framework-supplement/inputs/sr-live-logcat.txt",
+    "bytes": 361,
+    "sha256": "578ddaace73de926a11f71a2f44f00c347ab931ed35d9ab16a58756984fe7f4b"
+  },
+  {
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+    "path": "framework-supplement/inputs/classes3.dex-scan/smali/android/view/SurfaceView.smali",
+    "bytes": 148628,
+    "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+  }
+]

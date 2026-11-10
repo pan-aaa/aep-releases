@@ -1,0 +1,599 @@
+{
+  "argv": [
+    "rg",
+    "-l",
+    "-uu",
+    "-F",
+    "-e",
+    "Landroid/view/SurfaceView$1;",
+    "-e",
+    "android.view.SurfaceView$1",
+    "-g",
+    "*.smali",
+    "-g",
+    "*.java",
+    "-g",
+    "*.txt",
+    "-g",
+    "*.json",
+    "-g",
+    "*.tsv",
+    "-g",
+    "*.md",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-production-independent-review-recovery-20261110\\evidence\\supplement"
+  ],
+  "exitCode": 0,
+  "stderr": "",
+  "scopes": [
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-production-independent-review-recovery-20261110\\evidence\\supplement"
+  ],
+  "files": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\fields.tsv",
+      "bytes": 3118532,
+      "sha256": "6b9065fa96cf463b498b5c4d292ff1a90a6f3d9274bdeba914a7720d66a6c44f",
+      "hits": [
+        {
+          "line": 25896,
+          "text": "Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\t4112",
+          "characters": 68
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\methods.tsv",
+      "bytes": 5403759,
+      "sha256": "f26a674f3d5dffe57cde0762c6e8f5035d6b2da3cc8924d21cfc958b4796d836",
+      "hits": [
+        {
+          "line": 23441,
+          "text": "Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V\t65536\ttrue",
+          "characters": 76
+        },
+        {
+          "line": 23442,
+          "text": "Landroid/view/SurfaceView$1;->positionChanged(JIIII)V\t1\ttrue",
+          "characters": 60
+        },
+        {
+          "line": 23443,
+          "text": "Landroid/view/SurfaceView$1;->positionLost(J)V\t1\ttrue",
+          "characters": 53
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\types.tsv",
+      "bytes": 698204,
+      "sha256": "edfc1b96fbe757f0c5aa113f5add0f74129f6c53dcfefd71fb2e2dfb5c36cd47",
+      "hits": [
+        {
+          "line": 3383,
+          "text": "Landroid/view/SurfaceView$1;\tLjava/lang/Object;\tLandroid/graphics/RenderNode$PositionUpdateListener;\t0\tSurfaceView.java",
+          "characters": 119
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\framework-format-byte-refs.json",
+      "bytes": 791624,
+      "sha256": "c4a5dd401c5d54678773e4437aede01df72e184d5ba0ae9c447f031de10690d0",
+      "hits": [
+        {
+          "line": 2501,
+          "text": "      \"owner\": \"Landroid/view/SurfaceView$1;\",",
+          "characters": 46
+        },
+        {
+          "line": 2523,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2549,
+          "text": "      \"owner\": \"Landroid/view/SurfaceView$1;\",",
+          "characters": 46
+        },
+        {
+          "line": 2571,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2608,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2636,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2673,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2721,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2769,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2817,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2873,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2913,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 2923,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3039,
+          "text": "      \"owner\": \"Landroid/view/SurfaceView$1;\",",
+          "characters": 46
+        },
+        {
+          "line": 3061,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3159,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3199,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3281,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3318,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3355,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3466,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3495,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3545,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3576,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3614,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3635,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3664,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3695,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3724,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3755,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3783,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3803,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 3850,
+          "text": "            \"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"",
+          "characters": 86
+        },
+        {
+          "line": 12609,
+          "text": "            \"type\": \"Landroid/view/SurfaceView$1;\"",
+          "characters": 50
+        },
+        {
+          "line": 12620,
+          "text": "            \"invoke\": \"Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V\"",
+          "characters": 89
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\framework-format-byte-refs.txt",
+      "bytes": 200164,
+      "sha256": "65cbd4af393090474fd22cc89b5397d3ea2e9b9fe187bb782250ee9bb7fc36ce",
+      "hits": [
+        {
+          "line": 232,
+          "text": "METHOD classes3.dex Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V codeOffset=0x2a8108",
+          "characters": 105
+        },
+        {
+          "line": 233,
+          "text": "  +0000 0x5b 015b 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 236,
+          "text": "METHOD classes3.dex Landroid/view/SurfaceView$1;->positionChanged(JIIII)V codeOffset=0x2a8124",
+          "characters": 93
+        },
+        {
+          "line": 237,
+          "text": "  +0000 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 241,
+          "text": "  +0007 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 244,
+          "text": "  +000c 0x54 3154 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 248,
+          "text": "  +0013 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 253,
+          "text": "  +001d 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 258,
+          "text": "  +0027 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 263,
+          "text": "  +0031 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 269,
+          "text": "  +003c 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 273,
+          "text": "  +0045 0x54 3054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 274,
+          "text": "  +0047 0x54 3154 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 287,
+          "text": "METHOD classes3.dex Landroid/view/SurfaceView$1;->positionLost(J)V codeOffset=0x2a8210",
+          "characters": 86
+        },
+        {
+          "line": 288,
+          "text": "  +0000 0x54 8054 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 299,
+          "text": "  +0012 0x54 8354 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 303,
+          "text": "  +001b 0x54 8354 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 312,
+          "text": "  +002b 0x54 8354 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 316,
+          "text": "  +0032 0x54 8354 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 320,
+          "text": "  +0039 0x54 8454 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 332,
+          "text": "  +0050 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 335,
+          "text": "  +0056 0x54 8654 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 340,
+          "text": "  +0061 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 343,
+          "text": "  +0068 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 347,
+          "text": "  +0070 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 349,
+          "text": "  +0075 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 352,
+          "text": "  +007b 0x54 8654 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 355,
+          "text": "  +0082 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 358,
+          "text": "  +0088 0x54 8654 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 361,
+          "text": "  +008f 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 364,
+          "text": "  +0094 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 366,
+          "text": "  +0098 0x54 8554 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 371,
+          "text": "  +00a2 0x54 8154 3173 {\"field\": \"Landroid/view/SurfaceView$1;->this$0:Landroid/view/SurfaceView;\"}",
+          "characters": 99
+        },
+        {
+          "line": 1251,
+          "text": "  +00be 0x22 0122 0c0b {\"type\": \"Landroid/view/SurfaceView$1;\"}",
+          "characters": 63
+        },
+        {
+          "line": 1252,
+          "text": "  +00c0 0x70 2070 56e4 0061 {\"invoke\": \"Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V\"}",
+          "characters": 107
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\v216-reference\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\DIAGNOSTIC-CONTRACT.md",
+      "bytes": 11159,
+      "sha256": "e683d3e3c18019b15ab1b6b2f5ed6e81684787e2c72845fa895bee0010e751b0",
+      "hits": [
+        {
+          "line": 47,
+          "text": "| 新旧 RT 事件 | `android.view.SurfaceView$1.positionChanged(JIIII)V` 的 frame/Rect、`positionLost(J)V`，以及 ownership 改变前后；只有已存在 TSV 声明，没有实际 OEM 内层方法体，必须先补合规可验证定义才能设计插入点 |",
+          "characters": 164
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\evidence\\framework-methods.txt",
+      "bytes": 26080,
+      "sha256": "99416a97d7829b98846762cccb08fea87df2fbcfdd5a6e7aee0c29363cf3e960",
+      "hits": [
+        {
+          "line": 13,
+          "text": "464:     new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 54
+        },
+        {
+          "line": 15,
+          "text": "466:     invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 98
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\evidence\\framework-position-callback-declarations.txt",
+      "bytes": 198,
+      "sha256": "84b41f50413f4ddd1d12266a33197338bc56d9965b1b45fbf0977ca5855bc170",
+      "hits": [
+        {
+          "line": 2,
+          "text": "23442: Landroid/view/SurfaceView$1;->positionChanged(JIIII)V\t1\ttrue",
+          "characters": 67
+        },
+        {
+          "line": 3,
+          "text": "23443: Landroid/view/SurfaceView$1;->positionLost(J)V\t1\ttrue",
+          "characters": 60
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\inputs\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-production-independent-review-recovery-20261110\\evidence\\supplement\\4-SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "hits": [
+        {
+          "line": 464,
+          "text": "    new-instance v1, Landroid/view/SurfaceView$1;",
+          "characters": 49
+        },
+        {
+          "line": 466,
+          "text": "    invoke-direct {v1, p0}, Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+          "characters": 93
+        }
+      ]
+    }
+  ],
+  "boundary": "Bounded existing framework-related text exports only; no target binary parsing or claim about every local archive."
+}

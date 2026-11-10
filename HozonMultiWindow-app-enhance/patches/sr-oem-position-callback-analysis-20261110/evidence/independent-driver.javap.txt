@@ -1,0 +1,185 @@
+Compiled from "SelectedDex.java"
+public final class SelectedDex {
+  public SelectedDex();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static void main(java.lang.String[]) throws java.lang.Exception;
+    Code:
+       0: aload_0
+       1: arraylength
+       2: iconst_3
+       3: if_icmpeq     16
+       6: new           #7                  // class java/lang/IllegalArgumentException
+       9: dup
+      10: ldc           #9                  // String dex output wanted
+      12: invokespecial #11                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      15: athrow
+      16: new           #14                 // class com/android/tools/smali/dexlib2/Opcodes
+      19: dup
+      20: bipush        28
+      22: iconst_m1
+      23: invokespecial #16                 // Method com/android/tools/smali/dexlib2/Opcodes."<init>":(II)V
+      26: astore_1
+      27: new           #19                 // class com/android/tools/smali/dexlib2/dexbacked/DexBackedDexFile
+      30: dup
+      31: aload_1
+      32: aload_0
+      33: iconst_0
+      34: aaload
+      35: iconst_0
+      36: anewarray     #21                 // class java/lang/String
+      39: invokestatic  #23                 // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+      42: invokestatic  #29                 // Method java/nio/file/Files.readAllBytes:(Ljava/nio/file/Path;)[B
+      45: iconst_0
+      46: invokespecial #35                 // Method com/android/tools/smali/dexlib2/dexbacked/DexBackedDexFile."<init>":(Lcom/android/tools/smali/dexlib2/Opcodes;[BI)V
+      49: astore_2
+      50: new           #38                 // class java/util/HashSet
+      53: dup
+      54: aload_0
+      55: iconst_2
+      56: aaload
+      57: iconst_0
+      58: anewarray     #21                 // class java/lang/String
+      61: invokestatic  #23                 // Method java/nio/file/Paths.get:(Ljava/lang/String;[Ljava/lang/String;)Ljava/nio/file/Path;
+      64: invokestatic  #40                 // Method java/nio/file/Files.readAllLines:(Ljava/nio/file/Path;)Ljava/util/List;
+      67: invokespecial #44                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+      70: astore_3
+      71: new           #47                 // class java/util/LinkedHashSet
+      74: dup
+      75: invokespecial #49                 // Method java/util/LinkedHashSet."<init>":()V
+      78: astore        4
+      80: aload_2
+      81: getfield      #50                 // Field com/android/tools/smali/dexlib2/dexbacked/DexBackedDexFile.classSection:Lcom/android/tools/smali/dexlib2/dexbacked/DexBackedDexFile$10;
+      84: invokevirtual #54                 // Method com/android/tools/smali/dexlib2/dexbacked/DexBackedDexFile$10.iterator:()Ljava/util/Iterator;
+      87: astore        5
+      89: aload         5
+      91: invokeinterface #60,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      96: ifeq          144
+      99: aload         5
+     101: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     106: astore        6
+     108: aload         6
+     110: checkcast     #70                 // class com/android/tools/smali/dexlib2/iface/ClassDef
+     113: astore        7
+     115: aload_3
+     116: aload         7
+     118: invokeinterface #72,  1           // InterfaceMethod com/android/tools/smali/dexlib2/iface/ClassDef.getType:()Ljava/lang/String;
+     123: invokeinterface #76,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+     128: ifeq          141
+     131: aload         4
+     133: aload         7
+     135: invokeinterface #82,  2           // InterfaceMethod java/util/Set.add:(Ljava/lang/Object;)Z
+     140: pop
+     141: goto          89
+     144: new           #85                 // class java/io/File
+     147: dup
+     148: aload_0
+     149: iconst_1
+     150: aaload
+     151: invokespecial #87                 // Method java/io/File."<init>":(Ljava/lang/String;)V
+     154: astore        5
+     156: aload         5
+     158: invokevirtual #88                 // Method java/io/File.mkdirs:()Z
+     161: pop
+     162: new           #91                 // class com/android/tools/smali/util/ClassFileNameHandler
+     165: dup
+     166: aload         5
+     168: invokespecial #93                 // Method com/android/tools/smali/util/ClassFileNameHandler."<init>":(Ljava/io/File;)V
+     171: astore        6
+     173: new           #96                 // class com/android/tools/smali/baksmali/BaksmaliOptions
+     176: dup
+     177: invokespecial #98                 // Method com/android/tools/smali/baksmali/BaksmaliOptions."<init>":()V
+     180: astore        7
+     182: aload         4
+     184: invokeinterface #99,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     189: astore        8
+     191: aload         8
+     193: invokeinterface #60,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     198: ifeq          261
+     201: aload         8
+     203: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     208: checkcast     #70                 // class com/android/tools/smali/dexlib2/iface/ClassDef
+     211: astore        9
+     213: aload         9
+     215: aload         6
+     217: aload         7
+     219: invokestatic  #100                // Method com/android/tools/smali/baksmali/Baksmali.access$000:(Lcom/android/tools/smali/dexlib2/iface/ClassDef;Lcom/android/tools/smali/util/ClassFileNameHandler;Lcom/android/tools/smali/baksmali/BaksmaliOptions;)Z
+     222: ifne          258
+     225: new           #106                // class java/lang/IllegalStateException
+     228: dup
+     229: new           #108                // class java/lang/StringBuilder
+     232: dup
+     233: invokespecial #110                // Method java/lang/StringBuilder."<init>":()V
+     236: ldc           #111                // String Selected class disassembly failed
+     238: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     241: aload         9
+     243: invokeinterface #72,  1           // InterfaceMethod com/android/tools/smali/dexlib2/iface/ClassDef.getType:()Ljava/lang/String;
+     248: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     251: invokevirtual #117                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     254: invokespecial #120                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     257: athrow
+     258: goto          191
+     261: aload         4
+     263: invokeinterface #99,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+     268: astore        8
+     270: aload         8
+     272: invokeinterface #60,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     277: ifeq          379
+     280: aload         8
+     282: invokeinterface #66,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     287: checkcast     #70                 // class com/android/tools/smali/dexlib2/iface/ClassDef
+     290: astore        9
+     292: aload         9
+     294: invokeinterface #72,  1           // InterfaceMethod com/android/tools/smali/dexlib2/iface/ClassDef.getType:()Ljava/lang/String;
+     299: astore        10
+     301: new           #85                 // class java/io/File
+     304: dup
+     305: aload_0
+     306: iconst_1
+     307: aaload
+     308: new           #108                // class java/lang/StringBuilder
+     311: dup
+     312: invokespecial #110                // Method java/lang/StringBuilder."<init>":()V
+     315: aload         10
+     317: iconst_1
+     318: aload         10
+     320: invokevirtual #121                // Method java/lang/String.length:()I
+     323: iconst_1
+     324: isub
+     325: invokevirtual #125                // Method java/lang/String.substring:(II)Ljava/lang/String;
+     328: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     331: ldc           #129                // String .smali
+     333: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     336: invokevirtual #117                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     339: invokespecial #131                // Method java/io/File."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+     342: invokevirtual #134                // Method java/io/File.isFile:()Z
+     345: ifne          376
+     348: new           #106                // class java/lang/IllegalStateException
+     351: dup
+     352: new           #108                // class java/lang/StringBuilder
+     355: dup
+     356: invokespecial #110                // Method java/lang/StringBuilder."<init>":()V
+     359: ldc           #137                // String Missing selected class
+     361: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     364: aload         10
+     366: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     369: invokevirtual #117                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     372: invokespecial #120                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     375: athrow
+     376: goto          270
+     379: getstatic     #139                // Field java/lang/System.out:Ljava/io/PrintStream;
+     382: new           #108                // class java/lang/StringBuilder
+     385: dup
+     386: invokespecial #110                // Method java/lang/StringBuilder."<init>":()V
+     389: ldc           #145                // String selected_classes=
+     391: invokevirtual #113                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     394: aload         4
+     396: invokeinterface #147,  1          // InterfaceMethod java/util/Set.size:()I
+     401: invokevirtual #150                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     404: invokevirtual #117                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     407: invokevirtual #153                // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     410: return
+}

@@ -1,0 +1,287 @@
+{
+  "status": "existing-structural-export-bound-to-original-byte-ranges",
+  "sourceJar": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-retry.jar",
+  "sourceJarSha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b",
+  "dexSha256": "1db6eced8960d2cab2d40a0df40fe379e658248db788549ae0b0f9a827dcb30d",
+  "bindings": [
+    {
+      "identity": "Landroid/view/SurfaceView$1;-><init>(Landroid/view/SurfaceView;)V",
+      "dex": "classes3.dex",
+      "codeOffset": 2785544,
+      "codeOffsetHex": "0x2a8108",
+      "registers": 2,
+      "inputRegisters": 2,
+      "outputRegisters": 1,
+      "codeUnits": 6,
+      "instructions": 3,
+      "instructionSha256": "56106530ce2acf0cdc3772c347a1e5945c54b7539162bb8402c7782f62dd8c6e",
+      "rawWordsByteEqual": true,
+      "headerByteEqual": true,
+      "branches": [],
+      "tryItems": [],
+      "exceptionHandlersDecoded": false,
+      "identityAndReferenceAuthority": "existing StructuralDex export, not an independently strict-accepted definition map"
+    },
+    {
+      "identity": "Landroid/view/SurfaceView$1;->positionChanged(JIIII)V",
+      "dex": "classes3.dex",
+      "codeOffset": 2785572,
+      "codeOffsetHex": "0x2a8124",
+      "registers": 10,
+      "inputRegisters": 7,
+      "outputRegisters": 5,
+      "codeUnits": 93,
+      "instructions": 50,
+      "instructionSha256": "41e3eecf50b296b89b6a3c6828304c885473946183c7e7dfe218c207f2010e23",
+      "rawWordsByteEqual": true,
+      "headerByteEqual": true,
+      "branches": [
+        {
+          "fromCodeUnit": 4,
+          "toCodeUnit": 7,
+          "opcode": "0x39",
+          "raw": [
+            "0039",
+            "0003"
+          ]
+        },
+        {
+          "fromCodeUnit": 27,
+          "toCodeUnit": 60,
+          "opcode": "0x33",
+          "raw": [
+            "6033",
+            "0021"
+          ]
+        },
+        {
+          "fromCodeUnit": 37,
+          "toCodeUnit": 60,
+          "opcode": "0x33",
+          "raw": [
+            "7033",
+            "0017"
+          ]
+        },
+        {
+          "fromCodeUnit": 47,
+          "toCodeUnit": 60,
+          "opcode": "0x33",
+          "raw": [
+            "8033",
+            "000d"
+          ]
+        },
+        {
+          "fromCodeUnit": 57,
+          "toCodeUnit": 60,
+          "opcode": "0x33",
+          "raw": [
+            "9033",
+            "0003"
+          ]
+        },
+        {
+          "fromCodeUnit": 80,
+          "toCodeUnit": 89,
+          "opcode": "0x28",
+          "raw": [
+            "0928"
+          ]
+        }
+      ],
+      "tryItems": [
+        {
+          "startCodeUnit": 12,
+          "codeUnits": 7,
+          "handlerListOffset": 1,
+          "raw": "0c00000007000100"
+        },
+        {
+          "startCodeUnit": 60,
+          "codeUnits": 20,
+          "handlerListOffset": 3,
+          "raw": "3c00000014000300"
+        },
+        {
+          "startCodeUnit": 91,
+          "codeUnits": 1,
+          "handlerListOffset": 1,
+          "raw": "5b00000001000100"
+        }
+      ],
+      "exceptionHandlersDecoded": false,
+      "identityAndReferenceAuthority": "existing StructuralDex export, not an independently strict-accepted definition map"
+    },
+    {
+      "identity": "Landroid/view/SurfaceView$1;->positionLost(J)V",
+      "dex": "classes3.dex",
+      "codeOffset": 2785808,
+      "codeOffsetHex": "0x2a8210",
+      "registers": 11,
+      "inputRegisters": 3,
+      "outputRegisters": 5,
+      "codeUnits": 175,
+      "instructions": 91,
+      "instructionSha256": "9b74272c045b19cded0e4bac6803ccb9bf1f4050610d1a37650e7fa81d4fbe68",
+      "rawWordsByteEqual": true,
+      "headerByteEqual": true,
+      "branches": [
+        {
+          "fromCodeUnit": 7,
+          "toCodeUnit": 17,
+          "opcode": "0x38",
+          "raw": [
+            "0038",
+            "000a"
+          ]
+        },
+        {
+          "fromCodeUnit": 13,
+          "toCodeUnit": 17,
+          "opcode": "0x38",
+          "raw": [
+            "0238",
+            "0004"
+          ]
+        },
+        {
+          "fromCodeUnit": 16,
+          "toCodeUnit": 18,
+          "opcode": "0x28",
+          "raw": [
+            "0228"
+          ]
+        },
+        {
+          "fromCodeUnit": 31,
+          "toCodeUnit": 34,
+          "opcode": "0x39",
+          "raw": [
+            "0339",
+            "0003"
+          ]
+        },
+        {
+          "fromCodeUnit": 34,
+          "toCodeUnit": 50,
+          "opcode": "0x38",
+          "raw": [
+            "0238",
+            "0010"
+          ]
+        },
+        {
+          "fromCodeUnit": 36,
+          "toCodeUnit": 43,
+          "opcode": "0x38",
+          "raw": [
+            "0038",
+            "0007"
+          ]
+        },
+        {
+          "fromCodeUnit": 42,
+          "toCodeUnit": 56,
+          "opcode": "0x28",
+          "raw": [
+            "0e28"
+          ]
+        },
+        {
+          "fromCodeUnit": 49,
+          "toCodeUnit": 56,
+          "opcode": "0x28",
+          "raw": [
+            "0728"
+          ]
+        },
+        {
+          "fromCodeUnit": 66,
+          "toCodeUnit": 97,
+          "opcode": "0x3d",
+          "raw": [
+            "053d",
+            "001f"
+          ]
+        },
+        {
+          "fromCodeUnit": 68,
+          "toCodeUnit": 97,
+          "opcode": "0x38",
+          "raw": [
+            "0038",
+            "001d"
+          ]
+        },
+        {
+          "fromCodeUnit": 70,
+          "toCodeUnit": 97,
+          "opcode": "0x39",
+          "raw": [
+            "0239",
+            "001b"
+          ]
+        },
+        {
+          "fromCodeUnit": 78,
+          "toCodeUnit": 97,
+          "opcode": "0x38",
+          "raw": [
+            "0538",
+            "0013"
+          ]
+        },
+        {
+          "fromCodeUnit": 110,
+          "toCodeUnit": 152,
+          "opcode": "0x38",
+          "raw": [
+            "0538",
+            "002a"
+          ]
+        },
+        {
+          "fromCodeUnit": 158,
+          "toCodeUnit": 162,
+          "opcode": "0x38",
+          "raw": [
+            "0238",
+            "0004"
+          ]
+        },
+        {
+          "fromCodeUnit": 160,
+          "toCodeUnit": 171,
+          "opcode": "0x39",
+          "raw": [
+            "0039",
+            "000b"
+          ]
+        }
+      ],
+      "tryItems": [
+        {
+          "startCodeUnit": 72,
+          "codeUnits": 86,
+          "handlerListOffset": 1,
+          "raw": "4800000056000100"
+        },
+        {
+          "startCodeUnit": 173,
+          "codeUnits": 1,
+          "handlerListOffset": 1,
+          "raw": "ad00000001000100"
+        }
+      ],
+      "exceptionHandlersDecoded": false,
+      "identityAndReferenceAuthority": "existing StructuralDex export, not an independently strict-accepted definition map"
+    }
+  ],
+  "newPermissiveReaderRun": false,
+  "newTargetDefinitionsParsed": false,
+  "headerBytesModified": false,
+  "strictSha1StillRejected": true,
+  "definitionIdentityIndependentlyStrictVerified": false,
+  "exceptionFlowFullyVerified": false
+}

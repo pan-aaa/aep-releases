@@ -1,0 +1,19 @@
+{
+  "status": "local_comparison_consistent",
+  "sourceHashesVerified": 50,
+  "snapshotsVerified": 40,
+  "selectedNodeRowsVerified": 81,
+  "scalarByteReferencesVerified": 2364,
+  "sfLineReferencesVerified": 64,
+  "oldStandardMinusSfMismatchPreserved": true,
+  "freshStandardGeometryMatchesSfOffscreen": true,
+  "pageLogTargetMatches": 0,
+  "historicalPageSwitchAbsenceProven": false,
+  "srRecoveryProven": false,
+  "historicalRootCauseProven": false,
+  "deviceCommandsRunByThisTask": 0,
+  "targetCodeExecuted": false,
+  "decoderMainRerun": false,
+  "verifierWrites": false,
+  "verifiedAtAsiaShanghai": "2026-11-10T19:10:38.742992+08:00"
+}

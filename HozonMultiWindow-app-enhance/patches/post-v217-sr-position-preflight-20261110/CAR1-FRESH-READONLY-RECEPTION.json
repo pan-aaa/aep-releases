@@ -1,0 +1,33 @@
+{
+  "status": "fresh-readonly-evidence-pending-independent-comparison",
+  "device": "10.66.40.10:35555",
+  "captureLocalTime": "2026-11-10 18:54:26–18:54:31 Asia/Shanghai",
+  "timeCorrection": "An earlier coordinator message incorrectly said 19:54; actual capture UTC 10:54 plus Asia/Shanghai UTC+8 is 18:54. Original command timestamps remain unchanged.",
+  "sourceDirectory": ".work/sr-readonly-followup-20261110",
+  "commandCount": 6,
+  "allCaptureExitCodes": 0,
+  "pidBefore": 27122,
+  "pidAfter": 27122,
+  "encodedViewSha256": "8771298f3ff3bff6cb35a3c71f451221557bd1386e5b0b3aeb204935b9492a28",
+  "surfaceSha256": "c2d517b62ee84f6ebebb20ee97f474d489aa456c2839ad7d18e67049565ab491",
+  "viewCount": 252,
+  "exactOriginalByteReconstruction": true,
+  "observedParentCardBounds": [-582, 0, 0, 648],
+  "observedSurfaceLocalBounds": [0, 0, 582, 648],
+  "windowOrigin": [6, 6],
+  "observedSurfacePosition": [-576, 6],
+  "currentOrdinaryGeometryMatchesSurfacePosition": true,
+  "historical1536MismatchStillUnexplained": true,
+  "mountedApkReadback": {
+    "argv": ["C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe", "-s", "10.66.40.10:35555", "shell", "sha256sum", "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk"],
+    "exitCode": 0,
+    "sha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+    "matchesRelease": "V2.0.15"
+  },
+  "sameAtomicInstant": false,
+  "deviceWrites": false,
+  "deploymentPerformed": false,
+  "nativeFullSceneRenderingProven": false,
+  "srRecoveryProven": false,
+  "boundary": "Current parent card is itself one page left, unlike the historical 15:36 standard-geometry/SF mismatch. Offscreen agreement does not prove recovery, current intended page, final pixels, or the historical trigger."
+}

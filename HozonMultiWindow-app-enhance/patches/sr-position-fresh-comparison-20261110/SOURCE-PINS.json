@@ -1,0 +1,308 @@
+{
+  "sources": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\SOURCE-DIGESTS.json",
+      "bytes": 23813,
+      "sha256": "537dbefde88766e24e32270c90c8ce7fa24eacea0d970b8480e36798e7bf83c9",
+      "snapshot": "inputs/old/SOURCE-DIGESTS.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\capture.py",
+      "bytes": 2279,
+      "sha256": "30eec81b47131fb28cd3348745333fb6ebd5ee1b35c68932f238f0180d1fff9e",
+      "snapshot": "inputs/fresh/capture.py"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\analyze.py",
+      "bytes": 3350,
+      "sha256": "84edf93f8fe0cce7e644869a4a6d741a695f4a6f6e7a2e53abc5ac6aa1dd49dd",
+      "snapshot": "inputs/fresh/analyze.py"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\COMMANDS.json",
+      "bytes": 2755,
+      "sha256": "ea6dc79355af554e2f8574fcb0edd8e932f859fe28ea4296c38fad1de343918f",
+      "snapshot": "inputs/fresh/COMMANDS.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\FRESH-DECODE.json",
+      "bytes": 21882,
+      "sha256": "e35036ac2f9a34209c90535452af4a67ca57b96a60b709ff6c2111501d28122d",
+      "snapshot": "inputs/fresh/FRESH-DECODE.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\decode_encodedviews.py",
+      "bytes": 9134,
+      "sha256": "c570d09b0289c9474b201ef69c4d3a2ba47a3a0a50a5fcde3a441fc6baa9e2d5",
+      "snapshot": "inputs/tools/decode_encodedviews.py"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\CORRELATION.json",
+      "bytes": 10661,
+      "sha256": "fb27214d5733bfdb2dfdd93310b7c20526f8b894049d490e3adf60e837721e36",
+      "snapshot": "inputs/old/CORRELATION.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\zip-and-format-receipt.json",
+      "bytes": 3562,
+      "sha256": "3c7f324acaad0bb2b8f8d3b7606a9d809dc44505cf695a9d5d0a46b2c9319133",
+      "snapshot": "inputs/old/zip-and-format-receipt.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\multiwindow.encoded",
+      "bytes": 218404,
+      "sha256": "2abff827a347113e9deeaac95ad89ececfa56619dec96ae85c476373ed9c7bce",
+      "snapshot": "inputs/old/multiwindow.encoded"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\property-index.json",
+      "bytes": 5054,
+      "sha256": "57542fbdbbd0be819f24f876c2218218531a346d43f71e9846a5d2f817ecdf7a",
+      "snapshot": "inputs/old/property-index.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\encodedviews-r2\\multiwindow-flat-views.json",
+      "bytes": 3803680,
+      "sha256": "ff066540a299a318ab2b97e7bdcd1984919fc8f9858d14dedb5feb0fbca57f1e"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\SOURCE-PINS.json",
+      "bytes": 4383,
+      "sha256": "69d37605caa18e74aa00ee5ddce656ca9931555609239db064189952869eb7ad",
+      "snapshot": "inputs/prior-mechanism-SOURCE-PINS.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\REPORT.md",
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086",
+      "snapshot": "inputs/prior-mechanism-REPORT.md"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-oem-callback-forensic-20261110\\REPORT.md",
+      "bytes": 16207,
+      "sha256": "0a671e85e0931f682b7eb6bd9dd84bfe29b1cf9dcb0eadc8725be930f131d555",
+      "snapshot": "inputs/prior-forensic-REPORT.md"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-oem-callback-forensic-20261110\\SEAL.json",
+      "bytes": 658,
+      "sha256": "83d52f51dae59e04e9ab9e8b826aab53cd2d29483d32b441d841bb853f36a78f",
+      "snapshot": "inputs/prior-forensic-SEAL.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-oem-callback-forensic-20261110\\SHA256.json",
+      "bytes": 14212,
+      "sha256": "9090652352c99fa632d8a6f2569537fc8e9c1e458f96e8c3bf4eadeddbf6831e",
+      "snapshot": "inputs/prior-forensic-SHA256.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\COMMANDS.json",
+      "bytes": 1423,
+      "sha256": "6b9d33ce39904c53eb9750aae7431ad2c455f0fe8cbf2f3366f9114dd0897de2",
+      "snapshot": "inputs/old/COMMANDS.json"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\COMMANDS.json",
+      "bytes": 1423,
+      "sha256": "6b9d33ce39904c53eb9750aae7431ad2c455f0fe8cbf2f3366f9114dd0897de2"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\pid-before.stdout",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "snapshot": "inputs/old/pid-before.stdout"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\pid-before.stdout",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\pid-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/old/pid-before.stderr"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\pid-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\encodedviews.stdout",
+      "bytes": 61139,
+      "sha256": "3ec5a21035fea001e4f2fcfe968156f215bea0d80826ad248a7f2c2c77d8d772",
+      "snapshot": "inputs/old/encodedviews.stdout"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\encodedviews.stdout",
+      "bytes": 61139,
+      "sha256": "3ec5a21035fea001e4f2fcfe968156f215bea0d80826ad248a7f2c2c77d8d772"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\encodedviews.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/old/encodedviews.stderr"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\encodedviews.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\surface.stdout",
+      "bytes": 194821,
+      "sha256": "53f0b6dd3293f68a84671a7998ace151854db5036d6864b830a2ab93b33cdbbf",
+      "snapshot": "inputs/old/surface.stdout"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\surface.stdout",
+      "bytes": 194821,
+      "sha256": "53f0b6dd3293f68a84671a7998ace151854db5036d6864b830a2ab93b33cdbbf"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\surface.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/old/surface.stderr"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\surface.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\pid-after.stdout",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "snapshot": "inputs/old/pid-after.stdout"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\pid-after.stdout",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\encodedviews-153639\\pid-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/old/pid-after.stderr"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-encodedviews-20261110T153639\\pid-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\state.stdout.bin",
+      "bytes": 8,
+      "sha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c",
+      "snapshot": "inputs/fresh/state.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\state.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/state.stderr.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\pid-before.stdout.bin",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "snapshot": "inputs/fresh/pid-before.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\pid-before.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/pid-before.stderr.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\encodedviews.stdout.bin",
+      "bytes": 48312,
+      "sha256": "8771298f3ff3bff6cb35a3c71f451221557bd1386e5b0b3aeb204935b9492a28",
+      "snapshot": "inputs/fresh/encodedviews.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\encodedviews.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/encodedviews.stderr.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\surface.stdout.bin",
+      "bytes": 179956,
+      "sha256": "c2d517b62ee84f6ebebb20ee97f474d489aa456c2839ad7d18e67049565ab491",
+      "snapshot": "inputs/fresh/surface.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\surface.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/surface.stderr.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\package-path.stdout.bin",
+      "bytes": 64,
+      "sha256": "9bb1c85f07eb0a0ff0ddfd3aa2508261dce57eeb38a64f89985aa3de16aad003",
+      "snapshot": "inputs/fresh/package-path.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\package-path.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/package-path.stderr.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\pid-after.stdout.bin",
+      "bytes": 7,
+      "sha256": "2b9ab8e29a74f43ca767328aa2ba657469cb16f4112ed0a699a1b15ab081ac77",
+      "snapshot": "inputs/fresh/pid-after.stdout.bin"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\sr-readonly-followup-20261110\\pid-after.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "snapshot": "inputs/fresh/pid-after.stderr.bin"
+    }
+  ],
+  "allRehashedAfterComparison": true,
+  "scope": "local capture comparison only; sequential non-atomic samples; no SR recovery, internal rendering, historical trigger, callback execution or continuous failure proof",
+  "decoderUnmodified": true,
+  "captureAnalyzeUnmodified": true,
+  "deviceCommandsRunByThisTask": 0,
+  "callbackDecodesByThisTask": 0,
+  "emittedPropertiesAllowlist": [
+    "meta:__name__",
+    "meta:__hash__",
+    "meta:__childCount__",
+    "id",
+    "misc:visibility",
+    "drawing:clipBounds",
+    "drawing:clipChildren",
+    "drawing:clipToPadding",
+    "scrolling:scrollX",
+    "scrolling:scrollY",
+    "drawing:translationX",
+    "drawing:translationY",
+    "drawing:translationZ",
+    "drawing:rotation",
+    "drawing:rotationX",
+    "drawing:rotationY",
+    "drawing:scaleX",
+    "drawing:scaleY",
+    "drawing:alpha",
+    "drawing:transitionAlpha",
+    "layout:left",
+    "layout:top",
+    "layout:right",
+    "layout:bottom",
+    "layout:width",
+    "layout:height",
+    "padding:paddingLeft",
+    "padding:paddingRight",
+    "padding:paddingTop",
+    "padding:paddingBottom"
+  ]
+}

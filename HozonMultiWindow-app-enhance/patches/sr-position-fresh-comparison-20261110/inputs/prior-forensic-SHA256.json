@@ -1,0 +1,422 @@
+{
+  "schema": "sr-oem-callback-forensic-manifest-v1",
+  "files": [
+    {
+      "path": "analyze_emitted_text.py",
+      "bytes": 10750,
+      "sha256": "9b2b0e10db11a491b4f42c42d59f8721f2dffe9134af1a3fb49970a57b37c607"
+    },
+    {
+      "path": "CHECKPOINT.md",
+      "bytes": 2206,
+      "sha256": "770e3c7ba4e25688519811ebb3dbb330c978bc46d85d216bcba5cb187e6db72d"
+    },
+    {
+      "path": "commands/original-SelectedDex-inner-class.json",
+      "bytes": 1606,
+      "sha256": "a384d19199cef3152e4e2e3eada43eb3abaeeb6e252faad69ed260990f78b08b"
+    },
+    {
+      "path": "commands/original-SelectedDex-inner-class.stderr.txt",
+      "bytes": 282,
+      "sha256": "fb2739c28df9612ebaae7b3856f0effd8991f426abb4d74cec933c820e5627c7"
+    },
+    {
+      "path": "commands/original-SelectedDex-inner-class.stdout.txt",
+      "bytes": 20,
+      "sha256": "1063737b0436a1c3e78d16f5af3aff3cfff839f769e4bdd45f7c25030cd0e38c"
+    },
+    {
+      "path": "commands/strict-reject-classes.dex.json",
+      "bytes": 1592,
+      "sha256": "f441f69859cc300e9dadafd171605336914393fa02e18a42b42e0ea96ee638aa"
+    },
+    {
+      "path": "commands/strict-reject-classes.dex.stderr.txt",
+      "bytes": 1016,
+      "sha256": "ade6fb6c8ae4d10f3c3ad6e735d5e92b45db23ef480a4c77abdd380c2bf6e2de"
+    },
+    {
+      "path": "commands/strict-reject-classes.dex.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "commands/strict-reject-classes2.dex.json",
+      "bytes": 1596,
+      "sha256": "10fbe6b22616176f4340334178e816639b6cac489dd311173c32d091496256cd"
+    },
+    {
+      "path": "commands/strict-reject-classes2.dex.stderr.txt",
+      "bytes": 1016,
+      "sha256": "ade6fb6c8ae4d10f3c3ad6e735d5e92b45db23ef480a4c77abdd380c2bf6e2de"
+    },
+    {
+      "path": "commands/strict-reject-classes2.dex.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "commands/strict-reject-classes3.dex.json",
+      "bytes": 1596,
+      "sha256": "6e53930102f69a750b0fa921fd80ed9081edb2d146bacfae563ef4a2773010a0"
+    },
+    {
+      "path": "commands/strict-reject-classes3.dex.stderr.txt",
+      "bytes": 1016,
+      "sha256": "ade6fb6c8ae4d10f3c3ad6e735d5e92b45db23ef480a4c77abdd380c2bf6e2de"
+    },
+    {
+      "path": "commands/strict-reject-classes3.dex.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "commands/strict-reject-classes4.dex.json",
+      "bytes": 1596,
+      "sha256": "c0c5e242e5a9261642bd35277c494ae5acb253f2800555ca9c198fdafa7f8df5"
+    },
+    {
+      "path": "commands/strict-reject-classes4.dex.stderr.txt",
+      "bytes": 1016,
+      "sha256": "ade6fb6c8ae4d10f3c3ad6e735d5e92b45db23ef480a4c77abdd380c2bf6e2de"
+    },
+    {
+      "path": "commands/strict-reject-classes4.dex.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "commands/text-analysis.json",
+      "bytes": 572,
+      "sha256": "1b35149d6f87bbf2008d7f9b6af1bf33ce62d66fde6fedb0bc5d3bce46925df5"
+    },
+    {
+      "path": "commands/text-analysis.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "commands/text-analysis.stdout.txt",
+      "bytes": 256,
+      "sha256": "2730bb854c15d28dae6ff0bd7e58cb8c2852f7790e7f41f40fae675f2d19b27e"
+    },
+    {
+      "path": "COMMANDS.json",
+      "bytes": 8889,
+      "sha256": "cdcb87c0da2e97823ab347aa8b636f5da319758a016835e35d58101f31443b43"
+    },
+    {
+      "path": "dexlib-decode-only/android/view/SurfaceView$1.smali",
+      "bytes": 12203,
+      "sha256": "e64ed4f3a9eb548990cffb83e40036f3d513df8e9f8e65ebeb3cfcc745b136eb"
+    },
+    {
+      "path": "evidence/OUTER-LINE-EVIDENCE.txt",
+      "bytes": 46827,
+      "sha256": "a80ff8b51e36d087967c2df921c161dc773827ef76292a6c4e872346b0be8a6b"
+    },
+    {
+      "path": "evidence/outer-methods/access$002.smali",
+      "bytes": 296,
+      "sha256": "dce6e43c15da0b5f892c40d0a09bd6ad7cea06a9e901214cc149f7450752e752"
+    },
+    {
+      "path": "evidence/outer-methods/access$100.smali",
+      "bytes": 315,
+      "sha256": "79db805dd92ae48b01887aa0b5ba87350aa809218646a29c80e5c852ce24957f"
+    },
+    {
+      "path": "evidence/outer-methods/access$200.smali",
+      "bytes": 403,
+      "sha256": "76105b44796efcc023069c995a9999bbfea940d7c843bbd9c6ea44b76ce0714b"
+    },
+    {
+      "path": "evidence/outer-methods/access$300.smali",
+      "bytes": 342,
+      "sha256": "7beb1d9e1668d36fbcf31dec64ded67f54103c7099e7858f1fef7dcafa515acc"
+    },
+    {
+      "path": "evidence/outer-methods/access$400.smali",
+      "bytes": 260,
+      "sha256": "6d5674aa50105c414db2b31a654f7caa289855a7f526a07b29a86cf04951668d"
+    },
+    {
+      "path": "evidence/outer-methods/access$402.smali",
+      "bytes": 288,
+      "sha256": "f1f071011d56cec3ad52172dbd7c090849f81e13474000651187efc48ca0341d"
+    },
+    {
+      "path": "evidence/outer-methods/applySurfaceTransforms.smali",
+      "bytes": 2375,
+      "sha256": "64cca02035e7145ee2771e042e6be2364909dcf07688c09dc042eab3ba589968"
+    },
+    {
+      "path": "evidence/outer-methods/constructor-registering-listener.smali",
+      "bytes": 8177,
+      "sha256": "7ba24f26d7aba20502f57b8b36c659b0f81dce7141371a7557b6f0bcc6532d64"
+    },
+    {
+      "path": "evidence/outer-methods/getSurfaceRenderPosition.smali",
+      "bytes": 242,
+      "sha256": "fd3b868d91fbbaca0f1c94c9afd8ef2c62fa5842ba9018cabe3432c27919a0f9"
+    },
+    {
+      "path": "evidence/outer-methods/onDetachedFromWindow.smali",
+      "bytes": 2791,
+      "sha256": "81ba1bc9fe1da58d7dbc142381739492d34c372cc50647a2df60d5b007fe9188"
+    },
+    {
+      "path": "evidence/outer-methods/onSetSurfacePositionAndScaleRT.smali",
+      "bytes": 1015,
+      "sha256": "7ba4d6ad5ca2a40437d5465e8de4d54cf4d4f082a7940c73f9ffc8b5c53e5ba0"
+    },
+    {
+      "path": "evidence/outer-methods/releaseSurfaces.smali",
+      "bytes": 2536,
+      "sha256": "771021c1d500ff0e1fe4c504529fe7a50acabe153b6481ecc807f1053a4e9789"
+    },
+    {
+      "path": "evidence/outer-methods/requestUpdateSurfacePositionAndScale.smali",
+      "bytes": 1774,
+      "sha256": "faca76a37f3392d6bd259495dafd60a4c3075822b635b5d839cd3c02e9b62000"
+    },
+    {
+      "path": "evidence/outer-methods/setParentSpaceRectangle.smali",
+      "bytes": 1825,
+      "sha256": "256644c4fd8f2cf4242a0f2d2d87a504db86a2cab9769b89ab219c396a3f8216"
+    },
+    {
+      "path": "evidence/outer-methods/updateSurface.smali",
+      "bytes": 41309,
+      "sha256": "99b7fe12509adba844218390673cc6f56b9f83f610d7487e74942d3553de5e2a"
+    },
+    {
+      "path": "evidence/OUTER-METHODS.json",
+      "bytes": 10333,
+      "sha256": "2ff36285088ac88b0c1a06aa8c6926b8182fa4897caa293c8a7a6f7f0dd1eeed"
+    },
+    {
+      "path": "evidence/TEXT-REFERENCES.json",
+      "bytes": 209428,
+      "sha256": "6e8bc0ffb95a2f9879cf5e0ad794826e0d773ff7a02cd03da2939a66519d91dd"
+    },
+    {
+      "path": "FINDINGS.json",
+      "bytes": 5358,
+      "sha256": "281f5896640fcae310a1fc233a36c245433785d94f01b111149501b747a3dc3e"
+    },
+    {
+      "path": "forensic_collect.py",
+      "bytes": 12768,
+      "sha256": "11e34a56f10ad9ff491aa6c6c1e62133979d21a49e483f69ed3c329537dd2b48"
+    },
+    {
+      "path": "inputs/author/CHECKPOINT.md",
+      "bytes": 3595,
+      "sha256": "97d6803a9c3ef43b4f45b0c9d70a7cc3d41192c0279933d0bdde4176f8da93bc"
+    },
+    {
+      "path": "inputs/author/dexlib-reader.javap.txt",
+      "bytes": 31278,
+      "sha256": "f6a9fd252df23e5a9b6ce2b353193dd229fd5701daf73785fb9460afd16c1e4a"
+    },
+    {
+      "path": "inputs/author/fresh-integrity-and-binding.json",
+      "bytes": 5274,
+      "sha256": "12e71022d88292ff3450ad47a42cd24e47c9739a6a37a51c233724503e3a8ad4"
+    },
+    {
+      "path": "inputs/author/independent-driver.javap.txt",
+      "bytes": 10908,
+      "sha256": "85dd10947468205951179b8e3d93237571e18738fec3ab090986e931f559c1c3"
+    },
+    {
+      "path": "inputs/author/reader-class-bindings.json",
+      "bytes": 1496,
+      "sha256": "32183abf9255e663eeb7281d85d753ccf2087b53c4ee027afa87ffb82af3a834"
+    },
+    {
+      "path": "inputs/author/reader-inspection-commands.json",
+      "bytes": 1859,
+      "sha256": "0e88696eda8dc4157320378a76a49da38e655b3da72f7fce07c888e9e8ec1771"
+    },
+    {
+      "path": "inputs/author/SOURCE-PINS.json",
+      "bytes": 15795,
+      "sha256": "3d337eab168a8d0fcf05663051f02fae83312ee18f20d528ea00939f9d426002"
+    },
+    {
+      "path": "inputs/classes.dex",
+      "bytes": 9419916,
+      "sha256": "0fd0dd83181cd82d6225a5b92e2df0629825a925e0a80831514fb35271ff270c"
+    },
+    {
+      "path": "inputs/classes2.dex",
+      "bytes": 9676332,
+      "sha256": "89e95f91c7d370290a6ddcc269c373a9be38e004eca0ab3a3e593ebf0e5a7072"
+    },
+    {
+      "path": "inputs/classes3.dex",
+      "bytes": 9946556,
+      "sha256": "1db6eced8960d2cab2d40a0df40fe379e658248db788549ae0b0f9a827dcb30d"
+    },
+    {
+      "path": "inputs/classes4.dex",
+      "bytes": 1399140,
+      "sha256": "196466293025de2465b0dcd5bf628ec16a8a6fdd4e2eb23650aba114deeec4c6"
+    },
+    {
+      "path": "inputs/collection-COMMANDS.json",
+      "bytes": 2319,
+      "sha256": "a1023549f69b16ba9f512db4853b8aeab77541f2a2b5916f6d7fc8c25793cd16"
+    },
+    {
+      "path": "inputs/framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "inputs/mechanism/REPORT.md",
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086"
+    },
+    {
+      "path": "inputs/mechanism/SOURCE-PINS.json",
+      "bytes": 4383,
+      "sha256": "69d37605caa18e74aa00ee5ddce656ca9931555609239db064189952869eb7ad"
+    },
+    {
+      "path": "inputs/old-FRAMEWORK-INSPECTION.json",
+      "bytes": 608,
+      "sha256": "2a1c63b2fd6fbe577a207fd47aff73cf442f385ba2b3304c97429c814258ccf4"
+    },
+    {
+      "path": "inputs/old-INSPECTION-COMMANDS.json",
+      "bytes": 3668,
+      "sha256": "7613e7ea5629b02c8b6a02fb5c64eab5fe39e89cdd138c3d96bc771a531e822c"
+    },
+    {
+      "path": "inputs/old-methods.tsv",
+      "bytes": 5403759,
+      "sha256": "f26a674f3d5dffe57cde0762c6e8f5035d6b2da3cc8924d21cfc958b4796d836"
+    },
+    {
+      "path": "inputs/old-RECEPTION.json",
+      "bytes": 1812,
+      "sha256": "fdc4178b5e5500b28f9c36e5316ed67a4b7a840626ed68a8be1d3b36bd52501b"
+    },
+    {
+      "path": "inputs/SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "inputs/tools/apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "inputs/tools/offline_dex_refs.py",
+      "bytes": 8455,
+      "sha256": "fdf197e97736ba70c366e6d2ae5f65477ac1c311c8a57bcee4e8c2d125a57d34"
+    },
+    {
+      "path": "inputs/tools/SelectedDex.class",
+      "bytes": 3056,
+      "sha256": "6b0305cd767c3a11e87de8eb1ce489dba504f1ed59f62d392b52fa1a5c7f22d4"
+    },
+    {
+      "path": "inputs/tools/SelectedDex.java",
+      "bytes": 1958,
+      "sha256": "796652dad44a908591f4ebc8490ae42dbaf6727049e4903027b52c17ab4700ef"
+    },
+    {
+      "path": "inputs/tools/StaticDexSeams.java.txt",
+      "bytes": 4352,
+      "sha256": "b94fbf39ee269621a03a4bdaa2a61295d49563b85e6e68fcae72ad2822953a5b"
+    },
+    {
+      "path": "inputs/v216-SHA256.json",
+      "bytes": 469304,
+      "sha256": "1a00bff4cbfa3c76379c3a4d27080ce48a44bb45e69435179cb5ceb22e997078"
+    },
+    {
+      "path": "inputs/vehicle-framework-sha256.stdout.txt",
+      "bytes": 99,
+      "sha256": "2ef33e6680bd0602a3f33308599a28c4b63cfd6c287f700332a85c57dd850d5f"
+    },
+    {
+      "path": "INTEGRITY-AND-PROVENANCE.json",
+      "bytes": 2511,
+      "sha256": "9672a11b378f8554f9ab389d4ff37caf22836084524ae1d23b4e08b7ee153d96"
+    },
+    {
+      "path": "methods/positionChanged.smali",
+      "bytes": 3936,
+      "sha256": "9f353b4330e319de78811e15770e10280e4c691829d9722d216d024a143ab33e"
+    },
+    {
+      "path": "methods/positionLost.smali",
+      "bytes": 7002,
+      "sha256": "02bfe4ed7e1a0c91c9adc4cb57574336a679fb3f1dd6042503f882a4a34149be"
+    },
+    {
+      "path": "METHODS.json",
+      "bytes": 2050,
+      "sha256": "d55d9f988c4948644bf56111548a0bd131d9da9f107d03cbd30c037aa3c31eb0"
+    },
+    {
+      "path": "PRESEAL-VERIFICATION.json",
+      "bytes": 668,
+      "sha256": "bfac00fff74befc1aaf237c003aa2af8bc54b75eea56a2611659de0a990adbbe"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 16207,
+      "sha256": "0a671e85e0931f682b7eb6bd9dd84bfe29b1cf9dcb0eadc8725be930f131d555"
+    },
+    {
+      "path": "seal_evidence.py",
+      "bytes": 2040,
+      "sha256": "412ec94ca12d6e303d31249c58cad62ef7dbe0a2b9705aa21e12565e6da849ee"
+    },
+    {
+      "path": "SOURCE-PINS.json",
+      "bytes": 10578,
+      "sha256": "be80dd88c06cb30f97098bdbf51167b81064e173324f5fc0e30269eb333ef2e1"
+    },
+    {
+      "path": "TEXT-ANALYSIS-RECEIPT.json",
+      "bytes": 474,
+      "sha256": "1259c6942f50e20400fe1372b7a0c472037cdf0bc2028bc7a9f9a8f37671c086"
+    },
+    {
+      "path": "TOOL-CAPABILITIES.json",
+      "bytes": 886,
+      "sha256": "fe9f577f740f240ca196fd268a9b603cac46689da0073a729c41fb88279056c4"
+    },
+    {
+      "path": "verification_core.py",
+      "bytes": 6467,
+      "sha256": "0935ef6e413d4d06c630bfe54f69307ddc3a09ae5b94c3f717791193a9112efc"
+    },
+    {
+      "path": "verify_evidence.py",
+      "bytes": 2287,
+      "sha256": "ffb1e836720f2334ce45f45a302018d4049b8121d0b28abfef571a697576dbf5"
+    },
+    {
+      "path": "wanted.txt",
+      "bytes": 29,
+      "sha256": "faca9829103706125df6b72bcd8a7e30f214801536b201fb47fe23eddae274aa"
+    }
+  ],
+  "excludes": [
+    "SHA256.json",
+    "SEAL.json"
+  ],
+  "fileCount": 82,
+  "totalBytes": 93409547,
+  "authentication": "forensic hypothesis evidence: checksum anomaly unresolved; dexlib decode only; not independently authenticated; not packaging gate; not actual callback execution"
+}

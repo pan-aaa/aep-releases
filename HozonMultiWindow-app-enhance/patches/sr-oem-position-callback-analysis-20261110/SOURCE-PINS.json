@@ -1,0 +1,289 @@
+{
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\COMMANDS.json",
+      "bytes": 2319,
+      "sha256": "a1023549f69b16ba9f512db4853b8aeab77541f2a2b5916f6d7fc8c25793cd16",
+      "snapshot": "inputs/collection-commands.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\INSPECTION-COMMANDS.json",
+      "bytes": 3668,
+      "sha256": "7613e7ea5629b02c8b6a02fb5c64eab5fe39e89cdd138c3d96bc771a531e822c",
+      "snapshot": "inputs/inspection-commands.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\FRAMEWORK-INSPECTION.json",
+      "bytes": 608,
+      "sha256": "2a1c63b2fd6fbe577a207fd47aff73cf442f385ba2b3304c97429c814258ccf4",
+      "snapshot": "inputs/framework-inspection.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-sha256-before.stdout.txt",
+      "bytes": 99,
+      "sha256": "2ef33e6680bd0602a3f33308599a28c4b63cfd6c287f700332a85c57dd850d5f",
+      "snapshot": "inputs/device-framework-sha256.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver\\StaticDexSeams.java",
+      "bytes": 4352,
+      "sha256": "b94fbf39ee269621a03a4bdaa2a61295d49563b85e6e68fcae72ad2822953a5b",
+      "snapshot": "inputs/StaticDexSeams.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car1-sr-framework-readonly-20261110\\inspect_framework.py",
+      "bytes": 3000,
+      "sha256": "979ef2cd2e5e7883a63d876df5d1063a9be0bb18cd68cac0c6504bdeda16ebd2",
+      "snapshot": "inputs/framework-inspection-source.py.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car1-sr-framework-readonly-20261110\\RECEPTION.json",
+      "bytes": 1812,
+      "sha256": "fdc4178b5e5500b28f9c36e5316ed67a4b7a840626ed68a8be1d3b36bd52501b",
+      "snapshot": "inputs/framework-reception.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\support\\SelectedDex.java",
+      "bytes": 1958,
+      "sha256": "796652dad44a908591f4ebc8490ae42dbaf6727049e4903027b52c17ab4700ef",
+      "snapshot": "inputs/SelectedDex.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\wanted.txt",
+      "bytes": 28,
+      "sha256": "b7a60385d89c19ed5a317cb11bb1e5b597def4ab5fb038c477aa105648127813",
+      "snapshot": "inputs/independent-wanted.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\logs\\independent-framework-surface-readback.receipt.json",
+      "bytes": 1552,
+      "sha256": "f346eb4a1f9ff6396bbc4e824b9239717e2f9ddcce97475ab488193f8aa5a753",
+      "snapshot": "inputs/independent-readback.receipt.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\logs\\independent-framework-surface-readback.stdout.txt",
+      "bytes": 20,
+      "sha256": "1063737b0436a1c3e78d16f5af3aff3cfff839f769e4bdd45f7c25030cd0e38c",
+      "snapshot": "inputs/independent-readback.stdout.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\logs\\independent-framework-surface-readback.stderr.txt",
+      "bytes": 294,
+      "sha256": "8ec8edeb45865c424a3c5c3a3f041157aa7337cf1ad2fc810d9d8275a2053364",
+      "snapshot": "inputs/independent-readback.stderr.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\SOURCE-PINS.json",
+      "bytes": 2857,
+      "sha256": "8ef2a2dfe2929484901dd5767508183beb9f189e54fc203e2a96f2ba276b431f",
+      "snapshot": "inputs/prior-source-pins.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\FRAMEWORK-SUPPLEMENT.json",
+      "bytes": 2371,
+      "sha256": "316a99bb94c15728ad54dd063937a9fedcc63350abc5410d6e25448da3c95680",
+      "snapshot": "inputs/prior-framework-supplement.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inspect_framework_dumps.py",
+      "bytes": 4350,
+      "sha256": "958d373a344d6f0265fc34435ff99d0114244f6c78804623f840a840caab6b4b",
+      "snapshot": "inputs/inspect_framework_dumps.py.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\previous-stage\\offline_dex_refs.py",
+      "bytes": 8455,
+      "sha256": "fdf197e97736ba70c366e6d2ae5f65477ac1c311c8a57bcee4e8c2d125a57d34",
+      "snapshot": "inputs/offline_dex_refs.py.txt"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\analysis\\framework-dump-inspection-failure.json",
+      "bytes": 1561,
+      "sha256": "3e20de6237e6a3f92c24cb5dc27166b585037ed68fac52d7c31f1f00c8c6e272",
+      "snapshot": "inputs/prior-integrity-failure.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\v216-reference\\SHA256.json",
+      "bytes": 469304,
+      "sha256": "1a00bff4cbfa3c76379c3a4d27080ce48a44bb45e69435179cb5ceb22e997078",
+      "snapshot": "inputs/prior-v216-manifest.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0",
+      "snapshot": "inputs/SurfaceView.smali"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\REPORT.md",
+      "bytes": 9454,
+      "sha256": "83f3c17da953d26cdb6b9aa704f7606cbf730b49156b32b81c31f9b01cf6f086",
+      "snapshot": "inputs/prior-mechanism-report.md"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\driver\\StaticDexSeams.class",
+      "bytes": 7691,
+      "sha256": "c7331232ef8a537fb015a4ebdc02ff72b5d11ca0824ea5776ccaff9164161898"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\car1-static\\driver\\SelectedDex.class",
+      "bytes": 3056,
+      "sha256": "6b0305cd767c3a11e87de8eb1ce489dba504f1ed59f62d392b52fa1a5c7f22d4"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe",
+      "bytes": 24136,
+      "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-source-next-20261109\\input\\prior\\input\\v215\\tools\\apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\candidate\\project\\.tools\\apktool\\apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework.jar",
+      "bytes": 17823616,
+      "sha256": "464dfddecad40b7daeb3440f5798f6fdb4bb2e59b4d08f3e81c9d43d40060df6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-desktop-clip-analysis-20261110\\inputs\\v216-reference\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-recovery-analysis-20261110\\inputs\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-cumulative-independent-review-20261110\\finalaudit\\combined\\framework-readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-cumulative-independent-review-20261110\\preaudit\\sr\\evidence\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-cumulative-independent-review-20261110\\preaudit\\sr\\evidence\\framework-supplement\\readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-cumulative-independent-review-20261110\\preaudit\\sr\\platform\\framework-readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-isolated-20261110\\inputs\\sr\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-isolated-20261110\\inputs\\sr\\framework-supplement\\inputs\\framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-isolated-20261110\\inputs\\sr\\framework-supplement\\readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-isolated-20261110\\verification-0xyac44a\\framework-readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-retain-isolated-20261110\\verification-3jvm4pi7\\framework-readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-retain-r3-isolated-20261110\\verification-xeqyf0za\\framework-readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\classes3.dex-scan\\smali\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\readback\\android\\view\\SurfaceView.smali",
+      "bytes": 148628,
+      "sha256": "ee2539439af0fad957b84d61abccc15999477da3824ae0dbfdad3225d2c767c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\methods.tsv",
+      "bytes": 5403759,
+      "sha256": "f26a674f3d5dffe57cde0762c6e8f5035d6b2da3cc8924d21cfc958b4796d836"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex-scan\\types.tsv",
+      "bytes": 698204,
+      "sha256": "edfc1b96fbe757f0c5aa113f5add0f74129f6c53dcfefd71fb2e2dfb5c36cd47"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework.jar",
+      "bytes": 17823616,
+      "sha256": "464dfddecad40b7daeb3440f5798f6fdb4bb2e59b4d08f3e81c9d43d40060df6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\inputs\\framework-retry.jar",
+      "bytes": 30458335,
+      "sha256": "30a861610bd63e3a38335a5be7e04d0ae12e0169059b31af68a19a7c5078516b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes.dex",
+      "bytes": 9419916,
+      "sha256": "0fd0dd83181cd82d6225a5b92e2df0629825a925e0a80831514fb35271ff270c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes2.dex",
+      "bytes": 9676332,
+      "sha256": "89e95f91c7d370290a6ddcc269c373a9be38e004eca0ab3a3e593ebf0e5a7072"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes3.dex",
+      "bytes": 9946556,
+      "sha256": "1db6eced8960d2cab2d40a0df40fe379e658248db788549ae0b0f9a827dcb30d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\classes3.dex",
+      "bytes": 9946556,
+      "sha256": "1db6eced8960d2cab2d40a0df40fe379e658248db788549ae0b0f9a827dcb30d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-sr-framework-20261110T122639\\classes4.dex",
+      "bytes": 1399140,
+      "sha256": "196466293025de2465b0dcd5bf628ec16a8a6fdd4e2eb23650aba114deeec4c6"
+    }
+  ]
+}

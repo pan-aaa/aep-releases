@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110\\compare_capture.py"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-position-fresh-comparison-20261110",
+  "startedUtc": "2026-11-10T11:04:09.808633+00:00",
+  "endedUtc": "2026-11-10T11:04:10.734334+00:00",
+  "exitCode": 0,
+  "stdout": "commands/compare.stdout.txt",
+  "stderr": "commands/compare.stderr.txt",
+  "deviceCommandsRun": 0,
+  "targetCodeExecuted": false
+}

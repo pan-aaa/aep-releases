@@ -1,0 +1,81 @@
+[
+  {
+    "label": "state",
+    "argv": [
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "get-state"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-11-10T12:26:39.590881+08:00",
+    "endedAt": "2026-11-10T12:26:39.702183+08:00",
+    "stdout": "state.stdout.txt",
+    "stderr": "state.stderr.txt"
+  },
+  {
+    "label": "pid-before",
+    "argv": [
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "pidof",
+      "com.hozonauto.multiwindow"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-11-10T12:26:39.702748+08:00",
+    "endedAt": "2026-11-10T12:26:40.058416+08:00",
+    "stdout": "pid-before.stdout.txt",
+    "stderr": "pid-before.stderr.txt"
+  },
+  {
+    "label": "apk-path",
+    "argv": [
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "pm",
+      "path",
+      "com.hozonauto.multiwindow"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-11-10T12:26:40.059108+08:00",
+    "endedAt": "2026-11-10T12:26:40.345677+08:00",
+    "stdout": "apk-path.stdout.txt",
+    "stderr": "apk-path.stderr.txt"
+  },
+  {
+    "label": "mounted-apk-sha256",
+    "argv": [
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "sha256sum",
+      "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-11-10T12:26:40.346289+08:00",
+    "endedAt": "2026-11-10T12:26:41.013953+08:00",
+    "stdout": "mounted-apk-sha256.stdout.txt",
+    "stderr": "mounted-apk-sha256.stderr.txt"
+  },
+  {
+    "label": "framework-sha256-before",
+    "argv": [
+      "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "sha256sum",
+      "/system/framework/framework.jar"
+    ],
+    "exitCode": 0,
+    "startedAt": "2026-11-10T12:26:41.014564+08:00",
+    "endedAt": "2026-11-10T12:26:41.583384+08:00",
+    "stdout": "framework-sha256-before.stdout.txt",
+    "stderr": "framework-sha256-before.stderr.txt"
+  }
+]

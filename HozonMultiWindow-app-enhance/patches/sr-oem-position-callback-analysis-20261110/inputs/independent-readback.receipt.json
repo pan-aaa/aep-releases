@@ -1,0 +1,26 @@
+{
+  "label": "independent-framework-surface-readback",
+  "argv": [
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\tools\\jdk\\bin\\java.exe",
+    "-cp",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\candidate\\project\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\car1-static\\driver",
+    "SelectedDex",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\classes3.dex",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\readback",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement\\wanted.txt"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-sr-display-isolated-20261110\\framework-supplement",
+  "startUtc": "2026-11-10T04:44:32.908892+00:00",
+  "endUtc": "2026-11-10T04:44:33.600050+00:00",
+  "exitCode": 0,
+  "stdout": {
+    "path": "framework-supplement/logs/independent-framework-surface-readback.stdout.txt",
+    "bytes": 20,
+    "sha256": "1063737b0436a1c3e78d16f5af3aff3cfff839f769e4bdd45f7c25030cd0e38c"
+  },
+  "stderr": {
+    "path": "framework-supplement/logs/independent-framework-surface-readback.stderr.txt",
+    "bytes": 294,
+    "sha256": "8ec8edeb45865c424a3c5c3a3f041157aa7337cf1ad2fc810d9d8275a2053364"
+  }
+}
