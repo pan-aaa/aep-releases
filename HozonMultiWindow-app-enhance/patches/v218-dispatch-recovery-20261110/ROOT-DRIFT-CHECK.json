@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-11-10T11:38:16.532226+00:00",
+  "inputCount": 14634,
+  "missing": [],
+  "added": [],
+  "changed": [],
+  "pins": {
+    "RECEPTION.json": "c77e70576ea5f3732eb7bd434af6aae660c0f6ed3ec138098d75ddcc3b777297",
+    "TOOLS-PREPARATION.json": "e28e58dce537f3800008d49b308eaaff46eee59a6a2b3cb280e59b173051b7b7",
+    "production-verification.json": "d00ace1a5153ec31b46e6b52ea8393fdbe9bdf2953c91a4565907d81554060e3"
+  },
+  "reviewApproved": false,
+  "runtimeVerified": false,
+  "deviceWritePerformed": false,
+  "note": "Root inventory/pin drift precheck only; independent final review, approval, freeze and full build still required."
+}
