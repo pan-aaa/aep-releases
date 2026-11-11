@@ -1,0 +1,42 @@
+{
+  "status": "failure-received-independent-seal-check-running",
+  "at": "2026-11-11T18:39:38.930007",
+  "releaseAccepted": false,
+  "originalBuildInvocations": 1,
+  "originalBuildExitCode": 0,
+  "originalFinalExitCode": 1,
+  "originalEntryExitCode": 1,
+  "fixedFailureManifestSha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19",
+  "rootSealCheckSession": 88947,
+  "candidateThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "independentReviewThread": "01a1bfa6-53de-7da2-9323-fabf8a7414f3",
+  "originalFollowAuthor": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+  "candidateApplied": false,
+  "sameArtifactReverificationStarted": false,
+  "car1Revision": "V2.0.18",
+  "files": {
+    "patches\\v219-sr-routing-diagnostics-release-20261111\\FAILED-SEAL.json": {
+      "sha256": "a6311fdc6712b1b2a47b88dad5c42e5e62f6e379e501c45aa61d4d21dd4a9b8f",
+      "sizeBytes": 635
+    },
+    "patches\\v219-sr-routing-diagnostics-release-20261111\\FAILED-REPORT.md": {
+      "sha256": "7631278556889eec7b96471f22cb103faad58b3143ea6cf59555e08a6a36127f",
+      "sizeBytes": 3536
+    },
+    "patches\\v219-sr-routing-diagnostics-release-20261111\\FAILURE-ANALYSIS.json": {
+      "sha256": "0f16f209a3a6618d7af2bcf62f77211a10756f010bd454e3ad233262c7197261",
+      "sizeBytes": 3128
+    },
+    "patches\\v219-sr-routing-diagnostics-release-20261111\\FAILED-RELEASE-RECEIPT.json": {
+      "sha256": "0b7267539f856c0eb8cdfb05aed4b15c1189a1c6868862ca873208248e25dd1d",
+      "sizeBytes": 4357
+    }
+  },
+  "followIncident": {
+    "appUserName": "吒友爱听",
+    "trigger": "manual memory cleanup; reopen and play",
+    "symptom": "card state and lyrics do not resume until card click",
+    "rootCause": "unknown",
+    "sameExistingTask": true
+  }
+}
