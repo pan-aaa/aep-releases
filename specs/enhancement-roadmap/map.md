@@ -6,6 +6,10 @@ tags:
 
 ## 当前推进点（2026-11-11，车1已启用V218；V219最终验包阻断）
 
+- **生命周期＋缺state组合候选已主线验封，进入独审与隔离集成准备。** 固定seal `b9650b090f217533a1bba2912d6e87e462172dc8522c642cf87819e65ff19040`，主线实际--sources退出0（84121/098450），3016载荷/112328877B、151来源；combined 38功能Java/154类是作者已封存生成结果，不替代独审。原53de接组合独审，原ff85另目录准备精确集成工具、统一生成及导出器部署，旧封存不改。主线旧missing适用性预检实际退出0（79e6a9）：38Java当前精确一致、4直接目标、4生成变化/4新增无冲突。仍未应用生产、不进原V219冻结、0实车新标签正样本，不称恢复修复。
+
+- 本轮实际会话检查发现b023最新轮interrupted、53de网络解码失败，均沿原会话接续；恢复后必须以新实际执行进度为准，不把notLoaded单独当进程失败。r2已存在具体reverify候选和真实1253证据映射验证，尚待固定封存/独审，不运行旧失败gate或新完整入口。原r1复盘确认旧工具独审漏掉真实数据合同，P1 GATE-CONTRACT-001重新开放。
+
 - **新验证冻结实际前检失败，未启动完整续验。** session88631/chunk70472e终态1，validate_v219第412行报`V219 fixed evidence changed: scripts/reverify_release.py`。实际检查原baseFreeze.evidence与inputs交集9项，其中reverify原before摘要被合并后错误地用于检查已获审after；新冻结evidence与inputs不重叠。不是业务漂移证明，也不能跳过门禁。保留869bb6d工具、原/新冻结、全部失败证据；原b023另目录修最小gate及比较器绑定合同，原53de独立复盘并排r2独审，不重复运行旧gate。前检失败回执`patches/verify-const16-v219-20261111/PREFLIGHT-FAILED.json`。以下前检“进行中”为历史阶段。
 
 - **缺state诊断候选独审正式接收。** 主线实际verify_review --check-current-sources退出0（76676/97ee24），manifest `ecde2e86c14584f23d83cd70e6f8a0cb79f06174d29c7510302226e69d9b4c9b`、REVIEW `d1942f50d5fc6d4aaacd538e48d30e0dab32958c2f8bd2c25576de60927e4bb1`，三轴0项。候选仍未应用、不进原V219冻结；0真实正样本，不覆盖成功空列表或证明重启恢复。原作者另目录继续空返/生命周期关联候选。下方待独审描述为历史。

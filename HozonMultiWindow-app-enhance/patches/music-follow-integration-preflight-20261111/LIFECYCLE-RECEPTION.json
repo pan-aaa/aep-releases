@@ -1,0 +1,34 @@
+{
+  "status": "candidate-seal-verified-pending-independent-review",
+  "candidateDirectory": "patches/music-follow-lifecycle-diagnostics-20261111",
+  "sealSha256": "b9650b090f217533a1bba2912d6e87e462172dc8522c642cf87819e65ff19040",
+  "rootVerification": {
+    "session": 84121,
+    "chunk": "098450",
+    "exitCode": 0,
+    "payloadFiles": 3016,
+    "payloadBytes": 112328877,
+    "sourcesVerified": 151
+  },
+  "authorEvidence": {
+    "combinedFeatureJava": 38,
+    "combinedGeneratedClasses": 154,
+    "combinedMethods": 988,
+    "combinedInvokes": 6324,
+    "combinedDexSha256": "134f056ba1d01a3b1818a316581a29a8b2cf1da65df8acbf59a2d96322516d28",
+    "evidenceStatus": "Sealed author evidence; independent semantic review in progress, not substituted by root seal verification."
+  },
+  "independentReviewerThread": "01a1bfa6-53de-7da2-9323-fabf8a7414f3",
+  "integrationPreparationAuthorThread": "01a1bf97-ff85-75a2-8550-80d52d307d01",
+  "productionApplied": false,
+  "inV219Freeze": false,
+  "runtimePositiveRows": 0,
+  "restartRecoveryProven": false,
+  "releaseAccepted": false,
+  "remaining": [
+    "Independent review of the exact combined source and generated closure, exporter and queue/resource boundaries.",
+    "Prepare exact next-package source/exporter/metadata application and unified generation in isolated copies.",
+    "Resolve exporter deployment output-directory semantics before production scripts integration.",
+    "Apply only after current V219 verification boundary permits production changes; new approval/freeze and final APK/AEP verification remain required."
+  ]
+}

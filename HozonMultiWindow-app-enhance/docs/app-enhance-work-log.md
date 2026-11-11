@@ -702,3 +702,11 @@ V219原唯一完整构建成功、最终核验失败，原审计与四件成品�
 主线真实validate session88631终态exit1（70472e），scripts/reverify_release.py:412报V219 fixed evidence changed: scripts/reverify_release.py。实际小范围只读交集核对（a9ceb1）：原冻结evidence与inputs交集9项，唯一当前获审不同项reverify_release.py，原before1c8a7509…、获审afterdd2e72ff…；新freeze.evidence与inputs交集0。新gate将原历史生产路径证据合并后按before检查当前after，先前工具独审未发现这个真实数据合同冲突。原独审通过记录不改写为失败；新增实际反例和修订队列，不能以静态符号/方法核对替代gate真实运行。尚未启动完整续验入口或比较，不自动重试；原b023转新目录最小r2候选及比较消费者绑定，原53de独立复盘。PREFLIGHT-FAILED.json保留终态，原869bb6d/原新freeze和四成品不变。
 
 缺state诊断独审主线实际验封exit0（76676/97ee24），manifest ecde2e86c14584f23d83cd70e6f8a0cb79f06174d29c7510302226e69d9b4c9b、REVIEW d1942f50d5fc6d4aaacd538e48d30e0dab32958c2f8bd2c25576de60927e4bb1，三轴0、147当前权威来源通过；候选未应用、0真实正样本、不覆盖成功空返/重启恢复。主线接收回执FOLLOW-DIAGNOSTIC-REVIEW-ACCEPTANCE.json。新的空列表/生命周期候选在原作者独占目录继续，不混旧封存或V219冻结。
+
+## 2026-11-11 生命周期组合候选接收与会话续接
+
+主线实际wait确认b023最新轮interrupted、53de网络解码错误failed，已沿原会话接续，保留原文件/封存与命令状态，不重建。ff85已完成生命周期独立/组合诊断候选，主线seal.py verify --expected b9650b090f217533a1bba2912d6e87e462172dc8522c642cf87819e65ff19040 --sources实际exit0（84121/098450），3016载荷112328877B/151来源；combined为38功能Java154类，作者真实SDK/D8/ABI/汇编回读通过，语义独审转原53de，不以验封代替独审。真实新增日志仍0，不称吒友重启或SR恢复。
+
+主线另目录music-follow-integration-preflight-20261111/prepare.py实际exit0（79e6a9），当前全部38Java与旧missing基线精确一致，直接目标4项，新增生成4类无碰撞、变更4类；只写预检报告无生产应用。生命周期接收回执LIFECYCLE-RECEPTION.json保留固定seal和边界。原ff85另目录继续组合精确集成准备，检查导出器移到scripts后的output语义，不改b965旧封存；原V219冻结不混业务变更。
+
+r2具体gate文件及ACTUAL-MAP-VALIDATION已存在，尚无正式seal/独审/主线应用；继续原作者完成，原53de先收束r1复盘及组合独审后接r2。无完整续验入口、设备操作、远端推送或发布。
