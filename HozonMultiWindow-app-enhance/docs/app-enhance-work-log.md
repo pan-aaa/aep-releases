@@ -685,6 +685,14 @@ V218总审主线实际verify_review.py --sources退出0（3068e4），2639载荷
 
 2026-11-10 21:27主线接收V218真实失败封存：唯一完整构建build0、原最终验包1，冻结前后均0。主线verify_failed_receipt.py --verify --expected-sha256 7698ab1ab9b10203065256dbc05be00218480b842142cf83aa0683acbd0a8cdb --sources实际exit0，session44762/chunk8dfd2c，25260不可变文件/1179874236字节及14634当前输入通过。76暂存blob逐字节同工作文件，作者文件diffcheck0，提交aaeb76c。原audit树22505文件摘要a287a12d751d62580451b19c026b6689e487208e06dfb92e3cada8448bd5c903，四成品保持；完整构建仍仅一次、releaseAccepted=false。独立175类1579方法比较仅三处const/4进制写法差异；53de两工具r2候选待封存，ff85待固定seal再正式独审。尚未应用验证器、创建续验冻结或续验；SR根因/恢复和新版实车未证明。设备未写，未推送或发布。
 
+## 2026-11-12 三项紧急修复继续与车1当前取证
+
+用户已确认①切源跟随、②吒友爱听被清理后重开恢复、③歌词偶发空白/网易暂停约5秒消失，必须修后三项合包验证。原ff85恢复处理①②，b023沿原歌词上下文处理③；原53de另新目录准备旧V219同成品续验r2合同，均仅独占候选目录，root生产/Git单写。分工与证据不因上下文压缩丢失，不把已有诊断等同修复。
+
+车1只读命令实际退出0：d4f47c查得目标com.hozonauto.multiwindow PID10370，另桌面com.hozonauto.netahome PID3173，纠正07:24 capture中process查询的目标错误。6ccdef真实挂载APK SHA2395cecf4729b7f77d30dd5f575c28798318eb3ca7a97eaae4c19fb862d7a00e，仍V218。07:31捕获7命令均0，目录.work/car1-three-bug-current-20261112T073124/；明确命令开始/完成时间、stdout摘要、非原子窗口，无设备写入。root实际分析退出0（da81ef），当前PID18条health/45events/70follow，follow全reason9。该reason为STATE_MISSING，playing不是完整扫描总数。吒友先title_mismatch，后document_accepted并有submit/draw计数，不据此宣称用户所见像素正常或原暂停故障已复现。固定收据CURRENT-CAR1-OBSERVATION-20261112.json SHA4c23d521383cb9efe66991f0c34972c73c994cedb2ef010eda479e041bebb2a1。
+
+①②作者发现显式Browser关闭移除自身监听后，仅剩全局扫描恢复链，会被无关空state持续阻断；准备只延续明确选中包的严格被动恢复，不把自动跟随变为显式授权。另核对A→B→A旧suppressed残留。③继续metadata/host刷新清暂停确认链。以上为当前代码缺口与候选工作，不是实车根因证明、生产合入或出包完成。
+
 ## 2026-11-11 V219工具修订正式接收及验证冻结
 
 V219原唯一完整构建成功、最终核验失败，原审计与四件成品保留。失败独审及主线候选验封通过后，主线实际verify_review.py --expected-sha256 ab386c236d774cde50eb089abb8c27ed0f1780ab2ec0dd16188362e9d21bf0f1 --check-current-unapplied退出0（session89649/chunk4452ae），448载荷54396213B，规范/规格/工具0项，正式REVIEW摘要737819a6761465b667e22318cf91a6d38a851da7c69bc805297d87627916cbae。仅为工具独审，不是最终包放行。
