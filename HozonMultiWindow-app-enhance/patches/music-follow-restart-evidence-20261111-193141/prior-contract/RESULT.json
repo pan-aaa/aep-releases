@@ -1,0 +1,88 @@
+{
+  "status": "isolated_diagnostic_candidate_static_verified",
+  "generation": {
+    "baseline": {
+      "path": "baseline/project/.work/feature-generation-2dxdpfnn/report.json",
+      "sha256": "7575a8025b9cd07278d752333a3724411060dd7068d6142c098ee3d74221a2af",
+      "sources": 36,
+      "classes": 144
+    },
+    "candidate": {
+      "path": "candidate/project/.work/feature-generation-kpftr_y7/report.json",
+      "sha256": "9f7ec49b9da54591ab37273dbc320814e57c93ba19d0ae4568b62372210ffa08",
+      "sources": 37,
+      "classes": 148
+    }
+  },
+  "sdkAbi": {
+    "baseline": {
+      "methods": 938,
+      "invoke": 6052,
+      "booleanFields": 434,
+      "wideOperands": 3481,
+      "localMembers": 6051
+    },
+    "candidate": {
+      "methods": 951,
+      "invoke": 6125,
+      "booleanFields": 436,
+      "wideOperands": 3558,
+      "localMembers": 6124
+    }
+  },
+  "assembledClasses": 148,
+  "assembledDexSha256": "6aea54a46615f4cd309988e5e5736a50e464415437af0720afb3e66703f3e9b7",
+  "canonicalReadbackEqual": true,
+  "changedExistingClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;"
+  ],
+  "addedClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/sources/MissingStateDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/MissingStateDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/MissingStateDiagnostics$Facts;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/MissingStateDiagnostics;"
+  ],
+  "export": {
+    "status": "passed_zero_real_rows",
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-follow-missing-state-diagnostics-20261111\\offline_missing_state_export.py",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v218-install-20261110T235538\\diagnostic-logs\\mutwindown-20261110-2138.log",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v218-install-20261110T235538\\diagnostic-logs\\mutwindown-20261111-0000.log"
+    ],
+    "exitCode": 0,
+    "inputSha256": {
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v218-install-20261110T235538\\diagnostic-logs\\mutwindown-20261110-2138.log": "eb8f22bbd2cde3c1ab1174ba22eca10685530f141dfcd7423bcb1f1bfbec514f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v218-install-20261110T235538\\diagnostic-logs\\mutwindown-20261111-0000.log": "92a69f6060e867a751aae6dcd5a6445f75af403eb41d8b50fcbdefb6b6c2172f"
+    },
+    "inputBytes": 10111261,
+    "records": 0,
+    "rejected": 0,
+    "realPositiveRowVerified": false,
+    "syntheticInputsCreated": false,
+    "unitTestsRun": false,
+    "inputsUnchanged": true,
+    "boundary": "Current captured logs predate the new tag; zero rows validates actual CLI execution only, not positive parsing or runtime writer."
+  },
+  "sourcePreservation": "SOURCE-PRESERVATION.json",
+  "runtimeVerified": false,
+  "rootCauseIdentified": false,
+  "diagnosticPositiveRowObserved": false,
+  "unitTestsRun": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "productionApplied": false,
+  "independentReviewComplete": false,
+  "unresolved": [
+    "Same-pass runtime null-state positive row",
+    "Historical reason9 culprit",
+    "Restart incident exact time/click target and lifecycle chain",
+    "Independent review and separately authorized integration/release/device acceptance"
+  ]
+}

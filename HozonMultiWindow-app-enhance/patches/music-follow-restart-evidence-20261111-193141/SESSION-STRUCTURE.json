@@ -1,0 +1,55 @@
+{
+  "schema": "session-structure-only-v1",
+  "captureStart": "2026-11-11T19:31:42.175546",
+  "rawBytes": 3979,
+  "rawSha256": "7f378ca4d20b5a08dd23e2849cd2679a75bb8018311ab807856cf710ca786ab2",
+  "records": [
+    {
+      "ownerPid": 1361,
+      "ownerUid": 1000,
+      "userId": 0,
+      "identityLine": 6,
+      "package": "com.android.server.telecom",
+      "packageLine": 7,
+      "active": false,
+      "activeLine": 10,
+      "playbackState": "null",
+      "stateLine": 14
+    },
+    {
+      "ownerPid": 3314,
+      "ownerUid": 1000,
+      "userId": 0,
+      "identityLine": 32,
+      "package": "of.mediaserver.hz",
+      "packageLine": 33,
+      "active": false,
+      "activeLine": 36,
+      "playbackState": 0,
+      "stateLine": 40
+    },
+    {
+      "ownerPid": 16737,
+      "ownerUid": 1010009,
+      "userId": 10,
+      "identityLine": 46,
+      "package": "com.arcvideo.car.iqy.video",
+      "packageLine": 47,
+      "active": true,
+      "activeLine": 50,
+      "playbackState": 0,
+      "stateLine": 54
+    }
+  ],
+  "targetPackageMentioned": false,
+  "applicationCallerUidObserved": false,
+  "atomicWithFollowRows": false,
+  "excludes": [
+    "metadata",
+    "lyrics",
+    "titles",
+    "account",
+    "token strings",
+    "arbitrary session tags"
+  ]
+}

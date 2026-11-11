@@ -1,0 +1,136 @@
+{
+  "capturedFollowRows": 483,
+  "reasonCounts": {
+    "4": 483
+  },
+  "firstRows": [
+    {
+      "time": "18:45:17.374",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 72753112,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 19132,
+      "dropped": 0
+    },
+    {
+      "time": "18:45:23.385",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 72759116,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 19135,
+      "dropped": 0
+    },
+    {
+      "time": "18:45:29.386",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 72765121,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 19138,
+      "dropped": 0
+    }
+  ],
+  "lastRows": [
+    {
+      "time": "19:33:06.997",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 75623238,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 20566,
+      "dropped": 0
+    },
+    {
+      "time": "19:33:12.974",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 75629242,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 20569,
+      "dropped": 0
+    },
+    {
+      "time": "19:33:18.983",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 75635256,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 20572,
+      "dropped": 0
+    },
+    {
+      "time": "19:33:25.004",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 75641262,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 20575,
+      "dropped": 0
+    },
+    {
+      "time": "19:33:31.004",
+      "v": 1,
+      "pid": 14055,
+      "mono_ms": 75647267,
+      "reason": 4,
+      "source": 0,
+      "sessions": 0,
+      "playing": 0,
+      "tokens": 0,
+      "selection": 7,
+      "connection": 22,
+      "count": 20578,
+      "dropped": 0
+    }
+  ],
+  "reasonsByPid": {
+    "14055": {
+      "4": 483
+    }
+  },
+  "boundary": "Bounded grep of two live rolling files, not complete history. No package is logged in legacy follow rows; cannot identify former null-session culprit. media_session dump is later, independent and non-atomic."
+}
