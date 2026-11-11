@@ -696,3 +696,9 @@ V219原唯一完整构建成功、最终核验失败，原审计与四件成品�
 193141补证正式验封exit0（2527f9），seal c9ce95f87cd18daaa75f56f6f9406482e97ad13e09d1644d7640d680d24bc44f，21载荷/26来源/483行一致。纠正前段口述：只有18:45卷成功返回，17:57卷No such file；会话dump19:31:42开始，早于末条19:33:31，不是全段之后。reason4+sessions0按现行实现说明本次成功空列表，不能证明无实际播放、用户错或权限全面正常；原缺state候选不覆盖空列表。原作者另目录接续有界空返及重绑关联诊断，保持旧候选/生产冻结原样。
 
 比较工具候选主线固定验封exit0（982100），25载荷7555203B；主线独立读全compare_signed及canonicalization/固定合同，三轴0项回执patches/v219-v218-comparison-mainline-review-20261111/REVIEW.json摘要02c4689e32e6fba5da9155dcf293c4e61b4cff4bb184863e910bf3f8d0914979。不是实际签名成品比较结果。883份暂存原字节对账exit0（3355/83f19b），作者文件diffcheck0；工具/候选/审查/冻结提交869bb6d，原无关两文件保持未提交。原builder已收准备driver任务，必须等主线session88631完整前检终态0才运行唯一续验入口。
+
+## 2026-11-11 新验证冻结前检失败及诊断独审接收
+
+主线真实validate session88631终态exit1（70472e），scripts/reverify_release.py:412报V219 fixed evidence changed: scripts/reverify_release.py。实际小范围只读交集核对（a9ceb1）：原冻结evidence与inputs交集9项，唯一当前获审不同项reverify_release.py，原before1c8a7509…、获审afterdd2e72ff…；新freeze.evidence与inputs交集0。新gate将原历史生产路径证据合并后按before检查当前after，先前工具独审未发现这个真实数据合同冲突。原独审通过记录不改写为失败；新增实际反例和修订队列，不能以静态符号/方法核对替代gate真实运行。尚未启动完整续验入口或比较，不自动重试；原b023转新目录最小r2候选及比较消费者绑定，原53de独立复盘。PREFLIGHT-FAILED.json保留终态，原869bb6d/原新freeze和四成品不变。
+
+缺state诊断独审主线实际验封exit0（76676/97ee24），manifest ecde2e86c14584f23d83cd70e6f8a0cb79f06174d29c7510302226e69d9b4c9b、REVIEW d1942f50d5fc6d4aaacd538e48d30e0dab32958c2f8bd2c25576de60927e4bb1，三轴0、147当前权威来源通过；候选未应用、0真实正样本、不覆盖成功空返/重启恢复。主线接收回执FOLLOW-DIAGNOSTIC-REVIEW-ACCEPTANCE.json。新的空列表/生命周期候选在原作者独占目录继续，不混旧封存或V219冻结。

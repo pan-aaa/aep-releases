@@ -6,6 +6,10 @@ tags:
 
 ## 当前推进点（2026-11-11，车1已启用V218；V219最终验包阻断）
 
+- **新验证冻结实际前检失败，未启动完整续验。** session88631/chunk70472e终态1，validate_v219第412行报`V219 fixed evidence changed: scripts/reverify_release.py`。实际检查原baseFreeze.evidence与inputs交集9项，其中reverify原before摘要被合并后错误地用于检查已获审after；新冻结evidence与inputs不重叠。不是业务漂移证明，也不能跳过门禁。保留869bb6d工具、原/新冻结、全部失败证据；原b023另目录修最小gate及比较器绑定合同，原53de独立复盘并排r2独审，不重复运行旧gate。前检失败回执`patches/verify-const16-v219-20261111/PREFLIGHT-FAILED.json`。以下前检“进行中”为历史阶段。
+
+- **缺state诊断候选独审正式接收。** 主线实际verify_review --check-current-sources退出0（76676/97ee24），manifest `ecde2e86c14584f23d83cd70e6f8a0cb79f06174d29c7510302226e69d9b4c9b`、REVIEW `d1942f50d5fc6d4aaacd538e48d30e0dab32958c2f8bd2c25576de60927e4bb1`，三轴0项。候选仍未应用、不进原V219冻结；0真实正样本，不覆盖成功空列表或证明重启恢复。原作者另目录继续空返/生命周期关联候选。下方待独审描述为历史。
+
 - **两工具独审已正式接收并精确应用，新的验证冻结已建立。** 主线实际verify_review --check-current-unapplied退出0（session89649/4452ae），固定manifest `ab386c236d774cde50eb089abb8c27ed0f1780ab2ec0dd16188362e9d21bf0f1`，448载荷/54396213B，三轴0项。实际apply_and_freeze退出0（session66234/65cdb7），14645输入中恰好verify_release/reverify_release两文件变化，与独审虚拟库存精确相等；业务输入不变。新验证FREEZE摘要 `bc7dacb3b4c1aa0aec2565eea00e5021c9191adda9d815316c834fc1f615f2f8`，inputset `553ca46ea1b8bb5c5c70a3c88f861c84ddc74d07049c40610f28cd144fd85828`。实际完整gate正在执行；尚未完整续验或放行V219。下方未应用/独审中描述为历史阶段。
 
 - 比较工具候选另目录已封存manifest `3a5fa860801735fa4f96964921e9414b8aa42c3de5a69566715cd6dd00aed0b5`，待主线独立验收；尚未执行实际V218→V219比较。53de工具独审收束后接续缺state候选独审。吒友原ff85补证轮因网络解码错误终止，主线实核后沿原会话接续；无新交付不计完成。

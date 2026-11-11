@@ -1,0 +1,16 @@
+{
+  "status": "independent-diagnostic-review-verified",
+  "manifestSha256": "ecde2e86c14584f23d83cd70e6f8a0cb79f06174d29c7510302226e69d9b4c9b",
+  "reviewSha256": "d1942f50d5fc6d4aaacd538e48d30e0dab32958c2f8bd2c25576de60927e4bb1",
+  "candidateSealSha256": "b3304e86c35cc319a1fc4ad981c884906075549cbe0df28a2b27ba17a25606ba",
+  "rootVerification": {"session": 76676, "chunk": "97ee24", "exitCode": 0, "checkCurrentSources": true},
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "toolsFindings": 0,
+  "candidateApplied": false,
+  "realPositiveRows": 0,
+  "rootCauseIdentified": false,
+  "restartRecoveryProven": false,
+  "releaseAccepted": false,
+  "boundary": "The candidate observes first-null state only; it does not diagnose the successful empty-list rows in the 193141 capture. Separate lifecycle/empty-list candidate work continues in the original author chat."
+}
