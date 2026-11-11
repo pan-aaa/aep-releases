@@ -1,0 +1,34 @@
+{
+  "status": "candidate-received-pending-independent-review",
+  "at": "2026-11-11T19:23:39.138455",
+  "directory": "patches/music-follow-missing-state-diagnostics-20261111",
+  "sealSha256": "b3304e86c35cc319a1fc4ad981c884906075549cbe0df28a2b27ba17a25606ba",
+  "rootCheck": {
+    "session": 38416,
+    "chunk": "2b5393",
+    "exitCode": 0,
+    "files": 2265,
+    "bytes": 73746674,
+    "sourcesVerified": true
+  },
+  "candidateGeneration": {
+    "java": 37,
+    "classes": 148
+  },
+  "baselineGeneration": {
+    "java": 36,
+    "classes": 144
+  },
+  "rootCauseIdentified": false,
+  "realPositiveRows": 0,
+  "productionApplied": false,
+  "includedInV219": false,
+  "independentReviewThread": "01a1bf9f-c7b8-7383-a971-7e7a1957e5b8",
+  "independentReviewDirectory": "patches/music-follow-missing-state-independent-review-20261111",
+  "open": [
+    "independent review",
+    "separate mainline integration and final package",
+    "real null-state diagnostic row",
+    "Zhayou restart incident same-window evidence and repair acceptance"
+  ]
+}

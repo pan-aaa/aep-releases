@@ -6,6 +6,10 @@ tags:
 
 ## 当前推进点（2026-11-11，车1已启用V218；V219最终验包阻断）
 
+- **同次缺state诊断正式候选已接收验封，待独审，不是修复完成。** 原ff85交付seal `b3304e86c35cc319a1fc4ad981c884906075549cbe0df28a2b27ba17a25606ba`；主线实际verify --sources终态0（session38416/2b5393），2265载荷/73746674B、来源保持。基线36Java/144类，候选37Java/148类真实SDK/D8、ABI、汇编回读通过；原failclosed/首null立即返回不变。独立music_follow_missing日志及导出器尚无真实正样本。已交原c7b8独立审查新目录，原作者本阶段交付收束；不进V219冻结，不宣称吒友恢复。
+
+- **V219失败独审正式接收。** 固定清单`1de5ca9b95f571f78dc3c440543ac4a00faebd17ff5970e28ddec3365f36c7d0`、REVIEW `b31363b4…`；主线实际验封0（session63382/7d69a2），547载荷/96378981B。Standards/Spec在证据范围无新增问题，Tools开放P2 CONST16-001；原53de已接续两工具候选预审，等正式固定候选摘要再出终审。不是成品放行。
+
 - **主线V219失败封存核验已终态通过。** 原session88947实际exit0（080e42），固定失败清单`a80ee43a…`、56538文件/2824361690B通过；本轮未带check-current-inputs，不能冒充当前生产复核。V219仍releaseAccepted=false；候选两工具改动尚未应用。原ff85诊断基线/候选javac、D8与反汇编命令已实际0，仍待ABI/汇编回读和正式封存。
 
 - **V219失败诊断有独立阶段证据，尚未最终接收。** 原builder封存56538文件/2824361690B，固定失败清单`a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19`；主线只读验封session88947仍运行。原53de以自有DEX reader独立复核184类1631方法，确认5方法18处合法signed16同值拼写差异；组合DEX1613方法/46462指令/16payload无解析差异，18启动方法缺组合二进制覆盖。阶段工具问题CONST16-001待正式封存；没有改验证器或放行。原builder在`patches/v219-const16-verifier-candidate-20261111/`准备实际`verify_release.py`及`reverify_release.py`两工具候选，尚未应用或续验。原ff85已在缺状态诊断独占目录生成EDITS/候选实施，真实SDK/D8/ABI及封存仍待，不把候选文件等同实施验收。
