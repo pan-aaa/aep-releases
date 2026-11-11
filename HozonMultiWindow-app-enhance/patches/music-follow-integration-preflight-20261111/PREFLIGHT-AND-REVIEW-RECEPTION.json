@@ -1,0 +1,33 @@
+{
+  "v219R2CompletePreflight": {
+    "status": "passed",
+    "report": "patches/verify-const16-v219-r2-20261111/ACTUAL-PREFLIGHT.json",
+    "reportReadTerminalChunk": "ca81e9",
+    "originalProcessSession": 52520,
+    "originalSessionHandleAvailable": false,
+    "exitCodeRecordedByDriver": 0,
+    "inputs": 14645,
+    "protectedFiles": 16794,
+    "freezeSha256": "4e6ab426b31facae4ca9aa8ad6f68bfcc05caec8b180259f409301da09818e21",
+    "fullEntryStarted": false,
+    "releaseAccepted": false
+  },
+  "lifecycleCombinedReview": {
+    "status": "changes-requested",
+    "sealSha256": "8aa8479ed8fe12fbae9727359b5a355ac867c960324c8dcdedc7b19e4202469a",
+    "rootVerificationTerminalChunk": "fa337c",
+    "rootVerificationExitCode": 0,
+    "files": 11,
+    "bytes": 296422,
+    "openFinding": "P2 LIFECYCLE-EXPORT-001",
+    "reason": "The exporter rejects the logger's legitimate ssLog_recovered suffix. Correct in a separately sealed revision; do not alter the old candidate.",
+    "businessRepairProven": false
+  },
+  "observedExecutionFailures": {
+    "lyricsAuthor": "429 Too Many Requests",
+    "sourceFollowAuthor": "429 Too Many Requests",
+    "reviewer": "Concurrency limit exceeded for account"
+  },
+  "dispatch": "Resume only the original lyrics author first to reduce concurrent requests; root continues read-only follow-chain analysis. No existing unfinished task is dropped.",
+  "threeBugCombinedDeliveryStillRequired": true
+}

@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-11，车1已启用V218；V219最终验包阻断）
 
+- **r2完整前检已通过，三项合包修复继续。** 实际读取独占driver终态`ACTUAL-PREFLIGHT.json`（ca81e9）：exit0、14645输入/16794保护文件，原session52520句柄已丢失，不重复启动。未运行最终签名成品续验或V218比较，不等于发行接受。生命周期组合独审正式changes-requested，主线验封0（fa337c），开放P2 LIFECYCLE-EXPORT-001为合法日志恢复后缀被导出器拒收；Java/ABI核对不构成业务修复。三执行会话均实际遇到429或账户并发限制终止，仅先恢复原歌词作者，root继续跟随链只读排查，其他队列保留。以下“前检仍运行”属历史阶段。
+
 - **用户确认三项修复合一包验证。** SR当前按用户反馈已恢复，不宣称根因修复已证。三项为切源卡片跟随、吒友清理重开后自动跟随、歌词偶发空白含网易云暂停约5秒消失；前两项原ff85、第三项原b023，root合并和验包，53de独审。诊断候选不算修复完成，V219不再单独交诊断包。r2工具已主线check/apply实际0，新freeze `4e6ab426…`，完整validate session52520在运行，尚未终态；当前ADB无设备。任务记录工程`patches/music-follow-integration-preflight-20261111/THREE-BUG-DELIVERY.json`。
 
 - **r2具体gate候选已主线验封，原独审正在审查。** 主线实际只读终态0（c66dcd），manifest `c4fbbcfc0e049b5d7e156f81b6fe8db55687387f63c1c1ea2ed41dece642980b`、seal `173365318478bdb2a2ee284e7dd31689c345d556dad729af201a9c31ea8724f3`；23载荷、1253历史逻辑证据、14保护交集通过，旧70条最终包断言不变。仅固定候选，不代表完整validate或最终包通过，生产仍r1、原失败及四成品保留。原53de上轮实际因用户并发超限failed，沿原会话恢复后已有工具执行；优先收束r1复盘并审r2应用/冻结合同，生命周期组合审查保留其后队列。原ff85已恢复组合诊断集成准备；原builder固定交付已completed/idle，暂不再启动比较器开发。接收见工程`patches/music-follow-integration-preflight-20261111/R2-GATE-RECEPTION.json`。以下“尚待固定封存”是历史阶段。

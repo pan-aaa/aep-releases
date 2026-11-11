@@ -713,6 +713,10 @@ r2具体gate文件及ACTUAL-MAP-VALIDATION已存在，尚无正式seal/独审/�
 
 ## 2026-11-11 r2具体候选验封与审查接续
 
+后续接续：session52520句柄已丢失（Unknown process id），不重复启动；实际读取独占driver终态ACTUAL-PREFLIGHT.json（ca81e9）status passed/exit0，14645inputs、16794protected、新freeze4e6ab426…，fullEntryStarted=false。完整validate前检已通过，最终成品续验和V218比较仍未执行，不据此前检放行。原三项合包修复继续。
+
+生命周期组合独审主线实际验封exit0（fa337c），seal8aa8479ed8fe12fbae9727359b5a355ac867c960324c8dcdedc7b19e4202469a，11文件296422B，changes-requested，P2 LIFECYCLE-EXPORT-001保持开放：writer合法恢复后缀被exporter拒收。先前一次命令因摘要误拆为两参数被argparse拒绝（9b955e），无文件写入；正确固定摘要命令验封通过，不改旧封存。三执行会话实际终止于429/账户并发限制，当前仅恢复原歌词作者，root继续跟随链只读核对，保留其他未完成队列，避免重复并发恢复。接收PREFLIGHT-AND-REVIEW-RECEPTION.json。
+
 后续用户明确SR当前已恢复，确认三项合一包：切源卡片跟随、吒友清理重开自动跟随、歌词偶发空白含网易云暂停约5秒消失。原ff85专职前两项，原builder b023沿既有歌词上下文处理第三项，53de独审，root生产/Git单写；不以V219诊断包或新增日志代替三项修复完成。精确任务记录THREE-BUG-DELIVERY.json。当前adb devices实际退出0（32f45f）但设备0，不伪称实车取证。
 
 r2独审固定manifest 6c2a895ab89297c7311028db31378cc8b9509c4a65ca43afc8bb9f8828d89f58、seal d6366671d2399a89aa852ea8602fa8e64bf7c5eb0e772596783d593690f6a7fb，主线实际apply check退出0（63531/4a6b5d），实际apply退出0（40892/6a6d62），14645输入仅reverify一项dd2e→c78a变化。新freeze摘要4e6ab426b31facae4ca9aa8ad6f68bfcc05caec8b180259f409301da09818e21，inputset9dc2dba71ff9df7f3daa4222cc5bd9ad3167d39edd627a9cbc8c1b868971140b。主线run_actual_preflight.py调用完整validate正在session52520，终态未取得，不计通过。未启动完整续验/新构建/上车。
