@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-const16-tools-independent-review-20261111\\audit_tools.py",
+    "--candidate-manifest",
+    "20a3a4f291338185a386642ebc36bad215466c392d42d69ca8d92fe3784368d2"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAtUtc": "2026-11-11T11:33:35.373522+00:00",
+  "finishedAtUtc": "2026-11-11T11:45:39.759145+00:00",
+  "exitCode": 0,
+  "stdout": {
+    "path": "commands/independent-tools-audit/stdout.txt",
+    "bytes": 1212,
+    "sha256": "fc9ed8404f14f6dd69542bfde4a5ca095fa1612974373d63a7b3609be0eb4233"
+  },
+  "stderr": {
+    "path": "commands/independent-tools-audit/stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

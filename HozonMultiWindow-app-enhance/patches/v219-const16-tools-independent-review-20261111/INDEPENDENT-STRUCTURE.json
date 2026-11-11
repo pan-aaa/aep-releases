@@ -1,0 +1,28 @@
+{
+  "verifierAssertsPreserved": 70,
+  "onlyConst16AssignmentAndBranchChanged": true,
+  "signed16Minimum": -32768,
+  "signed16Maximum": 32767,
+  "bareMalformedAndOutOfRangeFailClosedByStaticFlow": true,
+  "const4AndHistoricalNormalizerUnchanged": true,
+  "historicalRoutesAndPublicRunUnchanged": true,
+  "gateGlobalReads": [
+    "Path",
+    "ROOT",
+    "all",
+    "bool",
+    "dict",
+    "hashlib",
+    "inventory",
+    "json",
+    "len",
+    "list",
+    "located",
+    "read_json",
+    "require",
+    "set",
+    "sha",
+    "str"
+  ],
+  "gateDynamicExecution": false
+}

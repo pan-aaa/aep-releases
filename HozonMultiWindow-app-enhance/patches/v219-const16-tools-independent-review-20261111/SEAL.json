@@ -1,0 +1,18 @@
+{
+  "manifestSha256": "ab386c236d774cde50eb089abb8c27ed0f1780ab2ec0dd16188362e9d21bf0f1",
+  "reviewSha256": "737819a6761465b667e22318cf91a6d38a851da7c69bc805297d87627916cbae",
+  "payloadFiles": 448,
+  "payloadBytes": 54396213,
+  "sealedAtUtc": "2026-11-11T11:49:26.214692+00:00",
+  "reviewStatus": "passed",
+  "verificationOnlyReview": true,
+  "finalReleaseReview": false,
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "toolsFindings": 0,
+  "candidateManifestSha256": "20a3a4f291338185a386642ebc36bad215466c392d42d69ca8d92fe3784368d2",
+  "candidateApplied": false,
+  "releaseAccepted": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}

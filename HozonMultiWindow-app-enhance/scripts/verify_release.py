@@ -56,6 +56,7 @@ exec(compile(ast.Module(body=[node],type_ignores=[]),str(ROOT/'metadata/build-ba
 # retain its opcode, register, signed nibble value, and all other normalized rows.
 _historical_normalized = normalized
 _const4_literal = re.compile(r'^(const/4 [vp][0-9]+, )(-?(?:0x[0-9a-fA-F]+|0|[1-9][0-9]*))$')
+_const16_literal = re.compile(r'^(const/16 [vp][0-9]+, )(-?(?:0x[0-9a-fA-F]+|0|[1-9][0-9]*))$')
 
 def normalized(text, signature):
     result, padding = _historical_normalized(text, signature)
@@ -67,6 +68,15 @@ def normalized(text, signature):
             value = int(literal, 16 if '0x' in literal else 10)
             if not -8 <= value <= 7:
                 raise ValueError('const/4 literal outside signed nibble: ' + signature)
+            line = matched[1] + str(value)
+        elif line == 'const/16' or line.startswith('const/16 '):
+            matched = _const16_literal.fullmatch(line)
+            if not matched:
+                raise ValueError('Invalid const/16 literal form: ' + signature)
+            literal = matched[2]
+            value = int(literal, 16 if '0x' in literal else 10)
+            if not -32768 <= value <= 32767:
+                raise ValueError('const/16 literal outside signed 16-bit range: ' + signature)
             line = matched[1] + str(value)
         rows.append(line)
     return '\n'.join(rows), padding

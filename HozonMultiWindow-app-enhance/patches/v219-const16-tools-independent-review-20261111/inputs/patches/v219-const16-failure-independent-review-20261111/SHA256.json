@@ -1,0 +1,2197 @@
+{
+  "algorithm": "SHA-256",
+  "exclusions": [
+    "SEAL.json",
+    "SHA256.json"
+  ],
+  "files": {
+    "AUDIT-RESULT.json": {
+      "bytes": 1278,
+      "sha256": "694633d6eadb3d914c8821c83997468d08213f0dda9f57d5ae960ea2a9c69d83"
+    },
+    "AUDIT-SOURCE-PINS.json": {
+      "bytes": 161858,
+      "sha256": "c8c5f35e02128ab0317456e1d8dab67d69c5395d24f5ed545e5a963ac94c1b10"
+    },
+    "audit-sources/.work/media-integration-check-g5fgg_da/combined.dex": {
+      "bytes": 542876,
+      "sha256": "52444010256c42fead10d25a58ba2810172d51e6656e7a91e997430291b82a11"
+    },
+    "audit-sources/.work/media-integration-check-g5fgg_da/report.json": {
+      "bytes": 55271,
+      "sha256": "16d2ec7b9bf8a589cb2ac47d03a0222404e1dcf97691bd9c9627f7aa0d2ff484"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes.dex": {
+      "bytes": 6988652,
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/adas/DrivingStatusHelper.smali": {
+      "bytes": 23455,
+      "sha256": "446e171e1f7cea5174892f1790203165a0cb0daba3601f50832d281fb36550c9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/adas/view/AdasNnpView.smali": {
+      "bytes": 34174,
+      "sha256": "5625fcf354e55a8ee4edbbaf73499891f2c865fc748042567c56340031784661"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali": {
+      "bytes": 2722,
+      "sha256": "95073c31371f8cb77129ceae4e7f625c1d059a8d04a03eb94218ab25a7076455"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali": {
+      "bytes": 34196,
+      "sha256": "5dc1f085eb0ae8148953b5671f78b7d8b881cf7ecfbe4390641ac3e5c3d138a7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/commonbase/base/BaseApplication.smali": {
+      "bytes": 13010,
+      "sha256": "9d79264351399759bc64ecd1592a8ff2f2faefbc51f070f13a15581ba1a90a59"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali": {
+      "bytes": 4073,
+      "sha256": "3a539622dd774d760e3480a3edb8da0dae16cb0bf1a0bb2ac04e0351cef5c0af"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali": {
+      "bytes": 85238,
+      "sha256": "b94cda43d5640d6cd112cc18ccb15c46784f8e3e39061f04618780a3dc8f894b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/App.smali": {
+      "bytes": 10492,
+      "sha256": "a3a5751e5a870c4fb132a3e24c6a07d54d527cd06350b9aa03f3739835a648a5"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/MainActivity$10.smali": {
+      "bytes": 10106,
+      "sha256": "d7e3b08a293c4716c56700a47fa389e9e1f026f5c908d4c810a2721470077620"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/MainActivity$12.smali": {
+      "bytes": 9218,
+      "sha256": "61855a075d514e57e62c85c962277078af391478c6ff8848c37011d940044862"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/MainActivity.smali": {
+      "bytes": 169571,
+      "sha256": "4d855de80db83371072c27f4dcca943c70a7fde756fb81e5f67a3794b317fa0f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali": {
+      "bytes": 26756,
+      "sha256": "8068ec37caf6d4e2a7a49f7334f01919da11dd660e456c460c62f669f7b8368d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali": {
+      "bytes": 124212,
+      "sha256": "ba294b1a9ed0c0b1a596d56b0c21877e4326ed9695d6565cfea9ba6f27176c34"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali": {
+      "bytes": 4971,
+      "sha256": "85c39277b2d9e5ca2cd63873e17cefb8196ca5c58e1d5bb0155f08d6de0326d5"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali": {
+      "bytes": 4965,
+      "sha256": "dc809abc6757137403c35cebf418f32ddf7b7ffce464e454cf1dd38fbbcb2429"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali": {
+      "bytes": 390,
+      "sha256": "39de030e6de4d892514156592c10707296f4580cc408696423adceed2b8dcde3"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali": {
+      "bytes": 4771,
+      "sha256": "08620652b88b3892ee0fe89d75c862a564befd8afdafd6568dcd3f9d581c203c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali": {
+      "bytes": 80588,
+      "sha256": "84732117d2f1661a4f3b18517f7555d701bfa9fbfc9c0f9036c548a4fa2c86f4"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": {
+      "bytes": 21988,
+      "sha256": "119369239743b9079ffc162cc6d33d3460bc14f78fe85fa5a93923cdb8ea90b6"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali": {
+      "bytes": 1966,
+      "sha256": "534b468a0b11efa44ec6227fa35981e3bd18248caa6a9c6f3a5b3a0e50f619ec"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali": {
+      "bytes": 37097,
+      "sha256": "d14d9099a6895e4f8053a327c529899db8e741253a62d2076d851dad8e74c81f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes2.dex": {
+      "bytes": 2042864,
+      "sha256": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "bytes": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "bytes": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "bytes": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "bytes": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "bytes": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "bytes": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "bytes": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "bytes": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali": {
+      "bytes": 402,
+      "sha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "bytes": 16173,
+      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": {
+      "bytes": 16964,
+      "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali": {
+      "bytes": 18661,
+      "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": {
+      "bytes": 16396,
+      "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali": {
+      "bytes": 2761,
+      "sha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": {
+      "bytes": 6700,
+      "sha256": "da265358e8f537cac5af2927e4136c6d5f07d13c2461eb984f512fe0c0c68146"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "bytes": 1416,
+      "sha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "bytes": 9780,
+      "sha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "bytes": 80185,
+      "sha256": "321a3b48dfbb7c898dcd06ffadfe1daa071356df52f515fee22137509e8a2e60"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "bytes": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali": {
+      "bytes": 16701,
+      "sha256": "298b25088dfd2e3c7d95a8e5782f42b10fb7b7ca310c79ee0a0fed010f345a88"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali": {
+      "bytes": 17303,
+      "sha256": "3e4cd475d43a3e22abdaafff9c3113aef96962d34d395c36b1a36d162b704244"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali": {
+      "bytes": 4573,
+      "sha256": "8e61e837a526a9cefd720783481cebe7f341b8972695c339629822ddb98283c2"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali": {
+      "bytes": 5201,
+      "sha256": "367c9bbabc5fc89113afb299279cb76da3dabe676d9ca829c84d5cfc60124be9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali": {
+      "bytes": 23755,
+      "sha256": "30c41df8f82e40dc2c37cd84bc0ea754ec2c81c99c41863bb5fd5bb79a9e6289"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali": {
+      "bytes": 170616,
+      "sha256": "e18f46a6f58156503e3b2cff647b24fed6dc237f5a515b622f2dd3cd4a465633"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "bytes": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "bytes": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "bytes": 17975,
+      "sha256": "e923fce9a854972957612c877810e4ac7ff500557d15069b95b5d44b11a526f7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "bytes": 6222,
+      "sha256": "c7fcb7b95c39ee306a838b5e6334145173b7b249be20d623f3df67a893bc74e9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "bytes": 10683,
+      "sha256": "132ea03354b78b014acaf7fbedc0794a46f0237a02ac6e24ba1723ce7a69fdd4"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "bytes": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "bytes": 43205,
+      "sha256": "a8362f73e7100e6a85033b2a124708998a5e20ff70f24a966dbe7dad9f5ce9c7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "bytes": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "bytes": 944,
+      "sha256": "9a18696e086b91a8b1feb614321121800f3f4e1299391441a27727f0e02c8d89"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "bytes": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "bytes": 3157,
+      "sha256": "e9a5f7ea5eddb6cfbd5c9579c17f807776babb791b61fd672876d12fd6fe227d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "bytes": 15867,
+      "sha256": "f2259d7661b7fb4e44a86398b9825f107ecf0acf1171f75fc19740873e461ec9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "bytes": 9272,
+      "sha256": "515400f9d058765f7039016f0b1bf900d82938f94575447c393d5ce805d62507"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "bytes": 38186,
+      "sha256": "f11a4d7c01ccb65f453e59a1b8cd869b05b83be726d39ed58eb3d1adf14cd771"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "bytes": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "bytes": 28194,
+      "sha256": "0d940c8f5031e1b4d4a6c4228687824ac07dea5d490b790fb0d2336c2765f215"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "bytes": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "bytes": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "bytes": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "bytes": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "bytes": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali": {
+      "bytes": 3550,
+      "sha256": "d724555b2a45a3a284f81cb004ca501b029665a1392ff157625c5375fc15c021"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali": {
+      "bytes": 55170,
+      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "bytes": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "bytes": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "bytes": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricHealth$State.smali": {
+      "bytes": 1105,
+      "sha256": "54f45e161f4b9463b4a60f4fe54b629805225de58955c2fcf81b28fce79ea365"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricHealth.smali": {
+      "bytes": 35312,
+      "sha256": "9e377233e587c9fca19e7fdd7b546da5fe381222e276a775dc0e762fa2153a07"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "bytes": 2257,
+      "sha256": "8f46d0b5500ac46ce56f0e1bb94591fbbd0ceff5bc52c16a5ec1b18fca2a912c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "bytes": 78120,
+      "sha256": "25f58987409c84ccd298fc7290273698b0e1ade68ca3f41c6072806c9c582eee"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "bytes": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "bytes": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "bytes": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "bytes": 2461,
+      "sha256": "0f9283b4e65b7a06b032b556a161fedfd651f7be706eedaf96eb176eaedc080b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "bytes": 1624,
+      "sha256": "1ef9b60670858a434166764d936257de6cd68f76cc78b84e4071fd80b332101d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "bytes": 8603,
+      "sha256": "f13d989973f727846d54fecf31b34da3e952c2fb73b14249474a593f3d7226ab"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "bytes": 813,
+      "sha256": "5b217095c4d7bfc4c3014388297c54f0e4e9dcb19e56865909e8a4a07f5a1457"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "bytes": 11147,
+      "sha256": "dfe0f52a757c0ffea92a3dac5354418d01c7c7c364b0ac238827533569ebf597"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "bytes": 5334,
+      "sha256": "c4fcb574f617f126ac743c8be6d4b088398bdea7b093408e143645e1c04bc9d0"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali": {
+      "bytes": 3538,
+      "sha256": "53c76c60a9d0af0e0e6d7ae3a400d9df75b0bf84463be3ee669945baedbfb322"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "bytes": 2971,
+      "sha256": "78972294f7fc33d602338e1b34c8de64fad290cb799bbc4aa74488fe8110b01f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "bytes": 2588,
+      "sha256": "2b39327be21b3ae0e8dc874abb61eb45206f9507af103e98dde3c62404fb19fb"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "bytes": 139955,
+      "sha256": "f16f6957fa942fcd5862c0b70dd5ad45520b5ce252649f6ba7656ed1632c9609"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali": {
+      "bytes": 23478,
+      "sha256": "33f46aca35c265672ecb65feb90085590f3ba08f3262a8dc0a94fa3861587fba"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali": {
+      "bytes": 28726,
+      "sha256": "b6631a57f26765c8afb6d90f0c4e2f297ecf7187a92a9bd1a42158f88ee35b9d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali": {
+      "bytes": 85305,
+      "sha256": "52dc8d47d35a448a894b733ccf88d483395cc237291b13ece5e49ecea73ae4f8"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "bytes": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali": {
+      "bytes": 723,
+      "sha256": "2b77dd40ad7332167acd6c30b15fb63249e74246601b5803e522b4a6f49c9665"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali": {
+      "bytes": 2394,
+      "sha256": "c742e597826226b2056e7ac2f0ef7cdef715d204bd20bfbcbd05d6bd9f744cf1"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali": {
+      "bytes": 3676,
+      "sha256": "afd39fc12d517af0d841c4cff50ea3944fca4e52d49c4f05362aab4af0b5ff3f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali": {
+      "bytes": 1375,
+      "sha256": "96725bcc5eb821af145de789564e72421fd73fb7acefb3d5175a8622e66605ac"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali": {
+      "bytes": 15388,
+      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali": {
+      "bytes": 21681,
+      "sha256": "5785793835827ce8f0d4d7b2d382cb8bf861f0df48737fcb0b819bcbd14c0af9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "bytes": 16048,
+      "sha256": "c27a6934674eb8ff8f6ac4cba29f3bb2ec288cc46b41a08648593ffeb47519a9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali": {
+      "bytes": 16236,
+      "sha256": "c9739aee1715b1f5ce12d3552f4f70d0e03ffb203eb8cb27db27951d33ddc435"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali": {
+      "bytes": 1133,
+      "sha256": "33a0505d56ae90054ad141dd340ef28be68017448306bbaf0f63896326ce9cb6"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "bytes": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "bytes": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "bytes": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "bytes": 1111,
+      "sha256": "af13b32f5cbe334111156e93ab7d8e9c6a33a331456e5fa83c13eb930fc6fd4a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "bytes": 2255,
+      "sha256": "2e445e60eade006def3608992ee19da3cc0eddf59b0325390fb352622d872a0b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "bytes": 89590,
+      "sha256": "475bd38c9d3f5d473b155ec171f7b912f1ea654150a4ec05e2c78dfca15b9383"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "bytes": 36214,
+      "sha256": "83f0d3851fc579f1fa8018a442e5911d09d823724a59a88d9af1db1bfdeff31c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "bytes": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "bytes": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "bytes": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "bytes": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "bytes": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "bytes": 68612,
+      "sha256": "eeb33d17feaeb0dcffe1ee07c8986aa13a52343a8a58ae197edc804e35db4f0a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali": {
+      "bytes": 1105,
+      "sha256": "9eefcec08dabf2f9ea54fda2b098d5d6c09b903fc2399b7d4679b8beedc0dd8d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali": {
+      "bytes": 8064,
+      "sha256": "c4cefc3f26d6ec10c0cd48e4379138711042d2b850ef9fe6d010048a325b3c53"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali": {
+      "bytes": 8198,
+      "sha256": "2f6063f88a21585abb32b795c4e740d1c74421a05524ae91a9115de52459a259"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali": {
+      "bytes": 1105,
+      "sha256": "1353c00da5caa1578525f236eb7c8c2f216f5445c4d5753363f9a3451b6fe42f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali": {
+      "bytes": 2506,
+      "sha256": "fd89059e49cf6ba27ad7d5b19d552a5a912a001da566cb028fe9a4bf40fce59f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali": {
+      "bytes": 4433,
+      "sha256": "bfbe1eceb3631e0f703bddc9ca6a730793037ac84aa54691afef39bc37baec50"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali": {
+      "bytes": 1937,
+      "sha256": "60bbd0d20bfd29dbceef42e6d77e3524710b40971e1cd06a6b2d0855563c7566"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali": {
+      "bytes": 3867,
+      "sha256": "81d29f79a7bac319f87a879409f0a415c54f314d5b7b109ec2750ba3db3422a5"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali": {
+      "bytes": 28951,
+      "sha256": "46c75dfff2d7397dd2fdc95d399c2dd01d07e4aed4683571a8f3edbbe6d5226d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali": {
+      "bytes": 1323,
+      "sha256": "dcdfec0d4999f007519d964167e2fe0f2ffea2d2636eea5a6037de23b84c2b6e"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali": {
+      "bytes": 29018,
+      "sha256": "b40f0869a0da5b66e48f2fa0c13d858343db49415571ac39f4f1129de09fba2a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali": {
+      "bytes": 1864,
+      "sha256": "88ed7effbb9695822eaef87a5a58445a51cab15023dcb8b0a5d43d880927b07a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali": {
+      "bytes": 3190,
+      "sha256": "0e8747498d51bfe837d0e2d412e083c5b96b3d3362c8696f13d56fc6cffabecb"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali": {
+      "bytes": 8510,
+      "sha256": "0924faf0429a57bf9f19b7ab7dab197023dd28908b7189d028806d0d6b61abb5"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali": {
+      "bytes": 9285,
+      "sha256": "e8096444fb1287995d0386381ce31d97a8097fd1d5b9f73459f6b101a4de54d9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali": {
+      "bytes": 73074,
+      "sha256": "1d9c365ae7c705006abd1f4659cbed3c2a04261fb2d26ab2116d070b1bb70b19"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "bytes": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "bytes": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "bytes": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "bytes": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "bytes": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "bytes": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "bytes": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "bytes": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "bytes": 2461,
+      "sha256": "40e622697911eb4065d2c8c87a71a3346e3ca2a8c0bb94c1f6f0bae1cbdd3c93"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "bytes": 25512,
+      "sha256": "61db8f46040a9d534d050f96edd6a5608c9f71daff026d6472fcd071157ee800"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "bytes": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "bytes": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "bytes": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "bytes": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "bytes": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "bytes": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "bytes": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "bytes": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "bytes": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "bytes": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "bytes": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "bytes": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "bytes": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "bytes": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "bytes": 841,
+      "sha256": "930ecf584b6d7f2cddd70809dfec01a0d86eb81e3be9b846eee4b75c480464c4"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "bytes": 5362,
+      "sha256": "66a577bed44a554408b876eb316892d60ea687c3e1568bbe3b9b2af34b25cd18"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "bytes": 5552,
+      "sha256": "17f4c75569f97c3f038da8f419dba293566e76b093b9117a5825834b70522925"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "bytes": 2308,
+      "sha256": "ba07120e2edcece6cf9d14882f14479a50435625f1e4f6b3fb380f256c367f41"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali": {
+      "bytes": 2644,
+      "sha256": "1a6132fc6fac8cdc31340d530096b242a36f96f5e5af9bb00ad86265d837a5a6"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali": {
+      "bytes": 3584,
+      "sha256": "fb9525e72d7b5e5b078e3af85424f4f6a223947120e39a20b0d5beb00000f040"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali": {
+      "bytes": 3261,
+      "sha256": "2f1f6cea5ffd89b55af4d0d3d1d98f94296924879bc720e2a88df1c1c404b8b5"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "bytes": 130167,
+      "sha256": "049f600eb4b2154e2eee36fa44555dc4024ea4a8b1eda75bccb2a880d8dee374"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali": {
+      "bytes": 7970,
+      "sha256": "ac4707c03cc7631e15a4917c26b0b2ffce7a0f838395403016323b30bc3e9d21"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali": {
+      "bytes": 42342,
+      "sha256": "583314b5ae334daaad145121a6c87909706d0c49f904528e5be7594501f0e9f6"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali": {
+      "bytes": 152648,
+      "sha256": "8581f70393a065a0bbeffa6ee1dd543310e61277a5ca66a7a501706adab0a197"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali": {
+      "bytes": 5229,
+      "sha256": "74bdc44f2b8a8320764089be68357a50e1ae34777ce962c69b2407a13b259f4f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/LooperUnityThread.smali": {
+      "bytes": 5656,
+      "sha256": "4353d832ed0f54483e9f4d15a616ac3a809c9a1cefe45d5de6ea4202c580a64d"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrCardSwitcher.smali": {
+      "bytes": 12997,
+      "sha256": "85921881addd8cfd9eb2c66dbada84446f35391e6d0bb863eb0786c18498431a"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali": {
+      "bytes": 391,
+      "sha256": "95e665ba0ad3596bfa7d039cdbd3ef51746d8d199a7c2cc8a50538525e8fdc36"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali": {
+      "bytes": 8844,
+      "sha256": "97c100ee1f7aeaaf07dada2e51e141d4fbdc30f5c65628806a4a5522be6e3f3e"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali": {
+      "bytes": 1635,
+      "sha256": "d9c4297ddfd153b949c549329eac58406c366f5f8108f24e739358270a577842"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali": {
+      "bytes": 1560,
+      "sha256": "711018459bf1406054c10658f861bb321960aadcf1a78a8f13aa6f123b96e59f"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali": {
+      "bytes": 745,
+      "sha256": "8bbffa70433d9382fba0373a16423296a603309328e22a9e47a1ac788331c995"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali": {
+      "bytes": 4524,
+      "sha256": "cf7416a7764ac3b4bf4592d788ef1aedd70af5ceee6f99c84ac6c9309a5eddc4"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali": {
+      "bytes": 58623,
+      "sha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali": {
+      "bytes": 415,
+      "sha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali": {
+      "bytes": 3410,
+      "sha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali": {
+      "bytes": 8070,
+      "sha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali": {
+      "bytes": 51456,
+      "sha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali": {
+      "bytes": 3084,
+      "sha256": "ad4716f56d9db0fff505b9bfa8b720ae2e15b420c0a565527d641c3c709e171b"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/util/SrUnityHelper.smali": {
+      "bytes": 62067,
+      "sha256": "a22b5af1c34f39b5eb0044863de19292e32e6b051c622644cf2b7dd81a1240c3"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali": {
+      "bytes": 29471,
+      "sha256": "bed51dfc6ff6948e4cbc8a1060218d80ad2d35de67df34afda1b91eb66cacd26"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3/com/hozonauto/sr/view/UnityViewHelper.smali": {
+      "bytes": 36142,
+      "sha256": "e4aa44d37cd832aa1c106e833cf7eb9dccc208798d4a3734edd3bca86318a7e9"
+    },
+    "audit-sources/.work/release-20261111T022726137/final-extracted/classes3.dex": {
+      "bytes": 5410952,
+      "sha256": "4f4b196d085f127a1094f719d36ee682a6eb94e153588bcb91109ecd6a23f4e6"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/evidence-snapshots/.work/feature-generation-kkx1l7wj/report.json": {
+      "bytes": 381510,
+      "sha256": "302346f23f14120b2e263f4387b3686d994ae2d105024814e9fca942f0d84510"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/metadata/logging-generation-dependencies.json": {
+      "bytes": 13867,
+      "sha256": "27f2173056ae6c273aabea5f10c9acce4110b365e74c35b6dad006edb5d1a2d5"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/metadata/release-plan.json": {
+      "bytes": 103220,
+      "sha256": "0a353b181536cc1c6e50932f9b0c5669bbc6724c596124f474bf11c16fe450ef"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali": {
+      "bytes": 23308,
+      "sha256": "6a19fdbb2905fe9f41f1003417df1c54e0eeab7b64c88563dd47f0771297e8e9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/adas/view/AdasNnpView.smali": {
+      "bytes": 33986,
+      "sha256": "949fd25a23da133d6a9fe1457d20bf5d67f6b9d1157d5f01327a3442b3c9b873"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali": {
+      "bytes": 2898,
+      "sha256": "988004b1652d243bf4635caf0c443ab77c54f2a0abb8ec856fbf02e709c96206"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali": {
+      "bytes": 34060,
+      "sha256": "36281a6937305f56a938349da209ef9bd5d545bdae850d7228fd7cc9f7674b44"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/commonbase/base/BaseApplication.smali": {
+      "bytes": 12958,
+      "sha256": "68c0a86db07336a8ebb527be799d5ca9c45b055b5d8db4cc0dfbda191036bfc2"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali": {
+      "bytes": 4092,
+      "sha256": "4c580504e1a2b0c0e79a80dac395cbd22c936c6c1eba323c576addcad8342d8e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali": {
+      "bytes": 85220,
+      "sha256": "02fb4ecec0e370c66b377b658bfb07ad894136d47c065933f3f380bd790830b3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/App.smali": {
+      "bytes": 10462,
+      "sha256": "bc96fc263f387b0281727694777af13e2a37faee3a06d62c6f69a372cb89f71a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali": {
+      "bytes": 10924,
+      "sha256": "afc4bc7bb6cfae9093d8f567aadc5c0862df927fd57238966209faa04401840f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali": {
+      "bytes": 9451,
+      "sha256": "1c1e9ee10f1e70a65b2b124135962aa3ffbcdd32efec343e525ebc9f9e0bbe7d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali": {
+      "bytes": 169667,
+      "sha256": "a86f431847dbae892d8252893e6fdb5c3761c14f5228890fb84eed0c9c0ffc80"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali": {
+      "bytes": 26644,
+      "sha256": "9176f96288707e513c606125d6b185280dcb75d7c17bad0a2258b588aba92457"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali": {
+      "bytes": 124017,
+      "sha256": "4d9be416c3be8d20a64c1ac25174dd7e4b86bdda77e4d0791a7ad6c1b0f7e9ec"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali": {
+      "bytes": 4978,
+      "sha256": "dc496557b57817dfe0783484a99bf876547ce4b9473b62484aa51bd7500dc54b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali": {
+      "bytes": 4970,
+      "sha256": "d6c33a31843cc4e28de14c061f62b59ebef86bca25ffe0fdbd6aca74890a17b9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali": {
+      "bytes": 390,
+      "sha256": "39de030e6de4d892514156592c10707296f4580cc408696423adceed2b8dcde3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali": {
+      "bytes": 4762,
+      "sha256": "15b0b4802ef841cecf76f010c176a1e85bf91200a1673c70dfc96ea3b0ffda6e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali": {
+      "bytes": 80516,
+      "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali": {
+      "bytes": 22046,
+      "sha256": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali": {
+      "bytes": 1957,
+      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali": {
+      "bytes": 37073,
+      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali": {
+      "bytes": 29412,
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali": {
+      "bytes": 1196,
+      "sha256": "ba3eb082221c5aba3da2d095c59e0fa914355e3934b046163e63a734c4046d09"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali": {
+      "bytes": 21996,
+      "sha256": "5aeb24c255369db4ecdace9df468dea15cc0379d5f24ca7537aad79dc9c66dcc"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali": {
+      "bytes": 3153,
+      "sha256": "05c04917be3d27dae8f4948f5287995d93692b7874c3407e4d16026c3fa3ed13"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali": {
+      "bytes": 141789,
+      "sha256": "d1c5fce2fab6c4370dff578a1f9fb0d30fe14f90a43a371012808cf1779f06eb"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali": {
+      "bytes": 2299,
+      "sha256": "a5b25fc762b10fcba35ad70f0df2dce24ec031b2f7a0407a1a6800453c78c976"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali": {
+      "bytes": 18587,
+      "sha256": "5279e3fdc6d06e626ca2489ff6726318a4fed63968c03764d9a1e2e87ebfd2d0"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali": {
+      "bytes": 50007,
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali": {
+      "bytes": 402,
+      "sha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali": {
+      "bytes": 16173,
+      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali": {
+      "bytes": 16964,
+      "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali": {
+      "bytes": 18661,
+      "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali": {
+      "bytes": 16396,
+      "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali": {
+      "bytes": 2761,
+      "sha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali": {
+      "bytes": 6700,
+      "sha256": "da265358e8f537cac5af2927e4136c6d5f07d13c2461eb984f512fe0c0c68146"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali": {
+      "bytes": 1416,
+      "sha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali": {
+      "bytes": 9780,
+      "sha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali": {
+      "bytes": 80185,
+      "sha256": "321a3b48dfbb7c898dcd06ffadfe1daa071356df52f515fee22137509e8a2e60"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali": {
+      "bytes": 8556,
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali": {
+      "bytes": 16630,
+      "sha256": "e049bf19176d3def4d9414e0fcdd2b010b5b55dcccdf7dc78d51044b615e2623"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali": {
+      "bytes": 17183,
+      "sha256": "bb706edcbd502e9fba29992a66e872f7ad1c68afbbe842cd0e650e890ff2ed71"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali": {
+      "bytes": 4561,
+      "sha256": "52957229a31e741644f62349266fb86f745e71316c7dd92988bf9a3f57b2f8bd"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali": {
+      "bytes": 5197,
+      "sha256": "5429edb7c84dbdc736ba9bae8865e89c1de806e84f3513516e21a05aff4bf60b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali": {
+      "bytes": 23667,
+      "sha256": "0769afc59b1e4f2f52819d4c9a2f154cb3b94a5ad30b9730c6726ce5f7a1fd50"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali": {
+      "bytes": 170247,
+      "sha256": "e40f892276b1ae7de70f0a8336d7a312475d918b48fa904626f54443d4f7cefc"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali": {
+      "bytes": 1074,
+      "sha256": "c83049d41097fd7fbcc8ae8ede751fbb59a491fe5d39e4253527db7d71ef5ec0"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali": {
+      "bytes": 29685,
+      "sha256": "1af3bbbab7f026ca0c5769898d5eb28428df1bba4b708be1dd28ea33e72cbc9c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali": {
+      "bytes": 17975,
+      "sha256": "e923fce9a854972957612c877810e4ac7ff500557d15069b95b5d44b11a526f7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali": {
+      "bytes": 6222,
+      "sha256": "c7fcb7b95c39ee306a838b5e6334145173b7b249be20d623f3df67a893bc74e9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali": {
+      "bytes": 10683,
+      "sha256": "132ea03354b78b014acaf7fbedc0794a46f0237a02ac6e24ba1723ce7a69fdd4"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali": {
+      "bytes": 4600,
+      "sha256": "f0a1d5ce31349859592366742e097db2c173d86978c70c073537afe16690543c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali": {
+      "bytes": 43205,
+      "sha256": "a8362f73e7100e6a85033b2a124708998a5e20ff70f24a966dbe7dad9f5ce9c7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali": {
+      "bytes": 1441,
+      "sha256": "f73569a8207bfe83efadbf1176bde707a80a1b51caa944565944056b46d53d0f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali": {
+      "bytes": 944,
+      "sha256": "9a18696e086b91a8b1feb614321121800f3f4e1299391441a27727f0e02c8d89"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali": {
+      "bytes": 669,
+      "sha256": "727f050f993a4127bbadd18526027bc61ff9e8b9a0b39ab30185998c5eb7b4e1"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali": {
+      "bytes": 3157,
+      "sha256": "e9a5f7ea5eddb6cfbd5c9579c17f807776babb791b61fd672876d12fd6fe227d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali": {
+      "bytes": 15867,
+      "sha256": "f2259d7661b7fb4e44a86398b9825f107ecf0acf1171f75fc19740873e461ec9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali": {
+      "bytes": 9272,
+      "sha256": "515400f9d058765f7039016f0b1bf900d82938f94575447c393d5ce805d62507"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali": {
+      "bytes": 38186,
+      "sha256": "f11a4d7c01ccb65f453e59a1b8cd869b05b83be726d39ed58eb3d1adf14cd771"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali": {
+      "bytes": 1568,
+      "sha256": "c831842efbc02ba2d1f731600a4c3c7c446fcb01997508bf7bdcd24e424cf89d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali": {
+      "bytes": 28194,
+      "sha256": "0d940c8f5031e1b4d4a6c4228687824ac07dea5d490b790fb0d2336c2765f215"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali": {
+      "bytes": 4857,
+      "sha256": "c5b9ff55f1a6914efa09ec9803e1b7292c3d6423892edd9fdbe5b9403e5c0ff8"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali": {
+      "bytes": 954,
+      "sha256": "6d0847c79bbf5d3cff22c0f01faf4f76e1017afae22f965bfe07f0867ad58569"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali": {
+      "bytes": 837,
+      "sha256": "e9c3d488c1b33de2069233a2587e3151d52d5e396a35bddbffbd3a3084dc6975"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali": {
+      "bytes": 40207,
+      "sha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali": {
+      "bytes": 7272,
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali": {
+      "bytes": 3550,
+      "sha256": "d724555b2a45a3a284f81cb004ca501b029665a1392ff157625c5375fc15c021"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali": {
+      "bytes": 55170,
+      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali": {
+      "bytes": 1977,
+      "sha256": "dae41d17813bbcdf41482fc581d20b6883bf905dcc7e01a82839dea585640e97"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali": {
+      "bytes": 874,
+      "sha256": "0e2f42c7682f386dbed0fb9ae17382207016c091247df74ff7431402ebd5ce88"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument.smali": {
+      "bytes": 23407,
+      "sha256": "2f5e84fe34b025e2d08021abae2a0b6622cfc0442800ab04eac4727480996528"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHealth$State.smali": {
+      "bytes": 1105,
+      "sha256": "54f45e161f4b9463b4a60f4fe54b629805225de58955c2fcf81b28fce79ea365"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHealth.smali": {
+      "bytes": 35312,
+      "sha256": "9e377233e587c9fca19e7fdd7b546da5fe381222e276a775dc0e762fa2153a07"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali": {
+      "bytes": 2257,
+      "sha256": "8f46d0b5500ac46ce56f0e1bb94591fbbd0ceff5bc52c16a5ec1b18fca2a912c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali": {
+      "bytes": 78120,
+      "sha256": "25f58987409c84ccd298fc7290273698b0e1ade68ca3f41c6072806c9c582eee"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali": {
+      "bytes": 5608,
+      "sha256": "a14a621e272326293dde1f0b4ca27e768f3a40f608bd8cadaed6e51b46a42481"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali": {
+      "bytes": 3962,
+      "sha256": "936ebe820b0d5fcf1b9c93572d35d9105d194893f40520148ef721ea60b7e674"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali": {
+      "bytes": 3149,
+      "sha256": "ab314a4ac3bd299a50f64bef17ed5891aa7a6d0d163f146cf118328a6d1b9e79"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali": {
+      "bytes": 2461,
+      "sha256": "0f9283b4e65b7a06b032b556a161fedfd651f7be706eedaf96eb176eaedc080b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali": {
+      "bytes": 1624,
+      "sha256": "1ef9b60670858a434166764d936257de6cd68f76cc78b84e4071fd80b332101d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali": {
+      "bytes": 8603,
+      "sha256": "f13d989973f727846d54fecf31b34da3e952c2fb73b14249474a593f3d7226ab"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali": {
+      "bytes": 813,
+      "sha256": "5b217095c4d7bfc4c3014388297c54f0e4e9dcb19e56865909e8a4a07f5a1457"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali": {
+      "bytes": 11147,
+      "sha256": "dfe0f52a757c0ffea92a3dac5354418d01c7c7c364b0ac238827533569ebf597"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali": {
+      "bytes": 5334,
+      "sha256": "c4fcb574f617f126ac743c8be6d4b088398bdea7b093408e143645e1c04bc9d0"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali": {
+      "bytes": 3538,
+      "sha256": "53c76c60a9d0af0e0e6d7ae3a400d9df75b0bf84463be3ee669945baedbfb322"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali": {
+      "bytes": 2971,
+      "sha256": "78972294f7fc33d602338e1b34c8de64fad290cb799bbc4aa74488fe8110b01f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali": {
+      "bytes": 2588,
+      "sha256": "2b39327be21b3ae0e8dc874abb61eb45206f9507af103e98dde3c62404fb19fb"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali": {
+      "bytes": 139955,
+      "sha256": "f16f6957fa942fcd5862c0b70dd5ad45520b5ce252649f6ba7656ed1632c9609"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali": {
+      "bytes": 23372,
+      "sha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali": {
+      "bytes": 28732,
+      "sha256": "f60209992bf02207c77b121de7d162e5fb52782eae060d6f318005acf4ea4e7f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali": {
+      "bytes": 85121,
+      "sha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali": {
+      "bytes": 357,
+      "sha256": "a0091680861c324cc9d43569d3e21090a10e15d28266f68f75ff960d4de4aa48"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali": {
+      "bytes": 723,
+      "sha256": "2b77dd40ad7332167acd6c30b15fb63249e74246601b5803e522b4a6f49c9665"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali": {
+      "bytes": 2394,
+      "sha256": "c742e597826226b2056e7ac2f0ef7cdef715d204bd20bfbcbd05d6bd9f744cf1"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali": {
+      "bytes": 3676,
+      "sha256": "afd39fc12d517af0d841c4cff50ea3944fca4e52d49c4f05362aab4af0b5ff3f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali": {
+      "bytes": 1375,
+      "sha256": "96725bcc5eb821af145de789564e72421fd73fb7acefb3d5175a8622e66605ac"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali": {
+      "bytes": 15388,
+      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali": {
+      "bytes": 21681,
+      "sha256": "5785793835827ce8f0d4d7b2d382cb8bf861f0df48737fcb0b819bcbd14c0af9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "bytes": 16048,
+      "sha256": "c27a6934674eb8ff8f6ac4cba29f3bb2ec288cc46b41a08648593ffeb47519a9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali": {
+      "bytes": 16236,
+      "sha256": "c9739aee1715b1f5ce12d3552f4f70d0e03ffb203eb8cb27db27951d33ddc435"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali": {
+      "bytes": 1133,
+      "sha256": "33a0505d56ae90054ad141dd340ef28be68017448306bbaf0f63896326ce9cb6"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "bytes": 8410,
+      "sha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "bytes": 2402,
+      "sha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "bytes": 1633,
+      "sha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "bytes": 1111,
+      "sha256": "af13b32f5cbe334111156e93ab7d8e9c6a33a331456e5fa83c13eb930fc6fd4a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "bytes": 2255,
+      "sha256": "2e445e60eade006def3608992ee19da3cc0eddf59b0325390fb352622d872a0b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "bytes": 89590,
+      "sha256": "475bd38c9d3f5d473b155ec171f7b912f1ea654150a4ec05e2c78dfca15b9383"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali": {
+      "bytes": 36214,
+      "sha256": "83f0d3851fc579f1fa8018a442e5911d09d823724a59a88d9af1db1bfdeff31c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "bytes": 4598,
+      "sha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "bytes": 5110,
+      "sha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "bytes": 6722,
+      "sha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "bytes": 9484,
+      "sha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali": {
+      "bytes": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "bytes": 68612,
+      "sha256": "eeb33d17feaeb0dcffe1ee07c8986aa13a52343a8a58ae197edc804e35db4f0a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali": {
+      "bytes": 1105,
+      "sha256": "9eefcec08dabf2f9ea54fda2b098d5d6c09b903fc2399b7d4679b8beedc0dd8d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali": {
+      "bytes": 8064,
+      "sha256": "c4cefc3f26d6ec10c0cd48e4379138711042d2b850ef9fe6d010048a325b3c53"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali": {
+      "bytes": 8198,
+      "sha256": "2f6063f88a21585abb32b795c4e740d1c74421a05524ae91a9115de52459a259"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali": {
+      "bytes": 1105,
+      "sha256": "1353c00da5caa1578525f236eb7c8c2f216f5445c4d5753363f9a3451b6fe42f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali": {
+      "bytes": 2506,
+      "sha256": "fd89059e49cf6ba27ad7d5b19d552a5a912a001da566cb028fe9a4bf40fce59f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali": {
+      "bytes": 4433,
+      "sha256": "bfbe1eceb3631e0f703bddc9ca6a730793037ac84aa54691afef39bc37baec50"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali": {
+      "bytes": 1937,
+      "sha256": "60bbd0d20bfd29dbceef42e6d77e3524710b40971e1cd06a6b2d0855563c7566"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali": {
+      "bytes": 3867,
+      "sha256": "81d29f79a7bac319f87a879409f0a415c54f314d5b7b109ec2750ba3db3422a5"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali": {
+      "bytes": 28951,
+      "sha256": "46c75dfff2d7397dd2fdc95d399c2dd01d07e4aed4683571a8f3edbbe6d5226d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali": {
+      "bytes": 1323,
+      "sha256": "dcdfec0d4999f007519d964167e2fe0f2ffea2d2636eea5a6037de23b84c2b6e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali": {
+      "bytes": 29018,
+      "sha256": "b40f0869a0da5b66e48f2fa0c13d858343db49415571ac39f4f1129de09fba2a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali": {
+      "bytes": 1864,
+      "sha256": "88ed7effbb9695822eaef87a5a58445a51cab15023dcb8b0a5d43d880927b07a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali": {
+      "bytes": 3190,
+      "sha256": "0e8747498d51bfe837d0e2d412e083c5b96b3d3362c8696f13d56fc6cffabecb"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali": {
+      "bytes": 8510,
+      "sha256": "0924faf0429a57bf9f19b7ab7dab197023dd28908b7189d028806d0d6b61abb5"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali": {
+      "bytes": 9285,
+      "sha256": "e8096444fb1287995d0386381ce31d97a8097fd1d5b9f73459f6b101a4de54d9"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali": {
+      "bytes": 73074,
+      "sha256": "1d9c365ae7c705006abd1f4659cbed3c2a04261fb2d26ab2116d070b1bb70b19"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali": {
+      "bytes": 2917,
+      "sha256": "c48432e1863ba14f1d5e94f9cd1c309e2b0b271659efca5848fa6ae668d09b2b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali": {
+      "bytes": 2261,
+      "sha256": "cbd600b42d6a5cf18317c1527d02baeb4e4f73de5d6e0fd8c0cd926ec11bf74b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali": {
+      "bytes": 567,
+      "sha256": "96271acb506ac6b4c0b602d1a69b2cd68b237015c8e9d2f4fdd8ba50061256bc"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali": {
+      "bytes": 1976,
+      "sha256": "7ab089298ec5546e25270a879e08f513a0cd82f1c6b72eee192636fad38a8e1d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "bytes": 11796,
+      "sha256": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali": {
+      "bytes": 19645,
+      "sha256": "82597c236f4b092e054b9ddddf19d900164753aa669c32c0c2efb0c5cbda1c6b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali": {
+      "bytes": 2160,
+      "sha256": "de3424bd13d6771291d5dd476c4e50054210bd744364000668dee79000200a46"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali": {
+      "bytes": 49176,
+      "sha256": "7adfa9bc14ee77f1297a87056d521867aed914dc81da6463ae39acf4c9f54a2c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali": {
+      "bytes": 2461,
+      "sha256": "40e622697911eb4065d2c8c87a71a3346e3ca2a8c0bb94c1f6f0bae1cbdd3c93"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali": {
+      "bytes": 25512,
+      "sha256": "61db8f46040a9d534d050f96edd6a5608c9f71daff026d6472fcd071157ee800"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali": {
+      "bytes": 29506,
+      "sha256": "26ffb36594bdf834f431ddb95f86d7a065378bbdb8b2969ab87ee85a3a4db172"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali": {
+      "bytes": 2780,
+      "sha256": "41e43d60537ab2b05b56ef9ccbf02806619f0729a56feacede1b25a221aa32cf"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali": {
+      "bytes": 16537,
+      "sha256": "6b963dcc653108c8b235f94c1976ed26448cb82e226975573a4f105060b8b0a1"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "bytes": 68555,
+      "sha256": "033b223dbab1e051a601f6a145e9b42666192e8b170c2564e85a271deab45063"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali": {
+      "bytes": 2611,
+      "sha256": "76f437d4186fa18341879556a7bbe614029c1444f6d0edfc2b48a603762a30d0"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali": {
+      "bytes": 4485,
+      "sha256": "9883153bce1f4aeea2d1016690dbdc8a24e9221995119fb21569ca30151c90ad"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali": {
+      "bytes": 1552,
+      "sha256": "94e1f6e6d13b2027cc46d2f81217d83e3dc9805df4e56fdc77b08e1bf42acb96"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali": {
+      "bytes": 24603,
+      "sha256": "c5eb0f8d0d7a9f7976215f71556706b392bdc95d7a0616ff49cf92119e3b6cf7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali": {
+      "bytes": 1511,
+      "sha256": "0af7bfb9a2e801d973f066794ca920275644731e2eb7d689e0ff4c2afa5bf55a"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali": {
+      "bytes": 7163,
+      "sha256": "758374bb97cc3f1471bcc4eb7e4a7708be561805475f1b2b4364d2db42581bd3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali": {
+      "bytes": 3624,
+      "sha256": "3b3ef10a7b5cd76113a837240c6e267b57316295cc2dcc9135d17b518b24d507"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali": {
+      "bytes": 4126,
+      "sha256": "385273c4b9695057f4b1e1ae0096c6df9e605e482440728c84d5a683147535c7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali": {
+      "bytes": 19153,
+      "sha256": "fa5656fc3d101fdbc5112ad6b8de1000bc655c9bbcf54b6b894e47b8b7bd0ff3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali": {
+      "bytes": 27753,
+      "sha256": "00cfa09254b0003bef34c5bbe582483bf22a798022f4ca90fc312cb89e43afe7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "bytes": 841,
+      "sha256": "930ecf584b6d7f2cddd70809dfec01a0d86eb81e3be9b846eee4b75c480464c4"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "bytes": 5362,
+      "sha256": "66a577bed44a554408b876eb316892d60ea687c3e1568bbe3b9b2af34b25cd18"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "bytes": 5552,
+      "sha256": "17f4c75569f97c3f038da8f419dba293566e76b093b9117a5825834b70522925"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "bytes": 2308,
+      "sha256": "ba07120e2edcece6cf9d14882f14479a50435625f1e4f6b3fb380f256c367f41"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali": {
+      "bytes": 2644,
+      "sha256": "1a6132fc6fac8cdc31340d530096b242a36f96f5e5af9bb00ad86265d837a5a6"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali": {
+      "bytes": 3584,
+      "sha256": "fb9525e72d7b5e5b078e3af85424f4f6a223947120e39a20b0d5beb00000f040"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali": {
+      "bytes": 3261,
+      "sha256": "2f1f6cea5ffd89b55af4d0d3d1d98f94296924879bc720e2a88df1c1c404b8b5"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "bytes": 130167,
+      "sha256": "049f600eb4b2154e2eee36fa44555dc4024ea4a8b1eda75bccb2a880d8dee374"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali": {
+      "bytes": 7944,
+      "sha256": "fadc8ee2c40741a4569485407b713cc4e24fb9660bdc245eaf7fb41e8ab64944"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali": {
+      "bytes": 42263,
+      "sha256": "b4a03192bdcbddc6544deffc04ee37d5ba191fd4f00a45200c497a2ddd109128"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali": {
+      "bytes": 152084,
+      "sha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali": {
+      "bytes": 5237,
+      "sha256": "5f80d6f9bc32c6029461c3a552971667efb68d48a6e9caece1c1ce98c958cf47"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali": {
+      "bytes": 5713,
+      "sha256": "4c0eef90a84129a77edc2023bfd7bbe58ea42bf3530287710960c23acf4556f7"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali": {
+      "bytes": 13042,
+      "sha256": "362eec924d2dca5adfec7b07ba73521e0d9223881c195c5445bcad7cc3df5a91"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali": {
+      "bytes": 391,
+      "sha256": "95e665ba0ad3596bfa7d039cdbd3ef51746d8d199a7c2cc8a50538525e8fdc36"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali": {
+      "bytes": 8844,
+      "sha256": "97c100ee1f7aeaaf07dada2e51e141d4fbdc30f5c65628806a4a5522be6e3f3e"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali": {
+      "bytes": 1635,
+      "sha256": "d9c4297ddfd153b949c549329eac58406c366f5f8108f24e739358270a577842"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali": {
+      "bytes": 1560,
+      "sha256": "711018459bf1406054c10658f861bb321960aadcf1a78a8f13aa6f123b96e59f"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali": {
+      "bytes": 745,
+      "sha256": "8bbffa70433d9382fba0373a16423296a603309328e22a9e47a1ac788331c995"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali": {
+      "bytes": 4524,
+      "sha256": "cf7416a7764ac3b4bf4592d788ef1aedd70af5ceee6f99c84ac6c9309a5eddc4"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali": {
+      "bytes": 58623,
+      "sha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali": {
+      "bytes": 415,
+      "sha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali": {
+      "bytes": 3410,
+      "sha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali": {
+      "bytes": 8070,
+      "sha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali": {
+      "bytes": 51456,
+      "sha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali": {
+      "bytes": 3073,
+      "sha256": "df60dee1a5e78d728ba8d0b3b99a4cbf06d9a5c8625189ba2084c37ee0bbd9f3"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali": {
+      "bytes": 62024,
+      "sha256": "6b6f8a076e1c1ff505240f5802bea16bc4ec2dbd4e9e0e5f8ffc749ccf8d6f89"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali": {
+      "bytes": 29986,
+      "sha256": "7224f2930e72803d461b0740a57254f8f2abdcc275438f26adbd5b318b63447c"
+    },
+    "audit-sources/patches/v219-sr-routing-diagnostics-release-20261111/source-snapshots/target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali": {
+      "bytes": 36535,
+      "sha256": "42f2641327019e656eb46b09dd40581442c7f3388a2dac808624ed09b52d5bef"
+    },
+    "audit_failure.py": {
+      "bytes": 30673,
+      "sha256": "eb2be07a3030525bb63de8476ee61d28d22adf65a0ee30a169cd72da53d59ddf"
+    },
+    "commands/final-preseal/COMMAND.json": {
+      "bytes": 770,
+      "sha256": "8abaa6d91397ebcded965d541ffc6e45a9dbe7328a6177ae85ffa7ee86690f14"
+    },
+    "commands/final-preseal/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/final-preseal/stdout.txt": {
+      "bytes": 535,
+      "sha256": "2077429687a7618c271c518369539678200b4389f153bfeac99456af9bcb39a0"
+    },
+    "commands/independent-failure-audit/COMMAND.json": {
+      "bytes": 778,
+      "sha256": "796f74e75c7ceb0ef5ef8b72b34a438be9b164bc1070c60be7338cbecaf717b8"
+    },
+    "commands/independent-failure-audit/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/independent-failure-audit/stdout.txt": {
+      "bytes": 1205,
+      "sha256": "8edd96b70b699655c00043dcb258dbf5a559f438d6ff0d8c04b4c4a511bd4f1a"
+    },
+    "commands/original-failed-seal/COMMAND.json": {
+      "bytes": 865,
+      "sha256": "7a9854f8f59ee6925444c403ec64ce411692eb104c43c63aa633bab2deac4faa"
+    },
+    "commands/original-failed-seal/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/original-failed-seal/stdout.txt": {
+      "bytes": 523,
+      "sha256": "1228c4665abe490be6b4f60a0e46a4fa4a8bc140762ee89033b5e8753a5f2fa6"
+    },
+    "EIGHTEEN-ACTUAL-LITERAL-PAIRS.json": {
+      "bytes": 8392,
+      "sha256": "ee372152ae8d47b709b010803ae28127801721638569b9dc16f687d0e2ec9f51"
+    },
+    "finish_review.py": {
+      "bytes": 5153,
+      "sha256": "cc3601ba71e08c0d70b8fe4e4d995e5c1ee81897498298f68d6770675d19f0a0"
+    },
+    "INDEPENDENT-BINARY-COMPARISON.json": {
+      "bytes": 1987856,
+      "sha256": "0385f14cba3fe81520d5fa46b070bde5ed0e5fe43683731249e8e6dbabf2c7de"
+    },
+    "INDEPENDENT-TEXT-COMPARISON.json": {
+      "bytes": 117140,
+      "sha256": "f49abf3f4a21bfb52dde1b9c5f0cad19c676adbe13477b85ec5f33d013671fe9"
+    },
+    "INTAKE-RESULT.json": {
+      "bytes": 973,
+      "sha256": "5ea5264c14c221ffca63326293065dcb7307592838868626ee1ca8a6762f8217"
+    },
+    "INTAKE-STARTED.json": {
+      "bytes": 307,
+      "sha256": "ce7998400ebd5c09d43fbdbe7fe0f8695b73346f50b4d7ffc7b83671937d42f5"
+    },
+    "intake.py": {
+      "bytes": 5395,
+      "sha256": "9501c608712d59b1ba8e93a452273bc935e0de28a84ba2d7b1a7d4850784081e"
+    },
+    "LITERAL-DOMAIN-OBSERVATION.json": {
+      "bytes": 647,
+      "sha256": "094e8406dd3efad64358c901d8e44e7aa3d084097a66f538faa737062c8b4f24"
+    },
+    "MINIMAL-CHANGE-PROPOSAL.md": {
+      "bytes": 3556,
+      "sha256": "393c43922cdd212621c3e4b9a5b4fecb7cc81a88e57b40c4de77abe58413bdbc"
+    },
+    "PRESEAL-CHECK.json": {
+      "bytes": 570,
+      "sha256": "66201da687b372bce248eee5745bca33f635263bf1356349e027809e6615869a"
+    },
+    "PURE-DEFINITION-PROVENANCE.json": {
+      "bytes": 11070,
+      "sha256": "93256199ff81c02c5c011b1dbee7720ceb65ec53856a1d872543abae20eeccbb"
+    },
+    "record_audit.py": {
+      "bytes": 1417,
+      "sha256": "8076ebcc04fb7501b2f2994e5c7666bb19f15068bac7d6831b0faf5048265bdc"
+    },
+    "REPORT.md": {
+      "bytes": 7859,
+      "sha256": "5c8950beebe440ee5549ab9510437a56801c710f86be706a4d0ffc33d904a131"
+    },
+    "REVIEW.json": {
+      "bytes": 144187,
+      "sha256": "b31363b4b9a8d23d6f7e2592c7a91a8b0dd11196eb4f9276650bff77a36db194"
+    },
+    "SOURCE-PINS.json": {
+      "bytes": 59560,
+      "sha256": "42afa972c442c0f1021074f996298e69a5d2ac21da5598b01237d4c224d7e3cd"
+    },
+    "sources/.tools/app-enhance/scripts/aep_runtime.py": {
+      "bytes": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    },
+    "sources/.tools/app-enhance/scripts/build_aep.py": {
+      "bytes": 18418,
+      "sha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687"
+    },
+    "sources/.tools/app-enhance/scripts/check_apk.py": {
+      "bytes": 12665,
+      "sha256": "a91d747252336559f6d275fd1a4a9a9f9f3f8c22b1d010df0dff285c1648545f"
+    },
+    "sources/.work/release-20261111T022726137/build-console.log": {
+      "bytes": 686,
+      "sha256": "2949197e7e9908356d7ada7ae9aefb092d8c6d6e2e1cf97a1d961265e1a6d943"
+    },
+    "sources/.work/release-20261111T022726137/build-result.json": {
+      "bytes": 1290,
+      "sha256": "7e57c4c4712c06c18c5bb2eddf23f8e8afae3560d5b891b34c100859466009a2"
+    },
+    "sources/.work/release-20261111T022726137/entry-result.json": {
+      "bytes": 233,
+      "sha256": "2671391cb380d42da98dc7c7a5419c1c528b86749bbc7a6427f332707a5d3b06"
+    },
+    "sources/.work/release-20261111T022726137/integration-result.json": {
+      "bytes": 3123303,
+      "sha256": "878443c83bd173ec7e5efa80ddf6de5efd617e76731af8795680192f7d8a5f66"
+    },
+    "sources/.work/release-20261111T022726137/invocation.json": {
+      "bytes": 3093837,
+      "sha256": "1729e108a8961a7f50c37afc0f7616e09ed49812bb984c7a89f90432caca03d5"
+    },
+    "sources/.work/release-20261111T022726137/static-checks.json": {
+      "bytes": 20917,
+      "sha256": "a87cba7a3a3f9894794852bb142a1c0f9ef1a2f4fc7097533a1381bbf31cc413"
+    },
+    "sources/.work/release-20261111T022726137/tool-versions.json": {
+      "bytes": 3105,
+      "sha256": "e3b3842ac9f675939a4ac0aad7c360ea33afaad58d3f5f65f5facc4499c62b17"
+    },
+    "sources/.work/release-20261111T022726137/verify-console.log": {
+      "bytes": 495,
+      "sha256": "ae72c644741338bf0e4657bebf96a54b8fbb3751e719580d8f619b90a9f21c88"
+    },
+    "sources/metadata/build-baseline.json": {
+      "bytes": 10571,
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629"
+    },
+    "sources/metadata/feature-generation.json": {
+      "bytes": 31143,
+      "sha256": "b5e84965564727fe58fcf0af42a03419f5e69db30ba6f78fb2b426d6bb7d3386"
+    },
+    "sources/metadata/local-tools.json": {
+      "bytes": 516,
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    },
+    "sources/metadata/release-plan.json": {
+      "bytes": 103220,
+      "sha256": "0a353b181536cc1c6e50932f9b0c5669bbc6724c596124f474bf11c16fe450ef"
+    },
+    "sources/normative/app-enhance/references/smali.md": {
+      "bytes": 7112,
+      "sha256": "0159e12a17cc8e3eb07f2357310e309b1a8b9052cb269d7033661a5185263f23"
+    },
+    "sources/normative/app-enhance/references/sop.md": {
+      "bytes": 6176,
+      "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+    },
+    "sources/normative/app-enhance/SKILL.md": {
+      "bytes": 6686,
+      "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+    },
+    "sources/normative/spec.md": {
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    "sources/normative/systematic-debugging/SKILL.md": {
+      "bytes": 9174,
+      "sha256": "1ed68c50a15f94d93902822f55f619e20ecea0214cc73d343610b329f63b6df8"
+    },
+    "sources/patches/sr-routing-release-tools-r3-independent-review-20261111/FINAL-PRODUCTION-REVIEW-CONTRACT.md": {
+      "bytes": 5650,
+      "sha256": "9ac037693e92478e98d70319911e5b2453f6b3ca87a708b15b540bb3170db0cf"
+    },
+    "sources/patches/sr-routing-release-tools-r3-independent-review-20261111/REPORT.md": {
+      "bytes": 9760,
+      "sha256": "9e952a0028021fb5d6f869c2034ed77b9ae034006def34829d34d54a0f290214"
+    },
+    "sources/patches/sr-routing-release-tools-r3-independent-review-20261111/REVIEW.json": {
+      "bytes": 4249,
+      "sha256": "7cd5bc0ba856dece78def12e67f3669981de5c888971a7b7be28992c94747a7c"
+    },
+    "sources/patches/sr-routing-release-tools-r3-independent-review-20261111/SHA256.json": {
+      "bytes": 36902,
+      "sha256": "4e6107736f7a4f7174640ad0f243e0103cd78bec93d4966f690b0e43d03e4256"
+    },
+    "sources/patches/v219-production-independent-review-20261111/ACTUAL-INPUTS.json": {
+      "bytes": 2277971,
+      "sha256": "4fd52190d4c45e31c26f8c600a03869484948e00657428774296a6f543023fbd"
+    },
+    "sources/patches/v219-production-independent-review-20261111/AUDIT-RESULT.json": {
+      "bytes": 1801,
+      "sha256": "a1f84b6d5178b782402ea3b24aa55802306a187e228871659f9a05b00f91e2be"
+    },
+    "sources/patches/v219-production-independent-review-20261111/audit_production.py": {
+      "bytes": 30835,
+      "sha256": "a6953a9079ae7f966b48d285c8abcb505112a561043503ca4c6c6fbd9863fab8"
+    },
+    "sources/patches/v219-production-independent-review-20261111/BASELINE-INPUTS.json": {
+      "bytes": 2276340,
+      "sha256": "700b46bee94acd4bc9aa63828cc252371e3a2b08dd0e2e906403fef7cc24c4b0"
+    },
+    "sources/patches/v219-production-independent-review-20261111/BINARY-DEX-REVIEW.json": {
+      "bytes": 32870,
+      "sha256": "853350a03578fd7ad87a834d374128ee1b3200bc58e1e2d4914aaa7793666114"
+    },
+    "sources/patches/v219-production-independent-review-20261111/COMMAND-EVIDENCE.json": {
+      "bytes": 66216,
+      "sha256": "c7091b2fc72c642e892f66c886677aa091751813403c0eee9cf7faadfabd4d2a"
+    },
+    "sources/patches/v219-production-independent-review-20261111/CORE-ARTIFACTS.json": {
+      "bytes": 1118,
+      "sha256": "26a2bd2cc691a31745b0210d10aedbca910ab0f9263accc9a04df8029e493e9d"
+    },
+    "sources/patches/v219-production-independent-review-20261111/EXACT-PRODUCTION-DELTA.json": {
+      "bytes": 5057,
+      "sha256": "dd2f5c65f323bcf58ecff7e88fdea77d1070f93c901f38640bdfb3fb4eda911b"
+    },
+    "sources/patches/v219-production-independent-review-20261111/EXTERNAL-TOOL-PINS.json": {
+      "bytes": 1294,
+      "sha256": "c0f9ca82b5318080989390052dd1f96ee5f7c0ba05c4d9f6942bb3bf0b9bfdaf"
+    },
+    "sources/patches/v219-production-independent-review-20261111/HISTORICAL-PREIMAGES.json": {
+      "bytes": 10556,
+      "sha256": "3509e5418c7666fc0cd04559ee19ca33918693c6a98579f8d00763ce964b51c6"
+    },
+    "sources/patches/v219-production-independent-review-20261111/HOST-METHOD-REVIEW.json": {
+      "bytes": 1348,
+      "sha256": "30152e9a8dcb120c38222c0df91f1c2ad36ba57bc166149d799084240e594b72"
+    },
+    "sources/patches/v219-production-independent-review-20261111/prepare_review.py": {
+      "bytes": 2379,
+      "sha256": "c9132bb4dba9108134374571f13a516ba126cd7b3f2a97f80523cc0349064b5f"
+    },
+    "sources/patches/v219-production-independent-review-20261111/PRESEAL-CHECK.json": {
+      "bytes": 539,
+      "sha256": "f4ecea271b8ae2638ab19e166900d627e8d2e49edadf4758eacc79856ddfb9cd"
+    },
+    "sources/patches/v219-production-independent-review-20261111/record.py": {
+      "bytes": 1318,
+      "sha256": "048156d1d5a25d0d41692870ebe7813d47237bfc7a9ecd555bd8d94e6c9caf11"
+    },
+    "sources/patches/v219-production-independent-review-20261111/REPORT.md": {
+      "bytes": 5786,
+      "sha256": "bc8b7db0172b5f93da61867fe1c5047bbb3326dde3a77c69458e3a3750cad00e"
+    },
+    "sources/patches/v219-production-independent-review-20261111/REVIEW.json": {
+      "bytes": 2574764,
+      "sha256": "b4f3badcc6a70e73fada0151c10cba75673a1dd030c84c1644e7262776caa56b"
+    },
+    "sources/patches/v219-production-independent-review-20261111/SCANNED-SMALI-PINS.json": {
+      "bytes": 2955941,
+      "sha256": "ca55d9a716ccb69d40b42fd99104839ffde005dbb72890fe14d06cbb3fe8a50e"
+    },
+    "sources/patches/v219-production-independent-review-20261111/SEAL.json": {
+      "bytes": 470,
+      "sha256": "b3af3e6b800597b021012670cffb258b96fec94f9a8e54c79834098bcd19494b"
+    },
+    "sources/patches/v219-production-independent-review-20261111/seal_review.py": {
+      "bytes": 3014,
+      "sha256": "6c54b55fa445d27d0b754a893e9e3e2d61c75cf6f962b7726d131d41971cfc05"
+    },
+    "sources/patches/v219-production-independent-review-20261111/SHA256.json": {
+      "bytes": 258610,
+      "sha256": "abb1a07fd52afe22233ecf3d9db0743eece46d2aeda3b81d06ee08677a57eb5e"
+    },
+    "sources/patches/v219-production-independent-review-20261111/SOURCE-PINS.json": {
+      "bytes": 381553,
+      "sha256": "514a22135ffbd04e81ee16bec692ef5a4fb30c62c1583bd71d2af7a6af339573"
+    },
+    "sources/patches/v219-production-independent-review-20261111/verify_review.py": {
+      "bytes": 15063,
+      "sha256": "e05ee0da8e01bbb74eb5cb3f21d89717007f7a42fe450459c00be30baf2fb2fb"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/ALL-CODE-ITEM-COMPARISON.json": {
+      "bytes": 1780783,
+      "sha256": "344199a95625ef23d09d48a9e297d7518a03d8bb6320e9f713c476980dac1736"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/ALL-REVIEWED-METHODS.json": {
+      "bytes": 156462,
+      "sha256": "9d67543a2aa457055a6724053a73a044d31ed27db9d974cc73a36f57dbbeb418"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/capture_inputs.py": {
+      "bytes": 2480,
+      "sha256": "8d48954f0d65c4f2accec7a913bd3fd84b65859b2c348b3044ba367972174c91"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/check_payload_coverage.py": {
+      "bytes": 1817,
+      "sha256": "33065fdd032d7391c908be686d6d0dddca668ac2583387c1acec5965c92a6184"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/CODE-ITEM-COMPARISON.json": {
+      "bytes": 28845,
+      "sha256": "adc80548032c6d601f5472abac6435affd53ee3aec5212a038a3b54eaccf71e9"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-compile.stderr.log": {
+      "bytes": 1688,
+      "sha256": "3465e91ab0794e72f8aeb5750cd0b34214cb18c1aa46cd9a7905afd31f834e7b"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-compile.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/CODE-PROBE-FAILED.json": {
+      "bytes": 1115,
+      "sha256": "4f6598528f43de80fe4766a94fe057ca61bde23e9ae0e6d948d5479f1388cce4"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-all-combined.stderr.log": {
+      "bytes": 139,
+      "sha256": "13426f0ddff0a338d8dfd476e0ac0380173651a71c2a740d5704cd6cc4850279"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-all-combined.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-combined.stdout.json": {
+      "bytes": 17223,
+      "sha256": "f3d9050d5e6a48ff10db3d9dcaae7f5392cbb1ae2b077c75c546b4f23c0f90da"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-compile.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/CODE-PROBE-R2-FAILED.json": {
+      "bytes": 4356,
+      "sha256": "7614ea6c52a4a853963690d4d44d540896c705b555904ff55e99234fd86203a3"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-final.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r2-final.stdout.json": {
+      "bytes": 17236,
+      "sha256": "766dea12194fed8a8e9f7a88b16a1c4f3c41670e8f2aaae8e2d5a6b0604b16b9"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-all-combined.stderr.log": {
+      "bytes": 139,
+      "sha256": "824d11fe39ab8eef82371d76b69bf56d170a017bad5144ddb18b3d0bc827170e"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-all-combined.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-combined.stdout.json": {
+      "bytes": 17223,
+      "sha256": "f3d9050d5e6a48ff10db3d9dcaae7f5392cbb1ae2b077c75c546b4f23c0f90da"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-compile.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/CODE-PROBE-R3-FAILED.json": {
+      "bytes": 4362,
+      "sha256": "5dc912d27bb94d01d47b62a8e78f040cede5ace068671ce81da59ce64e076110"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-final.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r3-final.stdout.json": {
+      "bytes": 17236,
+      "sha256": "766dea12194fed8a8e9f7a88b16a1c4f3c41670e8f2aaae8e2d5a6b0604b16b9"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-all-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-all-combined.stdout.json": {
+      "bytes": 9164737,
+      "sha256": "64982a907d4f72372c26a8727a9b063ab906f497e2769f9b4cdc63e6456d393a"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-combined.stdout.json": {
+      "bytes": 17223,
+      "sha256": "f3d9050d5e6a48ff10db3d9dcaae7f5392cbb1ae2b077c75c546b4f23c0f90da"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-compile.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-final.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r4-final.stdout.json": {
+      "bytes": 17236,
+      "sha256": "766dea12194fed8a8e9f7a88b16a1c4f3c41670e8f2aaae8e2d5a6b0604b16b9"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes.stdout.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes2.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes2.stdout.json": {
+      "bytes": 1802969,
+      "sha256": "2644eb3c5711fbbf8b8b3ca062852a7de35682c2abbc2d32c0fcd39cc65eb806"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes3.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-classes3.stdout.json": {
+      "bytes": 7444576,
+      "sha256": "7702f561e7eefcf8dd9309b56f836fcd409a442bf76349de2994bc7221e50a44"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-all-combined.stdout.json": {
+      "bytes": 9166395,
+      "sha256": "b8950ada8047e9037f5461468d2f5431af84ef8abdddb2168cbd9740da3bc09b"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-combined.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-combined.stdout.json": {
+      "bytes": 17223,
+      "sha256": "f3d9050d5e6a48ff10db3d9dcaae7f5392cbb1ae2b077c75c546b4f23c0f90da"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-final.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/code-probe-r5-final.stdout.json": {
+      "bytes": 17236,
+      "sha256": "766dea12194fed8a8e9f7a88b16a1c4f3c41670e8f2aaae8e2d5a6b0604b16b9"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/compare_v218.py": {
+      "bytes": 11244,
+      "sha256": "c7408020aa58df567b6d54e97dcc08a33d30a5149203b27c9c0545f2397a1590"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/complete_failure_analysis.py": {
+      "bytes": 4950,
+      "sha256": "319d820d8afd149746bbbc9ece3cb6e84c62718c9480e66ad4ee33074882c19d"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/diagnose_failure.py": {
+      "bytes": 3181,
+      "sha256": "d90ffbd3570c61f1da79b4b40e49590dec789441b23f5b05f38274ceab6a6e87"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/DIAGNOSTIC-EXECUTION-HISTORY.json": {
+      "bytes": 1819,
+      "sha256": "e743b3b56fcb0fb36224782f34a283c239f6447baef3b6f566d6a5f52a507a84"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/DRIVER-RESULT.json": {
+      "bytes": 266,
+      "sha256": "2f5d081f6962040ff5f8763575b980a993db84ac326fa3ed896717bf00cc0fd2"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/entry-console.log": {
+      "bytes": 1601,
+      "sha256": "72d1d2823717fa4b6de1f2221a66a43dfd86727aaee7e2877ed5cab5a8d47f76"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/ENTRY-RETURN.json": {
+      "bytes": 178,
+      "sha256": "c79a0636d2b8d4c6253927907a686a9b9fb56af65db9ac8127fff93f6132fdd8"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/ENTRY-STARTED.json": {
+      "bytes": 283,
+      "sha256": "be35a48a6598e8047727127754526baff0b8090a25eeafdcf54264266fe69612"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/EXACT-FIVE-METHODS.json": {
+      "bytes": 117027,
+      "sha256": "11e13d95c635196c31659b0e14f7a0f98e96361004f131023b7c356b45f6d773"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILED-RELEASE-RECEIPT.json": {
+      "bytes": 4357,
+      "sha256": "0b7267539f856c0eb8cdfb05aed4b15c1189a1c6868862ca873208248e25dd1d"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILED-REPORT.md": {
+      "bytes": 3536,
+      "sha256": "7631278556889eec7b96471f22cb103faad58b3143ea6cf59555e08a6a36127f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILED-SEAL.json": {
+      "bytes": 635,
+      "sha256": "a6311fdc6712b1b2a47b88dad5c42e5e62f6e379e501c45aa61d4d21dd4a9b8f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILED-SHA256.json": {
+      "bytes": 14448705,
+      "sha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILURE-ANALYSIS.json": {
+      "bytes": 3128,
+      "sha256": "0f16f209a3a6618d7af2bcf62f77211a10756f010bd454e3ad233262c7197261"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILURE-DIAGNOSIS.json": {
+      "bytes": 13477,
+      "sha256": "d800efddef5c296b281ad7c0ef5cf2680dd0b4e92218b77fbc2fa5548d321aa0"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FAILURE-TOOL-BINDINGS.json": {
+      "bytes": 15721,
+      "sha256": "08e3e53a4374014d1fdd9c2a715d84553885313fc4181454b64f257e79c1adb0"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/finalize_delivery.py": {
+      "bytes": 11325,
+      "sha256": "77ce197860406234d27dbedcdfc62596605d7c05b83518b5cf5a518577b23f6c"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-after.json": {
+      "bytes": 568,
+      "sha256": "4b9be0022b7e589cc8e9fa2bbd75b86230eefa12f614bcf81f2d2514a11ab539"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-after.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-after.stdout.log": {
+      "bytes": 192,
+      "sha256": "4a173dfdba6533bf40c77c6867153da351dca78f5703d4146fa87d74f034a97f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-before.json": {
+      "bytes": 568,
+      "sha256": "ab114cacb645e9f829b098c46596a687958042c8f49f7c184dfb643b751da975"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-before.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/freeze-before.stdout.log": {
+      "bytes": 192,
+      "sha256": "4a173dfdba6533bf40c77c6867153da351dca78f5703d4146fa87d74f034a97f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/FREEZE.snapshot.json": {
+      "bytes": 2596522,
+      "sha256": "fb36ce22638eb083b0c74b6d7e447c65dab0c0489924dae42b7a9c6c69b2772e"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/INSTRUCTION-PAYLOAD-COVERAGE.json": {
+      "bytes": 4379,
+      "sha256": "7a3a7876f83d53e008a8a2110b61df3faa1fd6cec76d6f703f492a6aa5f3ca39"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/logging-hosts-manifest.observed.json": {
+      "bytes": 3625,
+      "sha256": "61157ae41a2892c4c8779426da4f294c965be29a0eed671bdead586a6a3826e1"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/MethodCodeDump.java": {
+      "bytes": 8784,
+      "sha256": "5bf7ec9204bb6de6f859e83dc60638d3a9112997c1dcaf8e57a84a562ac82b6c"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/MethodCodeDumpR2.java": {
+      "bytes": 9126,
+      "sha256": "c5345aa61c44e5fe47aa786be5c64c1734bf2356bb1bdc5f66e94577ed3a080e"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/MethodCodeDumpR3.java": {
+      "bytes": 9132,
+      "sha256": "cefcba9ca53c87809a225d0c0d975d8e522c7665228eaff3718a926160ad818d"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/MethodCodeDumpR4.java": {
+      "bytes": 9138,
+      "sha256": "d9f827ffa53a02aa3f0873672837c50821e435ff338a9823d64374917dee9dda"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/ONCE-STARTED.json": {
+      "bytes": 511,
+      "sha256": "ee3a5b9e8ab9d426a3ad91d4b972d18572e3a23e158b202d987b7b794f798d22"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/probe_method_code.py": {
+      "bytes": 11122,
+      "sha256": "f4234c36177fd5eaba2462d297d80dc56cf12882819bbc550f0a4ab2b5113b1f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/probe_method_code_r2.py": {
+      "bytes": 11318,
+      "sha256": "7547401b5e490376ce986aed12bb6af6342428bf5375149bd0c6ca670b334fc4"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/probe_method_code_r3.py": {
+      "bytes": 11324,
+      "sha256": "3daf160d15957d6654161e3e3f369938702759832e3449fd97901035dd6addb4"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/probe_method_code_r4.py": {
+      "bytes": 11336,
+      "sha256": "a4ea8567b406a5ded6c7fa11804c5a659990d5bf3303207faf1725e79d4a5e5d"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/probe_method_code_r5.py": {
+      "bytes": 11523,
+      "sha256": "a83f4caef23f061dd73c7a510069d16a16583d6b177c04b0c4cb15bc5be632a8"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/release_driver.py": {
+      "bytes": 3884,
+      "sha256": "b4dfa6df55aff16a8532ca7f21c63c87ff19e9e6b858e2fa3e672aa47b2d9b3f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/run_comparison.py": {
+      "bytes": 1114,
+      "sha256": "92118f5b048686d828f5205d669d5e1eff384f77c343af6664be71721a15bc22"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/seal_failure.py": {
+      "bytes": 12413,
+      "sha256": "b7ec66ccb6795754603f58648d023506784355159869da13ff5e9a4af28228fa"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/selected-owners.txt": {
+      "bytes": 11400,
+      "sha256": "431c227cae9f0e82e84a214bf8416a18645c754adc6932cd39c2814764c98242"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/SNAPSHOT-PINS.json": {
+      "bytes": 6310454,
+      "sha256": "8fd9ba89cb149e938b747cc6a4ee6c62b92d9daafc16442bbd629ba3d865ee82"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/SNAPSHOT-RUN.json": {
+      "bytes": 401,
+      "sha256": "1105bed95768333b946773e3f6caabb12eae318924cb79980afb2ccf77a8859f"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/sweep_reviewed_methods.py": {
+      "bytes": 5832,
+      "sha256": "6ebe52e48eabe4c59e1fe4a36474eaf08633068cb6b0a72cc17bffc50980b475"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/verify_failed_seal.py": {
+      "bytes": 5114,
+      "sha256": "60aec1908993f91dfad73d2484b3b459e34706120f96736625cd098285c24290"
+    },
+    "sources/patches/v219-sr-routing-diagnostics-release-20261111/verify_seal.py": {
+      "bytes": 4930,
+      "sha256": "ba436fe8f3faac8fe566c3142e65b9728f25505e33c6a0e9e65ab2b05a9a2920"
+    },
+    "sources/scripts/regenerate_logging.py": {
+      "bytes": 22724,
+      "sha256": "54ae18e65616ee57ed8d353ba17d22be0286551440c81762f263595e002eade2"
+    },
+    "sources/scripts/release_contract.py": {
+      "bytes": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    "sources/scripts/smali_overlay.py": {
+      "bytes": 16340,
+      "sha256": "faef85bccc2444d801c4d275f1a7bd7c27406938020b9f87910c5d098015ace2"
+    },
+    "sources/scripts/smali_static_checks.py": {
+      "bytes": 11767,
+      "sha256": "2f7482f078bb319c1f8097b31c6d0e93762088d7f79cfec761d95332bb7b25bc"
+    },
+    "sources/scripts/snapshot_log_methods.py": {
+      "bytes": 11184,
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+    },
+    "sources/scripts/verify_release.py": {
+      "bytes": 19089,
+      "sha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de"
+    },
+    "verify_review.py": {
+      "bytes": 10641,
+      "sha256": "c51eca610a346c503adf7c8c7d90d2a1fe9e42337a97ad37a6eaa4b43fb224db"
+    }
+  }
+}

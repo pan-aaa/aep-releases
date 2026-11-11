@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "scope": "verification-only-candidate-source-pins",
+  "preparedAt": "2026-11-11T19:10:36.227+08:00",
+  "originalFailureManifest": {
+    "path": "patches/v219-sr-routing-diagnostics-release-20261111/FAILED-SHA256.json",
+    "sha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19",
+    "sizeBytes": 14448705
+  },
+  "externalEvidence": {
+    "patches/v219-sr-routing-diagnostics-release-20261111/FREEZE.snapshot.json": {
+      "sha256": "fb36ce22638eb083b0c74b6d7e447c65dab0c0489924dae42b7a9c6c69b2772e",
+      "sizeBytes": 2596522
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/FAILED-SEAL.json": {
+      "sha256": "a6311fdc6712b1b2a47b88dad5c42e5e62f6e379e501c45aa61d4d21dd4a9b8f",
+      "sizeBytes": 635
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/FAILED-RELEASE-RECEIPT.json": {
+      "sha256": "0b7267539f856c0eb8cdfb05aed4b15c1189a1c6868862ca873208248e25dd1d",
+      "sizeBytes": 4357
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/FAILURE-ANALYSIS.json": {
+      "sha256": "0f16f209a3a6618d7af2bcf62f77211a10756f010bd454e3ad233262c7197261",
+      "sizeBytes": 3128
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/ALL-REVIEWED-METHODS.json": {
+      "sha256": "9d67543a2aa457055a6724053a73a044d31ed27db9d974cc73a36f57dbbeb418",
+      "sizeBytes": 156462
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/ALL-CODE-ITEM-COMPARISON.json": {
+      "sha256": "344199a95625ef23d09d48a9e297d7518a03d8bb6320e9f713c476980dac1736",
+      "sizeBytes": 1780783
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/FAILED-SHA256.json": {
+      "sha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19",
+      "sizeBytes": 14448705
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/FAILURE-TOOL-BINDINGS.json": {
+      "sha256": "08e3e53a4374014d1fdd9c2a715d84553885313fc4181454b64f257e79c1adb0",
+      "sizeBytes": 15721
+    },
+    "patches/v219-sr-routing-diagnostics-release-20261111/tool-snapshots/.tools/app-enhance/scripts/aep_runtime.py": {
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "sizeBytes": 12172
+    }
+  },
+  "localSnapshotsAndScripts": {
+    "patches/v219-const16-verifier-candidate-20261111/before/.tools/app-enhance/scripts/aep_runtime.py": {
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "sizeBytes": 12172
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/metadata/build-baseline.json": {
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+      "sizeBytes": 10571
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/scripts/build_release.py": {
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6",
+      "sizeBytes": 12144
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/scripts/release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "sizeBytes": 17003
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/scripts/reverify_release.py": {
+      "sha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf",
+      "sizeBytes": 23111
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/scripts/snapshot_log_methods.py": {
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "sizeBytes": 11184
+    },
+    "patches/v219-const16-verifier-candidate-20261111/before/scripts/verify_release.py": {
+      "sha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de",
+      "sizeBytes": 19089
+    },
+    "patches/v219-const16-verifier-candidate-20261111/candidate/scripts/reverify_release.py": {
+      "sha256": "dd2e72ff06e1d08dd6d3257c6ab22bb31c187b33e257062ffd855f2f5400f932",
+      "sizeBytes": 35497
+    },
+    "patches/v219-const16-verifier-candidate-20261111/candidate/scripts/verify_release.py": {
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "sizeBytes": 19703
+    },
+    "patches/v219-const16-verifier-candidate-20261111/check_frozen_state.py": {
+      "sha256": "e441843ab1eb1c3c5bbe3516e8eef055adcea6db7bd19cc7b74cb3f4f8282845",
+      "sizeBytes": 4655
+    },
+    "patches/v219-const16-verifier-candidate-20261111/compare_frozen_methods.py": {
+      "sha256": "79fca442c3860e2bd2a3d5cb56af2e3eb2ee4bbfb3605b7b8f9b953268d1abd4",
+      "sizeBytes": 11516
+    },
+    "patches/v219-const16-verifier-candidate-20261111/inspect_candidate.py": {
+      "sha256": "5340e3a1c74dc55e7e315e8614d7c23be9e4c0f1e47202bb7affcfecf35c8d4e",
+      "sizeBytes": 7733
+    },
+    "patches/v219-const16-verifier-candidate-20261111/prepare_candidate.py": {
+      "sha256": "efce594fc57cf62a5db96c2468699a784201ea6239d4b489437b2931a731c0db",
+      "sizeBytes": 6154
+    },
+    "patches/v219-const16-verifier-candidate-20261111/prepare_source_pins.py": {
+      "sha256": "9cbb8c22eb033217d9f456f4bb3612bbaced47a8a77f227397d5e376f28d42bd",
+      "sizeBytes": 4174
+    },
+    "patches/v219-const16-verifier-candidate-20261111/seal_candidate.py": {
+      "sha256": "caae37f4199b92d057cfc7b12e7730edf015df782d6fcd42431fe8bb760ccf86",
+      "sizeBytes": 3316
+    },
+    "patches/v219-const16-verifier-candidate-20261111/validate_v219.fragment.py": {
+      "sha256": "e2f17bc7384fba195108233cf595e445db0fa229870b0a4ab095ec2d01498ed3",
+      "sizeBytes": 12064
+    },
+    "patches/v219-const16-verifier-candidate-20261111/verify_candidate.py": {
+      "sha256": "b94cc05192c6bf4d6550ddffeeaf0c00d8c061073ac9af08b86ec5419b689425",
+      "sizeBytes": 13184
+    }
+  },
+  "changes": {
+    "scripts/verify_release.py": {
+      "beforeSha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de",
+      "afterSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    "scripts/reverify_release.py": {
+      "beforeSha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf",
+      "afterSha256": "dd2e72ff06e1d08dd6d3257c6ab22bb31c187b33e257062ffd855f2f5400f932"
+    }
+  },
+  "historicalBaselineSha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+  "historicalNormalizedSourceSha256": "3ff2bbb6dfab7054d052e76e9db2483c02d239e487859eb91894faf7401ac0df",
+  "sealedCorpusReference": {
+    "path": "patches/v219-const16-verifier-candidate-20261111/FROZEN-METHOD-COMPARISON.json",
+    "sha256": "2bf490d9e1b7cb932e3a393e4318b5a87b0e008c29f8b176f57a050c222b13d7",
+    "sizeBytes": 1855607,
+    "classes": 184,
+    "methods": 1631,
+    "localSnapshots": 368
+  },
+  "previouslySealedToolBindings": {
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe": {
+      "sha256": "ec8139feb5012b12a531196f257fddf53668f0109918d5d44ffa195cf352fdd6",
+      "sizeBytes": 91648
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar": {
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "sizeBytes": 25926183
+    },
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe": {
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f",
+      "sizeBytes": 50208
+    },
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe": {
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb",
+      "sizeBytes": 24136
+    },
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javap.exe": {
+      "sha256": "4a6e478c2ea9da6af7293e9946368d4b6e146706e997b2905aba79386286929a",
+      "sizeBytes": 24136
+    },
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\lib\\modules": {
+      "sha256": "d098b732649b2e85573855770d1d0071a3e5e2b1c9b5c07394c994d6571935ec",
+      "sizeBytes": 128684228
+    },
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\release": {
+      "sha256": "a1affe8c2e9bd28aea7b2b44152ad1ddd934567842c5ae7f0d5aa5613b5ab0ab",
+      "sizeBytes": 1313
+    },
+    "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar": {
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+      "sizeBytes": 27906008
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\MethodCodeDumpR4.java": {
+      "sha256": "d9f827ffa53a02aa3f0873672837c50821e435ff338a9823d64374917dee9dda",
+      "sizeBytes": 9138
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\code-probe-r4-helper\\MethodCodeDumpR4.class": {
+      "sha256": "e48f5d043f5078d769a672d5864f7c484fa18ef38ab3484b0c47b7126dd52c97",
+      "sizeBytes": 9977
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep_runtime.py": {
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "sizeBytes": 12172
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java": {
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48",
+      "sizeBytes": 1503
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\dex-helper\\RuntimeDex.class": {
+      "sha256": "6c89a72b2e8d217f3c860db0f32af99c71824ea090c3f8d6f8ca4929585bfe9e",
+      "sizeBytes": 2837
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\verify_release.py": {
+      "sha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de",
+      "sizeBytes": 19089
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-release-tools-preparation-r3-20261111\\support\\CandidateAssembler.java": {
+      "sha256": "dd454265f5360ee578184bbf629cc16d1953473bcf1e7888c22d9eaaf3889a61",
+      "sizeBytes": 1318
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-g5fgg_da\\driver\\CandidateAssembler.class": {
+      "sha256": "e091cfd5d9e8aad6d036ca66e05481bacf6d357a4487f5678ea593ba2ca906ae",
+      "sizeBytes": 3436
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-g5fgg_da\\report.json": {
+      "sha256": "16d2ec7b9bf8a589cb2ac47d03a0222404e1dcf97691bd9c9627f7aa0d2ff484",
+      "sizeBytes": 55271
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\media-integration-check-g5fgg_da\\combined.dex": {
+      "sha256": "52444010256c42fead10d25a58ba2810172d51e6656e7a91e997430291b82a11",
+      "sizeBytes": 542876
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\classes2.dex": {
+      "sha256": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27",
+      "sizeBytes": 2042864
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\source-snapshots\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali": {
+      "sha256": "afc4bc7bb6cfae9093d8f567aadc5c0862df927fd57238966209faa04401840f",
+      "sizeBytes": 10924
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali": {
+      "sha256": "d7e3b08a293c4716c56700a47fa389e9e1f026f5c908d4c810a2721470077620",
+      "sizeBytes": 10106
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\probe_method_code_r5.py": {
+      "sha256": "a83f4caef23f061dd73c7a510069d16a16583d6b177c04b0c4cb15bc5be632a8",
+      "sizeBytes": 11523
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\probe_method_code_r4.py": {
+      "sha256": "a4ea8567b406a5ded6c7fa11804c5a659990d5bf3303207faf1725e79d4a5e5d",
+      "sizeBytes": 11336
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\sweep_reviewed_methods.py": {
+      "sha256": "6ebe52e48eabe4c59e1fe4a36474eaf08633068cb6b0a72cc17bffc50980b475",
+      "sizeBytes": 5832
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\complete_failure_analysis.py": {
+      "sha256": "319d820d8afd149746bbbc9ece3cb6e84c62718c9480e66ad4ee33074882c19d",
+      "sizeBytes": 4950
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\check_payload_coverage.py": {
+      "sha256": "33065fdd032d7391c908be686d6d0dddca668ac2583387c1acec5965c92a6184",
+      "sizeBytes": 1817
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\selected-owners.txt": {
+      "sha256": "431c227cae9f0e82e84a214bf8416a18645c754adc6932cd39c2814764c98242",
+      "sizeBytes": 11400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\source-snapshots\\metadata\\build-baseline.json": {
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+      "sizeBytes": 10571
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\source-snapshots\\scripts\\release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "sizeBytes": 17003
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v219-sr-routing-diagnostics-release-20261111\\source-snapshots\\scripts\\snapshot_log_methods.py": {
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "sizeBytes": 11184
+    }
+  },
+  "toolBindingCount": 30,
+  "originalDisassembler": {
+    "className": "RuntimeDex",
+    "api": 28,
+    "artVersion": -1,
+    "constructor": "DexBackedDexFile(new Opcodes(28,-1), bytes, 0)",
+    "options": "new BaksmaliOptions(); jobs=1",
+    "compileArgv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "-d",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\dex-helper",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java"
+    ],
+    "disassembleArgv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-Dfile.encoding=UTF-8",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\dex-helper",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\classes2.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261111T022726137\\final-extracted\\classes2"
+    ],
+    "invocationSource": "Bound DexTools implementation reconstructs exact arguments; original per-call stdout is not independently logged by DexTools.run."
+  },
+  "api": 28,
+  "artVersion": -1,
+  "currentExternalBindingsActuallyChecked": true,
+  "noCompilerOrDisassemblerExecuted": true,
+  "bindingReplayScope": "Previously sealed diagnostic provenance; current stage only hashes existing files. Future candidate verification uses local source snapshots and fixed original evidence, independent of live production verifier changes.",
+  "releaseAccepted": false
+}

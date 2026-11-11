@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "sealed-verification-only-candidate",
+  "scope": "verification-only-candidate",
+  "revision": "V2.0.19",
+  "buildId": "multiwindow-05.33.33-20261111-022802529",
+  "manifestSha256": "20a3a4f291338185a386642ebc36bad215466c392d42d69ca8d92fe3784368d2",
+  "payloadFiles": 405,
+  "payloadBytes": 16627183,
+  "keyFiles": {
+    "CANDIDATE.json": "78d4ee9014143d0a4caa4f0f08bbc91e5ebc8c9db775b301e7bed37eadcea94e",
+    "FROZEN-METHOD-COMPARISON.json": "2bf490d9e1b7cb932e3a393e4318b5a87b0e008c29f8b176f57a050c222b13d7",
+    "STRUCTURAL-AND-RANGE-AUDIT.json": "a7cd91cdb5adaa93eb8d9684b929610a1698ebc70a7aff779cec6a0ed7538ab1",
+    "SOURCE-PINS.json": "eb7104c1bd04888eb2dfc75879fe62308468b162d0393536531aa4ac82cb4ff9",
+    "STATE-BEFORE.json": "a1cdcd37aa003d7d5c281bb2d8ed782668abd92807cbacc15613c1c718d5a22b",
+    "STATE-AFTER.json": "e355050b849be0291d8ecb732e8c7b7fcc5f458faa7fcdc2ca8a4b2213a404bb"
+  },
+  "changes": {
+    "scripts/verify_release.py": {
+      "beforeSha256": "8e06c046d8e4439c2e0b5c6b1b7634d1f40f3306e9e8ad0a0aeb7748010ba4de",
+      "afterSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    "scripts/reverify_release.py": {
+      "beforeSha256": "1c8a75095ccb715518d1c02b046db266047f99940e4e8b5a78a8fb08290befdf",
+      "afterSha256": "dd2e72ff06e1d08dd6d3257c6ab22bb31c187b33e257062ffd855f2f5400f932"
+    }
+  },
+  "originalFailureManifestSha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19",
+  "classes": 184,
+  "methods": 1631,
+  "originalMismatchingMethods": 5,
+  "closedLiteralPairs": 18,
+  "candidateMismatchingMethods": 0,
+  "candidateApplied": false,
+  "fullFinalVerifierRun": false,
+  "sameArtifactContinuationRun": false,
+  "releaseAccepted": false,
+  "runtimeVerified": false,
+  "unitTestsAddedOrRun": false,
+  "readOnlyVerification": "Must separately execute verify_candidate.py with this fixed manifestSha256; creation alone does not prove verification passed."
+}

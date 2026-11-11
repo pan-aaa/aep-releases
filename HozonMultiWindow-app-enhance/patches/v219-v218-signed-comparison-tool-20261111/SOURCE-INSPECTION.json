@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "scope": "static-source-and-provenance-inspection-only",
+  "comparisonScriptSha256": "ba6c3a588e86809b8aaa5ce8f03711eabc90b50cd0bbe6b23795f7176e8feb91",
+  "originalComparatorSha256": "c7408020aa58df567b6d54e97dcc08a33d30a5149203b27c9c0545f2397a1590",
+  "sourceSnapshots": 15,
+  "requiredRuntimeParameters": [
+    "new-audit",
+    "verification-freeze",
+    "expected-freeze-sha256",
+    "execution-receipt",
+    "expected-execution-sha256",
+    "candidate-manifest-sha256",
+    "output"
+  ],
+  "inspectedGateMessages": [
+    "APK certificate changed",
+    "Actual DEX report/count binding differs",
+    "Actual signed owner delta not authorized",
+    "Approved verification freeze digest differs",
+    "Comparison tool not independently approved",
+    "Completed execution receipt differs",
+    "Continuation changed four original artifacts",
+    "DEX extraction differs from actual signed APK",
+    "Deleted or DEX-moved class",
+    "Duplicate ZIP names",
+    "Duplicate extracted owner",
+    "Duplicate owner across DEX",
+    "Expected distinct new reverify audit",
+    "Expected new exclusive comparison output",
+    "Historical 26-proof chain missing",
+    "Historical out file set/size/mtime changed",
+    "Incomplete complete-verifier results",
+    "Incomplete or extra actual extraction class set",
+    "Incomplete/unsuccessful real continuation driver",
+    "Independent tool review differs",
+    "Invalid signed ZIP payload",
+    "Missing directly sealed smali; no transitive fallback allowed",
+    "Missing sealed actual DEX extraction",
+    "Native/Manifest/resources not preserved",
+    "New complete entry did not succeed",
+    "New successful audit tree differs",
+    "Not all existing V218 classes directly compared",
+    "Original failed audit changed",
+    "Original failure overwritten",
+    "Original failure status changed",
+    "Post-comparison audit drift",
+    "Reported DEX set differs",
+    "Reverification altered application inputs",
+    "Signed class differs from exact authorized frozen sources",
+    "Unauthorized changed existing signed class",
+    "Unauthorized new signed class",
+    "Unauthorized non-DEX payload change",
+    "Unexpected signed DEX set",
+    "Wrong V218 actual signed APK",
+    "Wrong V219 actual signed APK",
+    "Wrong approved verification freeze path",
+    "Wrong completed execution facts",
+    "Wrong fresh complete-verifier invocation",
+    "Wrong repaired-freeze contract",
+    "ZIP entries added or removed"
+  ],
+  "inspectedGateCount": 45,
+  "requiredAssertionsInRun": 64,
+  "helperDefinitionExtractions": [
+    {
+      "functions": [
+        "canonical_smali",
+        "uncomment"
+      ],
+      "assignments": []
+    },
+    {
+      "functions": [
+        "parse_methods",
+        "sha256"
+      ],
+      "assignments": []
+    },
+    {
+      "functions": [
+        "outside_methods"
+      ],
+      "assignments": []
+    },
+    {
+      "functions": [
+        "dex_types"
+      ],
+      "assignments": []
+    },
+    {
+      "functions": [
+        "canonical_class",
+        "normalized"
+      ],
+      "assignments": [
+        "_const16_literal",
+        "_const4_literal"
+      ]
+    }
+  ],
+  "supportAstFunctions": {
+    "aep_runtime.py": {
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "functions": [
+        "canonical_smali",
+        "uncomment"
+      ]
+    },
+    "snapshot_log_methods.py": {
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "functions": [
+        "parse_methods",
+        "sha256"
+      ]
+    },
+    "release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "functions": [
+        "outside_methods"
+      ]
+    },
+    "regenerate_logging.py": {
+      "sha256": "54ae18e65616ee57ed8d353ba17d22be0286551440c81762f263595e002eade2",
+      "functions": [
+        "dex_types"
+      ]
+    },
+    "verify_release.py": {
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "functions": [
+        "canonical_class",
+        "normalized"
+      ]
+    }
+  },
+  "unresolvedGlobals": {},
+  "topLevelComparisonExecutionAbsent": true,
+  "verifierTopLevelExecutionAbsent": true,
+  "allExistingClassLoopHasNoContinue": true,
+  "completeOldCacheCoverageRequired": true,
+  "noTransitiveFallbackAllowed": true,
+  "comparisonRun": false,
+  "fullFinalVerifierRun": false,
+  "syntheticSuccessInputsCreated": false,
+  "unitTestsAddedOrRun": false,
+  "largeAuditTreesReplayed": false,
+  "productionWrites": false,
+  "releaseAccepted": false,
+  "boundary": "Actual source/AST/provenance checks only. Neither real nor fabricated new success inputs have been passed to the comparison. Future schema/control-flow must be independently reviewed before real execution."
+}

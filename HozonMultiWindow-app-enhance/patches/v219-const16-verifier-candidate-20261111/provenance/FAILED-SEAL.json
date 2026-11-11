@@ -1,0 +1,16 @@
+{
+  "status": "sealed-blocked-release",
+  "revision": "V2.0.19",
+  "buildId": "multiwindow-05.33.33-20261111-022802529",
+  "releaseAccepted": false,
+  "manifestSha256": "a80ee43af5227f49cc82978b0169385bfd1cb1570145ab16c7d53e536e3c6d19",
+  "receiptSha256": "0b7267539f856c0eb8cdfb05aed4b15c1189a1c6868862ca873208248e25dd1d",
+  "analysisSha256": "0f16f209a3a6618d7af2bcf62f77211a10756f010bd454e3ad233262c7197261",
+  "immutableFiles": 56538,
+  "immutableBytes": 2824361690,
+  "fullBuildInvocations": 1,
+  "finalVerificationExitCode": 1,
+  "postFreezeExitCode": 0,
+  "runtimeVerified": false,
+  "deviceOperations": false
+}

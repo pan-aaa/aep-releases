@@ -1,0 +1,19 @@
+{
+  "status": "verified_independent_verification_only_review",
+  "manifestSha256": null,
+  "reviewSha256": "737819a6761465b667e22318cf91a6d38a851da7c69bc805297d87627916cbae",
+  "payloadFiles": null,
+  "payloadBytes": null,
+  "standardsFindings": 0,
+  "specFindings": 0,
+  "toolsFindings": 0,
+  "virtualAppliedInputs": 14645,
+  "actualInputsCheckedUnapplied": true,
+  "candidateManifestSha256": "20a3a4f291338185a386642ebc36bad215466c392d42d69ca8d92fe3784368d2",
+  "candidateApplied": false,
+  "verificationOnlyReview": true,
+  "finalReleaseReview": false,
+  "releaseAccepted": false,
+  "runtimeVerified": false,
+  "srRecoveryProven": false
+}
