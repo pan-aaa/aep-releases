@@ -1,0 +1,24 @@
+{
+  "status": "interim-candidate-comparison-observed",
+  "at": "2026-11-11T19:00:16.441581",
+  "reportPath": "patches/v219-const16-verifier-candidate-20261111/FROZEN-METHOD-COMPARISON.json",
+  "reportSha256": "2bf490d9e1b7cb932e3a393e4318b5a87b0e008c29f8b176f57a050c222b13d7",
+  "candidateVerifierSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+  "scope": {
+    "classes": 184,
+    "methods": 1631,
+    "closedLiteralPairs": 18,
+    "otherNormalizedLinesChanged": 0
+  },
+  "candidateSealed": false,
+  "candidateIndependentReviewAccepted": false,
+  "productionToolsModified": false,
+  "sameArtifactVerificationStarted": false,
+  "releaseAccepted": false,
+  "open": [
+    "candidate final source/AST scope validation and seal",
+    "independent candidate review",
+    "explicit tool application and verification freeze",
+    "full final verification and V218 artifact comparison"
+  ]
+}

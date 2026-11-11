@@ -1,5 +1,5 @@
 {
-  "status": "failure-received-independent-seal-check-running",
+  "status": "failure-evidence-verified-release-still-blocked",
   "at": "2026-11-11T18:39:38.930007",
   "releaseAccepted": false,
   "originalBuildInvocations": 1,
@@ -38,5 +38,11 @@
     "symptom": "card state and lyrics do not resume until card click",
     "rootCause": "unknown",
     "sameExistingTask": true
-  }
+  },
+  "rootSealCheckExitCode": 0,
+  "rootSealCheckChunk": "080e42",
+  "immutableFiles": 56538,
+  "immutableBytes": 2824361690,
+  "currentProductionInputsCheckedByThisRun": false,
+  "rootVerifiedAt": "2026-11-11T19:12:23.901404"
 }
