@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "scope": "independent-verification-only-review",
+  "revision": "V2.0.19",
+  "candidateRevision": "r2",
+  "files": {
+    "patches/v219-evidence-gate-r2-independent-review-20261111/ACTUAL-MAPS.json": {
+      "sha256": "3dbfe58227effac80c5bdd6fc2838b72f1f0ed4bec2e87d6755b05b4a76cb797",
+      "sizeBytes": 536645
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/apply_and_freeze.py": {
+      "sha256": "e5e2f77f0816ef838b6c3a61cb8e5a93ed83f0abf05cb8598752858e845d3800",
+      "sizeBytes": 6536
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/ARTIFACTS.json": {
+      "sha256": "fc60caff8e17f5ef04dab74c603a2722aa370d9c04abec0ad6aa4159f3df1c1a",
+      "sizeBytes": 202348
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/inspect_actual.py": {
+      "sha256": "bcde20d37a8f44e76c2b50ac0ef60ba1ec6fbc1c7c1d86c1b2b5997738eb03e8",
+      "sizeBytes": 709
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/PROPOSED-INPUTS.json": {
+      "sha256": "a90a08fc2dd8dc96dcfaaec9eead1a30f68ecda5e5f8e718f5e556dcfad959ef",
+      "sizeBytes": 2307442
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/REPORT.md": {
+      "sha256": "11f6f242f43f7c550803b93e5f37c7458dfc8d9884560fc360f01f23dc5b5869",
+      "sizeBytes": 4052
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/REVIEW.json": {
+      "sha256": "51d8b9fed95553eb6be4cf6e2e073ab99c854ef0ab15759d13853599214b3ee3",
+      "sizeBytes": 2515522
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/review_lib.py": {
+      "sha256": "7075030c576503fe3919c40dc223765270a9f3a17e7eb618de46da6baaf08688",
+      "sizeBytes": 13598
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/seal_review.py": {
+      "sha256": "274f5217d424f342067884f60522b01fe73e5c3e5c00bf662f576ee1b56996eb",
+      "sizeBytes": 3559
+    },
+    "patches/v219-evidence-gate-r2-independent-review-20261111/verify_review.py": {
+      "sha256": "39d914d57b5c9da02137223d0d42fa93402c04ce8e5ce1261c4001fa62bdab37",
+      "sizeBytes": 4390
+    }
+  },
+  "productionWrites": false,
+  "releaseAccepted": false
+}

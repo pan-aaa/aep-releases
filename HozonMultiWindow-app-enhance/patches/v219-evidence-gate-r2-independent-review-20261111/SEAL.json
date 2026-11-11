@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "scope": "independent-verification-only-review",
+  "manifestSha256": "6c2a895ab89297c7311028db31378cc8b9509c4a65ca43afc8bb9f8828d89f58",
+  "reviewSha256": "51d8b9fed95553eb6be4cf6e2e073ab99c854ef0ab15759d13853599214b3ee3",
+  "payloadFiles": 10,
+  "payloadBytes": 5594801,
+  "candidateManifestSha256": "c4fbbcfc0e049b5d7e156f81b6fe8db55687387f63c1c1ea2ed41dece642980b",
+  "productionWrites": false,
+  "releaseAccepted": false
+}
