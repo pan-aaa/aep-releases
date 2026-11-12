@@ -732,3 +732,7 @@ r2独审固定manifest 6c2a895ab89297c7311028db31378cc8b9509c4a65ca43afc8bb9f882
 主线实际只读verify_seal.py终态exit0（c66dcd），固定manifest c4fbbcfc0e049b5d7e156f81b6fe8db55687387f63c1c1ea2ed41dece642980b、seal 173365318478bdb2a2ee284e7dd31689c345d556dad729af201a9c31ea8724f3；23载荷5027942B、1253逻辑证据、14保护交集、0解析冲突，旧routes/common run及70条最终verifier assert不变。此为候选验封，不是完整validate/最终签名包核验通过。生产仍r1，不更改原失败审计或四成品。
 
 实际wait确认原审查会话53de因用户并发限额failed，原ff85为interrupted；先恢复原builder固定交付并要求收束，然后恢复原53de。审查队列调整为r1复盘收束、具体r2 gate/精确apply及freeze合同优先、生命周期组合候选随后；保留原集成准备任务，未因调度丢弃。主线接收R2-GATE-RECEPTION.json记录真实终态和未完成边界。无设备写入、完整续验、远端推送或发布。
+
+2026-11-12后续：用户确认①切源跟随、②吒友清理重开、③歌词偶发空白含网易暂停约5秒一起修。①②seal aab27165…验封实际0（3a15e4），③独审seal f491cefc…主线验封实际0（4a8847），发现P2 LYRIC-PAUSE-NATIVE-001，已退原作者新独占修订。root隔离组合统一生成146类，SDK/ABI/146类严格回读实际0（2b35ba）；11249实际宿主定义+6270SDK、146生成类+1宿主联合汇编及两种原输出表示严格回读实际0（90cfad），DEX a3aacbee59042f50992d09fa5d76d2b0823a2ef87d5e89d208aec3f31b3d9306。第一次验证漏复制EDITS输入失败，保留原validation-candidate，补齐后在validation-candidate-r2通过；未更改断言或业务判断。组合还不能完整接收，见patches/three-bug-combined-20261112/CHECKPOINT.md。
+
+r2同成品工具独审REVIEW摘要63716a6f…主线实际核对；materialize退出0（228a79），唯一resume_driver启动session95361/PID24060（7a4063），新审计.work/reverify-20261112T082848-ke26x862正在最终签名包核验。不重复启动、不重签或重建旧包；V219不是三修交付。08:27车1dumpsys media_session只读实际0（7b270b），4769B SHA6d8bcffd…，无当前吒友PLAYING；随后只读list-sessions实际0（7baf64）仅返回爱奇艺。非原故障同时刻，不认定telecom空state是此前reason9来源、不绕过多PLAYING保护。①②独审与③返修/首null边界调查分别续用原会话；无生产或设备写入、远端推送。
