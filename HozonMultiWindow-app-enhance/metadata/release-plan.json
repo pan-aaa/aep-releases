@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": true,
+  "reviewed": false,
   "previousRecord": {
     "path": "out/multiwindow-05.33.33-20261106-185723972.json",
     "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
@@ -9,14 +9,14 @@
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.21",
+  "enhancementRevision": "V2.0.22",
   "loggingGeneration": {
     "directory": ".work/logging-generation-r85lmcjf",
     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
   },
   "featureGeneration": {
-    "report": ".work/feature-generation-iq7s0ufs/report.json",
-    "sha256": "71720209f4a144c6d4e1fd1654262b25b88bddefc14100d6ec2686a87f6f65bc"
+    "report": ".work/feature-generation-75bf27gz/report.json",
+    "sha256": "aefe7cc43476b05f893a69fa9b3c0a8e278b8cd323505750b3c83da42b7bab76"
   },
   "allowedChanges": [
     {
@@ -1417,7 +1417,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
       "beforeSha256": null,
-      "afterSha256": "3d3bf36aadb4a9404fa44e9a142e9f8927cd8221dab954ba09f56bf439905cc7"
+      "afterSha256": "74b03325eea632bce19198202647ca2ccdeb44c413d9fddfe8771070d7548060"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali",
@@ -1782,17 +1782,22 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
       "beforeSha256": null,
-      "afterSha256": "9c34f7ce8229593e7f3d5641a92282cdcff44c5ad145f8e76c1fc5aa70c553ed"
+      "afterSha256": "c0c1d43cc119aee4955c1c71e2c7f4d10961b894464ee2fe63285c5ce12b9b03"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
       "beforeSha256": null,
-      "afterSha256": "966d031eeae0f5fd130ec7b193f852970173b5003abc0e4c7090489c4af82be4"
+      "afterSha256": "7b49ebb780336ae462bd0f66825578ccf01269d9f33a16236e3ea81781b7b5aa"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState.smali",
+      "beforeSha256": null,
+      "afterSha256": "0e199a76338f8f0093e1dd8db9eef4bea12c2dc2827aab8be95c17b3c5d35bd7"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
       "beforeSha256": null,
-      "afterSha256": "745138425d84e903b432a61d23bfebf61755c4d4cedaee58158fe49648228b46"
+      "afterSha256": "747fb3c1bcdbc3e4bb324e2ff9ab49016652e8731006b88e77b54e621c3ead3b"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
@@ -1812,17 +1817,22 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
       "beforeSha256": null,
-      "afterSha256": "010ddefac5bd24e6f27a619d6e26ae95e76015a17e9e3047e679814545b7a67c"
+      "afterSha256": "2d9fef5ccee430f484ff4d09f34560b98eccf6a0523c10f530dfdd51c16e4f1a"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
       "beforeSha256": null,
-      "afterSha256": "15ca3cc463d7b21b9f27244ddf85263049cb859e02fe461b835e0a067a64c628"
+      "afterSha256": "d172570df2a882e8132991f910b71dba51864a269a77f0ffe22ec46323215b1d"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
       "beforeSha256": null,
-      "afterSha256": "ede949ab6e302a3647260ae2c8fdd05711a309b08728ed3b476251035e4bebf5"
+      "afterSha256": "bee8fd7e8c3e498634777cc624bf31cb5f53d2dd2242ca89b7f58b82f830c890"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.smali",
+      "beforeSha256": null,
+      "afterSha256": "73fb3604232b71c75b6bbdbad8d0031f10f52aa4229672c36a910a02c3b622ab"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",

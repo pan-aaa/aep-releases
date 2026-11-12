@@ -64,7 +64,7 @@ final class HistoricalLyricsClient {
         String search = get("/api/search/get?type=1&offset=0&limit=3&s=" + query,
                 SEARCH_BYTES, cancellation, deadline);
         try {
-            long selected = match(search, captured, observation);
+            long selected = match(search, captured, observation, trace);
             cancellation.check(deadline);
             String reply = get("/api/song/lyric?id=" + selected + "&lv=-1&kv=-1&tv=-1",
                     LYRIC_BYTES, cancellation, deadline);
@@ -101,11 +101,12 @@ final class HistoricalLyricsClient {
                 && track.durationMs > 0 && track.durationMs <= Integer.MAX_VALUE;
     }
 
-    private static long match(String reply, LyricProtocol.Track track, int[] observation) throws JSONException, IOException {
+    private static long match(String reply, LyricProtocol.Track track, int[] observation, OfflineMusicDiagnostics.Trace trace) throws JSONException, IOException {
         JSONObject envelope = new JSONObject(reply);
         if (envelope.optInt("code", 200) != 200) throw new IOException("search_status");
         JSONObject result = envelope.optJSONObject("result");
         JSONArray songs = result == null ? null : result.optJSONArray("songs");
+        try {
         observation[12] = songs == null ? 0 : Math.min(4, songs.length());
         if (songs == null || songs.length() == 0) {
             observation[18] = 1;
@@ -153,6 +154,10 @@ final class HistoricalLyricsClient {
                 : OfflineMusicDiagnostics.DURATION_MISMATCH);
         if (ambiguous) throw new IOException("ambiguous_candidate");
         return selected;
+        } finally {
+            try { SearchCandidateDiagnostics.record(trace, songs, track, observation[18]); }
+            catch (Throwable diagnosticUnavailable) { /* Preserve the original return or failure, including first class load. */ }
+        }
     }
 
     /** Numeric shape only. Raw values never leave this worker-local snapshot. */

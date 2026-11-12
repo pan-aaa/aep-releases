@@ -1,5 +1,7 @@
 # 候选不唯一：V221后诊断接续
 
+当前：r2完整增量独审已封存并由root实际验95载荷通过；RESULT `6d81e19f27640f14450bfe4d4df2534b6cb90be07ad481addbbfb2919170e9d0`，允许仅诊断增量集成。root已串行合入5源文件并重新统一生产生成171类，全部生成字节与已审r2一致；新报告`.work/feature-generation-75bf27gz/report.json` SHA `aefe7cc43476b05f893a69fa9b3c0a8e278b8cd323505750b3c83da42b7bab76`。当前11276生产定义+SDK ABI/API28汇编/严格回读实际通过，生产导出实日志12旧输出相同。V222元数据/212覆盖项未批准；主线封存573载荷、14679生产输入、相对V221恰16变化，见`patches/search-diagnostics-mainline-20261112/`；原b023最终生产独审已派。尚未新冻结/构建/部署；诊断不是消歧修复，新增v6实样仍0。下文为历史检查点。
+
 最新接续：原候选独审规范0项、规格2项P2，要求修订，mainMayIntegrate=false。F1为finally首次类初始化及失败计数回报的异常逃逸；F2为完整65537字符v6行会错误多读、吞掉下一条旧日志。root实际验独审65载荷通过，RESULT `52151ec05f9faf116e6ea27ffa1317117629184057322971d8463e0347ad937d`；原封存不改。
 
 新独占 `patches/search-candidate-diagnostics-r2-20261112/` 已最小修订F1/F2。真实SDK编译/D8、171类实际宿主/SDK ABI/API28汇编严格回读通过；实际DEX `4fc52fcf388e02bd02e536f74784b4c62ccd4ab70513ad5d767cb594cb89689b`。生成smali逐方法确认两个record调用及一个captureFailure调用位于Throwable/catchall保护范围。F2修后重放12旧导出逐字节一致（`offline-validation-after-f2`）；旧重放另留不覆盖。验证工具先因方法间标签重名、D8 catchall等价编码识别、整文件匹配了两处合法排空循环而失败，修正检查定位后重跑，未改业务或放宽业务门槛。r2 MANIFEST `c77c18e9d3cf982e07f1dc4322054b8e4191bfefa95ca435211476fbd46a5c54`、SEAL `e1278b92abc7e587a5eff3a5de9608c8ea45bdc9646ee6ddb3f48e8942bb22e9`、RESULT `e9b227c97010076744924fe4d7b87e553b38d956c3cff262e9a97d9c984dabe9`，657固定文件；已派原b023在独立r2目录复审。尚未批准合入/新出包，v6运行样本仍0，匹配行为仍未修复。下文首版状态为历史检查点。

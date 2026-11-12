@@ -2,6 +2,7 @@
 import argparse, csv, json, re
 from pathlib import Path
 from neta_control_export import export as export_neta_control
+from search_candidate_export import export as export_search_candidates, identifiable as candidate_identifiable
 
 FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
 SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
@@ -212,6 +213,9 @@ def main():
     while True:
      line=stream.readline(65537)
      if not line:break
+     if candidate_identifiable(line):
+      while line and not line.endswith('\n'):line=stream.readline(65537)
+      continue
      if len(line)>65536 or not line.endswith('\n'):
       if observation_identifiable(line):observation_summary['truncated']+=1
       else:rejected+=1
@@ -277,6 +281,7 @@ def main():
  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  follow_write(a.out,follow_rows,follow_summary)
  export_neta_control(a.logs,a.out)
+ export_search_candidates(a.logs,a.out)
  observation_write(a.out,observation_rows,observation_summary)
  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
 if __name__=='__main__':main()

@@ -1,5 +1,13 @@
 # APK 增强工作记录
 
+## 2026-11-12 V222候选诊断主线集成
+
+r2独审95载荷root实际验封通过，RESULT 6d81e19f27640f14450bfe4d4df2534b6cb90be07ad481addbbfb2919170e9d0；规范/规格无未关闭项，仅批准诊断增量。主线串行应用3Java/2离线脚本并统一生产生成171类，逐字节等于已审r2；实际当前11276生产定义+6270 SDK、ABI/API28汇编及严格回读通过，DEX4fc52fcf388e02bd02e536f74784b4c62ccd4ab70513ad5d767cb594cb89689b。生产导出两份保留真实event/health日志exit0，12旧输出byteequal，真实v6仍0。新V222元数据reviewed=false，212累计覆盖项；集成封存573载荷、14679生产输入，相对V221精确16变更。最终集成/发行合同独审已交原b023；未批准、冻结、完整新包、推送或部署，不宣称歧义已修复。首次apply前检把无单独before快照的既有exporter误当新增，在第一项写入前中止；后依已核冻结SHA检查前像通过，失败记录保留ATTEMPTS.json。
+
+严格Owner作者候选1495载荷及接收时V221 14675输入root逐项验封通过，独立收据strict-app-owner-root-reception-20261112；原53de接续固定实现审查。未混入V222、未注册QQprovider、未证明真实token用户权限/源端原子时钟。
+
+另一会话人类授权转入救机诉求，主线请求明确当前车辆与具体现象，未自动解除增强或重启。17:54车2只读pidof/dumpsys activity/crash-buffer三命令exit0：当前PID29493、MainActivity resumed；缓冲中存在13:15旧PID26139的reportSizeConfigurations ActivityRecord isExiting异常。此证据不证明当前闪退或该异常由增强导致，也不覆盖像素；原始本地日志在集成目录car2-status，不上传或完整提交。
+
 ## 2026-11-11 V218车1部署与故障优先接续
 
 用户授权推送车1并确认安全驻车立即启用。初次connect10060失败，用户告知上线后连接成功；保全V215挂载摘要和PID10410及日志。主线将固定V218 AEP传入唯一设备路径，校验207297798B及完整SHA一致后仅发一次IMPORT_AEP，沿已有合法凭证。11-10 23:59:31.459取得增强成功，buildId匹配；挂载APK摘要2395cecf4729b7f77d30dd5f575c28798318eb3ca7a97eaae4c19fb862d7a00e，PID自动换为14055，无额外force-stop/启动、无重发。原AEP留存。采集结束只停止本次创建的adb日志监听器。

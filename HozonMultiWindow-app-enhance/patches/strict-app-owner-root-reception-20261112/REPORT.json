@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "authorPayloads": 1495,
+  "manifestSha256": "b0b1a4dfb3cdb6c0576d575a4b228b493e11c3300c40ff6a588e992ee11b8b61",
+  "sealSha256": "9ea32af1116b91de88e719dab6524f8211083b4ebbc60a4ade10a4c8e8d05ab0",
+  "productionInputsChecked": 14675,
+  "compiledClasses": 161,
+  "integrated": false,
+  "providerRegistered": false,
+  "runtimeAuthorityVerified": false,
+  "scope": "Bundle integrity and current frozen production only; independent implementation review pending"
+}

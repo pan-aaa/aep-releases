@@ -1,0 +1,12 @@
+{
+  "manifestSha256": "27b3787ff6c448994ef9df3467beb29c74ca8de329285d980ff39c69ce264584",
+  "resultSha256": "6d81e19f27640f14450bfe4d4df2534b6cb90be07ad481addbbfb2919170e9d0",
+  "files": 95,
+  "candidatePins": {
+    "MANIFEST.json": "c77c18e9d3cf982e07f1dc4322054b8e4191bfefa95ca435211476fbd46a5c54",
+    "SEAL.json": "e1278b92abc7e587a5eff3a5de9608c8ea45bdc9646ee6ddb3f48e8942bb22e9",
+    "RESULT.json": "e9b227c97010076744924fe4d7b87e553b38d956c3cff262e9a97d9c984dabe9"
+  },
+  "integrationDecision": "may-integrate-diagnostics-only",
+  "runtimeVerified": false
+}

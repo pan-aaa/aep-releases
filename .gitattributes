@@ -2,6 +2,7 @@
 HozonMultiWindow-app-enhance/target/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/patches/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/metadata/** -text whitespace=cr-at-eol
+HozonMultiWindow-app-enhance/.work/feature-generation-*/report.json -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/scripts/verify_release.py -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/scripts/reverify_release.py -text whitespace=cr-at-eol
 specs/enhancement-roadmap/sources/lyrics-device-20261107/** -text whitespace=cr-at-eol
