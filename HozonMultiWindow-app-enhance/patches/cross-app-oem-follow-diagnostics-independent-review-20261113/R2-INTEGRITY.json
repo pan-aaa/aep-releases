@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "sealSha256": "c08aa2454d68cb79e80b6c27a019a4a0762c85e14483b71f463d949d3519c354",
+  "files": 26,
+  "bytes": 179605,
+  "everyPayloadAndExactSetVerified": true,
+  "dependency": {
+    "schema": "route-r2-r1-dependency-v1",
+    "originalRouteSealSha256": "1ba7e1b7c0faddd61dbe2881ad5bcee8dba94c677767f5966f58de92337b75af",
+    "originalRouteSealFiles": 1925,
+    "originalFilesVerified": 1925,
+    "failures": 0,
+    "findingPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\cross-app-oem-follow-diagnostics-independent-review-20261113\\FINDINGS.md",
+    "findingSha256": "54b0f96a6b8106214f162cf8d790ee2a552eb2b7debf5db8910af6c8a58e85a6",
+    "helperSha256": "dcc642bc2f4d40a4ba76040fa13573b6cd7da3bbb377f2a3bc286e0c93c0745b",
+    "untouchedRuntimePath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\cross-app-oem-follow-diagnostics-20261113\\candidate\\project\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.java",
+    "untouchedRuntimeSha256": "eaef44299e25ecef92750d74b6b8b15dc16386e408f5c189347bc3cfd5fcfeac",
+    "productionReadOrWritten": false,
+    "rootCurrentSevenSourceIntegrationReverted": false,
+    "routeOverallApproved": false,
+    "applyRule": "Apply final R1-R2.patch as the four-file, two-Java-source increment after original route integration/review; no tree overlay.",
+    "findingR1R2Snapshot": "inputs/FINDINGS-R1-R2.md",
+    "findingR1R2Sha256": "54b0f96a6b8106214f162cf8d790ee2a552eb2b7debf5db8910af6c8a58e85a6",
+    "changedFiles": 4,
+    "changedJavaFiles": 2,
+    "combinedPatch": "R1-R2.patch",
+    "original1925SealUnchanged": true,
+    "pendingFormalReviewClosure": false,
+    "incrementFormalReviewRequired": true
+  },
+  "applyRuleExplicitlyNamesCombinedFourFileTwoJavaIncrement": true
+}

@@ -1,0 +1,48 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java
+@@ -17,6 +17,7 @@
+             OEM_SNAPSHOT_REQUEST=24, OEM_SNAPSHOT_ACCEPTED=25, OEM_SNAPSHOT_FAILED=26,
+             OEM_SNAPSHOT_TIMEOUT=27, OEM_SNAPSHOT_STALE=28;
+     private static final long[] COUNTS=new long[29], LAST=new long[29];
++    private static final long[] IDENTITY_COUNTS=new long[7], IDENTITY_LAST=new long[7];
+     private static final AtomicLong DROPPED=new AtomicLong();
+     private static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
+             new ArrayBlockingQueue<Runnable>(16),new ThreadFactory() {
+@@ -47,12 +48,34 @@
+         final SelectionGuard.Stamp stamp=detailOrigin==0?SelectionGuard.current():observedSelection;
+         final long selection=stamp.selectionEpoch,connection=stamp.connectionEpoch;
+         final long mono=detailOrigin==0?now:observedMono,dropped=DROPPED.get();
+-        try { QUEUE.execute(new Runnable(){@Override public void run(){
+-            try { RoadTestLog.ssLog("music_follow","v=1 pid="+android.os.Process.myPid()+" mono_ms="+mono
++        append("music_follow","v=1 pid="+android.os.Process.myPid()+" mono_ms="+mono
+                     +" reason="+reason+" source="+source+" sessions="+sessions+" playing="+playing+" tokens="+tokens
+                     +" selection="+selection+" connection="+connection+" count="+count+" dropped="+dropped
+                     +(detailOrigin==0?"":" origin="+detailOrigin+" null_source="+nullSource+" null_known="+(nullSource==0?0:1)
+-                            +" null_index="+nullIndex+" null_uid="+nullUid+" null_updated="+nullUpdated)); }
++                            +" null_index="+nullIndex+" null_uid="+nullUid+" null_updated="+nullUpdated));
++    }
++    /** Separate F10 schema; never consumes OfflineMusicDiagnostics stage/reason slots. */
++    static synchronized void identity(int kind,int source,long desktop,long observation,int expectedUid,int actualUid,
++                                      long expectedUpdated,long actualUpdated,long expectedInstalled,long actualInstalled,int signer) {
++        try {
++            if(kind<0 || kind>=IDENTITY_COUNTS.length) return;
++            long n=IDENTITY_COUNTS[kind]; long count=n==Long.MAX_VALUE?n:n+1; IDENTITY_COUNTS[kind]=count;
++            long now=SystemClock.elapsedRealtime();
++            if(IDENTITY_LAST[kind]!=0 && now-IDENTITY_LAST[kind]<5000L) return;
++            IDENTITY_LAST[kind]=now;
++            SelectionGuard.Stamp stamp=SelectionGuard.current();
++            append("music_identity","v=1 pid="+android.os.Process.myPid()+" mono_ms="+now+" kind="+kind
++                    +" source="+source+" desktop="+desktop+" observation="+observation
++                    +" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch
++                    +" expected_uid="+expectedUid+" actual_uid="+actualUid
++                    +" expected_updated="+expectedUpdated+" actual_updated="+actualUpdated
++                    +" expected_installed="+expectedInstalled+" actual_installed="+actualInstalled
++                    +" signer="+signer+" count="+count+" dropped="+DROPPED.get());
++        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
++    }
++    private static void append(final String tag,final String row) {
++        try { QUEUE.execute(new Runnable(){@Override public void run(){
++            try { RoadTestLog.ssLog(tag,row); }
+             catch(Throwable ignored){DROPPED.incrementAndGet();}
+         }}); } catch(RuntimeException busy){DROPPED.incrementAndGet();}
+     }

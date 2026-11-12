@@ -53,22 +53,40 @@
     .end annotation
 .end field
 
+.field final traceSequence:J
+
+.field final traceStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
 
 # direct methods
 .method constructor <init>(Ljava/lang/Object;Ljava/lang/Object;ILandroid/view/View;)V
     .registers 7
 
-    .line 277
+    .line 279
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 276
+    .line 274
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->nextRouteSequence()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->traceSequence:J
+
+    .line 275
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->traceStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    .line 278
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->at:J
 
-    .line 278
+    .line 280
     iput p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$300()J
@@ -83,19 +101,19 @@
 
     iput-object p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->root:Ljava/lang/ref/WeakReference;
 
-    if-eqz p4, :cond_1c
+    if-eqz p4, :cond_28
 
     const/4 p3, 0x1
 
-    goto :goto_1d
+    goto :goto_29
 
-    :cond_1c
+    :cond_28
     const/4 p3, 0x0
 
-    :goto_1d
+    :goto_29
     iput-boolean p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->hadRoot:Z
 
-    .line 279
+    .line 281
     new-instance p3, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p3, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -108,6 +126,6 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->callback:Ljava/lang/ref/WeakReference;
 
-    .line 280
+    .line 282
     return-void
 .end method

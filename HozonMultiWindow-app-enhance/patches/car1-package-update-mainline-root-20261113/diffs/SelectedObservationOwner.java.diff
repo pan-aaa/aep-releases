@@ -1,0 +1,203 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java
+@@ -4,6 +4,7 @@
+ import android.content.Context;
+ import android.content.pm.ApplicationInfo;
+ import android.content.pm.PackageManager;
++import android.content.pm.PackageInfo;
+ import android.media.MediaMetadata;
+ import android.media.session.MediaController;
+ import android.media.session.MediaSession;
+@@ -32,7 +33,9 @@
+     private boolean closed, delegated, listening, running, explicitPublic;
+     private long selection=-1, observationEpoch, trackEpoch, memberEpoch, scheduledAt, pendingAt;
+     private int origin, expectedUid=-1;
+-    private long expectedUpdated=-1;
++    private long expectedUpdated=-1, expectedInstalled=-1;
++    private boolean packageRecheck;
++    private long packageCandidateUpdated=-1, packageCandidateAt;
+     private SourceCatalog.Entry entry;
+     private SelectionGuard.Stamp intentStamp;
+     private MediaSession.Token verifiedToken, pendingToken;
+@@ -50,13 +53,13 @@
+         final MediaController controller;
+         final MediaSession.Token token;
+         final SourceCatalog.Entry entry;
+-        final long desktopEpoch, selection, observation, membership, updated;
++        final long desktopEpoch, selection, observation, membership, updated, installed;
+         final int origin, uid;
+         final boolean explicitPublic;
+         Proof(SelectedObservationOwner owner, SourceRuntime.CardLease lease, MediaController actual) {
+             issuer=owner; card=lease; controller=actual; token=actual.getSessionToken(); entry=owner.entry;
+             desktopEpoch=owner.desktopEpoch; selection=owner.selection; observation=owner.observationEpoch;
+-            membership=owner.memberEpoch; updated=owner.expectedUpdated; origin=owner.origin;
++            membership=owner.memberEpoch; updated=owner.expectedUpdated; installed=owner.expectedInstalled; origin=owner.origin;
+             uid=owner.expectedUid; explicitPublic=owner.explicitPublic;
+         }
+     }
+@@ -65,10 +68,10 @@
+         final MediaController controller;
+         final SelectionGuard.Stamp stamp;
+         final int uid;
+-        final long updated;
++        final long updated, installed;
+         final boolean explicitPublic;
+-        Seed(MediaController value, SelectionGuard.Stamp selected, int expected, long version, boolean qualified) {
+-            controller=value; stamp=selected; uid=expected; updated=version; explicitPublic=qualified;
++        Seed(MediaController value, SelectionGuard.Stamp selected, int expected, long version, long firstInstall, boolean qualified) {
++            controller=value; stamp=selected; uid=expected; updated=version; installed=firstInstall; explicitPublic=qualified;
+         }
+     }
+     SelectedObservationOwner(Activity activity, long epoch) {
+@@ -111,17 +114,20 @@
+         anchor(next); log(43, 0); request(0L);
+     }
+     private void anchor(SourceCatalog.Entry value) {
+-        expectedUid=-1; expectedUpdated=-1;
++        expectedUid=-1; expectedUpdated=-1; expectedInstalled=-1;
++        packageRecheck=false; packageCandidateUpdated=-1; packageCandidateAt=0;
+         try {
+             expectedUid=context.getPackageManager().getApplicationInfo(value.packageName,0).uid;
+-            expectedUpdated=context.getPackageManager().getPackageInfo(value.packageName,0).lastUpdateTime;
++            PackageInfo info=context.getPackageManager().getPackageInfo(value.packageName,0);
++            expectedUpdated=info.lastUpdateTime; expectedInstalled=info.firstInstallTime;
+         } catch (PackageManager.NameNotFoundException | RuntimeException ignored) { }
+     }
+     void cardDelegated(Seed seed) {
+         SelectionGuard.main();
+         if (!current()) return;
++        if (packageRecheck) { request(0L); return; }
+         if (seed!=null && seed.stamp.selectionEpoch==selection && seed.stamp.key.equals(entry.key)
+-                && seed.uid==expectedUid && seed.updated==expectedUpdated) {
++                && seed.uid==expectedUid && seed.updated==expectedUpdated && seed.installed==expectedInstalled) {
+             if (origin==EXPLICIT && seed.explicitPublic) explicitPublic=true;
+             if (seed.controller!=null) try {
+                 Scan facts=read(explicitPublic ? false : true, seed.controller.getSessionToken());
+@@ -138,7 +144,7 @@
+         releaseTarget();
+         delegated=false; observationEpoch++; pendingToken=null;
+         if (seed!=null && seed.stamp.selectionEpoch==selection && seed.stamp.key.equals(entry.key)
+-                && seed.uid==expectedUid && seed.updated==expectedUpdated) {
++                && seed.uid==expectedUid && seed.updated==expectedUpdated && seed.installed==expectedInstalled) {
+             if (origin==EXPLICIT && seed.explicitPublic) explicitPublic=true;
+             if (seed.controller!=null) try {
+                 // This exact token already passed the live UI route. Pausing does not revoke it.
+@@ -175,14 +181,56 @@
+         SelectionGuard.main();
+         for (Identity identity:identities) if (identity.packageName.equals(pkg)) identity.replaced=true;
+         if (entry==null || !entry.packageName.equals(pkg)) { if (!delegated) request(0L); return; }
+-        explicitPublic=false; invalidate(4,false); delegated=false; request(0L);
++        explicitPublic=false; invalidate(4,false); packageRecheck=true; delegated=false; request(0L);
++    }
++    /** Runs only after this selected package's change notification. Pure proof reads never rotate anchors. */
++    private boolean recheckPackage() {
++        if (!packageRecheck) return true;
++        int uid=-1, signer=-1; long updated=-1, installed=-1;
++        int kind=6;
++        try {
++            SourceAvailability available=SourceAvailability.inspect(context,entry);
++            uid=available.uid;
++            if (available.installed) {
++                PackageInfo info=context.getPackageManager().getPackageInfo(entry.packageName,0);
++                updated=info.lastUpdateTime; installed=info.firstInstallTime;
++            }
++            if (!current() || delegated || !available.installed || !available.enabled
++                    || expectedUid<0 || expectedUpdated<0 || expectedInstalled<0) kind=6;
++            else if (uid!=expectedUid) kind=3;
++            else if ((signer=SourceAvailability.knownSigner(context,entry)?1:0)!=1) kind=4;
++            else if (installed!=expectedInstalled || updated<expectedUpdated) kind=5;
++            else if (updated==expectedUpdated) {
++                identityLog(2,uid,updated,installed,signer);
++                packageRecheck=false; packageCandidateUpdated=-1; packageCandidateAt=0;
++                return true;
++            } else {
++                long now=SystemClock.elapsedRealtime();
++                if (packageCandidateUpdated!=updated) {
++                    packageCandidateUpdated=updated; packageCandidateAt=now;
++                    identityLog(0,uid,updated,installed,signer); request(150L); return false;
++                }
++                if (now-packageCandidateAt<150L) { request(150L); return false; }
++                // Retire every old observation/StrictApp proof before advancing only the version anchor.
++                invalidate(4,false); explicitPublic=false;
++                identityLog(1,uid,updated,installed,signer);
++                expectedUpdated=updated; packageRecheck=false;
++                return true;
++            }
++        } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { kind=6; }
++        packageCandidateUpdated=-1; packageCandidateAt=0;
++        identityLog(kind,uid,updated,installed,signer); return false;
++    }
++    private void identityLog(int kind,int uid,long updated,long installed,int signer) {
++        FollowDiagnostics.identity(kind,entry==null?0:entry.uiId,desktopEpoch,observationEpoch,
++                expectedUid,uid,expectedUpdated,updated,expectedInstalled,installed,signer);
+     }
+     private void invalidate(int reason, boolean retire) {
+         StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
+         if (entry!=null) log(44,reason);
+         releaseSubscriptions(); verifiedToken=null; pendingToken=null; descriptor=null; identities.clear();
+-        observationEpoch++; trackEpoch++; delegated=false;
+-        if (retire) { entry=null; intentStamp=null; selection=-1; origin=NONE; expectedUid=-1; expectedUpdated=-1; explicitPublic=false; }
++        observationEpoch++; trackEpoch++; delegated=false; packageCandidateUpdated=-1; packageCandidateAt=0;
++        if (retire) { entry=null; intentStamp=null; selection=-1; origin=NONE; expectedUid=-1; expectedUpdated=-1; expectedInstalled=-1; packageRecheck=false; explicitPublic=false; }
+     }
+     private void request(long delay) {
+         if (!alive() || delegated || entry==null) return;
+@@ -203,6 +251,7 @@
+         running=true;
+         try {
+             if (!permission()) { invalidate(3,false); log(43,3); return; }
++            if (!recheckPackage()) return;
+             if (sessions==null) sessions=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+             if (sessions==null) { log(43,15); return; }
+             if (!listening) { sessions.addOnActiveSessionsChangedListener(changed,null,main); listening=true; }
+@@ -269,7 +318,7 @@
+     private boolean proofKey(Proof proof) {
+         return proof!=null && proof.issuer==this && current() && proof.desktopEpoch==desktopEpoch
+                 && proof.selection==selection && proof.entry==entry && proof.origin==origin
+-                && proof.uid==expectedUid && proof.updated==expectedUpdated;
++                && proof.uid==expectedUid && proof.updated==expectedUpdated && proof.installed==expectedInstalled;
+     }
+     boolean valid(Proof proof, MediaController actual) {
+         SelectionGuard.main();
+@@ -282,9 +331,10 @@
+     boolean seedPermitted(Proof proof) { return valid(proof,proof==null?null:proof.controller); }
+     private boolean permission() { return context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")==PackageManager.PERMISSION_GRANTED; }
+     private int selectedIdentity() {
+-        if (expectedUid<0 || expectedUpdated<0) return 4;
++        if (expectedUid<0 || expectedUpdated<0 || expectedInstalled<0 || packageRecheck) return 4;
+         try {
+-            if (context.getPackageManager().getPackageInfo(entry.packageName,0).lastUpdateTime!=expectedUpdated) return 4;
++            PackageInfo info=context.getPackageManager().getPackageInfo(entry.packageName,0);
++            if (info.lastUpdateTime!=expectedUpdated || info.firstInstallTime!=expectedInstalled) return 4;
+             String rejected=SourceAvailability.identityRejection(context,entry,expectedUid);
+             return rejected==null?1:rejected.equals("应用签名与已核对版本不同")?5:4;
+         } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return 4; }
+@@ -338,20 +388,22 @@
+         return new Scan(1,selected);
+     }
+     private final class Identity {
+-        final MediaSession.Token token; final String packageName; final int uid; final long updated;
++        final MediaSession.Token token; final String packageName; final int uid; final long updated, installed;
+         boolean replaced;
+         Identity(MediaController actual) {
+             token=actual.getSessionToken(); packageName=actual.getPackageName();
+-            int captured=-1; long version=-1;
++            int captured=-1; long version=-1, first=-1;
+             try { captured=context.getPackageManager().getApplicationInfo(packageName,0).uid;
+-                version=context.getPackageManager().getPackageInfo(packageName,0).lastUpdateTime;
++                PackageInfo info=context.getPackageManager().getPackageInfo(packageName,0);
++                version=info.lastUpdateTime; first=info.firstInstallTime;
+             } catch (PackageManager.NameNotFoundException | RuntimeException ignored) { }
+-            uid=captured; updated=version;
++            uid=captured; updated=version; installed=first;
+         }
+         boolean valid() {
+-            if (replaced || uid<0 || updated<0) return false;
++            if (replaced || uid<0 || updated<0 || installed<0) return false;
+             try { ApplicationInfo app=context.getPackageManager().getApplicationInfo(packageName,0);
+-                return app.enabled && app.uid==uid && context.getPackageManager().getPackageInfo(packageName,0).lastUpdateTime==updated;
++                PackageInfo info=context.getPackageManager().getPackageInfo(packageName,0);
++                return app.enabled && app.uid==uid && info.lastUpdateTime==updated && info.firstInstallTime==installed;
+             } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return false; }
+         }
+     }

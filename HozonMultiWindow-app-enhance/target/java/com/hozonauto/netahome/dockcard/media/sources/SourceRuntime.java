@@ -62,7 +62,7 @@ public final class SourceRuntime {
             releaseCard(false); if (observation!=null) observation.close(); unregisterPackages();
             helper.clear(); directoryRoot.clear(); pendingInitialization.clear(); SOURCE_VIEWS.clear();
             cardLease=null; explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
-            pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);
+            routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);
             SelectionGuard.select(null);
             context=activity.getApplicationContext(); observation=new SelectedObservationOwner(activity,++nextDesktopEpoch);
             registerPackages();
@@ -75,7 +75,7 @@ public final class SourceRuntime {
             if (!observation.belongs(activity)) { observation.rejectedDestroy(); return; }
             releaseCard(false); observation.close(); observation=null; unregisterPackages();
             helper.clear(); directoryRoot.clear(); pendingInitialization.clear(); SOURCE_VIEWS.clear(); cardLease=null;
-            MAIN.removeCallbacks(OEM_DELIVERY); pendingOem=null; latestOem=null;
+            MAIN.removeCallbacks(OEM_DELIVERY); routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null;
             explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
         } catch(RuntimeException ignored) { }
     }
@@ -271,6 +271,8 @@ public final class SourceRuntime {
         @Override public void run() { deliverPendingOem(); }
     };
     static final class OemNotice {
+        final long traceSequence=FollowDiagnostics.nextRouteSequence();
+        final SelectionGuard.Stamp traceStamp=SelectionGuard.current();
         final int id; final long explicitEpoch; final WeakReference<View> root;
         final WeakReference<Object> manager, callback;
         final boolean hadRoot; final long at = android.os.SystemClock.elapsedRealtime();
@@ -415,11 +417,52 @@ public final class SourceRuntime {
     /** Called only by the real OEM source notification, before its old selection-only filter. */
     public static void onOemSourceChanged(Object controller, Object sink, int id) {
         synchronized (SourceRuntime.class) {
+            OemNotice previous=pendingOem;
             latestOem = new OemNotice(controller, sink, id, directoryRoot.get());
-            if (!SourceCatalog.isOem(id)) { pendingOem = null; FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, id, 0, 0, 0); return; }
+            routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,0);
+            if(previous!=null) routeNotice(previous,FollowDiagnostics.ROUTE_DELIVERY,6);
+            if (!SourceCatalog.isOem(id)) { pendingOem = null; routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,1); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, id, 0, 0, 0); return; }
             pendingOem = latestOem;
+            routeNotice(latestOem,FollowDiagnostics.ROUTE_PENDING,0);
             MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY);
         }
+    }
+    /** Diagnostic-only scalar bridge. It never invokes a routing predicate or changes a lease. */
+    static void routeTrace(int flow,long sequence,long parent,int event,int reason,int source,
+            SelectionGuard.Stamp captured,long capturedExplicit,long observed,int uid,int catalog,int external,int joined,
+            int sessions,int playing,int root,int follower,int latest,int lease,int externalSelected) {
+        try {
+            boolean main=Looper.myLooper()==Looper.getMainLooper();
+            FollowDiagnostics.route(flow,sequence,parent,event,reason,source,captured,capturedExplicit,
+                    explicitSelectionEpoch,main?cardEpoch():-1,observed,uid,catalog,external,joined,
+                    sessions,playing,root,follower,latest,lease,externalSelected);
+        } catch(Throwable ignored) { }
+    }
+    private static void routeNotice(OemNotice notice,int event,int reason) {
+        if(notice==null) return;
+        int root=-1,live=-1,latest=-1,catalog=-1,joined=-1;
+        if(event==FollowDiagnostics.ROUTE_DELIVERY) {
+            if(reason==3) root=0;
+            if(reason==4) { root=1; live=0; }
+            if(reason==5 || reason>=7 && reason<=10) { root=1; live=1; }
+            if(reason==7) catalog=0;
+            if(reason>=8 && reason<=10) catalog=1;
+            if(reason==8) joined=0;
+            if(reason==9 || reason==10) joined=1;
+            if(reason==9) latest=0;
+            if(reason==10) latest=1;
+        } else if(event==FollowDiagnostics.ROUTE_COMMIT) { root=1; live=1; latest=1; catalog=1; joined=1; }
+        routeTrace(1,notice.traceSequence,0,event,reason,notice.id,notice.traceStamp,notice.explicitEpoch,notice.at,
+                -1,catalog,-1,joined,-1,-1,root,live,latest,-1,-1);
+    }
+    static void routeOemDecision(OemNotice notice,int id,int reason,int sessions,int playing,boolean external) {
+        routeTrace(1,notice==null?0:notice.traceSequence,0,FollowDiagnostics.ROUTE_ARBITRATION,reason,id,
+                notice==null?null:notice.traceStamp,notice==null?-1:notice.explicitEpoch,notice==null?-1:notice.at,
+                -1,-1,-1,-1,sessions,playing,-1,reason==0?0:1,-1,-1,external?1:0);
+    }
+    private static void routePublic(long sequence,SourceCatalog.Entry entry,SelectionGuard.Stamp captured,long at,int reason) {
+        routeTrace(3,sequence,0,FollowDiagnostics.ROUTE_PUBLIC,reason,entry==null?0:entry.uiId,captured,-1,at,
+                -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1);
     }
     public static boolean dispatchOemInfo(Object sink, Object value) {
         return OemMetadataSnapshot.dispatchNative(sink, value);
@@ -446,12 +489,15 @@ public final class SourceRuntime {
         long remaining = OEM_PENDING_MS - (android.os.SystemClock.elapsedRealtime() - notice.at);
         // Passive binds may occur between two actual notifications; only a new explicit selection retires them.
         boolean fresh = notice.explicitEpoch == explicitSelectionEpoch;
-        if (remaining <= 0 || !fresh || (notice.hadRoot && notice.root.get() != directoryRoot.get())) {
+        int staleReason=remaining<=0?1:!fresh?2:(notice.hadRoot && notice.root.get()!=directoryRoot.get())?3:0;
+        if (staleReason!=0) {
             synchronized (SourceRuntime.class) { if (pendingOem == notice) pendingOem = null; }
+            routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,staleReason);
             FollowDiagnostics.record(FollowDiagnostics.STALE, notice.id, 0, 0, 0); return;
         }
         PlaybackSourceFollower live = follower;
         if (live == null || !followerActive(live)) {
+            routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,4);
             FollowDiagnostics.record(FollowDiagnostics.OEM_PENDING, notice.id, 0, 0, 0);
             synchronized (SourceRuntime.class) {
                 if (pendingOem == notice) { MAIN.removeCallbacks(OEM_DELIVERY); MAIN.postDelayed(OEM_DELIVERY, remaining); }
@@ -459,15 +505,19 @@ public final class SourceRuntime {
             return;
         }
         synchronized (SourceRuntime.class) {
-            if (pendingOem != notice) return;
+            if (pendingOem != notice) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,5); return; }
             pendingOem = null;
         }
         SourceCatalog.Entry entry = SourceCatalog.byUi(notice.id);
-        if (entry == null || !followJoined(entry)) { FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
-        if (latestOem(notice) && live.acceptsOem(notice.id, SelectionGuard.externalSelected()) && followOem(live, notice.id)) {
-            FollowDiagnostics.record(FollowDiagnostics.OEM_BOUND, notice.id, 0, 0, 0);
-            OemMetadataSnapshot.request(notice, SelectionGuard.current(), live, holder.get(), card.root, helper.get());
-        }
+        if (entry == null) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,7); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
+        boolean joined=followJoined(entry);
+        if (!joined) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,8); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
+        if (!latestOem(notice)) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,9); return; }
+        if (!live.acceptsOem(notice.id, SelectionGuard.externalSelected(),notice)) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,10); return; }
+        if (!followOem(live, notice.id)) { routeNotice(notice,FollowDiagnostics.ROUTE_COMMIT,1); return; }
+        routeNotice(notice,FollowDiagnostics.ROUTE_COMMIT,0);
+        FollowDiagnostics.record(FollowDiagnostics.OEM_BOUND, notice.id, 0, 0, 0);
+        OemMetadataSnapshot.request(notice, SelectionGuard.current(), live, holder.get(), card.root, helper.get());
     }
     static boolean followTokenValid(android.media.session.MediaController actual) {
         PlaybackSourceFollower live = follower;
@@ -529,13 +579,18 @@ public final class SourceRuntime {
     static boolean followPublic(PlaybackSourceFollower caller, SourceCatalog.Entry entry,
                                 android.media.session.MediaController actual) {
         SelectionGuard.main();
-        if (!followerActive(caller) || !followJoined(entry) || !caller.permits(actual)) return false;
-        if (followedToken != null && followedToken.equals(actual.getSessionToken()) && browser != null && browser.matchesToken(actual.getSessionToken())) return true;
+        long trace=FollowDiagnostics.nextRouteSequence(), traceAt=android.os.SystemClock.elapsedRealtime();
+        SelectionGuard.Stamp traceStamp=SelectionGuard.current();
+        if (!followerActive(caller)) { routePublic(trace,entry,traceStamp,traceAt,1); return false; }
+        if (!followJoined(entry)) { routePublic(trace,entry,traceStamp,traceAt,2); return false; }
+        if (!caller.permits(actual)) { routePublic(trace,entry,traceStamp,traceAt,3); return false; }
+        if (followedToken != null && followedToken.equals(actual.getSessionToken()) && browser != null && browser.matchesToken(actual.getSessionToken())) { routePublic(trace,entry,traceStamp,traceAt,4); return true; }
         // Retain an explicit route only when its actual token and current identity match.
-        if (!followedBinding && SelectionGuard.current().uiId == entry.uiId && browser != null && browser.matchesToken(actual.getSessionToken())) return true;
+        if (!followedBinding && SelectionGuard.current().uiId == entry.uiId && browser != null && browser.matchesToken(actual.getSessionToken())) { routePublic(trace,entry,traceStamp,traceAt,5); return true; }
         // Same selected key belongs to its current intent. Its passive owner handles continuation;
         // follower discovery must not turn a restored/explicit intent into a fresh automatic selection.
-        if(observation!=null && observation.selectedIntent(entry)) { observation.cardWaiting(); return false; }
+        if(observation!=null && observation.selectedIntent(entry)) { observation.cardWaiting(); routePublic(trace,entry,traceStamp,traceAt,6); return false; }
+        routePublic(trace,entry,traceStamp,traceAt,0);
         try {
             followSelection(entry);
             followedToken = actual.getSessionToken();
@@ -548,8 +603,9 @@ public final class SourceRuntime {
             });
             browser.connectObserved(actual); render();
             if(!browser.closed() && observation!=null) observation.cardDelegated(browser.continuationSeed());
-            return !browser.closed();
+            boolean accepted=!browser.closed(); routePublic(trace,entry,traceStamp,traceAt,accepted?8:7); return accepted;
         } catch (ReflectiveOperationException | RuntimeException error) {
+            routePublic(trace,entry,traceStamp,traceAt,9);
             followUnavailable(caller); FollowDiagnostics.record(FollowDiagnostics.HOST, entry.uiId, 0, 0, 0); return false;
         }
     }
@@ -597,13 +653,13 @@ public final class SourceRuntime {
         SelectionGuard.main();
         if (selected == null || selectedRecoveryStamp(caller) != selected || actual == null) return false;
         SourceCatalog.Entry entry = SourceCatalog.byUi(selected.uiId);
-        int previousUid = browser.expectedUid(); long previousUpdated = browser.expectedUpdated();
+        int previousUid = browser.expectedUid(); long previousUpdated = browser.expectedUpdated(), previousInstalled = browser.expectedInstalled();
         closeBrowser(); cancelSeek();
         SelectionGuard.Stamp connected = SelectionGuard.reconnect(); clear("正在恢复选中音源的媒体会话");
         com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(37, 0,
                 com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(connected));
         try {
-            browser = new BrowserSession(context, entry, connected, new RecoverySink(), previousUid, previousUpdated);
+            browser = new BrowserSession(context, entry, connected, new RecoverySink(), previousUid, previousUpdated, previousInstalled);
             browser.connectSelectedObserved(actual); render();
             if(!browser.closed() && observation!=null) observation.cardDelegated(browser.continuationSeed());
             com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(37, browser.closed() ? 11 : 1,
@@ -683,7 +739,7 @@ public final class SourceRuntime {
             if(!proof.explicitPublic && (live==null || !live.seedContinued(proof))) return false;
             closeBrowser(); cancelSeek();
             SelectionGuard.Stamp connected=SelectionGuard.reconnect(); clear("正在交还选中音源的媒体会话");
-            next=new BrowserSession(context,proof.entry,connected,new RecoverySink(),proof.uid,proof.updated);
+            next=new BrowserSession(context,proof.entry,connected,new RecoverySink(),proof.uid,proof.updated,proof.installed);
             browser=next;
             next.connectContinuedObserved(proof);
             boolean qualified=!next.closed() && SelectionGuard.accepts(connected) && proof.issuer.valid(proof,proof.controller)
@@ -780,8 +836,12 @@ public final class SourceRuntime {
             card.netaControls(entry, browser == null ? NetaControlState.UNKNOWN : browser.netaState());
     }
     public static boolean renderExternal(Object owner) {
-        if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
-        if (!holderLeaseCurrent(owner) || holder.get()!=owner) { continuity(45,10); return true; } render(); return true;
+        if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) {
+            OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_HOLDER_GATE,0,-1,-1); return false;
+        }
+        if (!holderLeaseCurrent(owner)) { OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_HOLDER_GATE,1,-1,0); continuity(45,10); return true; }
+        if (holder.get()!=owner) { OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_HOLDER_GATE,3,-1,1); continuity(45,10); return true; }
+        OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_HOLDER_GATE,2,-1,1); render(); return true;
     }
     public static boolean handleClick(Object owner, View view) {
         if (!holderLeaseCurrent(owner) || holder.get()!=owner || !viewOriginCurrent(view)) { continuity(45,10); return true; }
@@ -864,11 +924,12 @@ public final class SourceRuntime {
                 && (live==null || SourceDirectory.joined(live,entry));
     }
     public static boolean allowOemInfo(Object info) {
-        if (info == null) { com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,11,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current()); return false; }
-        if (SelectionGuard.externalSelected()) return false;
+        if (info == null) { OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_INFO_GATE,1,0,-1); com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,11,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current()); return false; }
+        if (SelectionGuard.externalSelected()) { OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_INFO_GATE,2,0,-1); return false; }
         try {
             int id=((Integer) SourceDirectory.invoke(info, "getSourceType", new Class<?>[0])).intValue();
             boolean allowed=allowOemMetadata(id);
+            OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_INFO_GATE,allowed?0:3,id,-1);
             SelectionGuard.Stamp waiting = oemAwaitingInfo;
             if (allowed && waiting != null && waiting.uiId == id && SelectionGuard.accepts(waiting)) {
                 // Ingress receipt only: the original host still owns cache population and UI delivery.
@@ -878,7 +939,7 @@ public final class SourceRuntime {
             com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(25,allowed?1:10,com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.source(id));
             return allowed;
         }
-        catch (ReflectiveOperationException error) { return false; }
+        catch (ReflectiveOperationException error) { OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_INFO_GATE,4,0,-1); return false; }
     }
     private static Object manager() throws ReflectiveOperationException {
         return Class.forName("com.hozonauto.netahome.dockcard.media.MediaManager").getMethod("getInstance").invoke(null);

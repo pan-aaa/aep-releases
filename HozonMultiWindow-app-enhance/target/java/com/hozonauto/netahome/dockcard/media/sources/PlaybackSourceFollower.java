@@ -47,7 +47,7 @@ final class PlaybackSourceFollower implements Runnable {
             read(true,false); // dedicated pure reconciliation: never recoverSelected/followPublic/followSelection
             Watch selected=watch(proof.token);
             if(selected==null || !selected.identity() || !selected.packageName.equals(proof.entry.packageName)
-                    || selected.uid!=proof.uid || selected.updated!=proof.updated || !proof.issuer.seedPermitted(proof)) return false;
+                    || selected.uid!=proof.uid || selected.updated!=proof.updated || selected.installed!=proof.installed || !proof.issuer.seedPermitted(proof)) return false;
             boundToken=proof.token;
             if(!permits(proof.controller) || !proof.issuer.seedPermitted(proof)) return false;
             accepted=true; return true;
@@ -137,8 +137,9 @@ final class PlaybackSourceFollower implements Runnable {
         pendingToken = null; SourceRuntime.followUnavailable(this); request(0L);
     }
     /** An actual OEM notification is an independent authority, not a third-party session capability. */
-    boolean acceptsOem(int id, boolean externalSelected) {
-        SelectionGuard.main(); if (!active()) return false;
+    boolean acceptsOem(int id, boolean externalSelected) { return acceptsOem(id,externalSelected,null); }
+    boolean acceptsOem(int id, boolean externalSelected,SourceRuntime.OemNotice trace) {
+        SelectionGuard.main(); if (!active()) { SourceRuntime.routeOemDecision(trace,id,0,-1,-1,externalSelected); return false; }
         int reason = FollowDiagnostics.OK, playing = 0, count = 0;
         try {
             if (context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") != PackageManager.PERMISSION_GRANTED)
@@ -162,15 +163,16 @@ final class PlaybackSourceFollower implements Runnable {
         Sample facts = new Sample(reason, count, playing, 0, null, SourceCatalog.byUi(id));
         if (playing > 0 || (oemConflict && reason != FollowDiagnostics.OK)) {
             oemConflict = true; pendingToken = null; SourceRuntime.followUnavailable(this);
+            SourceRuntime.routeOemDecision(trace,id,32+reason,count,playing,externalSelected);
             log(FollowDiagnostics.OEM_CONFLICT, id, facts); return false;
         }
         if (externalSelected && reason != FollowDiagnostics.OK) {
-            pendingToken = null; SourceRuntime.followUnavailable(this); log(reason, id, facts); return false;
+            pendingToken = null; SourceRuntime.followUnavailable(this); SourceRuntime.routeOemDecision(trace,id,64+reason,count,playing,externalSelected); log(reason, id, facts); return false;
         }
         // OEM -> OEM remains usable without MEDIA_CONTENT_CONTROL or unrelated session state.
         // No known PLAYING contradiction may be ignored; existing conflicts need a complete all-paused observation.
         if (reason != FollowDiagnostics.OK) log(FollowDiagnostics.OEM_DIRECT, id, facts);
-        oemConflict = false; pendingToken = null; boundToken = null; return true;
+        oemConflict = false; pendingToken = null; boundToken = null; SourceRuntime.routeOemDecision(trace,id,96+reason,count,playing,externalSelected); return true;
     }
     private Watch watch(MediaSession.Token token) {
         for (Watch value : watches) if (value.token.equals(token)) return value;
@@ -233,8 +235,13 @@ final class PlaybackSourceFollower implements Runnable {
             int tokens = 0; for (Watch value : present) if (only.packageName.equals(value.packageName)) tokens++;
             SourceCatalog.Entry entry = SourceCatalog.byPackage(only.packageName);
             if (tokens != 1) return new Sample(FollowDiagnostics.MULTI_TOKEN, present.size(), playing, tokens, only, entry);
-            if (entry == null || !entry.external() || !SourceRuntime.followJoined(entry))
-                return new Sample(FollowDiagnostics.NOT_JOINED, present.size(), playing, tokens, only, entry);
+            int catalog=entry==null?0:1, external=-1, joined=-1;
+            if(entry!=null) {
+                external=entry.external()?1:0;
+                if(external==1) joined=SourceRuntime.followJoined(entry)?1:0;
+            }
+            if (catalog==0 || external==0 || joined==0)
+                return new Sample(FollowDiagnostics.NOT_JOINED,present.size(),playing,tokens,only,entry,0,-1,catalog,external,joined);
             if (SourceAvailability.identityRejection(context, entry, only.uid) != null)
                 return new Sample(FollowDiagnostics.IDENTITY, present.size(), playing, tokens, only, entry);
             return new Sample(playing == 0 ? FollowDiagnostics.NO_PLAYING : FollowDiagnostics.OK, present.size(), playing, tokens, only, entry);
@@ -277,7 +284,7 @@ final class PlaybackSourceFollower implements Runnable {
     }
     private final class Watch {
         final MediaController controller; final MediaSession.Token token;
-        final String packageName; final int uid; final long updated;
+        final String packageName; final int uid; final long updated, installed;
         boolean destroyed, replaced;
         final MediaController.Callback callback = new MediaController.Callback() {
             @Override public void onPlaybackStateChanged(PlaybackState ignored) {
@@ -292,26 +299,29 @@ final class PlaybackSourceFollower implements Runnable {
         };
         Watch(MediaController actual) {
             controller = actual; token = actual.getSessionToken(); packageName = actual.getPackageName();
-            int identityUid = -1; long identityUpdated = -1;
+            int identityUid = -1; long identityUpdated = -1, identityInstalled = -1;
             try {
                 ApplicationInfo app = context.getPackageManager().getApplicationInfo(packageName, 0);
                 PackageInfo pkg = context.getPackageManager().getPackageInfo(packageName, 0);
-                identityUid = app.uid; identityUpdated = pkg.lastUpdateTime;
+                identityUid = app.uid; identityUpdated = pkg.lastUpdateTime; identityInstalled = pkg.firstInstallTime;
             } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { }
-            uid = identityUid; updated = identityUpdated;
+            uid = identityUid; updated = identityUpdated; installed = identityInstalled;
         }
         boolean identity() {
-            if (destroyed || replaced || uid < 0 || updated < 0) return false;
+            if (destroyed || replaced || uid < 0 || updated < 0 || installed < 0) return false;
             try {
                 ApplicationInfo app = context.getPackageManager().getApplicationInfo(packageName, 0);
-                return app.uid == uid && app.enabled
-                        && context.getPackageManager().getPackageInfo(packageName, 0).lastUpdateTime == updated;
+                PackageInfo pkg = context.getPackageManager().getPackageInfo(packageName, 0);
+                return app.uid == uid && app.enabled && pkg.lastUpdateTime == updated && pkg.firstInstallTime == installed;
             } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return false; }
         }
         void release() { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } }
     }
     private static final class Sample {
         final int reason, count, playing, tokens; final Watch only; final SourceCatalog.Entry entry;
+        final long routeSequence, routeAt;
+        final SelectionGuard.Stamp routeStamp;
+        final int routeUid, routeCatalog, routeExternal, routeJoined;
         final int nullSource, nullIndex, nullOrigin, nullUid;
         final long nullMonoMs, nullUpdated;
         final SelectionGuard.Stamp nullSelection;
@@ -320,7 +330,15 @@ final class PlaybackSourceFollower implements Runnable {
         }
         Sample(int why, int size, int active, int packageTokens, Watch selected, SourceCatalog.Entry row,
                int origin, int index) {
+            this(why,size,active,packageTokens,selected,row,origin,index,-1,-1,-1);
+        }
+        Sample(int why,int size,int active,int packageTokens,Watch selected,SourceCatalog.Entry row,
+               int origin,int index,int catalog,int external,int joined) {
             reason = why; count = size; playing = active; tokens = packageTokens; only = selected; entry = row;
+            routeSequence=why==FollowDiagnostics.NOT_JOINED?FollowDiagnostics.nextRouteSequence():0;
+            routeAt=why==FollowDiagnostics.NOT_JOINED?SystemClock.elapsedRealtime():-1;
+            routeStamp=why==FollowDiagnostics.NOT_JOINED?SelectionGuard.current():null;
+            routeUid=selected==null?-1:selected.uid; routeCatalog=catalog; routeExternal=external; routeJoined=joined;
             int capturedOrigin = origin, source = 0, uid = -1;
             long mono = 0L, updated = -1L; SelectionGuard.Stamp selectedAtNull = null;
             if (origin != 0) try {
@@ -335,6 +353,11 @@ final class PlaybackSourceFollower implements Runnable {
         Sample withReason(int why) { return new Sample(why, count, playing, tokens, only, entry); }
     }
     private void log(int reason, int id, Sample facts) {
+        if(reason==FollowDiagnostics.NOT_JOINED && facts!=null && facts.routeSequence!=0)
+            SourceRuntime.routeTrace(3,facts.routeSequence,0,FollowDiagnostics.ROUTE_NOT_JOINED,0,
+                    facts.entry==null?0:facts.entry.uiId,facts.routeStamp,-1,facts.routeAt,
+                    facts.routeUid,facts.routeCatalog,facts.routeExternal,facts.routeJoined,
+                    facts.count,facts.playing,-1,-1,-1,-1,-1);
         if (reason == FollowDiagnostics.STATE_MISSING && facts != null && facts.nullOrigin != 0) {
             FollowDiagnostics.missing(facts.count, facts.playing, facts.nullOrigin, facts.nullSource,
                     facts.nullIndex, facts.nullUid, facts.nullUpdated, facts.nullSelection, facts.nullMonoMs);

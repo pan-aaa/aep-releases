@@ -1,0 +1,348 @@
+{
+  "status": "source-anchor-evidence-only",
+  "files": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "baseline": "patches/car1-package-update-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "baselineSha256": "5c66d6c31992b70a26e1f9a7ef3bd110678d5817f71f683fe13418094238a5ba",
+      "currentSha256": "baeef5026f22d01bc050f30664b8bbbeaf36c5875e133eda621c03fb44aae5df",
+      "beforeAnchors": [],
+      "afterAnchors": [],
+      "matchedPhysicalLinesTextEqual": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "baseline": "patches/car1-package-update-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "baselineSha256": "840a8628be290eff2fd9b3042b715dbe8a94bc0dea1829c0abbfc925ad7a4f01",
+      "currentSha256": "20566c26fe343ce57a7274645ba3dd888e3cbafac20e8ea701323ab84ddd94d3",
+      "beforeAnchors": [],
+      "afterAnchors": [],
+      "matchedPhysicalLinesTextEqual": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "baseline": "patches/music-route-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "baselineSha256": "8fe86c7ce612aa0adbd1ec697b61fd0b06bc3bd0f0fc18210ceb1b7920f23f37",
+      "currentSha256": "3f1bf9c50f8726580d7c9bd8842ef159380cb379be20159b836b2616a443b5bd",
+      "beforeAnchors": [
+        {
+          "line": 51,
+          "text": "return ((Integer) SourceDirectory.invoke(value, \"getSourceType\", new Class<?>[0])).intValue();"
+        },
+        {
+          "line": 122,
+          "text": "Class<?> info = Class.forName(\"of.mediaserver.hz.HzMediaInfo\");"
+        },
+        {
+          "line": 123,
+          "text": "Method ingress = Class.forName(\"of.mediaserver.hz.IAudioSourceInfoCallbackInterface\").getMethod(\"onMediaInfoChanged\", info);"
+        },
+        {
+          "line": 125,
+          "text": "ingress.invoke(callback, value);"
+        },
+        {
+          "line": 173,
+          "text": "getter = Class.forName(\"of.mediaserver.hz.aidl.IMediaSourceCommonCMDAidlInterface\").getMethod(\"getMediaInfo\", int.class, int.class);"
+        },
+        {
+          "line": 179,
+          "text": "try { value = getter.invoke(remote, Integer.valueOf(0), Integer.valueOf(notice.id)); }"
+        }
+      ],
+      "afterAnchors": [
+        {
+          "line": 67,
+          "text": "return ((Integer) SourceDirectory.invoke(value, \"getSourceType\", new Class<?>[0])).intValue();"
+        },
+        {
+          "line": 160,
+          "text": "Class<?> info = Class.forName(\"of.mediaserver.hz.HzMediaInfo\");"
+        },
+        {
+          "line": 161,
+          "text": "Method ingress = Class.forName(\"of.mediaserver.hz.IAudioSourceInfoCallbackInterface\").getMethod(\"onMediaInfoChanged\", info);"
+        },
+        {
+          "line": 163,
+          "text": "ingress.invoke(callback, value);"
+        },
+        {
+          "line": 214,
+          "text": "getter = Class.forName(\"of.mediaserver.hz.aidl.IMediaSourceCommonCMDAidlInterface\").getMethod(\"getMediaInfo\", int.class, int.class);"
+        },
+        {
+          "line": 222,
+          "text": "try { value = getter.invoke(remote, Integer.valueOf(0), Integer.valueOf(notice.id)); }"
+        }
+      ],
+      "matchedPhysicalLinesTextEqual": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "baseline": "patches/car1-package-update-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "baselineSha256": "fdac4abce9baafc2a4e09c7a4417aa9090437fe7da5f513ba6b659cd1db3fcdc",
+      "currentSha256": "251dd219cd62bb421f2bcefb3ff165dee22d8f0d8b8238a8896a4f1e75d1acfe",
+      "beforeAnchors": [],
+      "afterAnchors": [],
+      "matchedPhysicalLinesTextEqual": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "baseline": "patches/car1-package-update-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "baselineSha256": "564d6953795821a748ef5ba74bb06d5b2fccaa729bc6502ffea47f1461734f82",
+      "currentSha256": "13d17ac5aa3efbfbc4721fe2af5b54b2181e656b251ac5c7b2f98b9f0112bb0a",
+      "beforeAnchors": [],
+      "afterAnchors": [],
+      "matchedPhysicalLinesTextEqual": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "baseline": "patches/car1-package-update-mainline-root-20261113/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "baselineSha256": "8a681031a107e090ad58e66da3cfa95d0ba232af6c470bdcaf596b329e0f701a",
+      "currentSha256": "eaef44299e25ecef92750d74b6b8b15dc16386e408f5c189347bc3cfd5fcfeac",
+      "beforeAnchors": [
+        {
+          "line": 110,
+          "text": "View root=(View)SourceDirectory.invoke(binding,\"getRoot\",new Class<?>[0]);"
+        },
+        {
+          "line": 120,
+          "text": "View root=(View)SourceDirectory.invoke(binding,\"getRoot\",new Class<?>[0]);"
+        },
+        {
+          "line": 221,
+          "text": "Class<?> delay=Class.forName(\"com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewHelper$DelayRunnable\");"
+        },
+        {
+          "line": 222,
+          "text": "java.lang.reflect.Constructor<?> constructor=delay.getDeclaredConstructor(directory.getClass()); constructor.setAccessible(true);"
+        },
+        {
+          "line": 223,
+          "text": "SourceDirectory.set(directory,\"mDelayRunnable\",constructor.newInstance(directory));"
+        },
+        {
+          "line": 225,
+          "text": "Method method=owner.getClass().getDeclaredMethod(name); method.setAccessible(true); method.invoke(owner);"
+        },
+        {
+          "line": 394,
+          "text": "SourceDirectory.invoke(manager, \"removeMediaInfo\", new Class<?>[]{int.class}, nextId);"
+        },
+        {
+          "line": 437,
+          "text": "return !rows.isEmpty() && ((Integer) SourceDirectory.invoke(rows.get(0), \"getMediaSource\", new Class<?>[0])).intValue() == notice.id"
+        },
+        {
+          "line": 438,
+          "text": "&& ((Integer) SourceDirectory.invoke(manager(), \"getCurrentMode\", new Class<?>[0])).intValue() == notice.id;"
+        },
+        {
+          "line": 500,
+          "text": "for (Object bean : rows) if (bean != null && ((Integer) SourceDirectory.invoke(bean, \"getMediaSource\", new Class<?>[0])).intValue() == entry.uiId) { selectedBean = bean; break; }"
+        },
+        {
+          "line": 518,
+          "text": "SourceDirectory.invoke(manager, \"removeMediaInfo\", new Class<?>[]{int.class}, entry.uiId);"
+        },
+        {
+          "line": 522,
+          "text": "Method empty = owner.getClass().getDeclaredMethod(\"updateEmptyView\", int.class);"
+        },
+        {
+          "line": 523,
+          "text": "empty.setAccessible(true); empty.invoke(owner, entry.uiId);"
+        },
+        {
+          "line": 646,
+          "text": "Object control = Class.forName(\"com.hozonauto.netahome.dockcard.media.MediaStatusManager\").getMethod(\"getInstance\").invoke(null);"
+        },
+        {
+          "line": 647,
+          "text": "SourceDirectory.invoke(control, \"controlMediaPause\", new Class<?>[]{int.class}, previous);"
+        },
+        {
+          "line": 655,
+          "text": "Class<?> engine = Class.forName(\"com.hozonauto.netahome.dockcard.media.McLyricEngine\");"
+        },
+        {
+          "line": 656,
+          "text": "if (previous != null) engine.getMethod(\"onMetadataRemoved\", int.class).invoke(null, previous.uiId);"
+        },
+        {
+          "line": 657,
+          "text": "engine.getMethod(\"onSourceChanged\", int.class).invoke(null, next==null?0:next.uiId);"
+        },
+        {
+          "line": 870,
+          "text": "int id=((Integer) SourceDirectory.invoke(info, \"getSourceType\", new Class<?>[0])).intValue();"
+        },
+        {
+          "line": 884,
+          "text": "return Class.forName(\"com.hozonauto.netahome.dockcard.media.MediaManager\").getMethod(\"getInstance\").invoke(null);"
+        }
+      ],
+      "afterAnchors": [
+        {
+          "line": 110,
+          "text": "View root=(View)SourceDirectory.invoke(binding,\"getRoot\",new Class<?>[0]);"
+        },
+        {
+          "line": 120,
+          "text": "View root=(View)SourceDirectory.invoke(binding,\"getRoot\",new Class<?>[0]);"
+        },
+        {
+          "line": 221,
+          "text": "Class<?> delay=Class.forName(\"com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewHelper$DelayRunnable\");"
+        },
+        {
+          "line": 222,
+          "text": "java.lang.reflect.Constructor<?> constructor=delay.getDeclaredConstructor(directory.getClass()); constructor.setAccessible(true);"
+        },
+        {
+          "line": 223,
+          "text": "SourceDirectory.set(directory,\"mDelayRunnable\",constructor.newInstance(directory));"
+        },
+        {
+          "line": 225,
+          "text": "Method method=owner.getClass().getDeclaredMethod(name); method.setAccessible(true); method.invoke(owner);"
+        },
+        {
+          "line": 396,
+          "text": "SourceDirectory.invoke(manager, \"removeMediaInfo\", new Class<?>[]{int.class}, nextId);"
+        },
+        {
+          "line": 480,
+          "text": "return !rows.isEmpty() && ((Integer) SourceDirectory.invoke(rows.get(0), \"getMediaSource\", new Class<?>[0])).intValue() == notice.id"
+        },
+        {
+          "line": 481,
+          "text": "&& ((Integer) SourceDirectory.invoke(manager(), \"getCurrentMode\", new Class<?>[0])).intValue() == notice.id;"
+        },
+        {
+          "line": 550,
+          "text": "for (Object bean : rows) if (bean != null && ((Integer) SourceDirectory.invoke(bean, \"getMediaSource\", new Class<?>[0])).intValue() == entry.uiId) { selectedBean = bean; break; }"
+        },
+        {
+          "line": 568,
+          "text": "SourceDirectory.invoke(manager, \"removeMediaInfo\", new Class<?>[]{int.class}, entry.uiId);"
+        },
+        {
+          "line": 572,
+          "text": "Method empty = owner.getClass().getDeclaredMethod(\"updateEmptyView\", int.class);"
+        },
+        {
+          "line": 573,
+          "text": "empty.setAccessible(true); empty.invoke(owner, entry.uiId);"
+        },
+        {
+          "line": 702,
+          "text": "Object control = Class.forName(\"com.hozonauto.netahome.dockcard.media.MediaStatusManager\").getMethod(\"getInstance\").invoke(null);"
+        },
+        {
+          "line": 703,
+          "text": "SourceDirectory.invoke(control, \"controlMediaPause\", new Class<?>[]{int.class}, previous);"
+        },
+        {
+          "line": 711,
+          "text": "Class<?> engine = Class.forName(\"com.hozonauto.netahome.dockcard.media.McLyricEngine\");"
+        },
+        {
+          "line": 712,
+          "text": "if (previous != null) engine.getMethod(\"onMetadataRemoved\", int.class).invoke(null, previous.uiId);"
+        },
+        {
+          "line": 713,
+          "text": "engine.getMethod(\"onSourceChanged\", int.class).invoke(null, next==null?0:next.uiId);"
+        },
+        {
+          "line": 930,
+          "text": "int id=((Integer) SourceDirectory.invoke(info, \"getSourceType\", new Class<?>[0])).intValue();"
+        },
+        {
+          "line": 945,
+          "text": "return Class.forName(\"com.hozonauto.netahome.dockcard.media.MediaManager\").getMethod(\"getInstance\").invoke(null);"
+        }
+      ],
+      "matchedPhysicalLinesTextEqual": true
+    }
+  ],
+  "routeWholeMethodEvidence": [
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean cardLeaseCurrent",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "public static boolean holderLeaseCurrent",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followerActive",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followJoined",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean latestOem",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean snapshotCurrent",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followOem",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "private static void followSelection",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "public static boolean allowOemMetadata",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "private static void grantExplicitRecovery",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "private boolean active",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "boolean permits",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "private void recoverSelected",
+      "exactBodyUnchanged": true
+    },
+    {
+      "file": "OemMetadataSnapshot.java",
+      "methodPrefix": "private static boolean invokeCallback",
+      "exactBodyUnchanged": true
+    }
+  ],
+  "routeWholeMethodEvidenceSha256": "2bc3fb6c84b43adb1c515867cd62a8b3bf0ee18738ec2af50550bf471f0763f0",
+  "scope": "Physical lines matching listed reflection API spellings only; not Java parsing, target resolution, receiver dataflow, JNI, ART policy or device execution.",
+  "reflectionRuntimeVerified": false,
+  "fullReflectionAbiVerified": false,
+  "releaseApproved": false
+}

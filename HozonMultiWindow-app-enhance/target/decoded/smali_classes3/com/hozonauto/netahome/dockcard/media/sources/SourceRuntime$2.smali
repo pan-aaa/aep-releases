@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 325
+    .line 327
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 4
 
-    .line 327
+    .line 329
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     const/4 v1, 0x1
@@ -66,16 +66,16 @@
 
     goto :goto_1a
 
-    .line 328
+    .line 330
     :cond_14
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;)V
 
-    .line 329
+    .line 331
     return-void
 
-    .line 327
+    .line 329
     :cond_1a
     :goto_1a
     return-void
@@ -84,7 +84,7 @@
 .method public onViewDetachedFromWindow(Landroid/view/View;)V
     .registers 5
 
-    .line 331
+    .line 333
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     const/4 v1, 0x0
@@ -107,13 +107,13 @@
 
     goto :goto_69
 
-    .line 332
+    .line 334
     :cond_14
     const/16 v0, 0x33
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner;->revoke(I)V
 
-    .line 333
+    .line 335
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1400()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     move-result-object v0
@@ -135,7 +135,7 @@
 
     move-result-object v0
 
-    .line 334
+    .line 336
     :goto_2a
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
@@ -149,7 +149,7 @@
 
     invoke-virtual {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->detached(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;)V
 
-    .line 335
+    .line 337
     :cond_37
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1500()V
 
@@ -159,14 +159,14 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()V
 
-    .line 336
+    .line 338
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dismissFor(Landroid/view/View;)V
 
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;)V
 
-    .line 337
+    .line 339
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1000()Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;
 
     move-result-object p1
@@ -192,10 +192,10 @@
 
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2002(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
 
-    .line 338
+    .line 340
     return-void
 
-    .line 331
+    .line 333
     :cond_69
     :goto_69
     return-void

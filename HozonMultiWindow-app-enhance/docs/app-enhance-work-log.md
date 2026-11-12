@@ -1,6 +1,16 @@
 # APK 增强工作记录
 
+## 2026-11-13 最终媒体组合与V223发行准备
+
+后续终态：物化57292和应用89841均实际退出0，仅两metadata变更，238累计合同通过；APPLICATION b6eb4bf7…、完整FINAL-RELEASE-INPUTS4fc7e193…与247业务FINAL-PRODUCTION-SNAPSHOTf41c81e6…已固定。新freeze候选17载荷177543B由root只读seal --check实际0/143612，driver e2127a1b…/SEALaa95a9db…；原53de静态工具审0开放项。root最终19项pins e26bb3cb…已交原53de一次整版双轴审，reviewed=false，所有生产及绑定证据保持。原b023等待审查接收、root批准/提交/新冻结和明确构建授权。尚未完整构建、部署或push。
+
+沿用户授权继续本地集成、独审与出包，未获本轮安装/重启或远端推送授权。Car2修复生产已提交fa7fc49。吒友合法包更新恢复及identity导出、跨应用route最终r2均在独审后精确串行合入；45源197类统一生成206a192a…，原54903真实SDK/11302宿主/API28严格回读终态0，DEX e8b77b167703df7ccb348a4987588090e56d885ce85aaca8841943950986c545。40旧日志输出一致，新增identity/route正例仍0。原74180收尾终态0，集成收据c0682005…及247业务快照9c04ac3a…固定。静态API/实际宿主解析不等于完整反射、Binder/ART或实车通过。
+
+原b023准备29载荷验封通过；实际业务绑定2d5b7f31…后，metadata物化原57292终态0，238累计白名单，V223对比V222、1857累计门禁保持。候选release-plan66fc54ef…、aep306a51a5…，reviewed=false。root apply_metadata原89841正核实际前后库存及原发行合同，尚待终态，不重复执行。原b023只在v223-release-freeze-20261113准备新三阶段冻结驱动候选，生产/Git只读；最终实际收据与驱动将统一交原53de审查，未提前批准/冻结/完整构建。独立网易→返回吒友切源故障、经验候选歧义、严格供词及全地图仍开放，不将诊断增加计为业务故障已修复。
+
 ## 2026-11-13 歌词修复生产验证与车1包更新候选接续
+
+后续核心恢复正式独审RESULT9ee7be90…/SEAL9d8606b0…已接收，14载荷226429字节重核、五旧前像及两新文件精确，root实际receive_and_apply --apply退出0。五Java和两新Python已应用，其他Car2受审字节保持；统一生成session81375终态0，45源197类，报告 .work/feature-generation-vjxllsu5/report.json SHA7d1e32ce14d5237087a558b14ef2f95192711047d4a1267eb0a9da3f11403fc9。两组旧日志40输出不变，已装identity导出器对两份真日志1129B与原r2一致，新诊断真阳性0。原session33181执行SDK/宿主/API28验证，5汇编/反汇编命令0，最终一致性及完整宿主不变尚待终态。route原候选完整独审仅R1未扫记零/R2负source覆盖两项，原作者新r2已修待固定封存，原1925封存不变，route未应用；不把诊断或静态通过称跨app已修。Car2本项已本地提交fa7fc49，后续恢复尚未提交/整版批准/冻结/完整包/上车。
 
 本项正式生产独审已交付16载荷2506370字节，规范/规格0开放项，F1/F2实际关闭。root receive_production_review.py实际退出0，固定RESULT30cedc22…/SEAL00672acb…及247项生产快照重核；允许本项提交及后续最小融合，未批准整版发行。原53de接续吒友恢复核心和导出器r2正式审查。
 

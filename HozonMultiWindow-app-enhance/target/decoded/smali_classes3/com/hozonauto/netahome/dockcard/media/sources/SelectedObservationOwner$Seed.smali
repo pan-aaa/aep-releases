@@ -19,6 +19,8 @@
 
 .field final explicitPublic:Z
 
+.field final installed:J
+
 .field final stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
 .field final uid:I
@@ -27,13 +29,13 @@
 
 
 # direct methods
-.method constructor <init>(Landroid/media/session/MediaController;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;IJZ)V
-    .registers 7
+.method constructor <init>(Landroid/media/session/MediaController;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;IJJZ)V
+    .registers 9
 
-    .line 70
+    .line 73
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 71
+    .line 74
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->controller:Landroid/media/session/MediaController;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -42,8 +44,10 @@
 
     iput-wide p4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->updated:J
 
-    iput-boolean p6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->explicitPublic:Z
+    iput-wide p6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->installed:J
 
-    .line 72
+    iput-boolean p8, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;->explicitPublic:Z
+
+    .line 75
     return-void
 .end method

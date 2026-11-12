@@ -1,0 +1,54 @@
+{
+  "fixedProductionReady": true,
+  "files": {
+    "patches/music-route-mainline-root-20261113/METADATA-APPLICATION.json": "b6eb4bf775690e5a377edbfadd38cac53cf4e377f486ab71ed4d600dbb575cf2",
+    "patches/music-route-mainline-root-20261113/FINAL-RELEASE-INPUTS.json": "4fc7e193bef9bbd448bcaa05cd1a840c23d38aa7851651e3cfb35b4c8355a188",
+    "patches/music-route-mainline-root-20261113/FINAL-PRODUCTION-SNAPSHOT.json": "f41c81e6aee0f334063cfed3bb09053025e61b7933a995725a69068e018690c0",
+    "patches/music-route-mainline-root-20261113/INTEGRATION-VERIFICATION.json": "c0682005a72ade18ec249e4cea43bddea64d3e231758b9c7a7e9b710561303bd",
+    "patches/music-route-mainline-root-20261113/PRODUCTION-SNAPSHOT.json": "9c04ac3a4e63f5d03ad8476bd829ec5c89e244b120f886859bc36136cf85e45a",
+    "patches/music-route-mainline-root-20261113/APPLICATION.json": "1d279d7fcb2e26aec504321ee500d7a8177b188054a1a5f652679140769307d2",
+    "patches/music-route-mainline-root-20261113/PREPARATION.json": "0051234e35f85c38d45919bc5e930a3f6ac2f30ce007c5547ae608d0f90fee94",
+    "patches/music-route-mainline-root-20261113/DIAGNOSTIC-EXPORTS.json": "bb11857819482ab7418a33fe760f71944bb692075b359034a6759c6fae692838",
+    "patches/music-route-mainline-root-20261113/OFFLINE-REPORT.json": "e1c9ec2efbb821287e6b8cb4854f495dcef653f3c156a8bf01f27634313a6004",
+    "patches/music-route-mainline-root-20261113/V223-METADATA-BINDING.json": "2d5b7f311ad23eafec5e36e8576ba1a407b6ddd0d3af53e443e39531dca7588d",
+    "patches/music-route-mainline-root-20261113/apply_metadata.py": "39ed3cc3012517bf80475a383398bafc64fa606721f5180a2e4f0f8b3b711325",
+    "patches/v223-release-preparation-builder-20261113/materialized/METADATA-CHANGES.json": "eeee357952f6cac4c8e515c358dbae8e49b3a53b378fcef4991cd12baa54a0d7",
+    "patches/v223-release-preparation-builder-20261113/materialized/RESULT.json": "a395a12f3b87e75c8bf858d1235118420d483298c816dc050896641ec1e3979b",
+    "patches/v223-release-preparation-builder-20261113/materialized/MANIFEST.json": "bdd38a2c1a6237dcd870c754fcde891d82b653b76ca61df53e404ac3467f07ff",
+    "patches/v223-release-freeze-20261113/freeze_inputs.py": "e2127a1b424dad5842650b4c60e2641cf7deb4d93e1587b509fa2d4865f2ed49",
+    "patches/v223-release-freeze-20261113/MANIFEST.json": "2f58234f809b2b8cc6b93a7a5994e3942de62c6f1639df3a44967420efb98a09",
+    "patches/v223-release-freeze-20261113/SEAL.json": "aa95a9dbd9a2e83fa8689aaaec36bbe282496e004a5d89b7a66c2045a6a7aa2e",
+    "metadata/release-plan.json": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c",
+    "metadata/aep.json": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1"
+  },
+  "generationSha256": "206a192a607f9082039ce5260bdf8f3c3292bde0c48b6d27275cd0f97d4c1ea8",
+  "assembledDexSha256": "e8b77b167703df7ccb348a4987588090e56d885ce85aaca8841943950986c545",
+  "reviewedMetadataChanges": {
+    "metadata/release-plan.json": {
+      "beforeSha256": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9",
+      "afterSha256": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c"
+    },
+    "metadata/aep.json": {
+      "beforeSha256": "089a17695ff828035e9849951b056cf29df9ae927320d57958d7336d68434c21",
+      "afterSha256": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1"
+    }
+  },
+  "metadataEvidence": [
+    {
+      "path": "patches/music-route-mainline-root-20261113/METADATA-APPLICATION.json",
+      "sha256": "b6eb4bf775690e5a377edbfadd38cac53cf4e377f486ab71ed4d600dbb575cf2"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/FINAL-RELEASE-INPUTS.json",
+      "sha256": "4fc7e193bef9bbd448bcaa05cd1a840c23d38aa7851651e3cfb35b4c8355a188"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/FINAL-PRODUCTION-SNAPSHOT.json",
+      "sha256": "f41c81e6aee0f334063cfed3bb09053025e61b7933a995725a69068e018690c0"
+    }
+  ],
+  "freezeCandidateDirectory": "patches/v223-release-freeze-20261113",
+  "runtimeVerified": false,
+  "crossAppOemFixed": false,
+  "releaseApproved": false
+}

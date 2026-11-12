@@ -1,0 +1,39 @@
+{
+  "status": "prepared-only-awaiting-final-business-input-binding",
+  "revision": "V2.0.23",
+  "inputMetadataSha256": {
+    "metadata/release-plan.json": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9",
+    "metadata/aep.json": "089a17695ff828035e9849951b056cf29df9ae927320d57958d7336d68434c21"
+  },
+  "cumulativeGateBaseline": "multiwindow-05.33.33-20261106-185723972",
+  "userComparisonBaseline": "multiwindow-05.33.33-20261112-184419814",
+  "existingWhitelist": 212,
+  "expectedFinalSources": 45,
+  "expectedFinalGeneratedClasses": 197,
+  "finalBusinessBindingProvided": false,
+  "metadataCandidateMaterialized": false,
+  "wholeReleaseReviewRequiredBeforeMaterialize": false,
+  "reviewed": false,
+  "productionWritten": false,
+  "releaseApproved": false,
+  "freezeCreated": false,
+  "fullBuildStarted": false,
+  "unitTestsRun": false,
+  "syntheticEvents": 0,
+  "gitCommands": 0,
+  "deviceOperations": 0,
+  "remoteOperations": 0,
+  "runtimeVerified": false,
+  "evidence": {
+    "INPUTS.json": "56404deae01ea6f24defae91f3be5e32d362a0610729687c732b342badba8d9d",
+    "PREPARATION-CHECK.json": "8a0e2eaffe4d1ae952dd983ef00dce51566349ac33eb3e023704a78c6c2a1578",
+    "REPORT.md": "04fa4d5823b6fa7ed2aef17d1b2ba4b8c8f40e40707e4463885de4fea5ad410d",
+    "PLAN.md": "4651732b1a8767bb0fde4355809b286597aeb56ae33237d346a7218eeccd6418",
+    "ROOT-BINDING-CONTRACT.md": "8cada6cf766faba6777f617c172eb297bcdc1a1bf533d6dc66075b3820097c31",
+    "UPDATE-NOTES-DRAFT.md": "6332ba326f7c0b84898c1190fa82391180397a5397e0f8c25ece03b2d1982ac0",
+    "COMMANDS.md": "6fe22b95472daf484bcfb194da632e8f6da62329714980c96f06f186dc225194",
+    "prepare_metadata_candidate.py": "3ec26c67c800880ba094afa154edb91883f1a6cf128ca55b9bba7da23dd476e0",
+    "preview/metadata/aep.json": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1"
+  },
+  "pending": "Root must pin final generation/validation/source snapshot; then materialize locally, review/apply metadata, run actual contracts and whole-release review, approve/freeze, separately authorize unique build."
+}

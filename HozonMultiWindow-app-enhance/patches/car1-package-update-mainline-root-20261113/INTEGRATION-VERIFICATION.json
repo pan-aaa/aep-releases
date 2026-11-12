@@ -1,0 +1,32 @@
+{
+  "status": "package-recovery-production-static-verified-awaiting-independent-review",
+  "files": {
+    "PREPARATION.json": "402943e4ef16dd2b5ec7d376cdcbb27e6e7709a932a69871a4171b868b329b33",
+    "REVIEW-PINS.json": "9a35522f5aec463e0304f410aff7b67d043c96ccd8f56ffe56fd449f672f1c6f",
+    "RECEPTION.json": "440dd14df3ba2bef9a3cd693fa33bd572d7888d0c2ef267da173f0bc357cdd8e",
+    "APPLICATION.json": "5f90a9f8aff6f46bad92fed93f3ed2c2d7f9db090ea49358498d58d28f0ee434",
+    "DRIVER-ORIGINS.json": "b9e47bf001fd7aed1764699f7f90e8d6b0e8d096ff763d6d94d387a4b7640d71",
+    "GENERATION.json": "809da1616e7c2b2a706bc803a6d39e1110db4c3ed81c098ef178dfec1cc5ecee",
+    "VALIDATION-DRIVER.json": "556ec069b3a064cc4c588a1ffb8a64e7d5591db05c3bf3bc55ea90466c876167",
+    "OFFLINE-REPORT.json": "2a75c137a74f0c0ce849888d5979e412b54a3dd9dc4f6ecfd5f67b433751cc03",
+    "IDENTITY-OFFLINE-REPORT.json": "adc514d87df09b0647e5e83fb4c84eb337b651157004fec9d9d43c9abb2fe954",
+    "PRODUCTION-SNAPSHOT.json": "dc9afe4dd6e979287de7ce8f7a92ebca72ecc879e1d167866d0cd2b8799adfce",
+    "validation-candidate/REPORT.json": "f139d2e81dcd302b722a927c36d9ed46037f7c79386ec88eb0ba0f995581fd5e",
+    "validation-candidate/SDK-ACTUAL-HOST-ABI.json": "90d0ace478ceab373bdcf6f2dfe5d14ee63931f4b404e6ac768ad20540361806",
+    "validation-candidate/READBACK-MISMATCHES.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "validation-candidate/ACTUAL-HOST-INPUTS.json": "6be09895fe3e5e89c0cd6da389381e2dedb66755ef079865493d2db3593a5fb6"
+  },
+  "generationReport": ".work/feature-generation-vjxllsu5/report.json",
+  "generationSha256": "7d1e32ce14d5237087a558b14ef2f95192711047d4a1267eb0a9da3f11403fc9",
+  "javaSources": 45,
+  "generatedClasses": 197,
+  "productionSnapshotFiles": 246,
+  "actualHostDefinitions": 11302,
+  "sdkDefinitions": 6270,
+  "assembledDexSha256": "64cb39ae5bfaabfcd0fe0f240629d436549408e21ae9bfbd9e127d1722ed08fc",
+  "runtimeVerified": false,
+  "positiveIdentityRowsVerified": false,
+  "crossAppOemFixed": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false
+}

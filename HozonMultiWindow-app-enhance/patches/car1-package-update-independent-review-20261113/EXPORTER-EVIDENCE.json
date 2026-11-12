@@ -1,0 +1,333 @@
+{
+  "dependency": {
+    "originalSealSha256": "0d99259cdb5b5b5e0e1ed7ab44959474d7c774dc3bc9a2c831759a1bf5d0583a",
+    "originalExporterSha256": "969632aa0e90949a4d5b024da4c2c72b98956bb71057421db2483ba35912ae70",
+    "candidateExporterSha256": "8c010e43476975f9b345ecb6da10a6495e17685c014f5eb0c12d5448f2fdbae2",
+    "candidateHelperSha256": "dcc642bc2f4d40a4ba76040fa13573b6cd7da3bbb377f2a3bc286e0c93c0745b",
+    "javaUnchanged": true,
+    "requiresIndependentIncrementReview": true,
+    "originalCandidateApproved": false
+  },
+  "limits": {
+    "path_arguments": 32,
+    "path_chars": 4096,
+    "files": 16,
+    "total_bytes": 40000000,
+    "physical_lines": 200000,
+    "line_bytes": 4096,
+    "rows": 4096,
+    "rejected_details": 256,
+    "input_issues": 32,
+    "output_bytes": 4000000,
+    "output_reserve": 65536
+  },
+  "writerSha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+  "writerFailureStagesExact": [
+    "directory_create",
+    "lock_acquire",
+    "lock_close",
+    "lock_contention",
+    "lock_open",
+    "lock_path_check",
+    "lock_path_redirect",
+    "lock_release",
+    "log_path_check",
+    "log_prepare",
+    "log_rotate",
+    "log_write",
+    "none"
+  ],
+  "patchTextExactAfterNewlineNormalization": true,
+  "anchors": [
+    {
+      "path": "f10_contract.py",
+      "needle": "itertools.islice",
+      "matches": [
+        {
+          "line": 43,
+          "text": "given=list(itertools.islice(iter(paths),LIMITS['path_arguments']+1))"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "Path(text).resolve(strict=True)",
+      "matches": [
+        {
+          "line": 77,
+          "text": "path=Path(text).resolve(strict=True)"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "stat.S_ISREG(os.fstat",
+      "matches": [
+        {
+          "line": 85,
+          "text": "if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):issue(argument,'opened_not_regular_file');continue"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "stats['files_read']>=LIMITS['files']",
+      "matches": [
+        {
+          "line": 71,
+          "text": "if stats['files_read']>=LIMITS['files']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "stream.readline(min(LIMITS['line_bytes']+1,remaining))",
+      "matches": [
+        {
+          "line": 90,
+          "text": "data=stream.readline(min(LIMITS['line_bytes']+1,remaining))"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "stats['physical_lines']>=LIMITS['physical_lines']",
+      "matches": [
+        {
+          "line": 69,
+          "text": "if stats['input_bytes']>=LIMITS['total_bytes'] or stats['physical_lines']>=LIMITS['physical_lines']:break"
+        },
+        {
+          "line": 96,
+          "text": "if stats['physical_lines']>=LIMITS['physical_lines']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "while data and not data.endswith",
+      "matches": [
+        {
+          "line": 103,
+          "text": "while data and not data.endswith(b'\\n') and stats['input_bytes']<LIMITS['total_bytes']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "len(result['rows'])>=LIMITS['rows']",
+      "matches": [
+        {
+          "line": 115,
+          "text": "if len(result['rows'])>=LIMITS['rows']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "len(result['rejected'])<LIMITS['rejected_details']",
+      "matches": [
+        {
+          "line": 65,
+          "text": "if len(result['rejected'])<LIMITS['rejected_details']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "len(result['input_issues'])<LIMITS['input_issues']",
+      "matches": [
+        {
+          "line": 61,
+          "text": "if len(result['input_issues'])<LIMITS['input_issues']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "LIMITS['output_bytes']-LIMITS['output_reserve']",
+      "matches": [
+        {
+          "line": 56,
+          "text": "if variable_bytes+size>LIMITS['output_bytes']-LIMITS['output_reserve']:"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "sha256_of_read_bytes",
+      "matches": [
+        {
+          "line": 121,
+          "text": "'bytes_read':consumed,'sha256_of_read_bytes':digest.hexdigest(),'read_complete':complete})"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "ENVELOPES[tag].fullmatch",
+      "matches": [
+        {
+          "line": 28,
+          "text": "match=ENVELOPES[tag].fullmatch(line)"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "datetime.strptime",
+      "matches": [
+        {
+          "line": 30,
+          "text": "try: datetime.strptime(match['timestamp'],'%Y-%m-%d %H:%M:%S.%f')"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "'writer_truncated'",
+      "matches": [
+        {
+          "line": 27,
+          "text": "if ' [truncated]' in line: raise ValueError('writer_truncated')"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "'recovery_noncanonical_integer'",
+      "matches": [
+        {
+          "line": 37,
+          "text": "raise ValueError('recovery_noncanonical_integer')"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "len(encoded)<=LIMITS['output_bytes']",
+      "matches": [
+        {
+          "line": 128,
+          "text": "if len(encoded)<=LIMITS['output_bytes']:return encoded"
+        }
+      ]
+    },
+    {
+      "path": "f10_contract.py",
+      "needle": "output_budget_exhausted",
+      "matches": [
+        {
+          "line": 131,
+          "text": "minimal={'schema':result['schema'],'input_partial':True,'output_budget_exhausted':True,"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "field_set_or_duplicate",
+      "matches": [
+        {
+          "line": 17,
+          "text": "raise ValueError('field_set_or_duplicate')"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "noncanonical_integer",
+      "matches": [
+        {
+          "line": 19,
+          "text": "if any(value!=str(row[key]) for key,value in pairs):raise ValueError('noncanonical_integer')"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "integer_range",
+      "matches": [
+        {
+          "line": 20,
+          "text": "if any(v<-(1<<63) or v>=(1<<63) for v in row.values()): raise ValueError('integer_range')"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "success_identity_mismatch",
+      "matches": [
+        {
+          "line": 32,
+          "text": "raise ValueError('success_identity_mismatch')"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "music-identity-export-v2",
+      "matches": [
+        {
+          "line": 40,
+          "text": "return export_bounded(paths,'music_identity',parse_line,'music-identity-export-v2',KINDS)"
+        }
+      ]
+    },
+    {
+      "path": "export_music_identity.py",
+      "needle": "return 2 if result['stats']['rejected_rows'] or result['input_partial'] else 0",
+      "matches": [
+        {
+          "line": 48,
+          "text": "return 2 if result['stats']['rejected_rows'] or result['input_partial'] else 0"
+        }
+      ]
+    }
+  ],
+  "authorRealLogReceipt": {
+    "status": "exporter-increment-static-and-real-existing-log-checks-passed",
+    "E1": "bounded argument/file/actual byte/physical line/line/row/rejection/output budgets implemented",
+    "E2": "strict writer envelope and exact known recovery suffix implemented; no arbitrary tail stripping",
+    "originalSealSha256": "0d99259cdb5b5b5e0e1ed7ab44959474d7c774dc3bc9a2c831759a1bf5d0583a",
+    "originalExporterUnchanged": true,
+    "realIdentityRows": 0,
+    "realIdentityRejected": 0,
+    "existingF10EnvelopeRows": 483,
+    "existingF10EnvelopeRejected": 0,
+    "realF10RecoveryRowsAvailable": 0,
+    "identityRecoveryPositiveRuntimeVerified": false,
+    "outputBytes": 1129,
+    "command": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car1-package-update-exporter-r2-20261113\\export_music_identity.py",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\f10-music-follow.txt",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\same-window\\events.log"
+    ],
+    "exitCode": 0,
+    "inputReferences": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\f10-music-follow.txt",
+        "bytes": 141297,
+        "sha256": "ad89bae18bc46f670e2e6474da08d64479cf052a32733e4e45433245b660de0e"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\same-window\\events.log",
+        "bytes": 774232,
+        "sha256": "13128c6930ed4ff9f32883e4c75a7ffd40c4a3f882649edfdb29fa02e5e904a8"
+      }
+    ],
+    "noSyntheticRows": true,
+    "noUnitTests": true,
+    "noJavaGeneration": true,
+    "noDeviceOrApplicationExecution": true,
+    "originalCandidateApproved": false,
+    "formalIncrementReviewRequired": true
+  },
+  "realOutputSha256": "0219ea4a2edc3a475840c64f4c09de429d4f1aa8989d81b5e38c5f5ba2794494",
+  "realInputAndOutputBytesVerified": true,
+  "noExporterReexecution": true,
+  "identityAndRecoveryPositiveEvidenceAvailable": false
+}

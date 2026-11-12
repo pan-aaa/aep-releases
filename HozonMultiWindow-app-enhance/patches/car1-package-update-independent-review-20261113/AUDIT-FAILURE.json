@@ -1,0 +1,14 @@
+[
+  {
+    "type": "AssertionError",
+    "message": "[{'source': 'E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\target\\\\java\\\\com\\\\hozonauto\\\\netahome\\\\dockcard\\\\media\\\\OfflineMusicDiagnostics.java', 'snapshot': 'inputs/current/OfflineMusicDiagnostics.java', 'bytes': 31050, 'sha256': 'c2debb75ba71faa3f8caa2a043332afb8c123f82559fef5c851ef5be3d524e5b', 'snapshotVerified': True, 'originalExists': True, 'originalMatches': False}, {'source': 'E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\docs\\\\app-enhance-work-log.md', 'snapshot': 'inputs/provenance/docs/app-enhance-work-log.md', 'bytes': 191271, 'sha256': '9759fe2cd7cc12b2d35b98eb852a62dad2820028bb4c60e5aad904820e8a5b92', 'snapshotVerified': True, 'originalExists': True, 'originalMatches': False}]"
+  },
+  {
+    "type": "AssertionError",
+    "message": ""
+  },
+  {
+    "type": "AssertionError",
+    "message": ""
+  }
+]

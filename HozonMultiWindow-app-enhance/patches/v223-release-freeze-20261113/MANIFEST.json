@@ -1,0 +1,79 @@
+{
+  "scope": "v223-freeze-driver-candidate-only",
+  "files": {
+    "driver-help.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver-help.stdout.txt": {
+      "bytes": 1280,
+      "sha256": "7647481c3106f9f59d622d8fc2d54dcf3cf9339860ca1900fc2744f93489121d"
+    },
+    "freeze_inputs.py": {
+      "bytes": 27846,
+      "sha256": "e2127a1b424dad5842650b4c60e2641cf7deb4d93e1587b509fa2d4865f2ed49"
+    },
+    "INVENTORY-EQUIVALENCE.md": {
+      "bytes": 3255,
+      "sha256": "4ce0057e1edd27ac2fc884ba7746a04de959ef22b96010feb023d55a338be756"
+    },
+    "ORIGINS.json": {
+      "bytes": 1056,
+      "sha256": "6f156b155879cf89dbb5757fcbf9cfac6186aef30533114847c2972f6808844a"
+    },
+    "PREPARATION-CHECK.json": {
+      "bytes": 1683,
+      "sha256": "f265d2a10906c506e37ad0f5b15c486a982a0808dc79fd29014dabe473a5fe19"
+    },
+    "README.md": {
+      "bytes": 7628,
+      "sha256": "721efaf18fc4425fbd6837eb64a958c70c060593dd4debb6559e978685c3f6ba"
+    },
+    "REPORT.md": {
+      "bytes": 2818,
+      "sha256": "440ffe63205c063094167e04f46a0ba4d1a2622cb79260e7a5767cd2088134b9"
+    },
+    "RESULT.json": {
+      "bytes": 1124,
+      "sha256": "ee94eb93a6c1e9e58cd547e517c90917b8ae0326b52206819e04833f118f86c2"
+    },
+    "seal.py": {
+      "bytes": 4596,
+      "sha256": "d5264fdd9d3a372d1e3aecfccfd2ea855eae104218d720187c2a617e2fd16ed4"
+    },
+    "sources/patches/search-diagnostics-release-freeze-20261112/freeze_inputs.py": {
+      "bytes": 4971,
+      "sha256": "f2e60a041422f4bca7034c5fd598d682b1a2f8ab2ec2beaf4f64ed3a5efc8b23"
+    },
+    "sources/scripts/build_release.py": {
+      "bytes": 12144,
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6"
+    },
+    "sources/scripts/release_contract.py": {
+      "bytes": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    "sources/scripts/reverify_release.py": {
+      "bytes": 54671,
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5"
+    },
+    "sources/scripts/snapshot_log_methods.py": {
+      "bytes": 11184,
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+    },
+    "sources/scripts/verify_release.py": {
+      "bytes": 19703,
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    "verify_candidate.py": {
+      "bytes": 6581,
+      "sha256": "adfdfc822cbab4397929fbfeb71b3c357a82b87452bbfdcfe60e3c44032d9aac"
+    }
+  },
+  "excludedRootFiles": [
+    "FREEZE.json",
+    "MANIFEST.json",
+    "REVIEW-RECEIPT.json",
+    "SEAL.json"
+  ]
+}

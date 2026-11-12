@@ -1,0 +1,6 @@
+{
+  "template": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+  "templateSha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+  "adaptation": "Only fixed generation location/hash replaced by actual successful GENERATION receipt; all SDK/host/assembly/readback assertions unchanged.",
+  "adaptedSha256": "6ce6dde3ad40451719e44c333ee0fbbcf9932f731a24f99e9d07fe75218a81ef"
+}

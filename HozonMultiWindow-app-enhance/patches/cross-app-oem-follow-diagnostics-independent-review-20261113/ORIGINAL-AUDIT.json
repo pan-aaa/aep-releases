@@ -1,0 +1,18 @@
+{
+  "status": "static-byte-and-receipt-audit-passed-with-two-open-findings",
+  "sealSha256": "1ba7e1b7c0faddd61dbe2881ad5bcee8dba94c677767f5966f58de92337b75af",
+  "payloads": 1925,
+  "bytes": 51866797,
+  "frozenInputs": 367,
+  "changedJava": 4,
+  "featureSources": 45,
+  "classes": 197,
+  "changedClasses": 23,
+  "wholeMethodsUnchanged": 14,
+  "R1": "open-inactive-unperformed-scan-must-be-unknown",
+  "R2": "open-negative-source-overwritten",
+  "mainMayIntegrate": false,
+  "runtimeValidated": false,
+  "releaseApproved": false,
+  "crossAppFixed": false
+}

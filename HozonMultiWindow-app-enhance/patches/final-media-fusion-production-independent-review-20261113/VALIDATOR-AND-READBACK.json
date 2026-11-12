@@ -1,0 +1,142 @@
+{
+  "status": "passed",
+  "actualHostDefinitions": 11302,
+  "sdkDefinitions": 6270,
+  "actualHostExactSetAndHashesEqual": true,
+  "sdkAbiErrors": [],
+  "sdkUnresolvedInheritedMembers": [],
+  "abiBoundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks.",
+  "commands": [
+    {
+      "label": "compile-drivers",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\support\\CandidateAssembler.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "assemble-selected-union-api28",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\smali",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\candidate-host.dex"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "readback-selected-union",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\candidate-host.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\readback"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "compile-locals-reader",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\HostRuntimeDex.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "readback-host-locals",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\driver",
+        "HostRuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\candidate-host.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\music-route-mainline-root-20261113\\validation-candidate\\readback-locals"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "logs": [
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/compile-drivers.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/compile-drivers.stderr.txt",
+      "bytes": 296,
+      "sha256": "56aa81ba40e5ee8acff5a55e233ce6c9b8e447920cc97c83d0ffbe52fc591eca"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/assemble-selected-union-api28.stdout.txt",
+      "bytes": 15,
+      "sha256": "f7089c63591f02bb2e52e8706a53b51736d179a7a1f4528de8c47782214ec241"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/assemble-selected-union-api28.stderr.txt",
+      "bytes": 296,
+      "sha256": "56aa81ba40e5ee8acff5a55e233ce6c9b8e447920cc97c83d0ffbe52fc591eca"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/readback-selected-union.stdout.txt",
+      "bytes": 13,
+      "sha256": "5b9ff82aebc42874bddab1e2d00c55b7a76487bef0991a56934566282c5b6959"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/readback-selected-union.stderr.txt",
+      "bytes": 296,
+      "sha256": "56aa81ba40e5ee8acff5a55e233ce6c9b8e447920cc97c83d0ffbe52fc591eca"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/compile-locals-reader.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/compile-locals-reader.stderr.txt",
+      "bytes": 296,
+      "sha256": "56aa81ba40e5ee8acff5a55e233ce6c9b8e447920cc97c83d0ffbe52fc591eca"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/readback-host-locals.stdout.txt",
+      "bytes": 13,
+      "sha256": "5b9ff82aebc42874bddab1e2d00c55b7a76487bef0991a56934566282c5b6959"
+    },
+    {
+      "path": "patches/music-route-mainline-root-20261113/validation-candidate/logs/readback-host-locals.stderr.txt",
+      "bytes": 296,
+      "sha256": "56aa81ba40e5ee8acff5a55e233ce6c9b8e447920cc97c83d0ffbe52fc591eca"
+    }
+  ],
+  "canonicalClassesIndependentlyCompared": 197,
+  "dexSha256": "e8b77b167703df7ccb348a4987588090e56d885ce85aaca8841943950986c545",
+  "dexHeaderChecksumsAndClassSetValid": true,
+  "specificReflectionStaticClasses": 11,
+  "specificReflectionStaticMembers": 23,
+  "completeRuntimeReflectionAbiProved": false,
+  "compilerOrAssemblerReexecuted": false,
+  "runtimeVerified": false
+}

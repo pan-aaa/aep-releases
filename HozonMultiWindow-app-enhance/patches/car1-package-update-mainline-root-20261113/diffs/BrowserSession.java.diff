@@ -1,0 +1,87 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
+@@ -22,7 +22,7 @@
+     private final SelectionGuard.Stamp stamp;
+     private final Sink sink;
+     private final int expectedUid;
+-    private final long expectedUpdated;
++    private final long expectedUpdated, expectedInstalled;
+     private final Handler main = new Handler(Looper.getMainLooper());
+     private MediaBrowser browser;
+     private MediaController controller;
+@@ -74,7 +74,7 @@
+     BrowserSession(Context context, SourceCatalog.Entry entry, SelectionGuard.Stamp stamp, Sink sink) {
+         this.context = context; this.entry = entry; this.stamp = stamp; this.sink = sink;
+         diagnosticTrace = OfflineMusicDiagnostics.capture(stamp);
+-        expectedUid = SourceAvailability.inspect(context, entry).uid; expectedUpdated = packageUpdated();
++        expectedUid = SourceAvailability.inspect(context, entry).uid; expectedUpdated = packageUpdated(); expectedInstalled = packageInstalled();
+     }
+     void connect() {
+         SelectionGuard.main(); log(20, 0); SourceCapabilities.begin(stamp);
+@@ -115,17 +115,23 @@
+         try { return context.getPackageManager().getPackageInfo(entry.packageName, 0).lastUpdateTime; }
+         catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return -1L; }
+     }
++    private long packageInstalled() {
++        try { return context.getPackageManager().getPackageInfo(entry.packageName, 0).firstInstallTime; }
++        catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return -1L; }
++    }
+     BrowserSession(Context context, SourceCatalog.Entry entry, SelectionGuard.Stamp stamp, Sink sink,
+-                   int previousUid, long previousUpdated) {
++                   int previousUid, long previousUpdated, long previousInstalled) {
+         this.context = context; this.entry = entry; this.stamp = stamp; this.sink = sink;
+         diagnosticTrace = OfflineMusicDiagnostics.capture(stamp);
+-        expectedUid = previousUid; expectedUpdated = previousUpdated; recoveredSelection = true;
++        expectedUid = previousUid; expectedUpdated = previousUpdated; expectedInstalled = previousInstalled; recoveredSelection = true;
+     }
+     int expectedUid() { return expectedUid; }
+     long expectedUpdated() { return expectedUpdated; }
++    long expectedInstalled() { return expectedInstalled; }
+     boolean recoverableSelection() {
+         return closed && publicRoute && !observedRoute && SelectionGuard.accepts(stamp)
+                 && expectedUid >= 0 && expectedUpdated >= 0 && packageUpdated() == expectedUpdated
++                && expectedInstalled >= 0 && packageInstalled() == expectedInstalled
+                 && SourceAvailability.identityRejection(context, entry, expectedUid) == null;
+     }
+     /** Passive continuation of an explicit selection. Never opens a MediaBrowser or starts playback. */
+@@ -149,7 +155,7 @@
+         observedRoute=proof!=null && !proof.explicitPublic; browserFailure="已选音源观察交还";
+         SourceCapabilities.begin(stamp);
+         if(proof==null || !proof.issuer.valid(proof,proof.controller) || !SelectionGuard.accepts(stamp)
+-                || expectedUid!=proof.uid || expectedUpdated!=proof.updated) { fail("观察交还凭据已失效"); return; }
++                || expectedUid!=proof.uid || expectedUpdated!=proof.updated || expectedInstalled!=proof.installed) { fail("观察交还凭据已失效"); return; }
+         try {
+             sessions=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+             if(sessions==null) { fail("系统会话不可读取"); return; }
+@@ -160,17 +166,18 @@
+     }
+     SelectedObservationOwner.Seed continuationSeed() {
+         if(!SelectionGuard.accepts(stamp)) return null;
+-        if(closed) return recoverableSelection()?new SelectedObservationOwner.Seed(null,stamp,expectedUid,expectedUpdated,true):null;
++        if(closed) return recoverableSelection()?new SelectedObservationOwner.Seed(null,stamp,expectedUid,expectedUpdated,expectedInstalled,true):null;
+         if(destroyedToken || controller==null) return null;
+         try {
+             if(context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")!=PackageManager.PERMISSION_GRANTED
+-                    || SourceAvailability.identityRejection(context,entry,expectedUid)!=null || packageUpdated()!=expectedUpdated) return null;
++                    || SourceAvailability.identityRejection(context,entry,expectedUid)!=null || packageUpdated()!=expectedUpdated
++                    || expectedInstalled<0 || packageInstalled()!=expectedInstalled) return null;
+             MediaSessionManager manager=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+             List<MediaController> values=manager==null?null:manager.getActiveSessions(null);
+             if(values==null || values.size()>64) return null;
+             MediaController only=unique(values);
+             if(only==null || !only.getSessionToken().equals(controller.getSessionToken())) return null;
+-            return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,publicRoute && !observedRoute);
++            return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,expectedInstalled,publicRoute && !observedRoute);
+         } catch(RuntimeException unavailable) { return null; }
+     }
+     boolean matchesToken(MediaSession.Token expected) {
+@@ -247,7 +254,8 @@
+         String rejected = publicRoute ? SourceAvailability.identityRejection(context, entry, expectedUid)
+                 : SourceAvailability.browserRejection(context, entry, expectedUid);
+         if (rejected != null) { fail(rejected); return false; }
+-        if (recoveredSelection && (expectedUpdated < 0 || packageUpdated() != expectedUpdated)) {
++        if (expectedInstalled < 0 || packageInstalled() != expectedInstalled
++                || recoveredSelection && (expectedUpdated < 0 || packageUpdated() != expectedUpdated)) {
+             fail("应用版本已变化"); return false;
+         }
+         if (continuation!=null && controller!=null && !continuation.issuer.valid(continuation,controller)) {

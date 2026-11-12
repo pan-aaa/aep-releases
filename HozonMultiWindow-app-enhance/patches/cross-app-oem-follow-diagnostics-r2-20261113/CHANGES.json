@@ -1,0 +1,34 @@
+[
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "originalCandidatePath": "candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "postimagePath": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "beforeSha256": "19bf71fafa45940c5bb2ff9fbcea92d03329ba7cee2c5ed8795273859a3cb55d",
+    "afterSha256": "251dd219cd62bb421f2bcefb3ff165dee22d8f0d8b8238a8896a4f1e75d1acfe",
+    "exactSingleReplacement": true
+  },
+  {
+    "path": "export_music_route.py",
+    "originalCandidatePath": "export_music_route.py",
+    "postimagePath": "export_music_route.py",
+    "beforeSha256": "338499881b2ba339f23e40b24f9ead97984fee865088c8088acfba8ead263a3c",
+    "afterSha256": "4fdd6e67113516015730d581f37feaa8f40e588a612898928b8a18037e57f343",
+    "exactSingleReplacement": true
+  },
+  {
+    "path": "MUSIC-ROUTE-SCHEMA.md",
+    "originalCandidatePath": "MUSIC-ROUTE-SCHEMA.md",
+    "postimagePath": "MUSIC-ROUTE-SCHEMA.md",
+    "beforeSha256": "58368ff1b165b1803364f13eac49155c1d05e3a3436b24ecdd65c1517107d89a",
+    "afterSha256": "203564271e4277e3a737522fe5c80ec85fe98bb85356cae97620bd21238c843d",
+    "exactSingleReplacement": true
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "originalCandidatePath": "candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "postimagePath": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "beforeSha256": "9f64d6500399375757c062a4a6b49582bce4d1072faa9e5d12b8b56cf3680799",
+    "afterSha256": "3f1bf9c50f8726580d7c9bd8842ef159380cb379be20159b836b2616a443b5bd",
+    "exactSingleReplacement": true
+  }
+]

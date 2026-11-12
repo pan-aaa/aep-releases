@@ -1,0 +1,22 @@
+[
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+    "beforeSha256": "264436f8fb798c41079ecce2b40d14bde30621ab791e98483a6aa76eac35c520",
+    "afterSha256": "20566c26fe343ce57a7274645ba3dd888e3cbafac20e8ea701323ab84ddd94d3"
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "beforeSha256": "8fe86c7ce612aa0adbd1ec697b61fd0b06bc3bd0f0fc18210ceb1b7920f23f37",
+    "afterSha256": "9f64d6500399375757c062a4a6b49582bce4d1072faa9e5d12b8b56cf3680799"
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "beforeSha256": "718716cb1b2367ff7ce0a48fe45dd122bc3fd2537cb889f09a5af4a73804b526",
+    "afterSha256": "19bf71fafa45940c5bb2ff9fbcea92d03329ba7cee2c5ed8795273859a3cb55d"
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+    "beforeSha256": "c5d5bf7523a864b41df7fb2ebbab15cc095321f21d5b9a283901f3bacb7adb18",
+    "afterSha256": "eaef44299e25ecef92750d74b6b8b15dc16386e408f5c189347bc3cfd5fcfeac"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path": "metadata/release-plan.json",
+      "beforeSha256": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9",
+      "afterSha256": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c",
+      "candidate": "materialized/metadata/release-plan.json"
+    },
+    {
+      "path": "metadata/aep.json",
+      "beforeSha256": "089a17695ff828035e9849951b056cf29df9ae927320d57958d7336d68434c21",
+      "afterSha256": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1",
+      "candidate": "materialized/metadata/aep.json"
+    }
+  ],
+  "productionWritten": false,
+  "reviewed": false
+}

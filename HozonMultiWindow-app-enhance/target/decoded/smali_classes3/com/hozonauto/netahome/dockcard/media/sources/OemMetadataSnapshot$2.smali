@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 35
+    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,7 +32,7 @@
 .method public run()V
     .registers 4
 
-    .line 38
+    .line 54
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$000()Ljava/lang/Object;
 
     move-result-object v0
@@ -56,7 +56,7 @@
     :try_end_12
     .catchall {:try_start_5 .. :try_end_12} :catchall_1e
 
-    .line 39
+    .line 55
     if-eqz v1, :cond_1d
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;->request:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
@@ -67,11 +67,11 @@
 
     invoke-virtual {v0, v2, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->deliver(Ljava/lang/Object;Z)V
 
-    .line 40
+    .line 56
     :cond_1d
     return-void
 
-    .line 38
+    .line 54
     :catchall_1e
     move-exception v1
 

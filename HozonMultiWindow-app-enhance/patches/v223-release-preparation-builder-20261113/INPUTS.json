@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-13T02:00:09.810+08:00",
+  "scope": "v223-release-metadata-preparation-only",
+  "productionWritten": false,
+  "inputs": {
+    "metadata/release-plan.json": {
+      "sha256": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9",
+      "bytes": 152000
+    },
+    "metadata/aep.json": {
+      "sha256": "089a17695ff828035e9849951b056cf29df9ae927320d57958d7336d68434c21",
+      "bytes": 12814
+    },
+    "scripts/build_release.py": {
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6",
+      "bytes": 12144
+    },
+    "scripts/release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    "scripts/verify_release.py": {
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    },
+    "scripts/reverify_release.py": {
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5",
+      "bytes": 54671
+    },
+    "scripts/snapshot_log_methods.py": {
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    "metadata/build-baseline.json": {
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+      "bytes": 10571
+    },
+    "docs/release-comparison-policy.md": {
+      "sha256": "54f19b82c64269d58bf35aac14314f60d2a4202c64a287738d6277697b4910a1",
+      "bytes": 736
+    },
+    "docs/media-v222-v221-comparison.md": {
+      "sha256": "ebf3384fc1b0a60ead5dad258720c3781bf2a8e7d70c267c311bba088dfb4bc2",
+      "bytes": 2819
+    },
+    "patches/v222-same-artifact-root-reception-20261112/FINAL-RECEPTION.json": {
+      "sha256": "f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4",
+      "bytes": 4577
+    },
+    "out/multiwindow-05.33.33-20261106-185723972.json": {
+      "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+      "bytes": 2142938
+    },
+    "out/multiwindow-05.33.33-20261112-184419814.json": {
+      "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+      "bytes": 2170232
+    }
+  },
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "comparisonBaseline": {
+    "revision": "V2.0.22",
+    "buildId": "multiwindow-05.33.33-20261112-184419814",
+    "record": "out/multiwindow-05.33.33-20261112-184419814.json",
+    "recordSha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+    "receipt": "patches/v222-same-artifact-root-reception-20261112/FINAL-RECEPTION.json",
+    "receiptSha256": "f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4",
+    "artifacts": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.aep.json",
+        "sha256": "bf53c5650a49cf919181d6d1502d5fa70a9c1cbee61949a53a241531294dfdfd",
+        "size": 1228
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+        "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+        "size": 207349766
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.json",
+        "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+        "size": 2170232
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+        "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+        "size": 207366438
+      }
+    ]
+  },
+  "expectedSources": 45,
+  "expectedGeneratedClasses": 197,
+  "finalBusinessInputBindingProvided": false,
+  "metadataCandidateMaterialized": false,
+  "previewDescriptionSha256": "ca1f2eef8eb5fccb0518cdc8d3ca76e46adff25755eacf3d4177def5ce15ca60",
+  "descriptionPrefixSha256": "c6124417883c197260f84abe05690a5c87760863d39e40dc889b832410ef5314",
+  "legacyDescriptionTailSha256": "a5b066f061ff2049cc6cda4753054749bdb95d4c98394999514faed931b49233",
+  "fullBuildStarted": false,
+  "releaseApproved": false,
+  "runtimeVerified": false
+}

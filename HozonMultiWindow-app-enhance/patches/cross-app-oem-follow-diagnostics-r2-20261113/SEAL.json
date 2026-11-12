@@ -1,0 +1,132 @@
+[
+  {
+    "path": "apply_r2_and_validate.py",
+    "bytes": 7746,
+    "sha256": "cd3b8e2d788fd53e335582a819d807d515331d7154b7a7fa020adb8df338ffae"
+  },
+  {
+    "path": "before/export_music_route.py",
+    "bytes": 9887,
+    "sha256": "338499881b2ba339f23e40b24f9ead97984fee865088c8088acfba8ead263a3c"
+  },
+  {
+    "path": "before/MUSIC-ROUTE-SCHEMA.md",
+    "bytes": 8008,
+    "sha256": "58368ff1b165b1803364f13eac49155c1d05e3a3436b24ecdd65c1517107d89a"
+  },
+  {
+    "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "bytes": 18824,
+    "sha256": "9f64d6500399375757c062a4a6b49582bce4d1072faa9e5d12b8b56cf3680799"
+  },
+  {
+    "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "bytes": 25268,
+    "sha256": "19bf71fafa45940c5bb2ff9fbcea92d03329ba7cee2c5ed8795273859a3cb55d"
+  },
+  {
+    "path": "build_increment.py",
+    "bytes": 7666,
+    "sha256": "d29f42fd42e4eb431d361f7d7635ec7d2c38d8dc47da034f5cb119e0a8f2de3c"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "bytes": 18858,
+    "sha256": "3f1bf9c50f8726580d7c9bd8842ef159380cb379be20159b836b2616a443b5bd"
+  },
+  {
+    "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+    "bytes": 25270,
+    "sha256": "251dd219cd62bb421f2bcefb3ff165dee22d8f0d8b8238a8896a4f1e75d1acfe"
+  },
+  {
+    "path": "CHANGES.json",
+    "bytes": 1892,
+    "sha256": "a183fa94069386c6220e498907bb5f11012426b772f5e7fb30f67f98debc19a1"
+  },
+  {
+    "path": "DEPENDENCY.json",
+    "bytes": 1505,
+    "sha256": "329721155addb55ae165d85efd06e60bddef35f1d9f9ae4649a7ab9be79fd12f"
+  },
+  {
+    "path": "export_music_route.py",
+    "bytes": 10041,
+    "sha256": "4fdd6e67113516015730d581f37feaa8f40e588a612898928b8a18037e57f343"
+  },
+  {
+    "path": "f10_contract.py",
+    "bytes": 8686,
+    "sha256": "dcc642bc2f4d40a4ba76040fa13573b6cd7da3bbb377f2a3bc286e0c93c0745b"
+  },
+  {
+    "path": "inputs/FINDINGS-R1-R2.md",
+    "bytes": 2408,
+    "sha256": "54b0f96a6b8106214f162cf8d790ee2a552eb2b7debf5db8910af6c8a58e85a6"
+  },
+  {
+    "path": "inputs/FINDINGS.md",
+    "bytes": 2408,
+    "sha256": "54b0f96a6b8106214f162cf8d790ee2a552eb2b7debf5db8910af6c8a58e85a6"
+  },
+  {
+    "path": "MUSIC-ROUTE-SCHEMA.md",
+    "bytes": 8284,
+    "sha256": "203564271e4277e3a737522fe5c80ec85fe98bb85356cae97620bd21238c843d"
+  },
+  {
+    "path": "PLAN.md",
+    "bytes": 1716,
+    "sha256": "848241440449b9439fb6c109ed13682d254b58d6e6bd5a1393fd24c955fdc009"
+  },
+  {
+    "path": "R1-R2.patch",
+    "bytes": 4653,
+    "sha256": "2ac71cf167878d7a7aad99171a3baf4a6112a0f90047e1b75c3190aa5507ee04"
+  },
+  {
+    "path": "R1.patch",
+    "bytes": 2921,
+    "sha256": "6e88c375dca9d3f70e13afc3ce38e842f362913a235e619ea081211bcf88cc62"
+  },
+  {
+    "path": "REPORT.md",
+    "bytes": 2999,
+    "sha256": "758a712c5b0cb6a3608ed708572c827d2b68cab62db9e2b5420340a98d184aef"
+  },
+  {
+    "path": "REVIEW-HANDOFF.json",
+    "bytes": 708,
+    "sha256": "e7db0ccfb2176f53033259626e01a3b4ec834343d50a2ab0d12659071a7b883b"
+  },
+  {
+    "path": "seal.py",
+    "bytes": 3072,
+    "sha256": "6d6e8b23d418d63cb3fda856e1a35746d2df884dc08bd0041b9bf1363998d02e"
+  },
+  {
+    "path": "validation/R1-DEPENDENCY.json",
+    "bytes": 1125,
+    "sha256": "50678da1f30c0ceaae55e256794c8e50916813dec59e111d1a3a6420436d027e"
+  },
+  {
+    "path": "validation/R1-RESULT.json",
+    "bytes": 1913,
+    "sha256": "6da29ff5a652afbb694f7776e4742eece9cf4ddbc2bf58a5448a85534801fc2e"
+  },
+  {
+    "path": "validation/real-export.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "validation/real-export.stdout.json",
+    "bytes": 1333,
+    "sha256": "23cd1853e52bc63b77dc4b0fbb0d58ae346437ff116fbac8c930ed2f48ffca75"
+  },
+  {
+    "path": "validation/RESULT.json",
+    "bytes": 2414,
+    "sha256": "e4d280775848130954e1b6f78fc3f3f1b09bbed0e0fef810a800709e2b78cfdb"
+  }
+]

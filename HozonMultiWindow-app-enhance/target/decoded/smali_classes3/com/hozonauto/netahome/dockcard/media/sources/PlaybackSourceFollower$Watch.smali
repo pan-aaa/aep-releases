@@ -21,6 +21,8 @@
 
 .field destroyed:Z
 
+.field final installed:J
+
 .field final packageName:Ljava/lang/String;
 
 .field replaced:Z
@@ -36,21 +38,21 @@
 
 # direct methods
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;Landroid/media/session/MediaController;)V
-    .registers 6
+    .registers 8
 
-    .line 293
+    .line 300
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 282
+    .line 289
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;
 
     invoke-direct {v0, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;)V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->callback:Landroid/media/session/MediaController$Callback;
 
-    .line 294
+    .line 301
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {p2}, Landroid/media/session/MediaController;->getSessionToken()Landroid/media/session/MediaSession$Token;
@@ -65,30 +67,32 @@
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
 
-    .line 295
+    .line 302
     nop
 
-    .line 297
+    .line 304
     const/4 p2, -0x1
 
-    :try_start_1c
+    const-wide/16 v0, -0x1
+
+    :try_start_1e
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Landroid/content/Context;
 
-    move-result-object v0
+    move-result-object v2
 
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
-    move-result-object v0
+    move-result-object v2
 
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
+    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
 
-    const/4 v2, 0x0
+    const/4 v4, 0x0
 
-    invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
+    invoke-virtual {v2, v3, v4}, Landroid/content/pm/PackageManager;->getApplicationInfo(Ljava/lang/String;I)Landroid/content/pm/ApplicationInfo;
 
-    move-result-object v0
+    move-result-object v2
 
-    .line 298
+    .line 305
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Landroid/content/Context;
 
     move-result-object p1
@@ -97,63 +101,83 @@
 
     move-result-object p1
 
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
+    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
 
-    invoke-virtual {p1, v1, v2}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+    invoke-virtual {p1, v3, v4}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
 
     move-result-object p1
 
-    .line 299
-    iget p2, v0, Landroid/content/pm/ApplicationInfo;->uid:I
+    .line 306
+    iget p2, v2, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    iget-wide v0, p1, Landroid/content/pm/PackageInfo;->lastUpdateTime:J
-    :try_end_3d
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_1c .. :try_end_3d} :catch_40
-    .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_3d} :catch_3e
+    iget-wide v2, p1, Landroid/content/pm/PackageInfo;->lastUpdateTime:J
+    :try_end_3f
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_1e .. :try_end_3f} :catch_48
+    .catch Ljava/lang/RuntimeException; {:try_start_1e .. :try_end_3f} :catch_46
 
-    .line 300
-    goto :goto_43
+    :try_start_3f
+    iget-wide v0, p1, Landroid/content/pm/PackageInfo;->firstInstallTime:J
+    :try_end_41
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_3f .. :try_end_41} :catch_44
+    .catch Ljava/lang/RuntimeException; {:try_start_3f .. :try_end_41} :catch_42
 
-    :catch_3e
+    goto :goto_4a
+
+    .line 307
+    :catch_42
     move-exception p1
 
-    goto :goto_41
+    goto :goto_4a
 
-    :catch_40
+    :catch_44
     move-exception p1
 
-    :goto_41
-    const-wide/16 v0, -0x1
+    goto :goto_4a
 
-    .line 301
-    :goto_43
+    :catch_46
+    move-exception p1
+
+    goto :goto_49
+
+    :catch_48
+    move-exception p1
+
+    :goto_49
+    move-wide v2, v0
+
+    :goto_4a
+    nop
+
+    .line 308
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->uid:I
 
-    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
+    iput-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
 
-    .line 302
+    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->installed:J
+
+    .line 309
     return-void
 .end method
 
 
 # virtual methods
 .method identity()Z
-    .registers 7
+    .registers 8
 
-    .line 304
+    .line 311
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->destroyed:Z
 
     const/4 v1, 0x0
 
-    if-nez v0, :cond_50
+    if-nez v0, :cond_5c
 
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->replaced:Z
 
-    if-nez v0, :cond_50
+    if-nez v0, :cond_5c
 
     iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->uid:I
 
-    if-ltz v0, :cond_50
+    if-ltz v0, :cond_5c
 
     iget-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
 
@@ -161,13 +185,19 @@
 
     cmp-long v0, v2, v4
 
-    if-gez v0, :cond_16
+    if-ltz v0, :cond_5c
 
-    goto :goto_50
+    iget-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->installed:J
 
-    .line 306
-    :cond_16
-    :try_start_16
+    cmp-long v0, v2, v4
+
+    if-gez v0, :cond_1c
+
+    goto :goto_5c
+
+    .line 313
+    :cond_1c
+    :try_start_1c
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Landroid/content/Context;
@@ -184,78 +214,80 @@
 
     move-result-object v0
 
-    .line 307
-    iget v2, v0, Landroid/content/pm/ApplicationInfo;->uid:I
+    .line 314
+    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
 
-    iget v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->uid:I
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Landroid/content/Context;
 
-    if-ne v2, v3, :cond_4a
+    move-result-object v2
+
+    invoke-virtual {v2}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v2, v3, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object v2
+
+    .line 315
+    iget v3, v0, Landroid/content/pm/ApplicationInfo;->uid:I
+
+    iget v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->uid:I
+
+    if-ne v3, v4, :cond_57
 
     iget-boolean v0, v0, Landroid/content/pm/ApplicationInfo;->enabled:Z
 
-    if-eqz v0, :cond_4a
+    if-eqz v0, :cond_57
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
+    iget-wide v3, v2, Landroid/content/pm/PackageInfo;->lastUpdateTime:J
 
-    .line 308
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)Landroid/content/Context;
+    iget-wide v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
 
-    move-result-object v0
+    cmp-long v0, v3, v5
 
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    if-nez v0, :cond_57
 
-    move-result-object v0
+    iget-wide v2, v2, Landroid/content/pm/PackageInfo;->firstInstallTime:J
 
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
-
-    invoke-virtual {v0, v2, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
-
-    move-result-object v0
-
-    iget-wide v2, v0, Landroid/content/pm/PackageInfo;->lastUpdateTime:J
-
-    iget-wide v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
-    :try_end_44
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_16 .. :try_end_44} :catch_4e
-    .catch Ljava/lang/RuntimeException; {:try_start_16 .. :try_end_44} :catch_4c
+    iget-wide v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->installed:J
+    :try_end_52
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_1c .. :try_end_52} :catch_5a
+    .catch Ljava/lang/RuntimeException; {:try_start_1c .. :try_end_52} :catch_58
 
     cmp-long v0, v2, v4
 
-    if-nez v0, :cond_4a
+    if-nez v0, :cond_57
 
     const/4 v1, 0x1
 
-    goto :goto_4b
-
-    :cond_4a
-    nop
-
-    .line 307
-    :goto_4b
+    :cond_57
     return v1
 
-    .line 309
-    :catch_4c
+    .line 316
+    :catch_58
     move-exception v0
 
-    goto :goto_4f
+    goto :goto_5b
 
-    :catch_4e
+    :catch_5a
     move-exception v0
 
-    :goto_4f
+    :goto_5b
     return v1
 
-    .line 304
-    :cond_50
-    :goto_50
+    .line 311
+    :cond_5c
+    :goto_5c
     return v1
 .end method
 
 .method release()V
     .registers 3
 
-    .line 311
+    .line 318
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->controller:Landroid/media/session/MediaController;
 

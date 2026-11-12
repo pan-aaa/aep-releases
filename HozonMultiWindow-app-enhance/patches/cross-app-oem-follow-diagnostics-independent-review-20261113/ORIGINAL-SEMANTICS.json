@@ -1,0 +1,207 @@
+{
+  "wholeMethodInvariants": [
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean cardLeaseCurrent",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "f427b31f5cb26a663b340ae3d14a04c5ac895473033078e7b35271633d5a96b5"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "public static boolean holderLeaseCurrent",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "091ce53058fb1cf1ff8c6bf4b3d2de4d8538f77c2d1edb6e29a55b56149a3b16"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followerActive",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "aa16fd9c7ca528563161d2e05c6c46cbdcc4a91242df016ece7101b304cbd77e"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followJoined",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "70775e05427e74632c82d9741c7fd73b544383845c525ed2048c9e31588e904d"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean latestOem",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "d4dbaf825d684a339270eb8eb049dee27baa5998fa139713c5a61bd75a8db5d5"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean snapshotCurrent",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "946b95227da694e336ddb23f9a87c664784abbe72178bd1cb677a05174fd524e"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "static boolean followOem",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "307ef22da34b9c7cec0775cf67ae083063363a2a93ceebdfe179af23dfa66d64"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "private static void followSelection",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "dda1c07447adeb7d26eebe72b17508a784e77aedaa72bde10770d497a183a983"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "public static boolean allowOemMetadata",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "b7c40836db1bfbc39701d431104bd774f61af1373d24a2cae4b2e7a0f0ed5721"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "methodPrefix": "private static void grantExplicitRecovery",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "c04480e15e1890f313d1ab98ccce5dacbe621d3c2f308295e9bfce089d1cdd70"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "private boolean active",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "25cd85be66d15332d895b01765523e3191424abb1d08fa9d0c2cab3e7980d858"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "boolean permits",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "c9329f402cd5510bd732765c990ef84c4fef194ce40aeea9a3647a3db1700f9b"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "methodPrefix": "private void recoverSelected",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "5eb7d7d11aec0e37e33c9525240b46952b136137c122f00345a603f251179b19"
+    },
+    {
+      "file": "OemMetadataSnapshot.java",
+      "methodPrefix": "private static boolean invokeCallback",
+      "exactBodyUnchanged": true,
+      "sha256OfNormalizedSection": "2bf66a95d614e8390b287cfec7900c78905222a5dbfc6f80d5bab3854db34814"
+    }
+  ],
+  "orderedStrictCalls": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "calls": [],
+      "equal": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "calls": [],
+      "equal": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "calls": [],
+      "equal": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "calls": [
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.packageChanged(pkg);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);",
+        "StrictAppSelectionOwner.begin(route,SelectionGuard.current(),cardLease)\n                : StrictAppSelectionOwner.beginRejected(route,SelectionGuard.current(),cardLease);",
+        "StrictAppSelectionOwner.rejected(StrictAppSelectionOwner.RUNTIME_ROUTE,ticket,route,stamp,cardLease);",
+        "StrictAppSelectionOwner.rejected(StrictAppSelectionOwner.RUNTIME_MEMBERSHIP,ticket,route,stamp,cardLease);",
+        "StrictAppSelectionOwner.commit(ticket,route,userContext,entry,stamp,actual,uid,updated,cardLease,holder.get());"
+      ],
+      "equal": true
+    }
+  ],
+  "fields": [
+    "v",
+    "pid",
+    "mono_ms",
+    "observed_ms",
+    "flow",
+    "seq",
+    "parent",
+    "event",
+    "reason",
+    "source",
+    "selected",
+    "selection",
+    "connection",
+    "captured_selection",
+    "captured_connection",
+    "explicit",
+    "captured_explicit",
+    "card",
+    "uid",
+    "catalog",
+    "external",
+    "joined",
+    "sessions",
+    "playing",
+    "root",
+    "follower",
+    "latest",
+    "lease",
+    "external_selected",
+    "main",
+    "count",
+    "suppressed",
+    "dropped"
+  ],
+  "fixedRouteCounters": 1792,
+  "sharedQueue": 16,
+  "perEventReasonMillis": 5000,
+  "globalRowsPerTenSeconds": 24,
+  "payloadChars": 1024,
+  "sequenceAndCountersSaturated": true,
+  "boundedGroups": 32,
+  "boundedStagePairsPerGroup": 16,
+  "helperByteIdentical": true,
+  "realLogReceipt": {
+    "status": "static-and-real-existing-log-checks-passed",
+    "command": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\cross-app-oem-follow-diagnostics-20261113\\export_music_route.py",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\f10-music-follow.txt",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\same-window\\events.log"
+    ],
+    "exitCode": 0,
+    "musicRouteRows": 0,
+    "rejectedRows": 0,
+    "outputBytes": 1333,
+    "unchangedRealF10EnvelopeRows": 483,
+    "unchangedRealF10EnvelopeRejected": 0,
+    "availableRecoveryRows": 0,
+    "positiveMusicRouteRuntimeVerified": false,
+    "recoverySuffixPositiveRuntimeVerified": false,
+    "budgetStressExecuted": false,
+    "noSyntheticRows": true,
+    "noUnitTests": true,
+    "noAppOrDeviceExecution": true,
+    "inputs": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\f10-music-follow.txt",
+        "bytes": 141297,
+        "sha256": "ad89bae18bc46f670e2e6474da08d64479cf052a32733e4e45433245b660de0e"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-coldstart-2203-20261112\\same-window\\events.log",
+        "bytes": 774232,
+        "sha256": "13128c6930ed4ff9f32883e4c75a7ffd40c4a3f882649edfdb29fa02e5e904a8"
+      }
+    ]
+  },
+  "realOutputSha256": "23cd1853e52bc63b77dc4b0fbb0d58ae346437ff116fbac8c930ed2f48ffca75",
+  "confirmingRealNumbersIndependentlyRecomputed": true,
+  "positiveRouteOrRecoveryRowsAvailable": false
+}

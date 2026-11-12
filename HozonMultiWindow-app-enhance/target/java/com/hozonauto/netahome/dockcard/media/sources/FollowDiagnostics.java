@@ -17,6 +17,14 @@ final class FollowDiagnostics {
             OEM_SNAPSHOT_REQUEST=24, OEM_SNAPSHOT_ACCEPTED=25, OEM_SNAPSHOT_FAILED=26,
             OEM_SNAPSHOT_TIMEOUT=27, OEM_SNAPSHOT_STALE=28;
     private static final long[] COUNTS=new long[29], LAST=new long[29];
+    private static final long[] IDENTITY_COUNTS=new long[7], IDENTITY_LAST=new long[7];
+    private static final long[] ROUTE_COUNTS=new long[14*128], ROUTE_LAST=new long[14*128];
+    private static long routeSequence, routeWindow, routeSuppressed;
+    private static int routeWindowRows;
+    static final int ROUTE_IN=1, ROUTE_PENDING=2, ROUTE_DELIVERY=3, ROUTE_ARBITRATION=4,
+            ROUTE_COMMIT=5, ROUTE_NOT_JOINED=6, ROUTE_PUBLIC=7, ROUTE_META_IN=8,
+            ROUTE_META_DELIVERY=9, ROUTE_META_REPLAY=10, ROUTE_INFO_GATE=11,
+            ROUTE_HOLDER_GATE=12, ROUTE_SNAPSHOT=13;
     private static final AtomicLong DROPPED=new AtomicLong();
     private static final ThreadPoolExecutor QUEUE=new ThreadPoolExecutor(1,1,30L,TimeUnit.SECONDS,
             new ArrayBlockingQueue<Runnable>(16),new ThreadFactory() {
@@ -47,12 +55,70 @@ final class FollowDiagnostics {
         final SelectionGuard.Stamp stamp=detailOrigin==0?SelectionGuard.current():observedSelection;
         final long selection=stamp.selectionEpoch,connection=stamp.connectionEpoch;
         final long mono=detailOrigin==0?now:observedMono,dropped=DROPPED.get();
-        try { QUEUE.execute(new Runnable(){@Override public void run(){
-            try { RoadTestLog.ssLog("music_follow","v=1 pid="+android.os.Process.myPid()+" mono_ms="+mono
+        append("music_follow","v=1 pid="+android.os.Process.myPid()+" mono_ms="+mono
                     +" reason="+reason+" source="+source+" sessions="+sessions+" playing="+playing+" tokens="+tokens
                     +" selection="+selection+" connection="+connection+" count="+count+" dropped="+dropped
                     +(detailOrigin==0?"":" origin="+detailOrigin+" null_source="+nullSource+" null_known="+(nullSource==0?0:1)
-                            +" null_index="+nullIndex+" null_uid="+nullUid+" null_updated="+nullUpdated)); }
+                            +" null_index="+nullIndex+" null_uid="+nullUid+" null_updated="+nullUpdated));
+    }
+    /** Separate F10 schema; never consumes OfflineMusicDiagnostics stage/reason slots. */
+    static synchronized void identity(int kind,int source,long desktop,long observation,int expectedUid,int actualUid,
+                                      long expectedUpdated,long actualUpdated,long expectedInstalled,long actualInstalled,int signer) {
+        try {
+            if(kind<0 || kind>=IDENTITY_COUNTS.length) return;
+            long n=IDENTITY_COUNTS[kind]; long count=n==Long.MAX_VALUE?n:n+1; IDENTITY_COUNTS[kind]=count;
+            long now=SystemClock.elapsedRealtime();
+            if(IDENTITY_LAST[kind]!=0 && now-IDENTITY_LAST[kind]<5000L) return;
+            IDENTITY_LAST[kind]=now;
+            SelectionGuard.Stamp stamp=SelectionGuard.current();
+            append("music_identity","v=1 pid="+android.os.Process.myPid()+" mono_ms="+now+" kind="+kind
+                    +" source="+source+" desktop="+desktop+" observation="+observation
+                    +" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch
+                    +" expected_uid="+expectedUid+" actual_uid="+actualUid
+                    +" expected_updated="+expectedUpdated+" actual_updated="+actualUpdated
+                    +" expected_installed="+expectedInstalled+" actual_installed="+actualInstalled
+                    +" signer="+signer+" count="+count+" dropped="+DROPPED.get());
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
+    static synchronized long nextRouteSequence() {
+        try { if(routeSequence<Long.MAX_VALUE) routeSequence++; return routeSequence; }
+        catch(Throwable ignored) { return 0L; }
+    }
+    /** Scalars only, no source lookup, permission decision or callback under this logger lock. */
+    static synchronized void route(int flow,long sequence,long parent,int event,int reason,int source,
+            SelectionGuard.Stamp captured,long capturedExplicit,long currentExplicit,long card,long observed,
+            int uid,int catalog,int external,int joined,int sessions,int playing,
+            int root,int follower,int latest,int lease,int externalSelected) {
+        try {
+            if(flow<1 || flow>3 || event<1 || event>13 || reason<0 || reason>=128) return;
+            int key=event*128+reason;
+            long n=ROUTE_COUNTS[key],count=n==Long.MAX_VALUE?n:n+1; ROUTE_COUNTS[key]=count;
+            long now=SystemClock.elapsedRealtime();
+            if(ROUTE_LAST[key]!=0 && now-ROUTE_LAST[key]<5000L) {
+                if(routeSuppressed<Long.MAX_VALUE) routeSuppressed++; return;
+            }
+            if(routeWindow==0 || now-routeWindow>=10000L) { routeWindow=now; routeWindowRows=0; }
+            if(routeWindowRows>=24) { if(routeSuppressed<Long.MAX_VALUE) routeSuppressed++; return; }
+            ROUTE_LAST[key]=now; routeWindowRows++;
+            SelectionGuard.Stamp stamp=SelectionGuard.current();
+            String row="v=1 pid="+android.os.Process.myPid()+" mono_ms="+now+" observed_ms="+observed
+                    +" flow="+flow+" seq="+sequence+" parent="+parent+" event="+event+" reason="+reason
+                    +" source="+source+" selected="+stamp.uiId+" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch
+                    +" captured_selection="+(captured==null?-1:captured.selectionEpoch)
+                    +" captured_connection="+(captured==null?-1:captured.connectionEpoch)
+                    +" explicit="+currentExplicit+" captured_explicit="+capturedExplicit+" card="+card
+                    +" uid="+uid+" catalog="+catalog+" external="+external+" joined="+joined
+                    +" sessions="+sessions+" playing="+playing+" root="+root+" follower="+follower
+                    +" latest="+latest+" lease="+lease+" external_selected="+externalSelected
+                    +" main="+(android.os.Looper.myLooper()==android.os.Looper.getMainLooper()?1:0)
+                    +" count="+count+" suppressed="+routeSuppressed+" dropped="+DROPPED.get();
+            if(row.length()>1024) { if(routeSuppressed<Long.MAX_VALUE) routeSuppressed++; return; }
+            append("music_route",row);
+        } catch(Throwable ignored) { }
+    }
+    private static void append(final String tag,final String row) {
+        try { QUEUE.execute(new Runnable(){@Override public void run(){
+            try { RoadTestLog.ssLog(tag,row); }
             catch(Throwable ignored){DROPPED.incrementAndGet();}
         }}); } catch(RuntimeException busy){DROPPED.incrementAndGet();}
     }

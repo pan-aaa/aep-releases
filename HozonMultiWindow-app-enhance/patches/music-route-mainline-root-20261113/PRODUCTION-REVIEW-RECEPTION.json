@@ -1,0 +1,16 @@
+{
+  "status": "accepted-final-media-production-and-v223-release-review",
+  "reviewPins": {
+    "RESULT.json": "32f7cb994509f6e236f28595b071e54809217f199b844b018ddafcf37dacd0fa",
+    "REVIEW.md": "b0f8e6e620cc1f3ed8ca174c029b1d9d99864ede4465f6d82aa3a0fb6b8fcddf",
+    "MANIFEST.json": "9e106d79d8b06fe5f8b44ee5d75e9cbc369b7f665f1bdab20f223a7e13dfd08e",
+    "SEAL.json": "840d7c1049b9a067a8a2033260726f4cc7a030eb2234a720a3995a18c51c468e"
+  },
+  "reviewPayloadFiles": 21,
+  "reviewPayloadBytes": 2563219,
+  "rootPinsSha256": "e26bb3cb2359495ad2738785002891812c97e9e3205e33e8ef9bfc7f315922c3",
+  "releaseApproved": false,
+  "productionWritten": false,
+  "runtimeVerified": false,
+  "crossAppOemFixed": false
+}

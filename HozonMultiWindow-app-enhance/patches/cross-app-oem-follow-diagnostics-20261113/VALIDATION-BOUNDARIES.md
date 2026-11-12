@@ -1,0 +1,11 @@
+# 验证边界
+
+1. 已实际执行冻结依赖和最终诊断候选的全部45源生成，各197类。最终回执SHA `486fddcf7772ea893b8ea0bb7faa3fcaf1bc69f91c16abad1df5213d908f920d`；源输入未变、D8不含8个compile-only stub、隔离安装后197个摘要与生成输出一致，81个保留宿主文件不变。
+2. 生成器使用真实android-36.1/android.jar，JDK17 javac、D8 min-api28、8个显式宿主合同、类型闭包/生成smali静态检查、Opcodes(28,-1)反汇编，9条命令全部exit0。这不等于独立完整SDK成员/继承检查，不等于全量实际宿主反射ABI审查，也不等于独立API28 strict专项汇编/严格回读；这三项本候选未执行。
+3. 只改四个Java文件，相对明确依赖变更23个生成类，类集合仍197。逐文件Strict调用表达式及顺序相同；14个关键方法完整正文相同；SelectionGuard、StrictAppSelectionOwner、SelectedObservationOwner、BrowserSession、SourceAvailability、SourceCatalog、OfflineMusicDiagnostics均与依赖字节相同。短路拆分的语义另见REPORT.md和完整patch。这是静态证据，不能排除运行时竞争、时序和诊断开销影响。
+4. 导出器实际在已有真实F10及同窗口events.log上exit0，music_route接受0、拒绝0、输出1333字节。已有483条music_follow保持原tag经过同一个F10 envelope校验全部接受。未发现可用的新music_route或F10恢复后缀正例；未构造/改写tag/合成事件行，未执行单元测试或预算压力场景。因此不能声称新行端到端、恢复后缀正例或预算压力已实测通过。
+5. music_route的生产端预算、读取预算和严格枚举有源码检查；最终serialize另有4MB硬边界。受5秒分类限流、24行/10秒总预算、共享16队列和采集缺失影响，不能保证每个真实流程每阶段都落盘。count/suppressed/dropped不是每条seq的完整丢失账本。
+6. metadata callback返回不能证明Holder/UI/像素提交。renderExternal的OEM透传分支不检查lease，且宿主可更早拒绝。只有真实同步replay上下文才精确关联gate；异步UI刷新保持独立seq。Request RPC返回后expired/active变化的直接return没有独立新增事件。
+7. process seq饱和或0不分组；PID可复用，输入文件不能证明唯一进程生命周期。摘要禁止跨输入文件连接，明确标注PID重用未排除。parent只来自实际对象关系；不按音源ID或时间推断notice与native metadata父子。
+8. 仅在本独占目录写文件。未操作Git、生产源码/生成树/metadata、设备、应用、播放器、完整APK或发行。本目录的旧阶段implement/refine是实施记录；最终精确补丁和后像以DEPENDENCY-TO-DIAGNOSTICS.patch、CHANGES.json和最终生成回执为准，不应重跑中间脚本覆盖最终工程。
+9. 依赖仍待独立审批：旧合法更新候选2322文件与r2 exporter18文件本次逐项复核均0失败，封存SHA保持。未将它们的静态复核升级为核心或发行批准。root应先接收依赖，再核四文件前像并在当前完整树重新生成；当前生产已有并行审查，禁止把隔离工程整树覆盖过去。

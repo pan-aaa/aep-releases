@@ -1,0 +1,64 @@
+{
+  "status": "prepared-only-awaiting-independent-candidate-review",
+  "files": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "5c66d6c31992b70a26e1f9a7ef3bd110678d5817f71f683fe13418094238a5ba",
+      "afterSha256": "baeef5026f22d01bc050f30664b8bbbeaf36c5875e133eda621c03fb44aae5df",
+      "source": "patches/car1-neta-update-coldstart-followup-20261112/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "rootDiff": "diffs/BrowserSession.java.diff",
+      "rootDiffSha256": "d76345a3eebfe50dba63b85f1b4ba5644852a0addc1ec437b3fb6e6db846a2c9"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "beforeSha256": "840a8628be290eff2fd9b3042b715dbe8a94bc0dea1829c0abbfc925ad7a4f01",
+      "afterSha256": "264436f8fb798c41079ecce2b40d14bde30621ab791e98483a6aa76eac35c520",
+      "source": "patches/car1-neta-update-coldstart-followup-20261112/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "rootDiff": "diffs/FollowDiagnostics.java.diff",
+      "rootDiffSha256": "47453c52863ba878bc59fe3456a54b9febf8627111e366218b1bd5a08ff482dd"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "beforeSha256": "fdac4abce9baafc2a4e09c7a4417aa9090437fe7da5f513ba6b659cd1db3fcdc",
+      "afterSha256": "718716cb1b2367ff7ce0a48fe45dd122bc3fd2537cb889f09a5af4a73804b526",
+      "source": "patches/car1-neta-update-coldstart-followup-20261112/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "rootDiff": "diffs/PlaybackSourceFollower.java.diff",
+      "rootDiffSha256": "3776490f1eeb35619bdfb40d4523169e9c2d9eea53b6ea64ef1da58782433a4d"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "beforeSha256": "564d6953795821a748ef5ba74bb06d5b2fccaa729bc6502ffea47f1461734f82",
+      "afterSha256": "13d17ac5aa3efbfbc4721fe2af5b54b2181e656b251ac5c7b2f98b9f0112bb0a",
+      "source": "patches/car1-neta-update-coldstart-followup-20261112/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "rootDiff": "diffs/SelectedObservationOwner.java.diff",
+      "rootDiffSha256": "3ab4d709dba3cc9037f40486f281ec1804acf477709ec2f875130ae663254f95"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "8a681031a107e090ad58e66da3cfa95d0ba232af6c470bdcaf596b329e0f701a",
+      "afterSha256": "c5d5bf7523a864b41df7fb2ebbab15cc095321f21d5b9a283901f3bacb7adb18",
+      "source": "patches/car1-neta-update-coldstart-followup-20261112/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "rootDiff": "diffs/SourceRuntime.java.diff",
+      "rootDiffSha256": "dee8e1d5c2be3222bf5e7b140e25dd0ed61c49c39be6784defa03524efe6bca3"
+    },
+    {
+      "path": "scripts/export_music_identity.py",
+      "source": "patches/car1-package-update-exporter-r2-20261113/export_music_identity.py",
+      "beforeSha256": null,
+      "afterSha256": "8c010e43476975f9b345ecb6da10a6495e17685c014f5eb0c12d5448f2fdbae2"
+    },
+    {
+      "path": "scripts/f10_contract.py",
+      "source": "patches/car1-package-update-exporter-r2-20261113/f10_contract.py",
+      "beforeSha256": null,
+      "afterSha256": "dcc642bc2f4d40a4ba76040fa13573b6cd7da3bbb377f2a3bc286e0c93c0745b"
+    }
+  ],
+  "car2ProductionReviewReceiptSha256": "ad17390602381f91387ff622fe37b9a42b4a556c006f3ad1d4e06b1867a07860",
+  "authorSealSha256": "0d99259cdb5b5b5e0e1ed7ab44959474d7c774dc3bc9a2c831759a1bf5d0583a",
+  "exporterIncrementSealSha256": "56f777b03398ce16b6afd53b1d2230b9fd4b2357c6b5a5720b3c0f4b14deed79",
+  "productionWritten": false,
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "integrationBoundary": "Only exact seven sources; preserve Car2 and strict Owner; regenerate full 45/197 and validate after reviewed application"
+}

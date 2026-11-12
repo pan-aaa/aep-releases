@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "payloads": 14,
+  "bytes": 226429,
+  "pins": {
+    "RESULT.json": "9ee7be90e435629e3e7c376601f8af1b46f5e5476acb2e9c90defc455512a766",
+    "REVIEW.md": "904a92758649329e4422e07f9959e52d2c90112a54280a3a4e226339d95f8486",
+    "MANIFEST.json": "ddc6ea17de6162f9b0366891deb4c523455cd5b474eee979ec276dd190949231",
+    "SEAL.json": "9d8606b0bb75b0b582e1f262299a76f395802bfc7d351a81171a5af3ff4d31b3"
+  }
+}

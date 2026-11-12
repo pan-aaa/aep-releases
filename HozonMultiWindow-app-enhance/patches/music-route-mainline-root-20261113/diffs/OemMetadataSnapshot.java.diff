@@ -1,0 +1,206 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java
+@@ -25,6 +25,22 @@
+     private static boolean resultPosted, nativePosted;
+     // Only the main thread reads these; replay traverses the original OEM callback exactly once.
+     private static Object replayValue, replayCallback;
++    private static long replaySequence,replayParent,replayAt;
++    private static int replaySource;
++    private static SelectionGuard.Stamp replayStamp;
++    private static void trace(long seq,long parent,int event,int reason,int id,SelectionGuard.Stamp stamp,long at) {
++        SourceRuntime.routeTrace(2,seq,parent,event,reason,id,stamp,-1,at,
++                -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1);
++    }
++    static void traceGate(int event,int reason,int source,int lease) {
++        try {
++            boolean context=Looper.myLooper()==Looper.getMainLooper() && replaySequence!=0;
++            SourceRuntime.routeTrace(2,context?replaySequence:FollowDiagnostics.nextRouteSequence(),context?replayParent:0,
++                    event,reason,event==FollowDiagnostics.ROUTE_HOLDER_GATE?(context?replaySource:0):source,
++                    context?replayStamp:SelectionGuard.current(),-1,context?replayAt:SystemClock.elapsedRealtime(),
++                    -1,-1,-1,-1,-1,-1,-1,-1,-1,lease,-1);
++        } catch(Throwable ignored) { }
++    }
+     private static final ThreadPoolExecutor WORKER = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
+             new ArrayBlockingQueue<Runnable>(1), new ThreadFactory() {
+                 @Override public Thread newThread(Runnable task) {
+@@ -52,19 +68,22 @@
+     }
+     /** Marshal real metadata before its legacy gate/cache writes, closing clear-vs-Binder mutation races. */
+     static boolean dispatchNative(Object callback, Object value) {
+-        if (value == null) return false; // Original null diagnostic remains authoritative.
++        if (value == null) { trace(FollowDiagnostics.nextRouteSequence(),0,FollowDiagnostics.ROUTE_META_IN,1,0,null,-1); return false; } // Original null diagnostic remains authoritative.
+         final boolean main = Looper.myLooper() == Looper.getMainLooper();
+         if (main && replayCallback == callback && replayValue == value) return false;
++        final long sequence=FollowDiagnostics.nextRouteSequence();
+         final int id;
+         try { id = source(value); }
+-        catch (ReflectiveOperationException | RuntimeException invalid) { return false; }
+-        if (!SourceCatalog.isOem(id)) return false;
++        catch (ReflectiveOperationException | RuntimeException invalid) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,2,0,null,-1); return false; }
++        if (!SourceCatalog.isOem(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,3,id,null,-1); return false; }
+         final Packet packet;
+         synchronized (LOCK) {
+             Object revision = new Object(); REVISIONS[id] = revision;
+-            if (!SourceRuntime.allowOemMetadata(id)) return true;
+-            packet = new Packet(callback, value, id, SelectionGuard.current(), revision);
++            if (!SourceRuntime.allowOemMetadata(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,4,id,SelectionGuard.current(),-1); return true; }
++            packet = new Packet(callback, value, id, SelectionGuard.current(), revision,sequence);
++            trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,0,id,packet.stamp,packet.at);
+             if (!main) {
++                if(pendingNative!=null) trace(pendingNative.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,6,pendingNative.id,pendingNative.stamp,pendingNative.at);
+                 pendingNative = packet;
+                 if (!nativePosted) { nativePosted = true; MAIN.post(NATIVE_DELIVERY); }
+                 return true;
+@@ -75,20 +94,24 @@
+         return true;
+     }
+     private static void deliverNative(Packet packet) {
+-        if (packet == null || !SelectionGuard.accepts(packet.stamp) || !SourceRuntime.allowOemMetadata(packet.id)) return;
++        if (packet == null) return;
++        if (!SelectionGuard.accepts(packet.stamp)) { trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,1,packet.id,packet.stamp,packet.at); return; }
++        if (!SourceRuntime.allowOemMetadata(packet.id)) { trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,2,packet.id,packet.stamp,packet.at); return; }
+         long age = SystemClock.elapsedRealtime() - packet.at;
+-        if (age < 0 || age > DEADLINE_MS) return;
+-        synchronized (LOCK) { if (REVISIONS[packet.id] != packet.revision) return; }
+-        if (!invokeCallback(packet.callback, packet.value)) return;
+-        synchronized (LOCK) {
+-            if (REVISIONS[packet.id] != packet.revision) return;
++        if (age < 0 || age > DEADLINE_MS) { trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,3,packet.id,packet.stamp,packet.at); return; }
++        synchronized (LOCK) { if (REVISIONS[packet.id] != packet.revision) { trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,4,packet.id,packet.stamp,packet.at); return; } }
++        if (!invokeTraced(packet.callback,packet.value,packet.traceSequence,0,packet.id,packet.stamp,packet.at)) return;
++        trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,0,packet.id,packet.stamp,packet.at);
++        synchronized (LOCK) {
++            if (REVISIONS[packet.id] != packet.revision) { trace(packet.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,5,packet.id,packet.stamp,packet.at); return; }
+             com.hozonauto.netahome.dockcard.media.McLyricEngine.acceptNativeMetadataPause(packet.pause);
+         }
+     }
+     static void cancel() {
+         SelectionGuard.main();
+         synchronized (LOCK) {
+-            if (active != null) { active.expired = true; MAIN.removeCallbacks(active.timeout); }
++            if (active != null) { trace(active.traceSequence,active.notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,3,active.notice.id,active.stamp,active.at); active.expired = true; MAIN.removeCallbacks(active.timeout); }
++            if(pendingNative!=null) trace(pendingNative.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,7,pendingNative.id,pendingNative.stamp,pendingNative.at);
+             active = null; WORKER.getQueue().clear(); pendingResult = null;
+             pendingNative = null; resultPosted = false; nativePosted = false;
+             MAIN.removeCallbacks(RESULT_DELIVERY); MAIN.removeCallbacks(NATIVE_DELIVERY);
+@@ -97,24 +120,39 @@
+     static void request(SourceRuntime.OemNotice notice, SelectionGuard.Stamp stamp, PlaybackSourceFollower follower,
+                         Object owner, View root, Object directory) {
+         SelectionGuard.main();
+-        if (!SourceRuntime.snapshotCurrent(notice, stamp, follower, owner, root, directory)) return;
++        if (!SourceRuntime.snapshotCurrent(notice, stamp, follower, owner, root, directory)) {
++            trace(FollowDiagnostics.nextRouteSequence(),notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,4,notice.id,stamp,-1); return;
++        }
+         final Request request;
+         try { request = new Request(notice, stamp, follower, owner, root, directory); }
+         catch (ReflectiveOperationException | RuntimeException unavailable) {
++            trace(FollowDiagnostics.nextRouteSequence(),notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,5,notice.id,stamp,-1);
+             FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_FAILED, notice.id, 0, 0, 0); return;
+         }
+         synchronized (LOCK) {
+-            if (active != null) { active.expired = true; MAIN.removeCallbacks(active.timeout); }
++            if (active != null) { trace(active.traceSequence,active.notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,14,active.notice.id,active.stamp,active.at); active.expired = true; MAIN.removeCallbacks(active.timeout); }
+             WORKER.getQueue().clear(); active = request;
+             request.revision = REVISIONS[notice.id];
+             MAIN.postDelayed(request.timeout, DEADLINE_MS);
+             try { WORKER.execute(request); }
+             catch (RuntimeException busy) {
+                 request.expired = true; active = null; MAIN.removeCallbacks(request.timeout);
++                trace(request.traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,6,notice.id,stamp,request.at);
+                 FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_FAILED, notice.id, 0, 0, 0); return;
+             }
+         }
++        trace(request.traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,0,notice.id,stamp,request.at);
+         FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_REQUEST, notice.id, 0, 0, 0);
++    }
++    private static boolean invokeTraced(Object callback,Object value,long sequence,long parent,int id,SelectionGuard.Stamp stamp,long at) {
++        long oldSequence=replaySequence,oldParent=replayParent,oldAt=replayAt;
++        int oldSource=replaySource; SelectionGuard.Stamp oldStamp=replayStamp;
++        replaySequence=sequence; replayParent=parent; replaySource=id; replayStamp=stamp; replayAt=at;
++        try {
++            boolean result=invokeCallback(callback,value);
++            trace(sequence,parent,FollowDiagnostics.ROUTE_META_REPLAY,result?0:1,id,stamp,at);
++            return result;
++        } finally { replaySequence=oldSequence; replayParent=oldParent; replaySource=oldSource; replayStamp=oldStamp; replayAt=oldAt; }
+     }
+     private static boolean invokeCallback(Object callback, Object value) {
+         SelectionGuard.main();
+@@ -133,8 +171,9 @@
+         final Object callback, value, revision; final int id; final SelectionGuard.Stamp stamp;
+         final long at = SystemClock.elapsedRealtime();
+         final com.hozonauto.netahome.dockcard.media.McLyricEngine.NativeMetadataPause pause;
+-        Packet(Object sink, Object info, int source, SelectionGuard.Stamp captured, Object sequence) {
+-            callback = sink; value = info; id = source; stamp = captured; revision = sequence;
++        final long traceSequence;
++        Packet(Object sink, Object info, int source, SelectionGuard.Stamp captured, Object sequence,long diagnosticSequence) {
++            callback = sink; value = info; id = source; stamp = captured; revision = sequence; traceSequence=diagnosticSequence;
+             pause = com.hozonauto.netahome.dockcard.media.McLyricEngine.captureNativeMetadataPause(info, at, stamp);
+         }
+     }
+@@ -144,6 +183,7 @@
+     }
+     private static final class Request implements Runnable {
+         final SourceRuntime.OemNotice notice; final SelectionGuard.Stamp stamp;
++        final long traceSequence=FollowDiagnostics.nextRouteSequence();
+         final WeakReference<PlaybackSourceFollower> follower;
+         final WeakReference<Object> owner, directory, manager, callback;
+         final WeakReference<View> root;
+@@ -156,6 +196,7 @@
+                     if (active != Request.this) return;
+                     expired = true; active = null; WORKER.getQueue().clear();
+                 }
++                trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,1,notice.id,stamp,at);
+                 FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_TIMEOUT, notice.id, 0, 0, 0);
+             }
+         };
+@@ -174,7 +215,9 @@
+         }
+         @Override public void run() {
+             if (expired || !SelectionGuard.accepts(stamp) || !SourceRuntime.latestOem(notice)
+-                    || SystemClock.elapsedRealtime() - at >= DEADLINE_MS) return;
++                    || SystemClock.elapsedRealtime() - at >= DEADLINE_MS) {
++                trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,13,notice.id,stamp,at); return;
++            }
+             Object value = null; boolean failed = false;
+             try { value = getter.invoke(remote, Integer.valueOf(0), Integer.valueOf(notice.id)); }
+             catch (ReflectiveOperationException | RuntimeException unavailable) { failed = true; }
+@@ -194,6 +237,7 @@
+             }
+             if (!fresh || SystemClock.elapsedRealtime() - at >= DEADLINE_MS
+                     || !SourceRuntime.snapshotCurrent(notice, stamp, follower.get(), owner.get(), root.get(), directory.get())) {
++                trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,7,notice.id,stamp,at);
+                 FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_STALE, notice.id, 0, 0, 0); return;
+             }
+             try {
+@@ -201,23 +245,29 @@
+                 if (controller == null || sink == null || SourceDirectory.field(controller, "mIAudioSourceCallback") != sink
+                         || SourceDirectory.field(controller, "mIMediaSourceCommonCMDAidlInterface") != remote
+                         || !((Boolean) SourceDirectory.field(controller, "mediaConnected")).booleanValue() || !binder.isBinderAlive()) {
++                    trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,8,notice.id,stamp,at);
+                     FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_STALE, notice.id, 0, 0, 0); return;
+                 }
+                 if (failed || value == null) {
++                    trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,9,notice.id,stamp,at);
+                     FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_FAILED, notice.id, 0, 0, 0); return;
+                 }
+                 if (source(value) != notice.id) {
++                    trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,10,notice.id,stamp,at);
+                     FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_STALE, notice.id, 0, 0, 0); return;
+                 }
+                 // Keep the revision lock through ingress; a later native arrival wins instead of being overwritten.
+                 synchronized (LOCK) {
+                     if (revision != REVISIONS[notice.id] || !SourceRuntime.latestOem(notice)) {
++                        trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,11,notice.id,stamp,at);
+                         FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_STALE, notice.id, 0, 0, 0); return;
+                     }
+-                    if (!invokeCallback(sink, value)) return;
+-                }
++                    if (!invokeTraced(sink,value,traceSequence,notice.traceSequence,notice.id,stamp,at)) return;
++                }
++                trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,2,notice.id,stamp,at);
+                 FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_ACCEPTED, notice.id, 0, 0, 0);
+             } catch (ReflectiveOperationException | RuntimeException unavailable) {
++                trace(traceSequence,notice.traceSequence,FollowDiagnostics.ROUTE_SNAPSHOT,12,notice.id,stamp,at);
+                 FollowDiagnostics.record(FollowDiagnostics.OEM_SNAPSHOT_FAILED, notice.id, 0, 0, 0);
+             }
+         }

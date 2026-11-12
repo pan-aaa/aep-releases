@@ -1,0 +1,92 @@
+[
+  {
+    "path": "before/export_music_identity.py",
+    "bytes": 3704,
+    "sha256": "969632aa0e90949a4d5b024da4c2c72b98956bb71057421db2483ba35912ae70"
+  },
+  {
+    "path": "BUDGET-CONTRACT.md",
+    "bytes": 2547,
+    "sha256": "a71dfefc8ede82a02279d231255add1d2de50a20e3c62f36a41614c3863f1382"
+  },
+  {
+    "path": "build_increment.py",
+    "bytes": 3689,
+    "sha256": "4d6d221bd3504172bb187ed31576925f239d705d093bf4b6f370f880bef84ed3"
+  },
+  {
+    "path": "DEPENDENCY.json",
+    "bytes": 501,
+    "sha256": "f44d8a82df17d932fe1119c5d4932024bf80bfa567f702b8636b75f0558b3d0f"
+  },
+  {
+    "path": "export_music_identity.py",
+    "bytes": 3057,
+    "sha256": "8c010e43476975f9b345ecb6da10a6495e17685c014f5eb0c12d5448f2fdbae2"
+  },
+  {
+    "path": "EXPORTER-R2.patch",
+    "bytes": 12769,
+    "sha256": "0555f369446cb27feb4c53227cd56bf465c49fea5236975907f61587051a56fe"
+  },
+  {
+    "path": "f10_contract.py",
+    "bytes": 8686,
+    "sha256": "dcc642bc2f4d40a4ba76040fa13573b6cd7da3bbb377f2a3bc286e0c93c0745b"
+  },
+  {
+    "path": "inputs/export_lyric_health.py",
+    "bytes": 12412,
+    "sha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247"
+  },
+  {
+    "path": "inputs/offline_music_export.py",
+    "bytes": 25324,
+    "sha256": "d7ffc2c7ea038281ae331db6c8cd41f95666caaa18db8fab37498b42c4302b20"
+  },
+  {
+    "path": "inputs/RoadTestLog.java",
+    "bytes": 19102,
+    "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+  },
+  {
+    "path": "inputs/strict_owner_export.py",
+    "bytes": 8077,
+    "sha256": "842513d9c80958fe693b196877f3779d3164c7b67f8b0f42a48f632aef748c67"
+  },
+  {
+    "path": "INPUTS.json",
+    "bytes": 1279,
+    "sha256": "5e43b7ceeb31acbe26be99d04890054afed128f452dfed9c44a8e83ff925d1ad"
+  },
+  {
+    "path": "REPORT.md",
+    "bytes": 2575,
+    "sha256": "97711afe205cb29bd7c6168878b8c4004b0f5ec7b417a478bdd2434b11227fa9"
+  },
+  {
+    "path": "seal.py",
+    "bytes": 1544,
+    "sha256": "8fc2b13763ab388147d174813d89a0963d71dbe3f437b3dbf717d210e3c0ddbd"
+  },
+  {
+    "path": "validate_real.py",
+    "bytes": 3555,
+    "sha256": "9525a8e79a09cb3e293968a617545bda0ec407ddd94c530f1afd885722a2c7c2"
+  },
+  {
+    "path": "validation/real-export.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "validation/real-export.stdout.json",
+    "bytes": 1129,
+    "sha256": "0219ea4a2edc3a475840c64f4c09de429d4f1aa8989d81b5e38c5f5ba2794494"
+  },
+  {
+    "path": "validation/RESULT.json",
+    "bytes": 1885,
+    "sha256": "3438ab5afcb9209e792cd69a9da1bf0b6662f7abeabb0ebe49a81bcbf7596aea"
+  }
+]
