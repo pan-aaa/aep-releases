@@ -1,0 +1,20 @@
+--- neta-preimage
++++ observation-candidate
+@@ -1,9 +1,9 @@
+-    void close() {
+-        SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
+-        ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
+-        if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }
+-        if (listening && sessions != null) { try { sessions.removeOnActiveSessionsChangedListener(sessionListener); } catch (RuntimeException ignored) { } }
+-        listening = false; sessions = null;
+-        if (browser != null) { MediaBrowser old = browser; browser = null; try { old.disconnect(); } catch (RuntimeException ignored) { } }
+-        metadata = null; state = null;
++    void close() {
++        SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
++        ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
++        if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }
++        if (listening && sessions != null) { try { sessions.removeOnActiveSessionsChangedListener(sessionListener); } catch (RuntimeException ignored) { } }
++        listening = false; sessions = null;
++        if (browser != null) { MediaBrowser old = browser; browser = null; try { old.disconnect(); } catch (RuntimeException ignored) { } }
++        metadata = null; state = null;
+     }

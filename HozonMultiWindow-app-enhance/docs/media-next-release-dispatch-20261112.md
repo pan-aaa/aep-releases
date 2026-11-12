@@ -75,6 +75,10 @@ phase-02位于 `patches/selected-observation-lifecycle-design-review-20261112/ph
 
 已交原“歌词搜词诊断独立审查”会话bf9f，仅在新独占 `patches/neta-mode-favorite-independent-review-20261112/` 做本候选规范/规格审查，与53de持续观察实现审查分开。重点核无歌模式、未知收藏、点击与显示快照一致性、回执不能授予权威、源无expected-song时的剩余竞态、旧OEM按钮及诊断兼容。主线验封不等于独审通过，尚未合入或出包，新neta_control真实样本0。
 
+后续实际核对发现bf9f连续两轮仅回复日期，无工具或审查产物，不能视为有效审查进展。已通知其停止此任务，改派当前空闲的原b023，在新独占 `patches/neta-mode-favorite-builder-review-20261112/` 审固定吒友候选；审查完成后仍沿原职责等待新冻结出包。53de继续审持续观察，不重复派工。
+
+主线另实际完成只读融合前检 `patches/media-candidate-fusion-preflight-20261112/RESULT.json`：11处接线中3个替换方法前像与持续观察候选不同，分别为BrowserSession.attach/close、SourceRuntime.handleClick，必须三方逐方法融合；其余新增方法锚点匹配，字段锚点唯一。该前检只清点冲突，不实施合并或代替语义审查，生产与两份封存候选均未修改。
+
 ## 原严格供词会话恢复
 
 主线实际读取bfc3最后两轮，终态为网络流中断；更早任务还遇到并发限制。不能将其当作已完成或仍在运行。现沿原会话恢复“真实app媒体token的用户归属和同步撤销接缝”，唯一新输出 `patches/strict-app-owner-followup-20261112/`。旧SR调查、已接收QQ guard r2独审及四软件既知源端缺口均不重做。
