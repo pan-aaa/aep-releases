@@ -34,6 +34,7 @@ final class BrowserSession {
     private String browserFailure;
     private SelectedObservationOwner.Proof continuation;
     private boolean destroyedToken;
+    private long strictAttempt;
     private boolean recoveredSelection;
     private final OfflineMusicDiagnostics.Trace diagnosticTrace;
     private void log(int stage, int reason) { OfflineMusicDiagnostics.record(stage, reason, diagnosticTrace); }
@@ -176,6 +177,7 @@ final class BrowserSession {
         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
     }
     private void attach(MediaController next) {
+        strictAttempt=SourceRuntime.beginStrictAppRoute(this);
         if (netaControls != null) { netaControls.close(); netaControls = null; }
         if (controller != null) controller.unregisterCallback(callback);
         controller = next; controller.registerCallback(callback, main);
@@ -187,6 +189,12 @@ final class BrowserSession {
             netaControls.start();
         }
         publish();
+        if(continuation==null) publishStrictOwner();
+    }
+    boolean strictMembershipSensitive() { return continuation!=null; }
+    void publishStrictOwner() {
+        if(valid() && controller!=null) SourceRuntime.commitStrictAppRoute(strictAttempt,this,context,entry,stamp,controller,expectedUid,expectedUpdated);
+        else StrictAppSelectionOwner.rejected(StrictAppSelectionOwner.RUNTIME_ROUTE,strictAttempt,this,stamp,null);
     }
     /** No permission request, manifest mutation, alternate client package or notification-access flow. */
     private void compatible(String reason) {
@@ -198,6 +206,7 @@ final class BrowserSession {
             fail(reason + "；当前没有系统会话读取授权"); return;
         }
         log(28, 0);
+        StrictAppSelectionOwner.revokeRoute(this);
         publicRoute = true; main.removeCallbacks(timeout);
         if (browser != null) { MediaBrowser old = browser; browser = null; old.disconnect(); }
         ExternalLyrics.close(stamp);
@@ -296,7 +305,7 @@ final class BrowserSession {
         } catch (RuntimeException error) { fail("控制已断开"); return false; }
     }
     void close() {
-        SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
+        SelectionGuard.main(); if (!closed) log(21, 0); closed = true; StrictAppSelectionOwner.revokeRoute(this); main.removeCallbacks(timeout);
         if (netaControls != null) { netaControls.close(); netaControls = null; }
         ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
         if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }

@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 236
+    .line 268
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;->val$captured:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     iput-wide p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;->val$wall:J
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 6
 
-    .line 238
+    .line 270
     const-string v0, "lyric_health"
 
     :try_start_2
@@ -71,7 +71,7 @@
 
     move-result-object v1
 
-    .line 239
+    .line 271
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -82,7 +82,7 @@
 
     move-result-object v2
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$700()Ljava/lang/String;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$800()Ljava/lang/String;
 
     move-result-object v3
 
@@ -96,7 +96,7 @@
 
     move-result-object v2
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$800()[Ljava/lang/String;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$900()[Ljava/lang/String;
 
     move-result-object v3
 
@@ -116,7 +116,7 @@
 
     move-result-object v2
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$900()[Ljava/lang/String;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1000()[Ljava/lang/String;
 
     move-result-object v3
 
@@ -228,8 +228,8 @@
 
     move-result-object v2
 
-    .line 242
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1000()Ljava/util/concurrent/atomic/AtomicLong;
+    .line 274
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1100()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v3
 
@@ -455,8 +455,8 @@
 
     move-result-object v1
 
-    .line 250
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1100()Ljava/util/concurrent/atomic/AtomicLong;
+    .line 282
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1200()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v2
 
@@ -472,21 +472,21 @@
 
     move-result-object v1
 
-    .line 251
+    .line 283
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->write(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 252
+    .line 284
     invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_193
     .catchall {:try_start_2 .. :try_end_193} :catchall_194
 
-    .line 253
+    .line 285
     goto :goto_19f
 
     :catchall_194
     move-exception v0
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1000()Ljava/util/concurrent/atomic/AtomicLong;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1100()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v0
 
@@ -494,7 +494,7 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->workerFailure()V
 
-    .line 254
+    .line 286
     :goto_19f
     return-void
 .end method

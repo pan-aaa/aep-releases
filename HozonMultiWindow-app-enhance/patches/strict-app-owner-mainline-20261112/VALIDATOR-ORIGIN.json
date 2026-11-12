@@ -1,0 +1,14 @@
+{
+  "source": "patches/search-diagnostics-mainline-20261112/validate_production.py",
+  "sha256": "73dd0517f3555dcbc0dad547c36ddf4a2c2216a9a1add34c7adf45c5ea5a2cc0",
+  "edits": [
+    [
+      ".work/feature-generation-75bf27gz/report.json",
+      ".work/feature-generation-7ou7p3ud/report.json"
+    ],
+    [
+      "aefe7cc43476b05f893a69fa9b3c0a8e278b8cd323505750b3c83da42b7bab76",
+      "5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd"
+    ]
+  ]
+}

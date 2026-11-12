@@ -1,0 +1,695 @@
+{
+  "anchors": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "@Override public QqSelectionGuard.Selection current()",
+      "hits": [
+        {
+          "line": 74,
+          "text": "    @Override public QqSelectionGuard.Selection current() {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "Record before=record;",
+      "hits": [
+        {
+          "line": 115,
+          "text": "        Record before=record;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "record=null; pending=null;",
+      "hits": [
+        {
+          "line": 119,
+          "text": "        record=null; pending=null; pendingStamp=null; pendingCard=null;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "notifying++;",
+      "hits": [
+        {
+          "line": 126,
+          "text": "        notifying++;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "item.active=false; subscribers.remove(item);",
+      "hits": [
+        {
+          "line": 133,
+          "text": "        item.active=false; subscribers.remove(item);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "if(INSTANCE.notifying!=0)",
+      "hits": [
+        {
+          "line": 144,
+          "text": "        if(INSTANCE.notifying!=0) { rejected(NOTIFYING,ticket,route,stamp,card); return 0; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "if(ticket!=INSTANCE.revision)",
+      "hits": [
+        {
+          "line": 145,
+          "text": "        if(ticket!=INSTANCE.revision) { rejected(REENTERED,ticket,route,stamp,card); return 0; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "static void revokeRoute(",
+      "hits": [
+        {
+          "line": 149,
+          "text": "    static void revokeRoute(BrowserSession route) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "static void packageChanged(",
+      "hits": [
+        {
+          "line": 155,
+          "text": "    static void packageChanged(String pkg) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "selected.packageName.equals(pkg)",
+      "hits": [
+        {
+          "line": 162,
+          "text": "        if(selected!=null && selected.external() && selected.packageName.equals(pkg)) INSTANCE.invalidate(PACKAGE_RETIRED);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "static void membershipChanged(",
+      "hits": [
+        {
+          "line": 166,
+          "text": "    static void membershipChanged(Set<String> keys) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "route.strictMembershipSensitive()",
+      "hits": [
+        {
+          "line": 174,
+          "text": "        else if(route!=null && route.strictMembershipSensitive()) INSTANCE.invalidate(MEMBER_PROOF);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "Method uidMethod=",
+      "hits": [
+        {
+          "line": 204,
+          "text": "                Method uidMethod=MediaSession.Token.class.getMethod(\"getUid\");"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "result=uidMethod.invoke(token);",
+      "hits": [
+        {
+          "line": 206,
+          "text": "                result=uidMethod.invoke(token);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "if(session<0",
+      "hits": [
+        {
+          "line": 212,
+          "text": "            if(session<0 || session!=expectedUid || session/100000!=user) { rejected(TOKEN_USER,ticket,route,stamp,lease); return; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "if(!systemToken)",
+      "hits": [
+        {
+          "line": 225,
+          "text": "            if(!systemToken) { rejected(SYSTEM_MISSING,ticket,route,stamp,lease); return; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "if(!SelectionGuard.accepts(stamp))",
+      "hits": [
+        {
+          "line": 227,
+          "text": "            if(!SelectionGuard.accepts(stamp)) { rejected(FINAL_STAMP,ticket,route,stamp,lease); return; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "return ticket>0",
+      "hits": [
+        {
+          "line": 253,
+          "text": "        return ticket>0 && !exhausted && notifying==0 && revision==ticket && pending==route && record==null;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "needle": "int route=stamp==null || stamp.uiId==0",
+      "hits": [
+        {
+          "line": 100,
+          "text": "            int route=stamp==null || stamp.uiId==0?0:\"app:com.tencent.qqmusiccar\".equals(stamp.key)?1:stamp.external()?2:3;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "private static void releaseCard(",
+      "hits": [
+        {
+          "line": 230,
+          "text": "    private static void releaseCard(boolean handoff) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "StrictAppSelectionOwner.packageChanged(pkg);",
+      "hits": [
+        {
+          "line": 298,
+          "text": "            StrictAppSelectionOwner.packageChanged(pkg);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "public void onViewDetachedFromWindow(",
+      "hits": [
+        {
+          "line": 330,
+          "text": "            @Override public void onViewDetachedFromWindow(View view) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "public static void beforeSelect(",
+      "hits": [
+        {
+          "line": 376,
+          "text": "    public static void beforeSelect(int nextId) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "private static void followSelection(",
+      "hits": [
+        {
+          "line": 494,
+          "text": "    private static void followSelection(SourceCatalog.Entry entry) throws ReflectiveOperationException {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "static boolean acceptObservation(",
+      "hits": [
+        {
+          "line": 676,
+          "text": "    static boolean acceptObservation(SelectedObservationOwner.Proof proof) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "boolean qualified=",
+      "hits": [
+        {
+          "line": 689,
+          "text": "            boolean qualified=!next.closed() && SelectionGuard.accepts(connected) && proof.issuer.valid(proof,proof.controller)"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "if(live!=null) live.commitContinued(proof);",
+      "hits": [
+        {
+          "line": 693,
+          "text": "            if(live!=null) live.commitContinued(proof);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "next.publishStrictOwner();",
+      "hits": [
+        {
+          "line": 695,
+          "text": "            next.publishStrictOwner(); accepted=true; return true;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "public static com.hozonauto.netahome.dockcard.media.QqSelectionGuard.Owner strictAppQqOwner()",
+      "hits": [
+        {
+          "line": 729,
+          "text": "    public static com.hozonauto.netahome.dockcard.media.QqSelectionGuard.Owner strictAppQqOwner() {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "needle": "if(!followJoined(entry))",
+      "hits": [
+        {
+          "line": 743,
+          "text": "        if(!followJoined(entry)) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "needle": "strictAttempt=SourceRuntime.beginStrictAppRoute(this);",
+      "hits": [
+        {
+          "line": 180,
+          "text": "        strictAttempt=SourceRuntime.beginStrictAppRoute(this);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "needle": "if(continuation==null) publishStrictOwner();",
+      "hits": [
+        {
+          "line": 192,
+          "text": "        if(continuation==null) publishStrictOwner();"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "needle": "boolean strictMembershipSensitive()",
+      "hits": [
+        {
+          "line": 194,
+          "text": "    boolean strictMembershipSensitive() { return continuation!=null; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "needle": "void publishStrictOwner()",
+      "hits": [
+        {
+          "line": 195,
+          "text": "    void publishStrictOwner() {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "needle": "StrictAppSelectionOwner.revokeRoute(this);",
+      "hits": [
+        {
+          "line": 209,
+          "text": "        StrictAppSelectionOwner.revokeRoute(this);"
+        },
+        {
+          "line": 308,
+          "text": "        SelectionGuard.main(); if (!closed) log(21, 0); closed = true; StrictAppSelectionOwner.revokeRoute(this); main.removeCallbacks(timeout);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "needle": "StrictAppSelectionOwner.membershipChanged(keys)",
+      "hits": [
+        {
+          "line": 88,
+          "text": "        if (!members.equals(keys)) { StrictAppSelectionOwner.membershipChanged(keys); members.clear(); members.addAll(keys); memberEpoch++; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "needle": "StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);",
+      "hits": [
+        {
+          "line": 97,
+          "text": "                StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        },
+        {
+          "line": 137,
+          "text": "        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        },
+        {
+          "line": 156,
+          "text": "        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        },
+        {
+          "line": 163,
+          "text": "        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        },
+        {
+          "line": 170,
+          "text": "        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        },
+        {
+          "line": 181,
+          "text": "        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "needle": "StrictAppSelectionOwner.revoke",
+      "hits": [
+        {
+          "line": 28,
+          "text": "        main(); StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.SELECTION); Stamp before = current;"
+        },
+        {
+          "line": 34,
+          "text": "        main(); StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RECONNECT); Stamp before = current;"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "needle": "permitsStrictLyrics",
+      "hits": [
+        {
+          "line": 62,
+          "text": "    public static boolean permitsStrictLyrics(Stamp stamp) { return false; }"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "needle": "StrictAppSelectionOwner.revoke",
+      "hits": [
+        {
+          "line": 82,
+          "text": "            if(!join && entry.key.equals(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);"
+        },
+        {
+          "line": 138,
+          "text": "            if(!keys.contains(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "STRICT_OWNER_BEGIN=47",
+      "hits": [
+        {
+          "line": 23,
+          "text": "            STRICT_OWNER_BEGIN=47, STRICT_OWNER_REJECTED=48, STRICT_OWNER_ISSUED=49,"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "public static void strictOwner(",
+      "hits": [
+        {
+          "line": 243,
+          "text": "    public static void strictOwner(int stage,int cause,SelectionGuard.Stamp stamp,long desktop,long card,"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "Trace trace=new Trace(0,",
+      "hits": [
+        {
+          "line": 253,
+          "text": "            Trace trace=new Trace(0,stamp==null?0:stamp.selectionEpoch,stamp==null?0:stamp.connectionEpoch,"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "new ArrayBlockingQueue<Runnable>(128)",
+      "hits": [
+        {
+          "line": 352,
+          "text": "                new ArrayBlockingQueue<Runnable>(128),new ThreadFactory() {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "remainingCapacity()",
+      "hits": [
+        {
+          "line": 414,
+          "text": "        if(Writer.QUEUE.getQueue().remainingCapacity()<=8) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "now-RETAINED_AT",
+      "hits": [
+        {
+          "line": 343,
+          "text": "        if(same && RETAINED_AT[trace.slot][stage][reason]!=0 && now-RETAINED_AT[trace.slot][stage][reason]<60000L) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "owner==null?",
+      "hits": [
+        {
+          "line": 427,
+          "text": "                        +(candidates==null?\"\":candidates.fields())+(owner==null?\"\":owner.fields(captured))"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "needle": "private static final Budget HEALTH=",
+      "hits": [
+        {
+          "line": 31,
+          "text": "    private static final Budget HEALTH=new Budget(8,500L),FAILURE=new Budget(16,5000L),MILESTONE=new Budget(8,10000L);"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "needle": "static boolean eventAdmission(",
+      "hits": [
+        {
+          "line": 57,
+          "text": "    static boolean eventAdmission(boolean failure) {"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "needle": "private static final byte[] HEADER=",
+      "hits": [
+        {
+          "line": 22,
+          "text": "    private static final byte[] HEADER=(\"# Mutwindown lyric diagnostics v2 | lanes=health,events | slots_per_lane=2 | max_bytes=1000000\\n\").getBytes(StandardCharsets.UTF_8);"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "FIELDS=BASE+DETAIL",
+      "hits": [
+        {
+          "line": 10,
+          "text": "FIELDS=BASE+DETAIL"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "if key in row or key not in FIELDS",
+      "hits": [
+        {
+          "line": 40,
+          "text": "        if key in row or key not in FIELDS:return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "if len(parts)!=len(FIELDS)",
+      "hits": [
+        {
+          "line": 42,
+          "text": "    if len(parts)!=len(FIELDS) or set(row)!=set(FIELDS):return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "row['source']",
+      "hits": [
+        {
+          "line": 43,
+          "text": "    if row['v']!='7' or row['source']!='unknown' or row['package']!='none' or row['stage'] not in STAGES:return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "owner_route']>3",
+      "hits": [
+        {
+          "line": 53,
+          "text": "    if cause not in CAUSES or numbers['owner_route']>3 or numbers['owner_record']>1 or numbers['owner_pending']>1:return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "files>32",
+      "hits": [
+        {
+          "line": 80,
+          "text": "                if files>32 or stats['input_bytes']+size>40000000:stats['skipped_files']+=1;continue"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "len(rows)>=8192",
+      "hits": [
+        {
+          "line": 94,
+          "text": "                        if len(rows)>=8192:stats['over_row_budget']+=1;continue"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "if cause!=33",
+      "hits": [
+        {
+          "line": 59,
+          "text": "        if cause!=33 or row['reason']!='ok' or numbers['owner_record']!=1 or numbers['owner_pending']!=0:return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "needle": "if cause not in RETIRES",
+      "hits": [
+        {
+          "line": 63,
+          "text": "        if cause not in RETIRES or row['reason']!='stale' or numbers['owner_record']!=0 or numbers['owner_pending']!=0:return None,'invalid'"
+        }
+      ]
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "needle": "from strict_owner_export import",
+      "hits": [
+        {
+          "line": 6,
+          "text": "from strict_owner_export import export as export_strict_owner, identifiable as owner_identifiable"
+        }
+      ]
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "needle": "candidate_identifiable(line) or owner_identifiable(line)",
+      "hits": [
+        {
+          "line": 217,
+          "text": "     if candidate_identifiable(line) or owner_identifiable(line):"
+        }
+      ]
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "needle": "export_strict_owner(a.logs,a.out)",
+      "hits": [
+        {
+          "line": 286,
+          "text": " export_strict_owner(a.logs,a.out)"
+        }
+      ]
+    },
+    {
+      "path": "scripts/capture_music_monitor.py",
+      "needle": "row['strictOwner']",
+      "hits": [
+        {
+          "line": 73,
+          "text": "                        row['strictOwner'] = json.loads((prefix / 'strict_owner_summary.json').read_text(encoding='utf-8'))"
+        }
+      ]
+    },
+    {
+      "path": "scripts/capture_music_monitor.py",
+      "needle": "row['newStrictOwnerEvents']",
+      "hits": [
+        {
+          "line": 83,
+          "text": "                        row['newStrictOwnerEvents'] = owner_changes"
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "needle": "owner!=null?7:candidates!=null?6:",
+      "hits": [
+        {
+          "line": 421,
+          "text": "                String row=\"v=\"+(owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+\" process=\"+PROCESS+\" source=\"+KEYS[captured.slot]"
+        }
+      ]
+    }
+  ],
+  "unmatchedOptionalNeedles": [],
+  "allExternalServiceAndNestedTypeReferences": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.smali",
+      "line": 6,
+      "text": ".implements Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard;"
+    }
+  ],
+  "conclusion": "External references are QqSelectionGuard contract interface/type declarations only; no service constructor, open, provider registration or runtime caller found."
+}

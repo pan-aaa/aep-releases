@@ -70,6 +70,17 @@ def main():
                                 observation_changes.append({key: event[key] for key in ['process','source','selection','connection',
                                     'desktop_epoch','card_epoch','observation_epoch','observed_track_epoch','intent_origin','stage','reason','wall_ms']})
                         row['newSelectedObservationEvents'] = observation_changes
+                        row['strictOwner'] = json.loads((prefix / 'strict_owner_summary.json').read_text(encoding='utf-8'))
+                        owner_changes = []
+                        with (prefix / 'strict_owner.csv').open(encoding='utf-8-sig', newline='') as stream:
+                            for event in csv.DictReader(stream):
+                                identity = ('v7',) + tuple(event.values())
+                                if identity in seen: continue
+                                seen.add(identity)
+                                owner_changes.append({key: event[key] for key in ['process','selection','connection','desktop_epoch',
+                                    'card_epoch','owner_revision','owner_ticket','owner_cause','owner_route','owner_record','owner_pending',
+                                    'stage','reason','wall_ms']})
+                        row['newStrictOwnerEvents'] = owner_changes
             except (subprocess.TimeoutExpired, OSError) as error:
                 row['error'] = type(error).__name__
             results.append(row)

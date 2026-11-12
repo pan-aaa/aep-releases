@@ -234,6 +234,10 @@
     .line 34
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
+    const/16 v0, 0x2b
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner;->revoke(I)V
+
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     .line 35
@@ -269,31 +273,35 @@
     .line 28
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
+    const/16 v0, 0x2a
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner;->revoke(I)V
+
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     .line 29
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    if-nez p0, :cond_c
+    if-nez p0, :cond_11
 
     const-string v2, "empty"
 
-    goto :goto_e
+    goto :goto_13
 
-    :cond_c
+    :cond_11
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
 
-    :goto_e
-    if-nez p0, :cond_12
+    :goto_13
+    if-nez p0, :cond_17
 
     const/4 p0, 0x0
 
-    goto :goto_14
+    goto :goto_19
 
-    :cond_12
+    :cond_17
     iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
 
-    :goto_14
+    :goto_19
     move v3, p0
 
     iget-wide v4, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
@@ -315,7 +323,7 @@
     .line 30
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
 
-    if-eqz p0, :cond_36
+    if-eqz p0, :cond_3b
 
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->invalidator:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;
 
@@ -332,7 +340,7 @@
     invoke-interface {p0, v0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;->invalidate(Ljava/lang/String;Ljava/lang/String;J)V
 
     .line 31
-    :cond_36
+    :cond_3b
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     return-object p0

@@ -79,6 +79,7 @@ public final class SourceDirectory {
         try {
             Context c=(Context)field(helper,"mContext");
             LinkedHashSet<String> current=actual(helper);
+            if(!join && entry.key.equals(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);
             if(!entry.external()) {
                 LinkedHashSet<String> nativeKeys=new LinkedHashSet<String>();
                 for(String key:current) { SourceCatalog.Entry value=SourceCatalog.byKey(key);if(value!=null&&!value.external())nativeKeys.add(key); }
@@ -134,6 +135,7 @@ public final class SourceDirectory {
             Constructor<?> ctor=Class.forName("com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconBean").getConstructor(int.class,String.class);
             ArrayList<Object> beans=new ArrayList<Object>();
             for(String key:keys) {SourceCatalog.Entry e=SourceCatalog.byKey(key);beans.add(ctor.newInstance(e.uiId,names.containsKey(key)?names.get(key):e.label));}
+            if(!keys.contains(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);
             set(helper,"iconList",beans); save(c,keys);
             SourceRuntime.directoryChanged(helper,lease,keys.isEmpty()?null:SourceCatalog.byKey(keys.iterator().next()),keys);
             OfflineMusicDiagnostics.neteaseDirectory(netease,neteaseBefore,keys.contains("oem:netease"));

@@ -1,5 +1,13 @@
 # APK 增强工作记录
 
+## 2026-11-12 后续修复主线集成及车1只读取证
+
+主线已实际接收并融合 Owner r3 的 12 项来源，执行前重算 r2/r3 manifest、独审结果和 V222 的 14679 项冻结输入。前像、差异及实际脚本保存在 patches/strict-app-owner-mainline-20261112/，生产 reviewed=false，尚非新发行。统一生成 .work/feature-generation-7ou7p3ud/report.json 退出0，44 Java/194类，SHA256 5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd。实际11299宿主定义与6270SDK定义ABI无错误或未解析成员；194类API28组装及严格回读相等，组装DEX22c8d0565ae81fede52f43f04f4910c93e5042f002057d7be475f66964438df0。实际旧日志回放14既有事件输出和健康输出字节一致，新v7实车0，原53de独审实际生产差异。未注册QQ provider或操作其服务，严格供词仍未完成。
+
+车2空行及180ms过渡由原bfc3作者在 patches/car2-lyric-gap-implementation-20261112/ 独占实施，尚未接收或合入；不把计划或中间源码当修复交付。下一包主对比为V222，原b023仍为唯一完整builder，尚未启动新完整包。
+
+车1 10.66.40.10:35555 只读连接/拉取歌词目录成功，保存 .work/car1-bug-followup-root-20261112T2103/。事件导出1287、旧搜索53、健康614/拒收1，新v6候选0。15:34:58两个候选全部通过旧筛选并歧义；19:31与20:23曲名不匹配、20:15搜索空，不能混为显示故障。健康原文件偏移369162有3574个NUL，车端od只读16字节亦全零，未定原因，不放宽导出器认作有效行。分析与SHA在CAR1-READONLY-RECEIPT.json、CAR1-ANALYSIS.json。未部署、重启或操作播放器。
+
 ## 2026-11-12 逐版对比规则、V222磁盘满及同成品续验准备
 
 V222最终本地接收：原恢复session75640实际exit0，19:52:25.374—20:20:41.612；新审计.work/reverify-v222-recovery-20261112T195225251417-44604，原verify/freeze前后/AEP独立结构均0。RECOVERY-RESULT 191e3868e60f5d597d49c4776b834117c9c7e980b5042567c7f547ba81f19341。root receive_recovery.py actual0/89c134重核四件V222+四件V221及最终ZIP、正式接收f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4；主线封存17载荷3359410B，MANIFEST353330ee9e905d86853407f17a5fd75328c9c51a674451e01380bc9281e8a3e9。一次原build+一次续验，无新build/重签，原未知exit/缺失结果保持；原失败审计及out未变。用户V222-V221比较4f4c5f9744f0413afb1badcbbe032b11e9712f28b558bcabd307f435e6bd0440确认仅classes3及3签名条目变化，Manifest/资源/SO/身份一致。AEP b8256566…/207366438B，正式说明docs/media-v222-v221-comparison.md；未部署/推送/完整信封解密或运行验收。

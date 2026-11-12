@@ -25,13 +25,13 @@ public final class SelectionGuard {
     public static Stamp current() { return current; }
     public static void setInvalidator(Invalidator next) { main(); invalidator = next; }
     static Stamp select(SourceCatalog.Entry entry) {
-        main(); Stamp before = current;
+        main(); StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.SELECTION); Stamp before = current;
         current = new Stamp(entry == null ? "empty" : entry.key, entry == null ? 0 : entry.uiId, before.selectionEpoch + 1, before.connectionEpoch + 1);
         if (invalidator != null) invalidator.invalidate(before.key, current.key, current.selectionEpoch);
         return current;
     }
     static Stamp reconnect() {
-        main(); Stamp before = current;
+        main(); StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RECONNECT); Stamp before = current;
         current = new Stamp(before.key, before.uiId, before.selectionEpoch, before.connectionEpoch + 1);
         return current;
     }

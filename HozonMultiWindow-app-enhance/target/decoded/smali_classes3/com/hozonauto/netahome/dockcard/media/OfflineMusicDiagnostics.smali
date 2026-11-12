@@ -10,6 +10,7 @@
         Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;,
         Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;,
         Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;,
+        Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;,
         Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;,
         Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
     }
@@ -207,6 +208,16 @@
 
 .field public static final STALE:I = 0xa
 
+.field public static final STRICT_OWNER_BEGIN:I = 0x2f
+
+.field public static final STRICT_OWNER_BOUNDARY:I = 0x33
+
+.field public static final STRICT_OWNER_ISSUED:I = 0x31
+
+.field public static final STRICT_OWNER_REJECTED:I = 0x30
+
+.field public static final STRICT_OWNER_RETIRED:I = 0x32
+
 .field public static final SUSPENDED:I = 0x8
 
 .field public static final TIMEOUT:I = 0x2
@@ -232,12 +243,12 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 48
+    .registers 53
 
-    .line 33
-    const-string v46, "card_observation_handoff"
+    .line 35
+    const-string v51, "strict_owner_retired"
 
-    const-string v47, "search_candidates"
+    const-string v52, "strict_owner_boundary"
 
     const-string v1, "native_received"
 
@@ -329,13 +340,23 @@
 
     const-string v45, "selected_observation_invalidated"
 
-    filled-new-array/range {v1 .. v47}, [Ljava/lang/String;
+    const-string v46, "card_observation_handoff"
+
+    const-string v47, "search_candidates"
+
+    const-string v48, "strict_owner_begin"
+
+    const-string v49, "strict_owner_rejected"
+
+    const-string v50, "strict_owner_issued"
+
+    filled-new-array/range {v1 .. v52}, [Ljava/lang/String;
 
     move-result-object v0
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->STAGES:[Ljava/lang/String;
 
-    .line 41
+    .line 44
     const-string v42, "source8_flag_filtered"
 
     const-string v43, "source8_missing"
@@ -428,7 +449,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->REASONS:[Ljava/lang/String;
 
-    .line 48
+    .line 51
     const-string v12, "app:com.luna.music.car"
 
     const-string v13, "app:com.fenghuolun.audio.player"
@@ -461,7 +482,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_KEYS:[Ljava/lang/String;
 
-    .line 52
+    .line 55
     const-string v12, "com.luna.music.car"
 
     const-string v13, "com.fenghuolun.audio.player"
@@ -494,7 +515,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_PACKAGES:[Ljava/lang/String;
 
-    .line 55
+    .line 58
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_KEYS:[Ljava/lang/String;
 
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_KEYS:[Ljava/lang/String;
@@ -511,7 +532,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
-    .line 56
+    .line 59
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_PACKAGES:[Ljava/lang/String;
 
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
@@ -526,14 +547,14 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->PACKAGES:[Ljava/lang/String;
 
-    .line 57
+    .line 60
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_KEYS:[Ljava/lang/String;
 
     array-length v0, v0
 
     sput v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->registered:I
 
-    .line 59
+    .line 62
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -602,7 +623,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST:[[[J
 
-    .line 60
+    .line 63
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -633,19 +654,19 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 61
+    .line 64
     const/16 v0, 0x10
 
     new-array v4, v0, [Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     sput-object v4, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->TRACKS:[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 62
+    .line 65
     new-array v0, v0, [Ljava/lang/ref/WeakReference;
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->OWNERS:[Ljava/lang/ref/WeakReference;
 
-    .line 64
+    .line 67
     new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
@@ -658,7 +679,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 65
+    .line 68
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -691,7 +712,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->PROCESS:Ljava/lang/String;
 
-    .line 67
+    .line 70
     const-string v0, "other"
 
     const-string v4, "unobserved"
@@ -708,7 +729,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FLAG_VALUES:[Ljava/lang/String;
 
-    .line 68
+    .line 71
     const-string v0, "unknown"
 
     const-string v4, "na"
@@ -719,17 +740,17 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->BOOL_VALUES:[Ljava/lang/String;
 
-    .line 69
+    .line 72
     const/4 v0, 0x4
 
     new-array v4, v0, [I
 
     sput-object v4, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->NETEASE_LAST_STATE:[I
 
-    .line 70
+    .line 73
     sput v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlagValue:I
 
-    .line 186
+    .line 189
     const-string v23, "duration_pass"
 
     const-string v24, "match_outcome"
@@ -774,7 +795,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->SEARCH_FIELDS:[Ljava/lang/String;
 
-    .line 258
+    .line 290
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -805,7 +826,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_AT:[[[J
 
-    .line 259
+    .line 291
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -836,14 +857,14 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 260
+    .line 292
     new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_SUPPRESSED:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 264
+    .line 296
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -874,7 +895,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FAILURES:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
 
-    .line 265
+    .line 297
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->KEYS:[Ljava/lang/String;
 
     array-length v0, v0
@@ -889,7 +910,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 72
+    .line 75
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -904,7 +925,16 @@
     return v0
 .end method
 
-.method static synthetic access$1000()Ljava/util/concurrent/atomic/AtomicLong;
+.method static synthetic access$1000()[Ljava/lang/String;
+    .registers 1
+
+    .line 15
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->PACKAGES:[Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1100()Ljava/util/concurrent/atomic/AtomicLong;
     .registers 1
 
     .line 15
@@ -913,7 +943,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$1100()Ljava/util/concurrent/atomic/AtomicLong;
+.method static synthetic access$1200()Ljava/util/concurrent/atomic/AtomicLong;
     .registers 1
 
     .line 15
@@ -1000,7 +1030,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$700()Ljava/lang/String;
+.method static synthetic access$800()Ljava/lang/String;
     .registers 1
 
     .line 15
@@ -1009,7 +1039,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$800()[Ljava/lang/String;
+.method static synthetic access$900()[Ljava/lang/String;
     .registers 1
 
     .line 15
@@ -1018,19 +1048,10 @@
     return-object v0
 .end method
 
-.method static synthetic access$900()[Ljava/lang/String;
-    .registers 1
-
-    .line 15
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->PACKAGES:[Ljava/lang/String;
-
-    return-object v0
-.end method
-
 .method public static capture(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
     .registers 12
 
-    .line 102
+    .line 105
     :try_start_0
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -1056,7 +1077,7 @@
 
     return-object v0
 
-    .line 103
+    .line 106
     :catchall_15
     move-exception v0
 
@@ -1068,7 +1089,7 @@
 .method public static continuity(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;JJJJI)V
     .registers 32
 
-    .line 337
+    .line 370
     move-object/from16 v0, p2
 
     move/from16 v1, p11
@@ -1107,7 +1128,7 @@
 
     goto :goto_51
 
-    .line 338
+    .line 371
     :cond_24
     :try_start_24
     new-instance v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -1150,7 +1171,7 @@
     :try_end_49
     .catchall {:try_start_24 .. :try_end_49} :catchall_4a
 
-    .line 339
+    .line 372
     goto :goto_50
 
     :catchall_4a
@@ -1160,11 +1181,11 @@
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    .line 340
+    .line 373
     :goto_50
     return-void
 
-    .line 337
+    .line 370
     :cond_51
     :goto_51
     return-void
@@ -1173,7 +1194,7 @@
 .method private static continuityReason(II)Z
     .registers 12
 
-    .line 325
+    .line 358
     const/16 v0, 0x29
 
     const/4 v1, 0x0
@@ -1189,7 +1210,7 @@
     :cond_9
     return v1
 
-    .line 326
+    .line 359
     :cond_a
     const/16 v0, 0x2a
 
@@ -1209,7 +1230,7 @@
     :cond_17
     return v1
 
-    .line 327
+    .line 360
     :cond_18
     const/16 v0, 0x2b
 
@@ -1257,7 +1278,7 @@
     :cond_3e
     return v1
 
-    .line 330
+    .line 363
     :cond_3f
     const/16 v0, 0x2c
 
@@ -1283,7 +1304,7 @@
     :cond_52
     return v1
 
-    .line 332
+    .line 365
     :cond_53
     const/16 v0, 0x2d
 
@@ -1305,7 +1326,7 @@
     :cond_62
     return v1
 
-    .line 333
+    .line 366
     :cond_63
     return v1
 .end method
@@ -1313,7 +1334,7 @@
 .method public static current()Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
     .registers 1
 
-    .line 109
+    .line 112
     :try_start_0
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
@@ -1342,7 +1363,7 @@
 
     monitor-enter v0
 
-    .line 351
+    .line 384
     const/4 v1, 0x0
 
     :try_start_4
@@ -1350,12 +1371,12 @@
     :try_end_7
     .catchall {:try_start_4 .. :try_end_7} :catchall_9
 
-    .line 352
+    .line 385
     monitor-exit v0
 
     return-void
 
-    .line 350
+    .line 383
     :catchall_9
     move-exception p0
 
@@ -1374,7 +1395,7 @@
 
     monitor-enter v0
 
-    .line 354
+    .line 387
     const/4 v1, 0x0
 
     :try_start_4
@@ -1382,12 +1403,12 @@
     :try_end_7
     .catchall {:try_start_4 .. :try_end_7} :catchall_9
 
-    .line 355
+    .line 388
     monitor-exit v0
 
     return-void
 
-    .line 353
+    .line 386
     :catchall_9
     move-exception p0
 
@@ -1406,7 +1427,7 @@
 
     monitor-enter v1
 
-    .line 357
+    .line 390
     const/4 v7, 0x0
 
     move v2, p0
@@ -1424,12 +1445,12 @@
     :try_end_c
     .catchall {:try_start_9 .. :try_end_c} :catchall_e
 
-    .line 358
+    .line 391
     monitor-exit v1
 
     return-void
 
-    .line 356
+    .line 389
     :catchall_e
     move-exception v0
 
@@ -1444,37 +1465,83 @@
 .end method
 
 .method private static declared-synchronized enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;)V
-    .registers 27
+    .registers 15
 
-    move/from16 v2, p0
+    const-class v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;
 
-    move/from16 v10, p1
+    monitor-enter v1
 
-    const-class v18, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;
+    .line 393
+    const/4 v8, 0x0
 
-    monitor-enter v18
+    move v2, p0
 
-    .line 360
-    if-ltz v2, :cond_111
+    move v3, p1
+
+    move-object v4, p2
+
+    move-object v5, p3
+
+    move-object v6, p4
+
+    move-object v7, p5
+
+    :try_start_a
+    invoke-static/range {v2 .. v8}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;)V
+    :try_end_d
+    .catchall {:try_start_a .. :try_end_d} :catchall_f
+
+    .line 394
+    monitor-exit v1
+
+    return-void
+
+    .line 392
+    :catchall_f
+    move-exception v0
+
+    move-object p0, v0
+
+    :try_start_11
+    monitor-exit v1
+    :try_end_12
+    .catchall {:try_start_11 .. :try_end_12} :catchall_f
+
+    throw p0
+.end method
+
+.method private static declared-synchronized enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;)V
+    .registers 29
+
+    move/from16 v3, p0
+
+    move/from16 v11, p1
+
+    const-class v19, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;
+
+    monitor-enter v19
+
+    .line 396
+    if-ltz v3, :cond_113
 
     :try_start_9
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->STAGES:[Ljava/lang/String;
 
     array-length v0, v0
 
-    if-ge v2, v0, :cond_111
+    if-ge v3, v0, :cond_113
 
-    if-ltz v10, :cond_111
+    if-ltz v11, :cond_113
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->REASONS:[Ljava/lang/String;
 
     array-length v0, v0
 
-    if-lt v10, v0, :cond_17
+    if-lt v11, v0, :cond_17
 
-    goto/16 :goto_111
+    goto/16 :goto_113
 
-    .line 361
+    .line 397
     :cond_17
     if-nez p2, :cond_1f
 
@@ -1482,229 +1549,229 @@
 
     move-result-object v0
     :try_end_1d
-    .catchall {:try_start_9 .. :try_end_1d} :catchall_10e
+    .catchall {:try_start_9 .. :try_end_1d} :catchall_110
 
-    move-object v5, v0
+    move-object v6, v0
 
     goto :goto_21
 
     :cond_1f
-    move-object/from16 v5, p2
+    move-object/from16 v6, p2
 
     :goto_21
-    if-nez v5, :cond_25
+    if-nez v6, :cond_25
 
-    monitor-exit v18
+    monitor-exit v19
 
     return-void
 
-    .line 362
+    .line 398
     :cond_25
     :try_start_25
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v8
+    move-result-wide v9
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    move-result-wide v6
+    move-result-wide v7
 
-    .line 363
-    invoke-static {v2, v10, v5, v8, v9}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->observeFailure(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)V
+    .line 399
+    invoke-static {v3, v11, v6, v9, v10}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->observeFailure(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)V
 
-    .line 364
+    .line 400
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->COUNTS:[[[J
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v1, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     aget-object v0, v0, v1
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v3
 
-    aget-wide v0, v0, v10
+    aget-wide v0, v0, v11
 
-    .line 365
-    const-wide v3, 0x7fffffffffffffffL
+    .line 401
+    const-wide v4, 0x7fffffffffffffffL
 
-    cmp-long v3, v0, v3
+    cmp-long v2, v0, v4
 
-    if-nez v3, :cond_44
+    if-nez v2, :cond_44
 
     goto :goto_47
 
     :cond_44
-    const-wide/16 v3, 0x1
+    const-wide/16 v4, 0x1
 
-    add-long/2addr v0, v3
+    add-long/2addr v0, v4
 
     :goto_47
-    move-wide v11, v0
+    move-wide v12, v0
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->COUNTS:[[[J
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v1, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     aget-object v0, v0, v1
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v3
 
-    aput-wide v11, v0, v10
+    aput-wide v12, v0, v11
 
-    .line 366
+    .line 402
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST:[[[J
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v1, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     aget-object v0, v0, v1
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v3
 
-    aget-wide v0, v0, v10
+    aget-wide v0, v0, v11
 
-    .line 367
-    const/4 v3, 0x2
+    .line 403
+    const/4 v2, 0x2
 
-    if-le v2, v3, :cond_6f
+    if-le v3, v2, :cond_6f
 
-    const/16 v3, 0xa
+    const/16 v2, 0xa
 
-    if-lt v2, v3, :cond_67
+    if-lt v3, v2, :cond_67
 
-    const/16 v3, 0x11
+    const/16 v2, 0x11
 
-    if-le v2, v3, :cond_6f
+    if-le v3, v2, :cond_6f
 
     :cond_67
-    const/16 v3, 0x24
+    const/16 v2, 0x24
 
-    if-lt v2, v3, :cond_6c
+    if-lt v3, v2, :cond_6c
 
     goto :goto_6f
 
     :cond_6c
-    const-wide/16 v3, 0xfa
+    const-wide/16 v4, 0xfa
 
     goto :goto_71
 
     :cond_6f
     :goto_6f
-    const-wide/16 v3, 0x1388
+    const-wide/16 v4, 0x1388
 
-    .line 368
+    .line 404
     :goto_71
-    sget-object v13, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    iget v14, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v14, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
-    aget-object v13, v13, v14
+    aget-object v2, v2, v14
 
-    aget-object v13, v13, v2
+    aget-object v2, v2, v3
 
-    aget-object v13, v13, v10
+    aget-object v2, v2, v11
 
-    .line 369
-    invoke-static {v13, v5}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sameTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
+    .line 405
+    invoke-static {v2, v6}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sameTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
 
-    move-result v13
+    move-result v2
 
-    .line 370
-    const/16 v19, 0x0
+    .line 406
+    const/16 v20, 0x0
 
     if-eqz p3, :cond_95
 
-    if-eqz v13, :cond_93
+    if-eqz v2, :cond_93
 
-    sget-object v13, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->NETEASE_LAST_STATE:[I
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->NETEASE_LAST_STATE:[I
 
-    add-int/lit8 v14, v2, -0x1f
+    add-int/lit8 v14, v3, -0x1f
 
-    aget v13, v13, v14
+    aget v2, v2, v14
 
     invoke-virtual/range {p3 .. p3}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->fingerprint()I
 
     move-result v14
     :try_end_8f
-    .catchall {:try_start_25 .. :try_end_8f} :catchall_10e
+    .catchall {:try_start_25 .. :try_end_8f} :catchall_110
 
-    if-ne v13, v14, :cond_93
+    if-ne v2, v14, :cond_93
 
-    const/4 v13, 0x1
+    const/4 v2, 0x1
 
     goto :goto_95
 
     :cond_93
-    move/from16 v13, v19
+    move/from16 v2, v20
 
-    .line 371
+    .line 407
     :cond_95
     :goto_95
-    if-eqz v13, :cond_a5
+    if-eqz v2, :cond_a5
 
-    const-wide/16 v13, 0x0
+    const-wide/16 v14, 0x0
 
-    cmp-long v13, v0, v13
+    cmp-long v2, v0, v14
 
-    if-eqz v13, :cond_a5
+    if-eqz v2, :cond_a5
 
-    sub-long v0, v8, v0
+    sub-long v0, v9, v0
 
-    cmp-long v0, v0, v3
+    cmp-long v0, v0, v4
 
     if-gez v0, :cond_a5
 
-    monitor-exit v18
+    monitor-exit v19
 
     return-void
 
-    .line 372
+    .line 408
     :cond_a5
     if-eqz p3, :cond_b1
 
     :try_start_a7
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->NETEASE_LAST_STATE:[I
 
-    add-int/lit8 v1, v2, -0x1f
+    add-int/lit8 v1, v3, -0x1f
 
     invoke-virtual/range {p3 .. p3}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;->fingerprint()I
 
-    move-result v3
+    move-result v2
 
-    aput v3, v0, v1
+    aput v2, v0, v1
 
-    .line 373
+    .line 409
     :cond_b1
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v1, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     aget-object v0, v0, v1
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v3
 
-    aput-object v5, v0, v10
+    aput-object v6, v0, v11
 
-    .line 374
+    .line 410
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LAST:[[[J
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
+    iget v1, v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     aget-object v0, v0, v1
 
-    aget-object v0, v0, v2
+    aget-object v0, v0, v3
 
-    aput-wide v8, v0, v10
+    aput-wide v9, v0, v11
 
-    .line 375
+    .line 411
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
-    move-result-wide v13
+    move-result-wide v14
 
-    .line 376
-    sget-wide v15, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sourceOverflow:J
+    .line 412
+    sget-wide v16, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sourceOverflow:J
 
-    .line 378
+    .line 414
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
     invoke-virtual {v0}, Ljava/util/concurrent/ThreadPoolExecutor;->getQueue()Ljava/util/concurrent/BlockingQueue;
@@ -1719,29 +1786,29 @@
 
     if-gt v0, v1, :cond_e5
 
-    .line 379
+    .line 415
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    invoke-static/range {v19 .. v19}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->rejected(Z)V
+    invoke-static/range {v20 .. v20}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->rejected(Z)V
     :try_end_e3
-    .catchall {:try_start_a7 .. :try_end_e3} :catchall_10e
+    .catchall {:try_start_a7 .. :try_end_e3} :catchall_110
 
-    monitor-exit v18
+    monitor-exit v19
 
     return-void
 
-    .line 381
+    .line 417
     :cond_e5
     :try_start_e5
-    invoke-static {v2, v10, v5, v8, v9}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->retain(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)Z
+    invoke-static {v3, v11, v6, v9, v10}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->retain(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)Z
 
-    move-result v17
+    move-result v18
     :try_end_e9
-    .catchall {:try_start_e5 .. :try_end_e9} :catchall_10e
+    .catchall {:try_start_e5 .. :try_end_e9} :catchall_110
 
-    .line 382
+    .line 418
     :try_start_e9
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
@@ -1749,64 +1816,66 @@
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;
 
-    move-object/from16 v4, p3
+    move-object/from16 v5, p3
 
-    move-object/from16 v3, p4
+    move-object/from16 v4, p4
 
-    move-object/from16 v20, v1
+    move-object/from16 v2, p5
 
-    move-object/from16 v1, p5
+    move-object/from16 v21, v1
 
-    invoke-direct/range {v0 .. v17}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;-><init>(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;JJIJJJZ)V
+    move-object/from16 v1, p6
 
-    move-object/from16 v1, v20
+    invoke-direct/range {v0 .. v18}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;-><init>(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;JJIJJJZ)V
+
+    move-object/from16 v1, v21
 
     invoke-virtual {v1, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
 
-    .line 398
-    invoke-static/range {v19 .. v19}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->enqueued(Z)V
-    :try_end_101
-    .catch Ljava/lang/RuntimeException; {:try_start_e9 .. :try_end_101} :catch_102
-    .catchall {:try_start_e9 .. :try_end_101} :catchall_10e
+    .line 434
+    invoke-static/range {v20 .. v20}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->enqueued(Z)V
+    :try_end_103
+    .catch Ljava/lang/RuntimeException; {:try_start_e9 .. :try_end_103} :catch_104
+    .catchall {:try_start_e9 .. :try_end_103} :catchall_110
 
-    goto :goto_10b
+    goto :goto_10d
 
-    .line 399
-    :catch_102
+    .line 435
+    :catch_104
     move-exception v0
 
-    :try_start_103
+    :try_start_105
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    invoke-static/range {v19 .. v19}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->rejected(Z)V
-    :try_end_10b
-    .catchall {:try_start_103 .. :try_end_10b} :catchall_10e
+    invoke-static/range {v20 .. v20}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->rejected(Z)V
+    :try_end_10d
+    .catchall {:try_start_105 .. :try_end_10d} :catchall_110
 
-    :goto_10b
+    :goto_10d
     nop
 
-    .line 400
-    monitor-exit v18
+    .line 436
+    monitor-exit v19
 
     return-void
 
-    .line 359
-    :catchall_10e
+    .line 395
+    :catchall_110
     move-exception v0
 
-    :try_start_10f
-    monitor-exit v18
-    :try_end_110
-    .catchall {:try_start_10f .. :try_end_110} :catchall_10e
+    :try_start_111
+    monitor-exit v19
+    :try_end_112
+    .catchall {:try_start_111 .. :try_end_112} :catchall_110
 
     throw v0
 
-    .line 360
-    :cond_111
-    :goto_111
-    monitor-exit v18
+    .line 396
+    :cond_113
+    :goto_113
+    monitor-exit v19
 
     return-void
 .end method
@@ -1818,7 +1887,7 @@
 
     monitor-enter v0
 
-    .line 288
+    .line 321
     :try_start_3
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LATEST_FAILURE:[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
 
@@ -1826,7 +1895,7 @@
 
     aget-object v1, v1, v2
 
-    .line 289
+    .line 322
     const/4 v2, 0x1
 
     const/4 v3, 0x0
@@ -1848,7 +1917,7 @@
     :cond_17
     move p0, v3
 
-    .line 290
+    .line 323
     :goto_18
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -1899,7 +1968,7 @@
 
     move-result-object v2
 
-    .line 291
+    .line 324
     const-wide/16 v3, 0x0
 
     if-eqz p0, :cond_4a
@@ -1942,7 +2011,7 @@
 
     move-result-object v2
 
-    .line 292
+    .line 325
     if-eqz p0, :cond_69
 
     iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->count:J
@@ -1958,12 +2027,12 @@
     :try_end_71
     .catchall {:try_start_3 .. :try_end_71} :catchall_73
 
-    .line 290
+    .line 323
     monitor-exit v0
 
     return-object p0
 
-    .line 287
+    .line 320
     :catchall_73
     move-exception p0
 
@@ -1978,7 +2047,7 @@
 .method static health(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Ljava/lang/String;)V
     .registers 15
 
-    .line 229
+    .line 261
     const/4 v1, 0x1
 
     :try_start_1
@@ -1990,7 +2059,7 @@
 
     return-void
 
-    .line 230
+    .line 262
     :cond_8
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->current()Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -2000,7 +2069,7 @@
 
     return-void
 
-    .line 232
+    .line 264
     :cond_f
     if-eqz p0, :cond_29
 
@@ -2033,7 +2102,7 @@
     :cond_29
     move-object v4, v0
 
-    .line 233
+    .line 265
     :goto_2a
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -2043,15 +2112,15 @@
 
     move-result-wide v7
 
-    .line 234
+    .line 266
     sget-wide v11, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sourceOverflow:J
 
-    .line 235
+    .line 267
     invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->failureFields(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Ljava/lang/String;
 
     move-result-object v10
 
-    .line 236
+    .line 268
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
     new-instance v3, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;
@@ -2062,12 +2131,12 @@
 
     invoke-virtual {p0, v3}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
 
-    .line 255
+    .line 287
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->enqueued(Z)V
     :try_end_46
     .catchall {:try_start_1 .. :try_end_46} :catchall_47
 
-    .line 256
+    .line 288
     goto :goto_50
 
     :catchall_47
@@ -2079,7 +2148,7 @@
 
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->rejected(Z)V
 
-    .line 257
+    .line 289
     :goto_50
     return-void
 .end method
@@ -2087,116 +2156,144 @@
 .method private static isFailure(II)Z
     .registers 7
 
-    .line 272
+    .line 304
+    const/16 v0, 0x30
+
+    const/4 v1, 0x1
+
+    if-eq p0, v0, :cond_60
+
+    const/16 v0, 0x33
+
+    const/16 v2, 0xf
+
+    if-ne p0, v0, :cond_e
+
+    if-ne p1, v2, :cond_e
+
+    goto :goto_60
+
+    .line 305
+    :cond_e
     const/16 v0, 0x29
 
-    const/4 v1, 0x4
+    const/4 v3, 0x4
 
-    const/4 v2, 0x0
+    const/4 v4, 0x0
 
-    const/4 v3, 0x1
+    if-lt p0, v0, :cond_37
 
-    if-lt p0, v0, :cond_2a
-
-    .line 273
+    .line 306
     const/16 v0, 0x2b
 
-    const/16 v4, 0xf
-
-    if-eq p0, v0, :cond_1a
+    if-eq p0, v0, :cond_26
 
     const/16 v0, 0x2c
 
-    if-ne p0, v0, :cond_12
+    if-ne p0, v0, :cond_1d
 
-    goto :goto_1a
+    goto :goto_26
 
-    .line 275
-    :cond_12
+    .line 308
+    :cond_1d
     const/16 v0, 0x2d
 
-    if-ne p0, v0, :cond_19
+    if-ne p0, v0, :cond_24
 
-    if-ne p1, v4, :cond_19
+    if-ne p1, v2, :cond_24
 
-    move v2, v3
+    goto :goto_25
 
-    :cond_19
-    return v2
+    :cond_24
+    move v1, v4
 
-    .line 274
-    :cond_1a
-    :goto_1a
+    :goto_25
+    return v1
+
+    .line 307
+    :cond_26
+    :goto_26
     const/4 p0, 0x3
 
-    if-eq p1, p0, :cond_28
+    if-eq p1, p0, :cond_36
 
-    if-eq p1, v1, :cond_28
+    if-eq p1, v3, :cond_36
 
     const/4 p0, 0x5
 
-    if-eq p1, p0, :cond_28
+    if-eq p1, p0, :cond_36
 
-    if-eq p1, v4, :cond_28
+    if-eq p1, v2, :cond_36
 
     const/16 p0, 0x18
 
-    if-ne p1, p0, :cond_29
+    if-ne p1, p0, :cond_35
 
-    :cond_28
-    move v2, v3
+    goto :goto_36
 
-    :cond_29
-    return v2
+    :cond_35
+    move v1, v4
 
-    .line 277
-    :cond_2a
+    :cond_36
+    :goto_36
+    return v1
+
+    .line 310
+    :cond_37
     const/16 v0, 0x28
 
-    if-eq p0, v0, :cond_51
+    if-eq p0, v0, :cond_5e
 
     const/16 v0, 0x1f
 
-    if-lt p0, v0, :cond_36
+    if-lt p0, v0, :cond_43
 
     const/16 v0, 0x22
 
-    if-le p0, v0, :cond_51
+    if-le p0, v0, :cond_5e
 
-    :cond_36
-    if-gt p1, v3, :cond_50
+    :cond_43
+    if-gt p1, v1, :cond_5d
 
     const/4 p1, 0x2
 
-    if-eq p0, p1, :cond_50
+    if-eq p0, p1, :cond_5d
 
-    if-eq p0, v1, :cond_50
+    if-eq p0, v3, :cond_5d
 
     const/4 p1, 0x6
 
-    if-eq p0, p1, :cond_50
+    if-eq p0, p1, :cond_5d
 
     const/16 p1, 0x9
 
-    if-eq p0, p1, :cond_50
+    if-eq p0, p1, :cond_5d
 
     const/16 p1, 0xc
 
-    if-eq p0, p1, :cond_50
+    if-eq p0, p1, :cond_5d
 
     const/16 p1, 0x10
 
-    if-eq p0, p1, :cond_50
+    if-eq p0, p1, :cond_5d
 
     const/16 p1, 0x16
 
-    if-ne p0, p1, :cond_51
+    if-ne p0, p1, :cond_5e
 
-    :cond_50
-    move v2, v3
+    :cond_5d
+    goto :goto_5f
 
-    :cond_51
-    return v2
+    :cond_5e
+    move v1, v4
+
+    :goto_5f
+    return v1
+
+    .line 304
+    :cond_60
+    :goto_60
+    return v1
 .end method
 
 .method public static declared-synchronized neteaseDirectory(ZIZ)V
@@ -2206,7 +2303,7 @@
 
     monitor-enter v0
 
-    .line 181
+    .line 184
     const/4 v1, 0x0
 
     const/4 v2, 0x1
@@ -2227,7 +2324,7 @@
     :cond_d
     const/4 p1, 0x2
 
-    .line 182
+    .line 185
     :goto_e
     if-eqz p2, :cond_13
 
@@ -2245,7 +2342,7 @@
     :cond_18
     const/16 v3, 0x29
 
-    .line 183
+    .line 186
     :goto_1a
     const/16 v4, 0x8
 
@@ -2265,7 +2362,7 @@
 
     invoke-direct {v5, p2, p0, p1, v1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;-><init>(IIII)V
 
-    .line 182
+    .line 185
     const/16 p0, 0x22
 
     invoke-static {p0, v3, v4, v5}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;)V
@@ -2274,7 +2371,7 @@
 
     goto :goto_35
 
-    .line 184
+    .line 187
     :catchall_2f
     move-exception p0
 
@@ -2288,12 +2385,12 @@
     :goto_35
     nop
 
-    .line 185
+    .line 188
     monitor-exit v0
 
     return-void
 
-    .line 180
+    .line 183
     :catchall_38
     move-exception p0
 
@@ -2312,7 +2409,7 @@
 
     monitor-enter v0
 
-    .line 150
+    .line 153
     const/4 v1, 0x3
 
     if-nez p0, :cond_8
@@ -2354,7 +2451,7 @@
     :goto_1d
     sput p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlagValue:I
 
-    .line 151
+    .line 154
     sget-wide v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseReadSequence:J
 
     const-wide v4, 0x7fffffffffffffffL
@@ -2371,7 +2468,7 @@
 
     sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseReadSequence:J
 
-    .line 152
+    .line 155
     :cond_31
     if-eqz p1, :cond_36
 
@@ -2387,7 +2484,7 @@
 
     add-int/lit8 p1, p1, 0x22
 
-    .line 153
+    .line 156
     const/16 v2, 0x8
 
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->source(I)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -2398,14 +2495,14 @@
 
     invoke-direct {v3, v1, v1, v1, v1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;-><init>(IIII)V
 
-    .line 152
+    .line 155
     invoke-static {p0, p1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;)V
     :try_end_4a
     .catchall {:try_start_8 .. :try_end_4a} :catchall_4b
 
     goto :goto_51
 
-    .line 154
+    .line 157
     :catchall_4b
     move-exception p0
 
@@ -2419,12 +2516,12 @@
     :goto_51
     nop
 
-    .line 155
+    .line 158
     monitor-exit v0
 
     return-void
 
-    .line 149
+    .line 152
     :catchall_54
     move-exception p0
 
@@ -2443,7 +2540,7 @@
 
     monitor-enter v0
 
-    .line 159
+    .line 162
     if-eqz p1, :cond_8
 
     const/16 v1, 0x26
@@ -2463,7 +2560,7 @@
 
     new-instance v3, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;
 
-    .line 160
+    .line 163
     if-eqz p1, :cond_16
 
     const/4 p1, 0x1
@@ -2478,7 +2575,7 @@
 
     invoke-direct {v3, p0, p1, v4, v4}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;-><init>(IIII)V
 
-    .line 159
+    .line 162
     const/16 p0, 0x21
 
     invoke-static {p0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;)V
@@ -2487,7 +2584,7 @@
 
     goto :goto_27
 
-    .line 161
+    .line 164
     :catchall_21
     move-exception p0
 
@@ -2501,12 +2598,12 @@
     :goto_27
     nop
 
-    .line 162
+    .line 165
     monitor-exit v0
 
     return-void
 
-    .line 158
+    .line 161
     :catchall_2a
     move-exception p0
 
@@ -2521,7 +2618,7 @@
 .method public static neteaseSource8(Ljava/lang/Object;)I
     .registers 8
 
-    .line 166
+    .line 169
     const/4 v0, 0x2
 
     :try_start_1
@@ -2539,7 +2636,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 167
+    .line 170
     invoke-virtual {v1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -2550,11 +2647,11 @@
 
     return v0
 
-    .line 168
+    .line 171
     :cond_18
     check-cast p0, Ljava/util/List;
 
-    .line 169
+    .line 172
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v1
@@ -2565,7 +2662,7 @@
 
     return v0
 
-    .line 170
+    .line 173
     :cond_23
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -2586,7 +2683,7 @@
 
     if-eqz v1, :cond_27
 
-    .line 171
+    .line 174
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
@@ -2605,14 +2702,14 @@
 
     move-result-object v1
 
-    .line 172
+    .line 175
     instance-of v3, v1, Ljava/lang/Integer;
 
     if-nez v3, :cond_4b
 
     return v0
 
-    .line 173
+    .line 176
     :cond_4b
     check-cast v1, Ljava/lang/Integer;
 
@@ -2628,11 +2725,11 @@
 
     return v2
 
-    .line 175
+    .line 178
     :cond_56
     return v3
 
-    .line 176
+    .line 179
     :catchall_57
     move-exception p0
 
@@ -2642,7 +2739,7 @@
 .method private static observeFailure(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)V
     .registers 8
 
-    .line 280
+    .line 313
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->isFailure(II)Z
 
     move-result v0
@@ -2651,7 +2748,7 @@
 
     return-void
 
-    .line 281
+    .line 314
     :cond_7
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FAILURES:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
 
@@ -2663,7 +2760,7 @@
 
     aget-object v0, v0, p1
 
-    .line 282
+    .line 315
     if-nez v0, :cond_27
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
@@ -2686,7 +2783,7 @@
 
     iput p1, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->reason:I
 
-    .line 283
+    .line 316
     :cond_27
     iget-object p0, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -2704,7 +2801,7 @@
 
     iput-wide p0, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->count:J
 
-    .line 284
+    .line 317
     :cond_37
     iput-wide p3, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->last:J
 
@@ -2724,7 +2821,7 @@
 
     iput-wide p0, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;->count:J
 
-    .line 285
+    .line 318
     :cond_4b
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->LATEST_FAILURE:[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;
 
@@ -2732,21 +2829,21 @@
 
     aput-object v0, p0, p1
 
-    .line 286
+    .line 319
     return-void
 .end method
 
 .method public static record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
     .registers 4
 
-    .line 347
+    .line 380
     const/16 v0, 0x1f
 
     if-lt p0, v0, :cond_5
 
     return-void
 
-    .line 348
+    .line 381
     :cond_5
     :try_start_5
     invoke-static {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
@@ -2762,7 +2859,7 @@
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    .line 349
+    .line 382
     :goto_f
     return-void
 .end method
@@ -2770,7 +2867,7 @@
 .method public static repair(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
     .registers 4
 
-    .line 343
+    .line 376
     const/16 v0, 0x24
 
     if-lt p0, v0, :cond_1a
@@ -2787,7 +2884,7 @@
 
     goto :goto_1a
 
-    .line 344
+    .line 377
     :cond_f
     :try_start_f
     invoke-static {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
@@ -2803,11 +2900,11 @@
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    .line 345
+    .line 378
     :goto_19
     return-void
 
-    .line 343
+    .line 376
     :cond_1a
     :goto_1a
     return-void
@@ -2820,7 +2917,7 @@
 
     monitor-enter v1
 
-    .line 122
+    .line 125
     const/4 v2, 0x0
 
     :try_start_4
@@ -2836,7 +2933,7 @@
 
     return-object v2
 
-    .line 123
+    .line 126
     :cond_c
     :try_start_c
     new-instance v3, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -2859,7 +2956,7 @@
 
     invoke-direct/range {v3 .. v13}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJLcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
 
-    .line 124
+    .line 127
     const/4 v0, 0x0
 
     :goto_21
@@ -2894,13 +2991,13 @@
 
     goto :goto_21
 
-    .line 125
+    .line 128
     :cond_3c
     monitor-exit v1
 
     return-object v3
 
-    .line 126
+    .line 129
     :catchall_3e
     move-exception v0
 
@@ -2912,12 +3009,12 @@
 .method private static retain(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;J)Z
     .registers 12
 
-    .line 302
+    .line 335
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->isFailure(II)Z
 
     move-result v0
 
-    .line 303
+    .line 336
     const/4 v1, 0x0
 
     const/4 v2, 0x1
@@ -2971,7 +3068,7 @@
     :goto_2f
     move v3, v2
 
-    .line 305
+    .line 338
     :goto_30
     const/16 v4, 0x1f
 
@@ -2986,7 +3083,7 @@
 
     if-eqz v3, :cond_42
 
-    .line 306
+    .line 339
     :cond_3c
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_SUPPRESSED:Ljava/util/concurrent/atomic/AtomicLong;
 
@@ -2994,7 +3091,7 @@
 
     return v1
 
-    .line 308
+    .line 341
     :cond_42
     sget-object v3, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -3006,12 +3103,12 @@
 
     aget-object v3, v3, p1
 
-    .line 309
+    .line 342
     invoke-static {v3, p2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sameTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
 
     move-result v3
 
-    .line 310
+    .line 343
     if-eqz v3, :cond_7b
 
     sget-object v3, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_AT:[[[J
@@ -3048,14 +3145,14 @@
 
     if-gez v3, :cond_7b
 
-    .line 311
+    .line 344
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_SUPPRESSED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
     return v1
 
-    .line 313
+    .line 346
     :cond_7b
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->eventAdmission(Z)Z
 
@@ -3065,7 +3162,7 @@
 
     return v1
 
-    .line 314
+    .line 347
     :cond_82
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->RETAINED_TRACE:[[[Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
@@ -3087,14 +3184,14 @@
 
     aput-wide p3, p0, p1
 
-    .line 315
+    .line 348
     return v2
 .end method
 
 .method private static sameFailureScope(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
     .registers 7
 
-    .line 296
+    .line 329
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2b
@@ -3103,7 +3200,7 @@
 
     goto :goto_2b
 
-    .line 297
+    .line 330
     :cond_6
     iget-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->desktop:J
 
@@ -3140,7 +3237,7 @@
     :cond_25
     return v0
 
-    .line 299
+    .line 332
     :cond_26
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->sameTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
 
@@ -3148,7 +3245,7 @@
 
     return p0
 
-    .line 296
+    .line 329
     :cond_2b
     :goto_2b
     return v0
@@ -3157,7 +3254,7 @@
 .method private static sameTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Z
     .registers 6
 
-    .line 267
+    .line 299
     if-eqz p0, :cond_52
 
     if-eqz p1, :cond_52
@@ -3252,7 +3349,7 @@
 .method public static search(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;[I)V
     .registers 9
 
-    .line 202
+    .line 205
     if-eqz p0, :cond_a3
 
     :try_start_2
@@ -3276,16 +3373,16 @@
 
     goto/16 :goto_a3
 
-    .line 203
+    .line 206
     :cond_14
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;
 
     invoke-direct {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;-><init>([I)V
 
-    .line 204
+    .line 207
     iget-object p1, v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;->values:[I
 
-    .line 205
+    .line 208
     const/4 v1, 0x0
 
     move v2, v1
@@ -3316,7 +3413,7 @@
     :goto_2f
     return-void
 
-    .line 206
+    .line 209
     :cond_30
     const/4 v2, 0x3
 
@@ -3340,7 +3437,7 @@
 
     goto :goto_32
 
-    .line 207
+    .line 210
     :cond_40
     aget v4, p1, v3
 
@@ -3376,7 +3473,7 @@
 
     goto :goto_9b
 
-    .line 208
+    .line 211
     :cond_5f
     aget v6, p1, v3
 
@@ -3398,7 +3495,7 @@
     :goto_6e
     return-void
 
-    .line 209
+    .line 212
     :cond_6f
     const/16 v3, 0xe
 
@@ -3430,7 +3527,7 @@
     :goto_85
     return-void
 
-    .line 210
+    .line 213
     :cond_86
     aget v3, p1, v5
 
@@ -3449,7 +3546,7 @@
 
     return-void
 
-    .line 211
+    .line 214
     :cond_94
     const/16 p1, 0x23
 
@@ -3459,15 +3556,15 @@
     :try_end_9a
     .catchall {:try_start_2 .. :try_end_9a} :catchall_9c
 
-    .line 212
+    .line 215
     goto :goto_a2
 
-    .line 207
+    .line 210
     :cond_9b
     :goto_9b
     return-void
 
-    .line 212
+    .line 215
     :catchall_9c
     move-exception p0
 
@@ -3475,11 +3572,11 @@
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    .line 213
+    .line 216
     :goto_a2
     return-void
 
-    .line 202
+    .line 205
     :cond_a3
     :goto_a3
     return-void
@@ -3488,7 +3585,7 @@
 .method static searchCandidates(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;[I)V
     .registers 9
 
-    .line 217
+    .line 220
     if-eqz p0, :cond_27
 
     :try_start_2
@@ -3508,7 +3605,7 @@
 
     goto :goto_27
 
-    .line 218
+    .line 221
     :cond_11
     new-instance v6, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;
 
@@ -3528,7 +3625,7 @@
     :try_end_1f
     .catchall {:try_start_2 .. :try_end_1f} :catchall_20
 
-    .line 219
+    .line 222
     goto :goto_26
 
     :catchall_20
@@ -3538,11 +3635,11 @@
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
 
-    .line 220
+    .line 223
     :goto_26
     return-void
 
-    .line 217
+    .line 220
     :cond_27
     :goto_27
     return-void
@@ -3555,7 +3652,7 @@
 
     monitor-enter v0
 
-    .line 88
+    .line 91
     const/4 v1, 0x1
 
     if-lt p0, v1, :cond_c
@@ -3568,7 +3665,7 @@
 
     return p0
 
-    .line 89
+    .line 92
     :cond_c
     const/16 v1, -0x3e9
 
@@ -3580,7 +3677,7 @@
 
     return p0
 
-    .line 90
+    .line 93
     :cond_14
     const/16 v1, -0x3ea
 
@@ -3592,14 +3689,14 @@
 
     return p0
 
-    .line 91
+    .line 94
     :cond_1c
     :try_start_1c
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object p0
 
-    .line 92
+    .line 95
     const/4 v1, 0x0
 
     if-eqz p0, :cond_95
@@ -3612,11 +3709,11 @@
 
     goto :goto_95
 
-    .line 93
+    .line 96
     :cond_2a
     iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->packageName:Ljava/lang/String;
 
-    .line 96
+    .line 99
     if-eqz p0, :cond_93
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
@@ -3637,7 +3734,7 @@
 
     goto :goto_93
 
-    .line 97
+    .line 100
     :cond_3f
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->FIXED_KEYS:[Ljava/lang/String;
 
@@ -3669,7 +3766,7 @@
 
     goto :goto_42
 
-    .line 98
+    .line 101
     :cond_55
     :try_start_55
     sget v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->registered:I
@@ -3703,7 +3800,7 @@
 
     return v1
 
-    .line 99
+    .line 102
     :cond_70
     :try_start_70
     sget v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->registered:I
@@ -3744,21 +3841,21 @@
 
     return v1
 
-    .line 96
+    .line 99
     :cond_93
     :goto_93
     monitor-exit v0
 
     return v1
 
-    .line 92
+    .line 95
     :cond_95
     :goto_95
     monitor-exit v0
 
     return v1
 
-    .line 87
+    .line 90
     :catchall_97
     move-exception p0
 
@@ -3773,7 +3870,7 @@
 .method public static source(I)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
     .registers 13
 
-    .line 106
+    .line 109
     :try_start_0
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
@@ -3801,13 +3898,261 @@
 
     return-object v1
 
-    .line 107
+    .line 110
     :catchall_17
     move-exception v0
 
     const/4 p0, 0x0
 
     return-object p0
+.end method
+
+.method public static strictOwner(IILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;JJJJIZZ)V
+    .registers 45
+
+    .line 246
+    move/from16 v0, p0
+
+    move/from16 v6, p1
+
+    move-object/from16 v1, p2
+
+    move/from16 v7, p11
+
+    const/16 v2, 0x2f
+
+    if-lt v0, v2, :cond_af
+
+    const/16 v3, 0x33
+
+    if-gt v0, v3, :cond_af
+
+    if-ltz v6, :cond_af
+
+    const/16 v3, 0x37
+
+    if-gt v6, v3, :cond_af
+
+    const-wide/16 v3, 0x0
+
+    cmp-long v5, p3, v3
+
+    if-ltz v5, :cond_af
+
+    cmp-long v5, p5, v3
+
+    if-ltz v5, :cond_af
+
+    cmp-long v5, p7, v3
+
+    if-ltz v5, :cond_af
+
+    cmp-long v5, p9, v3
+
+    if-ltz v5, :cond_af
+
+    if-ltz v7, :cond_af
+
+    const/4 v5, 0x3
+
+    if-le v7, v5, :cond_2f
+
+    goto/16 :goto_af
+
+    .line 248
+    :cond_2f
+    const/4 v5, 0x1
+
+    const/4 v8, 0x0
+
+    if-ne v0, v2, :cond_35
+
+    move v10, v8
+
+    goto :goto_51
+
+    :cond_35
+    const/16 v2, 0x30
+
+    if-ne v0, v2, :cond_3c
+
+    const/4 v2, 0x7
+
+    move v10, v2
+
+    goto :goto_51
+
+    .line 249
+    :cond_3c
+    const/16 v2, 0x31
+
+    if-ne v0, v2, :cond_42
+
+    move v10, v5
+
+    goto :goto_51
+
+    :cond_42
+    const/16 v9, 0x32
+
+    if-ne v0, v9, :cond_4a
+
+    const/16 v2, 0xa
+
+    move v10, v2
+
+    goto :goto_51
+
+    .line 250
+    :cond_4a
+    if-ne v6, v2, :cond_50
+
+    const/16 v2, 0xf
+
+    move v10, v2
+
+    goto :goto_51
+
+    :cond_50
+    move v10, v8
+
+    .line 252
+    :goto_51
+    if-eqz p13, :cond_55
+
+    move v2, v5
+
+    goto :goto_56
+
+    :cond_55
+    move v2, v8
+
+    :goto_56
+    const/4 v9, 0x2
+
+    mul-int/2addr v9, v2
+
+    add-int v9, p12, v9
+
+    const/4 v2, 0x4
+
+    mul-int/2addr v2, v9
+
+    add-int/2addr v2, v7
+
+    const/16 v9, 0x40
+
+    mul-int/2addr v9, v2
+
+    add-int v29, v6, v9
+
+    .line 253
+    :try_start_62
+    new-instance v11, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    if-nez v1, :cond_68
+
+    move-wide v13, v3
+
+    goto :goto_6b
+
+    :cond_68
+    iget-wide v12, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
+
+    move-wide v13, v12
+
+    :goto_6b
+    if-nez v1, :cond_6e
+
+    goto :goto_70
+
+    :cond_6e
+    iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+
+    :goto_70
+    move-wide v15, v3
+
+    const-wide/16 v19, 0x0
+
+    const/16 v30, 0x0
+
+    const/4 v12, 0x0
+
+    const-wide/16 v17, 0x0
+
+    move-wide/from16 v21, p3
+
+    move-wide/from16 v23, p5
+
+    move-wide/from16 v25, p7
+
+    move-wide/from16 v27, p9
+
+    invoke-direct/range {v11 .. v30}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJJJJJILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
+
+    .line 255
+    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;
+
+    if-eqz p13, :cond_89
+
+    move v9, v5
+
+    goto :goto_8a
+
+    :cond_89
+    move v9, v8
+
+    :goto_8a
+    move-wide/from16 v2, p7
+
+    move-wide/from16 v4, p9
+
+    move/from16 v8, p12
+
+    invoke-direct/range {v1 .. v9}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;-><init>(JJIIII)V
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    move/from16 p1, v0
+
+    move-object/from16 p7, v1
+
+    move-object/from16 p4, v2
+
+    move-object/from16 p5, v3
+
+    move-object/from16 p6, v4
+
+    move/from16 p2, v10
+
+    move-object/from16 p3, v11
+
+    invoke-static/range {p1 .. p7}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->enqueue(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;)V
+    :try_end_a7
+    .catchall {:try_start_62 .. :try_end_a7} :catchall_a8
+
+    .line 256
+    goto :goto_ae
+
+    :catchall_a8
+    move-exception v0
+
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->increment(Ljava/util/concurrent/atomic/AtomicLong;)J
+
+    .line 257
+    :goto_ae
+    return-void
+
+    .line 247
+    :cond_af
+    :goto_af
+    return-void
 .end method
 
 .method public static declared-synchronized track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -3817,7 +4162,7 @@
 
     monitor-enter v1
 
-    .line 112
+    .line 115
     if-nez p0, :cond_d
 
     :try_start_5
@@ -3831,13 +4176,13 @@
 
     return-object p0
 
-    .line 118
+    .line 121
     :catchall_b
     move-exception v0
 
     goto :goto_5e
 
-    .line 113
+    .line 116
     :cond_d
     const/4 v0, 0x0
 
@@ -3878,14 +4223,14 @@
 
     goto :goto_e
 
-    .line 114
+    .line 117
     :cond_2b
     :try_start_2b
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
-    .line 115
+    .line 118
     new-instance v2, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     iget v3, p0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
@@ -3910,7 +4255,7 @@
 
     invoke-direct/range {v2 .. v12}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJLcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
 
-    .line 116
+    .line 119
     sget v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->nextOwner:I
 
     add-int/lit8 v3, v0, 0x1
@@ -3933,12 +4278,12 @@
     :try_end_5c
     .catchall {:try_start_2b .. :try_end_5c} :catchall_b
 
-    .line 117
+    .line 120
     monitor-exit v1
 
     return-object v2
 
-    .line 118
+    .line 121
     :goto_5e
     monitor-exit v1
 

@@ -22,7 +22,7 @@
 .method static constructor <clinit>()V
     .registers 9
 
-    .line 318
+    .line 351
     new-instance v0, Ljava/util/concurrent/ThreadPoolExecutor;
 
     sget-object v5, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
@@ -51,7 +51,7 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
-    .line 322
+    .line 355
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->allowCoreThreadTimeOut(Z)V
@@ -62,7 +62,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 317
+    .line 350
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void

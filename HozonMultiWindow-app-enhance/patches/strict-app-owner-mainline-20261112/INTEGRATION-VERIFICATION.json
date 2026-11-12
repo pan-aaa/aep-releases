@@ -1,0 +1,16 @@
+{
+  "status": "production-integration-static-verified-awaiting-independent-review",
+  "files": {
+    "PREPARATION.json": "e926cfebde049ea4fd4e14100cf72166e242987967861f7c199593e4929e5af9",
+    "APPLICATION.json": "d51aaaff1e8ab230bd1212d94e29a4807c728b1432f7d34ef0c1163b50c03795",
+    "OFFLINE-REPORT.json": "7b4fc24e6cd30bbfc454bb188525b88b5331f7c2e31f8e48fbc1d1d3e7af3e03",
+    "validation-candidate/REPORT.json": "165ca98d8b24dd978e9ec44dded1c86453b4947ba12943467a4d4749a46ce985",
+    "validation-candidate/SDK-ACTUAL-HOST-ABI.json": "ee3509e25b2ca6aceb24945508d092ff317df4b11f5b4051d6fb448760b3291a",
+    "validation-candidate/READBACK-MISMATCHES.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "generationReport": ".work/feature-generation-7ou7p3ud/report.json",
+  "generationSha256": "5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd",
+  "runtimeVerified": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false
+}

@@ -1,0 +1,91 @@
+{
+  "status": "preflight-passed-awaiting-root-diff-inspection",
+  "v222InputsVerified": 14679,
+  "reviewResultSha256": "57c820946e64e448140fa0a98f41a6fbbad9686ae3b73f382da2662faebe5f4c",
+  "files": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "e1835d05b10889eb6141d42e15db41ab79d17b18c54a1f0a00a008cc4f889044",
+      "afterSha256": "c2debb75ba71faa3f8caa2a043332afb8c123f82559fef5c851ef5be3d524e5b",
+      "diff": "diffs/OfflineMusicDiagnostics.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "3383ef614a5efc9855eee7b09daa36f53737997a63790e2dcac444961dc3bbc8",
+      "afterSha256": "5c66d6c31992b70a26e1f9a7ef3bd110678d5817f71f683fe13418094238a5ba",
+      "diff": "diffs/BrowserSession.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "beforeSha256": "8dc2cf92c7db3002a378d15da6c8b93ad695729cfabcbf173cd9aef97092df9e",
+      "afterSha256": "564d6953795821a748ef5ba74bb06d5b2fccaa729bc6502ffea47f1461734f82",
+      "diff": "diffs/SelectedObservationOwner.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "beforeSha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336",
+      "afterSha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6",
+      "diff": "diffs/SelectionGuard.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "beforeSha256": "031df22a668ce3eb90f34d095e488702eded4a07cb9aa8a63fc9d2973e9758c6",
+      "afterSha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511",
+      "diff": "diffs/SourceDirectory.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "a1aa1cec0ac2a58a030163665b5ab5c0b2e759828ddc097eb208e5e2d2b2405d",
+      "afterSha256": "8a681031a107e090ad58e66da3cfa95d0ba232af6c470bdcaf596b329e0f701a",
+      "diff": "diffs/SourceRuntime.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "source": "patches/strict-app-owner-followup-r3-20261112/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "beforeSha256": null,
+      "afterSha256": "e742bb6f3413cb5adf7e229e8c8dbb9e5d42b6f8ba49d847d642dcf197242251",
+      "diff": "diffs/StrictAppSelectionOwner.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/inputs/qq-r2/QqSelectionGuard.java",
+      "beforeSha256": null,
+      "afterSha256": "013e2acef3de1f5e6e9041c5d7b71d1b7c1b139d4d44bd6cf2a5f26cec279d1e",
+      "diff": "diffs/QqSelectionGuard.java.diff"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/QqServiceBinding.java",
+      "source": "patches/strict-app-owner-followup-r2-20261112/inputs/qq-r2/QqServiceBinding.java",
+      "beforeSha256": null,
+      "afterSha256": "1f38f38478a32b0a54f0343712b692bcd6e438f45e982125bbfb325812660be8",
+      "diff": "diffs/QqServiceBinding.java.diff"
+    },
+    {
+      "path": "scripts/capture_music_monitor.py",
+      "source": "patches/strict-app-owner-followup-r2-20261112/scripts/capture_music_monitor.py",
+      "beforeSha256": "9a9c55002124ca7708f51603fdc8d59d93a393285e7e3b23c7e1c1f98db96893",
+      "afterSha256": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc",
+      "diff": "diffs/capture_music_monitor.py.diff"
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "source": "patches/strict-app-owner-followup-r2-20261112/scripts/offline_music_export.py",
+      "beforeSha256": "a8eec60aa6c2385196a048c41a5a024d6c73abb854fce06c27d7aef38dbe0563",
+      "afterSha256": "24a6a24264c1773108050c5c6e58ab881cfded3d3b434e49e9e6d9d5446eba57",
+      "diff": "diffs/offline_music_export.py.diff"
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "source": "patches/strict-app-owner-followup-r2-20261112/scripts/strict_owner_export.py",
+      "beforeSha256": null,
+      "afterSha256": "842513d9c80958fe693b196877f3779d3164c7b67f8b0f42a48f632aef748c67",
+      "diff": "diffs/strict_owner_export.py.diff"
+    }
+  ]
+}

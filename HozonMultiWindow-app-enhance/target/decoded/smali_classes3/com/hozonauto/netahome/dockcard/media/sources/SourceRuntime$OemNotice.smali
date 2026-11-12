@@ -58,17 +58,17 @@
 .method constructor <init>(Ljava/lang/Object;Ljava/lang/Object;ILandroid/view/View;)V
     .registers 7
 
-    .line 276
+    .line 277
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 275
+    .line 276
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->at:J
 
-    .line 277
+    .line 278
     iput p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$300()J
@@ -95,7 +95,7 @@
     :goto_1d
     iput-boolean p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->hadRoot:Z
 
-    .line 278
+    .line 279
     new-instance p3, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p3, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -108,6 +108,6 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->callback:Ljava/lang/ref/WeakReference;
 
-    .line 279
+    .line 280
     return-void
 .end method

@@ -32,12 +32,12 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;Landroid/media/session/MediaController;)V
     .registers 6
 
-    .line 337
+    .line 343
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 338
+    .line 344
     invoke-virtual {p2}, Landroid/media/session/MediaController;->getSessionToken()Landroid/media/session/MediaSession$Token;
 
     move-result-object v0
@@ -50,10 +50,10 @@
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->packageName:Ljava/lang/String;
 
-    .line 339
+    .line 345
     nop
 
-    .line 340
+    .line 346
     const/4 p2, -0x1
 
     :try_start_13
@@ -75,7 +75,7 @@
 
     iget p2, v0, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    .line 341
+    .line 347
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)Landroid/content/Context;
 
     move-result-object p1
@@ -95,7 +95,7 @@
     .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_13 .. :try_end_34} :catch_37
     .catch Ljava/lang/RuntimeException; {:try_start_13 .. :try_end_34} :catch_35
 
-    .line 342
+    .line 348
     goto :goto_3a
 
     :catch_35
@@ -109,13 +109,13 @@
     :goto_38
     const-wide/16 v0, -0x1
 
-    .line 343
+    .line 349
     :goto_3a
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->uid:I
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->updated:J
 
-    .line 344
+    .line 350
     return-void
 .end method
 
@@ -124,7 +124,7 @@
 .method valid()Z
     .registers 7
 
-    .line 346
+    .line 352
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->replaced:Z
 
     const/4 v1, 0x0
@@ -145,7 +145,7 @@
 
     goto :goto_4a
 
-    .line 347
+    .line 353
     :cond_12
     :try_start_12
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
@@ -164,7 +164,7 @@
 
     move-result-object v0
 
-    .line 348
+    .line 354
     iget-boolean v2, v0, Landroid/content/pm/ApplicationInfo;->enabled:Z
 
     if-eqz v2, :cond_45
@@ -207,7 +207,7 @@
     :cond_45
     return v1
 
-    .line 349
+    .line 355
     :catch_46
     move-exception v0
 
@@ -219,7 +219,7 @@
     :goto_49
     return v1
 
-    .line 346
+    .line 352
     :cond_4a
     :goto_4a
     return v1

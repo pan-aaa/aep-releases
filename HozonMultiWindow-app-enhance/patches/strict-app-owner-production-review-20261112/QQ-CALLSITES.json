@@ -1,0 +1,430 @@
+{
+  "actualSmaliScanned": 11299,
+  "externalServiceActiveUses": [],
+  "captureCallsites": [],
+  "ownerGetterCallsites": [],
+  "serviceOpenCallsites": [],
+  "internalServiceActiveUses": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$2.smali",
+      "line": 46,
+      "text": "invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$3.smali",
+      "line": 46,
+      "text": "invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$4.smali",
+      "line": 46,
+      "text": "invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$5.smali",
+      "line": 43,
+      "text": "invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6$1.smali",
+      "line": 61,
+      "text": "invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$1000(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;Landroid/os/IBinder;Z)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6.smali",
+      "line": 86,
+      "text": "invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$1100()Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 43,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$000(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)I"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 49,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$100(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)I"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 55,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$200(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)J"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 61,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$300(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Landroid/media/session/MediaSession$Token;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 68,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$400(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 78,
+      "text": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$400(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 96,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 112,
+      "text": "invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$500(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 124,
+      "text": "invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$600(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)I"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 128,
+      "text": "invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 136,
+      "text": "invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$800(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Landroid/os/IBinder;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 144,
+      "text": "invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$800(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Landroid/os/IBinder;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 160,
+      "text": "invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$800(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)Landroid/os/IBinder;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+      "line": 173,
+      "text": "invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->access$700(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 129,
+      "text": "sput-object v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->COMPONENT:Landroid/content/ComponentName;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 140,
+      "text": "sput-object v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 163,
+      "text": "sput-object v2, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->DESCRIPTORS:Ljava/util/concurrent/ThreadPoolExecutor;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 187,
+      "text": "invoke-direct {v1, p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$2;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 194,
+      "text": "invoke-direct {v1, p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$3;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 201,
+      "text": "invoke-direct {v1, p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$4;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 208,
+      "text": "invoke-direct {v1, p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$5;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 299,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 318,
+      "text": "invoke-static {p7, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->diagnose(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener;II)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 333,
+      "text": "invoke-static {p7, p1, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->diagnose(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener;II)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 375,
+      "text": "invoke-direct {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->finishDescriptor(Landroid/os/IBinder;Z)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 384,
+      "text": "sget-object v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 420,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 440,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 473,
+      "text": "invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 496,
+      "text": "sget-object v4, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 501,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 509,
+      "text": "invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 515,
+      "text": "sget-object v2, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 527,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 544,
+      "text": "sget-object v4, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->COMPONENT:Landroid/content/ComponentName;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 559,
+      "text": "invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 570,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 612,
+      "text": "sget-object v1, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 618,
+      "text": "sget-object v1, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 715,
+      "text": "invoke-static {v0, p1, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->diagnose(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener;II)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 861,
+      "text": "invoke-direct {p0, v6}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 883,
+      "text": "invoke-direct {p0, v6}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 934,
+      "text": "sget-object v6, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->COMPONENT:Landroid/content/ComponentName;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 946,
+      "text": "sget-object v7, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->COMPONENT:Landroid/content/ComponentName;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 972,
+      "text": "invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->disabled(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 978,
+      "text": "invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->disabled(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1027,
+      "text": "invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->signedByExaminedPlayer(Landroid/content/pm/PackageManager;)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1035,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1073,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1092,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1103,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1114,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1135,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->reject(I)Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1229,
+      "text": "invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1235,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1243,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1266,
+      "text": "invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1272,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1280,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1286,
+      "text": "sget-object p1, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1299,
+      "text": "invoke-direct {p2, p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$1;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1320,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1331,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1348,
+      "text": "new-instance v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1362,
+      "text": "invoke-direct/range {v0 .. v7}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;-><init>(Landroid/content/Context;IJLandroid/media/session/MediaController;Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard;Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1365,
+      "text": "invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->bind()V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1526,
+      "text": "sget-object v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->MAIN:Landroid/os/Handler;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1541,
+      "text": "invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1553,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1564,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1592,
+      "text": "sget-object v0, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->COMPONENT:Landroid/content/ComponentName;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1606,
+      "text": "invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->current()Z"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1614,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1626,
+      "text": "sget-object p1, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->DESCRIPTORS:Ljava/util/concurrent/ThreadPoolExecutor;"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1630,
+      "text": "invoke-direct {v0, p0, p2}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$6;-><init>(Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;Landroid/os/IBinder;)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1644,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1655,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+      "line": 1666,
+      "text": "invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;->close(I)V"
+    }
+  ],
+  "note": "Full lawful binding code is present but no external active use, open/capture call or Owner getter caller exists. Contract nested types and inlined string constants alone do not activate the binding."
+}

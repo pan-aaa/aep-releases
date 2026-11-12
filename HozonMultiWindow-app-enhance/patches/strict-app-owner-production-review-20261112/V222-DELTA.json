@@ -1,0 +1,201 @@
+{
+  "frozenInputs": 14679,
+  "currentInputs": 14706,
+  "changed": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": {
+      "before": "a1aa1cec0ac2a58a030163665b5ab5c0b2e759828ddc097eb208e5e2d2b2405d",
+      "after": "8a681031a107e090ad58e66da3cfa95d0ba232af6c470bdcaf596b329e0f701a"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali": {
+      "before": "8e3be3c57ae61967fc5b9868a250bd1f5eaf20fead7a563e671a39819a079a80",
+      "after": "7b9cdcf75e699c7f75f7061a3c27c234f7583a9162f819455cbaed406d513eee"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali": {
+      "before": "2d9fef5ccee430f484ff4d09f34560b98eccf6a0523c10f530dfdd51c16e4f1a",
+      "after": "710eab09952a6fd46fe0dfba6575ba9b37a2ab197e75108c5fadf911ddaf9e7a"
+    },
+    "metadata/release-plan.json": {
+      "before": "75bdb26c9952e3e504facbd8f982281dde89d5018008f9980e520ce0e782401a",
+      "after": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali": {
+      "before": "747fb3c1bcdbc3e4bb324e2ff9ab49016652e8731006b88e77b54e621c3ead3b",
+      "after": "7790579dd272c46a4455b8362a2dd3bb011f132afdd9162ddcede8c17ebf7156"
+    },
+    "scripts/offline_music_export.py": {
+      "before": "a8eec60aa6c2385196a048c41a5a024d6c73abb854fce06c27d7aef38dbe0563",
+      "after": "24a6a24264c1773108050c5c6e58ab881cfded3d3b434e49e9e6d9d5446eba57"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali": {
+      "before": "aac5119b17cb9ec491bee4484750e0fd6399efce6481e1dd0d0f8a418eada6a3",
+      "after": "402ea36b5df1642adae6a3fc081e8091bf54db65de241b47930be7a6e42582fb"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali": {
+      "before": "0863fe6cfdee2872cfcf16530102ad165bb5af8f234dd6133f019541dca5497b",
+      "after": "7ec3cf3787a2c1de3ebe66f76d21141e01c425e8cb84cdf0de9bc0133fb27600"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali": {
+      "before": "07f0c010a6e3bbd76a0b7b1f6bfa1c689d68355c42ebacb242da67f8b7648ca1",
+      "after": "c2424436ed6a5ef84e77aab688b5fd30f3e28216ef4c5588ef02fa2b0d7d9ebf"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali": {
+      "before": "ab5c1c3671f1085546d456694459e46b0ef535863e228c3e8be5d5600cb25a6f",
+      "after": "e6f28c8ee5d5a31c551acf5013caa8c3b328f7817ca903566a6f4fa92323ee69"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali": {
+      "before": "cf34a2a07747186c5fba8e915017f6bcc2d15df909f8254f6cd203383650dc6d",
+      "after": "d95da1aba02a9feb7cf26e67adaeb1b46728e598893e70c913021bd2b828889b"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": {
+      "before": "031df22a668ce3eb90f34d095e488702eded4a07cb9aa8a63fc9d2973e9758c6",
+      "after": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali": {
+      "before": "42d0fb4968086a461b50093dd27ac282367a6e5f325bdf2e9f64bcbae28b8ede",
+      "after": "a1d7ac3448ee7840a011f0603dc8cbb7164338ef6499ad3d619826e4442b8ca4"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali": {
+      "before": "78f649a9dd86b5b03bf15b5441b51dc103d73fc1a7fbb7abb70e81a5b152586a",
+      "after": "07fea3c26dcf16be03906719621e6c511e422c10c09ab971f7466d95a9bcde6d"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali": {
+      "before": "2d30c545fc0cf409e747fc28a05e20a0b04de55c20ecd8695e256c5637f9168e",
+      "after": "b03ce5ff6d6fbefea3c748b62a86cec29da9ad19782460444b545d9a89c6809a"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali": {
+      "before": "bee8fd7e8c3e498634777cc624bf31cb5f53d2dd2242ca89b7f58b82f830c890",
+      "after": "41124289afd60c67485a19b99ffcf3fadb44797f28141ef9c163a987fe438bd3"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java": {
+      "before": "8dc2cf92c7db3002a378d15da6c8b93ad695729cfabcbf173cd9aef97092df9e",
+      "after": "564d6953795821a748ef5ba74bb06d5b2fccaa729bc6502ffea47f1461734f82"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali": {
+      "before": "863ab8e1450a815315290d8f671e7922afa73a35babd9efd39252e50359c88ff",
+      "after": "470fd8bbac425def1159df1486677b9364b7a4ca3781c6245bf533ce115b84da"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali": {
+      "before": "67d19e50e81aacda881867c2ec7ef7008a160e0d1af8eb6a7779ba045ed25239",
+      "after": "ffc9bae48093c14503b9e31d43587e67989ce9577a89439857047eeba9718c99"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+      "before": "e1835d05b10889eb6141d42e15db41ab79d17b18c54a1f0a00a008cc4f889044",
+      "after": "c2debb75ba71faa3f8caa2a043332afb8c123f82559fef5c851ef5be3d524e5b"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali": {
+      "before": "dd397e81c5e87b3624a68143365bf44460fe7c757a17182e4d47edd338051ac9",
+      "after": "6d5ea5865f24b65afef679331513a58b7f9ab2cce8b6ad8b2bd22feebc3c71de"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali": {
+      "before": "eade4062390f495d844e598f62416f9bf6309bb4c3393ad16931406a99794842",
+      "after": "8273862b5767d2667ec48d4d3ca6e74fc1ff201584d2efcffd38eb646ae50e35"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali": {
+      "before": "244fcc875063012c5e9752a434b6185a5d1ab1bdb4995ddf53a67f4e03f4d3bb",
+      "after": "3235ca7dc7c1aebd25950254f9acc16b67e186d9889a93c2a0fb7c1693a37860"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali": {
+      "before": "d172570df2a882e8132991f910b71dba51864a269a77f0ffe22ec46323215b1d",
+      "after": "6a4b26dbaf00f1fd0a7ee1922b726424f7eff55864de4332709cafaf4b3301df"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali": {
+      "before": "6cbd9a2c68f8bdd38f45bd638a90cf770c820e44bea85e22dbbb4f0ecf1bdfd4",
+      "after": "9e146f66fee9d4e528df3a31ce4eb736028c04430140289bcdeb60a4b29742be"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": {
+      "before": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336",
+      "after": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+      "before": "3383ef614a5efc9855eee7b09daa36f53737997a63790e2dcac444961dc3bbc8",
+      "after": "5c66d6c31992b70a26e1f9a7ef3bd110678d5817f71f683fe13418094238a5ba"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali": {
+      "before": "6462e6248a796f396e1f8c9445402d0cea55ddff2f1bd720692450f78c71aa3c",
+      "after": "64c26291cf3ebd16b46478fbb2bd4c6a6968504a2185870cfc9ef1200ea3f85a"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali": {
+      "before": "64d23a2e7c0073d4a8e049f74fc3c8d7608f480e0a276ff5d83c95df8579c6d1",
+      "after": "6db648714cb2281d426d87a0da4c28c5f1e55f3633318b2096f71397371b67d0"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali": {
+      "before": "7b49ebb780336ae462bd0f66825578ccf01269d9f33a16236e3ea81781b7b5aa",
+      "after": "c87fe7ddeecbec4ba254517ef554ae58fe40580ac5a9122669e5a5a49e947344"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali": {
+      "before": "2e034772eb888c4be4bd7a4aeab80e0d8625aa74dd4a823613e8854c6e6a9302",
+      "after": "fcc3823a8e311aa4e0efd1b2a8bce33a93c52a905463054bb5f52537759e3f6b"
+    },
+    "scripts/capture_music_monitor.py": {
+      "before": "9a9c55002124ca7708f51603fdc8d59d93a393285e7e3b23c7e1c1f98db96893",
+      "after": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali": {
+      "before": "c0c1d43cc119aee4955c1c71e2c7f4d10961b894464ee2fe63285c5ce12b9b03",
+      "after": "b95fc8f3131198efbfd9f45d583da84dbb7d84f58fbc4edebdb4de83c8216b0a"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState.smali": {
+      "before": "0e199a76338f8f0093e1dd8db9eef4bea12c2dc2827aab8be95c17b3c5d35bd7",
+      "after": "b1bc53317d7a7161d1793afe571647a6d8e173db643bac821a8ff427b32d622b"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali": {
+      "before": "5f12e044823e15a2b70020a533f3d8af4121f395927d9fff5b7caf5bac93af01",
+      "after": "82e5ebbbf8c9eab5ded04cae6273c5572b8017da1b39949b98b23c6d2ab0f4dc"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali": {
+      "before": "96766a73d7997cad616cf2ed167fd37b688912659aa775486963e546d7c08766",
+      "after": "e790bc76ac0046cdc6593e031c0d8aeb7e6e88d9d799fb623ef5f7b860e61722"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali": {
+      "before": "50cd4278ff95e3d615a2ceec03e4e2652b5d991bca9888424db76ca8c2960483",
+      "after": "f4cad472e0454e745246dda274f8b5d023a9db5b2fa0c29b867e1c267c9725a0"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali": {
+      "before": "45a6a03f62d46115c80b2a6e07033bd20500a3b72c686405778d3f914cf638ec",
+      "after": "cf7d16c85636b4e833a673b815095ba770e7779de0ac5a56f6a2cbf43f4c36f4"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali": {
+      "before": "9c001c18210f49a7e0e948756fcd9dcaf11b4e12e69ce681e7ce821c52c5b6ce",
+      "after": "79fe50389d320b751e5b84d4668483c464a3e8f62f5264a92a9ea36c6391e3f7"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali": {
+      "before": "03491ae6b8dcf7ea07ae20d8688af1e8a23d62c65ee10bf2d2779a0622d790c6",
+      "after": "307cc93de21e10aba4b57ec54f711199e78eae36858fe37eaec5c9f43ac8178c"
+    },
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali": {
+      "before": "3139305b617c8aaf5139e33bfc84beefc1d3af2be7ead2a5475f07f1dcfe1417",
+      "after": "03135c4dc076f9dbcab63c0c2b8c0e47a16a917590153f0432aaa48507ab5979"
+    }
+  },
+  "added": {
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$5.smali": "872141a0f75f9d95c4201e1180077266b41a49d99b546f1113d64a1b659f7aa3",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$1.smali": "5a0f9582fc4d4ae99af12f5341d64813df450a9963d836dfca1983ad5b644bae",
+    "target/java/com/hozonauto/netahome/dockcard/media/QqServiceBinding.java": "1f38f38478a32b0a54f0343712b692bcd6e438f45e982125bbfb325812660be8",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali": "469fd79596435e2d8033e789183b58f527c9270e96dda91dba6b889413938966",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$DiagnosticListener.smali": "e6f3aed4dd3bbbd711c4c64ddb460537b6d589aef25544af7342a3bfb414aadb",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Rejected.smali": "b1359adb6c3e1176481ef18e89269df9b5ae4718ac0682c2ad56e7f774831a83",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.smali": "64e848c0aac39a42d8eaf837ad750662455c5d1d67f46ce1e56531359547e221",
+    "scripts/strict_owner_export.py": "842513d9c80958fe693b196877f3779d3164c7b67f8b0f42a48f632aef748c67",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Selection.smali": "4d0b5f7fd5edd2b6f1f9b62bd7fbde5a13ac9fd83b709e0084652aebb957d29c",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$1.smali": "8225b242fbab784e8ba72122163234fe8a5ed3fd153d9c76c81b357c1d38bb4c",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.smali": "7eb7d90a3f8f670b67d6c808628c7449cc258982f7086a9b1b072227bf32d637",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$InvalidationListener.smali": "f4565650efc670da80d07aef9937b66d836ac4be54b379137e4812a1c1dc4007",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$4.smali": "6694b90b3accdcf2e74dd39377a9f4aaa114e0352b01fc4901998e197eb5132c",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6$1.smali": "1aa7f5181b430f2b1faccac9dceb1ba48c3e9bb3ce0d46ab0dad15aca73f70a0",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Record.smali": "7f59ef8071ec7e14ad8e43ba7e0b9e1347a8f036b2a4e6f37aadcab67b02778a",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$2.smali": "399a776e6529e3625d341dd0fda41a2d27859ba59122ef357256079cf5d1c0f1",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali": "57a39a5b57bee9a64cb57917cc7198f1ff171f0a311f3e8022625671b551c3b5",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$1.smali": "13ed9b6f47a45197a331df2191ac0314e636fe1428d5e310ad2147d101fecaf9",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener.smali": "a8629d5dec4cbee3b0fe443f4aa8a2ef65e473b989cba251fda77ee46a041f36",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6.smali": "b288fc44e89b21bd26f58ca88111da3130f8d60c0cf30b1ba8913e53805342a0",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali": "d43474c981f94fef346da32b3e10f94692a6e8b7d297aceb209b766b4ff95020",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java": "e742bb6f3413cb5adf7e229e8c8dbb9e5d42b6f8ba49d847d642dcf197242251",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Owner.smali": "7d11aa16e0e6378fb294d97c3af8e3bcc6600620dd791554c0694dbb599b1eea",
+    "target/java/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.java": "013e2acef3de1f5e6e9041c5d7b71d1b7c1b139d4d44bd6cf2a5f26cec279d1e",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Registration.smali": "345accd09ee92039679faf339de92c38af93732fd8e8fa953f3be98fc4366c9f",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard.smali": "a143e77b61f554fb775b671c19acaf9a15fa8372ba9a90d16b3f2a344bcb4417",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/QqServiceBinding$3.smali": "6e1ca3e61448186dcc042e7d4af9e2baf5902eafaadc2a758b810458d85a15f8"
+  },
+  "removed": {},
+  "unexpected": []
+}

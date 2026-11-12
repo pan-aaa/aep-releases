@@ -85,7 +85,7 @@ final class SelectedObservationOwner implements Runnable {
     void membership(Set<String> keys) {
         SelectionGuard.main();
         if (!alive()) return;
-        if (!members.equals(keys)) { members.clear(); members.addAll(keys); memberEpoch++; }
+        if (!members.equals(keys)) { StrictAppSelectionOwner.membershipChanged(keys); members.clear(); members.addAll(keys); memberEpoch++; }
         if (entry!=null && !members.contains(entry.key)) invalidate(16, true);
     }
     void selected(SourceCatalog.Entry next, int nextOrigin) {
@@ -94,6 +94,7 @@ final class SelectedObservationOwner implements Runnable {
         SelectionGuard.Stamp stamp=SelectionGuard.current();
         if (next!=null && entry!=null && next.key.equals(entry.key) && selection==stamp.selectionEpoch) {
             if (nextOrigin==EXPLICIT && origin!=EXPLICIT) {
+                StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
                 releaseSubscriptions(); delegated=false; origin=EXPLICIT; explicitPublic=false; observationEpoch++; pendingToken=null;
                 // An actual user action may establish fresh package anchors; a rebind may not.
                 anchor(next);
@@ -133,6 +134,7 @@ final class SelectedObservationOwner implements Runnable {
     void detached(Seed seed) {
         SelectionGuard.main();
         if (!current()) return;
+        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
         releaseTarget();
         delegated=false; observationEpoch++; pendingToken=null;
         if (seed!=null && seed.stamp.selectionEpoch==selection && seed.stamp.key.equals(entry.key)
@@ -151,18 +153,21 @@ final class SelectedObservationOwner implements Runnable {
     void returned(Proof proof) {
         SelectionGuard.main();
         if (!proofKey(proof) || proof.observation!=observationEpoch) return;
+        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
         releaseTarget();
         delegated=false; observationEpoch++; pendingToken=null;
         log(44,10); log(43,0); request(0L);
     }
     void uiFailed(boolean destroyed) {
         if (!current()) return;
+        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
         releaseTarget();
         delegated=false; observationEpoch++; pendingToken=null;
         if (destroyed) { log(44,9); tokenDestroyed(verifiedToken); }
         log(43,destroyed?25:0); request(0L);
     }
     void tokenDestroyed(MediaSession.Token token) {
+        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
         if (token!=null) for (Identity identity:identities) if (identity.token.equals(token)) identity.replaced=true;
         releaseTarget(); verifiedToken=null; pendingToken=null; descriptor=null; trackEpoch++;
     }
@@ -173,6 +178,7 @@ final class SelectedObservationOwner implements Runnable {
         explicitPublic=false; invalidate(4,false); delegated=false; request(0L);
     }
     private void invalidate(int reason, boolean retire) {
+        StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.OBSERVATION_LIFECYCLE);
         if (entry!=null) log(44,reason);
         releaseSubscriptions(); verifiedToken=null; pendingToken=null; descriptor=null; identities.clear();
         observationEpoch++; trackEpoch++; delegated=false;

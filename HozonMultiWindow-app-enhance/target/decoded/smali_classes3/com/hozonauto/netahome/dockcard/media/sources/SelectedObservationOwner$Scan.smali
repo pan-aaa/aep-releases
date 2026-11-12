@@ -24,7 +24,7 @@
 .method constructor <init>(ILandroid/media/session/MediaController;)V
     .registers 3
 
-    .line 354
+    .line 360
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;->reason:I
