@@ -27,6 +27,8 @@ public final class SourceRuntime {
     private static volatile PlaybackSourceFollower follower;
     private static android.media.session.MediaSession.Token followedToken;
     private static boolean followedBinding;
+    private static long explicitRecoverySelection = -1L, explicitRecoveryUpdated = -1L;
+    private static int explicitRecoveryUid = -1;
     private static WeakReference<View> directoryRoot = new WeakReference<View>(null);
     private static OemNotice pendingOem;
     private static volatile OemNotice latestOem;
@@ -124,7 +126,7 @@ public final class SourceRuntime {
         if ((current == null && SelectionGuard.emptySelected()) || (current != null && !keys.contains(current.key))) {
             Object h = helper.get();
             try {
-                beforeSelect(fallback.uiId);
+                restoreSelection(fallback.uiId);
                 // Managing the first member is not a user request to launch or play it.
                 if (current == null && fallback.external()) reconnect();
                 if (h != null) {
@@ -148,7 +150,7 @@ public final class SourceRuntime {
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
         if (nextId != 0 && previous != null && previous.external() && browser != null) browser.command(PAUSE, 0);
         closeBrowser(); cancelSeek();
-        try { SelectionGuard.select(entry); }
+        try { SelectionGuard.select(entry); grantExplicitRecovery(entry); }
         finally { clear(entry==null?"请选择音源":"媒体信息未连接"); } // Clear even when an integration Invalidator rejects its ABI.
         com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(18, 1, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
         if (entry != null && entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
@@ -268,6 +270,8 @@ public final class SourceRuntime {
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
         com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
         closeBrowser(); cancelSeek(); followedToken = null; oemAwaitingInfo = null; OemMetadataSnapshot.cancel();
+        explicitRecoverySelection = -1L;
+        explicitRecoveryUid = -1; explicitRecoveryUpdated = -1L;
         SelectionGuard.select(entry); followedBinding = true;
         com.hozonauto.netahome.dockcard.media.McLyricEngine.onNativeIngress();
         invalidateLyrics(previous, entry);
@@ -309,6 +313,66 @@ public final class SourceRuntime {
             browser.connectObserved(actual); render(); return !browser.closed();
         } catch (ReflectiveOperationException | RuntimeException error) {
             followUnavailable(caller); FollowDiagnostics.record(FollowDiagnostics.HOST, entry.uiId, 0, 0, 0); return false;
+        }
+    }
+    private static void grantExplicitRecovery(SourceCatalog.Entry entry) {
+        explicitRecoverySelection = -1L; explicitRecoveryUid = -1; explicitRecoveryUpdated = -1L;
+        if (entry == null || !entry.external() || context == null) return;
+        try {
+            int uid = SourceAvailability.inspect(context, entry).uid;
+            long updated = context.getPackageManager().getPackageInfo(entry.packageName, 0).lastUpdateTime;
+            if (uid >= 0 && updated >= 0) {
+                explicitRecoveryUid = uid; explicitRecoveryUpdated = updated;
+                explicitRecoverySelection = SelectionGuard.current().selectionEpoch;
+            }
+        } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException unavailable) { }
+    }
+    /** Initialization/fallback preserves only proven same-process explicit intent, never unknown ORDER. */
+    public static void restoreSelection(int nextId) {
+        SelectionGuard.main(); SelectionGuard.Stamp previous = SelectionGuard.current();
+        boolean inherited = explicitRecoverySelection == previous.selectionEpoch && previous.uiId == nextId;
+        int uid = explicitRecoveryUid; long updated = explicitRecoveryUpdated;
+        try { beforeSelect(nextId); }
+        finally {
+            explicitRecoverySelection = inherited && SelectionGuard.current().uiId == nextId ? SelectionGuard.current().selectionEpoch : -1L;
+            explicitRecoveryUid = inherited ? uid : -1; explicitRecoveryUpdated = inherited ? updated : -1L;
+        }
+    }
+    static SelectionGuard.Stamp selectedRecoveryStamp(PlaybackSourceFollower caller) {
+        SelectionGuard.main(); SelectionGuard.Stamp selected = SelectionGuard.current();
+        SourceCatalog.Entry entry = SourceCatalog.byUi(selected.uiId);
+        return followerActive(caller) && !followedBinding && explicitRecoverySelection == selected.selectionEpoch
+                && entry != null && entry.external() && followJoined(entry)
+                && browser != null && browser.expectedUid() == explicitRecoveryUid
+                && browser.expectedUpdated() == explicitRecoveryUpdated && browser.recoverableSelection() ? selected : null;
+    }
+    /** Resume observing the same explicitly selected source. No source selection or player command. */
+    static boolean recoverSelected(PlaybackSourceFollower caller, SelectionGuard.Stamp selected,
+                                   android.media.session.MediaController actual) {
+        SelectionGuard.main();
+        if (selected == null || selectedRecoveryStamp(caller) != selected || actual == null) return false;
+        SourceCatalog.Entry entry = SourceCatalog.byUi(selected.uiId);
+        int previousUid = browser.expectedUid(); long previousUpdated = browser.expectedUpdated();
+        closeBrowser(); cancelSeek();
+        SelectionGuard.Stamp connected = SelectionGuard.reconnect(); clear("正在恢复选中音源的媒体会话");
+        com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(37, 0,
+                com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(connected));
+        try {
+            browser = new BrowserSession(context, entry, connected, new RecoverySink(), previousUid, previousUpdated);
+            browser.connectSelectedObserved(actual); render();
+            com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(37, browser.closed() ? 11 : 1,
+                    com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(connected));
+            return !browser.closed();
+        } catch (RuntimeException unavailable) {
+            com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(37, 15,
+                    com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(connected));
+            closeBrowser(); clear("选中音源会话恢复未确认"); return false;
+        }
+    }
+    private static final class RecoverySink implements BrowserSession.Sink {
+        @Override public void changed(SelectionGuard.Stamp observed, MediaMetadata value, PlaybackState playback, String reason) {
+            if (!SelectionGuard.accepts(observed)) return;
+            if (metadata != value) cancelSeek(); metadata = value; state = playback; status = reason; render();
         }
     }
     static boolean followOem(PlaybackSourceFollower caller, int id) {
@@ -395,7 +459,7 @@ public final class SourceRuntime {
         if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
         if (holder.get() != owner) bind(owner);
         if (card == null || SelectionGuard.emptySelected()) return true;
-        if (card.isRootOrCover(view)) open(SelectionGuard.current().uiId);
+        if (card.isRootOrCover(view)) { grantExplicitRecovery(SourceCatalog.byUi(SelectionGuard.current().uiId)); open(SelectionGuard.current().uiId); }
         else if (card.is(view, "dock_card_btn_play_pause")) control(SelectionGuard.current().uiId,
                 state != null && state.getState() == PlaybackState.STATE_PLAYING ? PAUSE : PLAY, 0);
         else if (card.is(view, "dock_card_btn_next")) control(SelectionGuard.current().uiId, NEXT, 0);

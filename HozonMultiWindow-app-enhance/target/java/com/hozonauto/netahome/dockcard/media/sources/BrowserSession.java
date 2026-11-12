@@ -22,6 +22,7 @@ final class BrowserSession {
     private final SelectionGuard.Stamp stamp;
     private final Sink sink;
     private final int expectedUid;
+    private final long expectedUpdated;
     private final Handler main = new Handler(Looper.getMainLooper());
     private MediaBrowser browser;
     private MediaController controller;
@@ -30,6 +31,7 @@ final class BrowserSession {
     private MediaSessionManager sessions;
     private boolean closed, publicRoute, listening, observedRoute;
     private String browserFailure;
+    private boolean recoveredSelection;
     private final OfflineMusicDiagnostics.Trace diagnosticTrace;
     private void log(int stage, int reason) { OfflineMusicDiagnostics.record(stage, reason, diagnosticTrace); }
     private String route() { return publicRoute ? "系统会话已连接；Browser：" + browserFailure : "Browser已连接"; }
@@ -68,7 +70,7 @@ final class BrowserSession {
     BrowserSession(Context context, SourceCatalog.Entry entry, SelectionGuard.Stamp stamp, Sink sink) {
         this.context = context; this.entry = entry; this.stamp = stamp; this.sink = sink;
         diagnosticTrace = OfflineMusicDiagnostics.capture(stamp);
-        expectedUid = SourceAvailability.inspect(context, entry).uid;
+        expectedUid = SourceAvailability.inspect(context, entry).uid; expectedUpdated = packageUpdated();
     }
     void connect() {
         SelectionGuard.main(); log(20, 0); SourceCapabilities.begin(stamp);
@@ -104,6 +106,38 @@ final class BrowserSession {
             sessions.addOnActiveSessionsChangedListener(sessionListener, null, main); listening = true;
             attach(actual);
         } catch (RuntimeException unavailable) { fail("系统播放会话授权或身份已变化"); }
+    }
+    private long packageUpdated() {
+        try { return context.getPackageManager().getPackageInfo(entry.packageName, 0).lastUpdateTime; }
+        catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { return -1L; }
+    }
+    BrowserSession(Context context, SourceCatalog.Entry entry, SelectionGuard.Stamp stamp, Sink sink,
+                   int previousUid, long previousUpdated) {
+        this.context = context; this.entry = entry; this.stamp = stamp; this.sink = sink;
+        diagnosticTrace = OfflineMusicDiagnostics.capture(stamp);
+        expectedUid = previousUid; expectedUpdated = previousUpdated; recoveredSelection = true;
+    }
+    int expectedUid() { return expectedUid; }
+    long expectedUpdated() { return expectedUpdated; }
+    boolean recoverableSelection() {
+        return closed && publicRoute && !observedRoute && SelectionGuard.accepts(stamp)
+                && expectedUid >= 0 && expectedUpdated >= 0 && packageUpdated() == expectedUpdated
+                && SourceAvailability.identityRejection(context, entry, expectedUid) == null;
+    }
+    /** Passive continuation of an explicit selection. Never opens a MediaBrowser or starts playback. */
+    void connectSelectedObserved(MediaController actual) {
+        SelectionGuard.main(); publicRoute = true; browserFailure = "选中音源会话自动恢复";
+        SourceCapabilities.begin(stamp);
+        if (!recoveredSelection || expectedUid < 0 || expectedUpdated < 0 || !valid()) { fail("应用身份或版本已变化"); return; }
+        try {
+            if (actual == null || !entry.packageName.equals(actual.getPackageName())) { fail("播放会话包名不符"); return; }
+            PlaybackState playback = actual.getPlaybackState();
+            if (playback == null || playback.getState() != PlaybackState.STATE_PLAYING) { fail("选中音源尚未确认播放"); return; }
+            sessions = (MediaSessionManager) context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if (sessions == null) { fail("系统会话不可读取"); return; }
+            sessions.addOnActiveSessionsChangedListener(sessionListener, null, main); listening = true;
+            attach(actual);
+        } catch (RuntimeException unavailable) { fail("选中音源会话恢复未确认"); }
     }
     boolean matchesToken(MediaSession.Token expected) {
         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
@@ -166,6 +200,9 @@ final class BrowserSession {
         String rejected = publicRoute ? SourceAvailability.identityRejection(context, entry, expectedUid)
                 : SourceAvailability.browserRejection(context, entry, expectedUid);
         if (rejected != null) { fail(rejected); return false; }
+        if (recoveredSelection && (expectedUpdated < 0 || packageUpdated() != expectedUpdated)) {
+            fail("应用版本已变化"); return false;
+        }
         if (observedRoute && controller != null && !SourceRuntime.followTokenValid(controller)) {
             fail("自动跟随会话不再明确，媒体信息已清空"); return false;
         }

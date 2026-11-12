@@ -26,6 +26,10 @@ final class PlaybackSourceFollower implements Runnable {
     private MediaSession.Token pendingToken, suppressed, boundToken;
     private SelectionGuard.Stamp pendingStamp;
     private Sample last;
+    private MediaSession.Token recoveryToken;
+    private SelectionGuard.Stamp recoveryStamp;
+    private long recoveryAt;
+    private boolean recoveryVisited;
     private final MediaSessionManager.OnActiveSessionsChangedListener changed =
             new MediaSessionManager.OnActiveSessionsChangedListener() {
         @Override public void onActiveSessionsChanged(List<MediaController> ignored) { request(150L); }
@@ -43,7 +47,7 @@ final class PlaybackSourceFollower implements Runnable {
         scheduledAt = 0;
         if (!active()) { close(); return; }
         if (running) { request(150L); return; }
-        running = true;
+        running = true; recoveryVisited = false;
         try {
             Sample facts = read(true); last = facts;
             if (facts.playing == 0 && facts.reason == FollowDiagnostics.NO_PLAYING) { suppressed = null; oemConflict = false; }
@@ -60,12 +64,16 @@ final class PlaybackSourceFollower implements Runnable {
             }
             if (now - pendingAt < 150L) { request(150L); return; }
             if (SourceRuntime.followPublic(this, facts.entry, facts.only.controller)) {
+                // Another confirmed binding retires the old manual veto. Merely observing A cannot do this.
+                if (suppressed != null && !suppressed.equals(facts.only.token)) {
+                    suppressed = null; repair(36, 1, SelectionGuard.current());
+                }
                 boundToken = facts.only.token;
                 pendingStamp = SelectionGuard.current(); log(FollowDiagnostics.PUBLIC_BOUND, facts.entry.uiId, facts);
             }
         } catch (RuntimeException unavailable) {
             reject(new Sample(FollowDiagnostics.UNREADABLE, 0, 0, 0, null, null));
-        } finally { SourceRuntime.observeOemWait(this); running = false; request(2000L); }
+        } finally { if (!recoveryVisited) clearRecovery(); SourceRuntime.observeOemWait(this); running = false; request(2000L); }
     }
     private void reject(Sample facts) {
         pendingToken = null; pendingStamp = null;
@@ -85,10 +93,11 @@ final class PlaybackSourceFollower implements Runnable {
     }
     void manualSelection() {
         SelectionGuard.main(); pendingToken = null; pendingStamp = null; oemConflict = false; boundToken = null;
-        suppressed = last != null && last.only != null ? last.only.token : null;
+        clearRecovery(); suppressed = last != null && last.only != null ? last.only.token : null;
     }
     void packagesChanged(String pkg) {
         SelectionGuard.main();
+        clearRecovery();
         for (Watch value : watches) if (value.packageName.equals(pkg)) value.replaced = true;
         pendingToken = null; SourceRuntime.followUnavailable(this); request(0L);
     }
@@ -169,12 +178,15 @@ final class PlaybackSourceFollower implements Runnable {
                     Watch old = watches.remove(i); old.release();
                 }
             }
-            int playing = 0; Watch only = null;
+            if (reconcile) recoverSelected(present);
+            int playing = 0, stateIndex = 0; Watch only = null;
             for (Watch value : present) {
                 if (!value.identity()) return new Sample(FollowDiagnostics.IDENTITY, present.size(), playing, 0, value, null);
                 PlaybackState state = value.controller.getPlaybackState();
-                if (state == null) return new Sample(FollowDiagnostics.STATE_MISSING, present.size(), playing, 0, value, null);
+                if (state == null) return new Sample(FollowDiagnostics.STATE_MISSING, present.size(), playing, 0, value, null,
+                        reconcile ? 1 : 2, stateIndex);
                 if (state.getState() == PlaybackState.STATE_PLAYING) { playing++; only = value; }
+                stateIndex++;
             }
             if (playing == 0) {
                 // A bound source may pause normally; only discovery requires PLAYING.
@@ -191,12 +203,41 @@ final class PlaybackSourceFollower implements Runnable {
                 return new Sample(FollowDiagnostics.IDENTITY, present.size(), playing, tokens, only, entry);
             return new Sample(playing == 0 ? FollowDiagnostics.NO_PLAYING : FollowDiagnostics.OK, present.size(), playing, tokens, only, entry);
         } catch (SecurityException denied) {
-            if (reconcile) unlisten();
+            if (reconcile) { clearRecovery(); unlisten(); }
             return new Sample(FollowDiagnostics.PERMISSION, 0, 0, 0, null, null);
         } catch (RuntimeException unavailable) {
-            if (reconcile) clearWatches();
+            if (reconcile) { clearRecovery(); clearWatches(); }
             return new Sample(FollowDiagnostics.UNREADABLE, 0, 0, 0, null, null);
         }
+    }
+    private static void repair(int stage, int reason, SelectionGuard.Stamp stamp) {
+        com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.repair(stage, reason,
+                com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.capture(stamp));
+    }
+    private void clearRecovery() { recoveryToken = null; recoveryStamp = null; recoveryAt = 0L; }
+    /** Extends only the original explicit selection; never arbitrates another source. */
+    private void recoverSelected(List<Watch> present) {
+        recoveryVisited = true;
+        SelectionGuard.Stamp selected = SourceRuntime.selectedRecoveryStamp(this);
+        SourceCatalog.Entry entry = selected == null ? null : SourceCatalog.byUi(selected.uiId);
+        if (entry == null) { clearRecovery(); return; }
+        Watch only = null;
+        for (Watch value : present) if (entry.packageName.equals(value.packageName)) {
+            if (only != null) { repair(37, 24, selected); clearRecovery(); return; }
+            only = value;
+        }
+        if (only == null || !only.identity()) { repair(37, only == null ? 25 : 4, selected); clearRecovery(); return; }
+        PlaybackState playback = only.controller.getPlaybackState();
+        if (playback == null || playback.getState() != PlaybackState.STATE_PLAYING) { repair(37, playback == null ? 19 : 7, selected); clearRecovery(); return; }
+        long now = SystemClock.elapsedRealtime();
+        if (recoveryStamp != selected || recoveryToken == null || !recoveryToken.equals(only.token)) {
+            recoveryStamp = selected; recoveryToken = only.token; recoveryAt = now;
+            repair(37, 0, selected);
+            request(150L); return;
+        }
+        if (now - recoveryAt < 150L) { request(150L); return; }
+        SourceRuntime.recoverSelected(this, selected, only.controller);
+        clearRecovery();
     }
     private final class Watch {
         final MediaController controller; final MediaSession.Token token;
@@ -208,7 +249,7 @@ final class PlaybackSourceFollower implements Runnable {
             }
             @Override public void onSessionDestroyed() {
                 if (!active() || watch(token) != Watch.this) return;
-                destroyed = true;
+                destroyed = true; clearRecovery();
                 if (token.equals(boundToken)) SourceRuntime.followUnavailable(PlaybackSourceFollower.this);
                 request(0L);
             }
@@ -235,13 +276,33 @@ final class PlaybackSourceFollower implements Runnable {
     }
     private static final class Sample {
         final int reason, count, playing, tokens; final Watch only; final SourceCatalog.Entry entry;
+        final int nullSource, nullIndex, nullOrigin, nullUid;
+        final long nullMonoMs, nullUpdated;
+        final SelectionGuard.Stamp nullSelection;
         Sample(int why, int size, int active, int packageTokens, Watch selected, SourceCatalog.Entry row) {
+            this(why, size, active, packageTokens, selected, row, 0, -1);
+        }
+        Sample(int why, int size, int active, int packageTokens, Watch selected, SourceCatalog.Entry row,
+               int origin, int index) {
             reason = why; count = size; playing = active; tokens = packageTokens; only = selected; entry = row;
+            int capturedOrigin = origin, source = 0, uid = -1;
+            long mono = 0L, updated = -1L; SelectionGuard.Stamp selectedAtNull = null;
+            if (origin != 0) try {
+                mono = SystemClock.elapsedRealtime(); selectedAtNull = SelectionGuard.current();
+                uid = selected.uid; updated = selected.updated;
+                SourceCatalog.Entry known = SourceCatalog.byPackage(selected.packageName);
+                if (known != null && known.external()) source = known.uiId;
+            } catch (Throwable ignored) { capturedOrigin = 0; }
+            nullOrigin = capturedOrigin; nullSource = source; nullIndex = index;
+            nullUid = uid; nullUpdated = updated; nullMonoMs = mono; nullSelection = selectedAtNull;
         }
         Sample withReason(int why) { return new Sample(why, count, playing, tokens, only, entry); }
     }
     private void log(int reason, int id, Sample facts) {
-        FollowDiagnostics.record(reason, id, facts == null ? 0 : facts.count, facts == null ? 0 : facts.playing, facts == null ? 0 : facts.tokens);
+        if (reason == FollowDiagnostics.STATE_MISSING && facts != null && facts.nullOrigin != 0) {
+            FollowDiagnostics.missing(facts.count, facts.playing, facts.nullOrigin, facts.nullSource,
+                    facts.nullIndex, facts.nullUid, facts.nullUpdated, facts.nullSelection, facts.nullMonoMs);
+        } else FollowDiagnostics.record(reason, id, facts == null ? 0 : facts.count, facts == null ? 0 : facts.playing, facts == null ? 0 : facts.tokens);
     }
     private void clearWatches() { for (Watch value : watches) value.release(); watches.clear(); }
     private void unlisten() {
@@ -250,7 +311,7 @@ final class PlaybackSourceFollower implements Runnable {
     }
     synchronized void close() {
         SelectionGuard.main(); if (closed) return; closed = true;
-        main.removeCallbacks(this);
+        main.removeCallbacks(this); clearRecovery();
         unlisten(); sessions = null; pendingToken = null; suppressed = null; boundToken = null; pendingStamp = null; last = null;
         log(FollowDiagnostics.DETACHED, 0, null);
     }

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "manifestSha256": "0fe82d228b0a6703cb1e7515f19cac8c28b3dd3c20a7fc96c65b62b164d78a35",
+  "reviewSha256": "1e38d556ef0ab0cdae23f21325c577450a4b46067b58b864008b19d44fbe7216",
+  "productionVerificationSha256": "a26b57615df9f6f20d7115e8c43c5e28f1b75caadacb87e387f4eb318019dc69",
+  "status": "passed-static-final-production-review"
+}

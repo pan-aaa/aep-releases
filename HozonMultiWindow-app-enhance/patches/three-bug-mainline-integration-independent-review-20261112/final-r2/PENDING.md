@@ -1,0 +1,1 @@
+仅准备独立实际生产核验脚本。等待root提供r2 production-verification外部固定SHA后执行。当前没有最终结果、审批或运行验证通过。

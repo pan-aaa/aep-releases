@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)V
     .registers 2
 
-    .line 30
+    .line 34
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
         }
     .end annotation
 
-    .line 31
+    .line 35
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
 
     const-wide/16 v0, 0x96

@@ -150,30 +150,27 @@
     return-object v0
 .end method
 
-.method static declared-synchronized record(IIIII)V
-    .registers 20
+.method private static enqueue(IIIIIIIIIJLcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
+    .registers 37
 
-    const-class v13, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;
+    .line 43
+    move/from16 v3, p0
 
-    monitor-enter v13
+    if-ltz v3, :cond_8c
 
-    .line 28
-    if-ltz p0, :cond_6b
-
-    :try_start_5
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->COUNTS:[J
 
     array-length v0, v0
 
-    if-lt p0, v0, :cond_b
+    if-lt v3, v0, :cond_b
 
-    goto :goto_6b
+    goto/16 :goto_8c
 
-    .line 29
+    .line 44
     :cond_b
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->COUNTS:[J
 
-    aget-wide v0, v0, p0
+    aget-wide v0, v0, v3
 
     const-wide v4, 0x7fffffffffffffffL
 
@@ -189,73 +186,105 @@
     add-long/2addr v0, v4
 
     :goto_1c
-    move-wide v9, v0
+    move-wide v12, v0
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->COUNTS:[J
 
-    aput-wide v9, v0, p0
+    aput-wide v12, v0, v3
 
-    .line 30
+    .line 45
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v1
+    move-result-wide v0
 
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
 
-    aget-wide v4, v0, p0
+    aget-wide v4, v2, v3
 
     const-wide/16 v6, 0x0
 
-    cmp-long v0, v4, v6
+    cmp-long v2, v4, v6
 
-    if-eqz v0, :cond_3d
+    if-eqz v2, :cond_3c
 
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
 
-    aget-wide v4, v0, p0
-    :try_end_33
-    .catchall {:try_start_5 .. :try_end_33} :catchall_68
+    aget-wide v4, v2, v3
 
-    sub-long v4, v1, v4
+    sub-long v4, v0, v4
 
     const-wide/16 v6, 0x1388
 
-    cmp-long v0, v4, v6
+    cmp-long v2, v4, v6
 
-    if-gez v0, :cond_3d
-
-    monitor-exit v13
+    if-gez v2, :cond_3c
 
     return-void
 
-    :cond_3d
-    :try_start_3d
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
+    :cond_3c
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->LAST:[J
 
-    aput-wide v1, v0, p0
+    aput-wide v0, v2, v3
 
-    .line 31
+    .line 46
+    if-eqz p5, :cond_49
+
+    cmp-long v2, p12, v0
+
+    if-gtz v2, :cond_49
+
+    move/from16 v16, p5
+
+    goto :goto_4c
+
+    :cond_49
+    const/4 v2, 0x0
+
+    move/from16 v16, v2
+
+    .line 47
+    :goto_4c
+    if-nez v16, :cond_53
+
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    move-result-object v8
+    move-result-object v2
 
+    goto :goto_55
+
+    :cond_53
+    move-object/from16 v2, p11
+
+    .line 48
+    :goto_55
+    iget-wide v8, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
+
+    iget-wide v10, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+
+    .line 49
+    if-nez v16, :cond_5d
+
+    move-wide v1, v0
+
+    goto :goto_5f
+
+    :cond_5d
+    move-wide/from16 v1, p12
+
+    :goto_5f
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
-    move-result-wide v11
-    :try_end_4b
-    .catchall {:try_start_3d .. :try_end_4b} :catchall_68
+    move-result-wide v14
 
-    .line 32
-    :try_start_4b
-    sget-object v14, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
+    .line 50
+    :try_start_65
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    move-object v4, v0
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;
-
-    move v3, p0
-
-    move/from16 v4, p1
 
     move/from16 v5, p2
 
@@ -263,49 +292,227 @@
 
     move/from16 v7, p4
 
-    invoke-direct/range {v0 .. v12}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;-><init>(JIIIIILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;JJ)V
+    move/from16 v17, p6
 
-    invoke-virtual {v14, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
-    :try_end_5e
-    .catch Ljava/lang/RuntimeException; {:try_start_4b .. :try_end_5e} :catch_5f
-    .catchall {:try_start_4b .. :try_end_5e} :catchall_68
+    move/from16 v18, p7
 
-    goto :goto_65
+    move/from16 v19, p8
 
-    .line 37
-    :catch_5f
+    move-wide/from16 v20, p9
+
+    move-object/from16 v22, v4
+
+    move/from16 v4, p1
+
+    invoke-direct/range {v0 .. v21}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;-><init>(JIIIIIJJJJIIIIJ)V
+
+    move-object/from16 v4, v22
+
+    invoke-virtual {v4, v0}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+    :try_end_84
+    .catch Ljava/lang/RuntimeException; {:try_start_65 .. :try_end_84} :catch_85
+
+    .line 57
+    goto :goto_8b
+
+    :catch_85
     move-exception v0
 
-    :try_start_60
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
-    :try_end_65
-    .catchall {:try_start_60 .. :try_end_65} :catchall_68
 
-    :goto_65
-    nop
+    .line 58
+    :goto_8b
+    return-void
+
+    .line 43
+    :cond_8c
+    :goto_8c
+    return-void
+.end method
+
+.method static declared-synchronized missing(IIIIIIJLcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
+    .registers 26
+
+    move/from16 v3, p1
+
+    move/from16 v0, p2
+
+    move/from16 v7, p4
+
+    const-class v14, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;
+
+    monitor-enter v14
+
+    .line 34
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eq v0, v2, :cond_10
+
+    const/4 v4, 0x2
+
+    if-ne v0, v4, :cond_2f
+
+    :cond_10
+    if-gtz p3, :cond_2f
+
+    if-lt p0, v2, :cond_2f
+
+    const/16 v4, 0x40
+
+    if-gt p0, v4, :cond_2f
+
+    if-ltz v7, :cond_2f
+
+    if-ge v7, p0, :cond_2f
+
+    if-ltz v3, :cond_2f
+
+    if-gt v3, v7, :cond_2f
+
+    if-ltz p5, :cond_2f
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v6, p6, v4
+
+    if-ltz v6, :cond_2f
+
+    if-eqz p8, :cond_2f
+
+    cmp-long v4, p9, v4
+
+    if-ltz v4, :cond_2f
+
+    goto :goto_30
+
+    :cond_2f
+    move v2, v1
+
+    .line 37
+    :goto_30
+    if-eqz v2, :cond_34
+
+    move v5, v0
+
+    goto :goto_35
+
+    :cond_34
+    move v5, v1
+
+    :goto_35
+    const/16 v0, 0x9
+
+    const/4 v1, 0x0
+
+    const/4 v4, 0x0
+
+    move v2, p0
+
+    move/from16 v6, p3
+
+    move/from16 v8, p5
+
+    move-wide/from16 v9, p6
+
+    move-object/from16 v11, p8
+
+    move-wide/from16 v12, p9
+
+    :try_start_44
+    invoke-static/range {v0 .. v13}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->enqueue(IIIIIIIIIJLcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
+    :try_end_47
+    .catchall {:try_start_44 .. :try_end_47} :catchall_48
 
     .line 38
-    monitor-exit v13
+    :goto_47
+    goto :goto_4f
+
+    :catchall_48
+    move-exception v0
+
+    :try_start_49
+    sget-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+    :try_end_4e
+    .catchall {:try_start_49 .. :try_end_4e} :catchall_51
+
+    goto :goto_47
+
+    .line 39
+    :goto_4f
+    monitor-exit v14
+
+    return-void
+
+    .line 33
+    :catchall_51
+    move-exception v0
+
+    move-object p0, v0
+
+    :try_start_53
+    monitor-exit v14
+    :try_end_54
+    .catchall {:try_start_53 .. :try_end_54} :catchall_51
+
+    throw p0
+.end method
+
+.method static declared-synchronized record(IIIII)V
+    .registers 21
+
+    const-class v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;
+
+    monitor-enter v1
+
+    .line 28
+    const/4 v13, 0x0
+
+    const-wide/16 v14, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v9, -0x1
+
+    const/4 v10, -0x1
+
+    const-wide/16 v11, -0x1
+
+    move/from16 v2, p0
+
+    move/from16 v3, p1
+
+    move/from16 v4, p2
+
+    move/from16 v5, p3
+
+    move/from16 v6, p4
+
+    :try_start_16
+    invoke-static/range {v2 .. v15}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->enqueue(IIIIIIIIIJLcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
+    :try_end_19
+    .catchall {:try_start_16 .. :try_end_19} :catchall_1b
+
+    .line 29
+    monitor-exit v1
 
     return-void
 
     .line 27
-    :catchall_68
+    :catchall_1b
     move-exception v0
 
-    :try_start_69
-    monitor-exit v13
-    :try_end_6a
-    .catchall {:try_start_69 .. :try_end_6a} :catchall_68
+    :try_start_1c
+    monitor-exit v1
+    :try_end_1d
+    .catchall {:try_start_1c .. :try_end_1d} :catchall_1b
 
     throw v0
-
-    .line 28
-    :cond_6b
-    :goto_6b
-    monitor-exit v13
-
-    return-void
 .end method

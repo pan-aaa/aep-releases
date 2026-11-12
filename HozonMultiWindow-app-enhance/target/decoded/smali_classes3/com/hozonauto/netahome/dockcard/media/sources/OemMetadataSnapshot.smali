@@ -126,7 +126,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 52
+    .line 49
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -150,11 +150,11 @@
     return-object v0
 .end method
 
-.method static synthetic access$1000()Landroid/os/Handler;
+.method static synthetic access$1000()[Ljava/lang/Object;
     .registers 1
 
     .line 17
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->MAIN:Landroid/os/Handler;
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
 
     return-object v0
 .end method
@@ -178,6 +178,17 @@
 
     .line 17
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->source(Ljava/lang/Object;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method static synthetic access$1200(Ljava/lang/Object;Ljava/lang/Object;)Z
+    .registers 2
+
+    .line 17
+    invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->invokeCallback(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result p0
 
@@ -229,27 +240,16 @@
     return p0
 .end method
 
-.method static synthetic access$500()[Ljava/lang/Object;
+.method static synthetic access$500(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
     .registers 1
 
     .line 17
-    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->deliverNative(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
 
-    return-object v0
+    return-void
 .end method
 
-.method static synthetic access$600(Ljava/lang/Object;Ljava/lang/Object;)Z
-    .registers 2
-
-    .line 17
-    invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->invokeCallback(Ljava/lang/Object;Ljava/lang/Object;)Z
-
-    move-result p0
-
-    return p0
-.end method
-
-.method static synthetic access$700()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
+.method static synthetic access$600()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
     .registers 1
 
     .line 17
@@ -258,7 +258,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$702(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
+.method static synthetic access$602(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
     .registers 1
 
     .line 17
@@ -267,7 +267,7 @@
     return-object p0
 .end method
 
-.method static synthetic access$800()Ljava/util/concurrent/ThreadPoolExecutor;
+.method static synthetic access$700()Ljava/util/concurrent/ThreadPoolExecutor;
     .registers 1
 
     .line 17
@@ -276,7 +276,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$900()Ljava/lang/Runnable;
+.method static synthetic access$800()Ljava/lang/Runnable;
     .registers 1
 
     .line 17
@@ -285,18 +285,27 @@
     return-object v0
 .end method
 
+.method static synthetic access$900()Landroid/os/Handler;
+    .registers 1
+
+    .line 17
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->MAIN:Landroid/os/Handler;
+
+    return-object v0
+.end method
+
 .method static cancel()V
     .registers 3
 
-    .line 75
+    .line 89
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
-    .line 76
+    .line 90
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->LOCK:Ljava/lang/Object;
 
     monitor-enter v0
 
-    .line 77
+    .line 91
     :try_start_6
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->active:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
@@ -316,7 +325,7 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 78
+    .line 92
     :cond_18
     const/4 v1, 0x0
 
@@ -332,7 +341,7 @@
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->pendingResult:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;
 
-    .line 79
+    .line 93
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->pendingNative:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;
 
     const/4 v1, 0x0
@@ -341,7 +350,7 @@
 
     sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->nativePosted:Z
 
-    .line 80
+    .line 94
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->MAIN:Landroid/os/Handler;
 
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->RESULT_DELIVERY:Ljava/lang/Runnable;
@@ -354,13 +363,13 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 81
+    .line 95
     monitor-exit v0
 
-    .line 82
+    .line 96
     return-void
 
-    .line 81
+    .line 95
     :catchall_3d
     move-exception v1
 
@@ -371,17 +380,171 @@
     throw v1
 .end method
 
+.method private static deliverNative(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
+    .registers 5
+
+    .line 78
+    if-eqz p0, :cond_5f
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_5f
+
+    iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemMetadata(I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_13
+
+    goto :goto_5f
+
+    .line 79
+    :cond_13
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v0
+
+    iget-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->at:J
+
+    sub-long/2addr v0, v2
+
+    .line 80
+    const-wide/16 v2, 0x0
+
+    cmp-long v2, v0, v2
+
+    if-ltz v2, :cond_5e
+
+    const-wide/16 v2, 0xbb8
+
+    cmp-long v0, v0, v2
+
+    if-lez v0, :cond_27
+
+    goto :goto_5e
+
+    .line 81
+    :cond_27
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_2a
+    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
+
+    iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    aget-object v1, v1, v2
+
+    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->revision:Ljava/lang/Object;
+
+    if-eq v1, v2, :cond_36
+
+    monitor-exit v0
+
+    return-void
+
+    :cond_36
+    monitor-exit v0
+    :try_end_37
+    .catchall {:try_start_2a .. :try_end_37} :catchall_5b
+
+    .line 82
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->callback:Ljava/lang/Object;
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->value:Ljava/lang/Object;
+
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->invokeCallback(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_42
+
+    return-void
+
+    .line 83
+    :cond_42
+    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v1
+
+    .line 84
+    :try_start_45
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
+
+    iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    aget-object v0, v0, v2
+
+    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->revision:Ljava/lang/Object;
+
+    if-eq v0, v2, :cond_51
+
+    monitor-exit v1
+
+    return-void
+
+    .line 85
+    :cond_51
+    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->pause:Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause;
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->acceptNativeMetadataPause(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause;)V
+
+    .line 86
+    monitor-exit v1
+
+    .line 87
+    return-void
+
+    .line 86
+    :catchall_58
+    move-exception p0
+
+    monitor-exit v1
+    :try_end_5a
+    .catchall {:try_start_45 .. :try_end_5a} :catchall_58
+
+    throw p0
+
+    .line 81
+    :catchall_5b
+    move-exception p0
+
+    :try_start_5c
+    monitor-exit v0
+    :try_end_5d
+    .catchall {:try_start_5c .. :try_end_5d} :catchall_5b
+
+    throw p0
+
+    .line 80
+    :cond_5e
+    :goto_5e
+    return-void
+
+    .line 78
+    :cond_5f
+    :goto_5f
+    return-void
+.end method
+
 .method static dispatchNative(Ljava/lang/Object;Ljava/lang/Object;)Z
     .registers 12
 
-    .line 58
+    .line 55
     const/4 v1, 0x0
 
     if-nez p1, :cond_4
 
     return v1
 
-    .line 59
+    .line 56
     :cond_4
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
@@ -402,7 +565,7 @@
     :cond_11
     move v0, v1
 
-    .line 60
+    .line 57
     :goto_12
     if-eqz v0, :cond_1d
 
@@ -416,20 +579,20 @@
 
     return v1
 
-    .line 62
+    .line 59
     :cond_1d
     :try_start_1d
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->source(Ljava/lang/Object;)I
 
     move-result v7
     :try_end_21
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1d .. :try_end_21} :catch_63
-    .catch Ljava/lang/RuntimeException; {:try_start_1d .. :try_end_21} :catch_61
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1d .. :try_end_21} :catch_66
+    .catch Ljava/lang/RuntimeException; {:try_start_1d .. :try_end_21} :catch_64
 
-    .line 63
+    .line 60
     nop
 
-    .line 64
+    .line 61
     invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->isOem(I)Z
 
     move-result v2
@@ -438,43 +601,35 @@
 
     return v1
 
-    .line 65
+    .line 63
     :cond_29
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->LOCK:Ljava/lang/Object;
 
     monitor-enter v2
 
-    .line 66
+    .line 64
     :try_start_2c
     new-instance v9, Ljava/lang/Object;
 
     invoke-direct {v9}, Ljava/lang/Object;-><init>()V
 
-    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
+    sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
 
-    aput-object v9, v4, v7
+    aput-object v9, v1, v7
 
-    .line 67
-    if-eqz v0, :cond_39
-
-    monitor-exit v2
-
-    return v1
-
-    .line 68
-    :cond_39
+    .line 65
     invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->allowOemMetadata(I)Z
 
-    move-result v0
+    move-result v1
 
-    if-nez v0, :cond_41
+    if-nez v1, :cond_3d
 
     monitor-exit v2
 
     return v3
 
-    .line 69
-    :cond_41
+    .line 66
+    :cond_3d
     new-instance v4, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -487,12 +642,16 @@
 
     invoke-direct/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;-><init>(Ljava/lang/Object;Ljava/lang/Object;ILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/Object;)V
 
+    .line 67
+    if-nez v0, :cond_5b
+
+    .line 68
     sput-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->pendingNative:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;
 
-    .line 70
+    .line 69
     sget-boolean p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->nativePosted:Z
 
-    if-nez p0, :cond_5b
+    if-nez p0, :cond_59
 
     sput-boolean v3, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->nativePosted:Z
 
@@ -502,45 +661,57 @@
 
     invoke-virtual {p0, p1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 71
-    :cond_5b
+    .line 70
+    :cond_59
     monitor-exit v2
 
-    .line 72
     return v3
 
-    .line 71
-    :catchall_5d
+    .line 72
+    :cond_5b
+    monitor-exit v2
+    :try_end_5c
+    .catchall {:try_start_2c .. :try_end_5c} :catchall_60
+
+    .line 74
+    invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->deliverNative(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
+
+    .line 75
+    return v3
+
+    .line 72
+    :catchall_60
     move-exception v0
 
     move-object p0, v0
 
+    :try_start_62
     monitor-exit v2
-    :try_end_60
-    .catchall {:try_start_2c .. :try_end_60} :catchall_5d
+    :try_end_63
+    .catchall {:try_start_62 .. :try_end_63} :catchall_60
 
     throw p0
 
-    .line 63
-    :catch_61
+    .line 60
+    :catch_64
     move-exception v0
 
-    goto :goto_64
+    goto :goto_67
 
-    :catch_63
+    :catch_66
     move-exception v0
 
-    :goto_64
+    :goto_67
     return v1
 .end method
 
 .method private static invokeCallback(Ljava/lang/Object;Ljava/lang/Object;)Z
     .registers 9
 
-    .line 106
+    .line 120
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
-    .line 108
+    .line 122
     const/4 v0, 0x0
 
     const/4 v1, 0x0
@@ -552,7 +723,7 @@
 
     move-result-object v2
 
-    .line 109
+    .line 123
     const-string v3, "of.mediaserver.hz.IAudioSourceInfoCallbackInterface"
 
     invoke-static {v3}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -571,12 +742,12 @@
 
     move-result-object v2
 
-    .line 110
+    .line 124
     sput-object p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayValue:Ljava/lang/Object;
 
     sput-object p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayCallback:Ljava/lang/Object;
 
-    .line 111
+    .line 125
     filled-new-array {p1}, [Ljava/lang/Object;
 
     move-result-object p1
@@ -587,24 +758,24 @@
     .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_27} :catch_2f
     .catchall {:try_start_5 .. :try_end_27} :catchall_2d
 
-    .line 112
+    .line 126
     nop
 
-    .line 116
+    .line 130
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayValue:Ljava/lang/Object;
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayCallback:Ljava/lang/Object;
 
-    .line 112
+    .line 126
     return v5
 
-    .line 116
+    .line 130
     :catchall_2d
     move-exception p0
 
     goto :goto_43
 
-    .line 113
+    .line 127
     :catch_2f
     move-exception p0
 
@@ -613,7 +784,7 @@
     :catch_31
     move-exception p0
 
-    .line 114
+    .line 128
     :goto_32
     :try_start_32
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -628,18 +799,18 @@
     :try_end_3d
     .catchall {:try_start_32 .. :try_end_3d} :catchall_2d
 
-    .line 115
+    .line 129
     nop
 
-    .line 116
+    .line 130
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayValue:Ljava/lang/Object;
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayCallback:Ljava/lang/Object;
 
-    .line 115
+    .line 129
     return v0
 
-    .line 116
+    .line 130
     :goto_43
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->replayValue:Ljava/lang/Object;
 
@@ -651,10 +822,10 @@
 .method static request(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;Ljava/lang/Object;Landroid/view/View;Ljava/lang/Object;)V
     .registers 16
 
-    .line 85
+    .line 99
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
-    .line 86
+    .line 100
     invoke-static/range {p0 .. p5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->snapshotCurrent(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;Ljava/lang/Object;Landroid/view/View;Ljava/lang/Object;)Z
 
     move-result v0
@@ -663,7 +834,7 @@
 
     return-void
 
-    .line 88
+    .line 102
     :cond_a
     const/16 v8, 0x1a
 
@@ -693,15 +864,15 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_15 .. :try_end_18} :catch_73
     .catch Ljava/lang/RuntimeException; {:try_start_15 .. :try_end_18} :catch_71
 
-    .line 91
+    .line 105
     nop
 
-    .line 92
+    .line 106
     sget-object p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->LOCK:Ljava/lang/Object;
 
     monitor-enter p1
 
-    .line 93
+    .line 107
     :try_start_1c
     sget-object p2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->active:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
@@ -721,7 +892,7 @@
 
     invoke-virtual {p2, p4}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 94
+    .line 108
     :cond_2e
     sget-object p2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->WORKER:Ljava/util/concurrent/ThreadPoolExecutor;
 
@@ -733,7 +904,7 @@
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->active:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
-    .line 95
+    .line 109
     sget-object p2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->REVISIONS:[Ljava/lang/Object;
 
     iget p4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
@@ -742,7 +913,7 @@
 
     iput-object p2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->revision:Ljava/lang/Object;
 
-    .line 96
+    .line 110
     sget-object p2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->MAIN:Landroid/os/Handler;
 
     iget-object p4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->timeout:Ljava/lang/Runnable;
@@ -753,7 +924,7 @@
     :try_end_4a
     .catchall {:try_start_1c .. :try_end_4a} :catchall_6d
 
-    .line 97
+    .line 111
     :try_start_4a
     sget-object p2, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->WORKER:Ljava/util/concurrent/ThreadPoolExecutor;
 
@@ -762,30 +933,30 @@
     .catch Ljava/lang/RuntimeException; {:try_start_4a .. :try_end_4f} :catch_59
     .catchall {:try_start_4a .. :try_end_4f} :catchall_6d
 
-    .line 101
+    .line 115
     nop
 
-    .line 102
+    .line 116
     :try_start_50
     monitor-exit p1
     :try_end_51
     .catchall {:try_start_50 .. :try_end_51} :catchall_6d
 
-    .line 103
+    .line 117
     const/16 p1, 0x18
 
     iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
     invoke-static {p1, p0, v9, v9, v9}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->record(IIIII)V
 
-    .line 104
+    .line 118
     return-void
 
-    .line 98
+    .line 112
     :catch_59
     move-exception v0
 
-    .line 99
+    .line 113
     :try_start_5a
     iput-boolean p3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->expired:Z
 
@@ -799,7 +970,7 @@
 
     invoke-virtual {p2, p3}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 100
+    .line 114
     iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
     invoke-static {v8, p0, v9, v9, v9}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->record(IIIII)V
@@ -808,7 +979,7 @@
 
     return-void
 
-    .line 102
+    .line 116
     :catchall_6d
     move-exception v0
 
@@ -820,7 +991,7 @@
 
     throw p0
 
-    .line 89
+    .line 103
     :catch_71
     move-exception v0
 
@@ -842,7 +1013,7 @@
     :catch_78
     move-exception v0
 
-    .line 90
+    .line 104
     :goto_79
     iget p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
@@ -859,7 +1030,7 @@
         }
     .end annotation
 
-    .line 54
+    .line 51
     const/4 v0, 0x0
 
     new-array v1, v0, [Ljava/lang/Class;

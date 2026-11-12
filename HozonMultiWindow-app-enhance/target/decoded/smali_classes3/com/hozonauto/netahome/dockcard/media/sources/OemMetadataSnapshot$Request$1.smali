@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)V
     .registers 2
 
-    .line 137
+    .line 153
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,16 +38,16 @@
 .method public run()V
     .registers 4
 
-    .line 139
+    .line 155
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$000()Ljava/lang/Object;
 
     move-result-object v0
 
     monitor-enter v0
 
-    .line 140
+    .line 156
     :try_start_5
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$700()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$600()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     move-result-object v1
 
@@ -59,7 +59,7 @@
 
     return-void
 
-    .line 141
+    .line 157
     :cond_f
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
@@ -69,9 +69,9 @@
 
     const/4 v1, 0x0
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$702(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$602(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$800()Ljava/util/concurrent/ThreadPoolExecutor;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$700()Ljava/util/concurrent/ThreadPoolExecutor;
 
     move-result-object v1
 
@@ -81,12 +81,12 @@
 
     invoke-interface {v1}, Ljava/util/concurrent/BlockingQueue;->clear()V
 
-    .line 142
+    .line 158
     monitor-exit v0
     :try_end_24
     .catchall {:try_start_5 .. :try_end_24} :catchall_31
 
-    .line 143
+    .line 159
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->notice:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;
@@ -99,10 +99,10 @@
 
     invoke-static {v1, v0, v2, v2, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->record(IIIII)V
 
-    .line 144
+    .line 160
     return-void
 
-    .line 142
+    .line 158
     :catchall_31
     move-exception v1
 

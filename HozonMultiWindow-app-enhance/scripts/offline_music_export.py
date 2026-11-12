@@ -4,7 +4,7 @@ from pathlib import Path
 
 FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
 SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
-STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback netease_flag_init netease_flag_change netease_helper netease_directory search_diagnostic'.split()
+STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback netease_flag_init netease_flag_change netease_helper netease_directory search_diagnostic manual_veto_retired selected_recovery native_pause_receipt pause_document_retire pause_display_invalidated'.split()
 REASONS='observed ok timeout permission identity signer service refused suspended destroyed stale unavailable disabled launch lyrics_unavailable failed cancelled metadata_changed metadata_missing playback_missing candidate_mismatch candidate_ambiguous network queue_busy session_ambiguous session_missing geometry_width geometry_height geometry_disc search_empty title_mismatch candidate_invalid artist_mismatch duration_mismatch flag_missing flag_zero flag_one flag_other helper_enabled helper_disabled source8_present source8_flag_filtered source8_missing'.split()
 AVAIL_FIELDS='android_user availability_seq flag_read_seq flag_value helper_before helper_after source8_before source8_after'.split()
 AVAIL_ENUMS=set('flag_value helper_before helper_after source8_before source8_after'.split())
@@ -51,10 +51,78 @@ def valid_availability(row,parts):
   expected='source8_present' if sa=='1' else 'source8_missing' if ha=='1' else 'source8_flag_filtered'
   return hb=='na' and ha in ['0','1'] and sb in ['0','1','unknown'] and sa in ['0','1'] and reason==expected
  return False
+FOLLOW_BASE='v pid mono_ms reason source sessions playing tokens selection connection count dropped'.split()
+FOLLOW_DETAIL='origin null_source null_known null_index null_uid null_updated'.split()
+FOLLOW_FIELDS=FOLLOW_BASE+FOLLOW_DETAIL
+FOLLOW_MAX_ROWS=8192
+FOLLOW_STAGES='none directory_create lock_path_check lock_path_redirect lock_open lock_acquire lock_contention log_path_check log_prepare log_rotate log_write lock_release lock_close'.split()
+FOLLOW_RECOVERY=re.compile(r' \[ssLog_recovered failures=(-?[0-9]{1,19}) lock_contentions=(-?[0-9]{1,19}) last=('+ '|'.join(FOLLOW_STAGES)+r')\]$')
+FOLLOW_NUMBER=re.compile(r'-?(?:0|[1-9][0-9]*)$')
+
+def follow_stats():
+ return dict(records=0,legacy_records=0,detailed_null_records=0,legacy_reason9_without_identity=0,
+             reasons={str(i):0 for i in range(29)},origins={'legacy':0,'1':0,'2':0},known=0,unknown=0,
+             recovered_rows=0,invalid=0,truncated=0,invalid_recovery_suffix=0,over_row_budget=0)
+
+def follow_parse(line):
+ # A dedicated branch: legacy music_diag suffix handling below is unchanged.
+ if len(line)>640 or not line.endswith('\n') or ' [truncated]' in line:return None,'truncated',False
+ if len(line.encode('utf-8'))>640:return None,'invalid',False
+ payload=line.split(' | music_follow | ',1)[1].rstrip('\r\n');recovered=False
+ if ' [ssLog_recovered' in payload:
+  suffix=FOLLOW_RECOVERY.search(payload)
+  if suffix is None or any(not -(1<<63)<=int(v)<(1<<63) for v in suffix.groups()[:2]):return None,'invalid_recovery_suffix',False
+  payload=payload[:suffix.start()];recovered=True
+ if not payload.isascii() or len(payload)>384:return None,'invalid',False
+ parts=payload.split();row={}
+ for part in parts:
+  if part.count('=')!=1:return None,'invalid',False
+  key,value=part.split('=',1)
+  if key in row or len(value)>20 or FOLLOW_NUMBER.fullmatch(value) is None:return None,'invalid',False
+  row[key]=value
+ detailed=set(row)==set(FOLLOW_FIELDS) and len(parts)==len(FOLLOW_FIELDS)
+ if not detailed and (set(row)!=set(FOLLOW_BASE) or len(parts)!=len(FOLLOW_BASE)):return None,'invalid',False
+ n={key:int(value) for key,value in row.items()}
+ if any(row[key]!=str(value) for key,value in n.items()):return None,'invalid',False
+ if n['v']!=1 or not 1<=n['pid']<=(1<<31)-1 or not 0<=n['reason']<=28:return None,'invalid',False
+ if not -(1<<31)<=n['source']<(1<<31) or not 0<=n['sessions']<(1<<31):return None,'invalid',False
+ if not all(0<=n[k]<(1<<63) for k in ['mono_ms','selection','connection','count','dropped']):return None,'invalid',False
+ if not all(0<=n[k]<=64 for k in ['playing','tokens']):return None,'invalid',False
+ if detailed:
+  if n['reason']!=9 or n['source']!=0 or n['tokens']!=0 or n['origin'] not in [1,2]:return None,'invalid',False
+  if not 0<=n['playing']<=n['null_index']<n['sessions']<=64:return None,'invalid',False
+  if not -(1<<31)<=n['null_source']<=0 or n['null_known']!=int(n['null_source']<0):return None,'invalid',False
+  if not 0<=n['null_uid']<(1<<31) or not 0<=n['null_updated']<(1<<63):return None,'invalid',False
+ else:
+  for key in FOLLOW_DETAIL:row[key]=''
+ return row,'accepted',recovered
+
+def follow_append(line,rows,stats):
+ row,kind,recovered=follow_parse(line)
+ if row is None:stats[kind]+=1;return
+ if len(rows)>=FOLLOW_MAX_ROWS:stats['over_row_budget']+=1;return
+ rows.append(row);stats['records']+=1;stats['reasons'][row['reason']]+=1
+ if row['origin']:
+  stats['detailed_null_records']+=1;stats['origins'][row['origin']]+=1
+  stats['known' if row['null_known']=='1' else 'unknown']+=1
+ else:
+  stats['legacy_records']+=1;stats['origins']['legacy']+=1
+  if row['reason']=='9':stats['legacy_reason9_without_identity']+=1
+ if recovered:stats['recovered_rows']+=1
+
+def follow_write(out,rows,stats):
+ # Retain input order; pid alone cannot identify one process across restarts.
+ with (out/'music_follow.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+  writer=csv.DictWriter(stream,fieldnames=FOLLOW_FIELDS);writer.writeheader();writer.writerows(rows)
+ stats['limits']='First-null identity is observed only on detailed read rows. sessions is deduplicated Watch size, null_index its traversal position, playing a visited prefix, tokens not yet counted. Cached PM UID/update do not prove session-owner UID, focus, global priority or audible playback. Catalog unknown retains UID group; sharedUID requires same-user package mapping and cannot identify a unique package. Legacy origin and null fields are empty. PID reuse, 5s suppression, queue/I/O loss, rotation and incomplete/diag-only capture limit evidence. No row cannot prove no event. No business decision is relaxed.'
+ stats['row_limit']=FOLLOW_MAX_ROWS
+ (out/'music_follow_summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('logs',nargs='+',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=False)
  rows=[]; availability_rows=[]; search_rows=[]; search_rejected=0; rejected=0; skipped_files=0; input_bytes=0; files_seen=0; seen_files=set(); input_errors=[]; duplicate_files=0
+ follow_rows=[];follow_summary=follow_stats()
  for path in a.logs:
   paths=sorted(path.glob('mutwindown-*.log')) if path.is_dir() else [path]
   for file in paths:
@@ -79,8 +147,11 @@ def main():
      if not line:break
      if len(line)>65536 or not line.endswith('\n'):
       rejected+=1
+      if ' | music_follow | ' in line:follow_summary['truncated']+=1
       while line and not line.endswith('\n'):line=stream.readline(65537)
       continue
+     if ' | music_follow | ' in line:
+      follow_append(line,follow_rows,follow_summary);continue
      if ' | music_diag | ' not in line:continue
      text=line.split(' | music_diag | ',1)[1].split(' [ssLog_recovered',1)[0].strip()
      parts=text.split(); row=dict(x.split('=',1) for x in parts if '=' in x)
@@ -96,7 +167,7 @@ def main():
      expected_package=row.get('source','').removeprefix('app:') if row.get('source','').startswith('app:') else 'none'
      expected_fields=FIELDS[:-1] if row.get('v')=='1' else FIELDS
      valid_source=row.get('source') in SOURCES or (row.get('v')=='2' and row.get('source','').startswith('app:') and len(expected_package)<=255 and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+',expected_package))
-     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in STAGES[:31] or row.get('reason') not in REASONS[:34] or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
+     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in (STAGES[:31]+STAGES[36:] if row.get('v')=='2' else STAGES[:31]) or row.get('reason') not in REASONS[:34] or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
       rejected+=1;continue
      row.setdefault('source_overflow','0')
      rows.append(row)
@@ -134,5 +205,6 @@ def main():
   w=csv.DictWriter(f,fieldnames=FIELDS+SEARCH_FIELDS);w.writeheader();w.writerows(search_rows)
  search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in the existing legacy summaries. One bounded local observation per real search attempt, correlated by captured request identity. returned_bucket=-1 means no parsed candidate list, 4 means at least four. At most three candidates examined under unchanged matching rules. Character counts use UTF-16 length and Unicode format/control properties; edge_zwsp counts only consecutive edge U+200B. Metadata and candidate content/IDs are not exported. Partial counts can precede an exception; match_outcome is candidate selection, not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits; not evidence that a search did not occur.'}
  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ follow_write(a.out,follow_rows,follow_summary)
  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
 if __name__=='__main__':main()

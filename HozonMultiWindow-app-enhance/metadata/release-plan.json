@@ -9,14 +9,14 @@
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.19",
+  "enhancementRevision": "V2.0.20",
   "loggingGeneration": {
     "directory": ".work/logging-generation-r85lmcjf",
     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
   },
   "featureGeneration": {
-    "report": ".work/feature-generation-kkx1l7wj/report.json",
-    "sha256": "302346f23f14120b2e263f4387b3686d994ae2d105024814e9fca942f0d84510"
+    "report": ".work/feature-generation-45sj1r0_/report.json",
+    "sha256": "dc1755eff8fa380b5eccdbb84ee5b244a3ba69e378ebc69de164318b339052f9"
   },
   "allowedChanges": [
     {
@@ -722,27 +722,27 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
       "beforeSha256": null,
-      "afterSha256": "dfe0f52a757c0ffea92a3dac5354418d01c7c7c364b0ac238827533569ebf597"
+      "afterSha256": "573e9ba533b46f1b2dcaebbd825901a28e84db06542caeec237e0b81b3329620"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
       "beforeSha256": null,
-      "afterSha256": "c4fcb574f617f126ac743c8be6d4b088398bdea7b093408e143645e1c04bc9d0"
+      "afterSha256": "89d47e98e46ffeefac116cb1440090c936822a2faeb8b8e064e7da0ba992a261"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
       "beforeSha256": null,
-      "afterSha256": "78972294f7fc33d602338e1b34c8de64fad290cb799bbc4aa74488fe8110b01f"
+      "afterSha256": "b770d71f0d258714b37d6b7cdfc6eb8e21adc34eeb9f7e8623df9bd726df5add"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
       "beforeSha256": null,
-      "afterSha256": "2b39327be21b3ae0e8dc874abb61eb45206f9507af103e98dde3c62404fb19fb"
+      "afterSha256": "a362cb68ea012036a5a3ad57f206a4ca20a306fe6b3c4c023254a8ce52af57d1"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
       "beforeSha256": null,
-      "afterSha256": "f16f6957fa942fcd5862c0b70dd5ad45520b5ce252649f6ba7656ed1632c9609"
+      "afterSha256": "3412034d60be70e08960d86aaaec9d56be66a20dc2f2dbecd3b94ef966050971"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
@@ -957,32 +957,32 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
       "beforeSha256": null,
-      "afterSha256": "c27a6934674eb8ff8f6ac4cba29f3bb2ec288cc46b41a08648593ffeb47519a9"
+      "afterSha256": "64b10ce1b96da8325a064c0c00f65c8481bb240f564ef1763f4b2d7bf7c55074"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
       "beforeSha256": null,
-      "afterSha256": "75fbc30993a7462d90655b5512e65445ace42c70c3b23916de1ac8f179372824"
+      "afterSha256": "b348d45c9708888123ad8ef4063687a93e607ed6cd808a4cf6785012291ed035"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
       "beforeSha256": null,
-      "afterSha256": "dd7d0b7c379a97915086c5f1410c9ba5860a5390976868945731648107db624f"
+      "afterSha256": "4b7e3cbc5fdcbc39023647c2fd05b12f9fdb1dde933b99c3346f98e00c594fa4"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
       "beforeSha256": null,
-      "afterSha256": "af13b32f5cbe334111156e93ab7d8e9c6a33a331456e5fa83c13eb930fc6fd4a"
+      "afterSha256": "32221e8e7869dbd9e23f3ff3134953dd2f5a3e47ddaeb1ff1dcde0f4e2d89fb7"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
       "beforeSha256": null,
-      "afterSha256": "2e445e60eade006def3608992ee19da3cc0eddf59b0325390fb352622d872a0b"
+      "afterSha256": "7c2ce7fdea91835b81967d7748181ea1ce8d8ed49a23bc1d51c703aa2b649c5e"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
       "beforeSha256": null,
-      "afterSha256": "475bd38c9d3f5d473b155ec171f7b912f1ea654150a4ec05e2c78dfca15b9383"
+      "afterSha256": "0d73287d0d1d1f80d1db322722e403ca91598c27b9819cfb471f07197bed3280"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
@@ -992,22 +992,22 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
       "beforeSha256": null,
-      "afterSha256": "2e176f458a791997d1a144edd4c3a14ba44bcda36f51a0c6e656226de417034a"
+      "afterSha256": "cc2b788e4c43796b88d1f858b9e31f2b98f8de9923727bc66f4be2583b5d7daa"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
       "beforeSha256": null,
-      "afterSha256": "53ae535ee05e8eabca0568b2c69946970426dd26f8b44cb66d88990f92b1564c"
+      "afterSha256": "9fa68de6367618dd776baa4d9e102bd4405475f041affb38bf8f1b20a1e5c544"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
       "beforeSha256": null,
-      "afterSha256": "5cbe722236fc980df363abbfec05d76455efb23e49f8c1b383ea63a8f2f66222"
+      "afterSha256": "e75bedba8bf94a25b8fd31d8ac56c111fb81422dc15ddb89274fe3de250385fc"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
       "beforeSha256": null,
-      "afterSha256": "c3f940864533d57249ca990c7351a048e2a08b1ec231ef5d0126e0378440bd8a"
+      "afterSha256": "dac8fbb1c32d5d167299b85967bfa5a565661876288575bf9eefc8546524a0ec"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
@@ -1017,7 +1017,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
       "beforeSha256": null,
-      "afterSha256": "eeb33d17feaeb0dcffe1ee07c8986aa13a52343a8a58ae197edc804e35db4f0a"
+      "afterSha256": "cf7248b3edc31c1011f92ed5cd451d19c4619aef4ced5f3bd4f87d526dc12696"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali",
@@ -1142,27 +1142,27 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
       "beforeSha256": null,
-      "afterSha256": "930ecf584b6d7f2cddd70809dfec01a0d86eb81e3be9b846eee4b75c480464c4"
+      "afterSha256": "4e228bab068f259a5ba2cd04d86e60c826afdb045c0f2d7150a7709b66352076"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
       "beforeSha256": null,
-      "afterSha256": "66a577bed44a554408b876eb316892d60ea687c3e1568bbe3b9b2af34b25cd18"
+      "afterSha256": "a70c9b1fa9cca11ba29538d9cacf0d19109c48314d426a5ee22a56d9c24502fd"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
       "beforeSha256": null,
-      "afterSha256": "17f4c75569f97c3f038da8f419dba293566e76b093b9117a5825834b70522925"
+      "afterSha256": "f35a3c89b9abce140b520da19663beffcf4506d88cfedcc4d5c1fd5f2062a2c4"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
       "beforeSha256": null,
-      "afterSha256": "ba07120e2edcece6cf9d14882f14479a50435625f1e4f6b3fb380f256c367f41"
+      "afterSha256": "cc685c22e74c193bc2ba700349fbf1db2df5ff4991e684ce7e84339787bc0465"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
       "beforeSha256": null,
-      "afterSha256": "049f600eb4b2154e2eee36fa44555dc4024ea4a8b1eda75bccb2a880d8dee374"
+      "afterSha256": "5b1670344d22889b5a6e881c8317e3f59b6ac69dce19aaa136dc62b349e7fc02"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
@@ -1182,7 +1182,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
       "beforeSha256": "b80d61b87e595d204c3dd344f6b2790ce190268e995f652e2e4aeafb764f93ba",
-      "afterSha256": "b4a03192bdcbddc6544deffc04ee37d5ba191fd4f00a45200c497a2ddd109128",
+      "afterSha256": "6e7e8fdeb3f9f7481b56bb1d4ce041c8b41e7caa738e01e862ed2532be4de537",
       "beforeFile": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
       "methods": [
         {
@@ -1203,7 +1203,7 @@
         {
           "signature": "initSoundIconView()V",
           "beforeSha256": "0c39ea189c6fd55e78d44e7de827af8fd7f762305c0bfe6c70146fa90800b262",
-          "afterSha256": "d976952a7803af58838b441069dddc82932b8a6c6f3d337599f47825509e023d"
+          "afterSha256": "68cf8f19b5d759c7cd3e98b63ff9e1da5587dfacc4d5626392668659a3f73a91"
         },
         {
           "signature": "setCurrentSource(I)V",
@@ -1412,7 +1412,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali",
       "beforeSha256": null,
-      "afterSha256": "0ffa0a06d5ae7194cbb8fdb05e23cd0a34262d82ce7760470f4deb5036f0a646"
+      "afterSha256": "2d0b6eefcfc1df07698f213488c6ff910aedf60be7b1eaed35e61b295790b2c3"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali",
@@ -1437,12 +1437,12 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
       "beforeSha256": null,
-      "afterSha256": "c9739aee1715b1f5ce12d3552f4f70d0e03ffb203eb8cb27db27951d33ddc435"
+      "afterSha256": "945c8f02d059fbc1535a96328fa69df498f931d7e0b236c8440ea39652113730"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
       "beforeSha256": null,
-      "afterSha256": "33a0505d56ae90054ad141dd340ef28be68017448306bbaf0f63896326ce9cb6"
+      "afterSha256": "332fd763a1a05a19ffd5c233d8327aaccc4f5b7b28bca693c1b0c5f50b9d6e66"
     },
     {
       "path": "smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
@@ -1602,7 +1602,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
       "beforeSha256": null,
-      "afterSha256": "53c76c60a9d0af0e0e6d7ae3a400d9df75b0bf84463be3ee669945baedbfb322"
+      "afterSha256": "5ec4ff3ce396815f52cfe18cfc1a56631cd38b75d4305c61838957650b34cbab"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali",
@@ -1642,12 +1642,12 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
       "beforeSha256": null,
-      "afterSha256": "c4cefc3f26d6ec10c0cd48e4379138711042d2b850ef9fe6d010048a325b3c53"
+      "afterSha256": "17f4ff5293355cd237cfe3a55944c7f0a59182c2a07ed032180000c218e48c9e"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
       "beforeSha256": null,
-      "afterSha256": "2f6063f88a21585abb32b795c4e740d1c74421a05524ae91a9115de52459a259"
+      "afterSha256": "b895cefd90ca8ede1e1c4dec80086ae37748edbb592afd08d67f4a387d5f5092"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali",
@@ -1662,72 +1662,72 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali",
       "beforeSha256": null,
-      "afterSha256": "bfbe1eceb3631e0f703bddc9ca6a730793037ac84aa54691afef39bc37baec50"
+      "afterSha256": "c00a7e8ec3baee2b1fae8d5db9a7dac788fbf956e2057c4300e38493c1713da3"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
       "beforeSha256": null,
-      "afterSha256": "60bbd0d20bfd29dbceef42e6d77e3524710b40971e1cd06a6b2d0855563c7566"
+      "afterSha256": "eb8d222335813a71ee246dfa0ae908f5b0b96beca4f8972afef5ecefc9ec7d0a"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
       "beforeSha256": null,
-      "afterSha256": "81d29f79a7bac319f87a879409f0a415c54f314d5b7b109ec2750ba3db3422a5"
+      "afterSha256": "490a7debc160a8aa4664aa845de0bd0f98ae5cf6525ce946483c4cb05192981e"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
       "beforeSha256": null,
-      "afterSha256": "46c75dfff2d7397dd2fdc95d399c2dd01d07e4aed4683571a8f3edbbe6d5226d"
+      "afterSha256": "03638a4c360159b060eb2c62b4cc73166aa53b42506c8ca932b5c160fd4d487b"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
       "beforeSha256": null,
-      "afterSha256": "dcdfec0d4999f007519d964167e2fe0f2ffea2d2636eea5a6037de23b84c2b6e"
+      "afterSha256": "7fc86addeaf9493fc9bfd264815da03d077060467c75dd6a2a4401cb2d706afb"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
       "beforeSha256": null,
-      "afterSha256": "b40f0869a0da5b66e48f2fa0c13d858343db49415571ac39f4f1129de09fba2a"
+      "afterSha256": "5c3ed556a84d9e30c43b1a01e5b5422b2e17a9dc54f8c4f51a182964cd687692"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
       "beforeSha256": null,
-      "afterSha256": "88ed7effbb9695822eaef87a5a58445a51cab15023dcb8b0a5d43d880927b07a"
+      "afterSha256": "b24371c92d5ca3db7537a5a96976260602ccbea1305d474481ee09ec2ac22fbe"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
       "beforeSha256": null,
-      "afterSha256": "0e8747498d51bfe837d0e2d412e083c5b96b3d3362c8696f13d56fc6cffabecb"
+      "afterSha256": "b960821977380c8dbba05e1f8c251ef0d824e407577be788f32e66ef3a1fb265"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
       "beforeSha256": null,
-      "afterSha256": "0924faf0429a57bf9f19b7ab7dab197023dd28908b7189d028806d0d6b61abb5"
+      "afterSha256": "7b9d5af7849f6bb0e1dc0c7f3f6e32fa9b6809da5b75c388298a23848f287124"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
       "beforeSha256": null,
-      "afterSha256": "e8096444fb1287995d0386381ce31d97a8097fd1d5b9f73459f6b101a4de54d9"
+      "afterSha256": "040dc940d544cb787f4bbefea907d1b0543f1a84dbe2230fd159e17fa6219347"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
       "beforeSha256": null,
-      "afterSha256": "1d9c365ae7c705006abd1f4659cbed3c2a04261fb2d26ab2116d070b1bb70b19"
+      "afterSha256": "4e12ee4e841809972089144476a66f9a553c57c14816176b1a197353e6a46614"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
       "beforeSha256": null,
-      "afterSha256": "1a6132fc6fac8cdc31340d530096b242a36f96f5e5af9bb00ad86265d837a5a6"
+      "afterSha256": "dd5097fe5f823340bfce6c9ca3512ee91a0a417c46905dd6b5cca1fe4cfa3380"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali",
       "beforeSha256": null,
-      "afterSha256": "fb9525e72d7b5e5b078e3af85424f4f6a223947120e39a20b0d5beb00000f040"
+      "afterSha256": "447aadc31c3b285d5570feca9fbb4b1dbc3485aff45469ccb706b08f16e14cc4"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
       "beforeSha256": null,
-      "afterSha256": "2f1f6cea5ffd89b55af4d0d3d1d98f94296924879bc720e2a88df1c1c404b8b5"
+      "afterSha256": "1809e57635544cb7ff7775e8b2b26aa19ed4ea3e9e734631681beb66312ea3c7"
     },
     {
       "path": "smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
@@ -1948,6 +1948,16 @@
       "path": "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
       "beforeSha256": null,
       "afterSha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause.smali",
+      "beforeSha256": null,
+      "afterSha256": "aafbcf6c69f4a26a2c4bacc4022b8ffedf63a0fd64bf658358be10f51254a810"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+      "beforeSha256": null,
+      "afterSha256": "2ca917b541b7edcc6f80fdf98b117f8e99446b47b3ff4b1631e70f075f1fbb38"
     }
   ],
   "allowedArchiveChanges": [

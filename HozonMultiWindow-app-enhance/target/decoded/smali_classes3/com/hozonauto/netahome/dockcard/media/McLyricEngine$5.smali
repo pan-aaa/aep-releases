@@ -48,10 +48,10 @@
 
     monitor-exit v0
     :try_end_c
-    .catchall {:try_start_3 .. :try_end_c} :catchall_fb
+    .catchall {:try_start_3 .. :try_end_c} :catchall_fd
 
     .line 86
-    if-eqz v1, :cond_fa
+    if-eqz v1, :cond_fc
 
     iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->revision:J
 
@@ -65,7 +65,7 @@
 
     cmp-long v0, v3, v5
 
-    if-nez v0, :cond_fa
+    if-nez v0, :cond_fc
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
@@ -74,7 +74,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_fa
+    if-eqz v0, :cond_fc
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->permitsAnonymousOem()Z
 
@@ -82,7 +82,7 @@
 
     if-nez v0, :cond_2c
 
-    goto/16 :goto_fa
+    goto/16 :goto_fc
 
     .line 88
     :cond_2c
@@ -95,15 +95,15 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$700()V
     :try_end_35
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_2c .. :try_end_35} :catch_ee
-    .catch Ljava/lang/RuntimeException; {:try_start_2c .. :try_end_35} :catch_ec
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_2c .. :try_end_35} :catch_f0
+    .catch Ljava/lang/RuntimeException; {:try_start_2c .. :try_end_35} :catch_ee
 
     .line 91
     :cond_35
     nop
 
     .line 92
-    if-eqz v1, :cond_eb
+    if-eqz v1, :cond_ed
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
@@ -111,13 +111,13 @@
 
     move-result-object v3
 
-    if-ne v0, v3, :cond_eb
+    if-ne v0, v3, :cond_ed
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$100()Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     move-result-object v0
 
-    if-eqz v0, :cond_eb
+    if-eqz v0, :cond_ed
 
     iget v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->source:I
 
@@ -127,7 +127,7 @@
 
     iget v3, v3, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
 
-    if-ne v0, v3, :cond_eb
+    if-ne v0, v3, :cond_ed
 
     .line 93
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -200,14 +200,16 @@
 
     cmp-long v0, v3, v6
 
-    if-lez v0, :cond_91
+    if-lez v0, :cond_93
 
     .line 101
     :cond_8e
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;)Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;
+    const/16 v0, 0x10
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1300(I)V
 
     .line 102
-    :cond_91
+    :cond_93
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1402(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -217,11 +219,11 @@
 
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
-    if-eqz v0, :cond_9e
+    if-eqz v0, :cond_a0
 
     move-wide v8, v3
 
-    :cond_9e
+    :cond_a0
     add-long/2addr v10, v8
 
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
@@ -240,17 +242,17 @@
     .line 106
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
-    if-nez v0, :cond_e8
+    if-nez v0, :cond_ea
 
     cmp-long v0, v3, v6
 
-    if-gtz v0, :cond_e8
+    if-gtz v0, :cond_ea
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     move-result-object v0
 
-    if-eqz v0, :cond_e8
+    if-eqz v0, :cond_ea
 
     .line 107
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
@@ -263,7 +265,7 @@
 
     move-result-object v2
 
-    if-ne v0, v2, :cond_e8
+    if-ne v0, v2, :cond_ea
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
@@ -273,7 +275,7 @@
 
     const/4 v2, 0x2
 
-    if-ne v0, v2, :cond_e8
+    if-ne v0, v2, :cond_ea
 
     .line 108
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
@@ -286,7 +288,7 @@
 
     cmp-long v0, v2, v4
 
-    if-nez v0, :cond_e8
+    if-nez v0, :cond_ea
 
     .line 109
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
@@ -300,24 +302,24 @@
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     .line 111
-    :cond_e8
+    :cond_ea
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
 
     .line 113
-    :cond_eb
+    :cond_ed
     return-void
 
     .line 89
-    :catch_ec
-    move-exception v0
-
-    goto :goto_ef
-
     :catch_ee
     move-exception v0
 
+    goto :goto_f1
+
+    :catch_f0
+    move-exception v0
+
     .line 90
-    :goto_ef
+    :goto_f1
     const/16 v1, 0x9
 
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$500(I)V
@@ -329,18 +331,18 @@
     return-void
 
     .line 87
-    :cond_fa
-    :goto_fa
+    :cond_fc
+    :goto_fc
     return-void
 
     .line 85
-    :catchall_fb
+    :catchall_fd
     move-exception v1
 
-    :try_start_fc
+    :try_start_fe
     monitor-exit v0
-    :try_end_fd
-    .catchall {:try_start_fc .. :try_end_fd} :catchall_fb
+    :try_end_ff
+    .catchall {:try_start_fe .. :try_end_ff} :catchall_fd
 
     throw v1
 .end method

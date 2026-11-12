@@ -20,13 +20,14 @@ def main():
     if not 1 <= args.samples <= 40 or not 5 <= args.interval <= 60:
         parser.error('Use 1..40 samples and 5..60 seconds between samples')
     args.out.mkdir(parents=True, exist_ok=False)
-    command = "grep -F ' | music_diag | ' /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-*.log"
+    command = "grep -F -e ' | music_diag | ' -e ' | music_follow | ' /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-*.log"
     exporter = Path(__file__).with_name('offline_music_export.py')
     seen = set()
     results = []
     interesting = {'selection', 'browser_connect', 'browser_close', 'session_compat',
                    'request_started', 'request_failed', 'request_matched', 'document_accepted',
-                   'document_rejected', 'host_geometry', 'capability'}
+                   'document_rejected', 'host_geometry', 'capability', 'manual_veto_retired',
+                   'selected_recovery', 'native_pause_receipt', 'pause_document_retire', 'pause_display_invalidated'}
     try:
         for index in range(args.samples):
             prefix = args.out / ('sample-%03d' % index)

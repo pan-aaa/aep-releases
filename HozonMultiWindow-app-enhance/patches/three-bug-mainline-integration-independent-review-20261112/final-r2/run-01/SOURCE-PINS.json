@@ -1,0 +1,21 @@
+{
+  "patches/three-bug-mainline-integration-r2-20261112/production-verification.json": "a26b57615df9f6f20d7115e8c43c5e28f1b75caadacb87e387f4eb318019dc69",
+  "patches/three-bug-mainline-integration-r2-20261112/RECEPTION.json": "9e4ba99addd6ea5938f1fba3ae2f21eedd95396cbbec540216ebf0658b8ed5dd",
+  "patches/three-bug-mainline-integration-r2-20261112/INPUTS-BEFORE.json": "cb98c096365bb00ad347202e359ba99a229ce7340f4c572c23a334e6eacfb6c8",
+  "patches/verify-const16-v219-r2-20261111/FREEZE.json": "4e6ab426b31facae4ca9aa8ad6f68bfcc05caec8b180259f409301da09818e21",
+  ".work/feature-generation-45sj1r0_/report.json": "dc1755eff8fa380b5eccdbb84ee5b244a3ba69e378ebc69de164318b339052f9",
+  "patches/three-repair-diagnostic-supplement-20261112/SEAL.json": "351a1f9d21fd3eb425f712f7eb7586401612132fb236ea1e25f350a6e96c016a",
+  "patches/three-repair-diagnostic-supplement-20261112/MANIFEST.json": "96ada25a1fcaf62321b43756dd4bfefbdbe093d8e174722e7ec5dc66780affe6",
+  "patches/three-bug-mainline-integration-independent-review-20261112/supplement-candidate-r1/REVIEW.json": "3ca7bb9d4b9593abb68e1cdab0ee71f58420c944f7e2ed7782fe855ff688ef11",
+  "patches/three-repair-diagnostic-supplement-20261112/candidate/project/.work/feature-generation-ufoptemf/report.json": "6635cdd789ce229eff3c1def5271a8314b3b411b8d3c8495d83cc4870a2f3150",
+  "patches/three-bug-mainline-integration-20261112/RECEPTION.json": "dbab70321ca49b853266b36e65179be832580d1222988855361424b003ffb977",
+  "patches/three-repair-diagnostic-supplement-20261112/CANDIDATE.json": "039a02e982a4ff537644788533cfd9e77a2745f449256f80c8653247e66084f1",
+  "patches/three-bug-mainline-integration-independent-review-20261112/r2-tool-preparation-r1/SOURCE-PINS.json": "35988f7f24aa799eb0dcfe9c3fa46410f5d4cd614e41d809174aaf0bf41d0fff",
+  "patches/three-bug-mainline-integration-r2-20261112/validation-host/REPORT.json": "73e3152e899fc160f729777d4755b12ae5222265ac407edb65667e691f5f84b0",
+  "patches/three-bug-mainline-integration-r2-20261112/validation-host/SDK-ACTUAL-HOST-ABI.json": "6192d64c1066899eee26c696c521997a7c60d70613f180670750c38d3a8e96f8",
+  "patches/three-bug-mainline-integration-r2-20261112/validation-host/ACTUAL-HOST-INPUTS.json": "a5809683ae5619846f48fd81ef5daadd7bdbebc0b3dd842bb02832ceed6a9747",
+  "patches/three-bug-mainline-integration-r2-20261112/HOST-EDIT.json": "6795eadeef8911f54e0c8a77fbc757855d8408826913034464d8b9d75a408f47",
+  "metadata/release-plan.json": "312cc35c1d55d59fa1c7b304a925431b5d4fec28743231e70cfbe64dac442a91",
+  "patches/three-bug-mainline-integration-r2-20261112/before-production/metadata/release-plan.json": "0a353b181536cc1c6e50932f9b0c5669bbc6724c596124f474bf11c16fe450ef",
+  "out/multiwindow-05.33.33-20261106-185723972.json": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f"
+}

@@ -43,10 +43,7 @@ final class OemMetadataSnapshot {
         @Override public void run() {
             final Packet packet;
             synchronized (LOCK) { packet = pendingNative; pendingNative = null; nativePosted = false; }
-            if (packet == null || !SelectionGuard.accepts(packet.stamp) || !SourceRuntime.allowOemMetadata(packet.id)
-                    || SystemClock.elapsedRealtime() - packet.at > DEADLINE_MS) return;
-            synchronized (LOCK) { if (REVISIONS[packet.id] != packet.revision) return; }
-            invokeCallback(packet.callback, packet.value);
+            deliverNative(packet);
         }
     };
     private OemMetadataSnapshot() { }
@@ -62,14 +59,31 @@ final class OemMetadataSnapshot {
         try { id = source(value); }
         catch (ReflectiveOperationException | RuntimeException invalid) { return false; }
         if (!SourceCatalog.isOem(id)) return false;
+        final Packet packet;
         synchronized (LOCK) {
             Object revision = new Object(); REVISIONS[id] = revision;
-            if (main) return false;
             if (!SourceRuntime.allowOemMetadata(id)) return true;
-            pendingNative = new Packet(callback, value, id, SelectionGuard.current(), revision);
-            if (!nativePosted) { nativePosted = true; MAIN.post(NATIVE_DELIVERY); }
+            packet = new Packet(callback, value, id, SelectionGuard.current(), revision);
+            if (!main) {
+                pendingNative = packet;
+                if (!nativePosted) { nativePosted = true; MAIN.post(NATIVE_DELIVERY); }
+                return true;
+            }
         }
+        // Synchronous delivery uses the same replay guard, so the original body still runs exactly once.
+        deliverNative(packet);
         return true;
+    }
+    private static void deliverNative(Packet packet) {
+        if (packet == null || !SelectionGuard.accepts(packet.stamp) || !SourceRuntime.allowOemMetadata(packet.id)) return;
+        long age = SystemClock.elapsedRealtime() - packet.at;
+        if (age < 0 || age > DEADLINE_MS) return;
+        synchronized (LOCK) { if (REVISIONS[packet.id] != packet.revision) return; }
+        if (!invokeCallback(packet.callback, packet.value)) return;
+        synchronized (LOCK) {
+            if (REVISIONS[packet.id] != packet.revision) return;
+            com.hozonauto.netahome.dockcard.media.McLyricEngine.acceptNativeMetadataPause(packet.pause);
+        }
     }
     static void cancel() {
         SelectionGuard.main();
@@ -118,8 +132,10 @@ final class OemMetadataSnapshot {
     private static final class Packet {
         final Object callback, value, revision; final int id; final SelectionGuard.Stamp stamp;
         final long at = SystemClock.elapsedRealtime();
+        final com.hozonauto.netahome.dockcard.media.McLyricEngine.NativeMetadataPause pause;
         Packet(Object sink, Object info, int source, SelectionGuard.Stamp captured, Object sequence) {
             callback = sink; value = info; id = source; stamp = captured; revision = sequence;
+            pause = com.hozonauto.netahome.dockcard.media.McLyricEngine.captureNativeMetadataPause(info, at, stamp);
         }
     }
     private static final class Result {

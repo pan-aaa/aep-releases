@@ -25,14 +25,34 @@ final class FollowDiagnostics {
     static { QUEUE.allowCoreThreadTimeOut(true); }
     private FollowDiagnostics() { }
     static synchronized void record(final int reason,final int source,final int sessions,final int playing,final int tokens) {
+        enqueue(reason,source,sessions,playing,tokens,0,0,-1,-1,-1L,null,0L);
+    }
+    /** Same-pass scalar evidence only. It cannot grant source permission or alter a decision. */
+    static synchronized void missing(int sessions,int playing,int origin,int source,int index,int uid,
+                                     long updated,SelectionGuard.Stamp selected,long observed) {
+        try {
+            boolean valid=(origin==1 || origin==2) && source<=0 && sessions>=1 && sessions<=64
+                    && index>=0 && index<sessions && playing>=0 && playing<=index
+                    && uid>=0 && updated>=0 && selected!=null && observed>=0;
+            enqueue(STATE_MISSING,0,sessions,playing,0,valid?origin:0,source,index,uid,updated,selected,observed);
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
+    private static void enqueue(final int reason,final int source,final int sessions,final int playing,final int tokens,
+                                int origin,final int nullSource,final int nullIndex,final int nullUid,
+                                final long nullUpdated,SelectionGuard.Stamp observedSelection,long observedMono) {
         if(reason<0 || reason>=COUNTS.length)return;
         long n=COUNTS[reason];final long count=n==Long.MAX_VALUE?n:n+1;COUNTS[reason]=count;
-        final long mono=SystemClock.elapsedRealtime();if(LAST[reason]!=0 && mono-LAST[reason]<5000L)return;LAST[reason]=mono;
-        final SelectionGuard.Stamp stamp=SelectionGuard.current();final long dropped=DROPPED.get();
+        final long now=SystemClock.elapsedRealtime();if(LAST[reason]!=0 && now-LAST[reason]<5000L)return;LAST[reason]=now;
+        final int detailOrigin=origin!=0 && observedMono<=now?origin:0;
+        final SelectionGuard.Stamp stamp=detailOrigin==0?SelectionGuard.current():observedSelection;
+        final long selection=stamp.selectionEpoch,connection=stamp.connectionEpoch;
+        final long mono=detailOrigin==0?now:observedMono,dropped=DROPPED.get();
         try { QUEUE.execute(new Runnable(){@Override public void run(){
             try { RoadTestLog.ssLog("music_follow","v=1 pid="+android.os.Process.myPid()+" mono_ms="+mono
                     +" reason="+reason+" source="+source+" sessions="+sessions+" playing="+playing+" tokens="+tokens
-                    +" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch+" count="+count+" dropped="+dropped); }
+                    +" selection="+selection+" connection="+connection+" count="+count+" dropped="+dropped
+                    +(detailOrigin==0?"":" origin="+detailOrigin+" null_source="+nullSource+" null_known="+(nullSource==0?0:1)
+                            +" null_index="+nullIndex+" null_uid="+nullUid+" null_updated="+nullUpdated)); }
             catch(Throwable ignored){DROPPED.incrementAndGet();}
         }}); } catch(RuntimeException busy){DROPPED.incrementAndGet();}
     }

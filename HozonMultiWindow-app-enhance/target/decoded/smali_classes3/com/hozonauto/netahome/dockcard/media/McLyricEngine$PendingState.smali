@@ -34,17 +34,17 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;IZ)V
     .registers 5
 
-    .line 601
+    .line 712
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 596
+    .line 707
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 602
+    .line 713
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->source:I
@@ -61,19 +61,19 @@
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->revision:J
 
-    .line 603
+    .line 714
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->receivedMs:J
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1900()J
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$2700()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->positionMs:J
 
-    .line 604
+    .line 715
     return-void
 .end method

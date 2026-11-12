@@ -50,7 +50,7 @@
         }
     .end annotation
 
-    .line 323
+    .line 330
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;->val$search:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;->val$detail:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;
@@ -85,13 +85,13 @@
 .method public run()V
     .registers 7
 
-    .line 325
+    .line 332
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssDiagnosticCounters()[J
 
     move-result-object v0
 
-    .line 326
+    .line 333
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -169,7 +169,7 @@
 
     move-result-object v1
 
-    .line 327
+    .line 334
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$900()[Ljava/lang/String;
 
     move-result-object v2
@@ -310,7 +310,7 @@
 
     move-result-object v0
 
-    .line 330
+    .line 337
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1300()[Ljava/lang/String;
 
     move-result-object v1
@@ -377,7 +377,7 @@
 
     move-result-object v0
 
-    .line 331
+    .line 338
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;->val$detail:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;
     :try_end_117
     .catchall {:try_start_0 .. :try_end_117} :catchall_147
@@ -425,7 +425,7 @@
 
     move-result-object v0
 
-    .line 332
+    .line 339
     iget-boolean v1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;->val$retained:Z
     :try_end_13c
     .catchall {:try_start_11d .. :try_end_13c} :catchall_147
@@ -437,13 +437,13 @@
     :try_start_140
     invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->write(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 333
+    .line 340
     :cond_143
     invoke-static {v2, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_146
     .catchall {:try_start_140 .. :try_end_146} :catchall_147
 
-    .line 334
+    .line 341
     goto :goto_152
 
     :catchall_147
@@ -457,7 +457,7 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->workerFailure()V
 
-    .line 335
+    .line 342
     :goto_152
     return-void
 .end method

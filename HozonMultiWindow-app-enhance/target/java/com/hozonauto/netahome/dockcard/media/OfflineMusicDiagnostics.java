@@ -17,7 +17,8 @@ public final class OfflineMusicDiagnostics {
             CALLBACK_DROP=22, CLEAR=23, CAPABILITY=24, METADATA=25, PLAYBACK=26, PACKAGE_CHANGE=27,
             SESSION_COMPAT=28, EXTERNAL_METADATA=29, EXTERNAL_PLAYBACK=30,
             NETEASE_FLAG_INIT=31, NETEASE_FLAG_CHANGE=32, NETEASE_HELPER=33, NETEASE_DIRECTORY=34,
-            SEARCH_DIAGNOSTIC=35;
+            SEARCH_DIAGNOSTIC=35, MANUAL_VETO_RETIRED=36, SELECTED_RECOVERY=37,
+            NATIVE_PAUSE_RECEIPT=38, PAUSE_DOCUMENT_RETIRE=39, PAUSE_DISPLAY_INVALIDATED=40;
     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
@@ -33,7 +34,8 @@ public final class OfflineMusicDiagnostics {
             "document_accepted","document_rejected","host_present","host_no_document","host_geometry",
             "host_hidden","external_route","cache_hit","sample_rejected","view_draw",
             "selection","availability","browser_connect","browser_close","callback_drop","clear","capability","metadata","playback","package_change","session_compat","external_metadata","external_playback",
-            "netease_flag_init","netease_flag_change","netease_helper","netease_directory","search_diagnostic"};
+            "netease_flag_init","netease_flag_change","netease_helper","netease_directory","search_diagnostic","manual_veto_retired","selected_recovery","native_pause_receipt",
+            "pause_document_retire","pause_display_invalidated"};
     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
@@ -245,7 +247,7 @@ public final class OfflineMusicDiagnostics {
                 && a.flow==b.flow && a.request==b.request;
     }
     private static boolean isFailure(int stage,int reason) {
-        return !(stage>=31 && stage<=34) && (reason>OK || stage==2 || stage==4 || stage==6 || stage==9 || stage==12 || stage==16 || stage==22);
+        return stage!=PAUSE_DISPLAY_INVALIDATED && !(stage>=31 && stage<=34) && (reason>OK || stage==2 || stage==4 || stage==6 || stage==9 || stage==12 || stage==16 || stage==22);
     }
     private static void observeFailure(int stage,int reason,Trace trace,long now) {
         if(!isFailure(stage,reason)) return;
@@ -286,6 +288,11 @@ public final class OfflineMusicDiagnostics {
                 },new ThreadPoolExecutor.AbortPolicy());
         static { QUEUE.allowCoreThreadTimeOut(true); }
     }
+    /** Fixed repair observations only; no arbitrary fields, playback queries or control. */
+    public static void repair(int stage,int reason,Trace trace) {
+        if(stage<MANUAL_VETO_RETIRED || stage>PAUSE_DISPLAY_INVALIDATED || reason<0 || reason>DURATION_MISMATCH) return;
+        try { enqueue(stage,reason,trace); } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
+    }
     public static void record(int stage,int reason,Trace trace) {
         if(stage>=NETEASE_FLAG_INIT) return; // v3 stages are reserved for the fixed-field observers.
         try { enqueue(stage,reason,trace); } catch (Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
@@ -304,7 +311,7 @@ public final class OfflineMusicDiagnostics {
         long n=COUNTS[captured.slot][stage][reason];
         final long count=n==Long.MAX_VALUE ? n : n+1; COUNTS[captured.slot][stage][reason]=count;
         long last=LAST[captured.slot][stage][reason];
-        long interval=(stage<=2 || (stage>=10 && stage<=17)) ? 5000L : 250L;
+        long interval=(stage<=2 || (stage>=10 && stage<=17) || stage>=MANUAL_VETO_RETIRED) ? 5000L : 250L;
         Trace previous=LAST_TRACE[captured.slot][stage][reason];
         boolean same=previous!=null && previous.selection==captured.selection && previous.connection==captured.connection
                 && previous.flow==captured.flow && previous.request==captured.request;
