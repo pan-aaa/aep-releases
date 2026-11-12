@@ -71,6 +71,10 @@ phase-02位于 `patches/selected-observation-lifecycle-design-review-20261112/ph
 
 新会话不写生产/Git/冻结、不完整出包或设备操作；不重做ff85 owner/lease/跟随，41..45诊断阶段保留给原持续观察候选。候选需最小前像补丁、专属有界诊断及离线兼容、实际SDK/ABI/严格汇编回读和待验清单，由主线串行融合。已通知ff85保持边界；此新功能不阻塞紧急修复包，完成且独审通过后再安排同批或下一批。
 
+吒友候选现已封存，主线实际 `seal.py --check` 退出0：14447文件、195978581 bytes；MANIFEST SHA256 `edc4aa5c4ef6378fe805d8b453b29c1430c565fdec9cd9382784783ac368a7b2`，SEAL `4f8816fbc133f02c92bf39f8d4ec02612d81c1bf47f3178931c52c49385c87e8`。最终载荷仅认 `integration-r2/METHOD-PATCHES.json` 和 `validation-candidate-r5/REPORT.json`；三个既有共享类需按方法与前像融合，新增三Java/一导出脚本，不能复制其旧共享类整套生成输出覆盖持续观察修复。
+
+已交原“歌词搜词诊断独立审查”会话bf9f，仅在新独占 `patches/neta-mode-favorite-independent-review-20261112/` 做本候选规范/规格审查，与53de持续观察实现审查分开。重点核无歌模式、未知收藏、点击与显示快照一致性、回执不能授予权威、源无expected-song时的剩余竞态、旧OEM按钮及诊断兼容。主线验封不等于独审通过，尚未合入或出包，新neta_control真实样本0。
+
 ## 原严格供词会话恢复
 
 主线实际读取bfc3最后两轮，终态为网络流中断；更早任务还遇到并发限制。不能将其当作已完成或仍在运行。现沿原会话恢复“真实app媒体token的用户归属和同步撤销接缝”，唯一新输出 `patches/strict-app-owner-followup-20261112/`。旧SR调查、已接收QQ guard r2独审及四软件既知源端缺口均不重做。
