@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "manifestSha256": "140079c2b54433419d60c306f09a76d568dfa041f68e865fb0c291c8d1515e05",
+  "files": 78,
+  "resultSha256": "7a67046e374312123af8274f3939d3285f3beffa56d1fa6d58ceac423b5482eb",
+  "productionPinsSha256": "596c1a7838d2a4545dab2f6f548868738c8869b8b62d570ba91c65fab943a9c6",
+  "postcheckSha256": "75eda52c6e14896702a93b68b2fca0c35fc52a711f1c1bd6f424ea0be0e2f448",
+  "mayApproveNewFreeze": true,
+  "productionApproved": false,
+  "freezeCreated": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false
+}

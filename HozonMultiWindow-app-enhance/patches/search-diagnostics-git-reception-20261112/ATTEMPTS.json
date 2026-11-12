@@ -1,0 +1,20 @@
+[
+  {
+    "command": "commit_sources.py first invocation",
+    "exitCode": 1,
+    "commitCreated": false,
+    "reason": "Explicit files were staged, but git show :path interpreted paths from the repository root rather than the project subdirectory. Verification stopped before commit. Fix resolves each staged path relative to git toplevel, and only resumes if existing staging is a subset of this exact allowlist."
+  },
+  {
+    "command": "commit_sources.py second invocation",
+    "exitCode": 1,
+    "commitCreated": false,
+    "reason": "Git normalized CRLF in two maintained Markdown documents. Restrict EOL-only comparison to explicitly selected docs/spec Markdown; production inputs must remain byte-exact. Record documentation normalization separately."
+  },
+  {
+    "command": "commit_sources.py third invocation",
+    "exitCode": 1,
+    "commitCreated": false,
+    "reason": "Generation report CRLF was normalized by Git and would break its pinned SHA. Add a Git attribute disabling text conversion for generation report.json before staging again; keep report bytes and production checks unchanged."
+  }
+]

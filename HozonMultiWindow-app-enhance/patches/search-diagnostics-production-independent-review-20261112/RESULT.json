@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-12",
+  "createdAt": "2026-11-12T18:21:10+08:00",
+  "status": "passed-may-approve-new-freeze",
+  "revision": "V2.0.22",
+  "findings": {
+    "standards": 0,
+    "spec": 0
+  },
+  "mayApproveNewFreeze": true,
+  "scope": "Exact diagnostics-only production integration and release-contract preapproval review",
+  "mainlinePins": {
+    "MANIFEST.json": "83333c380359b6856cdb3ccf234cd3a73eab68215355e64e55d77f02d317413c",
+    "SEAL.json": "730d12a8f617cf42a78ea2155b3fbafc87de0ff5c9a7e1ce962c42fd159e9ad8",
+    "PRODUCTION-SNAPSHOT.json": "6aa8275bbd40c28f40218cf61b3d320515c32be070d4839626a83923c82ff38a"
+  },
+  "productionInputs": 14679,
+  "productionChangesFromV221": 16,
+  "cumulativeWhitelist": 212,
+  "metadataSha256": {
+    "metadata/release-plan.json": "c7a87f3acdf6f0bb7688189a1706bf295717fc637b56c5a897f7d2296d7373b9",
+    "metadata/aep.json": "089a17695ff828035e9849951b056cf29df9ae927320d57958d7336d68434c21"
+  },
+  "featureGeneration": {
+    "report": ".work/feature-generation-75bf27gz/report.json",
+    "sha256": "aefe7cc43476b05f893a69fa9b3c0a8e278b8cd323505750b3c83da42b7bab76"
+  },
+  "sourceFilesByteEqual": 5,
+  "generatedClassesByteEqual": 171,
+  "productionApproved": false,
+  "productionReviewed": false,
+  "freezeCreated": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "strictOwnerIncluded": false,
+  "nextStep": "Coordinator may change only reviewed:false to true, then create a fresh freeze binding the new metadata SHA; other production changes require incremental review.",
+  "prohibitedReuse": "Do not reuse V221 freeze or preapproval metadata SHA for the new freeze.",
+  "evidence": {
+    "INTEGRITY.json": "5063fb87cba0e211aad5708b662dc84abd126955a583129323d50da4bb77d0e8",
+    "CONTRACTS.json": "4a751ebe1ca2b9b4c426218c9efa2bd4443f69dc6c21cf6ff64b745b3ed0b8f4",
+    "STATIC-VERIFICATION.json": "233fac9b090e79c098f094abac62b9c05577460d66825369a6b986e2b7499925",
+    "SDK-ACTUAL-HOST-ABI.json": "5100aece7f86727df834ff0fe71a68fa93610734f119e173d8f02cfceb81147c",
+    "STATIC-DRIVER-ORIGIN.json": "f2a23296282ce7657f501414f06b2f7336f3725118635d1a9f41bd8813f58595",
+    "OFFLINE-REVIEW.json": "010ead06a401ef1e1988d51b7cc03d377bbf513dbf68577c9e4aaa0d75d1de21",
+    "VERSION-IDENTITY.json": "a88bbb0280ad1d7ec1fec281e835d9bb68785b14528d8697343dc8e41ad39d61",
+    "ARCHIVE-CONTEXT.json": "19fb6a730984f5c2c9babe7b35b91d85ba82c8760b908373b28d5dc9f63e1e8b",
+    "POSTCHECK.json": "75eda52c6e14896702a93b68b2fca0c35fc52a711f1c1bd6f424ea0be0e2f448",
+    "STANDARDS.md": "339c8e8d2dcb47e2bf42aa9cd1060f8503719a1ab904fc9303e808f1881c1eb7",
+    "SPEC.md": "5aef0e97c03502a7e76d3c50e20132fd3122bcb748a48e5cc438d31358d70b61",
+    "REPORT.md": "777cb5ffa9c491b00a3aa5c999fd9e4cee422d067cf471161cebf7e74fb96148"
+  },
+  "actualCommands": {
+    "auditActions": [
+      "integrity",
+      "contracts",
+      "static",
+      "offline",
+      "versions",
+      "archive"
+    ],
+    "mainlineSealCheckExitCode": 0,
+    "productionRealExporterExitCode": 0,
+    "compilerInvocations": 0,
+    "assemblerInvocations": 0,
+    "gitCommands": 0,
+    "deviceOperations": 0,
+    "networkOperations": 0,
+    "unitTests": 0,
+    "syntheticEvents": 0,
+    "newAgents": 0
+  },
+  "attributedExecution": {
+    "mainlineCompileAssemblyCommands": 5,
+    "allExitCodeZero": true,
+    "gitCommit": "3d365435c9ccbeff931318992fc01765b369538b",
+    "commitIndependentlyVerified": false
+  },
+  "limitations": [
+    "Real v6 rows=0; new diagnostic branches retain static-only coverage.",
+    "No final APK/AEP signature or device/runtime verification.",
+    "No resolution of ambiguity, album/version identity, empty-row clearing or vertical transitions.",
+    "Strict Owner candidate excluded; no claim of complete roadmap acceptance."
+  ]
+}
