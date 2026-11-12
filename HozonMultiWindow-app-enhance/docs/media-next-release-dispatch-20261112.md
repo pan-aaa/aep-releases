@@ -83,12 +83,22 @@ phase-02位于 `patches/selected-observation-lifecycle-design-review-20261112/ph
 
 ## 实现独审新增P1，原候选暂缓合入
 
-53de已独立验封且报告两条实际恢复阻碍，仍继续其余宿主/诊断检查；以下为先行发现，最终固定报告待交。主线已交ff85在新独占 `patches/selected-observation-lifecycle-candidate-20261112-r2/` 最小修订，原封存保持。
+53de已完成固定实现独审：规范发现0，规格发现2，均为P1，结论changes_requested；B1/K1未发现额外阻断。主线已交ff85在新独占 `patches/selected-observation-lifecycle-candidate-20261112-r2/` 最小修订，原封存保持。
 
 1. followUnavailable退休当前Browser时没有归还已delegated的观察责任；随后同key自动跟随被selectedIntent挡住，owner弱watchdog也不读session，可能永久ATTACH_WAIT。只在有效当前路由失效时明确交回，不能盲改所有closeBrowser的切源/销毁语义。
 2. 同key真实explicit升级使旧continuation proof过时，却未解除delegated；旧Browser随后失效的returned又被新origin/epoch拒绝，可能失去观察责任。真实点击升级必须是明确交接事务，旧proof退休须唤醒当前owner或重接UI，被动挂接不得升级explicit。
 
 这两条未修复前，不把已验封或编译通过当作可合入。r2需对最后变更重新生成、ABI/汇编回读并补实际静态路径证据，随后交原独审增量复核；尚未改生产、出包或装车。
+
+正式独审目录 `patches/selected-observation-lifecycle-implementation-review-20261112/`；REVIEW SHA256 `ff4580f3732445d136b69f45c14a411d1d377ffa54e9c41831d456c1e4f8964f`，RESULT `c032c3aad00596f7998f37e1ccaa75c5938994d2110deec45167774cd94ea928`，MANIFEST `d16b67165960ab02647320534eadf01cd98d17ef6588683683bc00b0653bbfdb`，SEAL `c92758602de44203b7db0448b86ed7a44b073e4644b36c2e7357ed37202a58b3`。主线已实际核对四项外部摘要及31载荷，退出0。独审重放8份旧日志输出字节一致，新v5实车样本0，不能据此宣称实车恢复。
+
+本轮再核对原会话仍在运行：r2已修改三个Java文件，重生成12份smali字节变化，作者的静态归一比较显示其中三个主类执行内容变化，其余为调试信息差异；尚未封存，不能接收为新冻结。b023继续独审吒友候选，完整构建仍未启动。
+
+## 用户新增：车2歌词滚动断续取证
+
+按用户要求单开“车2歌词滚动断续诊断”（`01a1ce70-d99d-78c2-a7b4-6fcd028740e1`），已核对会话运行中。车2为 `10.66.10.10:35555`，视频 `docs/824cc8ddbe50f94b752c2a6b7f78212b.mp4`，约14:14:20–14:14:30两句歌词衔接缺少连贯滚动。独占 `patches/car2-lyric-scroll-discontinuity-20261112/`，原始取证置对应.work目录。先核包版本、设备时钟、日志和视频帧，区分数据时序、歌词替换与动画重置；当前没有根因结论，不提前归入持续观察修复。
+
+只读连车，不控制播放、不安装/重启；截图和抽帧先检查1048576字节上限，超限压缩后才查看。该会话不写生产或Git，不与已有候选交叉修改。
 
 ## 原严格供词会话恢复
 
