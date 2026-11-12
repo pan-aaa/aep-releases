@@ -1,0 +1,27 @@
+{
+  "status": "production-integration-static-verified-awaiting-independent-review",
+  "files": {
+    "PREPARATION.json": "de22cb30be1e6677dc07fa7a722caee11ee785e05ee84941da222530eebd6ef4",
+    "RECEPTION.json": "7ac3b1b530294c18edf49b53cbb29c2b716c26d5ff2972470d3b05f076cc64b2",
+    "APPLICATION.json": "620b3c0eb2ea6929e3155d8565a005b70df79519c380ab9abfc7e471365ca094",
+    "REVIEW-PINS.json": "f8201060d82f8afd25f68c48af96fe4e83c45a529d15b9835a10e5c1cf9357d4",
+    "GENERATION.json": "08745891e41cefacb2af86df74b3099e3b14a1027061661b3e417e61c0774f16",
+    "VALIDATION-DRIVER.json": "556ec069b3a064cc4c588a1ffb8a64e7d5591db05c3bf3bc55ea90466c876167",
+    "OFFLINE-REPORT.json": "4887c35dbdedab19ff0cc91fd0033025e5d3f33f0a4b3008c006f7820a73dd51",
+    "PRODUCTION-SNAPSHOT.json": "5b80996178be650193090f9369b072e274c9f147b48d5432362d9f86a611fbde",
+    "validation-candidate/REPORT.json": "1e524e50cfdf73b15691131a2076b3e0fe76ca6816b1962cf3e2d5fa8c1bfea0",
+    "validation-candidate/SDK-ACTUAL-HOST-ABI.json": "da280d0c49365ed08055c184a593d94eea846d3d7c0ce4a34ebbafba741df80c",
+    "validation-candidate/READBACK-MISMATCHES.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+    "validation-candidate/ACTUAL-HOST-INPUTS.json": "5f6e456672edc61d73288b80976a34b6acabe73fb789461ad8add407a71534a4"
+  },
+  "generationReport": ".work/feature-generation-jp96nx70/report.json",
+  "generationSha256": "4277e91b8d70dc594d7dcea20b1f91dc45d3581d12aa5c16173d16560bbbeee4",
+  "productionSnapshotFiles": 247,
+  "javaSources": 45,
+  "generatedClasses": 197,
+  "assembledDexSha256": "43b8177bf79dc91b880718b4c93707e570a29cc78b79c78f8c9d716fb44392f6",
+  "runtimeVerified": false,
+  "positiveV8RowsVerified": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false
+}

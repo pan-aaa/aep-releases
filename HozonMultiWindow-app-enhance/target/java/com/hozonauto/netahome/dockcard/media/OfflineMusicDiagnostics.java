@@ -21,7 +21,9 @@ public final class OfflineMusicDiagnostics {
             NATIVE_PAUSE_RECEIPT=38, PAUSE_DOCUMENT_RETIRE=39, PAUSE_DISPLAY_INVALIDATED=40, DESKTOP_OWNER_CREATED=41, DESKTOP_OWNER_CLOSED=42,
             SELECTED_OBSERVATION=43, SELECTED_OBSERVATION_INVALIDATED=44, CARD_OBSERVATION_HANDOFF=45, SEARCH_CANDIDATES=46,
             STRICT_OWNER_BEGIN=47, STRICT_OWNER_REJECTED=48, STRICT_OWNER_ISSUED=49,
-            STRICT_OWNER_RETIRED=50, STRICT_OWNER_BOUNDARY=51;
+            STRICT_OWNER_RETIRED=50, STRICT_OWNER_BOUNDARY=51,
+            LYRIC_FRAME_DOCUMENT=52, LYRIC_FRAME_CLOCK=53, LYRIC_FRAME_HOST=54,
+            LYRIC_FRAME_SUBMIT=55, LYRIC_FRAME_DRAW=56;
     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
@@ -40,7 +42,8 @@ public final class OfflineMusicDiagnostics {
             "netease_flag_init","netease_flag_change","netease_helper","netease_directory","search_diagnostic","manual_veto_retired","selected_recovery","native_pause_receipt",
             "pause_document_retire","pause_display_invalidated","desktop_owner_created","desktop_owner_closed",
             "selected_observation","selected_observation_invalidated","card_observation_handoff","search_candidates","strict_owner_begin","strict_owner_rejected",
-            "strict_owner_issued","strict_owner_retired","strict_owner_boundary"};
+            "strict_owner_issued","strict_owner_retired","strict_owner_boundary",
+            "lyric_frame_document","lyric_frame_clock","lyric_frame_host","lyric_frame_submit","lyric_frame_draw"};
     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
@@ -239,6 +242,21 @@ public final class OfflineMusicDiagnostics {
                     +" owner_record="+record+" owner_pending="+pending;
         }
     }
+    private static final class FrameState {
+        final long[] values;
+        FrameState(long[] captured) { values=captured.clone(); }
+        String fields() { return LyricFrame.fields(values); }
+    }
+    /** Numeric display evidence only; it never admits a document or changes playback authority. */
+    static void lyricFrame(int stage,Trace source,long[] values) {
+        try {
+            if(stage<LYRIC_FRAME_DOCUMENT || stage>LYRIC_FRAME_DRAW || source==null || !LyricFrame.valid(values)) return;
+            FrameState snapshot=new FrameState(values);
+            Trace trace=new Trace(source.slot,source.selection,source.connection,source.flow,source.request,
+                    values[0],values[1],values[18],0,0);
+            enqueue(stage,OBSERVED,trace,null,null,null,null,snapshot);
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
+    }
     /** v7 is deliberately anonymous: no dynamic source slot, package, token, UID or content. */
     public static void strictOwner(int stage,int cause,SelectionGuard.Stamp stamp,long desktop,long card,
                                   long revision,long ticket,int route,boolean record,boolean pending) {
@@ -393,6 +411,9 @@ public final class OfflineMusicDiagnostics {
         enqueue(stage,reason,trace,detail,search,candidates,null);
     }
     private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner) {
+        enqueue(stage,reason,trace,detail,search,candidates,owner,null);
+    }
+    private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner,final FrameState frame) {
         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
@@ -418,13 +439,13 @@ public final class OfflineMusicDiagnostics {
         try { Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
                 long[] io=RoadTestLog.ssDiagnosticCounters();
-                String row="v="+(owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                String row="v="+(frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
                         +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields())
-                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))
+                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())
                         +(stage<DESKTOP_OWNER_CREATED || stage> CARD_OBSERVATION_HANDOFF?"":" desktop_epoch="+captured.desktop+" card_epoch="+captured.card
                         +" observation_epoch="+captured.observation+" observed_track_epoch="+captured.observedTrack+" intent_origin="+captured.origin);
                 if(retained) LyricDiagnosticStore.write("music_diag",row);

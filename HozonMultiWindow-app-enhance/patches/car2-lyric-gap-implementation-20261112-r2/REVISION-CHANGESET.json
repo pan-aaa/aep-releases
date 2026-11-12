@@ -1,0 +1,26 @@
+[
+  {
+    "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+    "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+    "priorSha256": "c02131810373318505507b9615a559e7f6c9e39adbfc84f04b59f6b5f749baa9",
+    "afterSha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac",
+    "delta": "revision-deltas/LyricHost.java.diff",
+    "deltaSha256": "5251321d4bf0047d2b4928b939899a0ab7eda85d0aec2f3c9f97fb94f21dff23"
+  },
+  {
+    "candidate": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java",
+    "priorSha256": "db6d556889c70f624268a6f52aae5585097f6eb692646caa9d802c7d2cb4658e",
+    "afterSha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3",
+    "delta": "revision-deltas/McLyricEngine.java.diff",
+    "deltaSha256": "b302b14ca995cc40f4b973b3443d8ce7a112121d76591395788d3ad8ea3efb97"
+  },
+  {
+    "candidate": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+    "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+    "priorSha256": "696442742eadff6258294cb2584339e44cb2f517a8dee27894db996a576baf8d",
+    "afterSha256": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec",
+    "delta": "revision-deltas/SmallLyricView.java.diff",
+    "deltaSha256": "b1cced58c1d473622aeb3ac26c689b7f35e483c69abf8387499f8be46be25f3a"
+  }
+]

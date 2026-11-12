@@ -1,0 +1,40 @@
+{
+  "status": "passed-static",
+  "retentionPathQualified": true,
+  "onlyAddedEligibility": "Live current Host/View matching document, actual session, Track, Stamp, timed rest row and current projected position",
+  "preservedMethodBodies": [
+    "retireHistoricalPause",
+    "pausedDocumentAt",
+    "retainedPause",
+    "render",
+    "submit",
+    "connect",
+    "disconnect",
+    "setPosition",
+    "clearTrack",
+    "displayDocument",
+    "documentPositionNow"
+  ],
+  "unchangedOtherCandidateFiles": [
+    "java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+    "java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+    "java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+    "java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "scripts/capture_music_monitor.py",
+    "scripts/export_lyric_health.py",
+    "scripts/lyric_frame_export.py",
+    "scripts/neta_control_export.py",
+    "scripts/offline_music_export.py",
+    "scripts/search_candidate_export.py",
+    "scripts/strict_owner_export.py"
+  ],
+  "restCurrentLyricConfirmationStillFalse": true,
+  "originalSampleClockSelectionIngressLeaseHostConditionsUnchanged": true,
+  "noAddedRetentionLatch": true,
+  "scope": "Static source/control flow only; no application execution, unit tests, synthetic samples/lyrics/events or real pause behavior proof.",
+  "sourceHashes": {
+    "McLyricEngine": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3",
+    "LyricHost": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac",
+    "SmallLyricView": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec"
+  }
+}

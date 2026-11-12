@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "AUDIT-FAILURE.json": {
+      "bytes": 97,
+      "sha256": "63381e3d1f126bd7d0d064f24c747c46789f7bab21686cef250c0ad67c02b18e"
+    },
+    "AUDIT-RESULT.json": {
+      "bytes": 835,
+      "sha256": "53f86fcf86c379d5b444da438390d335e42428ce496e10be48330bfe1971a47a"
+    },
+    "audit.py": {
+      "bytes": 19513,
+      "sha256": "6eb5e6b274b4e6bc2475dee3ce06b112674071c3126c170f9ba6994ad4302d4a"
+    },
+    "CODE-EVIDENCE.json": {
+      "bytes": 27273,
+      "sha256": "e50fb83a1ccf70c1430f1a225f1b9abd8f42618014c559bb8808b58ef718426a"
+    },
+    "GENERATION-EQUALITY.json": {
+      "bytes": 82942,
+      "sha256": "8f86ec81f05a9cb40836f80ebee3f928248584a483fc4288d22b5a2c52267c6c"
+    },
+    "OFFLINE-COMPATIBILITY.json": {
+      "bytes": 14619,
+      "sha256": "9d0d8e0155730ec7de1a999b0c34e5d7d02a09f994fcb37dbceeb54a2ac1d500"
+    },
+    "OWNER-BASE-DELTA.json": {
+      "bytes": 9986,
+      "sha256": "808ab7ce40f8a8d69dec99374638dfb22d38bb21ce7c7c6fa5484058b1a0805f"
+    },
+    "PAYLOAD-EQUALITY.json": {
+      "bytes": 9070,
+      "sha256": "ea3fcd0b402d9429f98ae7e0e3968b26f6661641c8c3a0d6a4f3117a77a7c584"
+    },
+    "PINS.json": {
+      "bytes": 3944,
+      "sha256": "85e59b439a6e2d55a024b0538eeec0f66e50d31bf1b7f26ad09ccac8d13eb6ed"
+    },
+    "PRE-SEAL-CHECK.json": {
+      "bytes": 221,
+      "sha256": "e76ccda583ad406b4a020d70194d7bdb3c9aee61f7e2beecc06f618919332f08"
+    },
+    "PRODUCTION-SNAPSHOT.json": {
+      "bytes": 2318620,
+      "sha256": "ca44e05db60fa3688401242343520a9a5a6bffd126fff30a18673255f1cbbc42"
+    },
+    "RESULT.json": {
+      "bytes": 3602,
+      "sha256": "30cedc226b4d556daa685d55f13fb466205eb11586d97dc060b65ed7444c78e8"
+    },
+    "REVIEW.md": {
+      "bytes": 6159,
+      "sha256": "b2fa6b45a5971c1d2be271a1d4454bba6ae7f5c10b3d1590001f9edb6d41c02a"
+    },
+    "SCOPE.md": {
+      "bytes": 1505,
+      "sha256": "6e0e384497b21db14bc19523293d19499d18982d56c7d77d9253313ae257c227"
+    },
+    "seal_review.py": {
+      "bytes": 3566,
+      "sha256": "5e433ae6225ac4f67a24aecfa86adeb2a2cc778da9d3f2076dab07f13158227f"
+    },
+    "VALIDATOR-AND-READBACK.json": {
+      "bytes": 4418,
+      "sha256": "1e33b34b2de74834603dd9626edac0416d8b0150c49a2d2842d993d7e869a458"
+    }
+  }
+}

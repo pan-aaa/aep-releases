@@ -1,0 +1,26 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java
++++ accepted-r2/target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java
+@@ -14,6 +14,23 @@
+     public static final int MAX_LINE_CHARS = 1024;
+     private static final Pattern STAMP = Pattern.compile("\\[(\\d{1,3}):([0-5]\\d)(?:[.:](\\d{1,3}))?\\]");
+     private static final Pattern OFFSET = Pattern.compile("(?im)^\\[offset:([+-]?\\d{1,7})\\]\\s*$");
++    private static final java.util.concurrent.atomic.AtomicLong SERIALS=new java.util.concurrent.atomic.AtomicLong();
++    private final long serial=nextSerial();
++    private static long nextSerial() {
++        long before;
++        do { before=SERIALS.get();if(before==Long.MAX_VALUE) return 0; }
++        while(!SERIALS.compareAndSet(before,before+1));
++        return before+1;
++    }
++    long serial() { return serial; }
++    long timeAt(int index) { return times==null || index<0 || index>=times.length?-1:times[index]; }
++    /** Original indices only; nearest nonempty neighbor in this immutable document. */
++    int neighbor(int index,int direction) {
++        if(index<0 || index>=lines.size() || direction!=1 && direction!=-1) return -1;
++        for(int row=index+direction,visited=0;row>=0 && row<lines.size() && visited<MAX_LINES;row+=direction,visited++)
++            if(!lines.get(row).isEmpty()) return row;
++        return -1;
++    }
+     private final List<String> lines;
+     private final long[] times;
+ 

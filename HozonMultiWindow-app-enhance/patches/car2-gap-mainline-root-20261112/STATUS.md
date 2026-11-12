@@ -1,0 +1,15 @@
+# 车2歌词空行与滚动修复：主线接收
+
+2026-11-13 接续。此目录由 root 单独维护，生产写入只经过固定前后像。
+
+已完成：原作者 r2 的 1052 个封存载荷、原独审 19 个载荷重算；F1/P2 暂停合法空行保留资格、F2/P2 监控脚本前像清单问题均按正式独审关闭。PREPARATION 的固定摘要 de22cb30be1e6677dc07fa7a722caee11ee785e05ee84941da222530eebd6ef4 保持不变，没有重放作者清单中错误的新增行。
+
+实际执行 receive_and_apply.py --apply 退出0，10份源文件已写入生产。统一 regenerate_features.py --install 退出0，45 Java / 197生成类，GENERATION.json 绑定实际报告及摘要。verify_offline.py 退出0，两组已有实车日志的40份输出与已审作者输出逐字节一致；真实v8正样本仍为0。
+
+实际完整宿主、SDK成员解析、API28汇编及strict readback在原 session21921 中执行，现已真实终态退出0：11302实际宿主、6270 SDK、197选定生成类，5条命令全部0，strict差异为空，DEX SHA256 43b8177bf79dc91b880718b4c93707e570a29cc78b79c78f8c9d716fb44392f6，与已封作者相等。报告SHA256 1e524e50cfdf73b15691131a2076b3e0fe76ca6816b1962cf3e2d5fa8c1bfea0。finalize_integration.py 正在原session43793重核生产字节，成功后才写固定生产快照和集成收据；正式生产独审在此后进行。
+
+本项不批准整版发行，不更改车型/作者/增强身份，不证明实车滚动、暂停超过5秒或视觉效果通过。release-plan reviewed=false；尚未启动下一包完整构建。下一包按用户要求与V222比较。
+
+收尾session43793已实际终态退出0。固定集成收据SHA256 440b8881947552d86611c77802a7c5e66049d46b2fd22c89fed3b006e7c30033；247项生产快照SHA256 5b80996178be650193090f9369b072e274c9f147b48d5432362d9f86a611fbde。已交原53de在新目录 car2-gap-production-independent-review-20261113 正式生产独审，生产暂不变更，等待真实审查交付。
+
+正式独审已交付并由root实际接收脚本退出0：16载荷2506370字节，RESULT30cedc226b4d556daa685d55f13fb466205eb11586d97dc060b65ed7444c78e8，SEAL00672acb800052d967c19faaca29117a4f2d8a8d8556c9e0545bd4b95e4504e7。规范/规格0开放项，F1/F2实际关闭；允许本项提交及后续最小融合，未批准整版发行。PRODUCTION-REVIEW-RECEPTION.json记录固定四pin和实际重核的247项生产快照。

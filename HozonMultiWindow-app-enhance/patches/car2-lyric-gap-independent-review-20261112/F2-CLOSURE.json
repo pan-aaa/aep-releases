@@ -1,0 +1,23 @@
+{
+  "status": "closed",
+  "finding": "F2/P2",
+  "resolution": "Root actual integration preimage receipt overrides the author erroneous capture-new-file row; author seal and Java unchanged",
+  "root": "patches/car2-gap-mainline-root-20261112",
+  "rootPins": {
+    "prepare.py": "15a0a4dfcbc9b6c69b669672434b84f249d35dcca1463f61ae88d360fc2b1137",
+    "PREPARATION.json": "de22cb30be1e6677dc07fa7a722caee11ee785e05ee84941da222530eebd6ef4",
+    "before/scripts/capture_music_monitor.py": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc",
+    "diffs/capture_music_monitor.py.diff": "d9c61e488efbd94109d1c7479b30aa41258e580215eed78ff6f1c8e5b3a1ba84"
+  },
+  "filesChecked": 10,
+  "existingPreimagesChecked": 8,
+  "newFilesAbsent": 2,
+  "correctedHunksEqualIndependentReview": true,
+  "sourceBytesEqualSealedCandidate": true,
+  "javaRecompiledForMetadataCorrection": false,
+  "mainMayIntegrateOnlyUsingThisCorrectedPreparation": true,
+  "rootExecutionExitCode": 0,
+  "rootExecutionClaimSource": "Explicit root delegation; reviewer did not reexecute mutation-producing preparation",
+  "productionWritten": false,
+  "authorCandidateWritten": false
+}

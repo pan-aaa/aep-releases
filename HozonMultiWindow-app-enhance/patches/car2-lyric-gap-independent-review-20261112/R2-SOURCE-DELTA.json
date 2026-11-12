@@ -1,0 +1,92 @@
+{
+  "changed": [
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "beforeSha256": "c02131810373318505507b9615a559e7f6c9e39adbfc84f04b59f6b5f749baa9",
+      "afterSha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac"
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "beforeSha256": "db6d556889c70f624268a6f52aae5585097f6eb692646caa9d802c7d2cb4658e",
+      "afterSha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3"
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "beforeSha256": "696442742eadff6258294cb2584339e44cb2f517a8dee27894db996a576baf8d",
+      "afterSha256": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "beforeSha256": "8407eb4626cdfa195755172a42a9a5778d60f4675de39ef04c7bae5c808307f9",
+      "afterSha256": "8407eb4626cdfa195755172a42a9a5778d60f4675de39ef04c7bae5c808307f9"
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "beforeSha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be",
+      "afterSha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be"
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+      "beforeSha256": "9f5bc1b37ec0d41e916fee008c71c0b5b880d5461752de571a2694d6078dad26",
+      "afterSha256": "9f5bc1b37ec0d41e916fee008c71c0b5b880d5461752de571a2694d6078dad26"
+    },
+    {
+      "path": "java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "80e8a1927be694a67123b9cd7a5932f913f14833dbf82181f02e6e0698a7317d",
+      "afterSha256": "80e8a1927be694a67123b9cd7a5932f913f14833dbf82181f02e6e0698a7317d"
+    },
+    {
+      "path": "scripts/capture_music_monitor.py",
+      "beforeSha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17",
+      "afterSha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17"
+    },
+    {
+      "path": "scripts/export_lyric_health.py",
+      "beforeSha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247",
+      "afterSha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247"
+    },
+    {
+      "path": "scripts/lyric_frame_export.py",
+      "beforeSha256": "94e86bafb73408eb106e2de091fe9e129db8295fb925e9fafbaa6feb7fe39f78",
+      "afterSha256": "94e86bafb73408eb106e2de091fe9e129db8295fb925e9fafbaa6feb7fe39f78"
+    },
+    {
+      "path": "scripts/neta_control_export.py",
+      "beforeSha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155",
+      "afterSha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155"
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "beforeSha256": "d7ffc2c7ea038281ae331db6c8cd41f95666caaa18db8fab37498b42c4302b20",
+      "afterSha256": "d7ffc2c7ea038281ae331db6c8cd41f95666caaa18db8fab37498b42c4302b20"
+    },
+    {
+      "path": "scripts/search_candidate_export.py",
+      "beforeSha256": "99ebd6418ba99bd82e155c75175bede965fdee6f8cc81cd271bc3d88d26b83b8",
+      "afterSha256": "99ebd6418ba99bd82e155c75175bede965fdee6f8cc81cd271bc3d88d26b83b8"
+    },
+    {
+      "path": "scripts/strict_owner_export.py",
+      "beforeSha256": "842513d9c80958fe693b196877f3779d3164c7b67f8b0f42a48f632aef748c67",
+      "afterSha256": "842513d9c80958fe693b196877f3779d3164c7b67f8b0f42a48f632aef748c67"
+    }
+  ],
+  "preservedEngineMethods": [
+    "retireHistoricalPause",
+    "pausedDocumentAt",
+    "retainedPause",
+    "render",
+    "submit",
+    "connect",
+    "disconnect",
+    "setPosition",
+    "clearTrack",
+    "displayDocument",
+    "documentPositionNow"
+  ],
+  "addedOnlyOneEnginePredicateAndTwoReadOnlyMethods": true,
+  "restCurrentLyricConfirmationStillFalse": true,
+  "applicationPathExecuted": false
+}

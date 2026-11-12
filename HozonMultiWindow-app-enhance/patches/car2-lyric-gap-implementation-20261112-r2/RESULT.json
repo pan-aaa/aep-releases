@@ -1,0 +1,66 @@
+{
+  "status": "r2-sealed-candidate-ready-for-independent-review",
+  "implemented": true,
+  "finding": "F1/P2",
+  "findingAddressedStatically": true,
+  "findingReviewAccepted": false,
+  "productionIntegrated": false,
+  "independentReviewPassed": false,
+  "sourceThread": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "reviewThread": "01a1bfa6-53de-7da2-9323-fabf8a7414f3",
+  "priorSealSha256": "6ceb8c1b6cee11b756696ea0d53f23e48cff396dcb750a6882e779b90726c632",
+  "priorSealPayloadFilesVerified": 4806,
+  "priorSealUnchanged": true,
+  "priorRevisionChangedJavaFiles": 3,
+  "priorRevisionChangedMethods": [
+    "McLyricEngine.pauseDocumentAvailable"
+  ],
+  "addedReadOnlyMethods": [
+    "LyricHost.retainsRestDocument",
+    "SmallLyricView.retainsRest"
+  ],
+  "originalPauseGuardMethodsUnchanged": 11,
+  "realCurrentLyricFrameDrawnForRest": false,
+  "newRetentionLatch": false,
+  "javaSources": 45,
+  "javaClasses": 197,
+  "actualHostDefinitions": 11299,
+  "sdkDefinitions": 6270,
+  "assembledDexSha256": "43b8177bf79dc91b880718b4c93707e570a29cc78b79c78f8c9d716fb44392f6",
+  "abiErrors": 0,
+  "unresolvedInheritedMembers": 0,
+  "strictExecutableReadbackEqual": true,
+  "datasets": {
+    "owner-historical": {
+      "realFiles": 3,
+      "realBytes": 10124673,
+      "legacyRows": 902,
+      "byteIdenticalOutputs": 16,
+      "v8Rows": 0
+    },
+    "car2-natural": {
+      "realFiles": 5,
+      "realBytes": 16839122,
+      "legacyRows": 6311,
+      "byteIdenticalOutputs": 16,
+      "v8Rows": 0
+    }
+  },
+  "realV8Rows": 0,
+  "v8RuntimeDeliveryVerified": false,
+  "visualRuntimeVerified": false,
+  "pauseRetentionRuntimeVerified": false,
+  "unitTestsRun": false,
+  "syntheticRows": 0,
+  "syntheticLyrics": 0,
+  "syntheticPlaybackSamples": 0,
+  "applicationExecuted": false,
+  "fullApkBuilt": false,
+  "deviceUsed": false,
+  "networkUsed": false,
+  "productionWritten": false,
+  "productionChangeCount": 10,
+  "verification": "verification-final/REPORT.json",
+  "evidence": "evidence-final/REPORT.json",
+  "pausePath": "F1-AFTER.json"
+}

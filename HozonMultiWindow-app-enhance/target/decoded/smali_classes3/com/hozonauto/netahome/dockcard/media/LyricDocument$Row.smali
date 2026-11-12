@@ -24,7 +24,7 @@
 .method constructor <init>(JLjava/lang/String;)V
     .registers 4
 
-    .line 142
+    .line 159
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;->ms:J

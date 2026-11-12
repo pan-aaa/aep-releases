@@ -1,0 +1,20 @@
+--- scripts/capture_music_monitor.py
++++ r2-candidate/scripts/capture_music_monitor.py
+@@ -81,6 +81,17 @@
+                                     'card_epoch','owner_revision','owner_ticket','owner_cause','owner_route','owner_record','owner_pending',
+                                     'stage','reason','wall_ms']})
+                         row['newStrictOwnerEvents'] = owner_changes
++                        row['lyricFrames'] = json.loads((prefix / 'lyric_frames_summary.json').read_text(encoding='utf-8'))
++                        frame_changes = []
++                        with (prefix / 'lyric_frames.csv').open(encoding='utf-8-sig', newline='') as stream:
++                            for event in csv.DictReader(stream):
++                                identity = ('v8',) + tuple(event.values())
++                                if identity in seen: continue
++                                seen.add(identity)
++                                frame_changes.append({key: event[key] for key in ['process','source','selection','connection',
++                                    'flow','request','document_seq','view_revision','frame_kind','frame_cause','row_index',
++                                    'raw_position_ms','projected_position_ms','transition','stage','wall_ms']})
++                        row['newLyricFrameEvents'] = frame_changes
+             except (subprocess.TimeoutExpired, OSError) as error:
+                 row['error'] = type(error).__name__
+             results.append(row)

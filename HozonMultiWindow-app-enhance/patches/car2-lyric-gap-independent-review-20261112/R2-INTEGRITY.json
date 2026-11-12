@@ -1,0 +1,18 @@
+{
+  "oldCandidate": {
+    "sealSha256": "6ceb8c1b6cee11b756696ea0d53f23e48cff396dcb750a6882e779b90726c632",
+    "manifestSha256": "2d4fff002e7babb2f1aa19acbe9ac70e1b91a34149de7232cfc59c19fc408986",
+    "files": 4806,
+    "bytes": 81164386,
+    "exactPayloadSet": true
+  },
+  "newCandidate": {
+    "sealSha256": "e319e18ba80182630e04179321e7c54165716408f324dcd1febda53952c5522b",
+    "manifestSha256": "a534e2d4d9654e049c4588551902a65c70200b796ba5d6bef0f8228461ff1f7a",
+    "files": 1052,
+    "bytes": 19142341,
+    "exactPayloadSet": true
+  },
+  "oldCandidateAccepted": false,
+  "finalPinsExternallySupplied": true
+}

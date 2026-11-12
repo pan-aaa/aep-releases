@@ -1,0 +1,25 @@
+{
+  "finding": "F2/P2",
+  "scope": "delivery_changeset_preimage_only",
+  "candidateSealSha256": "e319e18ba80182630e04179321e7c54165716408f324dcd1febda53952c5522b",
+  "declared": {
+    "candidate": "scripts/capture_music_monitor.py",
+    "productionPath": "scripts/capture_music_monitor.py",
+    "baseline": null,
+    "beforeSha256": null,
+    "afterSha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17",
+    "delta": "deltas/capture_music_monitor.py.diff",
+    "deltaSha256": "bd8b7f75685d8f6d7a21effe7f0e738d846c47a5a87c66ef3d418b6ae158118d"
+  },
+  "actualProductionPath": "scripts/capture_music_monitor.py",
+  "actualBeforeSha256": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc",
+  "actualBeforeBytes": 6367,
+  "candidateAfterSha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17",
+  "candidateAfterBytes": 7326,
+  "correctedDiff": "capture_music_monitor.actual-preimage.diff",
+  "correctedDiffSha256": "9b780b5920e2189e657e5ade935ade4ca9f55b4bd312aed36e4b12f4c6811936",
+  "originalOwnerAcceptedCaptureSha256": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc",
+  "requiresJavaRecompile": false,
+  "productionWritten": false,
+  "authorCandidateWritten": false
+}

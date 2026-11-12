@@ -22,7 +22,7 @@
 .method constructor <init>([I)V
     .registers 2
 
-    .line 195
+    .line 198
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     invoke-virtual {p1}, [I->clone()Ljava/lang/Object;
@@ -41,12 +41,12 @@
 .method fields()Ljava/lang/String;
     .registers 5
 
-    .line 197
+    .line 200
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 198
+    .line 201
     const/4 v1, 0x0
 
     :goto_6
@@ -88,7 +88,7 @@
 
     goto :goto_6
 
-    .line 199
+    .line 202
     :cond_2b
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

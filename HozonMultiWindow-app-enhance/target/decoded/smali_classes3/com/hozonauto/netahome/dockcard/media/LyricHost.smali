@@ -32,6 +32,10 @@
 
 .field private final expand:Landroid/view/View;
 
+.field private frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+.field final frameBudget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
 .field final health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
 .field final holder:Ljava/lang/ref/WeakReference;
@@ -104,7 +108,7 @@
         }
     .end annotation
 
-    .line 33
+    .line 45
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 26
@@ -121,28 +125,35 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previous:Ljava/util/ArrayList;
 
-    .line 31
+    .line 32
+    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;-><init>()V
+
+    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frameBudget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    .line 43
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;-><init>()V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
-    .line 34
+    .line 46
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->holder:Ljava/lang/ref/WeakReference;
 
-    .line 35
+    .line 47
     const-string v0, "mDockCardItemMediaBinding"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 36
+    .line 48
     const-string v1, "getRoot"
 
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -153,7 +164,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    .line 37
+    .line 49
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object p1
@@ -166,14 +177,14 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->bigField:Ljava/lang/reflect/Field;
 
-    .line 38
+    .line 50
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->bigField:Ljava/lang/reflect/Field;
 
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 39
+    .line 51
     const-string p1, "dock_card_cl_type_expand"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -182,7 +193,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->expand:Landroid/view/View;
 
-    .line 40
+    .line 52
     const-string p1, "rl_music_progress"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -191,7 +202,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
-    .line 41
+    .line 53
     const-string p1, "dock_card_cl_play_panel"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -200,7 +211,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
 
-    .line 42
+    .line 54
     const-string p1, "media_cover_view"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -209,7 +220,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->cover:Landroid/view/View;
 
-    .line 43
+    .line 55
     const-string p1, "dock_card_media_cover"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -218,7 +229,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->coverContainer:Landroid/view/View;
 
-    .line 44
+    .line 56
     const-string p1, "lyric_view"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -227,7 +238,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
 
-    .line 45
+    .line 57
     const-string p1, "lyric_progress_bar"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -236,7 +247,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->spinner:Landroid/view/View;
 
-    .line 46
+    .line 58
     const-string p1, "rl_small_content"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -245,7 +256,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->small:Landroid/view/View;
 
-    .line 47
+    .line 59
     const-string p1, "iv_small_cover"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -254,7 +265,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->thumbnail:Landroid/view/View;
 
-    .line 48
+    .line 60
     const-string p1, "dock_card_media_empty"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -263,7 +274,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
 
-    .line 49
+    .line 61
     const-string p1, "tv_music_title"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -274,7 +285,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
 
-    .line 50
+    .line 62
     const-string p1, "tv_music_subtitle"
 
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->required(Ljava/lang/String;)Landroid/view/View;
@@ -285,7 +296,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->subtitle:Landroid/widget/TextView;
 
-    .line 51
+    .line 63
     new-instance p1, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
@@ -298,7 +309,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    .line 52
+    .line 64
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
@@ -315,7 +326,7 @@
 
     invoke-virtual {p1, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setTextColors(II)V
 
-    .line 53
+    .line 65
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getOverlay()Landroid/view/ViewGroupOverlay;
@@ -326,12 +337,12 @@
 
     invoke-virtual {p1, v0}, Landroid/view/ViewGroupOverlay;->add(Landroid/view/View;)V
 
-    .line 54
+    .line 66
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {p1, p0}, Landroid/view/ViewGroup;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 55
+    .line 67
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -340,27 +351,27 @@
 
     invoke-virtual {p1, p0}, Landroid/view/ViewTreeObserver;->addOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
 
-    .line 56
+    .line 68
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     invoke-virtual {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setHealthOwner(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 57
+    .line 69
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->created(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 58
+    .line 70
     return-void
 .end method
 
 .method private applyProgressPolicy(Z)V
     .registers 3
 
-    .line 201
+    .line 257
     if-eqz p1, :cond_22
 
-    .line 202
+    .line 258
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previousProgress:Ljava/lang/Integer;
 
     if-nez p1, :cond_12
@@ -377,7 +388,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previousProgress:Ljava/lang/Integer;
 
-    .line 203
+    .line 259
     :cond_12
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
@@ -395,13 +406,13 @@
 
     goto :goto_34
 
-    .line 204
+    .line 260
     :cond_22
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previousProgress:Ljava/lang/Integer;
 
     if-eqz p1, :cond_34
 
-    .line 205
+    .line 261
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previousProgress:Ljava/lang/Integer;
@@ -416,7 +427,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->previousProgress:Ljava/lang/Integer;
 
-    .line 207
+    .line 263
     :cond_34
     :goto_34
     return-void
@@ -430,7 +441,7 @@
         }
     .end annotation
 
-    .line 277
+    .line 333
     const-string v0, "mDockCardItemMediaBinding"
 
     invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -455,22 +466,22 @@
 .method private box(Landroid/view/View;)Landroid/graphics/Rect;
     .registers 10
 
-    .line 74
+    .line 86
     const/4 v0, 0x2
 
     new-array v1, v0, [I
 
     new-array v0, v0, [I
 
-    .line 75
+    .line 87
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v2, v1}, Landroid/view/ViewGroup;->getLocationOnScreen([I)V
 
-    .line 76
+    .line 88
     invoke-virtual {p1, v0}, Landroid/view/View;->getLocationOnScreen([I)V
 
-    .line 77
+    .line 89
     new-instance v2, Landroid/graphics/Rect;
 
     const/4 v3, 0x0
@@ -495,7 +506,7 @@
 
     sub-int/2addr v7, v3
 
-    .line 78
+    .line 90
     invoke-virtual {p1}, Landroid/view/View;->getWidth()I
 
     move-result v3
@@ -516,7 +527,7 @@
 
     invoke-direct {v2, v4, v6, v7, v0}, Landroid/graphics/Rect;-><init>(IIII)V
 
-    .line 77
+    .line 89
     return-object v2
 .end method
 
@@ -528,7 +539,7 @@
         }
     .end annotation
 
-    .line 280
+    .line 336
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -567,7 +578,7 @@
         }
     .end annotation
 
-    .line 296
+    .line 352
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->manager()Ljava/lang/Object;
 
     move-result-object v0
@@ -598,7 +609,7 @@
 
     move-result-object v0
 
-    .line 297
+    .line 353
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->manager()Ljava/lang/Object;
 
     move-result-object v1
@@ -613,7 +624,7 @@
 
     invoke-virtual {v0, v1, p0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 298
+    .line 354
     return-void
 .end method
 
@@ -625,7 +636,7 @@
         }
     .end annotation
 
-    .line 272
+    .line 328
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v0
@@ -634,12 +645,12 @@
 
     move-result-object p1
 
-    .line 273
+    .line 329
     const/4 v0, 0x1
 
     invoke-virtual {p1, v0}, Ljava/lang/reflect/Field;->setAccessible(Z)V
 
-    .line 274
+    .line 330
     invoke-virtual {p1, p0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -648,49 +659,75 @@
 .end method
 
 .method private geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
-    .registers 6
+    .registers 12
 
-    .line 187
+    .line 242
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    if-eqz v0, :cond_15
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
+
+    move-result-wide v5
+
+    const/4 v7, -0x1
+
+    const/4 v8, 0x0
+
+    const/16 v2, 0x36
+
+    const/4 v3, 0x6
+
+    const/4 v4, 0x0
+
+    invoke-virtual/range {v1 .. v8}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 243
+    :cond_15
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     const/16 v1, 0x1a
 
     const/16 v2, 0xc
 
-    if-ne p1, v1, :cond_a
+    if-ne p1, v1, :cond_1f
 
     move v1, v2
 
-    goto :goto_13
+    goto :goto_28
 
-    .line 188
-    :cond_a
+    .line 244
+    :cond_1f
     const/16 v1, 0x1b
 
-    if-ne p1, v1, :cond_11
+    if-ne p1, v1, :cond_26
 
     const/16 v1, 0xd
 
-    goto :goto_13
+    goto :goto_28
 
-    :cond_11
+    :cond_26
     const/16 v1, 0xe
 
-    :goto_13
+    :goto_28
     iput v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
 
-    .line 189
+    .line 245
     invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     move-result-object p2
 
-    .line 190
+    .line 246
     invoke-static {v2, p2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 191
+    .line 247
     invoke-static {v2, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 192
+    .line 248
     return-void
 .end method
 
@@ -702,7 +739,7 @@
         }
     .end annotation
 
-    .line 283
+    .line 339
     const-string v0, "com.hozonauto.netahome.dockcard.media.MediaManager"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -713,7 +750,7 @@
 
     new-array v2, v1, [Ljava/lang/Class;
 
-    .line 284
+    .line 340
     const-string v3, "getInstance"
 
     invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
@@ -728,7 +765,7 @@
 
     move-result-object v0
 
-    .line 283
+    .line 339
     return-object v0
 .end method
 
@@ -740,7 +777,7 @@
         }
     .end annotation
 
-    .line 292
+    .line 348
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->manager()Ljava/lang/Object;
 
     move-result-object v0
@@ -765,7 +802,7 @@
 
     move-result-object v0
 
-    .line 293
+    .line 349
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->manager()Ljava/lang/Object;
 
     move-result-object v1
@@ -788,14 +825,14 @@
 .method private metadata(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Z)V
     .registers 7
 
-    .line 221
+    .line 277
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
 
     const/4 v1, 0x1
 
     if-nez v0, :cond_1a
 
-    .line 222
+    .line 278
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
@@ -816,11 +853,11 @@
 
     iput-boolean v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
 
-    .line 224
+    .line 280
     :cond_1a
     if-eqz p1, :cond_46
 
-    .line 225
+    .line 281
     iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->title:Ljava/lang/String;
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
@@ -841,7 +878,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 226
+    .line 282
     :cond_31
     iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->artist:Ljava/lang/String;
 
@@ -863,7 +900,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 228
+    .line 284
     :cond_46
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
 
@@ -875,7 +912,7 @@
 
     invoke-direct {p0, v0, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    .line 229
+    .line 285
     const/4 v0, 0x0
 
     if-nez p1, :cond_55
@@ -885,7 +922,7 @@
     :cond_55
     move v2, v0
 
-    .line 230
+    .line 286
     :goto_56
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->small:Landroid/view/View;
 
@@ -895,7 +932,7 @@
 
     invoke-direct {p0, v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    .line 231
+    .line 287
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
 
     invoke-direct {p0, v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
@@ -904,7 +941,7 @@
 
     invoke-direct {p0, v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    .line 233
+    .line 289
     if-eqz p2, :cond_82
 
     if-eqz p1, :cond_78
@@ -919,7 +956,7 @@
 
     if-gt p1, p2, :cond_82
 
-    .line 234
+    .line 290
     :cond_78
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->coverContainer:Landroid/view/View;
 
@@ -929,7 +966,7 @@
 
     invoke-direct {p0, p1, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    .line 236
+    .line 292
     :cond_82
     return-void
 .end method
@@ -937,7 +974,7 @@
 .method private override(Landroid/view/View;I)V
     .registers 5
 
-    .line 195
+    .line 251
     invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
 
     move-result v0
@@ -946,7 +983,7 @@
 
     return-void
 
-    .line 196
+    .line 252
     :cond_7
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->overridden:Ljava/util/ArrayList;
 
@@ -964,608 +1001,843 @@
 
     invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 197
+    .line 253
     invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
 
-    .line 198
+    .line 254
     return-void
 .end method
 
-.method private present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z
-    .registers 31
+.method private present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricFrame;I)Z
+    .registers 37
 
-    .line 93
+    .line 121
     move-object/from16 v1, p0
 
     move/from16 v4, p2
 
     move-object/from16 v0, p11
 
-    :try_start_6
-    iget-boolean v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
+    move-object/from16 v14, p13
 
-    const/16 v3, 0xb
+    :try_start_8
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    const/16 v13, 0xa
+    invoke-virtual {v2, v14}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setFrameIdentity(Lcom/hozonauto/netahome/dockcard/media/LyricFrame;)V
 
-    const/16 v5, 0x9
+    .line 122
+    const/4 v2, 0x7
 
-    const/4 v14, 0x0
+    const/4 v15, 0x0
 
-    if-nez v2, :cond_2cb
+    if-nez p12, :cond_4a
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    if-eqz v14, :cond_4a
 
-    invoke-virtual {v2}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
+    iget-boolean v3, v14, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->retired:Z
 
-    move-result v2
+    if-nez v3, :cond_1f
 
-    if-eqz v2, :cond_2cb
+    iget-object v3, v14, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    .line 123
+    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
 
-    invoke-virtual {v2}, Landroid/view/ViewGroup;->isShown()Z
+    move-result v3
 
-    move-result v2
+    if-nez v3, :cond_4a
 
-    if-eqz v2, :cond_2cb
+    .line 124
+    :cond_1f
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
 
-    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
+    move-result-wide v3
 
-    move-result v2
+    const/4 v0, -0x1
 
-    if-nez v2, :cond_2cb
+    const/4 v5, 0x0
 
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
+    const/16 v6, 0x36
 
-    .line 94
-    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
+    const/4 v7, 0x7
 
-    move-result v2
+    const/4 v8, 0x0
 
-    if-nez v2, :cond_35
+    move/from16 p7, v0
 
-    move/from16 v17, v14
+    move-wide/from16 p5, v3
 
-    goto/16 :goto_2cd
+    move/from16 p8, v5
 
-    .line 100
-    :cond_35
+    move/from16 p2, v6
+
+    move/from16 p3, v7
+
+    move/from16 p4, v8
+
+    move-object/from16 p1, v14
+
+    invoke-virtual/range {p1 .. p8}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 125
+    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V
+
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+    :try_end_44
+    .catchall {:try_start_8 .. :try_end_44} :catchall_46b
+
+    .line 230
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
+
+    invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+
+    .line 125
+    return v15
+
+    .line 127
+    :cond_4a
+    :try_start_4a
+    iget-boolean v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
+
+    const/16 v7, 0xb
+
+    const/16 v8, 0xa
+
+    if-nez v3, :cond_405
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_405
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->isShown()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_405
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
+
+    invoke-virtual {v3}, Landroid/view/View;->isShown()Z
+
+    move-result v3
+
+    if-nez v3, :cond_405
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
+
+    .line 128
+    invoke-virtual {v3}, Landroid/view/View;->isShown()Z
+
+    move-result v3
+
+    if-nez v3, :cond_7b
+
+    move v3, v8
+
+    move/from16 v21, v15
+
+    const/16 v4, 0xd
+
+    const/16 v19, 0x9
+
+    goto/16 :goto_40c
+
+    .line 135
+    :cond_7b
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
-    const/4 v6, 0x4
+    const/16 v16, 0x2
 
-    if-nez p12, :cond_3c
+    const/4 v3, 0x4
 
-    move v7, v6
+    if-nez p12, :cond_84
 
-    goto :goto_3d
+    move v10, v3
 
-    :cond_3c
-    const/4 v7, 0x2
+    goto :goto_86
 
-    :goto_3d
-    iput v7, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
+    :cond_84
+    move/from16 v10, v16
 
-    .line 101
+    :goto_86
+    iput v10, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
+
+    .line 136
     const-string v2, ""
-    :try_end_41
-    .catchall {:try_start_6 .. :try_end_41} :catchall_30d
+    :try_end_8a
+    .catchall {:try_start_4a .. :try_end_8a} :catchall_46b
 
-    .line 102
+    .line 137
     nop
 
-    .line 104
-    :try_start_42
+    .line 139
+    :try_start_8b
     invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->big()Z
 
     move-result v12
-    :try_end_46
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_42 .. :try_end_46} :catch_2a4
-    .catch Ljava/lang/RuntimeException; {:try_start_42 .. :try_end_46} :catch_2a2
-    .catchall {:try_start_42 .. :try_end_46} :catchall_29e
+    :try_end_8f
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_8b .. :try_end_8f} :catch_3dc
+    .catch Ljava/lang/RuntimeException; {:try_start_8b .. :try_end_8f} :catch_3da
+    .catchall {:try_start_8b .. :try_end_8f} :catchall_3d6
 
-    .line 105
+    .line 140
     nop
 
-    .line 106
-    xor-int/lit8 v15, v12, 0x1
+    .line 141
+    xor-int/lit8 v10, v12, 0x1
 
-    const/4 v7, 0x1
+    const/4 v11, 0x1
 
-    if-eqz v0, :cond_5d
+    if-eqz v0, :cond_a6
 
-    :try_start_4c
-    iget v8, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+    :try_start_95
+    iget v13, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
 
-    if-lt v8, v7, :cond_54
+    if-lt v13, v11, :cond_9d
 
-    iget v8, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+    iget v13, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+    :try_end_9b
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_95 .. :try_end_9b} :catch_a1
+    .catch Ljava/lang/RuntimeException; {:try_start_95 .. :try_end_9b} :catch_9f
+    .catchall {:try_start_95 .. :try_end_9b} :catchall_3ff
 
-    if-le v8, v13, :cond_5d
+    if-le v13, v8, :cond_a6
 
-    :cond_54
-    move v8, v7
+    :cond_9d
+    move v13, v11
 
-    goto :goto_5e
+    goto :goto_a7
 
-    .line 177
-    :catch_56
+    .line 224
+    :catch_9f
     move-exception v0
 
-    goto :goto_59
+    goto :goto_a2
 
-    :catch_58
+    :catch_a1
     move-exception v0
 
-    :goto_59
-    move/from16 v17, v14
+    :goto_a2
+    move/from16 v21, v15
 
-    goto/16 :goto_2a9
+    goto/16 :goto_3e1
 
-    .line 106
-    :cond_5d
-    move v8, v14
+    .line 141
+    :cond_a6
+    move v13, v15
 
-    .line 107
-    :goto_5e
-    iget-boolean v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->lastBig:Z
+    .line 142
+    :goto_a7
+    :try_start_a7
+    iget-boolean v14, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->lastBig:Z
+    :try_end_a9
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_a7 .. :try_end_a9} :catch_3d2
+    .catch Ljava/lang/RuntimeException; {:try_start_a7 .. :try_end_a9} :catch_3d0
+    .catchall {:try_start_a7 .. :try_end_a9} :catchall_3cc
 
-    if-eq v12, v9, :cond_67
+    if-eq v12, v14, :cond_b0
 
+    :try_start_ab
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     iput-boolean v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->lastBig:Z
 
-    .line 110
-    :cond_67
-    if-nez p12, :cond_b4
+    .line 145
+    :cond_b0
+    const/4 v14, 0x3
 
-    if-eqz p1, :cond_b4
+    if-nez p12, :cond_102
+
+    if-eqz p1, :cond_102
 
     invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timed()Z
 
+    move-result v17
+
+    if-eqz v17, :cond_102
+
+    .line 146
+    move v6, v15
+
+    .line 147
+    :goto_bc
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v18
+
+    const/16 v19, 0x9
+
+    invoke-interface/range {v18 .. v18}, Ljava/util/List;->size()I
+
     move-result v9
 
-    if-eqz v9, :cond_b4
-
-    .line 111
-    move v9, v14
-
-    .line 112
-    :goto_72
-    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
-
-    move-result-object v10
-
-    invoke-interface {v10}, Ljava/util/List;->size()I
-
-    move-result v10
-
-    if-ge v9, v10, :cond_8f
+    if-ge v6, v9, :cond_db
 
     invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
 
-    move-result-object v10
+    move-result-object v9
 
-    invoke-interface {v10, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Ljava/lang/String;
-
-    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v10
-
-    if-eqz v10, :cond_8f
-
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_72
-
-    .line 113
-    :cond_8f
-    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
-
-    move-result-object v10
-
-    invoke-interface {v10}, Ljava/util/List;->size()I
-
-    move-result v10
-
-    if-ge v9, v10, :cond_b4
-
-    if-ge v4, v9, :cond_b4
-
-    .line 114
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
-
-    move-result-object v2
-
-    invoke-static {v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
-
-    .line 115
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
-
-    const/4 v10, 0x3
-
-    iput v10, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
-
-    .line 116
-    const-string v2, "\u7b49\u5f85\u6b4c\u8bcd\u5f00\u59cb"
-
-    .line 118
-    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
-
-    move-result-object v10
-
-    invoke-interface {v10, v9}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    invoke-interface {v9, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v9
 
     check-cast v9, Ljava/lang/String;
 
-    goto :goto_b7
+    invoke-virtual {v9}, Ljava/lang/String;->isEmpty()Z
 
-    .line 121
-    :cond_b4
-    move-object v9, v2
+    move-result v9
 
-    move-object/from16 v2, p12
+    if-eqz v9, :cond_db
 
-    :goto_b7
-    if-nez v2, :cond_10d
+    add-int/lit8 v6, v6, 0x1
 
-    if-eqz p1, :cond_d7
+    goto :goto_bc
 
-    if-ltz v4, :cond_d7
-
+    .line 148
+    :cond_db
     invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
 
-    move-result-object v10
+    move-result-object v9
 
-    invoke-interface {v10}, Ljava/util/List;->size()I
+    invoke-interface {v9}, Ljava/util/List;->size()I
 
-    move-result v10
+    move-result v9
 
-    if-ge v4, v10, :cond_d7
+    if-ge v6, v9, :cond_104
 
-    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+    if-ge v4, v6, :cond_104
 
-    move-result-object v10
-
-    invoke-interface {v10, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Ljava/lang/String;
-
-    invoke-virtual {v10}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v10
-
-    if-eqz v10, :cond_10d
-
-    .line 122
-    :cond_d7
+    .line 149
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     move-result-object v2
 
-    invoke-static {v3, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+    invoke-static {v7, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 123
+    .line 150
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
-    if-nez p1, :cond_e3
+    iput v14, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
 
-    goto :goto_f3
+    .line 151
+    const-string v2, "\u7b49\u5f85\u6b4c\u8bcd\u5f00\u59cb"
 
-    :cond_e3
-    if-ltz v4, :cond_f2
+    .line 152
+    nop
+
+    .line 154
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v9
+
+    invoke-interface {v9, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Ljava/lang/String;
+
+    const/16 v9, 0xc
+
+    goto :goto_109
+
+    .line 145
+    :cond_102
+    const/16 v19, 0x9
+
+    .line 157
+    :cond_104
+    move/from16 v9, p14
+
+    move-object v6, v2
+
+    move-object/from16 v2, p12
+
+    :goto_109
+    if-nez v2, :cond_132
+
+    if-eqz p1, :cond_132
+
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timed()Z
+
+    move-result v18
+
+    if-eqz v18, :cond_132
+
+    if-ltz v4, :cond_132
 
     invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
 
-    move-result-object v3
+    move-result-object v18
 
-    invoke-interface {v3}, Ljava/util/List;->size()I
+    invoke-interface/range {v18 .. v18}, Ljava/util/List;->size()I
 
-    move-result v3
+    move-result v14
 
-    if-lt v4, v3, :cond_f0
+    if-ge v4, v14, :cond_132
 
-    goto :goto_f2
+    .line 158
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
 
-    .line 124
-    :cond_f0
-    const/4 v6, 0x6
+    move-result-object v14
 
-    goto :goto_f3
+    invoke-interface {v14, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    :cond_f2
-    :goto_f2
-    const/4 v6, 0x5
+    move-result-object v14
 
-    :goto_f3
-    iput v6, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
+    check-cast v14, Ljava/lang/String;
 
-    .line 125
+    invoke-virtual {v14}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v14
+
+    if-eqz v14, :cond_132
+
+    move v14, v13
+
+    move v13, v11
+
+    goto :goto_134
+
+    :cond_132
+    move v14, v13
+
+    move v13, v15
+
+    .line 159
+    :goto_134
+    if-nez v2, :cond_1b3
+
+    if-eqz p1, :cond_156
+
+    if-ltz v4, :cond_156
+
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v20
+
+    invoke-interface/range {v20 .. v20}, Ljava/util/List;->size()I
+
+    move-result v5
+
+    if-ge v4, v5, :cond_156
+
+    .line 160
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v5
+
+    invoke-interface {v5, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/String;
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1b3
+
+    if-nez v13, :cond_1b3
+
+    .line 161
+    :cond_156
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    move-result-object v2
+
+    invoke-static {v7, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    .line 162
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
+
+    if-nez p1, :cond_163
+
+    move v5, v3
+
+    goto :goto_173
+
+    :cond_163
+    if-ltz v4, :cond_172
+
+    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v5
+
+    invoke-interface {v5}, Ljava/util/List;->size()I
+
+    move-result v5
+
+    if-lt v4, v5, :cond_170
+
+    goto :goto_172
+
+    .line 163
+    :cond_170
+    const/4 v5, 0x6
+
+    goto :goto_173
+
+    :cond_172
+    :goto_172
+    const/4 v5, 0x5
+
+    :goto_173
+    iput v5, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
+
+    .line 164
+    if-eqz p13, :cond_198
+
+    if-nez p1, :cond_17b
+
+    const/4 v2, 0x3
+
+    goto :goto_17c
+
+    :cond_17b
+    move v2, v3
+
+    :goto_17c
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    .line 165
+    invoke-virtual {v4}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
+
+    move-result-wide v4
+
+    .line 164
+    const/16 v6, 0x36
+
+    const/4 v7, 0x0
+
+    const/4 v8, -0x1
+
+    const/4 v9, 0x0
+
+    move-object/from16 p2, p13
+
+    move/from16 p4, v2
+
+    move-wide/from16 p6, v4
+
+    move/from16 p3, v6
+
+    move/from16 p5, v7
+
+    move/from16 p8, v8
+
+    move/from16 p9, v9
+
+    invoke-virtual/range {p2 .. p9}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 166
+    :cond_198
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
+    if-nez p1, :cond_19d
 
-    .line 126
-    if-eqz p10, :cond_100
+    const/4 v3, 0x3
+
+    :cond_19d
+    invoke-virtual {v2, v3}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+
+    .line 167
+    if-eqz p10, :cond_1a6
 
     invoke-direct {v1, v0, v12}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadata(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Z)V
 
-    goto :goto_103
+    goto :goto_1a9
 
-    :cond_100
+    :cond_1a6
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
-    :try_end_103
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_4c .. :try_end_103} :catch_58
-    .catch Ljava/lang/RuntimeException; {:try_start_4c .. :try_end_103} :catch_56
-    .catchall {:try_start_4c .. :try_end_103} :catchall_2c5
+    :try_end_1a9
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_ab .. :try_end_1a9} :catch_a1
+    .catch Ljava/lang/RuntimeException; {:try_start_ab .. :try_end_1a9} :catch_9f
+    .catchall {:try_start_ab .. :try_end_1a9} :catchall_3ff
 
-    .line 127
-    :goto_103
+    .line 168
+    :goto_1a9
     nop
 
-    .line 181
-    :try_start_104
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_107
-    .catchall {:try_start_104 .. :try_end_107} :catchall_30d
+    .line 228
+    :try_start_1aa
+    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_1ad
+    .catchall {:try_start_1aa .. :try_end_1ad} :catchall_46b
 
-    .line 183
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 127
-    return v14
+    .line 168
+    return v15
 
-    .line 130
-    :cond_10d
-    if-eqz v2, :cond_124
+    .line 171
+    :cond_1b3
+    if-eqz v2, :cond_1ca
 
-    if-eqz v0, :cond_112
+    if-eqz v0, :cond_1b8
 
-    goto :goto_124
+    goto :goto_1ca
 
-    .line 132
-    :cond_112
-    :try_start_112
-    iget-boolean v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
+    .line 173
+    :cond_1b8
+    :try_start_1b8
+    iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
 
-    if-eqz v3, :cond_119
+    if-eqz v5, :cond_1bf
 
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
-    .line 133
-    :cond_119
-    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
+    .line 174
+    :cond_1bf
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
 
-    invoke-direct {v1, v3, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+    invoke-direct {v1, v5, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->spinner:Landroid/view/View;
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->spinner:Landroid/view/View;
 
-    invoke-direct {v1, v3, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+    invoke-direct {v1, v5, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+    :try_end_1c9
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1b8 .. :try_end_1c9} :catch_a1
+    .catch Ljava/lang/RuntimeException; {:try_start_1b8 .. :try_end_1c9} :catch_9f
+    .catchall {:try_start_1b8 .. :try_end_1c9} :catchall_3ff
 
-    goto :goto_127
+    goto :goto_1cd
 
-    .line 130
-    :cond_124
-    :goto_124
+    .line 171
+    :cond_1ca
+    :goto_1ca
+    :try_start_1ca
     invoke-direct {v1, v0, v12}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadata(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Z)V
 
-    .line 135
-    :goto_127
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    .line 176
+    :goto_1cd
+    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
 
-    .line 136
-    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->expand:Landroid/view/View;
+    .line 177
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->expand:Landroid/view/View;
+
+    invoke-direct {v1, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
+
+    move-result-object v5
+
+    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
+
+    invoke-direct {v1, v7}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
+
+    move-result-object v7
+    :try_end_1dc
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1ca .. :try_end_1dc} :catch_3d2
+    .catch Ljava/lang/RuntimeException; {:try_start_1ca .. :try_end_1dc} :catch_3d0
+    .catchall {:try_start_1ca .. :try_end_1dc} :catchall_3cc
+
+    .line 179
+    if-eqz v12, :cond_23d
+
+    if-nez v2, :cond_23d
+
+    if-eqz v0, :cond_1ea
+
+    :try_start_1e2
+    iget v3, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+
+    if-lt v3, v11, :cond_23d
+
+    iget v3, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+
+    if-gt v3, v8, :cond_23d
+
+    .line 181
+    :cond_1ea
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->coverContainer:Landroid/view/View;
+
+    invoke-direct {v1, v3, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+
+    .line 182
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->cover:Landroid/view/View;
+
+    invoke-direct {v1, v3, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+
+    .line 183
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->cover:Landroid/view/View;
 
     invoke-direct {v1, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
 
     move-result-object v3
 
-    iget-object v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
+    .line 184
+    invoke-virtual {v3}, Landroid/graphics/Rect;->height()I
 
-    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
+    move-result v18
 
-    move-result-object v10
+    if-lez v18, :cond_226
 
-    .line 138
-    if-eqz v12, :cond_194
+    invoke-virtual {v3}, Landroid/graphics/Rect;->width()I
 
-    if-nez v2, :cond_194
+    move-result v18
 
-    if-eqz v0, :cond_144
+    if-gtz v18, :cond_207
 
-    iget v11, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+    goto :goto_226
 
-    if-lt v11, v7, :cond_194
+    .line 188
+    :cond_207
+    iget v5, v5, Landroid/graphics/Rect;->bottom:I
 
-    iget v11, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->source:I
+    add-int/lit8 v5, v5, 0x9
 
-    if-gt v11, v13, :cond_194
-
-    .line 140
-    :cond_144
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->coverContainer:Landroid/view/View;
-
-    invoke-direct {v1, v11, v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
-
-    .line 141
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->cover:Landroid/view/View;
-
-    invoke-direct {v1, v11, v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
-
-    .line 142
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->cover:Landroid/view/View;
-
-    invoke-direct {v1, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
-
-    move-result-object v11
-
-    .line 143
-    invoke-virtual {v11}, Landroid/graphics/Rect;->height()I
-
-    move-result v16
-
-    if-lez v16, :cond_17e
-
-    invoke-virtual {v11}, Landroid/graphics/Rect;->width()I
-
-    move-result v16
-
-    if-gtz v16, :cond_161
-
-    goto :goto_17e
-
-    .line 147
-    :cond_161
     iget v3, v3, Landroid/graphics/Rect;->bottom:I
 
-    add-int/2addr v3, v5
+    add-int/lit8 v3, v3, 0x14
 
-    iget v11, v11, Landroid/graphics/Rect;->bottom:I
-
-    add-int/lit8 v11, v11, 0x14
-
-    invoke-static {v3, v11}, Ljava/lang/Math;->max(II)I
+    invoke-static {v5, v3}, Ljava/lang/Math;->max(II)I
 
     move-result v3
 
-    .line 148
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
+    .line 189
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
-    invoke-direct {v1, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
+    invoke-direct {v1, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
 
-    move-result-object v11
+    move-result-object v5
 
-    iget v11, v11, Landroid/graphics/Rect;->top:I
+    iget v5, v5, Landroid/graphics/Rect;->top:I
 
-    add-int/lit8 v11, v11, -0x1e
+    add-int/lit8 v5, v5, -0x1e
 
-    iget v10, v10, Landroid/graphics/Rect;->top:I
+    iget v7, v7, Landroid/graphics/Rect;->top:I
 
-    sub-int/2addr v10, v5
+    add-int/lit8 v7, v7, -0x9
 
-    invoke-static {v11, v10}, Ljava/lang/Math;->min(II)I
+    invoke-static {v5, v7}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    .line 149
-    goto :goto_1b1
+    .line 190
+    goto :goto_25b
 
-    .line 144
-    :cond_17e
-    :goto_17e
+    .line 185
+    :cond_226
+    :goto_226
     const/16 v2, 0x1c
 
     invoke-direct {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
 
-    .line 145
+    .line 186
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
-    :try_end_18b
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_112 .. :try_end_18b} :catch_58
-    .catch Ljava/lang/RuntimeException; {:try_start_112 .. :try_end_18b} :catch_56
-    .catchall {:try_start_112 .. :try_end_18b} :catchall_2c5
+    const/4 v2, 0x6
 
-    .line 181
-    :try_start_18b
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_18e
-    .catchall {:try_start_18b .. :try_end_18e} :catchall_30d
+    invoke-virtual {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+    :try_end_234
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1e2 .. :try_end_234} :catch_a1
+    .catch Ljava/lang/RuntimeException; {:try_start_1e2 .. :try_end_234} :catch_9f
+    .catchall {:try_start_1e2 .. :try_end_234} :catchall_3ff
 
-    .line 183
+    .line 228
+    :try_start_234
+    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_237
+    .catchall {:try_start_234 .. :try_end_237} :catchall_46b
+
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 145
-    return v14
+    .line 186
+    return v15
 
-    .line 150
-    :cond_194
-    :try_start_194
-    iget v3, v3, Landroid/graphics/Rect;->bottom:I
+    .line 191
+    :cond_23d
+    :try_start_23d
+    iget v3, v5, Landroid/graphics/Rect;->bottom:I
 
-    add-int/2addr v3, v5
+    add-int/lit8 v3, v3, 0x9
 
-    .line 151
-    iget v10, v10, Landroid/graphics/Rect;->top:I
+    .line 192
+    iget v5, v7, Landroid/graphics/Rect;->top:I
 
-    sub-int/2addr v10, v5
+    add-int/lit8 v5, v5, -0x9
 
-    .line 152
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
+    .line 193
+    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
-    invoke-virtual {v11}, Landroid/view/View;->isShown()Z
+    invoke-virtual {v7}, Landroid/view/View;->isShown()Z
 
-    move-result v11
+    move-result v7
+    :try_end_24b
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_23d .. :try_end_24b} :catch_3d2
+    .catch Ljava/lang/RuntimeException; {:try_start_23d .. :try_end_24b} :catch_3d0
+    .catchall {:try_start_23d .. :try_end_24b} :catchall_3cc
 
-    if-eqz v11, :cond_1b0
+    if-eqz v7, :cond_25b
 
-    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
+    :try_start_24d
+    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->progress:Landroid/view/View;
 
-    invoke-direct {v1, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
+    invoke-direct {v1, v7}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->box(Landroid/view/View;)Landroid/graphics/Rect;
 
-    move-result-object v11
+    move-result-object v7
 
-    iget v11, v11, Landroid/graphics/Rect;->top:I
+    iget v7, v7, Landroid/graphics/Rect;->top:I
 
-    sub-int/2addr v11, v5
+    add-int/lit8 v7, v7, -0x9
 
-    invoke-static {v10, v11}, Ljava/lang/Math;->min(II)I
+    invoke-static {v5, v7}, Ljava/lang/Math;->min(II)I
 
     move-result v5
+    :try_end_25b
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_24d .. :try_end_25b} :catch_a1
+    .catch Ljava/lang/RuntimeException; {:try_start_24d .. :try_end_25b} :catch_9f
+    .catchall {:try_start_24d .. :try_end_25b} :catchall_3ff
 
-    goto :goto_1b1
+    .line 196
+    :cond_25b
+    :goto_25b
+    :try_start_25b
+    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    :cond_1b0
-    move v5, v10
+    invoke-virtual {v7}, Landroid/view/ViewGroup;->getPaddingLeft()I
 
-    .line 155
-    :goto_1b1
-    iget-object v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    move-result v7
 
-    invoke-virtual {v10}, Landroid/view/ViewGroup;->getPaddingLeft()I
+    .line 197
+    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    move-result v10
+    invoke-virtual {v8}, Landroid/view/ViewGroup;->getWidth()I
 
-    .line 156
+    move-result v8
+
     iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    invoke-virtual {v11}, Landroid/view/ViewGroup;->getWidth()I
+    invoke-virtual {v11}, Landroid/view/ViewGroup;->getPaddingRight()I
 
     move-result v11
 
-    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    sub-int/2addr v8, v11
 
-    invoke-virtual {v7}, Landroid/view/ViewGroup;->getPaddingRight()I
+    add-int/lit16 v11, v7, 0x222
 
-    move-result v7
+    invoke-static {v8, v11}, Ljava/lang/Math;->min(II)I
 
-    sub-int/2addr v11, v7
+    move-result v8
 
-    add-int/lit16 v7, v10, 0x222
-
-    invoke-static {v11, v7}, Ljava/lang/Math;->min(II)I
-
-    move-result v7
-
-    .line 157
+    .line 198
     iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v11}, Landroid/view/ViewGroup;->getPaddingTop()I
@@ -1576,152 +1848,237 @@
 
     move-result v3
 
-    .line 158
+    .line 199
     iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v11}, Landroid/view/ViewGroup;->getHeight()I
 
     move-result v11
-    :try_end_1da
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_194 .. :try_end_1da} :catch_58
-    .catch Ljava/lang/RuntimeException; {:try_start_194 .. :try_end_1da} :catch_56
-    .catchall {:try_start_194 .. :try_end_1da} :catchall_2c5
+    :try_end_284
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_25b .. :try_end_284} :catch_3d2
+    .catch Ljava/lang/RuntimeException; {:try_start_25b .. :try_end_284} :catch_3d0
+    .catchall {:try_start_25b .. :try_end_284} :catchall_3cc
 
-    move/from16 v17, v14
+    move/from16 v21, v15
 
-    :try_start_1dc
-    iget-object v14, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    :try_start_286
+    iget-object v15, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    invoke-virtual {v14}, Landroid/view/ViewGroup;->getPaddingBottom()I
+    invoke-virtual {v15}, Landroid/view/ViewGroup;->getPaddingBottom()I
 
-    move-result v14
+    move-result v15
 
-    sub-int/2addr v11, v14
+    sub-int/2addr v11, v15
 
     invoke-static {v11, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    .line 159
-    if-eqz v12, :cond_1ec
+    .line 200
+    if-eqz v12, :cond_296
 
     sub-int v11, v5, v3
 
-    goto :goto_1ee
+    goto :goto_298
 
-    :cond_1ec
+    :cond_296
     const/16 v11, 0x91
 
-    :goto_1ee
+    :goto_298
     sub-int/2addr v5, v3
 
     invoke-static {v11, v5}, Ljava/lang/Math;->min(II)I
 
     move-result v5
 
-    .line 160
-    if-eqz v8, :cond_1fa
+    .line 201
+    if-eqz v14, :cond_2a4
 
-    if-nez v12, :cond_1fa
+    if-nez v12, :cond_2a4
 
-    const/16 v8, 0x4b
+    const/16 v11, 0x4b
 
-    goto :goto_1fc
+    goto :goto_2a6
 
-    :cond_1fa
-    const/16 v8, 0x5a
+    :cond_2a4
+    const/16 v11, 0x5a
 
-    .line 161
-    :goto_1fc
-    if-le v7, v10, :cond_27f
+    .line 202
+    :goto_2a6
+    if-le v8, v7, :cond_3a3
 
-    if-ge v5, v8, :cond_202
+    if-ge v5, v11, :cond_2ad
 
-    goto/16 :goto_27f
+    move v2, v10
 
-    .line 166
-    :cond_202
-    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
+    goto/16 :goto_3a4
 
-    invoke-direct {v1, v8, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+    .line 207
+    :cond_2ad
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->nativeLyric:Landroid/view/View;
 
-    .line 167
-    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->spinner:Landroid/view/View;
+    const/4 v14, 0x4
 
-    invoke-direct {v1, v8, v6}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
+    invoke-direct {v1, v11, v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    .line 169
-    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    .line 208
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->spinner:Landroid/view/View;
 
-    invoke-virtual {v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getLeft()I
+    invoke-direct {v1, v11, v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->override(Landroid/view/View;I)V
 
-    move-result v6
+    .line 210
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    if-ne v6, v10, :cond_22e
+    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getLeft()I
 
-    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    move-result v11
+    :try_end_2be
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_286 .. :try_end_2be} :catch_3c9
+    .catch Ljava/lang/RuntimeException; {:try_start_286 .. :try_end_2be} :catch_3c7
+    .catchall {:try_start_286 .. :try_end_2be} :catchall_3cc
 
-    invoke-virtual {v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getTop()I
+    if-ne v11, v7, :cond_2e1
 
-    move-result v6
+    :try_start_2c0
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    if-ne v6, v3, :cond_22e
+    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getTop()I
 
-    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    move-result v11
 
-    invoke-virtual {v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getRight()I
+    if-ne v11, v3, :cond_2e1
 
-    move-result v6
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    if-ne v6, v7, :cond_22e
+    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getRight()I
 
-    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    move-result v11
 
-    .line 170
-    invoke-virtual {v6}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getBottom()I
+    if-ne v11, v8, :cond_2e1
 
-    move-result v6
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    add-int v8, v3, v5
+    .line 211
+    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->getBottom()I
 
-    if-eq v6, v8, :cond_234
+    move-result v11
+    :try_end_2d6
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_2c0 .. :try_end_2d6} :catch_2de
+    .catch Ljava/lang/RuntimeException; {:try_start_2c0 .. :try_end_2d6} :catch_2db
+    .catchall {:try_start_2c0 .. :try_end_2d6} :catchall_3ff
 
-    :cond_22e
-    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    add-int v15, v3, v5
+
+    if-eq v11, v15, :cond_2ec
+
+    goto :goto_2e1
+
+    .line 224
+    :catch_2db
+    move-exception v0
+
+    goto/16 :goto_3e1
+
+    :catch_2de
+    move-exception v0
+
+    goto/16 :goto_3e1
+
+    .line 211
+    :cond_2e1
+    :goto_2e1
+    :try_start_2e1
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->cancelMotion()V
+
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     add-int/2addr v5, v3
 
-    invoke-virtual {v6, v10, v3, v7, v5}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->layout(IIII)V
+    invoke-virtual {v11, v7, v3, v8, v5}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->layout(IIII)V
+    :try_end_2ec
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_2e1 .. :try_end_2ec} :catch_3c9
+    .catch Ljava/lang/RuntimeException; {:try_start_2e1 .. :try_end_2ec} :catch_3c7
+    .catchall {:try_start_2e1 .. :try_end_2ec} :catchall_3cc
 
-    .line 171
-    :cond_234
-    if-eqz v2, :cond_244
+    .line 212
+    :cond_2ec
+    if-eqz v2, :cond_321
 
+    .line 213
+    if-eqz p13, :cond_313
+
+    .line 214
+    :try_start_2f0
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2f8
+
+    const/4 v3, 0x3
+
+    goto :goto_2f9
+
+    :cond_2f8
+    move v3, v14
+
+    :goto_2f9
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v0, v2, v9}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setStatus(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_23b
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_1dc .. :try_end_23b} :catch_29c
-    .catch Ljava/lang/RuntimeException; {:try_start_1dc .. :try_end_23b} :catch_29a
-    .catchall {:try_start_1dc .. :try_end_23b} :catchall_2c5
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
 
-    .line 181
-    :try_start_23b
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_23e
-    .catchall {:try_start_23b .. :try_end_23e} :catchall_30d
+    move-result-wide v7
 
-    .line 183
+    .line 213
+    const/16 v0, 0x36
+
+    const/4 v5, 0x0
+
+    move-object/from16 p3, p13
+
+    move/from16 p4, v0
+
+    move/from16 p6, v3
+
+    move/from16 p9, v4
+
+    move/from16 p10, v5
+
+    move-wide/from16 p7, v7
+
+    move/from16 p5, v9
+
+    invoke-virtual/range {p3 .. p10}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 215
+    :cond_313
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v0, v2, v6, v9}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setStatus(Ljava/lang/String;Ljava/lang/String;I)V
+    :try_end_318
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_2f0 .. :try_end_318} :catch_2de
+    .catch Ljava/lang/RuntimeException; {:try_start_2f0 .. :try_end_318} :catch_2db
+    .catchall {:try_start_2f0 .. :try_end_318} :catchall_3ff
+
+    .line 228
+    :try_start_318
+    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_31b
+    .catchall {:try_start_318 .. :try_end_31b} :catchall_46b
+
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 171
-    return v17
+    .line 215
+    return v21
 
-    .line 172
-    :cond_244
-    :try_start_244
+    .line 217
+    :cond_321
+    :try_start_321
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -1730,12 +2087,16 @@
 
     invoke-virtual {v2, v3}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setDiagnosticTrace(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    .line 173
+    .line 218
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+    :try_end_32c
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_321 .. :try_end_32c} :catch_3c9
+    .catch Ljava/lang/RuntimeException; {:try_start_321 .. :try_end_32c} :catch_3c7
+    .catchall {:try_start_321 .. :try_end_32c} :catchall_3cc
 
-    invoke-virtual/range {p1 .. p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+    move-object/from16 v3, p1
 
-    move-result-object v3
+    move/from16 v4, p2
 
     move-wide/from16 v5, p3
 
@@ -1743,16 +2104,21 @@
 
     move/from16 v9, p7
 
+    move-object/from16 v14, p13
+
+    move/from16 v17, v10
+
+    const/4 v15, 0x1
+
     move-wide/from16 v10, p8
 
-    const/4 v14, 0x1
+    :try_start_33d
+    invoke-virtual/range {v2 .. v14}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setFrame(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZZLcom/hozonauto/netahome/dockcard/media/LyricFrame;)V
 
-    invoke-virtual/range {v2 .. v12}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setFrame(Ljava/util/List;IJJZJZ)V
-
-    .line 174
+    .line 219
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
-    iput v14, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
+    iput v15, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
 
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
@@ -1764,247 +2130,445 @@
 
     invoke-virtual {v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->frame(J)V
 
-    .line 175
+    .line 220
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     move-result-object v0
 
-    invoke-static {v13, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
-    :try_end_275
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_244 .. :try_end_275} :catch_29c
-    .catch Ljava/lang/RuntimeException; {:try_start_244 .. :try_end_275} :catch_29a
-    .catchall {:try_start_244 .. :try_end_275} :catchall_2c5
+    const/16 v3, 0xa
 
-    .line 176
-    nop
+    invoke-static {v3, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+    :try_end_358
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_33d .. :try_end_358} :catch_39f
+    .catch Ljava/lang/RuntimeException; {:try_start_33d .. :try_end_358} :catch_39d
+    .catchall {:try_start_33d .. :try_end_358} :catchall_399
 
-    .line 181
-    :try_start_276
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_279
-    .catchall {:try_start_276 .. :try_end_279} :catchall_30d
+    .line 221
+    if-eqz p13, :cond_38c
 
-    .line 183
-    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
+    if-eqz v13, :cond_35d
 
-    invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+    goto :goto_35f
 
-    .line 176
-    return v14
+    :cond_35d
+    move/from16 v16, v15
 
-    .line 162
-    :cond_27f
-    :goto_27f
-    if-gt v7, v10, :cond_284
+    :goto_35f
+    :try_start_35f
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    const/16 v2, 0x1a
+    .line 222
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
 
-    goto :goto_286
+    move-result-wide v2
 
-    .line 163
-    :cond_284
-    const/16 v2, 0x1b
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    .line 162
-    :goto_286
-    :try_start_286
-    invoke-direct {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->transitioning()Z
 
-    .line 164
+    move-result v0
+
+    .line 221
+    const/16 v4, 0x36
+
+    const/4 v5, 0x2
+
+    move/from16 p9, p2
+
+    move-object/from16 p3, p13
+
+    move/from16 p10, v0
+
+    move-wide/from16 p7, v2
+
+    move/from16 p4, v4
+
+    move/from16 p5, v5
+
+    move/from16 p6, v16
+
+    invoke-virtual/range {p3 .. p10}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+    :try_end_37f
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_35f .. :try_end_37f} :catch_387
+    .catch Ljava/lang/RuntimeException; {:try_start_35f .. :try_end_37f} :catch_385
+    .catchall {:try_start_35f .. :try_end_37f} :catchall_380
+
+    goto :goto_38c
+
+    .line 228
+    :catchall_380
+    move-exception v0
+
+    move/from16 v15, v17
+
+    goto/16 :goto_401
+
+    .line 224
+    :catch_385
+    move-exception v0
+
+    goto :goto_388
+
+    :catch_387
+    move-exception v0
+
+    :goto_388
+    move/from16 v10, v17
+
+    goto/16 :goto_3e1
+
+    .line 223
+    :cond_38c
+    :goto_38c
+    xor-int/lit8 v0, v13, 0x1
+
+    .line 228
+    move/from16 v2, v17
+
+    :try_start_390
+    invoke-direct {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_393
+    .catchall {:try_start_390 .. :try_end_393} :catchall_46b
+
+    .line 230
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
+
+    invoke-virtual {v2, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+
+    .line 223
+    return v0
+
+    .line 228
+    :catchall_399
+    move-exception v0
+
+    move/from16 v2, v17
+
+    goto :goto_3ce
+
+    .line 224
+    :catch_39d
+    move-exception v0
+
+    goto :goto_3a0
+
+    :catch_39f
+    move-exception v0
+
+    :goto_3a0
+    move/from16 v2, v17
+
+    goto :goto_3c5
+
+    .line 202
+    :cond_3a3
+    move v2, v10
+
+    .line 203
+    :goto_3a4
+    if-gt v8, v7, :cond_3a9
+
+    const/16 v3, 0x1a
+
+    goto :goto_3ab
+
+    .line 204
+    :cond_3a9
+    const/16 v3, 0x1b
+
+    .line 203
+    :goto_3ab
+    :try_start_3ab
+    invoke-direct {v1, v3, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+
+    .line 205
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
-    :try_end_291
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_286 .. :try_end_291} :catch_29c
-    .catch Ljava/lang/RuntimeException; {:try_start_286 .. :try_end_291} :catch_29a
-    .catchall {:try_start_286 .. :try_end_291} :catchall_2c5
+    const/4 v3, 0x6
 
-    .line 181
-    :try_start_291
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_294
-    .catchall {:try_start_291 .. :try_end_294} :catchall_30d
+    invoke-virtual {v0, v3}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+    :try_end_3b7
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_3ab .. :try_end_3b7} :catch_3c4
+    .catch Ljava/lang/RuntimeException; {:try_start_3ab .. :try_end_3b7} :catch_3c2
+    .catchall {:try_start_3ab .. :try_end_3b7} :catchall_3c0
 
-    .line 183
+    .line 228
+    :try_start_3b7
+    invoke-direct {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_3ba
+    .catchall {:try_start_3b7 .. :try_end_3ba} :catchall_46b
+
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 164
-    return v17
+    .line 205
+    return v21
 
-    .line 177
-    :catch_29a
+    .line 228
+    :catchall_3c0
     move-exception v0
 
-    goto :goto_2a9
+    goto :goto_3ce
 
-    :catch_29c
+    .line 224
+    :catch_3c2
     move-exception v0
 
-    goto :goto_2a9
+    goto :goto_3c5
 
-    .line 181
-    :catchall_29e
+    :catch_3c4
     move-exception v0
 
-    move/from16 v17, v14
+    :goto_3c5
+    move v10, v2
 
-    goto :goto_2c7
+    goto :goto_3e1
 
-    .line 177
-    :catch_2a2
+    :catch_3c7
     move-exception v0
 
-    goto :goto_2a5
+    goto :goto_3ca
 
-    :catch_2a4
+    :catch_3c9
     move-exception v0
 
-    :goto_2a5
-    move/from16 v17, v14
+    :goto_3ca
+    move v2, v10
 
-    move/from16 v15, v17
+    goto :goto_3e1
 
-    .line 178
-    :goto_2a9
-    :try_start_2a9
+    .line 228
+    :catchall_3cc
+    move-exception v0
+
+    move v2, v10
+
+    :goto_3ce
+    move v15, v2
+
+    goto :goto_401
+
+    .line 224
+    :catch_3d0
+    move-exception v0
+
+    goto :goto_3d3
+
+    :catch_3d2
+    move-exception v0
+
+    :goto_3d3
+    move v2, v10
+
+    goto/16 :goto_a2
+
+    .line 228
+    :catchall_3d6
+    move-exception v0
+
+    move/from16 v21, v15
+
+    goto :goto_401
+
+    .line 224
+    :catch_3da
+    move-exception v0
+
+    goto :goto_3dd
+
+    :catch_3dc
+    move-exception v0
+
+    :goto_3dd
+    move/from16 v21, v15
+
+    move/from16 v10, v21
+
+    .line 225
+    :goto_3e1
+    :try_start_3e1
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     const/16 v3, 0xf
 
     iput v3, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
 
-    .line 179
+    .line 226
     invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
+    const/16 v4, 0xd
+
+    invoke-virtual {v2, v4}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
 
     const-string v2, "host_geometry"
 
     invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->diagnostic(Ljava/lang/String;Ljava/lang/Throwable;)V
-    :try_end_2bc
-    .catchall {:try_start_2a9 .. :try_end_2bc} :catchall_2c5
+    :try_end_3f6
+    .catchall {:try_start_3e1 .. :try_end_3f6} :catchall_3ff
 
-    .line 181
-    :try_start_2bc
-    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
-    :try_end_2bf
-    .catchall {:try_start_2bc .. :try_end_2bf} :catchall_30d
+    .line 228
+    :try_start_3f6
+    invoke-direct {v1, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :try_end_3f9
+    .catchall {:try_start_3f6 .. :try_end_3f9} :catchall_46b
 
-    .line 183
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 179
-    return v17
+    .line 226
+    return v21
 
-    .line 181
-    :catchall_2c5
+    .line 228
+    :catchall_3ff
     move-exception v0
 
-    move v14, v15
+    move v15, v10
 
-    :goto_2c7
-    :try_start_2c7
-    invoke-direct {v1, v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
+    :goto_401
+    :try_start_401
+    invoke-direct {v1, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
 
-    .line 182
+    .line 229
     throw v0
 
-    .line 93
-    :cond_2cb
-    move/from16 v17, v14
+    .line 127
+    :cond_405
+    move v3, v8
 
-    .line 95
-    :goto_2cd
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
+    move/from16 v21, v15
 
-    iget-boolean v4, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
+    const/16 v4, 0xd
 
-    if-eqz v4, :cond_2d4
+    const/16 v19, 0x9
 
-    goto :goto_2f4
+    .line 129
+    :goto_40c
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
-    :cond_2d4
-    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+    iget-boolean v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
 
-    invoke-virtual {v3}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
+    if-eqz v6, :cond_414
 
-    move-result v3
+    move v2, v7
 
-    if-nez v3, :cond_2de
+    goto :goto_434
 
-    move v3, v13
+    :cond_414
+    iget-object v6, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
-    goto :goto_2f4
+    invoke-virtual {v6}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
 
-    .line 96
-    :cond_2de
+    move-result v6
+
+    if-nez v6, :cond_41e
+
+    move v2, v3
+
+    goto :goto_434
+
+    .line 130
+    :cond_41e
     iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v3}, Landroid/view/ViewGroup;->isShown()Z
 
     move-result v3
 
-    if-nez v3, :cond_2e8
+    if-nez v3, :cond_427
 
-    const/4 v3, 0x7
+    goto :goto_434
 
-    goto :goto_2f4
+    :cond_427
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
 
-    :cond_2e8
-    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
+    invoke-virtual {v2}, Landroid/view/View;->isShown()Z
 
-    invoke-virtual {v3}, Landroid/view/View;->isShown()Z
+    move-result v2
 
-    move-result v3
+    if-eqz v2, :cond_432
 
-    if-eqz v3, :cond_2f3
+    const/16 v2, 0x8
 
-    const/16 v3, 0x8
+    goto :goto_434
 
-    goto :goto_2f4
+    :cond_432
+    move/from16 v2, v19
 
-    :cond_2f3
-    move v3, v5
+    :goto_434
+    iput v2, v5, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
 
-    :goto_2f4
-    iput v3, v2, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->display:I
-
-    .line 97
+    .line 131
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     move-result-object v0
 
-    const/16 v2, 0xd
+    invoke-static {v4, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
-    invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->record(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+    .line 132
+    if-eqz p13, :cond_45c
 
-    .line 98
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
+
+    move-result-wide v2
+
+    const/4 v0, -0x1
+
+    const/4 v4, 0x0
+
+    const/16 v5, 0x36
+
+    const/4 v6, 0x5
+
+    const/4 v7, 0x0
+
+    move-object/from16 p1, p13
+
+    move/from16 p7, v0
+
+    move-wide/from16 p5, v2
+
+    move/from16 p8, v4
+
+    move/from16 p2, v5
+
+    move/from16 p3, v6
+
+    move/from16 p4, v7
+
+    invoke-virtual/range {p1 .. p8}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 133
+    :cond_45c
     invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
-    :try_end_307
-    .catchall {:try_start_2c7 .. :try_end_307} :catchall_30d
+    const/4 v2, 0x5
 
-    .line 183
+    invoke-virtual {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+    :try_end_465
+    .catchall {:try_start_401 .. :try_end_465} :catchall_46b
+
+    .line 230
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->tick(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 98
-    return v17
+    .line 133
+    return v21
 
-    .line 183
-    :catchall_30d
+    .line 230
+    :catchall_46b
     move-exception v0
 
     iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
@@ -2017,7 +2581,7 @@
 .method private required(Ljava/lang/String;)Landroid/view/View;
     .registers 5
 
-    .line 61
+    .line 73
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getResources()Landroid/content/res/Resources;
@@ -2040,7 +2604,7 @@
 
     move-result v0
 
-    .line 62
+    .line 74
     if-nez v0, :cond_1a
 
     const/4 v0, 0x0
@@ -2054,14 +2618,14 @@
 
     move-result-object v0
 
-    .line 63
+    .line 75
     :goto_20
     if-eqz v0, :cond_23
 
-    .line 64
+    .line 76
     return-object v0
 
-    .line 63
+    .line 75
     :cond_23
     new-instance v0, Ljava/lang/IllegalStateException;
 
@@ -2091,12 +2655,12 @@
 .method private restoreOverlay()V
     .registers 4
 
-    .line 212
+    .line 268
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
 
     if-eqz v0, :cond_1a
 
-    .line 213
+    .line 269
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->oldTitle:Ljava/lang/CharSequence;
@@ -2109,7 +2673,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 214
+    .line 270
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->oldTitle:Ljava/lang/CharSequence;
@@ -2120,7 +2684,7 @@
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->metadataMode:Z
 
-    .line 216
+    .line 272
     :cond_1a
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->overridden:Ljava/util/ArrayList;
 
@@ -2159,7 +2723,7 @@
 
     goto :goto_22
 
-    .line 217
+    .line 273
     :cond_3e
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->overridden:Ljava/util/ArrayList;
 
@@ -2169,7 +2733,7 @@
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 218
+    .line 274
     return-void
 .end method
 
@@ -2181,7 +2745,7 @@
         }
     .end annotation
 
-    .line 287
+    .line 343
     const-string v0, "com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewHelper"
 
     invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
@@ -2192,7 +2756,7 @@
 
     new-array v2, v1, [Ljava/lang/Class;
 
-    .line 288
+    .line 344
     const-string v3, "getInstance"
 
     invoke-virtual {v0, v3, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
@@ -2207,7 +2771,7 @@
 
     move-result-object v0
 
-    .line 289
+    .line 345
     const-string v1, "getCurrentSourceType"
 
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -2231,21 +2795,21 @@
         }
     .end annotation
 
-    .line 300
+    .line 356
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
 
     check-cast p0, Ljava/lang/String;
 
-    .line 301
+    .line 357
     if-nez p0, :cond_b
 
     const-string p0, ""
 
     return-object p0
 
-    .line 302
+    .line 358
     :cond_b
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -2255,10 +2819,10 @@
 
     if-gt p1, v0, :cond_14
 
-    .line 303
+    .line 359
     return-object p0
 
-    .line 302
+    .line 358
     :cond_14
     new-instance p0, Ljava/lang/IllegalArgumentException;
 
@@ -2277,14 +2841,14 @@
         }
     .end annotation
 
-    .line 306
+    .line 362
     const-string v0, "getTitle"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 307
+    .line 363
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v0
@@ -2305,7 +2869,7 @@
 
     goto :goto_47
 
-    .line 308
+    .line 364
     :cond_19
     const-string v0, "getDuration"
 
@@ -2319,7 +2883,7 @@
 
     move-result-wide v0
 
-    .line 309
+    .line 365
     move-wide v2, v0
 
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -2330,7 +2894,7 @@
 
     move-result-object v0
 
-    .line 310
+    .line 366
     const-string v5, "getArtist"
 
     invoke-static {p1, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->text(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
@@ -2357,10 +2921,10 @@
 
     invoke-direct/range {v1 .. v10}, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;-><init>(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)V
 
-    .line 309
+    .line 365
     return-object v1
 
-    .line 307
+    .line 363
     :cond_47
     :goto_47
     const/4 p0, 0x0
@@ -2378,14 +2942,14 @@
         }
     .end annotation
 
-    .line 68
+    .line 80
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->holder:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
 
     move-result-object v0
 
-    .line 69
+    .line 81
     if-eqz v0, :cond_12
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->bigField:Ljava/lang/reflect/Field;
@@ -2410,37 +2974,39 @@
 .method dispose(Z)V
     .registers 4
 
-    .line 239
+    .line 295
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 240
+    .line 296
     :cond_5
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
 
     invoke-virtual {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->stop(Lcom/hozonauto/netahome/dockcard/media/LyricHost;Z)V
 
-    .line 241
+    .line 297
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
 
-    .line 242
+    .line 298
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restore()V
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear()V
+    const/16 v1, 0x10
 
-    .line 243
+    invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->clear(I)V
+
+    .line 299
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v0, p0}, Landroid/view/ViewGroup;->removeOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 244
+    .line 300
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -2451,7 +3017,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2f
+    if-eqz v0, :cond_31
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
@@ -2461,15 +3027,15 @@
 
     invoke-virtual {v0, p0}, Landroid/view/ViewTreeObserver;->removeOnPreDrawListener(Landroid/view/ViewTreeObserver$OnPreDrawListener;)V
 
-    .line 245
-    :cond_2f
+    .line 301
+    :cond_31
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setHealthOwner(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
-    .line 246
+    .line 302
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
     invoke-virtual {v0}, Landroid/view/ViewGroup;->getOverlay()Landroid/view/ViewGroupOverlay;
@@ -2480,8 +3046,8 @@
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroupOverlay;->remove(Landroid/view/View;)V
 
-    .line 247
-    if-eqz p1, :cond_52
+    .line 303
+    if-eqz p1, :cond_54
 
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
 
@@ -2497,20 +3063,112 @@
 
     invoke-virtual {p1, v0}, Landroid/view/ViewGroup;->addOnAttachStateChangeListener(Landroid/view/View$OnAttachStateChangeListener;)V
 
-    .line 248
-    :cond_52
+    .line 304
+    :cond_54
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->holder:Ljava/lang/ref/WeakReference;
 
     invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->clear()V
 
-    .line 249
+    .line 305
     return-void
+.end method
+
+.method frame(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+    .registers 13
+
+    .line 34
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    if-eqz v0, :cond_c
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    invoke-virtual {v0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->matches(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_47
+
+    .line 35
+    :cond_c
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    if-eqz v0, :cond_1b
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
+
+    move-result-wide v1
+
+    invoke-virtual {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->retire(J)V
+
+    .line 36
+    :cond_1b
+    new-instance v3, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    move-result-object v7
+
+    .line 37
+    invoke-static {p3}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    move-result-object v8
+
+    move-object v4, p1
+
+    move-object v5, p2
+
+    move-object v6, p3
+
+    invoke-direct/range {v3 .. v8}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;-><init>(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+
+    iput-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    .line 38
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    iget-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frameBudget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    invoke-virtual {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget(Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;)V
+
+    .line 39
+    if-eqz v4, :cond_47
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->healthRevision()J
+
+    move-result-wide v4
+
+    const/4 v6, -0x1
+
+    const/4 v7, 0x0
+
+    const/16 v1, 0x34
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x0
+
+    invoke-virtual/range {v0 .. v7}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->event(IIIJIZ)V
+
+    .line 41
+    :cond_47
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    return-object p1
 .end method
 
 .method public onPreDraw()Z
     .registers 4
 
-    .line 253
+    .line 309
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->title:Landroid/widget/TextView;
@@ -2527,10 +3185,10 @@
 
     invoke-virtual {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->setTextColors(II)V
 
-    .line 254
+    .line 310
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
 
-    .line 255
+    .line 311
     const/4 v0, 0x1
 
     return v0
@@ -2539,7 +3197,7 @@
 .method public onViewAttachedToWindow(Landroid/view/View;)V
     .registers 2
 
-    .line 257
+    .line 313
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
 
     return-void
@@ -2548,7 +3206,7 @@
 .method public onViewDetachedFromWindow(Landroid/view/View;)V
     .registers 2
 
-    .line 258
+    .line 314
     const/4 p1, 0x1
 
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;Z)V
@@ -2559,9 +3217,29 @@
 .method present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
     .registers 25
 
-    .line 83
-    const/4 v12, 0x0
+    .line 95
+    move-object/from16 v11, p11
 
+    invoke-virtual {p0, p1, p1, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    move-result-object v12
+
+    .line 96
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const-wide/16 v1, -0x1
+
+    const-wide/16 v3, -0x1
+
+    const-wide/16 v5, -0x1
+
+    move-object v0, v12
+
+    invoke-virtual/range {v0 .. v8}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->clock(JJJFZ)V
+
+    .line 97
     move-object v0, p0
 
     move-object v1, p1
@@ -2578,19 +3256,122 @@
 
     move/from16 v10, p10
 
-    move-object/from16 v11, p11
-
-    invoke-direct/range {v0 .. v12}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z
+    invoke-virtual/range {v0 .. v12}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/LyricFrame;)Z
 
     move-result p1
 
     return p1
 .end method
 
-.method presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
-    .registers 16
+.method present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/LyricFrame;)Z
+    .registers 28
 
-    .line 87
+    .line 101
+    move-object/from16 v13, p12
+
+    iput-object v13, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    .line 102
+    if-eqz v13, :cond_b
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frameBudget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    invoke-virtual {v13, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget(Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;)V
+
+    .line 103
+    :cond_b
+    const/4 v12, 0x0
+
+    const/16 v14, 0x9
+
+    move-object v0, p0
+
+    move-object/from16 v1, p1
+
+    move/from16 v2, p2
+
+    move-wide/from16 v3, p3
+
+    move-wide/from16 v5, p5
+
+    move/from16 v7, p7
+
+    move-wide/from16 v8, p8
+
+    move/from16 v10, p10
+
+    move-object/from16 v11, p11
+
+    invoke-direct/range {v0 .. v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricFrame;I)Z
+
+    move-result v1
+
+    return v1
+.end method
+
+.method presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V
+    .registers 4
+
+    .line 107
+    const/4 v0, 0x3
+
+    invoke-virtual {p0, p1, p2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;I)V
+
+    .line 108
+    return-void
+.end method
+
+.method presentStatus(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;I)V
+    .registers 19
+
+    .line 110
+    move-object/from16 v11, p2
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    .line 111
+    if-eqz v0, :cond_19
+
+    iget-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->retired:Z
+
+    if-nez v1, :cond_19
+
+    iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    if-ne v1, v11, :cond_19
+
+    iget-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    .line 112
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_17
+
+    goto :goto_19
+
+    :cond_17
+    move-object v13, v0
+
+    goto :goto_1f
+
+    .line 113
+    :cond_19
+    :goto_19
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, v0, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    move-result-object v0
+
+    move-object v13, v0
+
+    .line 114
+    :goto_1f
+    invoke-virtual {v13}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->stopMotion()V
+
+    .line 115
     const-wide/16 v8, -0x1
 
     const/4 v10, 0x1
@@ -2607,20 +3388,20 @@
 
     move-object v0, p0
 
-    move-object v12, p1
+    move-object/from16 v12, p1
 
-    move-object v11, p2
+    move/from16 v14, p3
 
-    invoke-direct/range {v0 .. v12}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z
+    invoke-direct/range {v0 .. v14}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricFrame;I)Z
 
-    .line 88
+    .line 116
     return-void
 .end method
 
 .method restore()V
     .registers 2
 
-    .line 209
+    .line 265
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->restoreOverlay()V
 
     const/4 v0, 0x0
@@ -2628,4 +3409,99 @@
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->applyProgressPolicy(Z)V
 
     return-void
+.end method
+
+.method retainsRestDocument(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;J)Z
+    .registers 9
+
+    .line 235
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->frame:Lcom/hozonauto/netahome/dockcard/media/LyricFrame;
+
+    .line 236
+    iget-boolean v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->disposed:Z
+
+    if-nez v1, :cond_4e
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->isAttachedToWindow()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4e
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->root:Landroid/view/ViewGroup;
+
+    invoke-virtual {v1}, Landroid/view/ViewGroup;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4e
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->empty:Landroid/view/View;
+
+    invoke-virtual {v1}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-nez v1, :cond_4e
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->panel:Landroid/view/View;
+
+    invoke-virtual {v1}, Landroid/view/View;->isShown()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4e
+
+    if-eqz p1, :cond_4e
+
+    .line 237
+    invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timed()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_4e
+
+    const-wide/16 v1, 0x0
+
+    cmp-long v1, p4, v1
+
+    if-ltz v1, :cond_4e
+
+    if-eqz p2, :cond_4e
+
+    if-eqz p3, :cond_4e
+
+    if-eqz v0, :cond_4e
+
+    .line 238
+    invoke-virtual {v0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->matches(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
+
+    move-result p2
+
+    if-eqz p2, :cond_4e
+
+    iget-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;->view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+
+    invoke-virtual {p1, p4, p5}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->indexAt(J)I
+
+    move-result p1
+
+    invoke-virtual {p2, v0, p1}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;->retainsRest(Lcom/hozonauto/netahome/dockcard/media/LyricFrame;I)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_4e
+
+    const/4 p1, 0x1
+
+    goto :goto_4f
+
+    :cond_4e
+    const/4 p1, 0x0
+
+    .line 236
+    :goto_4f
+    return p1
 .end method

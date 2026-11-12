@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "verifiedAt": "2026-11-13T01:00:47.362979+08:00",
+  "files": 16,
+  "payloadBytes": 2506370,
+  "exactPayloadSet": true,
+  "manifestSha256": "3d0643dc6330b782762690fa896a86990fe7ede2d7f2a64e9ef1398226596bc8",
+  "sealSha256": "00672acb800052d967c19faaca29117a4f2d8a8d8556c9e0545bd4b95e4504e7",
+  "resultSha256": "30cedc226b4d556daa685d55f13fb466205eb11586d97dc060b65ed7444c78e8",
+  "reviewSha256": "b2fa6b45a5971c1d2be271a1d4454bba6ae7f5c10b3d1590001f9edb6d41c02a",
+  "mainMayReceiveAndCommitThisIntegration": true,
+  "mainMayContinueMinimalFusion": true,
+  "releaseApproved": false,
+  "runtimeVerified": false
+}

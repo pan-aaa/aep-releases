@@ -1,0 +1,11 @@
+{
+  "schema": "car2-lyric-gap-f1-r2-candidate-seal-v1",
+  "sealedAt": "2026-11-12T15:18:12.692932+00:00",
+  "manifestSha256": "a534e2d4d9654e049c4588551902a65c70200b796ba5d6bef0f8228461ff1f7a",
+  "files": 1052,
+  "resultSha256": "f4a9528416de9fbbc13ec53c8cc92ee891566519ff69dd8ff287d26f90e953de",
+  "reportSha256": "b741e49e917521760207ec75d89cb49a18189cba94812c684b04ee159c6952de",
+  "priorSealSha256": "6ceb8c1b6cee11b756696ea0d53f23e48cff396dcb750a6882e779b90726c632",
+  "assembledDexSha256": "43b8177bf79dc91b880718b4c93707e570a29cc78b79c78f8c9d716fb44392f6",
+  "scope": "F1 r2 exclusive candidate; independent review pending; no production or runtime acceptance."
+}

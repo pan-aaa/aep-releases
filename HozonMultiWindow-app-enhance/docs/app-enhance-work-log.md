@@ -1,5 +1,15 @@
 # APK 增强工作记录
 
+## 2026-11-13 歌词修复生产验证与车1包更新候选接续
+
+本项正式生产独审已交付16载荷2506370字节，规范/规格0开放项，F1/F2实际关闭。root receive_production_review.py实际退出0，固定RESULT30cedc22…/SEAL00672acb…及247项生产快照重核；允许本项提交及后续最小融合，未批准整版发行。原53de接续吒友恢复核心和导出器r2正式审查。
+
+车2r2原独审F1/P2、F2/P2关闭。root重核1052作者载荷和19审查载荷，以固定de22cb30…的真实前像收据实际应用10源，未重放作者监控脚本错误新增行。唯一统一生成exit0，45 Java/197类，报告 .work/feature-generation-jp96nx70/report.json SHA4277e91b8d70dc594d7dcea20b1f91dc45d3581d12aa5c16173d16560bbbeee4。两组真日志40输出与已审作者相等，无真实v8正样本。原session21921实际终态exit0，11302真实宿主/6270SDK成员解析无错误，API28汇编及197类strict回读相等，DEX43b8177bf79dc91b880718b4c93707e570a29cc78b79c78f8c9d716fb44392f6；报告1e524e50…与作者DEX相等。收尾session43793重核完整宿主不变及生产源/生成字节，成功固定快照后交原53de正式生产独审，不提前批准整版。
+
+用户确认此前切网易为独立应用，之后切回吒友。实际V221已有OEM回调接线，F10可定位UID10028的STATE_MISSING；未记候选包的NOT_JOINED不能命名网易，缺入口→pending→提交→metadata/Holder运行关联。此链与吒友更新旧时间锚点问题分别推进。原ff85已封存合法包更新候选2322载荷，SEAL0d99259cdb5b5b5e0e1ed7ab44959474d7c774dc3bc9a2c831759a1bf5d0583a；root实际session28948退出0，67321542字节及五Java当前前像精确核验，未应用。原53de预读发现导出器无限读取E1/P2与拒收F10合法恢复后缀E2/P2，已交原作者新独占r2增量，原封存保持。随后独立music_route诊断接续，不能把诊断当跨app行为修复。
+
+严格供词策略原作者60载荷增量，root实际verify_delivery.py --seal退出0，完整7策略方法/34锚点及原DEX异常保留；实际token getter权限仍开放，无QQ provider注册。生产reviewed=false、未启动新完整APK/AEP、无设备写入/推送。下一包对V222，三项实车故障尚未验收，全地图目标开放。
+
 ## 2026-11-12 后续修复主线集成及车1只读取证
 
 主线已实际接收并融合 Owner r3 的 12 项来源，执行前重算 r2/r3 manifest、独审结果和 V222 的 14679 项冻结输入。前像、差异及实际脚本保存在 patches/strict-app-owner-mainline-20261112/，生产 reviewed=false，尚非新发行。统一生成 .work/feature-generation-7ou7p3ud/report.json 退出0，44 Java/194类，SHA256 5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd。实际11299宿主定义与6270SDK定义ABI无错误或未解析成员；194类API28组装及严格回读相等，组装DEX22c8d0565ae81fede52f43f04f4910c93e5042f002057d7be475f66964438df0。实际旧日志回放14既有事件输出和健康输出字节一致，新v7实车0，原53de独审实际生产差异。未注册QQ provider或操作其服务，严格供词仍未完成。

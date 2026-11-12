@@ -1,0 +1,153 @@
+{
+  "productionChanges": [
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "beforeSha256": "8d11a3f172a5467a12879cbd9a13881154fe337b7b3eff698a21fa588a9300e4",
+      "afterSha256": "8407eb4626cdfa195755172a42a9a5778d60f4675de39ef04c7bae5c808307f9",
+      "delta": "deltas/ExternalLyrics.java.diff",
+      "deltaSha256": "b2558fff2adf52c5e9e3525caba0b93ef806ffbb5ec3fb6742f847393626ad50",
+      "actualCurrentBeforeSha256": "8d11a3f172a5467a12879cbd9a13881154fe337b7b3eff698a21fa588a9300e4",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "beforeSha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9",
+      "afterSha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be",
+      "delta": "deltas/LyricDocument.java.diff",
+      "deltaSha256": "8e7b0ae6a8f7f8affceabbcb68f6942a58cbbbfc4dc79f4f6bd43192e3178e11",
+      "actualCurrentBeforeSha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+      "baseline": null,
+      "beforeSha256": null,
+      "afterSha256": "9f5bc1b37ec0d41e916fee008c71c0b5b880d5461752de571a2694d6078dad26",
+      "delta": "deltas/LyricFrame.java.diff",
+      "deltaSha256": "6a0daea5edb64ed2a616689e7068cee2c249e7aa9edfec1682c863a5b08777b5",
+      "actualCurrentBeforeSha256": null,
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "beforeSha256": "2679b56f73e57d537ce6032dedf46c1576110076734275bd79d6d7687e6b49e2",
+      "afterSha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac",
+      "delta": "deltas/LyricHost.java.diff",
+      "deltaSha256": "762ccb54e85713f4dd8f3eef09082e3fc172927869c919c69f741b3036e78a33",
+      "actualCurrentBeforeSha256": "2679b56f73e57d537ce6032dedf46c1576110076734275bd79d6d7687e6b49e2",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "beforeSha256": "304e8c024b24ec80fecd1dc4edef23db4541bfbe9ecc70b331c3fb711bc302ec",
+      "afterSha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3",
+      "delta": "deltas/McLyricEngine.java.diff",
+      "deltaSha256": "fdc2a0d7fb75ebdeda46d8a48f946165fa9680ac9b448cc11a9c61c81163bc44",
+      "actualCurrentBeforeSha256": "304e8c024b24ec80fecd1dc4edef23db4541bfbe9ecc70b331c3fb711bc302ec",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "c2debb75ba71faa3f8caa2a043332afb8c123f82559fef5c851ef5be3d524e5b",
+      "afterSha256": "80e8a1927be694a67123b9cd7a5932f913f14833dbf82181f02e6e0698a7317d",
+      "delta": "deltas/OfflineMusicDiagnostics.java.diff",
+      "deltaSha256": "6dd3930932a8afa2e4601e19193e32eed57de0dd1297d9fd5e10275cb3d4ad70",
+      "actualCurrentBeforeSha256": "c2debb75ba71faa3f8caa2a043332afb8c123f82559fef5c851ef5be3d524e5b",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "baseline": "inputs/current-base/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "beforeSha256": "12e34c741226c6b94730018ee68570d2a25774eb8111aa1964a8750b1ff506b0",
+      "afterSha256": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec",
+      "delta": "deltas/SmallLyricView.java.diff",
+      "deltaSha256": "c3dfab5969652bf6f815609d6d07e50a8d7947b608e6ded0bbf8946d10653feb",
+      "actualCurrentBeforeSha256": "12e34c741226c6b94730018ee68570d2a25774eb8111aa1964a8750b1ff506b0",
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "scripts/capture_music_monitor.py",
+      "productionPath": "scripts/capture_music_monitor.py",
+      "baseline": null,
+      "beforeSha256": null,
+      "afterSha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17",
+      "delta": "deltas/capture_music_monitor.py.diff",
+      "deltaSha256": "bd8b7f75685d8f6d7a21effe7f0e738d846c47a5a87c66ef3d418b6ae158118d",
+      "actualCurrentBeforeSha256": "f160e336a20f5642b3cb163a59244a1871239d7c5da633dd3c860f81b75914cc",
+      "declaredBeforeEqual": false
+    },
+    {
+      "candidate": "scripts/lyric_frame_export.py",
+      "productionPath": "scripts/lyric_frame_export.py",
+      "baseline": null,
+      "beforeSha256": null,
+      "afterSha256": "94e86bafb73408eb106e2de091fe9e129db8295fb925e9fafbaa6feb7fe39f78",
+      "delta": "deltas/lyric_frame_export.py.diff",
+      "deltaSha256": "367b49e4a3e5ce573f276d0b2503903181b14d62b4a6fc82165a8bf7aec31cd7",
+      "actualCurrentBeforeSha256": null,
+      "declaredBeforeEqual": true
+    },
+    {
+      "candidate": "scripts/offline_music_export.py",
+      "productionPath": "scripts/offline_music_export.py",
+      "baseline": "inputs/current-base/scripts/offline_music_export.py",
+      "beforeSha256": "24a6a24264c1773108050c5c6e58ab881cfded3d3b434e49e9e6d9d5446eba57",
+      "afterSha256": "d7ffc2c7ea038281ae331db6c8cd41f95666caaa18db8fab37498b42c4302b20",
+      "delta": "deltas/offline_music_export.py.diff",
+      "deltaSha256": "8ed85b9b1a3ff0af3b4cb483de31b43c7b1430ce61f91fbeb32340866109509e",
+      "actualCurrentBeforeSha256": "24a6a24264c1773108050c5c6e58ab881cfded3d3b434e49e9e6d9d5446eba57",
+      "declaredBeforeEqual": true
+    }
+  ],
+  "revisionChanges": [
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.java",
+      "priorSha256": "c02131810373318505507b9615a559e7f6c9e39adbfc84f04b59f6b5f749baa9",
+      "afterSha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac",
+      "delta": "revision-deltas/LyricHost.java.diff",
+      "deltaSha256": "5251321d4bf0047d2b4928b939899a0ab7eda85d0aec2f3c9f97fb94f21dff23"
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.java",
+      "priorSha256": "db6d556889c70f624268a6f52aae5585097f6eb692646caa9d802c7d2cb4658e",
+      "afterSha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3",
+      "delta": "revision-deltas/McLyricEngine.java.diff",
+      "deltaSha256": "b302b14ca995cc40f4b973b3443d8ce7a112121d76591395788d3ad8ea3efb97"
+    },
+    {
+      "candidate": "java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "priorSource": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car2-lyric-gap-implementation-20261112\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+      "priorSha256": "696442742eadff6258294cb2584339e44cb2f517a8dee27894db996a576baf8d",
+      "afterSha256": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec",
+      "delta": "revision-deltas/SmallLyricView.java.diff",
+      "deltaSha256": "b1cced58c1d473622aeb3ac26c689b7f35e483c69abf8387499f8be46be25f3a"
+    }
+  ],
+  "declaredPreimageMismatches": [
+    "scripts/capture_music_monitor.py"
+  ],
+  "healthOutputsByteEqualOldCandidate": {
+    "owner-historical": {
+      "lyric_health.csv": "71abc8afbc4e527ce6b286b72a78ddfed43db26998fb35a843a636699d0f3126",
+      "lyric_health_summary.json": "c14cd8ba6177f0b31ee0b5ae8529f3535dc1a8ada27608a2db7690932ffcb511"
+    },
+    "car2-natural": {
+      "lyric_health.csv": "0b70da5c2a3456ee5e0656ca083824917be40c6469c3eef83af53c9df94ede5d",
+      "lyric_health_summary.json": "773fe16f6156e210c960364451d4d9b854a64c01965e0a67d372d6946cdead21"
+    }
+  }
+}

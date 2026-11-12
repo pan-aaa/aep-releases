@@ -187,6 +187,7 @@ public final class ExternalLyrics {
         Runnable delivery;
         volatile boolean closed;
         LyricDocument document;
+        LyricFrame frame;
         boolean presented, displayed;
         int healthStatus=1; // 1 inflight, 2 failed and held, 3 document, 4 closed. Diagnostics only.
         Request(Binding captured, LyricProtocol.Track identity) {
@@ -227,6 +228,8 @@ public final class ExternalLyrics {
                                 SourceCapabilities.lyrics(binding.stamp, "无有效时间轴歌词，显示媒体信息");
                                 OfflineMusicDiagnostics.record(9, 14, trace); return;
                             }
+                            frame=new LyricFrame(document,Request.this,track,binding.stamp,trace);
+                            frame.event(LyricFrame.DOCUMENT,LyricFrame.ACCEPTED,LyricFrame.NONE,0,-1,false);
                             healthStatus=3;
                             SourceCapabilities.lyrics(binding.stamp, "已匹配，等待卡内显示");
                             OfflineMusicDiagnostics.record(7, 1, trace); OfflineMusicDiagnostics.record(8, 1, trace);
@@ -245,6 +248,7 @@ public final class ExternalLyrics {
             }
         }
         synchronized void close() {
+            if(frame!=null) frame.retire(0);
             healthStatus=4;
             closed = true; document = null; cancellation.cancel();
             if (task != null) task.cancel(true); if (delivery != null) MAIN.removeCallbacks(delivery);
@@ -316,22 +320,30 @@ public final class ExternalLyrics {
             return;
         }
         long now = SystemClock.elapsedRealtime();
+        request.frame.budget(host.frameBudget);
         if (!validState(value.playback, now, request.track.durationMs)) {
-            host.presentStatus("等待播放器更新进度", request.track); return;
+            if(request.frame!=null) { request.frame.stopMotion();
+                request.frame.event(LyricFrame.CLOCK,LyricFrame.INVALID_CLOCK,LyricFrame.STATUS,host.view.healthRevision(),-1,false); }
+            host.presentStatus("等待播放器更新进度", request.track,LyricFrame.INVALID_CLOCK); return;
         }
         long position = position(value.playback, now, request.track.durationMs);
         int index = request.document.indexAt(position);
+        request.frame.clock(value.playback.getPosition(),position,now-value.playback.getLastPositionUpdateTime(),
+                value.playback.getPlaybackSpeed(),value.playback.getState()==PlaybackState.STATE_PLAYING);
+        request.frame.event(LyricFrame.CLOCK,LyricFrame.READY,
+                index<0?LyricFrame.NONE:request.document.lines().get(index).isEmpty()?LyricFrame.REST:LyricFrame.LYRIC,
+                host.view.healthRevision(),index,false);
         // Host owns prelude status/preview and returns false until a real current lyric is present.
         host.view.setDiagnosticTrace(request.trace);
         request.presented = host.present(request.document, index, request.document.lineDuration(index, request.track.durationMs),
                 request.document.elapsedInLine(index, position), value.playback.getState() == PlaybackState.STATE_PLAYING,
-                request.track.generation, true, request.track);
+                request.track.generation, true, request.track, request.frame);
     }
     /** Called only after SmallLyricView draws the nonempty current frame. */
-    static void frameDrawn(long epoch) {
+    static void frameDrawn(long epoch,LyricFrame frame) {
         Binding value = current; Request request = value == null ? null : value.request;
         if (value != null && SelectionGuard.accepts(value.stamp) && request != null && !request.closed
-                && request.document != null && request.presented && request.track.generation == epoch && !request.displayed) {
+                && request.document != null && request.frame==frame && request.presented && request.track.generation == epoch && !request.displayed) {
             request.displayed = true; SourceCapabilities.lyrics(value.stamp, "卡内已显示（经验匹配）");
             OfflineMusicDiagnostics.record(17, 1, request.trace);
         }

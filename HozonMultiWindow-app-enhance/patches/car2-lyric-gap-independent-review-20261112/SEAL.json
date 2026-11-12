@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "sealedAt": "2026-11-12T23:44:53.082133+08:00",
+  "scope": "car2_lyric_rest_transition_and_pause_retention_r2_independent_review_only",
+  "status": "accepted_candidate_with_root_corrected_preimage_receipt",
+  "manifestSha256": "38eb1805871e0c5d7ada6835a3e2ad098cc165a0e3d57e38c61a38fd8649f755",
+  "reviewSha256": "e5d3d3961c599873f8e3d3a47058cf8aa55add45b0ba8a4ccb55c5161712ea45",
+  "resultSha256": "b70e4179bcd3cc2c2dfb09e0589a01366e7a81233a2a8442a32076724bd96ec0",
+  "files": 19,
+  "bytes": 122199,
+  "authorSealSha256": "e319e18ba80182630e04179321e7c54165716408f324dcd1febda53952c5522b",
+  "authorManifestSha256": "a534e2d4d9654e049c4588551902a65c70200b796ba5d6bef0f8228461ff1f7a",
+  "rootCorrectedPreparationSha256": "de22cb30be1e6677dc07fa7a722caee11ee785e05ee84941da222530eebd6ef4",
+  "standardsOpenFindings": 0,
+  "specOpenFindings": 0,
+  "closedFindings": [
+    "F1/P2",
+    "F2/P2"
+  ],
+  "mainMayIntegrate": true,
+  "integrationRequiresPinnedRootPreparation": true,
+  "mainMayProceedToUnifiedGeneration": true,
+  "releaseApproved": false,
+  "finalWholeReleaseApproved": false,
+  "currentV222MayChange": false,
+  "runtimeVerified": false
+}

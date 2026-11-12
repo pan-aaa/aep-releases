@@ -1,0 +1,1 @@
+{"report": ".work/feature-generation-jp96nx70/report.json", "sha256": "4277e91b8d70dc594d7dcea20b1f91dc45d3581d12aa5c16173d16560bbbeee4", "status": "passed", "installed": true}

@@ -20,6 +20,8 @@
 
 .field private static final OFFSET:Ljava/util/regex/Pattern;
 
+.field private static final SERIALS:Ljava/util/concurrent/atomic/AtomicLong;
+
 .field private static final STAMP:Ljava/util/regex/Pattern;
 
 
@@ -33,6 +35,8 @@
         }
     .end annotation
 .end field
+
+.field private final serial:J
 
 .field private final times:[J
 
@@ -59,11 +63,18 @@
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->OFFSET:Ljava/util/regex/Pattern;
 
+    .line 17
+    new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-direct {v0}, Ljava/util/concurrent/atomic/AtomicLong;-><init>()V
+
+    sput-object v0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->SERIALS:Ljava/util/concurrent/atomic/AtomicLong;
+
     return-void
 .end method
 
 .method private constructor <init>(Ljava/util/List;[J)V
-    .registers 4
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
@@ -73,10 +84,17 @@
         }
     .end annotation
 
-    .line 20
+    .line 37
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 21
+    .line 18
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->nextSerial()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->serial:J
+
+    .line 38
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
@@ -87,17 +105,17 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines:Ljava/util/List;
 
-    .line 22
+    .line 39
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
-    .line 23
+    .line 40
     return-void
 .end method
 
 .method private static clean(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 105
+    .line 122
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -110,7 +128,7 @@
 
     return-object p0
 
-    .line 106
+    .line 123
     :cond_a
     const-string v0, "[\\p{Cntrl}&&[^\\t]]"
 
@@ -127,10 +145,51 @@
     return-object p0
 .end method
 
+.method private static nextSerial()J
+    .registers 5
+
+    .line 21
+    nop
+
+    :cond_1
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->SERIALS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    const-wide v2, 0x7fffffffffffffffL
+
+    cmp-long v2, v0, v2
+
+    if-nez v2, :cond_13
+
+    const-wide/16 v0, 0x0
+
+    return-wide v0
+
+    .line 22
+    :cond_13
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->SERIALS:Ljava/util/concurrent/atomic/AtomicLong;
+
+    const-wide/16 v3, 0x1
+
+    add-long/2addr v3, v0
+
+    invoke-virtual {v2, v0, v1, v3, v4}, Ljava/util/concurrent/atomic/AtomicLong;->compareAndSet(JJ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    .line 23
+    return-wide v3
+.end method
+
 .method public static parse(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
     .registers 24
 
-    .line 30
+    .line 47
     move-object/from16 v0, p0
 
     const/4 v1, 0x0
@@ -149,7 +208,7 @@
 
     goto/16 :goto_1cb
 
-    .line 31
+    .line 48
     :cond_11
     const-string v2, "\ufeff"
 
@@ -159,10 +218,10 @@
 
     move-result-object v0
 
-    .line 32
+    .line 49
     nop
 
-    .line 33
+    .line 50
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->OFFSET:Ljava/util/regex/Pattern;
 
     invoke-virtual {v2, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
@@ -173,7 +232,7 @@
 
     move-wide v5, v3
 
-    .line 34
+    .line 51
     :goto_23
     invoke-virtual {v2}, Ljava/util/regex/Matcher;->find()Z
 
@@ -193,16 +252,16 @@
 
     goto :goto_23
 
-    .line 35
+    .line 52
     :cond_33
     new-instance v2, Ljava/util/ArrayList;
 
     invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
 
-    .line 36
+    .line 53
     nop
 
-    .line 37
+    .line 54
     const-string v7, "\\r?\\n"
 
     const/4 v9, -0x1
@@ -211,7 +270,7 @@
 
     move-result-object v0
 
-    .line 38
+    .line 55
     array-length v7, v0
 
     const/16 v9, 0x400
@@ -220,7 +279,7 @@
 
     return-object v1
 
-    .line 39
+    .line 56
     :cond_46
     array-length v7, v0
 
@@ -233,24 +292,24 @@
 
     aget-object v13, v0, v11
 
-    .line 40
+    .line 57
     sget-object v14, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->STAMP:Ljava/util/regex/Pattern;
 
     invoke-virtual {v14, v13}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
     move-result-object v14
 
-    .line 41
+    .line 58
     new-instance v15, Ljava/util/ArrayList;
 
     invoke-direct {v15}, Ljava/util/ArrayList;-><init>()V
 
-    .line 42
+    .line 59
     move-object/from16 v16, v1
 
     const/4 v1, 0x0
 
-    .line 43
+    .line 60
     :goto_5b
     invoke-virtual {v14}, Ljava/util/regex/Matcher;->find()Z
 
@@ -258,7 +317,7 @@
 
     if-eqz v17, :cond_c4
 
-    .line 45
+    .line 62
     invoke-virtual {v14}, Ljava/util/regex/Matcher;->start()I
 
     move-result v10
@@ -267,7 +326,7 @@
 
     goto :goto_c4
 
-    .line 46
+    .line 63
     :cond_68
     invoke-virtual {v14, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
@@ -281,7 +340,7 @@
 
     mul-long v17, v17, v19
 
-    .line 47
+    .line 64
     const/4 v1, 0x2
 
     invoke-virtual {v14, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
@@ -298,21 +357,21 @@
 
     add-long v17, v17, v19
 
-    .line 48
+    .line 65
     const/4 v10, 0x3
 
     invoke-virtual {v14, v10}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
     move-result-object v10
 
-    .line 49
+    .line 66
     if-eqz v10, :cond_a7
 
     invoke-static {v10}, Ljava/lang/Long;->parseLong(Ljava/lang/String;)J
 
     move-result-wide v19
 
-    .line 50
+    .line 67
     invoke-virtual {v10}, Ljava/lang/String;->length()I
 
     move-result v9
@@ -344,7 +403,7 @@
 
     add-long v17, v17, v19
 
-    .line 51
+    .line 68
     :cond_a7
     add-long v9, v17, v5
 
@@ -358,12 +417,12 @@
 
     invoke-virtual {v15, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 52
+    .line 69
     invoke-virtual {v14}, Ljava/util/regex/Matcher;->end()I
 
     move-result v1
 
-    .line 53
+    .line 70
     invoke-virtual {v15}, Ljava/util/ArrayList;->size()I
 
     move-result v9
@@ -374,13 +433,13 @@
 
     return-object v16
 
-    .line 54
+    .line 71
     :cond_c1
     const/16 v9, 0x400
 
     goto :goto_5b
 
-    .line 55
+    .line 72
     :cond_c4
     :goto_c4
     invoke-virtual {v15}, Ljava/util/ArrayList;->isEmpty()Z
@@ -391,7 +450,7 @@
 
     goto :goto_102
 
-    .line 56
+    .line 73
     :cond_cb
     invoke-virtual {v13, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
@@ -401,12 +460,12 @@
 
     move-result-object v1
 
-    .line 57
+    .line 74
     if-nez v1, :cond_d6
 
     return-object v16
 
-    .line 58
+    .line 75
     :cond_d6
     invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
 
@@ -416,7 +475,7 @@
 
     or-int/2addr v12, v9
 
-    .line 59
+    .line 76
     invoke-virtual {v15}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v9
@@ -434,7 +493,7 @@
 
     check-cast v10, Ljava/lang/Long;
 
-    .line 60
+    .line 77
     new-instance v13, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;
 
     invoke-virtual {v10}, Ljava/lang/Long;->longValue()J
@@ -445,7 +504,7 @@
 
     invoke-virtual {v2, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 61
+    .line 78
     invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
 
     move-result v10
@@ -456,11 +515,11 @@
 
     return-object v16
 
-    .line 62
+    .line 79
     :cond_101
     goto :goto_e0
 
-    .line 39
+    .line 56
     :cond_102
     :goto_102
     add-int/lit8 v11, v11, 0x1
@@ -471,7 +530,7 @@
 
     goto/16 :goto_49
 
-    .line 64
+    .line 81
     :cond_10a
     move-object/from16 v16, v1
 
@@ -485,7 +544,7 @@
 
     goto/16 :goto_1c8
 
-    .line 65
+    .line 82
     :cond_116
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;
 
@@ -493,17 +552,17 @@
 
     invoke-static {v2, v0}, Ljava/util/Collections;->sort(Ljava/util/List;Ljava/util/Comparator;)V
 
-    .line 68
+    .line 85
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    .line 69
+    .line 86
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 70
+    .line 87
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
@@ -521,14 +580,14 @@
 
     check-cast v3, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;
 
-    .line 71
+    .line 88
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
     move-result v4
 
     sub-int/2addr v4, v8
 
-    .line 72
+    .line 89
     if-ltz v4, :cond_199
 
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
@@ -547,7 +606,7 @@
 
     if-nez v5, :cond_199
 
-    .line 74
+    .line 91
     invoke-virtual {v0, v4}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
     move-result-object v5
@@ -564,7 +623,7 @@
 
     goto :goto_18c
 
-    .line 75
+    .line 92
     :cond_15e
     iget-object v5, v3, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;->text:Ljava/lang/String;
 
@@ -613,7 +672,7 @@
 
     move-result-object v3
 
-    .line 76
+    .line 93
     :goto_18c
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
@@ -625,18 +684,18 @@
 
     return-object v16
 
-    .line 77
+    .line 94
     :cond_195
     invoke-virtual {v0, v4, v3}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
 
-    .line 78
+    .line 95
     goto :goto_1a9
 
-    .line 72
+    .line 89
     :cond_199
     const/16 v10, 0x400
 
-    .line 79
+    .line 96
     iget-wide v4, v3, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;->ms:J
 
     invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
@@ -645,16 +704,16 @@
 
     invoke-virtual {v1, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 80
+    .line 97
     iget-object v3, v3, Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;->text:Ljava/lang/String;
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 82
+    .line 99
     :goto_1a9
     goto :goto_12c
 
-    .line 83
+    .line 100
     :cond_1aa
     invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
 
@@ -662,7 +721,7 @@
 
     new-array v3, v2, [J
 
-    .line 84
+    .line 101
     const/4 v10, 0x0
 
     :goto_1b1
@@ -684,7 +743,7 @@
 
     goto :goto_1b1
 
-    .line 85
+    .line 102
     :cond_1c2
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
@@ -692,12 +751,12 @@
 
     return-object v1
 
-    .line 64
+    .line 81
     :cond_1c8
     :goto_1c8
     return-object v16
 
-    .line 30
+    .line 47
     :cond_1c9
     move-object/from16 v16, v1
 
@@ -716,7 +775,7 @@
         }
     .end annotation
 
-    .line 90
+    .line 107
     const/4 v0, 0x0
 
     if-eqz p0, :cond_65
@@ -737,7 +796,7 @@
 
     if-ltz p1, :cond_65
 
-    .line 91
+    .line 108
     invoke-interface {p0}, Ljava/util/List;->size()I
 
     move-result v1
@@ -746,16 +805,16 @@
 
     goto :goto_65
 
-    .line 92
+    .line 109
     :cond_1a
     new-instance v1, Ljava/util/ArrayList;
 
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
-    .line 93
+    .line 110
     nop
 
-    .line 94
+    .line 111
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object p0
@@ -773,7 +832,7 @@
 
     move-result-object v3
 
-    .line 95
+    .line 112
     if-eqz v3, :cond_36
 
     instance-of v4, v3, Ljava/lang/String;
@@ -782,7 +841,7 @@
 
     return-object v0
 
-    .line 96
+    .line 113
     :cond_36
     if-nez v3, :cond_3b
 
@@ -798,7 +857,7 @@
 
     move-result-object v3
 
-    .line 97
+    .line 114
     if-eqz v3, :cond_51
 
     invoke-virtual {v3}, Ljava/lang/String;->length()I
@@ -813,19 +872,19 @@
 
     goto :goto_51
 
-    .line 98
+    .line 115
     :cond_4d
     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 99
+    .line 116
     goto :goto_25
 
-    .line 97
+    .line 114
     :cond_51
     :goto_51
     return-object v0
 
-    .line 100
+    .line 117
     :cond_52
     invoke-virtual {v1, p1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
 
@@ -841,7 +900,7 @@
 
     return-object v0
 
-    .line 101
+    .line 118
     :cond_5f
     new-instance p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
@@ -849,7 +908,7 @@
 
     return-object p0
 
-    .line 91
+    .line 108
     :cond_65
     :goto_65
     return-object v0
@@ -860,7 +919,7 @@
 .method public elapsedInLine(IJ)J
     .registers 9
 
-    .line 121
+    .line 138
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     const-wide/16 v1, 0x0
@@ -890,7 +949,7 @@
 .method public indexAt(J)I
     .registers 8
 
-    .line 110
+    .line 127
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     if-nez v0, :cond_6
@@ -899,7 +958,7 @@
 
     return p1
 
-    .line 111
+    .line 128
     :cond_6
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
@@ -907,16 +966,16 @@
 
     const/4 v1, 0x0
 
-    .line 112
+    .line 129
     :goto_a
     if-ge v1, v0, :cond_1e
 
-    .line 113
+    .line 130
     add-int v2, v1, v0
 
     ushr-int/lit8 v2, v2, 0x1
 
-    .line 114
+    .line 131
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     aget-wide v3, v3, v2
@@ -931,15 +990,15 @@
 
     goto :goto_1d
 
-    .line 115
+    .line 132
     :cond_1c
     move v0, v2
 
-    .line 116
+    .line 133
     :goto_1d
     goto :goto_a
 
-    .line 117
+    .line 134
     :cond_1e
     add-int/lit8 v1, v1, -0x1
 
@@ -949,10 +1008,10 @@
 .method public lineDuration(IJ)J
     .registers 6
 
-    .line 131
+    .line 148
     nop
 
-    .line 132
+    .line 149
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     if-eqz v0, :cond_2b
@@ -965,7 +1024,7 @@
 
     if-ge p1, v0, :cond_2b
 
-    .line 133
+    .line 150
     add-int/lit8 v0, p1, 0x1
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
@@ -986,7 +1045,7 @@
 
     goto :goto_2d
 
-    .line 134
+    .line 151
     :cond_1d
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
@@ -1004,7 +1063,7 @@
 
     goto :goto_2d
 
-    .line 136
+    .line 153
     :cond_2b
     const-wide/16 p2, 0x1f40
 
@@ -1035,23 +1094,103 @@
         }
     .end annotation
 
-    .line 25
+    .line 42
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines:Ljava/util/List;
 
     return-object v0
 .end method
 
+.method neighbor(II)I
+    .registers 6
+
+    .line 29
+    const/4 v0, -0x1
+
+    if-ltz p1, :cond_35
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines:Ljava/util/List;
+
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge p1, v1, :cond_35
+
+    const/4 v1, 0x1
+
+    if-eq p2, v1, :cond_11
+
+    if-eq p2, v0, :cond_11
+
+    goto :goto_35
+
+    .line 30
+    :cond_11
+    add-int/2addr p1, p2
+
+    const/4 v1, 0x0
+
+    :goto_13
+    if-ltz p1, :cond_34
+
+    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge p1, v2, :cond_34
+
+    const/16 v2, 0x400
+
+    if-ge v1, v2, :cond_34
+
+    .line 31
+    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines:Ljava/util/List;
+
+    invoke-interface {v2, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_30
+
+    return p1
+
+    .line 30
+    :cond_30
+    add-int/2addr p1, p2
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_13
+
+    .line 32
+    :cond_34
+    return v0
+
+    .line 29
+    :cond_35
+    :goto_35
+    return v0
+.end method
+
 .method nextChangeDelay(J)J
     .registers 5
 
-    .line 125
+    .line 142
     invoke-virtual {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->indexAt(J)I
 
     move-result v0
 
     add-int/lit8 v0, v0, 0x1
 
-    .line 126
+    .line 143
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     if-eqz v1, :cond_1c
@@ -1064,7 +1203,7 @@
 
     goto :goto_1c
 
-    .line 127
+    .line 144
     :cond_10
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
@@ -1080,7 +1219,7 @@
 
     goto :goto_21
 
-    .line 126
+    .line 143
     :cond_1c
     :goto_1c
     const-wide p1, 0x7fffffffffffffffL
@@ -1089,10 +1228,52 @@
     return-wide p1
 .end method
 
+.method serial()J
+    .registers 3
+
+    .line 25
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->serial:J
+
+    return-wide v0
+.end method
+
+.method timeAt(I)J
+    .registers 4
+
+    .line 26
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
+
+    if-eqz v0, :cond_11
+
+    if-ltz p1, :cond_11
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
+
+    array-length v0, v0
+
+    if-lt p1, v0, :cond_c
+
+    goto :goto_11
+
+    :cond_c
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
+
+    aget-wide v0, v0, p1
+
+    goto :goto_13
+
+    :cond_11
+    :goto_11
+    const-wide/16 v0, -0x1
+
+    :goto_13
+    return-wide v0
+.end method
+
 .method public timed()Z
     .registers 2
 
-    .line 26
+    .line 43
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->times:[J
 
     if-eqz v0, :cond_6
