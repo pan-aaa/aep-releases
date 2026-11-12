@@ -1,0 +1,75 @@
+{
+  "scope": "exact-signed-APK-archive-and-AEP-identity-comparison",
+  "status": "passed-artifact-comparison",
+  "at": "2026-11-12T11:36:02+08:00",
+  "baselineRevision": "V2.0.14",
+  "newRevision": "V2.0.20",
+  "baseline": {
+    "buildId": "multiwindow-05.33.33-20261109-143339633",
+    "apk": "out/multiwindow-05.33.33-20261109-143339633.apk",
+    "apkSha256": "392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7",
+    "apkBytes": 207202310,
+    "aep": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep",
+    "aepSha256": "2d616c924575a4aca084d7bb561846bbf5b53847de50719f9daa71542d472bec",
+    "aepBytes": 207213954,
+    "recordSha256": "6fca6dfed75f0df5bec5d1780da4f3cf3cd57fb030ca25fc7b442f77e0cf7ec3"
+  },
+  "new": {
+    "buildId": "multiwindow-05.33.33-20261112-110056314",
+    "apk": "out/multiwindow-05.33.33-20261112-110056314.apk",
+    "apkSha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e",
+    "apkBytes": 207300614,
+    "aep": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1100.aep",
+    "aepSha256": "45c5537eb46002ad09de32a13dd10af9b84fdd3289cf4d139bf9a351758abe04",
+    "aepBytes": 207315663,
+    "recordSha256": "7f9026df05350f28b647094383eda0ea561a00a23ef497bd9ec95a60cdd62b78"
+  },
+  "changedArchiveEntries": {
+    "META-INF/APP-ENHA.RSA": {
+      "old": "dc74bd8045b1f3e363e847b2bdf0f4ee0353ac1bf0a45c12014d8f05be8ae45f",
+      "new": "72bb0b0b319762c9b9d9919c831b2f1effbef473e957fd4f064db0f307051c47"
+    },
+    "META-INF/APP-ENHA.SF": {
+      "old": "745365d048df385549ad7c1db5342c5d5b652f153ffae25283b6957855c0dedb",
+      "new": "259dbcf515da82efe77229fddb3ccd85d09a71e8c372043696fd32fe5eeefa7f"
+    },
+    "META-INF/MANIFEST.MF": {
+      "old": "8d662aab1aa3a043aa060d271e6ce66cbf8d2269d283d4df15b7b503ecc452e0",
+      "new": "070104ec315a8c2ba229bf38c0e95af2b3474d7da3ae3fa551461ab88b1ef9db"
+    },
+    "classes2.dex": {
+      "old": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+      "new": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27"
+    },
+    "classes3.dex": {
+      "old": "9dfc0e7a7ab450bb21d14b36cbefe29f408c0a7a541e3012a860646d000818bb",
+      "new": "542ba7a672bcb03c7f14e1b0b64ad2a3bdb234641f1117eb44e4f2211cdd0e9b"
+    }
+  },
+  "addedEntries": [],
+  "removedEntries": [],
+  "identityUnchanged": [
+    "enhancementId",
+    "authorKeyFingerprint",
+    "activationMode",
+    "hostMinVersionCode",
+    "authorProfileSha256",
+    "platformPublicKeySha256",
+    "platformConfigSha256"
+  ],
+  "manifestUnchanged": true,
+  "resourcesUnchanged": true,
+  "nativeLibrariesUnchanged": true,
+  "nativeLibraryCount": 10,
+  "runtimeVerified": false,
+  "finalReleaseReceiptSha256": "04ff81dc553e43da9e5833446b33f32670cfdff31c1fdb5a161c531727d278b1",
+  "releaseExitCodes": {
+    "initialFreezeCheck": 0,
+    "completeEntry": 0,
+    "buildAep": 0,
+    "finalVerification": 0,
+    "independentAepStructure": 0,
+    "postFreezeCheck": 0
+  },
+  "boundary": "Archive and identity evidence only; final release gates and real vehicle scenarios are separate."
+}
