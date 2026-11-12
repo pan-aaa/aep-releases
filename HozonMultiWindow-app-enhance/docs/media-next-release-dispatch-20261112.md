@@ -79,6 +79,17 @@ phase-02位于 `patches/selected-observation-lifecycle-design-review-20261112/ph
 
 主线另实际完成只读融合前检 `patches/media-candidate-fusion-preflight-20261112/RESULT.json`：11处接线中3个替换方法前像与持续观察候选不同，分别为BrowserSession.attach/close、SourceRuntime.handleClick，必须三方逐方法融合；其余新增方法锚点匹配，字段锚点唯一。该前检只清点冲突，不实施合并或代替语义审查，生产与两份封存候选均未修改。
 
+进一步区分精确字节与文本差异：两处Browser方法仅CRLF/LF不同，换行归一后相同；实际文本冲突只有Runtime.handleClick。更新前检保留原字节摘要，分别记录exactPreimageRebaseCount=3、threeWayMethodCount=1，不因显示归一化放宽应用前像检查。
+
+## 实现独审新增P1，原候选暂缓合入
+
+53de已独立验封且报告两条实际恢复阻碍，仍继续其余宿主/诊断检查；以下为先行发现，最终固定报告待交。主线已交ff85在新独占 `patches/selected-observation-lifecycle-candidate-20261112-r2/` 最小修订，原封存保持。
+
+1. followUnavailable退休当前Browser时没有归还已delegated的观察责任；随后同key自动跟随被selectedIntent挡住，owner弱watchdog也不读session，可能永久ATTACH_WAIT。只在有效当前路由失效时明确交回，不能盲改所有closeBrowser的切源/销毁语义。
+2. 同key真实explicit升级使旧continuation proof过时，却未解除delegated；旧Browser随后失效的returned又被新origin/epoch拒绝，可能失去观察责任。真实点击升级必须是明确交接事务，旧proof退休须唤醒当前owner或重接UI，被动挂接不得升级explicit。
+
+这两条未修复前，不把已验封或编译通过当作可合入。r2需对最后变更重新生成、ABI/汇编回读并补实际静态路径证据，随后交原独审增量复核；尚未改生产、出包或装车。
+
 ## 原严格供词会话恢复
 
 主线实际读取bfc3最后两轮，终态为网络流中断；更早任务还遇到并发限制。不能将其当作已完成或仍在运行。现沿原会话恢复“真实app媒体token的用户归属和同步撤销接缝”，唯一新输出 `patches/strict-app-owner-followup-20261112/`。旧SR调查、已接收QQ guard r2独审及四软件既知源端缺口均不重做。

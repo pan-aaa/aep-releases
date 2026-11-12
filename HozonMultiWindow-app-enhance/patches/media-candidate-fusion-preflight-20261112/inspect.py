@@ -25,8 +25,11 @@ for a in m['actions']:
         new=(N/'integration-r2'/a['after']).read_bytes()
         assert sha(old)==a['beforeSha256'] and sha(new)==a['afterSha256']
         actual=method(current,a['header']).encode('utf-8')
+        normalized_equal=actual.replace(b'\r\n',b'\n')==old.replace(b'\r\n',b'\n')
         row.update(observationMethodSha256=sha(actual),netaPreimageSha256=sha(old),
-                   exactPreimageMatches=actual==old,requiresThreeWayFusion=actual!=old)
+                   exactPreimageMatches=actual==old,lineEndingNormalizedMatches=normalized_equal,
+                   requiresThreeWayFusion=not normalized_equal,
+                   requiresExactPreimageRebase=actual!=old)
         # Display-only diff normalizes line endings; hashes above retain exact bytes.
         diff=''.join(difflib.unified_diff(old.decode().replace('\r\n','\n').splitlines(True),actual.decode().replace('\r\n','\n').splitlines(True),fromfile='neta-preimage',tofile='observation-candidate'))
         dest=P/('diff-'+Path(a['path']).stem+'-'+str(len(rows))+'.txt')
@@ -41,6 +44,7 @@ for a in m['actions']:
     rows.append(row)
 result={'scope':'preimage conflict inventory only; no merge applied or semantic approval',
         'actions':rows,'threeWayMethodCount':sum(r.get('requiresThreeWayFusion',False) for r in rows),
+        'exactPreimageRebaseCount':sum(r.get('requiresExactPreimageRebase',False) for r in rows),
         'productionWrites':False,'candidatesModified':False,'independentReviewsPassed':False}
 (P/'RESULT.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'actions':len(rows),'threeWayMethodCount':result['threeWayMethodCount'],'productionWrites':False}))
