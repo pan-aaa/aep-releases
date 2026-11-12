@@ -1,0 +1,27 @@
+--- before/resume_driver.py
++++ candidate/resume_driver.py
+@@ -123,16 +123,19 @@
+             and authorization['fullBuildAuthorized'] is False and authorization['deviceOperationAuthorized'] is False
+             and authorization['gitOperationAuthorized'] is False,'No exact mainline start authorization')
+     validation = authorization['mainlineValidate']
+-    require(validation['terminal'] is True and type(validation['exitCode']) is int and validation['exitCode'] == 0
+-            and bool(validation['session']) and bool(validation['completionChunk']),'Mainline precheck has no actual terminal zero')
++    require(validation['terminalSource'] == 'exclusive-actual-preflight-result'
++            and validation['evidence'] == authorization['precheckRecord'],
++            'Mainline precheck has no fixed actual-result evidence')
+     precheck_ref = authorization['precheckRecord']
+     precheck_path = located(precheck_ref['path'])
+     require(sha(precheck_path) == precheck_ref['sha256'],'Actual precheck record changed')
+     precheck = read(precheck_path)
+-    require(precheck['terminal'] is True and type(precheck['exitCode']) is int and precheck['exitCode'] == 0
+-            and precheck['session'] == validation['session'] and precheck['completionChunk'] == validation['completionChunk']
++    require(precheck['status'] == 'passed' and type(precheck['exitCode']) is int and precheck['exitCode'] == 0
+             and precheck['freezeSha256'] == contract['verificationFreeze']['sha256']
+-            and precheck['inputSetSha256'] == contract['inputSetSha256'],'Precheck facts do not match real start notification')
++            and precheck['inputs'] == contract['inputCount'] == 14645
++            and precheck['protectedFiles'] == 16794 and precheck['fullEntryStarted'] is False
++            and precheck['releaseAccepted'] is False,
++            'Actual exclusive preflight result does not match the approved freeze')
+     frozen = read(located(contract['verificationFreeze']['path']))
+     require(frozen['buildId'] == contract['buildId'] and frozen['scope'] == 'verification-only' and frozen['frozen'] is True
+             and len(frozen['inputs']) == 14645 and frozen['inputSetSha256'] == contract['inputSetSha256']

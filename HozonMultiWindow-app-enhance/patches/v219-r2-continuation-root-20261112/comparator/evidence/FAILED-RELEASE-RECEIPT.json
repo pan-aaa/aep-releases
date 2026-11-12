@@ -1,0 +1,112 @@
+{
+  "status": "blocked-final-verification-failed",
+  "releaseAccepted": false,
+  "at": "2026-11-11T03:06:52.103+08:00",
+  "revision": "V2.0.19",
+  "buildId": "multiwindow-05.33.33-20261111-022802529",
+  "sourceCommit": "8ed11729774718b6899806a2a092b7f05208b13a",
+  "freezeCommit": "7eeedcd",
+  "freezeSha256": "fb36ce22638eb083b0c74b6d7e447c65dab0c0489924dae42b7a9c6c69b2772e",
+  "inputSetSha256": "ccb280ca7b96d20ab76326108f5bffdfa39b9f96149327442de7b4d328c8cc0c",
+  "inputCount": 14645,
+  "evidenceCount": 1253,
+  "buildAudit": ".work/release-20261111T022726137",
+  "buildWork": ".work/aep-build-rtw70zi3",
+  "session": 85125,
+  "entryPid": 37304,
+  "fullBuildInvocations": 1,
+  "exitCodes": {
+    "preFreeze": 0,
+    "build": 0,
+    "finalVerification": 1,
+    "entry": 1,
+    "postFreeze": 0,
+    "driver": 1
+  },
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261111-022802529.aep.json",
+      "size": 1228,
+      "sha256": "a819e37ebbd6300147c9aba40b7a28caca1e74443fca70ddfa165577773d9670"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261111-022802529.apk",
+      "size": 207300614,
+      "sha256": "950baec6ca30e1ea9da466b1f5517efdb6456a0ad687e5b3014e851df8ec2aec"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261111-022802529.json",
+      "size": 2165491,
+      "sha256": "a456d3dd88b51f71f4800013eb6fb907b98c80a5dab8dcf3e512ce86579910ce"
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1111-0228.aep",
+      "size": 207314449,
+      "sha256": "42a02fdcda41a1248991f1e2b4c0f2c56b4f6dabc6a096b1b6ccc95adb31f672"
+    }
+  ],
+  "buildDex": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "4f4b196d085f127a1094f719d36ee682a6eb94e153588bcb91109ecd6a23f4e6",
+      "classes": 4975
+    }
+  ],
+  "failedVerifier": "scripts/verify_release.py:124",
+  "failedOwner": "Lcom/hozonauto/multiwindow/MainActivity$10;",
+  "failedSignature": "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+  "selectedSourceClasses": 184,
+  "selectedMethods": 1631,
+  "exactHistoricalNormalizerMatches": 1626,
+  "historicalNormalizerFailures": 5,
+  "const16LiteralSpellingPairs": 18,
+  "combinedBinaryMethodsCompared": 1613,
+  "methodsAbsentFromCombined": 18,
+  "resolvedInstructionRegisterBranchTryMismatches": 0,
+  "comparedInstructionPairs": 46462,
+  "exactPayloads": 16,
+  "laterFinalVerificationCompleted": false,
+  "v218ArtifactComparisonRun": false,
+  "buildCreateScope": {
+    "headerVerified": true,
+    "payloadVerified": true,
+    "apkSignatureVerified": true,
+    "envelopeVerified": false,
+    "verificationScope": "author-create-self-check"
+  },
+  "aepStructureStageWithinBuild": true,
+  "independentFinalStructureStageReached": false,
+  "originalFailurePreserved": true,
+  "inputDrift": false,
+  "productionEdits": false,
+  "verifierEdits": false,
+  "gateChanges": false,
+  "fullBuildRepeated": false,
+  "resigned": false,
+  "sameArtifactContinuation": false,
+  "unitTestsRun": false,
+  "gitOperations": false,
+  "deviceOperations": false,
+  "published": false,
+  "runtimeVerified": false,
+  "authorCredentialsRegenerated": false,
+  "activationCodeRegenerated": false,
+  "srRepairIncluded": false,
+  "diagnosis": "First failing method and complete selected-method text sweep show only 18 const/16 decimal/hex spelling pairs across 5 methods. Binary comparison is separately bounded to 1613 existing combined-DEX methods; no runtime or full release acceptance implied.",
+  "unknowns": [
+    "Final verifier aborted at first method: later OEM/archive/resources/SO/identity/AEP structure/static closure stages did not complete in this invocation.",
+    "V218 signed-artifact comparison was not run after failure.",
+    "Debug-info programs are not proven equivalent; raw code items differ due to pool indices/debug offsets and remain individually recorded.",
+    "No ART/vehicle/pixels/SR recovery, no comprehensive program semantic equivalence, no repair or same-artifact continuation."
+  ]
+}
