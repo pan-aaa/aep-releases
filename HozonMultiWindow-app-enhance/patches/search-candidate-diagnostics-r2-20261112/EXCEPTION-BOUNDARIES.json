@@ -1,0 +1,33 @@
+{
+  "status": "passed-static-try-range-coverage",
+  "calls": [
+    {
+      "owner": "HistoricalLyricsClient",
+      "method": ".method private static match(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;[ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)J",
+      "generatedPath": ".work/feature-generation-tziloyle/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "line": 1270,
+      "protectedByThrowable": [
+        ":catchall_1eb"
+      ]
+    },
+    {
+      "owner": "HistoricalLyricsClient",
+      "method": ".method private static match(Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;[ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)J",
+      "generatedPath": ".work/feature-generation-tziloyle/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "line": 1336,
+      "protectedByThrowable": [
+        ":catchall_212"
+      ]
+    },
+    {
+      "owner": "SearchCandidateDiagnostics",
+      "method": ".method static record(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lorg/json/JSONArray;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;I)V",
+      "generatedPath": ".work/feature-generation-tziloyle/smali/classes/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.smali",
+      "line": 926,
+      "protectedByThrowable": [
+        ":catchall_1e4"
+      ]
+    }
+  ],
+  "runtimeVerified": false
+}

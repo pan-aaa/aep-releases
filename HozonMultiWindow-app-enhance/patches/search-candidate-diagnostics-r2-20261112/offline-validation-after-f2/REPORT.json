@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "productionWrites": false,
+  "runtimeVerified": false,
+  "inputs": {
+    ".work/car2-search-ambiguity-root-20261112/lyric-events-0.log": "3f6a05486e474bbf25709c0b5e927850bc54293d091b3d66ce37aa645858e4a4",
+    ".work/car2-search-ambiguity-root-20261112/lyric-health-0.log": "e3520b085084099b9c6b3ae1215b3622c80c071dc64ee3bfda11ce14e13177ae"
+  },
+  "commands": [
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car2-search-ambiguity-root-20261112\\lyric-events-0.log",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car2-search-ambiguity-root-20261112\\lyric-health-0.log",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-candidate-diagnostics-r2-20261112\\offline-validation-after-f2\\baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-candidate-diagnostics-r2-20261112\\candidate\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car2-search-ambiguity-root-20261112\\lyric-events-0.log",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car2-search-ambiguity-root-20261112\\lyric-health-0.log",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\search-candidate-diagnostics-r2-20261112\\offline-validation-after-f2\\candidate"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "legacyOutputCount": 12,
+  "legacyOutputsByteEqual": {
+    "music_follow.csv": "e8c385e4ce22ff5153241c95935b0e23a0df5019a321f2f6b633c9f3c2af27e2",
+    "music_follow_summary.json": "4fbae59ad82bbdd2a899490815a5a43568aeaf379c106eddd747bd81f56ba703",
+    "neta_control.csv": "84760b45cd2aec8f7bb1ecb16829843ed2e929ec00eae719e555f7b749dcdaf7",
+    "neta_control_summary.json": "fa8d57ec89cc219e346001a1f2de7e9c272128b5cdf3b7e263a3f0c578576e2b",
+    "netease_availability.csv": "e8d34032fb673fc93f75b10788f8d3a714f9dd428696746fd1d7a89a525c2f69",
+    "netease_availability_summary.json": "624cd3d9175e1d18341cf5b0de8df9878ada3a63c01bcf0950339e2d816e4a15",
+    "search_diagnostics.csv": "72446e4d3116ba844cdf5ed80949582b838ffa291a01d1df611c36b410593063",
+    "search_diagnostics_summary.json": "de9d215b6dad426d2aea68182e231feeaa0e0981759d6aad599ebeeb6d331c6c",
+    "selected_observation.csv": "d75ca215e638b2d48695603203466befbe995f2933a439b63922c602d868e85f",
+    "selected_observation_summary.json": "bcd01d966aa0d5dbe955f903c276cfd9e0cc9afcdf921eaab88373c805bbe460",
+    "summary.json": "9039b9a30ccf1f7353e1b2a0aa32861df6a6e647b3d8bec2260584eb68a096f4",
+    "timeline.csv": "cfd2bfa084eb5da701202c1ce81da0403916198e3b5a458a8e649b689b41f17d"
+  },
+  "newV6RealRows": 0,
+  "boundary": "Real retained event and health inputs only. No v6 runtime sample exists; parsers validated by source review and compilation, not generated fixtures. No recovery of request72 is claimed."
+}

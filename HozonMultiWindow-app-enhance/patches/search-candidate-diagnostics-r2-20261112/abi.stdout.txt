@@ -1,0 +1,8 @@
+{"actualHostDefinitionsRead": 4000}
+{"actualHostDefinitionsRead": 8000}
+{"completed": "compile-drivers"}
+{"completed": "assemble-selected-union-api28"}
+{"completed": "readback-selected-union"}
+{"completed": "compile-locals-reader"}
+{"completed": "readback-host-locals"}
+{"status": "passed", "selectedClasses": 171, "hostClasses": 0, "assembledDexSha256": "4fc52fcf388e02bd02e536f74784b4c62ccd4ab70513ad5d767cb594cb89689b", "strictDebugOnlyReadbackEqual": true}

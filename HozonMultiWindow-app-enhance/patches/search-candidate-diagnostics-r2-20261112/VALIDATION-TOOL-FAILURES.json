@@ -1,0 +1,17 @@
+[
+  {
+    "command": "validate_r2.py first invocation",
+    "exitCode": 1,
+    "reason": "Checker mapped repeated method-local smali labels as global; failed before SDK/roundtrip. No candidate source change."
+  },
+  {
+    "command": "validate_r2.py second invocation",
+    "exitCode": 1,
+    "reason": "Checker recognized typed Throwable but not D8 equivalent catchall. Generated code was protected. Accepted both exact all-Throwable encodings; no candidate source change."
+  },
+  {
+    "command": "PowerShell inline Python prepare export replay",
+    "exitCode": 1,
+    "reason": "Shell quoting produced SyntaxError before execution; used literal patch to choose new replay output directory."
+  }
+]
