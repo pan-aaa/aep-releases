@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "scope": "five selected V220 authority input files, not full caller audit",
+  "freezeSha256": "84824fec69cff9e5125f6ea557adfbd66a6c4d03695a33f569fd3e03b07e4c02",
+  "v220InputMatches": 5,
+  "inputs": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "snapshot": "inputs/SelectionGuard.java",
+      "bytes": 3380,
+      "sha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "snapshot": "inputs/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "snapshot": "inputs/BrowserSession.java",
+      "bytes": 17526,
+      "sha256": "5eb8a8e204e11deddad872b22d3d152ec7f7cab57fc682e0eef721f9e5a655e5"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "snapshot": "inputs/SourceRuntime.java",
+      "bytes": 36150,
+      "sha256": "c0f45b3bc5f186bed86276c6f904d63e93d5d33302a4d66ad5313697a196ead2"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "snapshot": "inputs/PlaybackSourceFollower.java",
+      "bytes": 20329,
+      "sha256": "708de7a4f37d34a342a2e72dd52f06074e12e1d9b75fe7cee3202b109670bb66"
+    },
+    {
+      "path": "patches\\qq-guard-fail-closed-20261110-r2\\CONTRACT.md",
+      "snapshot": "inputs/QQ-OWNER-CONTRACT.md",
+      "bytes": 6599,
+      "sha256": "8305ff17636e37dcbf4fde9c30256a5fb8e34340b810e53046b80e463590ab84"
+    }
+  ],
+  "anchors": [
+    {
+      "file": "SelectionGuard.java",
+      "line": 20,
+      "text": "private static Invalidator invalidator;"
+    },
+    {
+      "file": "SelectionGuard.java",
+      "line": 26,
+      "text": "public static void setInvalidator(Invalidator next) { main(); invalidator = next; }"
+    },
+    {
+      "file": "SelectionGuard.java",
+      "line": 27,
+      "text": "static Stamp select(SourceCatalog.Entry entry) {"
+    },
+    {
+      "file": "SelectionGuard.java",
+      "line": 30,
+      "text": "if (invalidator != null) invalidator.invalidate(before.key, current.key, current.selectionEpoch);"
+    },
+    {
+      "file": "SelectionGuard.java",
+      "line": 33,
+      "text": "static Stamp reconnect() {"
+    },
+    {
+      "file": "SourceAvailability.java",
+      "line": 29,
+      "text": "ApplicationInfo app = pm.getApplicationInfo(entry.packageName, 0);"
+    },
+    {
+      "file": "SourceAvailability.java",
+      "line": 53,
+      "text": "public static String identityRejection(Context context, SourceCatalog.Entry entry, int expectedUid) {"
+    },
+    {
+      "file": "SourceAvailability.java",
+      "line": 61,
+      "text": "String rejected = identityRejection(context, entry, expectedUid);"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 53,
+      "text": "@Override public void onSessionDestroyed() { fail(\"播放会话已关闭，可打开应用后重试\"); }"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 65,
+      "text": "if (only == null || !only.getSessionToken().equals(controller.getSessionToken()))"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 77,
+      "text": "String identity = SourceAvailability.identityRejection(context, entry, expectedUid);"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 87,
+      "text": "MediaController next = new MediaController(context, browser.getSessionToken());"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 125,
+      "text": "&& SourceAvailability.identityRejection(context, entry, expectedUid) == null;"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 143,
+      "text": "return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 146,
+      "text": "if (controller != null) controller.unregisterCallback(callback);"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 147,
+      "text": "controller = next; controller.registerCallback(callback, main);"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 149,
+      "text": "if (publicRoute && !uniqueToken(controller.getSessionToken())) { fail(\"该应用存在多个或变化中的系统会话\"); return; }"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 157,
+      "text": "if (SourceAvailability.identityRejection(context, entry, expectedUid) != null) { fail(\"应用身份已变化\"); return; }"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 166,
+      "text": "if (controller != null) { controller.unregisterCallback(callback); controller = null; }"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 180,
+      "text": "if (!closed && !uniqueToken(next.getSessionToken())) fail(\"系统播放会话已变化，请重新选择音源\");"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 189,
+      "text": "if (found != null && !found.getSessionToken().equals(value.getSessionToken())) return null;"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 196,
+      "text": "return only != null && only.getSessionToken().equals(token);"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 200,
+      "text": "String rejected = publicRoute ? SourceAvailability.identityRejection(context, entry, expectedUid)"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 220,
+      "text": "private void fail(String reason) {"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 231,
+      "text": "if (publicRoute && !uniqueToken(controller.getSessionToken())) { fail(\"系统播放会话已变化，请重新选择音源\"); return false; }"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 251,
+      "text": "void close() {"
+    },
+    {
+      "file": "BrowserSession.java",
+      "line": 254,
+      "text": "if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 67,
+      "text": "closeBrowser(); SelectionGuard.reconnect(); clear(\"应用已变化，媒体信息已清空\");"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 91,
+      "text": "SelectionGuard.reconnect(); cancelSeek();"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 112,
+      "text": "stopFollower(); closeBrowser(); SelectionGuard.reconnect(); clear(\"卡片已断开\"); unregisterPackages();"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 153,
+      "text": "try { SelectionGuard.select(entry); grantExplicitRecovery(entry); }"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 237,
+      "text": "if (latestOem(notice) && live.acceptsOem(notice.id, SelectionGuard.externalSelected()) && followOem(live, notice.id)) {"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 256,
+      "text": "closeBrowser(); SelectionGuard.reconnect(); cancelSeek(); followedToken = null;"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 275,
+      "text": "SelectionGuard.select(entry); followedBinding = true;"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 296,
+      "text": "static boolean followPublic(PlaybackSourceFollower caller, SourceCatalog.Entry entry,"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 300,
+      "text": "if (followedToken != null && followedToken.equals(actual.getSessionToken()) && browser != null && browser.matchesToken(actual.getSessionToken())) return true;"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 302,
+      "text": "if (!followedBinding && SelectionGuard.current().uiId == entry.uiId && browser != null && browser.matchesToken(actual.getSessionToken())) return true;"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 305,
+      "text": "followedToken = actual.getSessionToken();"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 341,
+      "text": "static SelectionGuard.Stamp selectedRecoveryStamp(PlaybackSourceFollower caller) {"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 342,
+      "text": "SelectionGuard.main(); SelectionGuard.Stamp selected = SelectionGuard.current();"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 350,
+      "text": "static boolean recoverSelected(PlaybackSourceFollower caller, SelectionGuard.Stamp selected,"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 357,
+      "text": "SelectionGuard.Stamp connected = SelectionGuard.reconnect(); clear(\"正在恢复选中音源的媒体会话\");"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 378,
+      "text": "static boolean followOem(PlaybackSourceFollower caller, int id) {"
+    },
+    {
+      "file": "SourceRuntime.java",
+      "line": 419,
+      "text": "SelectionGuard.Stamp stamp = SelectionGuard.reconnect(); clear(\"正在连接媒体服务\");"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 66,
+      "text": "if (SourceRuntime.followPublic(this, facts.entry, facts.only.controller)) {"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 89,
+      "text": "&& facts.only != null && facts.only.token.equals(actual.getSessionToken())"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 161,
+      "text": "for (MediaController actual : raw) if (actual != null && old.token.equals(actual.getSessionToken())) { found = true; break; }"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 166,
+      "text": "if (actual == null || actual.getSessionToken() == null || actual.getPackageName() == null)"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 168,
+      "text": "Watch value = watch(actual.getSessionToken());"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 171,
+      "text": "value = new Watch(actual); watches.add(value); value.controller.registerCallback(value.callback, main);"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 202,
+      "text": "if (SourceAvailability.identityRejection(context, entry, only.uid) != null)"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 221,
+      "text": "SelectionGuard.Stamp selected = SourceRuntime.selectedRecoveryStamp(this);"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 250,
+      "text": "@Override public void onSessionDestroyed() {"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 258,
+      "text": "controller = actual; token = actual.getSessionToken(); packageName = actual.getPackageName();"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 261,
+      "text": "ApplicationInfo app = context.getPackageManager().getApplicationInfo(packageName, 0);"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 270,
+      "text": "ApplicationInfo app = context.getPackageManager().getApplicationInfo(packageName, 0);"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 275,
+      "text": "void release() { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } }"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 289,
+      "text": "long mono = 0L, updated = -1L; SelectionGuard.Stamp selectedAtNull = null;"
+    },
+    {
+      "file": "PlaybackSourceFollower.java",
+      "line": 312,
+      "text": "synchronized void close() {"
+    }
+  ],
+  "appExecuted": false,
+  "implementationComplete": false,
+  "userOwnershipProven": false,
+  "multiSubscriberRevocationImplemented": false
+}
