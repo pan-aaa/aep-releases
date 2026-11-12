@@ -143,7 +143,7 @@
         }
     .end annotation
 
-    .line 141
+    .line 143
     invoke-static {p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->available(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;Z)Z
 
     move-result p1
@@ -180,7 +180,7 @@
 
     invoke-virtual {p0, p1}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 
-    .line 142
+    .line 144
     :cond_22
     return-void
 .end method
@@ -255,7 +255,7 @@
 .method public static bindIcon(Landroid/widget/ImageView;I)Z
     .registers 4
 
-    .line 153
+    .line 155
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object p1
@@ -270,7 +270,7 @@
 
     goto :goto_2d
 
-    .line 154
+    .line 156
     :cond_d
     :try_start_d
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
@@ -291,7 +291,7 @@
     :try_end_1e
     .catch Ljava/lang/Exception; {:try_start_d .. :try_end_1e} :catch_1f
 
-    .line 155
+    .line 157
     goto :goto_26
 
     :catch_1f
@@ -301,7 +301,7 @@
 
     invoke-virtual {p0, v0}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 156
+    .line 158
     :goto_26
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->label:Ljava/lang/String;
 
@@ -311,7 +311,7 @@
 
     return p0
 
-    .line 153
+    .line 155
     :cond_2d
     :goto_2d
     const/4 p0, 0x0
@@ -331,7 +331,7 @@
         }
     .end annotation
 
-    .line 159
+    .line 161
     check-cast p0, Ljava/util/List;
 
     const/4 v0, 0x2
@@ -356,7 +356,7 @@
 .method public static externalName(I)Ljava/lang/String;
     .registers 2
 
-    .line 160
+    .line 162
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object p0
@@ -483,12 +483,12 @@
 .method public static legacyJson(Ljava/lang/Object;)Ljava/lang/String;
     .registers 8
 
-    .line 183
+    .line 186
     new-instance v0, Lorg/json/JSONArray;
 
     invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
 
-    .line 185
+    .line 188
     :try_start_5
     check-cast p0, Ljava/util/List;
 
@@ -526,7 +526,7 @@
 
     move-result v2
 
-    .line 186
+    .line 189
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v4
@@ -541,7 +541,7 @@
 
     goto :goto_b
 
-    .line 187
+    .line 190
     :cond_33
     new-instance v4, Lorg/json/JSONObject;
 
@@ -569,7 +569,7 @@
 
     goto :goto_b
 
-    .line 188
+    .line 191
     :cond_50
     invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
@@ -580,7 +580,7 @@
 
     return-object p0
 
-    .line 189
+    .line 192
     :catch_55
     move-exception p0
 
@@ -763,8 +763,21 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->directoryCurrent(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_10
+
+    return-void
+
     .line 80
-    :try_start_5
+    :cond_10
+    :try_start_10
     const-string v1, "mContext"
 
     invoke-static {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -783,7 +796,7 @@
 
     move-result v3
 
-    if-nez v3, :cond_7e
+    if-nez v3, :cond_89
 
     .line 83
     new-instance v0, Ljava/util/LinkedHashSet;
@@ -795,13 +808,13 @@
 
     move-result-object v2
 
-    :cond_20
-    :goto_20
+    :cond_2b
+    :goto_2b
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v3
 
-    if-eqz v3, :cond_3c
+    if-eqz v3, :cond_47
 
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -813,35 +826,35 @@
 
     move-result-object v4
 
-    if-eqz v4, :cond_20
+    if-eqz v4, :cond_2b
 
     invoke-virtual {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
 
     move-result v4
 
-    if-nez v4, :cond_20
+    if-nez v4, :cond_2b
 
     invoke-virtual {v0, v3}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 
-    goto :goto_20
+    goto :goto_2b
 
     .line 85
-    :cond_3c
-    if-eqz p2, :cond_44
+    :cond_47
+    if-eqz p2, :cond_4f
 
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
 
     invoke-virtual {v0, p1}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
 
-    goto :goto_49
+    goto :goto_54
 
-    :cond_44
+    :cond_4f
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
 
     invoke-virtual {v0, p1}, Ljava/util/LinkedHashSet;->remove(Ljava/lang/Object;)Z
 
     .line 86
-    :goto_49
+    :goto_54
     new-instance p1, Lorg/json/JSONArray;
 
     invoke-direct {p1}, Lorg/json/JSONArray;-><init>()V
@@ -850,12 +863,12 @@
 
     move-result-object p2
 
-    :goto_52
+    :goto_5d
     invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v0
 
-    if-eqz v0, :cond_62
+    if-eqz v0, :cond_6d
 
     invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -865,10 +878,10 @@
 
     invoke-virtual {p1, v0}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
-    goto :goto_52
+    goto :goto_5d
 
     .line 87
-    :cond_62
+    :cond_6d
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p2
@@ -897,7 +910,7 @@
     return-void
 
     .line 90
-    :cond_7e
+    :cond_89
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
@@ -924,29 +937,29 @@
 
     move v5, v4
 
-    :goto_94
+    :goto_9f
     invoke-virtual {v2}, Lorg/json/JSONArray;->length()I
 
     move-result v6
-    :try_end_98
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_5 .. :try_end_98} :catch_100
-    .catch Lorg/json/JSONException; {:try_start_5 .. :try_end_98} :catch_100
+    :try_end_a3
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_10 .. :try_end_a3} :catch_10b
+    .catch Lorg/json/JSONException; {:try_start_10 .. :try_end_a3} :catch_10b
 
     const-string v7, "package"
 
-    if-ge v4, v6, :cond_be
+    if-ge v4, v6, :cond_c9
 
-    :try_start_9c
+    :try_start_a7
     invoke-virtual {v2, v4}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v6
 
-    if-nez v6, :cond_a3
+    if-nez v6, :cond_ae
 
-    goto :goto_bb
+    goto :goto_c6
 
     .line 93
-    :cond_a3
+    :cond_ae
     iget-object v8, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->packageName:Ljava/lang/String;
 
     invoke-virtual {v6, v7}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -957,34 +970,34 @@
 
     move-result v7
 
-    if-eqz v7, :cond_b8
+    if-eqz v7, :cond_c3
 
-    if-eqz p2, :cond_bb
+    if-eqz p2, :cond_c6
 
-    if-nez v5, :cond_bb
+    if-nez v5, :cond_c6
 
     invoke-virtual {v3, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     const/4 v5, 0x1
 
-    goto :goto_bb
+    goto :goto_c6
 
     .line 94
-    :cond_b8
+    :cond_c3
     invoke-virtual {v3, v6}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     .line 92
-    :cond_bb
-    :goto_bb
+    :cond_c6
+    :goto_c6
     add-int/lit8 v4, v4, 0x1
 
-    goto :goto_94
+    goto :goto_9f
 
     .line 96
-    :cond_be
-    if-eqz p2, :cond_e5
+    :cond_c9
+    if-eqz p2, :cond_f0
 
-    if-nez v5, :cond_e5
+    if-nez v5, :cond_f0
 
     invoke-static {v1, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;->inspect(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;
 
@@ -992,7 +1005,7 @@
 
     iget-boolean p2, p2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;->installed:Z
 
-    if-eqz p2, :cond_e5
+    if-eqz p2, :cond_f0
 
     .line 97
     new-instance p2, Lorg/json/JSONObject;
@@ -1018,7 +1031,7 @@
     invoke-virtual {v3, p2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     .line 99
-    :cond_e5
+    :cond_f0
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p1
@@ -1040,9 +1053,9 @@
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->merge(Ljava/lang/Object;)V
 
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->refreshView(Ljava/lang/Object;)V
-    :try_end_fe
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_9c .. :try_end_fe} :catch_100
-    .catch Lorg/json/JSONException; {:try_start_9c .. :try_end_fe} :catch_100
+    :try_end_109
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_a7 .. :try_end_109} :catch_10b
+    .catch Lorg/json/JSONException; {:try_start_a7 .. :try_end_109} :catch_10b
 
     .line 100
     nop
@@ -1051,7 +1064,7 @@
     return-void
 
     .line 100
-    :catch_100
+    :catch_10b
     move-exception p0
 
     new-instance p1, Ljava/lang/IllegalStateException;
@@ -1062,7 +1075,7 @@
 .end method
 
 .method public static merge(Ljava/lang/Object;)V
-    .registers 19
+    .registers 20
 
     .line 103
     move-object/from16 v0, p0
@@ -1073,635 +1086,658 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
-    .line 105
-    :try_start_9
-    const-string v3, "mContext"
-
-    invoke-static {v0, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    .line 104
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v3
 
-    move-object v5, v3
+    .line 105
+    invoke-static {v0, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->directoryCurrent(Ljava/lang/Object;Ljava/lang/Object;)Z
 
-    check-cast v5, Landroid/content/Context;
+    move-result v4
 
-    if-nez v5, :cond_15
+    if-nez v4, :cond_14
 
     return-void
 
-    .line 106
-    :cond_15
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->netease(Ljava/lang/Object;)Z
-
-    move-result v7
-
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->members(Landroid/content/Context;)Ljava/util/LinkedHashSet;
-
-    move-result-object v8
-
-    new-instance v4, Ljava/util/LinkedHashSet;
-
-    invoke-direct {v4}, Ljava/util/LinkedHashSet;-><init>()V
-
     .line 107
-    new-instance v9, Ljava/util/LinkedHashSet;
+    :cond_14
+    :try_start_14
+    const-string v4, "mContext"
 
-    invoke-direct {v9}, Ljava/util/LinkedHashSet;-><init>()V
+    invoke-static {v0, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    move-object v6, v4
+
+    check-cast v6, Landroid/content/Context;
+
+    if-nez v6, :cond_20
+
+    return-void
 
     .line 108
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    :cond_20
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->netease(Ljava/lang/Object;)Z
 
-    move-result-object v3
+    move-result v8
 
-    invoke-interface {v3, v2}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->members(Landroid/content/Context;)Ljava/util/LinkedHashSet;
 
-    move-result v3
-    :try_end_2f
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_9 .. :try_end_2f} :catch_22d
+    move-result-object v9
 
-    const-string v6, "[]"
+    new-instance v5, Ljava/util/LinkedHashSet;
 
-    const/4 v10, 0x0
-
-    if-eqz v3, :cond_51
+    invoke-direct {v5}, Ljava/util/LinkedHashSet;-><init>()V
 
     .line 109
-    :try_start_34
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    new-instance v10, Ljava/util/LinkedHashSet;
 
-    move-result-object v3
-
-    invoke-interface {v3, v2, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->array(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object v3
+    invoke-direct {v10}, Ljava/util/LinkedHashSet;-><init>()V
 
     .line 110
-    move v11, v10
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    :goto_41
-    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
+    move-result-object v4
 
-    move-result v12
+    invoke-interface {v4, v2}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
-    if-ge v11, v12, :cond_75
+    move-result v4
+    :try_end_3a
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_14 .. :try_end_3a} :catch_240
 
-    invoke-virtual {v3, v11}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
+    const-string v7, "[]"
 
-    move-result-object v12
+    const/4 v11, 0x0
 
-    invoke-virtual {v9, v12}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
-
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_41
+    if-eqz v4, :cond_5c
 
     .line 111
-    :cond_51
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->actual(Ljava/lang/Object;)Ljava/util/LinkedHashSet;
+    :try_start_3f
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-virtual {v3}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    invoke-interface {v4, v2, v7}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result-object v3
+    move-result-object v4
 
-    :goto_59
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+    invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->array(Ljava/lang/String;)Lorg/json/JSONArray;
 
-    move-result v11
-
-    if-eqz v11, :cond_75
-
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v11
-
-    check-cast v11, Ljava/lang/String;
+    move-result-object v4
 
     .line 112
-    invoke-static {v11}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    move v12, v11
 
-    move-result-object v12
+    :goto_4c
+    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
 
-    if-eqz v12, :cond_74
+    move-result v13
 
-    invoke-virtual {v12}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
+    if-ge v12, v13, :cond_80
 
-    move-result v12
+    invoke-virtual {v4, v12}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
 
-    if-nez v12, :cond_74
+    move-result-object v13
 
-    invoke-virtual {v9, v11}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v10, v13}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v12, v12, 0x1
+
+    goto :goto_4c
 
     .line 113
-    :cond_74
-    goto :goto_59
+    :cond_5c
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->actual(Ljava/lang/Object;)Ljava/util/LinkedHashSet;
 
-    .line 111
-    :cond_75
-    nop
+    move-result-object v4
 
-    .line 114
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-virtual {v4}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
-    move-result-object v3
+    move-result-object v4
 
-    invoke-interface {v3, v2}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
-
-    move-result v3
-
-    if-nez v3, :cond_ac
-
-    .line 115
-    new-instance v3, Lorg/json/JSONArray;
-
-    invoke-direct {v3}, Lorg/json/JSONArray;-><init>()V
-
-    invoke-virtual {v9}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
-
-    move-result-object v11
-
-    :goto_89
-    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
+    :goto_64
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v12
 
-    if-eqz v12, :cond_99
+    if-eqz v12, :cond_80
 
-    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v12
 
     check-cast v12, Ljava/lang/String;
 
-    invoke-virtual {v3, v12}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+    .line 114
+    invoke-static {v12}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    goto :goto_89
+    move-result-object v13
+
+    if-eqz v13, :cond_7f
+
+    invoke-virtual {v13}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
+
+    move-result v13
+
+    if-nez v13, :cond_7f
+
+    invoke-virtual {v10, v12}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    .line 115
+    :cond_7f
+    goto :goto_64
+
+    .line 113
+    :cond_80
+    nop
 
     .line 116
-    :cond_99
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    move-result-object v11
+    move-result-object v4
 
-    invoke-interface {v11}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    invoke-interface {v4, v2}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
-    move-result-object v11
+    move-result v4
 
-    invoke-virtual {v3}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+    if-nez v4, :cond_b7
 
-    move-result-object v3
+    .line 117
+    new-instance v4, Lorg/json/JSONArray;
 
-    invoke-interface {v11, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-direct {v4}, Lorg/json/JSONArray;-><init>()V
 
-    move-result-object v2
-
-    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 118
-    :cond_ac
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseSource8(Ljava/lang/Object;)I
-
-    move-result v2
-
-    .line 119
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object v3
-
-    const-string v11, "ordered_keys"
-
-    invoke-interface {v3, v11, v6}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->array(Ljava/lang/String;)Lorg/json/JSONArray;
-
-    move-result-object v3
-
-    .line 120
-    move v11, v10
-
-    :goto_bf
-    invoke-virtual {v3}, Lorg/json/JSONArray;->length()I
-
-    move-result v6
-
-    if-ge v11, v6, :cond_d3
-
-    invoke-virtual {v3, v11}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    move-result-object v6
-
-    invoke-static/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
-
-    add-int/lit8 v11, v11, 0x1
-
-    goto :goto_bf
-
-    .line 121
-    :cond_d3
-    new-instance v3, Ljava/util/LinkedHashMap;
-
-    invoke-direct {v3}, Ljava/util/LinkedHashMap;-><init>()V
-
-    .line 122
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v6
-
-    check-cast v6, Ljava/util/List;
-    :try_end_de
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_34 .. :try_end_de} :catch_22d
-
-    .line 123
-    const-string v11, "getMediaSource"
-
-    if-eqz v6, :cond_12a
-
-    :try_start_e2
-    invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+    invoke-virtual {v10}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v12
 
-    :goto_e6
+    :goto_94
     invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v13
 
-    if-eqz v13, :cond_12a
+    if-eqz v13, :cond_a4
 
     invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v13
 
-    if-eqz v13, :cond_121
+    check-cast v13, Ljava/lang/String;
+
+    invoke-virtual {v4, v13}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
+
+    goto :goto_94
+
+    .line 118
+    :cond_a4
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v12
+
+    invoke-interface {v12}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v12
+
+    invoke-virtual {v4}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-interface {v12, v2, v4}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
+
+    .line 120
+    :cond_b7
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseSource8(Ljava/lang/Object;)I
+
+    move-result v2
+
+    .line 121
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v4
+
+    const-string v12, "ordered_keys"
+
+    invoke-interface {v4, v12, v7}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->array(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v4
+
+    .line 122
+    move v12, v11
+
+    :goto_ca
+    invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
+
+    move-result v7
+
+    if-ge v12, v7, :cond_de
+
+    invoke-virtual {v4, v12}, Lorg/json/JSONArray;->optString(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    move-result-object v7
+
+    invoke-static/range {v5 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
+
+    add-int/lit8 v12, v12, 0x1
+
+    goto :goto_ca
+
+    .line 123
+    :cond_de
+    new-instance v4, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v4}, Ljava/util/LinkedHashMap;-><init>()V
 
     .line 124
-    new-array v14, v10, [Ljava/lang/Class;
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    new-array v15, v10, [Ljava/lang/Object;
+    move-result-object v7
 
-    invoke-static {v13, v11, v14, v15}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+    check-cast v7, Ljava/util/List;
+    :try_end_e9
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_3f .. :try_end_e9} :catch_240
 
-    move-result-object v14
+    .line 125
+    const-string v12, "getMediaSource"
 
-    check-cast v14, Ljava/lang/Integer;
+    if-eqz v7, :cond_13b
 
-    invoke-virtual {v14}, Ljava/lang/Integer;->intValue()I
+    :try_start_ed
+    invoke-interface {v7}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v13
+
+    :goto_f1
+    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v14
 
-    invoke-static {v14}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    if-eqz v14, :cond_13b
+
+    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v14
 
-    .line 125
-    if-eqz v14, :cond_11c
+    if-eqz v14, :cond_12e
 
-    iget-object v14, v14, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
+    .line 126
+    new-array v15, v11, [Ljava/lang/Class;
+
+    move-object/from16 v16, v5
+
+    new-array v5, v11, [Ljava/lang/Object;
+
+    invoke-static {v14, v12, v15, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/Integer;
+
+    invoke-virtual {v5}, Ljava/lang/Integer;->intValue()I
+
+    move-result v5
+
+    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    move-result-object v5
+
+    .line 127
+    if-eqz v5, :cond_129
+
+    iget-object v5, v5, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
 
     const-string v15, "getSourceName"
 
-    move-object/from16 v16, v4
+    move-object/from16 v17, v6
 
-    new-array v4, v10, [Ljava/lang/Class;
+    new-array v6, v11, [Ljava/lang/Class;
 
-    move-object/from16 v17, v5
+    move-object/from16 v18, v7
 
-    new-array v5, v10, [Ljava/lang/Object;
+    new-array v7, v11, [Ljava/lang/Object;
 
-    invoke-static {v13, v15, v4, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/String;
-
-    invoke-virtual {v3, v14, v4}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    goto :goto_125
-
-    :cond_11c
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    goto :goto_125
-
-    .line 123
-    :cond_121
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    :goto_125
-    move-object/from16 v4, v16
-
-    move-object/from16 v5, v17
-
-    goto :goto_e6
-
-    :cond_12a
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
-
-    .line 127
-    if-eqz v6, :cond_163
-
-    invoke-interface {v6}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v12
-
-    :goto_134
-    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_163
-
-    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v4
-
-    if-eqz v4, :cond_15a
-
-    new-array v5, v10, [Ljava/lang/Class;
-
-    new-array v6, v10, [Ljava/lang/Object;
-
-    invoke-static {v4, v11, v5, v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/Integer;
-
-    invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
-
-    move-result v4
-
-    invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    invoke-static {v14, v15, v6, v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v6
 
-    move-object/from16 v4, v16
+    check-cast v6, Ljava/lang/String;
 
-    move-object/from16 v5, v17
-
-    invoke-static/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
-
-    goto :goto_15e
-
-    :cond_15a
-    move-object/from16 v4, v16
-
-    move-object/from16 v5, v17
-
-    :goto_15e
-    move-object/from16 v16, v4
-
-    move-object/from16 v17, v5
+    invoke-virtual {v4, v5, v6}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     goto :goto_134
 
-    :cond_163
-    move-object/from16 v4, v16
+    :cond_129
+    move-object/from16 v17, v6
 
-    move-object/from16 v5, v17
+    move-object/from16 v18, v7
 
-    .line 128
-    invoke-virtual {v9}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    goto :goto_134
 
-    move-result-object v11
+    .line 125
+    :cond_12e
+    move-object/from16 v16, v5
 
-    :goto_16b
-    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
+    move-object/from16 v17, v6
 
-    move-result v6
+    move-object/from16 v18, v7
 
-    if-eqz v6, :cond_17f
+    :goto_134
+    move-object/from16 v5, v16
 
-    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    move-object/from16 v6, v17
 
-    move-result-object v6
+    move-object/from16 v7, v18
 
-    check-cast v6, Ljava/lang/String;
+    goto :goto_f1
 
-    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    :cond_13b
+    move-object/from16 v16, v5
 
-    move-result-object v6
+    move-object/from16 v17, v6
 
-    invoke-static/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
-
-    goto :goto_16b
+    move-object/from16 v18, v7
 
     .line 129
-    :cond_17f
-    invoke-virtual {v8}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    if-eqz v18, :cond_176
 
-    move-result-object v11
+    invoke-interface/range {v18 .. v18}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    :goto_183
-    invoke-interface {v11}, Ljava/util/Iterator;->hasNext()Z
+    move-result-object v13
 
-    move-result v6
+    :goto_147
+    invoke-interface {v13}, Ljava/util/Iterator;->hasNext()Z
 
-    if-eqz v6, :cond_197
+    move-result v5
 
-    invoke-interface {v11}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    if-eqz v5, :cond_176
 
-    move-result-object v6
+    invoke-interface {v13}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    check-cast v6, Ljava/lang/String;
+    move-result-object v5
 
-    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    if-eqz v5, :cond_16d
 
-    move-result-object v6
+    new-array v6, v11, [Ljava/lang/Class;
 
-    invoke-static/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
+    new-array v7, v11, [Ljava/lang/Object;
 
-    goto :goto_183
+    invoke-static {v5, v12, v6, v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/lang/Integer;
+
+    invoke-virtual {v5}, Ljava/lang/Integer;->intValue()I
+
+    move-result v5
+
+    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    move-result-object v7
+
+    move-object/from16 v5, v16
+
+    move-object/from16 v6, v17
+
+    invoke-static/range {v5 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
+
+    goto :goto_171
+
+    :cond_16d
+    move-object/from16 v5, v16
+
+    move-object/from16 v6, v17
+
+    :goto_171
+    move-object/from16 v16, v5
+
+    move-object/from16 v17, v6
+
+    goto :goto_147
+
+    :cond_176
+    move-object/from16 v5, v16
+
+    move-object/from16 v6, v17
 
     .line 130
-    :cond_197
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object v6
-
-    const-string v8, "selected_key"
-
-    const-string v9, ""
-
-    invoke-interface {v6, v8, v9}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
-
-    .line 131
-    invoke-virtual {v4, v6}, Ljava/util/LinkedHashSet;->remove(Ljava/lang/Object;)Z
-
-    move-result v8
-
-    if-eqz v8, :cond_1b5
-
-    new-instance v8, Ljava/util/LinkedHashSet;
-
-    invoke-direct {v8}, Ljava/util/LinkedHashSet;-><init>()V
-
-    invoke-virtual {v8, v6}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
-
-    invoke-virtual {v8, v4}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
-
-    move-object v4, v8
-
-    .line 132
-    :cond_1b5
-    const-string v6, "com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconBean"
-
-    invoke-static {v6}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
-
-    move-result-object v6
-
-    const/4 v8, 0x2
-
-    new-array v8, v8, [Ljava/lang/Class;
-
-    sget-object v9, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-
-    aput-object v9, v8, v10
-
-    const-class v9, Ljava/lang/String;
-
-    const/4 v10, 0x1
-
-    aput-object v9, v8, v10
-
-    invoke-virtual {v6, v8}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
-
-    move-result-object v6
-
-    .line 133
-    new-instance v8, Ljava/util/ArrayList;
-
-    invoke-direct {v8}, Ljava/util/ArrayList;-><init>()V
-
-    .line 134
-    invoke-virtual {v4}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
-
-    move-result-object v9
-
-    :goto_1d4
-    invoke-interface {v9}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v10
-
-    if-eqz v10, :cond_203
-
-    invoke-interface {v9}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v10
-
-    check-cast v10, Ljava/lang/String;
-
-    invoke-static {v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
-
-    move-result-object v11
-
-    iget v12, v11, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
-
-    invoke-static {v12}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-virtual {v10}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
     move-result-object v12
 
-    invoke-virtual {v3, v10}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
+    :goto_17e
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
 
-    move-result v13
+    move-result v7
 
-    if-eqz v13, :cond_1f5
+    if-eqz v7, :cond_192
 
-    invoke-virtual {v3, v10}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v10
+    move-result-object v7
 
-    goto :goto_1f7
+    check-cast v7, Ljava/lang/String;
 
-    :cond_1f5
-    iget-object v10, v11, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->label:Ljava/lang/String;
+    invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    :goto_1f7
-    filled-new-array {v12, v10}, [Ljava/lang/Object;
+    move-result-object v7
 
-    move-result-object v10
+    invoke-static/range {v5 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
 
-    invoke-virtual {v6, v10}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+    goto :goto_17e
 
-    move-result-object v10
+    .line 131
+    :cond_192
+    invoke-virtual {v9}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
-    invoke-virtual {v8, v10}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+    move-result-object v12
 
-    goto :goto_1d4
+    :goto_196
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_1aa
+
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/String;
+
+    invoke-static {v7}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    move-result-object v7
+
+    invoke-static/range {v5 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->add(Ljava/util/LinkedHashSet;Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;ZLjava/util/LinkedHashSet;Ljava/util/LinkedHashSet;)V
+
+    goto :goto_196
+
+    .line 132
+    :cond_1aa
+    invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v7
+
+    const-string v9, "selected_key"
+
+    const-string v10, ""
+
+    invoke-interface {v7, v9, v10}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v7
+
+    .line 133
+    invoke-virtual {v5, v7}, Ljava/util/LinkedHashSet;->remove(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_1c8
+
+    new-instance v9, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v9}, Ljava/util/LinkedHashSet;-><init>()V
+
+    invoke-virtual {v9, v7}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v9, v5}, Ljava/util/LinkedHashSet;->addAll(Ljava/util/Collection;)Z
+
+    move-object v5, v9
+
+    .line 134
+    :cond_1c8
+    const-string v7, "com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconBean"
+
+    invoke-static {v7}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v7
+
+    const/4 v9, 0x2
+
+    new-array v9, v9, [Ljava/lang/Class;
+
+    sget-object v10, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
+
+    aput-object v10, v9, v11
+
+    const-class v10, Ljava/lang/String;
+
+    const/4 v11, 0x1
+
+    aput-object v10, v9, v11
+
+    invoke-virtual {v7, v9}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object v7
 
     .line 135
-    :cond_203
-    invoke-static {v0, v1, v8}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+    new-instance v9, Ljava/util/ArrayList;
 
-    invoke-static {v5, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->save(Landroid/content/Context;Ljava/lang/Iterable;)V
+    invoke-direct {v9}, Ljava/util/ArrayList;-><init>()V
 
     .line 136
-    invoke-virtual {v4}, Ljava/util/LinkedHashSet;->isEmpty()Z
+    invoke-virtual {v5}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
 
-    move-result v0
+    move-result-object v10
 
-    if-eqz v0, :cond_211
+    :goto_1e7
+    invoke-interface {v10}, Ljava/util/Iterator;->hasNext()Z
 
-    const/4 v0, 0x0
+    move-result v11
 
-    goto :goto_21f
+    if-eqz v11, :cond_216
 
-    :cond_211
-    invoke-virtual {v4}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+    invoke-interface {v10}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object v11
 
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    check-cast v11, Ljava/lang/String;
 
-    move-result-object v0
+    invoke-static {v11}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    check-cast v0, Ljava/lang/String;
+    move-result-object v12
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    iget v13, v12, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->uiId:I
 
-    move-result-object v0
+    invoke-static {v13}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    :goto_21f
-    invoke-static {v0, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->directoryChanged(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;Ljava/util/Set;)V
+    move-result-object v13
+
+    invoke-virtual {v4, v11}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_208
+
+    invoke-virtual {v4, v11}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    goto :goto_20a
+
+    :cond_208
+    iget-object v11, v12, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->label:Ljava/lang/String;
+
+    :goto_20a
+    filled-new-array {v13, v11}, [Ljava/lang/Object;
+
+    move-result-object v11
+
+    invoke-virtual {v7, v11}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v11
+
+    invoke-virtual {v9, v11}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1e7
 
     .line 137
+    :cond_216
+    invoke-static {v0, v1, v9}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->set(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V
+
+    invoke-static {v6, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->save(Landroid/content/Context;Ljava/lang/Iterable;)V
+
+    .line 138
+    invoke-virtual {v5}, Ljava/util/LinkedHashSet;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_224
+
+    const/4 v1, 0x0
+
+    goto :goto_232
+
+    :cond_224
+    invoke-virtual {v5}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byKey(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    move-result-object v1
+
+    :goto_232
+    invoke-static {v0, v3, v1, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->directoryChanged(Ljava/lang/Object;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;Ljava/util/Set;)V
+
+    .line 139
     const-string v0, "oem:netease"
 
-    invoke-virtual {v4, v0}, Ljava/util/LinkedHashSet;->contains(Ljava/lang/Object;)Z
+    invoke-virtual {v5, v0}, Ljava/util/LinkedHashSet;->contains(Ljava/lang/Object;)Z
 
     move-result v0
 
-    invoke-static {v7, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseDirectory(ZIZ)V
-    :try_end_22b
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_e2 .. :try_end_22b} :catch_22d
+    invoke-static {v8, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseDirectory(ZIZ)V
+    :try_end_23e
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_ed .. :try_end_23e} :catch_240
 
-    .line 138
+    .line 140
     nop
 
-    .line 139
+    .line 141
     return-void
 
-    .line 138
-    :catch_22d
+    .line 140
+    :catch_240
     move-exception v0
 
     new-instance v1, Ljava/lang/IllegalStateException;
@@ -1740,7 +1776,7 @@
 .method static persist(Ljava/lang/Object;I)V
     .registers 8
 
-    .line 146
+    .line 148
     :try_start_0
     const-string v0, "mContext"
 
@@ -1754,7 +1790,7 @@
 
     invoke-direct {v1}, Ljava/util/LinkedHashSet;-><init>()V
 
-    .line 147
+    .line 149
     const-string v2, "iconList"
 
     invoke-static {p0, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -1809,7 +1845,7 @@
 
     goto :goto_19
 
-    .line 148
+    .line 150
     :cond_40
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->save(Landroid/content/Context;Ljava/lang/Iterable;)V
 
@@ -1817,7 +1853,7 @@
 
     move-result-object p0
 
-    .line 149
+    .line 151
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->preferences(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p1
@@ -1846,13 +1882,13 @@
     :try_end_5f
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_5f} :catch_61
 
-    .line 150
+    .line 152
     nop
 
-    .line 151
+    .line 153
     return-void
 
-    .line 150
+    .line 152
     :catch_61
     move-exception p0
 
@@ -1881,20 +1917,34 @@
 .method public static refreshView(Ljava/lang/Object;)V
     .registers 9
 
-    .line 172
-    :try_start_0
+    .line 173
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->directoryCurrent(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_b
+
+    return-void
+
+    .line 175
+    :cond_b
+    :try_start_b
     const-string v0, "soundIconViewAdapter"
 
     invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    if-nez v0, :cond_9
+    if-nez v0, :cond_14
 
     return-void
 
-    .line 173
-    :cond_9
+    .line 176
+    :cond_14
     const-string v0, "isIconExp"
 
     invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -1907,24 +1957,24 @@
 
     move-result v0
 
-    .line 174
+    .line 177
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v1
 
     iget v1, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->uiId:I
 
-    .line 175
+    .line 178
     invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v2
 
-    .line 176
+    .line 179
     const/4 v3, 0x0
 
     const/4 v4, 0x1
 
-    if-eqz v2, :cond_36
+    if-eqz v2, :cond_41
 
     const-string v2, "showCurIcon"
 
@@ -1944,8 +1994,8 @@
 
     invoke-static {p0, v2, v5, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->invoke(Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 177
-    :cond_36
+    .line 180
+    :cond_41
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v1
@@ -1976,7 +2026,7 @@
 
     invoke-virtual {v1, v4}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 178
+    .line 181
     invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
     move-result-object v2
@@ -1994,17 +2044,17 @@
     move-result-object v0
 
     invoke-virtual {v1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
-    :try_end_66
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_0 .. :try_end_66} :catch_68
+    :try_end_71
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_b .. :try_end_71} :catch_73
 
-    .line 179
+    .line 182
     nop
 
-    .line 180
+    .line 183
     return-void
 
-    .line 179
-    :catch_68
+    .line 182
+    :catch_73
     move-exception p0
 
     new-instance v0, Ljava/lang/IllegalStateException;
@@ -2167,7 +2217,7 @@
 .method public static restoredId(Ljava/lang/Object;I)I
     .registers 6
 
-    .line 163
+    .line 165
     :try_start_0
     const-string v0, "mContext"
 
@@ -2193,7 +2243,7 @@
 
     move-result-object v1
 
-    .line 164
+    .line 166
     if-eqz v1, :cond_2d
 
     invoke-static {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->joined(Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z
@@ -2216,13 +2266,13 @@
 
     return p0
 
-    .line 165
+    .line 167
     :cond_2d
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byUi(I)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v1
 
-    .line 166
+    .line 168
     if-eqz v1, :cond_44
 
     invoke-static {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->joined(Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z
@@ -2243,7 +2293,7 @@
 
     return p1
 
-    .line 167
+    .line 169
     :cond_44
     const-string p1, "iconList"
 
@@ -2292,7 +2342,7 @@
     :goto_69
     return v0
 
-    .line 168
+    .line 170
     :catch_6a
     move-exception p0
 
@@ -2315,7 +2365,7 @@
         }
     .end annotation
 
-    .line 143
+    .line 145
     new-instance v0, Lorg/json/JSONArray;
 
     invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V

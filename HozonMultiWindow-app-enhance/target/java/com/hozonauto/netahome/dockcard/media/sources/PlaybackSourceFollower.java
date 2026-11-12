@@ -30,6 +30,41 @@ final class PlaybackSourceFollower implements Runnable {
     private SelectionGuard.Stamp recoveryStamp;
     private long recoveryAt;
     private boolean recoveryVisited;
+    private SelectedObservationOwner.Proof continuationSeed;
+    private MediaSession.Token beforeContinuationBound;
+    private final ArrayList<Watch> continuationAdded = new ArrayList<Watch>();
+    /** Reconcile public facts without recovery/selection. A proved same-token pause may continue. */
+    boolean seedContinued(SelectedObservationOwner.Proof proof) {
+        SelectionGuard.main();
+        if(!active() || proof==null || oemConflict || !proof.issuer.seedPermitted(proof)
+                || suppressed!=null && suppressed.equals(proof.token)) return false;
+        if(continuationSeed!=null) clearContinued(continuationSeed);
+        ArrayList<Watch> before=new ArrayList<Watch>(watches);
+        MediaSession.Token oldBound=boundToken;
+        continuationSeed=proof; beforeContinuationBound=oldBound;
+        boolean accepted=false;
+        try {
+            read(true,false); // dedicated pure reconciliation: never recoverSelected/followPublic/followSelection
+            Watch selected=watch(proof.token);
+            if(selected==null || !selected.identity() || !selected.packageName.equals(proof.entry.packageName)
+                    || selected.uid!=proof.uid || selected.updated!=proof.updated || !proof.issuer.seedPermitted(proof)) return false;
+            boundToken=proof.token;
+            if(!permits(proof.controller) || !proof.issuer.seedPermitted(proof)) return false;
+            accepted=true; return true;
+        } finally {
+            for(Watch value:watches) if(!before.contains(value)) continuationAdded.add(value);
+            if(!accepted) clearContinued(proof);
+        }
+    }
+    void commitContinued(SelectedObservationOwner.Proof proof) {
+        if(continuationSeed==proof) { continuationSeed=null; beforeContinuationBound=null; continuationAdded.clear(); }
+    }
+    void clearContinued(SelectedObservationOwner.Proof proof) {
+        if(continuationSeed!=proof) return;
+        if(boundToken!=null && boundToken.equals(proof.token)) boundToken=beforeContinuationBound;
+        for(Watch value:continuationAdded) if(watches.remove(value)) value.release();
+        continuationAdded.clear(); continuationSeed=null; beforeContinuationBound=null;
+    }
     private final MediaSessionManager.OnActiveSessionsChangedListener changed =
             new MediaSessionManager.OnActiveSessionsChangedListener() {
         @Override public void onActiveSessionsChanged(List<MediaController> ignored) { request(150L); }
@@ -141,7 +176,8 @@ final class PlaybackSourceFollower implements Runnable {
         for (Watch value : watches) if (value.token.equals(token)) return value;
         return null;
     }
-    private Sample read(boolean reconcile) {
+    private Sample read(boolean reconcile) { return read(reconcile,true); }
+    private Sample read(boolean reconcile,boolean allowRecovery) {
         if (context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") != PackageManager.PERMISSION_GRANTED) {
             if (reconcile) unlisten();
             return new Sample(FollowDiagnostics.PERMISSION, 0, 0, 0, null, null);
@@ -178,7 +214,7 @@ final class PlaybackSourceFollower implements Runnable {
                     Watch old = watches.remove(i); old.release();
                 }
             }
-            if (reconcile) recoverSelected(present);
+            if (reconcile && allowRecovery) recoverSelected(present);
             int playing = 0, stateIndex = 0; Watch only = null;
             for (Watch value : present) {
                 if (!value.identity()) return new Sample(FollowDiagnostics.IDENTITY, present.size(), playing, 0, value, null);
@@ -312,7 +348,7 @@ final class PlaybackSourceFollower implements Runnable {
     synchronized void close() {
         SelectionGuard.main(); if (closed) return; closed = true;
         main.removeCallbacks(this); clearRecovery();
-        unlisten(); sessions = null; pendingToken = null; suppressed = null; boundToken = null; pendingStamp = null; last = null;
+        unlisten(); continuationSeed=null; beforeContinuationBound=null; continuationAdded.clear(); sessions = null; pendingToken = null; suppressed = null; boundToken = null; pendingStamp = null; last = null;
         log(FollowDiagnostics.DETACHED, 0, null);
     }
 }

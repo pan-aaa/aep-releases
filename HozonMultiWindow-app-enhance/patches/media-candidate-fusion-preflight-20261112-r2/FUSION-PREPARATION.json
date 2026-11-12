@@ -1,0 +1,124 @@
+{
+  "status": "isolated-fusion-prepared-awaiting-validation-and-review",
+  "files": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "207b4cc7a4f7ff9532023ba897ce8f05aa206a9ae6837972dcd9d7395b3eeab8",
+      "afterSha256": "3383ef614a5efc9855eee7b09daa36f53737997a63790e2dcac444961dc3bbc8",
+      "bytes": 20935
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "556512a92be64f03e2670e9fbd96fec54f6fa12f656b18a601588cebbf7cc665",
+      "afterSha256": "a1aa1cec0ac2a58a030163665b5ab5c0b2e759828ddc097eb208e5e2d2b2405d",
+      "bytes": 55791
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "beforeSha256": "337f1c6112e03b6f328b0724cc8f3b5f09b9ee3e71744ef2bb47015bd0a8bc46",
+      "afterSha256": "2b60c08b4c27e42996511653eba5c8c2b73920067121df8b2f1d690d2da2f149",
+      "bytes": 9533
+    },
+    {
+      "path": "scripts/neta_control_export.py",
+      "beforeSha256": null,
+      "afterSha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155",
+      "bytes": 5832
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.java",
+      "beforeSha256": null,
+      "afterSha256": "8e85b94b27fddb4586f3c0c17f16d89f51f2aebf51311ce44873961e4b0b8c1f",
+      "bytes": 3162
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
+      "beforeSha256": null,
+      "afterSha256": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+      "bytes": 17846
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.java",
+      "beforeSha256": null,
+      "afterSha256": "af569a2e36844c7170633de15f5f7bfc5505f940adf9f06a3b1900759b690991",
+      "bytes": 4453
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "beforeSha256": "9601dfee54c850c0fef13f2b79d01ea0fb5ff292ab392b5e7d490da5183312fc",
+      "afterSha256": "acbc9d250cedf1a210381070a9e7194095d020379ad7cd9333a611afc802f934",
+      "bytes": 24559
+    }
+  ],
+  "actions": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "replace-method",
+      "actualBeforeSha256": "715029a50aa18cf5c9e23803703fb932829b1754858f202ca524d16ad0019989",
+      "mergedMethodSha256": "8e24d371817c18f12975895096a093ed8595edcc0a2393d94d3e3c3789b53ef9",
+      "header": "private void attach(MediaController next)"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "replace-method",
+      "actualBeforeSha256": "dbbfde0eb038fa25c1d02e917e5dbe8cc7ca964e3906a3a2679f823aa7ab7405",
+      "mergedMethodSha256": "cb89be118676340b79540d19b5081c2c4b054c4e7dc35d8ba1706e46e4af3a1b",
+      "header": "void close()"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-method-after-anchor",
+      "header": "NetaControlState netaState()"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-method-after-anchor",
+      "header": "boolean netaClick(boolean favorite)"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-field-after-anchor"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "replace-method",
+      "actualBeforeSha256": "3a361a7e5315ebf07c4798e177686a0d903acc9b7a0cadcceffd8055b88e7c87",
+      "mergedMethodSha256": "3fd2add2b4f19330d25d8fe7ade1a080adf894b37791ded7cc7ec69b8a56778a",
+      "header": "private static void render()"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "replace-method",
+      "actualBeforeSha256": "393a3001879fc38bfa516526e629463ec54b1eff4a2108328d1748984b05d15e",
+      "mergedMethodSha256": "57acd90e05bd11b7d576c25cbb2afb86d216b76c5531a0caff489fbf9392adb0",
+      "header": "public static boolean handleClick(Object owner, View view)"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "insert-method-after-anchor",
+      "header": "static void refreshNetaControls(SelectionGuard.Stamp observed)"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "replace-method",
+      "actualBeforeSha256": "0acbdf1cfdb2d19270c39c412247fbbc878d92bdf8c7735eb080e278741c1b6f",
+      "mergedMethodSha256": "5de28362b618bdad85988675ed972b43e69c483a1badc465fbd617592a5f2320",
+      "header": "void prepareOem()"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "insert-method-after-anchor",
+      "header": "void netaControls(SourceCatalog.Entry entry, NetaControlState state)"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "insert-method-after-anchor",
+      "header": "private void netaButton(String id, String icon, String description, boolean enabled)"
+    }
+  ],
+  "productionWrites": false,
+  "sealedInputsChanged": false,
+  "generationPerformed": false,
+  "independentFusionReviewPassed": false,
+  "runtimeVerified": false
+}

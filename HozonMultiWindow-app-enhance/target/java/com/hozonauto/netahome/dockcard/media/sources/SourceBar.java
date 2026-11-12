@@ -14,6 +14,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
         ViewTreeObserver.OnPreDrawListener {
     private static WeakReference<SourceBar> active = new WeakReference<SourceBar>(null);
     private final WeakReference<Object> helper;
+    private final Object lease;
     private final View root, bar, row, arrow, lyric, textArea, cover;
     private final Button plus;
     private final float originalTranslationZ;
@@ -23,7 +24,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
     private Drawable background;
 
     private SourceBar(Object owner) throws ReflectiveOperationException {
-        helper = new WeakReference<Object>(owner);
+        helper = new WeakReference<Object>(owner); lease=SourceRuntime.captureHelperLease(owner);
         Object binding = SourceDirectory.field(owner, "mDockCardItemMediaBinding");
         root = (View) SourceDirectory.invoke(binding, "getRoot", new Class<?>[0]);
         lastUiMode = root.getResources().getConfiguration().uiMode;
@@ -51,7 +52,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
         plus.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View view) {
                 Object live = helper.get();
-                if (live != null) SourcePicker.show(live, root);
+                if (live != null && SourceRuntime.helperLeaseCurrent(lease) && SourceRuntime.viewOriginCurrent(root)) SourcePicker.show(live, root);
             }
         });
         LinearLayout layout = (LinearLayout) bar;
@@ -158,7 +159,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
 
     private void measure() {
         Object owner = helper.get();
-        if (owner == null) return;
+        if (owner == null || !SourceRuntime.helperLeaseCurrent(lease)) return;
         int uiMode = root.getResources().getConfiguration().uiMode;
         if (uiMode != lastUiMode) { lastUiMode = uiMode; SourcePicker.dismissFor(root); }
         try {

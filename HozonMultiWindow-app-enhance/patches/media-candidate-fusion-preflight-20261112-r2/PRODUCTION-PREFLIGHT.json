@@ -1,0 +1,851 @@
+{
+  "status": "preflight-passed",
+  "productionWrites": false,
+  "files": [
+    {
+      "path": "metadata/feature-generation.json",
+      "beforeSha256": "618f9d7bc4bec4989943ce394ad36737a11ae9e860c7d882b5ef8811354a4598",
+      "afterSha256": "2717a53908e22f8950eee51bdc47a83ca64af986e85364f310d071e841497ca5",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 260,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 265,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 270,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 275,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 280,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 350,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 370,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 380,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 385,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 390,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 405,
+          "beforeLines": 1,
+          "afterLines": 1
+        }
+      ]
+    },
+    {
+      "path": "scripts/capture_music_monitor.py",
+      "beforeSha256": "638db601bbd466c45f7f06bfb6faf2802304b1af546d3a81272371dac3378292",
+      "afterSha256": "9a9c55002124ca7708f51603fdc8d59d93a393285e7e3b23c7e1c1f98db96893",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 62,
+          "beforeLines": 0,
+          "afterLines": 11
+        }
+      ]
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "beforeSha256": "bbdc87a2aeb7b689782d8e757ef97c5f3d8614117ab74da3a8ccb4bc7f2e053d",
+      "afterSha256": "acbc9d250cedf1a210381070a9e7194095d020379ad7cd9333a611afc802f934",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 4,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 7,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 121,
+          "beforeLines": 0,
+          "afterLines": 65
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 126,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 149,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 155,
+          "beforeLines": 0,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 170,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 209,
+          "beforeLines": 0,
+          "afterLines": 2
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "beforeSha256": "a86f431847dbae892d8252893e6fdb5c3761c14f5228890fb84eed0c9c0ffc80",
+      "afterSha256": "9381e28ac7e7cb6f5f4671ab9127f096591c53fbb8cf611bba9fef57267df981",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 5176,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 5178,
+          "beforeLines": 13,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 5192,
+          "beforeLines": 11,
+          "afterLines": 5197
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "beforeSha256": "acce452ec6f7f447f1a40ad148496ad2a860ed1b1dec23b5a7f42bceac3faf9f",
+      "afterSha256": "fad3619bf99c65a0905cb1860f4a89f8d6e410981f5b9d6ee5f7c1b11c420512",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 53,
+          "afterLines": 65
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "beforeSha256": "52957229a31e741644f62349266fb86f745e71316c7dd92988bf9a3f57b2f8bd",
+      "afterSha256": "ca5a41f3dd1a94886589b64beaed3c1339e92a175874d371b5aef9cb41590806",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 128,
+          "afterLines": 140
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "beforeSha256": "5429edb7c84dbdc736ba9bae8865e89c1de806e84f3513516e21a05aff4bf60b",
+      "afterSha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 145,
+          "afterLines": 174
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "beforeSha256": "0769afc59b1e4f2f52819d4c9a2f154cb3b94a5ad30b9730c6726ce5f7a1fd50",
+      "afterSha256": "1229e49e20191a614c430c5469192e48e46f6b84c35dd083c4f55ece7308e821",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 647,
+          "afterLines": 658
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "beforeSha256": "e40f892276b1ae7de70f0a8336d7a312475d918b48fa904626f54443d4f7cefc",
+      "afterSha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 3896,
+          "afterLines": 3893
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw.smali",
+      "beforeSha256": "e5797139b9ea01a5f9783a784fe3cb400abeabb3f68dd24eabfca304e9ca4efb",
+      "afterSha256": "098daf0800c5f52b82fcf3c5b9f688567d9f9600a10c86281ac42a7930ab1c9c",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 40,
+          "afterLines": 52
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
+      "beforeSha256": "fadc8ee2c40741a4569485407b713cc4e24fb9660bdc245eaf7fb41e8ab64944",
+      "afterSha256": "c851bb0ba579e6143ac475b0f0b2bb65d51dc5de5b46baadbbd4935bb6ef4fa0",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 239,
+          "afterLines": 252
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "beforeSha256": "ab490a58ec82f751a3d2585c4e227028a1ab9434a53a1f26193dc084dc321236",
+      "afterSha256": "ed3ab96359b75c11bc6ef08c3ad805c5502b6ecb76f4b7cfe05c7c49fe02f30e",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 127,
+          "afterLines": 144
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "beforeSha256": "65575fa96dcd849d428656058f33296172998a9c97c62b859d80c96fb2f2e42d",
+      "afterSha256": "18649fb097f1bbff4e42e9cb198179bfa818c4fcf735ba512457780267bb6e0f",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 84,
+          "afterLines": 97
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "beforeSha256": "264111a024925766fcf395bf50f2ed4270bdfd449d8106eae9a81fb264117224",
+      "afterSha256": "69fd3d2dd07b53c791c2cd1458504501f3e535cc750f2353c49e06af6244afd7",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 51,
+          "afterLines": 63
+        }
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "beforeSha256": "6e7e8fdeb3f9f7481b56bb1d4ce041c8b41e7caa738e01e862ed2532be4de537",
+      "afterSha256": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 1082,
+          "afterLines": 1006
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "beforeSha256": "5b9931116350f5e7d23566f7d0fd41799eb4a166162404f441ed326637f1cda0",
+      "afterSha256": "304e8c024b24ec80fecd1dc4edef23db4541bfbe9ecc70b331c3fb711bc302ec",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 119,
+          "beforeLines": 1,
+          "afterLines": 1
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "beforeSha256": "fc8a3ca11d79ef0053970b2c4cb4ce43bc7cf6d21e2cb92ed53b9f7e83c2cae2",
+      "afterSha256": "1c200ef6438127c94bf067ca1b5a60f150c49886790c19ff47aa866bb674278b",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 21,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 38,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 74,
+          "beforeLines": 0,
+          "afterLines": 2
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 75,
+          "beforeLines": 0,
+          "afterLines": 4
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 76,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 247,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 250,
+          "beforeLines": 0,
+          "afterLines": 5
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 262,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 266,
+          "beforeLines": 0,
+          "afterLines": 7
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 275,
+          "beforeLines": 2,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 290,
+          "beforeLines": 0,
+          "afterLines": 17
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 316,
+          "beforeLines": 2,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 333,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 338,
+          "beforeLines": 1,
+          "afterLines": 3
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "5eb8a8e204e11deddad872b22d3d152ec7f7cab57fc682e0eef721f9e5a655e5",
+      "afterSha256": "3383ef614a5efc9855eee7b09daa36f53737997a63790e2dcac444961dc3bbc8",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 144,
+          "afterLines": 177
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 146,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 151,
+          "beforeLines": 0,
+          "afterLines": 4
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 152,
+          "beforeLines": 99,
+          "afterLines": 108
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 253,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 259,
+          "beforeLines": 15,
+          "afterLines": 19
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "beforeSha256": "708de7a4f37d34a342a2e72dd52f06074e12e1d9b75fe7cee3202b109670bb66",
+      "afterSha256": "fdac4abce9baafc2a4e09c7a4417aa9090437fe7da5f513ba6b659cd1db3fcdc",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 33,
+          "beforeLines": 0,
+          "afterLines": 35
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 144,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 181,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 315,
+          "beforeLines": 1,
+          "afterLines": 1
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "beforeSha256": null,
+      "afterSha256": "8dc2cf92c7db3002a378d15da6c8b93ad695729cfabcbf173cd9aef97092df9e",
+      "hunks": []
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "beforeSha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a",
+      "afterSha256": "2fe9b36fd6a5fb56eb2a5dce12bfb3a2caeab5952e3e7a3f318cf3d6cc1026f8",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 17,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 26,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 54,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 161,
+          "beforeLines": 1,
+          "afterLines": 1
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "beforeSha256": "4bfe6b0354e3570be489b44f1b3fa1d1291a06ab24d0c4899969fa7d26b92d00",
+      "afterSha256": "031df22a668ce3eb90f34d095e488702eded4a07cb9aa8a63fc9d2973e9758c6",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 191,
+          "afterLines": 194
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "beforeSha256": "1cf4490dde0d9ea38adb742acebdebec3f1365b2293148c2a24f925164694390",
+      "afterSha256": "b0ab06880c92c2242456efaa0e62131d0623c7dd568f499729ea3a07bbf9bb79",
+      "hunks": [
+        {
+          "operation": "replace",
+          "beforeLine": 1,
+          "beforeLines": 116,
+          "afterLines": 117
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "c0f45b3bc5f186bed86276c6f904d63e93d5d33302a4d66ad5313697a196ead2",
+      "afterSha256": "a1aa1cec0ac2a58a030163665b5ab5c0b2e759828ddc097eb208e5e2d2b2405d",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 3,
+          "beforeLines": 0,
+          "afterLines": 8
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 21,
+          "beforeLines": 0,
+          "afterLines": 222
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 58,
+          "beforeLines": 9,
+          "afterLines": 12
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 68,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 69,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 71,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 73,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 76,
+          "beforeLines": 8,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 87,
+          "beforeLines": 13,
+          "afterLines": 6
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 101,
+          "beforeLines": 8,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 111,
+          "beforeLines": 4,
+          "afterLines": 6
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 117,
+          "beforeLines": 2,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 120,
+          "beforeLines": 5,
+          "afterLines": 23
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 126,
+          "beforeLines": 13,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 147,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 153,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 255,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 276,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 303,
+          "beforeLines": 0,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 313,
+          "beforeLines": 1,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 330,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 332,
+          "beforeLines": 7,
+          "afterLines": 7
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 340,
+          "beforeLines": 0,
+          "afterLines": 7
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 363,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 390,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 428,
+          "beforeLines": 0,
+          "afterLines": 51
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 445,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 454,
+          "beforeLines": 0,
+          "afterLines": 8
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 456,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 459,
+          "beforeLines": 0,
+          "afterLines": 1
+        },
+        {
+          "operation": "delete",
+          "beforeLine": 460,
+          "beforeLines": 1,
+          "afterLines": 0
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 462,
+          "beforeLines": 1,
+          "afterLines": 5
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 467,
+          "beforeLines": 0,
+          "afterLines": 3
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 469,
+          "beforeLines": 1,
+          "afterLines": 15
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 472,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 477,
+          "beforeLines": 1,
+          "afterLines": 1
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 538,
+          "beforeLines": 1,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 542,
+          "beforeLines": 2,
+          "afterLines": 2
+        },
+        {
+          "operation": "replace",
+          "beforeLine": 547,
+          "beforeLines": 1,
+          "afterLines": 1
+        }
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "beforeSha256": "337f1c6112e03b6f328b0724cc8f3b5f09b9ee3e71744ef2bb47015bd0a8bc46",
+      "afterSha256": "2b60c08b4c27e42996511653eba5c8c2b73920067121df8b2f1d690d2da2f149",
+      "hunks": [
+        {
+          "operation": "insert",
+          "beforeLine": 54,
+          "beforeLines": 0,
+          "afterLines": 4
+        },
+        {
+          "operation": "insert",
+          "beforeLine": 99,
+          "beforeLines": 0,
+          "afterLines": 24
+        }
+      ]
+    },
+    {
+      "path": "scripts/neta_control_export.py",
+      "beforeSha256": null,
+      "afterSha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155",
+      "hunks": []
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.java",
+      "beforeSha256": null,
+      "afterSha256": "8e85b94b27fddb4586f3c0c17f16d89f51f2aebf51311ce44873961e4b0b8c1f",
+      "hunks": []
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
+      "beforeSha256": null,
+      "afterSha256": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+      "hunks": []
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.java",
+      "beforeSha256": null,
+      "afterSha256": "af569a2e36844c7170633de15f5f7bfc5505f940adf9f06a3b1900759b690991",
+      "hunks": []
+    }
+  ],
+  "staleRemovalInputs": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali",
+      "beforeSha256": "447aadc31c3b285d5570feca9fbb4b1dbc3485aff45469ccb706b08f16e14cc4",
+      "operation": "remove after mainline baseline verification",
+      "remainingOverlayReferences": 0
+    }
+  ],
+  "generationPerformed": false,
+  "combinedClosureVerified": false,
+  "independentFusionReviewPassed": false
+}

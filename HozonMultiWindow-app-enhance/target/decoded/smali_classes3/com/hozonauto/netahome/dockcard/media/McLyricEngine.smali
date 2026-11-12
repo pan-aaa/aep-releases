@@ -1127,21 +1127,27 @@
 
     move-result v0
 
-    if-eqz v0, :cond_44
+    if-eqz v0, :cond_4a
 
-    if-nez p0, :cond_9
+    if-eqz p0, :cond_4a
 
-    goto :goto_44
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_f
+
+    goto :goto_4a
 
     .line 120
-    :cond_9
+    :cond_f
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->startup()V
 
     .line 122
-    :try_start_c
+    :try_start_12
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
-    if-eqz v0, :cond_1f
+    if-eqz v0, :cond_25
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
@@ -1151,17 +1157,17 @@
 
     move-result-object v0
 
-    if-eq v0, p0, :cond_1f
+    if-eq v0, p0, :cond_25
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
     .line 123
-    :cond_1f
+    :cond_25
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
-    if-nez v0, :cond_2a
+    if-nez v0, :cond_30
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
@@ -1170,32 +1176,32 @@
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
     .line 124
-    :cond_2a
+    :cond_30
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->refreshTrack()V
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
-    :try_end_30
-    .catch Ljava/lang/ReflectiveOperationException; {:try_start_c .. :try_end_30} :catch_31
-    .catch Ljava/lang/RuntimeException; {:try_start_c .. :try_end_30} :catch_31
+    :try_end_36
+    .catch Ljava/lang/ReflectiveOperationException; {:try_start_12 .. :try_end_36} :catch_37
+    .catch Ljava/lang/RuntimeException; {:try_start_12 .. :try_end_36} :catch_37
 
     .line 129
-    goto :goto_43
+    goto :goto_49
 
     .line 125
-    :catch_31
+    :catch_37
     move-exception p0
 
     .line 126
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
-    if-eqz v0, :cond_3b
+    if-eqz v0, :cond_41
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
 
     .line 127
-    :cond_3b
+    :cond_41
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;->failed()V
 
     .line 128
@@ -1204,12 +1210,12 @@
     invoke-static {v0, p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->diagnostic(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     .line 130
-    :goto_43
+    :goto_49
     return-void
 
     .line 119
-    :cond_44
-    :goto_44
+    :cond_4a
+    :goto_4a
     return-void
 .end method
 

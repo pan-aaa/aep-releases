@@ -1,0 +1,16 @@
+{
+  "status": "prepared-unapproved",
+  "enhancementRevision": "V2.0.21",
+  "allowedChanges": 210,
+  "removedObsoleteAddition": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$6.smali"
+  ],
+  "baselineDeletions": [],
+  "featureClasses": 169,
+  "runtimeVerified": false,
+  "independentFusionReviewPassed": false,
+  "metadataHashes": {
+    "metadata/release-plan.json": "fee738a0c6de8865da52e5a70ff45965a9e843459d1e0b1c587a5dfb69c5adc1",
+    "metadata/aep.json": "43eb4e869ffe2d861c1b55f9ba876644198189612938ff17577489fbcf01ca44"
+  }
+}

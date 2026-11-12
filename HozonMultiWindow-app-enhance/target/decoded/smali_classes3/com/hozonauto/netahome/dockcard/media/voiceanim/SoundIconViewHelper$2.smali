@@ -18,18 +18,23 @@
 
 
 # instance fields
+.field private final selectedLease:Ljava/lang/Object;
+
 .field final synthetic this$0:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
 
 # direct methods
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)V
-    .locals 0
+    .locals 1
 
     .line 156
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v0
+    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;->selectedLease:Ljava/lang/Object;
     return-void
 .end method
 
@@ -39,6 +44,18 @@
     .locals 3
 
     .line 159
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;->selectedLease:Ljava/lang/Object;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->helperLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_callback_current
+    return-void
+    :selected_callback_current
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->viewOriginCurrent(Landroid/view/View;)Z
+    move-result v0
+    if-nez v0, :selected_view_current
+    return-void
+    :selected_view_current
+
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->access$200(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaTypeExpandBinding;

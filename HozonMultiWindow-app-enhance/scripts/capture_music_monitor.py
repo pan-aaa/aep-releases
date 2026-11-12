@@ -59,6 +59,17 @@ def main():
                                     changes.append({key: event[key] for key in ['process', 'source', 'selection',
                                                     'connection', 'flow', 'request', 'wall_ms', 'stage', 'reason']})
                         row['newEvents'] = changes
+                        observation = json.loads((prefix / 'selected_observation_summary.json').read_text(encoding='utf-8'))
+                        row['selectedObservation'] = observation
+                        observation_changes = []
+                        with (prefix / 'selected_observation.csv').open(encoding='utf-8-sig', newline='') as stream:
+                            for event in csv.DictReader(stream):
+                                identity = ('v5',) + tuple(event.values())
+                                if identity in seen: continue
+                                seen.add(identity)
+                                observation_changes.append({key: event[key] for key in ['process','source','selection','connection',
+                                    'desktop_epoch','card_epoch','observation_epoch','observed_track_epoch','intent_origin','stage','reason','wall_ms']})
+                        row['newSelectedObservationEvents'] = observation_changes
             except (subprocess.TimeoutExpired, OSError) as error:
                 row['error'] = type(error).__name__
             results.append(row)

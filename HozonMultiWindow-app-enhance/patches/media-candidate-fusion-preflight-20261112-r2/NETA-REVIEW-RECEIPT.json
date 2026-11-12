@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "files": 20,
+  "bytes": 83886,
+  "pins": {
+    "RESULT.json": "fcfc962a45dbf06368ecc589a0c1c27ff2b5dbee99d17ff173367ee46cf05deb",
+    "STANDARDS.md": "0a9df2761b5e1f142383c662def16961d49558b25cc4fb478c65a643180e2558",
+    "SPEC.md": "c1bc17302867f3e90c1ad3030f6389ceac1ba3b9940753a003423c5df6d237b8",
+    "MANIFEST.json": "c3661f04ee0b235cad065b834eef7fa3079ec1fae19cf216eafa96c2457d313e",
+    "SEAL.json": "b59f14b8a82a8a2c746b38d1eec4c4e91898dcb9b3003cc316b9cf4aa2898deb"
+  },
+  "runtimeVerified": false,
+  "fusionReviewed": false
+}

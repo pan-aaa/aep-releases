@@ -36,8 +36,19 @@
 
 # virtual methods
 .method public onProgressChanged(Landroid/widget/SeekBar;IZ)V
-    .locals 0
+    .locals 1
 
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_seek_holder_current
+    return-void
+    :selected_seek_holder_current
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->viewOriginCurrent(Landroid/view/View;)Z
+    move-result v0
+    if-nez v0, :selected_seek_view_current
+    return-void
+    :selected_seek_view_current
     if-eqz p3, :cond_0
 
     .line 284
@@ -67,7 +78,18 @@
     .locals 1
 
     .line 290
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beginSeek()V
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_seek_holder_current
+    return-void
+    :selected_seek_holder_current
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beginSeekFor(Ljava/lang/Object;Landroid/widget/SeekBar;)Z
+    move-result v0
+    if-nez v0, :selected_seek_started
+    return-void
+    :selected_seek_started
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
 
     const/4 v0, 0x1
@@ -81,7 +103,14 @@
     .locals 3
 
     .line 295
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->finishSeek(Landroid/widget/SeekBar;)Z
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_seek_holder_current
+    return-void
+    :selected_seek_holder_current
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->finishSeekFor(Ljava/lang/Object;Landroid/widget/SeekBar;)Z
     move-result v0
     if-eqz v0, :sources_oem_seek
     return-void

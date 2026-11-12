@@ -56,6 +56,8 @@
     .end annotation
 .end field
 
+.field private final lease:Ljava/lang/Object;
+
 .field private final list:Landroid/widget/ListView;
 
 .field private final main:Landroid/os/Handler;
@@ -69,7 +71,7 @@
 .method private constructor <init>(Ljava/lang/Object;Landroid/view/View;)V
     .registers 10
 
-    .line 42
+    .line 43
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 30
@@ -83,7 +85,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->main:Landroid/os/Handler;
 
-    .line 37
+    .line 38
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
 
     const/4 v1, 0x0
@@ -92,27 +94,33 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->adapter:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
 
-    .line 38
+    .line 39
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->items:Ljava/util/ArrayList;
 
-    .line 43
+    .line 44
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->helper:Ljava/lang/ref/WeakReference;
 
-    new-instance p1, Ljava/lang/ref/WeakReference;
+    new-instance v0, Ljava/lang/ref/WeakReference;
 
-    invoke-direct {p1, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
+    invoke-direct {v0, p2}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
 
-    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->anchor:Ljava/lang/ref/WeakReference;
+    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->anchor:Ljava/lang/ref/WeakReference;
 
-    .line 44
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->lease:Ljava/lang/Object;
+
+    .line 45
     invoke-virtual {p2}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
 
     move-result-object p1
@@ -131,38 +139,38 @@
 
     const/4 v3, 0x0
 
-    if-ne p1, v0, :cond_3f
+    if-ne p1, v0, :cond_45
 
     move p1, v2
 
-    goto :goto_40
+    goto :goto_46
 
-    :cond_3f
+    :cond_45
     move p1, v3
 
-    .line 45
-    :goto_40
+    .line 46
+    :goto_46
     new-instance v0, Landroid/view/ContextThemeWrapper;
 
     invoke-virtual {p2}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object v4
 
-    if-eqz p1, :cond_4c
+    if-eqz p1, :cond_52
 
     const p1, 0x10302d1
 
-    goto :goto_4f
+    goto :goto_55
 
-    :cond_4c
+    :cond_52
     const p1, 0x10302d2
 
-    :goto_4f
+    :goto_55
     invoke-direct {v0, v4, p1}, Landroid/view/ContextThemeWrapper;-><init>(Landroid/content/Context;I)V
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
 
-    .line 46
+    .line 47
     new-instance p1, Landroid/widget/LinearLayout;
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
@@ -193,7 +201,7 @@
 
     invoke-virtual {p1, v4, v6, v0, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 47
+    .line 48
     new-instance v0, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
@@ -222,7 +230,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 48
+    .line 49
     new-instance v0, Landroid/widget/ListView;
 
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
@@ -249,7 +257,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/ListView;->setDividerHeight(I)V
 
-    .line 49
+    .line 50
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->list:Landroid/widget/ListView;
 
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
@@ -266,7 +274,7 @@
 
     invoke-virtual {p1, v0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 50
+    .line 51
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
@@ -295,7 +303,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dialog:Landroid/app/AlertDialog;
 
-    .line 51
+    .line 52
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dialog:Landroid/app/AlertDialog;
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;
@@ -304,15 +312,15 @@
 
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    .line 52
+    .line 53
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p1}, Landroid/app/AlertDialog;->getWindow()Landroid/view/Window;
 
     move-result-object p1
 
-    .line 53
-    if-eqz p1, :cond_105
+    .line 54
+    if-eqz p1, :cond_10b
 
     const/16 v0, 0x3eb
 
@@ -330,8 +338,8 @@
 
     invoke-virtual {p1, v0}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
 
-    .line 54
-    :cond_105
+    .line 55
+    :cond_10b
     return-void
 .end method
 
@@ -371,6 +379,24 @@
     move-result p0
 
     return p0
+.end method
+
+.method static synthetic access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/Object;
+    .registers 1
+
+    .line 28
+    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->lease:Ljava/lang/Object;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
+    .registers 1
+
+    .line 28
+    iget-object p0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->anchor:Ljava/lang/ref/WeakReference;
+
+    return-object p0
 .end method
 
 .method static synthetic access$200(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Landroid/content/Context;
@@ -448,7 +474,7 @@
 .method public static dismissFor(Landroid/view/View;)V
     .registers 2
 
-    .line 67
+    .line 68
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     if-eqz v0, :cond_15
@@ -476,7 +502,7 @@
 .method private dispose()V
     .registers 3
 
-    .line 86
+    .line 87
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->disposed:Z
@@ -497,7 +523,7 @@
 
     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
 
-    .line 87
+    .line 88
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->list:Landroid/widget/ListView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ListView;->setAdapter(Landroid/widget/ListAdapter;)V
@@ -512,7 +538,7 @@
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
-    .line 88
+    .line 89
     :cond_23
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->helper:Ljava/lang/ref/WeakReference;
 
@@ -524,7 +550,7 @@
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->refreshView(Ljava/lang/Object;)V
 
-    .line 89
+    .line 90
     :cond_2e
     return-void
 .end method
@@ -532,7 +558,7 @@
 .method private dp(I)I
     .registers 3
 
-    .line 90
+    .line 91
     int-to-float p1, p1
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->context:Landroid/content/Context;
@@ -559,14 +585,14 @@
 .method private load()V
     .registers 4
 
-    .line 71
+    .line 72
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->disposed:Z
 
     if-eqz v0, :cond_5
 
     return-void
 
-    .line 72
+    .line 73
     :cond_5
     iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->generation:I
 
@@ -580,7 +606,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 73
+    .line 74
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->scan:Ljava/lang/Thread;
 
     if-eqz v1, :cond_1f
@@ -595,7 +621,7 @@
 
     return-void
 
-    .line 74
+    .line 75
     :cond_1f
     new-instance v1, Ljava/lang/Thread;
 
@@ -609,19 +635,19 @@
 
     iput-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->scan:Ljava/lang/Thread;
 
-    .line 83
+    .line 84
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->scan:Ljava/lang/Thread;
 
     invoke-virtual {v0}, Ljava/lang/Thread;->start()V
 
-    .line 84
+    .line 85
     return-void
 .end method
 
 .method static packagesChanged()V
     .registers 1
 
-    .line 68
+    .line 69
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     if-eqz v0, :cond_9
@@ -637,7 +663,7 @@
 .method static refreshStatus()V
     .registers 1
 
-    .line 69
+    .line 70
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     if-eqz v0, :cond_11
@@ -661,28 +687,44 @@
 .method public static show(Ljava/lang/Object;Landroid/view/View;)V
     .registers 6
 
-    .line 56
+    .line 57
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
+
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->viewOriginCurrent(Landroid/view/View;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9e
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->helperLeaseCurrent(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9e
 
     invoke-virtual {p1}, Landroid/view/View;->isAttachedToWindow()Z
 
     move-result v0
 
-    if-eqz v0, :cond_8e
+    if-eqz v0, :cond_9e
 
     invoke-virtual {p1}, Landroid/view/View;->getApplicationWindowToken()Landroid/os/IBinder;
 
     move-result-object v0
 
-    if-nez v0, :cond_11
+    if-nez v0, :cond_21
 
-    goto/16 :goto_8e
+    goto/16 :goto_9e
 
-    .line 57
-    :cond_11
+    .line 58
+    :cond_21
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
-    if-eqz v0, :cond_1c
+    if-eqz v0, :cond_2c
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
@@ -690,16 +732,16 @@
 
     invoke-virtual {v0}, Landroid/app/AlertDialog;->dismiss()V
 
-    .line 58
-    :cond_1c
+    .line 59
+    :cond_2c
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-direct {v0, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;-><init>(Ljava/lang/Object;Landroid/view/View;)V
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->active:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
-    .line 60
-    :try_start_23
+    .line 61
+    :try_start_33
     iget-object p0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dialog:Landroid/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/AlertDialog;->show()V
@@ -710,8 +752,8 @@
 
     move-result-object p0
 
-    .line 61
-    if-eqz p0, :cond_75
+    .line 62
+    if-eqz p0, :cond_85
 
     const/16 v1, 0x384
 
@@ -741,12 +783,12 @@
 
     move-result v1
 
-    .line 62
+    .line 63
     const/4 v2, -0x2
 
     invoke-virtual {p0, v1, v2}, Landroid/view/Window;->setLayout(II)V
 
-    .line 63
+    .line 64
     iget-object p0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->list:Landroid/widget/ListView;
 
     invoke-virtual {p0}, Landroid/widget/ListView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
@@ -787,25 +829,25 @@
 
     invoke-virtual {v1, p0}, Landroid/widget/ListView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 64
-    :cond_75
-    invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->load()V
-    :try_end_78
-    .catch Landroid/view/WindowManager$BadTokenException; {:try_start_23 .. :try_end_78} :catch_7b
-    .catch Ljava/lang/IllegalStateException; {:try_start_23 .. :try_end_78} :catch_79
-
     .line 65
-    goto :goto_8d
+    :cond_85
+    invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->load()V
+    :try_end_88
+    .catch Landroid/view/WindowManager$BadTokenException; {:try_start_33 .. :try_end_88} :catch_8b
+    .catch Ljava/lang/IllegalStateException; {:try_start_33 .. :try_end_88} :catch_89
 
-    :catch_79
+    .line 66
+    goto :goto_9d
+
+    :catch_89
     move-exception p0
 
-    goto :goto_7c
+    goto :goto_8c
 
-    :catch_7b
+    :catch_8b
     move-exception p0
 
-    :goto_7c
+    :goto_8c
     invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dispose()V
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
@@ -822,12 +864,12 @@
 
     invoke-virtual {p0}, Landroid/widget/Toast;->show()V
 
-    .line 66
-    :goto_8d
+    .line 67
+    :goto_9d
     return-void
 
-    .line 56
-    :cond_8e
-    :goto_8e
+    .line 57
+    :cond_9e
+    :goto_9e
     return-void
 .end method

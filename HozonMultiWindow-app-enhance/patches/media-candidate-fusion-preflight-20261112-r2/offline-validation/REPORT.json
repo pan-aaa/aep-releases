@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "label": "baseline",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\before\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\real-input\\music-current.stdout.txt",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-candidate-fusion-preflight-20261112-r2\\offline-validation\\baseline"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "candidate",
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\real-input\\music-current.stdout.txt",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-candidate-fusion-preflight-20261112-r2\\offline-validation\\candidate"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "newV5RealRows": 0,
+  "legacyOutputsByteEqual": {
+    "music_follow.csv": "572c237f5a2b1e0ac00dc2588356de163da0f0f5a6237f09b1ebd1b69fe671ef",
+    "music_follow_summary.json": "513fd1f5bacbc261569f876485bde85987e38d56205150e6a11be87cc4e570bf",
+    "netease_availability.csv": "ce3447dc30b430e219684f9959e1427553e8cf606d1fc5cd5e3171635ee54a2e",
+    "netease_availability_summary.json": "873e4f4d2f5c6260b18f3f87f13ccf7adfa864ca6a5599f006cb4ca69352f99c",
+    "search_diagnostics.csv": "8906e079273fcf951f9b65a68ed6c4847324c83d090b890dc2bc8614a215b6d6",
+    "search_diagnostics_summary.json": "1086d8b42ac79ccf4a97cb76bb349b9b8333c66aad5b56ecdbe8dd32d04e89bd",
+    "summary.json": "3891e0196b1343a1f096c5b23189b022fc1597b9c24f4ef62af56e3301cfca95",
+    "timeline.csv": "c488a935bf1f92de0ffa7c6762e5db81458fb8ceb4b5b7159d0c74cdcc197562"
+  },
+  "realInputSha256": "713b4e612479edd556b7efea6b30a42a0a778171ae68cdebbb49458cc490659d",
+  "legacyOutputCount": 8,
+  "exporterSha256": "acbc9d250cedf1a210381070a9e7194095d020379ad7cd9333a611afc802f934",
+  "producerSha256": "1c200ef6438127c94bf067ca1b5a60f150c49886790c19ff47aa866bb674278b",
+  "captureSha256": "9a9c55002124ca7708f51603fdc8d59d93a393285e7e3b23c7e1c1f98db96893",
+  "healthExporterSha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247",
+  "schemaChecks": "Static source/AST only; no fabricated positive or negative samples executed.",
+  "newV5RuntimeVerified": false,
+  "healthIndicesAppendOnly": true,
+  "boundary": "Real retained logs only. Zero real v5 rows. SDK/static/replay evidence does not establish lifecycle recovery, lyric availability or visible pixels."
+}

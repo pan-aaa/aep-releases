@@ -51,6 +51,10 @@ final class SourceCard {
     /** Restore neutral defaults; the following OEM render applies its source-specific policy. */
     void prepareOem() {
         enabled("dock_card_btn_play_pause", true); enabled("dock_card_btn_previous", true); enabled("dock_card_btn_next", true);
+        for (String id : new String[]{"dock_card_btn_loop", "dock_card_btn_list"}) {
+            View button = required(id); button.setEnabled(true); button.setAlpha(1f);
+            button.setContentDescription(null); button.setTooltipText(null);
+        }
         enabled("seek_bar", true);
     }
     void external(SourceCatalog.Entry entry, MediaMetadata metadata, PlaybackState state, String status) {
@@ -95,6 +99,30 @@ final class SourceCard {
     boolean isRootOrCover(View view) {
         return view == root || view == required("iv_small_cover") || view == required("media_cover_view")
                 || view == required("rl_small_content");
+    }
+
+    private void netaButton(String id, String icon, String description, boolean enabled) {
+        View button = required(id);
+        int drawable = root.getResources().getIdentifier(icon, "drawable", root.getContext().getPackageName());
+        button.setEnabled(enabled && drawable != 0); button.setAlpha(enabled && drawable != 0 ? 1f : 0.4f);
+        if (drawable != 0) button.setBackgroundResource(drawable);
+        button.setContentDescription(description); button.setTooltipText(description);
+    }
+
+    void netaControls(SourceCatalog.Entry entry, NetaControlState state) {
+        if (!NetaControls.PACKAGE.equals(entry.packageName)) return;
+        // Old/unknown protocol versions retain the existing hidden policy.
+        boolean show = state.protocol;
+        visible("dock_card_btn_loop", show); visible("dock_card_btn_list", show);
+        if (!show) return;
+        String mode = state.mode;
+        String modeText = mode == null ? "播放模式未知" : "off".equals(mode) ? "顺序播放" : "all".equals(mode) ? "列表循环"
+                : "one".equals(mode) ? "单曲循环" : "随机播放 · " + (state.repeat == 0 ? "不循环" : state.repeat == 1 ? "单曲循环" : "列表循环");
+        String modeIcon = "one".equals(mode) ? "dock_card_button_single_loop" : "shuffle".equals(mode)
+                ? "dock_card_button_random_loop" : "all".equals(mode) ? "dock_card_button_cycle_loop" : "dock_card_button_list";
+        netaButton("dock_card_btn_loop", modeIcon, modeText, state.canMode());
+        netaButton("dock_card_btn_list", state.favorite == 1 ? "dock_card_button_collect" : "dock_card_button_uncollect",
+                state.favorite < 0 ? "收藏状态未知" : state.favorite == 1 ? "已收藏，点击取消收藏" : "未收藏，点击收藏", state.canFavorite());
     }
     boolean is(View view, String name) { return view == required(name); }
     private static CharSequence bounded(CharSequence value) { return value.subSequence(0, Math.min(2048, value.length())).toString(); }

@@ -22,7 +22,7 @@
 .method private constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)V
     .registers 2
 
-    .line 91
+    .line 92
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-direct {p0}, Landroid/widget/BaseAdapter;-><init>()V
@@ -33,7 +33,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;)V
     .registers 3
 
-    .line 91
+    .line 92
     invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)V
 
     return-void
@@ -44,7 +44,7 @@
 .method public getCount()I
     .registers 2
 
-    .line 92
+    .line 93
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/util/ArrayList;
@@ -61,7 +61,7 @@
 .method public getItem(I)Ljava/lang/Object;
     .registers 3
 
-    .line 93
+    .line 94
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/util/ArrayList;
@@ -78,7 +78,7 @@
 .method public getItemId(I)J
     .registers 4
 
-    .line 94
+    .line 95
     int-to-long v0, p1
 
     return-wide v0
@@ -87,7 +87,7 @@
 .method public getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
     .registers 11
 
-    .line 96
+    .line 97
     iget-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/util/ArrayList;
@@ -104,7 +104,7 @@
 
     move-result-object p2
 
-    .line 97
+    .line 98
     iget-object p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
 
     invoke-static {p3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
@@ -119,7 +119,7 @@
 
     move-result p3
 
-    .line 98
+    .line 99
     new-instance v0, Landroid/widget/LinearLayout;
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -162,7 +162,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setMinimumHeight(I)V
 
-    .line 99
+    .line 100
     new-instance v1, Landroid/widget/ImageView;
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -203,7 +203,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    .line 100
+    .line 101
     :goto_71
     const/4 v2, 0x2
 
@@ -229,7 +229,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 101
+    .line 102
     new-instance v1, Landroid/widget/LinearLayout;
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -262,7 +262,7 @@
 
     invoke-virtual {v1, v4, v3, v5, v3}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 102
+    .line 103
     new-instance v4, Landroid/widget/TextView;
 
     iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -317,7 +317,7 @@
 
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 103
+    .line 104
     new-instance v2, Landroid/widget/TextView;
 
     iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -332,12 +332,12 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextSize(F)V
 
-    .line 104
+    .line 105
     invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->capabilitySummary(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 105
+    .line 106
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -378,7 +378,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 106
+    .line 107
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v4, 0x3f800000    # 1.0f
@@ -389,7 +389,7 @@
 
     invoke-virtual {v0, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 107
+    .line 108
     new-instance v1, Landroid/widget/Button;
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
@@ -436,7 +436,7 @@
 
     invoke-virtual {v1, v2}, Landroid/widget/Button;->setMinHeight(I)V
 
-    .line 108
+    .line 109
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -467,14 +467,14 @@
 
     invoke-virtual {v1, p1}, Landroid/widget/Button;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 109
+    .line 110
     new-instance p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;
 
     invoke-direct {p1, p0, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)V
 
     invoke-virtual {v1, p1}, Landroid/widget/Button;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 113
+    .line 114
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     iget-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;

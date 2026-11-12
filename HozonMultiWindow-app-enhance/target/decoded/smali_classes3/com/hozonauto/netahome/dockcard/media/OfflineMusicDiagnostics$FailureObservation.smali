@@ -32,7 +32,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 240
+    .line 249
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
     .registers 2
 
-    .line 240
+    .line 249
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;-><init>()V
 
     return-void

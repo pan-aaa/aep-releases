@@ -26,11 +26,14 @@ final class BrowserSession {
     private final Handler main = new Handler(Looper.getMainLooper());
     private MediaBrowser browser;
     private MediaController controller;
+    private NetaControls netaControls;
     private MediaMetadata metadata;
     private PlaybackState state;
     private MediaSessionManager sessions;
     private boolean closed, publicRoute, listening, observedRoute;
     private String browserFailure;
+    private SelectedObservationOwner.Proof continuation;
+    private boolean destroyedToken;
     private boolean recoveredSelection;
     private final OfflineMusicDiagnostics.Trace diagnosticTrace;
     private void log(int stage, int reason) { OfflineMusicDiagnostics.record(stage, reason, diagnosticTrace); }
@@ -50,7 +53,7 @@ final class BrowserSession {
         @Override public void onPlaybackStateChanged(PlaybackState value) {
             if (valid()) { state = value; log(26, value == null ? 11 : 1); publish(); }
         }
-        @Override public void onSessionDestroyed() { fail("播放会话已关闭，可打开应用后重试"); }
+        @Override public void onSessionDestroyed() { destroyedToken=true; fail("播放会话已关闭，可打开应用后重试"); }
     };
     private final MediaSessionManager.OnActiveSessionsChangedListener sessionListener =
             new MediaSessionManager.OnActiveSessionsChangedListener() {
@@ -139,15 +142,50 @@ final class BrowserSession {
             attach(actual);
         } catch (RuntimeException unavailable) { fail("选中音源会话恢复未确认"); }
     }
+    /** Passive UI acceptance. Proof is re-read before/after registration and on every publication. */
+    void connectContinuedObserved(SelectedObservationOwner.Proof proof) {
+        SelectionGuard.main(); continuation=proof; publicRoute=true;
+        observedRoute=proof!=null && !proof.explicitPublic; browserFailure="已选音源观察交还";
+        SourceCapabilities.begin(stamp);
+        if(proof==null || !proof.issuer.valid(proof,proof.controller) || !SelectionGuard.accepts(stamp)
+                || expectedUid!=proof.uid || expectedUpdated!=proof.updated) { fail("观察交还凭据已失效"); return; }
+        try {
+            sessions=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if(sessions==null) { fail("系统会话不可读取"); return; }
+            sessions.addOnActiveSessionsChangedListener(sessionListener,null,main); listening=true;
+            attach(proof.controller);
+            if(!closed && !proof.issuer.valid(proof,proof.controller)) fail("观察交还凭据已失效");
+        } catch(RuntimeException unavailable) { fail("观察交还尚未确认"); }
+    }
+    SelectedObservationOwner.Seed continuationSeed() {
+        if(!SelectionGuard.accepts(stamp)) return null;
+        if(closed) return recoverableSelection()?new SelectedObservationOwner.Seed(null,stamp,expectedUid,expectedUpdated,true):null;
+        if(destroyedToken || controller==null) return null;
+        try {
+            if(context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")!=PackageManager.PERMISSION_GRANTED
+                    || SourceAvailability.identityRejection(context,entry,expectedUid)!=null || packageUpdated()!=expectedUpdated) return null;
+            MediaSessionManager manager=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            List<MediaController> values=manager==null?null:manager.getActiveSessions(null);
+            if(values==null || values.size()>64) return null;
+            MediaController only=unique(values);
+            if(only==null || !only.getSessionToken().equals(controller.getSessionToken())) return null;
+            return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,publicRoute && !observedRoute);
+        } catch(RuntimeException unavailable) { return null; }
+    }
     boolean matchesToken(MediaSession.Token expected) {
         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
     }
     private void attach(MediaController next) {
+        if (netaControls != null) { netaControls.close(); netaControls = null; }
         if (controller != null) controller.unregisterCallback(callback);
         controller = next; controller.registerCallback(callback, main);
         metadata = controller.getMetadata(); state = controller.getPlaybackState();
         if (publicRoute && !uniqueToken(controller.getSessionToken())) { fail("该应用存在多个或变化中的系统会话"); return; }
         main.removeCallbacks(timeout); log(publicRoute ? 28 : 20, 1); log(25, metadata == null ? 11 : 1); log(26, state == null ? 11 : 1);
+        if (NetaControls.PACKAGE.equals(entry.packageName)) {
+            netaControls = new NetaControls(context, entry, stamp, controller, expectedUid, expectedUpdated);
+            netaControls.start();
+        }
         publish();
     }
     /** No permission request, manifest mutation, alternate client package or notification-access flow. */
@@ -203,6 +241,9 @@ final class BrowserSession {
         if (recoveredSelection && (expectedUpdated < 0 || packageUpdated() != expectedUpdated)) {
             fail("应用版本已变化"); return false;
         }
+        if (continuation!=null && controller!=null && !continuation.issuer.valid(continuation,controller)) {
+            fail("观察交还凭据已失效"); return false;
+        }
         if (observedRoute && controller != null && !SourceRuntime.followTokenValid(controller)) {
             fail("自动跟随会话不再明确，媒体信息已清空"); return false;
         }
@@ -220,9 +261,15 @@ final class BrowserSession {
     private void fail(String reason) {
         if (closed) { log(22, 10); return; }
         log(20, diagnosticReason(reason)); close();
+        SourceRuntime.browserRouteFailed(this,continuation,stamp,destroyedToken);
         if (SelectionGuard.accepts(stamp)) {
             SourceCapabilities.failed(stamp, reason); sink.changed(stamp, null, null, reason);
         }
+    }
+    /** Only the exact live UI route may return authority before follower-driven retirement. */
+    void returnObservationBeforeRetirement() {
+        SelectionGuard.main();
+        if(!closed) SourceRuntime.browserRouteFailed(this,continuation,stamp,false);
     }
     boolean command(int command, long position) {
         SelectionGuard.main();
@@ -250,6 +297,7 @@ final class BrowserSession {
     }
     void close() {
         SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
+        if (netaControls != null) { netaControls.close(); netaControls = null; }
         ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
         if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }
         if (listening && sessions != null) { try { sessions.removeOnActiveSessionsChangedListener(sessionListener); } catch (RuntimeException ignored) { } }
@@ -270,4 +318,8 @@ final class BrowserSession {
         return 15;
     }
     boolean closed() { return closed; }
+
+    boolean netaClick(boolean favorite) { return !closed && netaControls != null && netaControls.click(favorite); }
+
+    NetaControlState netaState() { return netaControls == null ? NetaControlState.UNKNOWN : netaControls.snapshot(metadata); }
 }

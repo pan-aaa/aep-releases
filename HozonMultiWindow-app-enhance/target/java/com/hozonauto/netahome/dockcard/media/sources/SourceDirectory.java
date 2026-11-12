@@ -75,7 +75,7 @@ public final class SourceDirectory {
         catch(ReflectiveOperationException error) { throw new IllegalStateException(error); }
     }
     static void membership(Object helper,SourceCatalog.Entry entry,boolean join) {
-        SelectionGuard.main();
+        SelectionGuard.main(); if(!SourceRuntime.directoryCurrent(helper,SourceRuntime.captureHelperLease(helper))) return;
         try {
             Context c=(Context)field(helper,"mContext");
             LinkedHashSet<String> current=actual(helper);
@@ -101,6 +101,8 @@ public final class SourceDirectory {
     }
     public static void merge(Object helper) {
         SelectionGuard.main();
+        Object lease=SourceRuntime.captureHelperLease(helper);
+        if(!SourceRuntime.directoryCurrent(helper,lease)) return;
         try {
             Context c=(Context)field(helper,"mContext"); if(c==null) return;
             boolean netease=netease(helper); LinkedHashSet<String> joined=members(c), keys=new LinkedHashSet<String>();
@@ -133,7 +135,7 @@ public final class SourceDirectory {
             ArrayList<Object> beans=new ArrayList<Object>();
             for(String key:keys) {SourceCatalog.Entry e=SourceCatalog.byKey(key);beans.add(ctor.newInstance(e.uiId,names.containsKey(key)?names.get(key):e.label));}
             set(helper,"iconList",beans); save(c,keys);
-            SourceRuntime.directoryChanged(keys.isEmpty()?null:SourceCatalog.byKey(keys.iterator().next()),keys);
+            SourceRuntime.directoryChanged(helper,lease,keys.isEmpty()?null:SourceCatalog.byKey(keys.iterator().next()),keys);
             OfflineMusicDiagnostics.neteaseDirectory(netease,neteaseBefore,keys.contains("oem:netease"));
         } catch(ReflectiveOperationException error) {throw new IllegalStateException("Source directory ABI mismatch",error);}
     }
@@ -168,6 +170,7 @@ public final class SourceDirectory {
         }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
     }
     public static void refreshView(Object helper) {
+        if(!SourceRuntime.directoryCurrent(helper,SourceRuntime.captureHelperLease(helper))) return;
         try{
             if(field(helper,"soundIconViewAdapter")==null)return;
             boolean expanded=(Boolean)field(helper,"isIconExp");

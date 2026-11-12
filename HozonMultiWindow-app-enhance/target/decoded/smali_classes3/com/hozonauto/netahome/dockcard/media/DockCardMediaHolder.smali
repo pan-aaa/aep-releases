@@ -121,11 +121,17 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->mMediaCoverOrLyricBinding:Lcom/hozonauto/netahome/dockcard/databinding/DockCardMediaCoverOrLyricBinding;
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->prepareCard(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_constructor_current
+    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->initListener()V
+    return-void
+    :selected_constructor_current
+
     .line 91
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->initMusicCardSize()V
 
-    .line 92
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->initNetEaseSource()V
+
 
     .line 95
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
@@ -148,6 +154,16 @@
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->mDockCardItemMediaBinding:Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;
 
     invoke-virtual {p1, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->init(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;)V
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->constructionReady(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_helper_ready
+    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->initListener()V
+    return-void
+    :selected_helper_ready
+    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->initNetEaseSource()V
+    const/4 v0, 0x1
+    invoke-virtual {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;->onMusicCardSizeChanged(Z)V
 
     .line 99
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getInstance()Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
@@ -411,7 +427,7 @@
 
     const/4 v3, 0x0
 
-    invoke-virtual {v0, v1, v3, v2}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
+    invoke-static {p0, v0, v1, v3, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->registerCardObserver(Ljava/lang/Object;Landroid/content/ContentResolver;Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
     const/4 v0, 0x1
 
@@ -450,47 +466,7 @@
 
     const/4 v4, 0x0
 
-    invoke-virtual {v0, v2, v4, v3}, Landroid/content/ContentResolver;->registerContentObserver(Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
-
-    .line 200
-    invoke-static {v0, v1}, Landroid/provider/Settings$System;->getString(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const/4 v2, 0x0
-    invoke-static {v0, v2}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->neteaseFlag(Ljava/lang/String;Z)V
-
-    .line 201
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "initNetEaseSource init value="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    const-string v2, "DockCardMediaHolder"
-
-    invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-
-    .line 202
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getInstance()Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
-
-    move-result-object v1
-
-    const-string v2, "1"
-
-    invoke-static {v0, v2}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    invoke-virtual {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->setHasNetEaseSource(Z)V
+    invoke-static {p0, v0, v2, v4, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->registerCardObserver(Ljava/lang/Object;Landroid/content/ContentResolver;Landroid/net/Uri;ZLandroid/database/ContentObserver;)V
 
     return-void
 .end method
@@ -499,6 +475,12 @@
     .locals 2
 
     .line 262
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->viewOriginCurrent(Landroid/view/View;)Z
+    move-result v0
+    if-nez v0, :selected_seek_view_current
+    const/4 v0, 0x1
+    return v0
+    :selected_seek_view_current
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getInstance()Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;
 
     move-result-object p0
@@ -2340,6 +2322,11 @@
     .locals 2
 
     .line 100
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_holder_current
+    return-void
+    :selected_holder_current
     invoke-static {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->selectExternal(Ljava/lang/Object;II)Z
     move-result v0
     if-eqz v0, :sources_oem_selection
@@ -2424,6 +2411,11 @@
     .locals 3
 
     .line 216
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderMediaReady(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_holder_current
+    return-void
+    :selected_holder_current
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V
     invoke-static {}, Lcom/hozonauto/commonbase/utils/XNContextUtils;->getContext()Landroid/app/Application;
 
@@ -2837,6 +2829,11 @@
     .end param
 
     .line 407
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->holderLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_holder_current
+    return-void
+    :selected_holder_current
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->renderExternal(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :sources_oem_view

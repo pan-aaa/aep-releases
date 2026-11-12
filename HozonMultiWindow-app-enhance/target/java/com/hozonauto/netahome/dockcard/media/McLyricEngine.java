@@ -116,7 +116,7 @@ public final class McLyricEngine {
 
     /** Called after all holder fields have been initialized. Never throws into OEM playback. */
     public static void bind(Object owner) {
-        if (!mainThread() || owner == null) return;
+        if (!mainThread() || owner == null || !com.hozonauto.netahome.dockcard.media.sources.SourceRuntime.holderLeaseCurrent(owner)) return;
         LyricHealth.startup();
         try {
             if (host != null && host.holder.get() != owner) release(host);

@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "productionFilesUnchanged": 198,
+  "inventories": [
+    {
+      "inventory": "INPUTS.json",
+      "pins": 263,
+      "unchanged": true
+    },
+    {
+      "inventory": "FUSION-INPUTS.json",
+      "pins": 44,
+      "unchanged": true
+    },
+    {
+      "inventory": "RELEASE-INPUTS.json",
+      "pins": 56,
+      "unchanged": true
+    },
+    {
+      "inventory": "READBACK-INPUTS.json",
+      "pins": 183,
+      "unchanged": true
+    }
+  ],
+  "onlyApprovedException": {
+    "path": "metadata/release-plan.json",
+    "beforeSha256": "c45bd02a2e55867e39f28c49269a430f69880d28d9e96dde04b9499b0010860f",
+    "afterSha256": "312cc35c1d55d59fa1c7b304a925431b5d4fec28743231e70cfbe64dac442a91",
+    "change": "reviewed true to false only"
+  },
+  "runtimeVerified": false
+}

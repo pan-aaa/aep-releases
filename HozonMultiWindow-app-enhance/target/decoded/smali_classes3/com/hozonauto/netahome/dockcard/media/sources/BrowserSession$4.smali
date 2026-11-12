@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
     .registers 2
 
-    .line 82
+    .line 85
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-direct {p0}, Landroid/media/browse/MediaBrowser$ConnectionCallback;-><init>()V
@@ -35,7 +35,7 @@
 .method public onConnected()V
     .registers 4
 
-    .line 84
+    .line 87
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z
@@ -46,7 +46,7 @@
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
 
     move-result-object v0
 
@@ -62,12 +62,12 @@
 
     goto :goto_79
 
-    .line 86
+    .line 89
     :cond_19
     :try_start_19
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v0
 
@@ -77,7 +77,7 @@
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
 
     move-result-object v1
 
@@ -99,19 +99,19 @@
 
     return-void
 
-    .line 87
+    .line 90
     :cond_3b
     new-instance v0, Landroid/media/session/MediaController;
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;
 
     move-result-object v1
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;
 
     move-result-object v2
 
@@ -121,10 +121,10 @@
 
     invoke-direct {v0, v1, v2}, Landroid/media/session/MediaController;-><init>(Landroid/content/Context;Landroid/media/session/MediaSession$Token;)V
 
-    .line 88
+    .line 91
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v1
 
@@ -148,15 +148,15 @@
 
     return-void
 
-    .line 89
+    .line 92
     :cond_6a
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V
+    invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V
     :try_end_6f
     .catch Ljava/lang/RuntimeException; {:try_start_19 .. :try_end_6f} :catch_70
 
-    .line 90
+    .line 93
     goto :goto_78
 
     :catch_70
@@ -168,11 +168,11 @@
 
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Ljava/lang/String;)V
 
-    .line 91
+    .line 94
     :goto_78
     return-void
 
-    .line 84
+    .line 87
     :cond_79
     :goto_79
     return-void
@@ -181,7 +181,7 @@
 .method public onConnectionFailed()V
     .registers 3
 
-    .line 92
+    .line 95
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z
@@ -203,7 +203,7 @@
 .method public onConnectionSuspended()V
     .registers 3
 
-    .line 93
+    .line 96
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z

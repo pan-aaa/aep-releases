@@ -155,11 +155,11 @@
     return-object p0
 .end method
 
-.method static synthetic access$600(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;I)V
+.method static synthetic access$600(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;ILjava/lang/Object;)V
     .locals 0
 
     .line 41
-    invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->soundItemSelect(I)V
+    invoke-direct {p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->soundItemSelect(ILjava/lang/Object;)V
 
     return-void
 .end method
@@ -585,9 +585,14 @@
     return-void
 .end method
 
-.method private soundItemSelect(I)V
+.method private soundItemSelect(ILjava/lang/Object;)V
     .locals 3
 
+    invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->helperLeaseCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_user_source_current
+    return-void
+    :selected_user_source_current
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
     move-result v0
@@ -744,13 +749,25 @@
 .end method
 
 .method public init(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;)V
-    .locals 0
+    .locals 2
 
     .line 74
+    invoke-static {p0, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->prepareHelper(Ljava/lang/Object;Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_helper_constructing
+    return-void
+    :selected_helper_constructing
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mContext:Landroid/content/Context;
 
     .line 75
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mDockCardItemMediaBinding:Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mHandler:Landroid/os/Handler;
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mDelayRunnable:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;
+    invoke-direct {v1, p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;-><init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)V
+    iput-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mDelayRunnable:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;
 
     .line 76
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->initSoundIconView()V
@@ -844,19 +861,15 @@
 .end method
 
 .method public synthetic lambda$setOnAudioSourceSelect$0$SoundIconViewHelper(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;)V
-    .locals 2
-
-    .line 139
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getCurrentSourceType()I
-
+    .locals 1
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->listenerCurrent(Ljava/lang/Object;)Z
     move-result v0
-
-    invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->getCurrentSourceType()I
-
-    move-result v1
-
-    invoke-interface {p1, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;->onPageSelect(II)V
-
+    if-nez v0, :selected_initial_listener_current
+    return-void
+    :selected_initial_listener_current
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureHelperLease(Ljava/lang/Object;)Ljava/lang/Object;
+    move-result-object v0
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->restoreCardSelection(Ljava/lang/Object;Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -867,102 +880,8 @@
 .end method
 
 .method public setCurrentSource(I)V
-    .locals 5
-
-    .line 108
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
-
-    invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    return-void
-
-    .line 111
-    :cond_0
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
-
-    const/4 v1, 0x0
-
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
-
-    move-result-object v0
-
-    check-cast v0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;
-
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;->getMediaSource()I
-
-    move-result v0
-
-    if-ne v0, p1, :cond_1
-
-    return-void
-
-    :cond_1
-    const/4 v0, 0x0
-
-    .line 116
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
-
-    invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
-
-    move-result-object v2
-
-    :cond_2
-    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v3
-
-    if-eqz v3, :cond_3
-
-    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;
-
-    .line 117
-    invoke-virtual {v3}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconBean;->getMediaSource()I
-
-    move-result v4
-
-    if-ne v4, p1, :cond_2
-
-    move-object v0, v3
-
-    :cond_3
-    if-nez v0, :cond_4
-
-    return-void
-
-    .line 125
-    :cond_4
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
-
-    .line 126
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->iconList:Ljava/util/ArrayList;
-
-    invoke-virtual {v2, v1, v0}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
-
-    const/4 v0, 0x1
-
-    .line 127
-    invoke-direct {p0, v0, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->showIconView(ZZZ)V
-
-    .line 129
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mOnAudioSourceSelect:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;
-
-    if-eqz v0, :cond_5
-
-    .line 131
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->beforeSelect(I)V
-    invoke-interface {v0, p1, p1}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;->onPageSelect(II)V
-
-    :cond_5
+    .locals 0
+    invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->rejectUnleasedSource(Ljava/lang/Object;I)V
     return-void
 .end method
 
@@ -980,6 +899,11 @@
     .locals 1
 
     .line 136
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->listenerCurrent(Ljava/lang/Object;)Z
+    move-result v0
+    if-nez v0, :selected_listener_current
+    return-void
+    :selected_listener_current
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;->mOnAudioSourceSelect:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;
 
     .line 138

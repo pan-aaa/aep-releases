@@ -1,10 +1,11 @@
 """Filter already exported public rolling logs; never connects to a device or copies other log domains."""
 import argparse, csv, json, re
 from pathlib import Path
+from neta_control_export import export as export_neta_control
 
 FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
 SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
-STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback netease_flag_init netease_flag_change netease_helper netease_directory search_diagnostic manual_veto_retired selected_recovery native_pause_receipt pause_document_retire pause_display_invalidated'.split()
+STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback netease_flag_init netease_flag_change netease_helper netease_directory search_diagnostic manual_veto_retired selected_recovery native_pause_receipt pause_document_retire pause_display_invalidated desktop_owner_created desktop_owner_closed selected_observation selected_observation_invalidated card_observation_handoff'.split()
 REASONS='observed ok timeout permission identity signer service refused suspended destroyed stale unavailable disabled launch lyrics_unavailable failed cancelled metadata_changed metadata_missing playback_missing candidate_mismatch candidate_ambiguous network queue_busy session_ambiguous session_missing geometry_width geometry_height geometry_disc search_empty title_mismatch candidate_invalid artist_mismatch duration_mismatch flag_missing flag_zero flag_one flag_other helper_enabled helper_disabled source8_present source8_flag_filtered source8_missing'.split()
 AVAIL_FIELDS='android_user availability_seq flag_read_seq flag_value helper_before helper_after source8_before source8_after'.split()
 AVAIL_ENUMS=set('flag_value helper_before helper_after source8_before source8_after'.split())
@@ -118,11 +119,77 @@ def follow_write(out,rows,stats):
  stats['row_limit']=FOLLOW_MAX_ROWS
  (out/'music_follow_summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
+
+OBS_FIELDS='desktop_epoch card_epoch observation_epoch observed_track_epoch intent_origin'.split()
+OBS_LIMIT=8192
+OBS_REASONS={
+ 'desktop_owner_created':{'observed'},
+ 'desktop_owner_closed':{'destroyed','stale'},
+ 'selected_observation':set('observed ok session_missing session_ambiguous playback_missing metadata_missing permission identity signer failed'.split()),
+ 'selected_observation_invalidated':set('stale cancelled destroyed permission identity signer'.split()),
+ 'card_observation_handoff':set('observed session_missing ok stale failed'.split())}
+OBS_NUMBER=r'(?:0|[1-9][0-9]{0,18})'
+OBS_STORE=r' \[ssLog_recovered store=lyrics failures=('+OBS_NUMBER+r') lock_contentions=('+OBS_NUMBER+r') rotations=('+OBS_NUMBER+r') budget_dropped=('+OBS_NUMBER+r')\]'
+OBS_F10=r' \[ssLog_recovered failures=('+OBS_NUMBER+r') lock_contentions=('+OBS_NUMBER+r') last=(?:'+'|'.join(FOLLOW_STAGES)+r')\]'
+OBS_ENVELOPE=re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3} \| music_diag \| (?P<payload>[A-Za-z0-9_.:= -]+?)(?:'+OBS_STORE+r')?(?:'+OBS_F10+r')?\r?\n',re.ASCII)
+
+def observation_identifiable(line):
+ return ' | music_diag | ' in line and re.search(r'(?:^|\s)v=5(?:\s|$)',line.split(' | music_diag | ',1)[1]) is not None
+
+def observation_stats():
+ return dict(records=0,invalid=0,truncated=0,invalid_recovery_suffix=0,over_row_budget=0,recovered_rows=0,stages={},reasons={},origins={'0':0,'1':0,'2':0,'3':0})
+
+def observation_parse(line):
+ if len(line)>2048 or not line.endswith('\n') or ' [truncated]' in line:return None,'truncated',False
+ if len(line.encode('utf-8'))>2048:return None,'invalid',False
+ match=OBS_ENVELOPE.fullmatch(line)
+ if match is None:return None,'invalid_recovery_suffix' if ' [ssLog_recovered' in line else 'invalid',False
+ recovered=any(v is not None for k,v in match.groupdict().items() if k!='payload') or ' [ssLog_recovered' in line
+ if any(int(v)>9223372036854775807 for v in match.groups()[1:] if v is not None):return None,'invalid_recovery_suffix',False
+ payload=match['payload']
+ if len(payload)>1536:return None,'invalid',False
+ parts=payload.split();row={}
+ for part in parts:
+  if part.count('=')!=1:return None,'invalid',False
+  key,value=part.split('=',1)
+  if key in row:return None,'invalid',False
+  row[key]=value
+ if set(row)!=set(FIELDS+OBS_FIELDS) or len(parts)!=len(FIELDS+OBS_FIELDS):return None,'invalid',False
+ if row['v']!='5' or row['stage'] not in OBS_REASONS or row['reason'] not in OBS_REASONS[row['stage']]:return None,'invalid',False
+ process=re.fullmatch(r'([1-9][0-9]{0,9})-('+OBS_NUMBER+r')',row['process'])
+ if process is None or int(process[1])>2147483647 or int(process[2])>9223372036854775807:return None,'invalid',False
+ source,package=row['source'],row['package']
+ if source.startswith('app:'):
+  if source!='app:'+package or len(package)>255 or re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+',package) is None:return None,'invalid',False
+ elif source not in SOURCES or package!='none':return None,'invalid',False
+ for field in FIELDS+OBS_FIELDS:
+  if field in {'process','source','package','stage','reason'}:continue
+  if re.fullmatch(OBS_NUMBER,row[field]) is None or int(row[field])>9223372036854775807:return None,'invalid',False
+ if int(row['desktop_epoch'])<1 or int(row['count'])<1 or row['intent_origin'] not in ['0','1','2','3'] or row['flow']!='0' or row['request']!='0':return None,'invalid',False
+ return row,'accepted',recovered
+
+def observation_append(line,rows,stats):
+ row,kind,recovered=observation_parse(line)
+ if row is None:stats[kind]+=1;return
+ if len(rows)>=OBS_LIMIT:stats['over_row_budget']+=1;return
+ rows.append(row);stats['records']+=1;stats['origins'][row['intent_origin']]+=1
+ for field in ['stage','reason']:
+  counts=stats[field+'s'];counts[row[field]]=counts.get(row[field],0)+1
+ if recovered:stats['recovered_rows']+=1
+
+def observation_write(out,rows,stats):
+ with (out/'selected_observation.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+  writer=csv.DictWriter(stream,fieldnames=FIELDS+OBS_FIELDS);writer.writeheader();writer.writerows(rows)
+ stats['row_limit']=OBS_LIMIT
+ stats['limits']='Activity/card/observation generations are local correlation only. origin: 0 none, 1 explicit, 2 automatic, 3 restored. observed_track_epoch is a bounded metadata descriptor generation, never a player track ID. selected_observation ok proves callback registration; card_observation_handoff ok proves UI acceptance, neither proves lyrics or pixels. Owner1+Browser1+follower<=64 may overlap during handoff. Missing rows can reflect suppression, budgets, rotation, process exit or partial capture. Input order retained. Legacy summaries exclude identifiable v5 rejections.'
+ (out/'selected_observation_summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('logs',nargs='+',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
  a.out.mkdir(parents=True,exist_ok=False)
  rows=[]; availability_rows=[]; search_rows=[]; search_rejected=0; rejected=0; skipped_files=0; input_bytes=0; files_seen=0; seen_files=set(); input_errors=[]; duplicate_files=0
  follow_rows=[];follow_summary=follow_stats()
+ observation_rows=[];observation_summary=observation_stats()
  for path in a.logs:
   paths=sorted(path.glob('mutwindown-*.log')) if path.is_dir() else [path]
   for file in paths:
@@ -146,12 +213,15 @@ def main():
      line=stream.readline(65537)
      if not line:break
      if len(line)>65536 or not line.endswith('\n'):
-      rejected+=1
+      if observation_identifiable(line):observation_summary['truncated']+=1
+      else:rejected+=1
       if ' | music_follow | ' in line:follow_summary['truncated']+=1
       while line and not line.endswith('\n'):line=stream.readline(65537)
       continue
      if ' | music_follow | ' in line:
       follow_append(line,follow_rows,follow_summary);continue
+     if observation_identifiable(line):
+      observation_append(line,observation_rows,observation_summary);continue
      if ' | music_diag | ' not in line:continue
      text=line.split(' | music_diag | ',1)[1].split(' [ssLog_recovered',1)[0].strip()
      parts=text.split(); row=dict(x.split('=',1) for x in parts if '=' in x)
@@ -167,7 +237,7 @@ def main():
      expected_package=row.get('source','').removeprefix('app:') if row.get('source','').startswith('app:') else 'none'
      expected_fields=FIELDS[:-1] if row.get('v')=='1' else FIELDS
      valid_source=row.get('source') in SOURCES or (row.get('v')=='2' and row.get('source','').startswith('app:') and len(expected_package)<=255 and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+',expected_package))
-     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in (STAGES[:31]+STAGES[36:] if row.get('v')=='2' else STAGES[:31]) or row.get('reason') not in REASONS[:34] or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
+     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in (STAGES[:31]+STAGES[36:41] if row.get('v')=='2' else STAGES[:31]) or row.get('reason') not in REASONS[:34] or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
       rejected+=1;continue
      row.setdefault('source_overflow','0')
      rows.append(row)
@@ -206,5 +276,7 @@ def main():
  search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in the existing legacy summaries. One bounded local observation per real search attempt, correlated by captured request identity. returned_bucket=-1 means no parsed candidate list, 4 means at least four. At most three candidates examined under unchanged matching rules. Character counts use UTF-16 length and Unicode format/control properties; edge_zwsp counts only consecutive edge U+200B. Metadata and candidate content/IDs are not exported. Partial counts can precede an exception; match_outcome is candidate selection, not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits; not evidence that a search did not occur.'}
  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  follow_write(a.out,follow_rows,follow_summary)
+ export_neta_control(a.logs,a.out)
+ observation_write(a.out,observation_rows,observation_summary)
  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
 if __name__=='__main__':main()

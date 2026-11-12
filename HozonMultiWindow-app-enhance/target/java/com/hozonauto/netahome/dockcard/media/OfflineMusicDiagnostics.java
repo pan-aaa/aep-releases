@@ -18,7 +18,8 @@ public final class OfflineMusicDiagnostics {
             SESSION_COMPAT=28, EXTERNAL_METADATA=29, EXTERNAL_PLAYBACK=30,
             NETEASE_FLAG_INIT=31, NETEASE_FLAG_CHANGE=32, NETEASE_HELPER=33, NETEASE_DIRECTORY=34,
             SEARCH_DIAGNOSTIC=35, MANUAL_VETO_RETIRED=36, SELECTED_RECOVERY=37,
-            NATIVE_PAUSE_RECEIPT=38, PAUSE_DOCUMENT_RETIRE=39, PAUSE_DISPLAY_INVALIDATED=40;
+            NATIVE_PAUSE_RECEIPT=38, PAUSE_DOCUMENT_RETIRE=39, PAUSE_DISPLAY_INVALIDATED=40, DESKTOP_OWNER_CREATED=41, DESKTOP_OWNER_CLOSED=42,
+            SELECTED_OBSERVATION=43, SELECTED_OBSERVATION_INVALIDATED=44, CARD_OBSERVATION_HANDOFF=45;
     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
@@ -35,7 +36,8 @@ public final class OfflineMusicDiagnostics {
             "host_hidden","external_route","cache_hit","sample_rejected","view_draw",
             "selection","availability","browser_connect","browser_close","callback_drop","clear","capability","metadata","playback","package_change","session_compat","external_metadata","external_playback",
             "netease_flag_init","netease_flag_change","netease_helper","netease_directory","search_diagnostic","manual_veto_retired","selected_recovery","native_pause_receipt",
-            "pause_document_retire","pause_display_invalidated"};
+            "pause_document_retire","pause_display_invalidated","desktop_owner_created","desktop_owner_closed",
+            "selected_observation","selected_observation_invalidated","card_observation_handoff"};
     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
@@ -71,8 +73,15 @@ public final class OfflineMusicDiagnostics {
     public static final class Trace {
         final int slot;
         final long selection, connection, flow, request;
+        final long desktop, card, observation, observedTrack;
+        final int origin;
         private Trace(int slot,long selection,long connection,long flow,long request) {
+            this(slot,selection,connection,flow,request,0,0,0,0,0);
+        }
+        private Trace(int slot,long selection,long connection,long flow,long request,
+                      long desktop,long card,long observation,long observedTrack,int origin) {
             this.slot=slot; this.selection=selection; this.connection=connection; this.flow=flow; this.request=request;
+            this.desktop=desktop; this.card=card; this.observation=observation; this.observedTrack=observedTrack; this.origin=origin;
         }
     }
     private static synchronized int slot(int id) {
@@ -244,9 +253,15 @@ public final class OfflineMusicDiagnostics {
     private static final FailureObservation[] LATEST_FAILURE=new FailureObservation[KEYS.length];
     private static boolean sameTrace(Trace a,Trace b) {
         return a!=null && b!=null && a.slot==b.slot && a.selection==b.selection && a.connection==b.connection
-                && a.flow==b.flow && a.request==b.request;
+                && a.flow==b.flow && a.request==b.request && a.desktop==b.desktop && a.card==b.card
+                && a.observation==b.observation && a.observedTrack==b.observedTrack && a.origin==b.origin;
     }
     private static boolean isFailure(int stage,int reason) {
+        if(stage>=DESKTOP_OWNER_CREATED) {
+            if(stage==SELECTED_OBSERVATION || stage==SELECTED_OBSERVATION_INVALIDATED)
+                return reason==PERMISSION || reason==IDENTITY || reason==SIGNER || reason==FAILED || reason==SESSION_AMBIGUOUS;
+            return stage==CARD_OBSERVATION_HANDOFF && reason==FAILED;
+        }
         return stage!=PAUSE_DISPLAY_INVALIDATED && !(stage>=31 && stage<=34) && (reason>OK || stage==2 || stage==4 || stage==6 || stage==9 || stage==12 || stage==16 || stage==22);
     }
     private static void observeFailure(int stage,int reason,Trace trace,long now) {
@@ -259,10 +274,17 @@ public final class OfflineMusicDiagnostics {
     }
     private static synchronized String failureFields(Trace trace) {
         FailureObservation f=LATEST_FAILURE[trace.slot];
-        boolean current=f!=null && sameTrace(f.trace,trace);
+        boolean current=f!=null && sameFailureScope(f.trace,trace);
         return " failure_stage="+(current?f.stage+1:0)+" failure_reason="+(current?f.reason+1:0)
                 +" failure_first_mono_ms="+(current?f.first:0)+" failure_last_mono_ms="+(current?f.last:0)
                 +" failure_count="+(current?f.count:0);
+    }
+    /** Legacy health has no observation epochs; v5 failure is correlated only to its exact selection/connection. */
+    private static boolean sameFailureScope(Trace event,Trace sampled) {
+        if(event==null || sampled==null) return false;
+        if(event.desktop>0) return event.slot==sampled.slot && event.selection==sampled.selection
+                && event.connection==sampled.connection;
+        return sameTrace(event,sampled);
     }
     private static boolean retain(int stage,int reason,Trace trace,long now) {
         boolean failure=isFailure(stage,reason);
@@ -272,8 +294,7 @@ public final class OfflineMusicDiagnostics {
             LyricDiagnosticStore.increment(RETAINED_SUPPRESSED);return false;
         }
         Trace before=RETAINED_TRACE[trace.slot][stage][reason];
-        boolean same=before!=null && before.selection==trace.selection && before.connection==trace.connection
-                && before.flow==trace.flow && before.request==trace.request;
+        boolean same=sameTrace(before,trace);
         if(same && RETAINED_AT[trace.slot][stage][reason]!=0 && now-RETAINED_AT[trace.slot][stage][reason]<60000L) {
             LyricDiagnosticStore.increment(RETAINED_SUPPRESSED);return false;
         }
@@ -287,6 +308,23 @@ public final class OfflineMusicDiagnostics {
                     public Thread newThread(Runnable work) { Thread t=new Thread(work,"MusicDiagnostics"); t.setDaemon(true); return t; }
                 },new ThreadPoolExecutor.AbortPolicy());
         static { QUEUE.allowCoreThreadTimeOut(true); }
+    }
+    private static boolean continuityReason(int stage,int reason) {
+        if(stage==DESKTOP_OWNER_CREATED) return reason==OBSERVED;
+        if(stage==DESKTOP_OWNER_CLOSED) return reason==DESTROYED || reason==STALE;
+        if(stage==SELECTED_OBSERVATION) return reason==OBSERVED || reason==OK || reason==SESSION_MISSING
+                || reason==SESSION_AMBIGUOUS || reason==PLAYBACK_MISSING || reason==METADATA_MISSING
+                || reason==PERMISSION || reason==IDENTITY || reason==SIGNER || reason==FAILED;
+        if(stage==SELECTED_OBSERVATION_INVALIDATED) return reason==STALE || reason==CANCELLED || reason==DESTROYED
+                || reason==PERMISSION || reason==IDENTITY || reason==SIGNER;
+        if(stage==CARD_OBSERVATION_HANDOFF) return reason==OBSERVED || reason==SESSION_MISSING || reason==OK || reason==STALE || reason==FAILED;
+        return false;
+    }
+    /** Dedicated v5 schema: numeric generations and fixed enums only; no actual lyric request is implied. */
+    public static void continuity(int stage,int reason,Trace trace,long desktop,long card,long observation,long observedTrack,int origin) {
+        if(!continuityReason(stage,reason) || trace==null || desktop<=0 || card<0 || observation<0 || observedTrack<0 || origin<0 || origin>3) return;
+        try { enqueue(stage,reason,new Trace(trace.slot,trace.selection,trace.connection,0,0,desktop,card,observation,observedTrack,origin)); }
+        catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
     }
     /** Fixed repair observations only; no arbitrary fields, playback queries or control. */
     public static void repair(int stage,int reason,Trace trace) {
@@ -313,8 +351,7 @@ public final class OfflineMusicDiagnostics {
         long last=LAST[captured.slot][stage][reason];
         long interval=(stage<=2 || (stage>=10 && stage<=17) || stage>=MANUAL_VETO_RETIRED) ? 5000L : 250L;
         Trace previous=LAST_TRACE[captured.slot][stage][reason];
-        boolean same=previous!=null && previous.selection==captured.selection && previous.connection==captured.connection
-                && previous.flow==captured.flow && previous.request==captured.request;
+        boolean same=sameTrace(previous,captured);
         if(detail!=null) same=same && NETEASE_LAST_STATE[stage-NETEASE_FLAG_INIT]==detail.fingerprint();
         if(same && last!=0 && mono-last<interval) return;
         if(detail!=null) NETEASE_LAST_STATE[stage-NETEASE_FLAG_INIT]=detail.fingerprint();
@@ -330,12 +367,14 @@ public final class OfflineMusicDiagnostics {
         try { Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
                 long[] io=RoadTestLog.ssDiagnosticCounters();
-                String row="v="+(search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                String row="v="+(stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
-                        +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields());
+                        +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields())
+                        +(stage<DESKTOP_OWNER_CREATED?"":" desktop_epoch="+captured.desktop+" card_epoch="+captured.card
+                        +" observation_epoch="+captured.observation+" observed_track_epoch="+captured.observedTrack+" intent_origin="+captured.origin);
                 if(retained) LyricDiagnosticStore.write("music_diag",row);
                 RoadTestLog.ssLog("music_diag",row);
             } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }

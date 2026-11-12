@@ -29,6 +29,7 @@ public final class SourcePicker {
     private static SourcePicker active;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final WeakReference<Object> helper;
+    private final Object lease;
     private final WeakReference<View> anchor;
     private final Context context;
     private final AlertDialog dialog;
@@ -40,7 +41,7 @@ public final class SourcePicker {
     private boolean disposed;
     private Thread scan;
     private SourcePicker(Object owner,View root) {
-        helper=new WeakReference<Object>(owner);anchor=new WeakReference<View>(root);
+        helper=new WeakReference<Object>(owner);anchor=new WeakReference<View>(root);lease=SourceRuntime.captureHelperLease(owner);
         boolean dark=(root.getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
         context=new ContextThemeWrapper(root.getContext(),dark?android.R.style.Theme_DeviceDefault_Dialog_Alert:android.R.style.Theme_DeviceDefault_Light_Dialog_Alert);
         LinearLayout content=new LinearLayout(context);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(20),dp(8),dp(20),dp(8));
@@ -53,7 +54,7 @@ public final class SourcePicker {
         if(window!=null){window.setType(WindowManager.LayoutParams.TYPE_APPLICATION_ATTACHED_DIALOG);WindowManager.LayoutParams attrs=window.getAttributes();attrs.token=root.getApplicationWindowToken();window.setAttributes(attrs);}
     }
     public static void show(Object owner,View root) {
-        SelectionGuard.main();if(!root.isAttachedToWindow()||root.getApplicationWindowToken()==null)return;
+        SelectionGuard.main();if(!SourceRuntime.viewOriginCurrent(root)||!SourceRuntime.helperLeaseCurrent(SourceRuntime.captureHelperLease(owner))||!root.isAttachedToWindow()||root.getApplicationWindowToken()==null)return;
         if(active!=null){active.dialog.dismiss();}
         final SourcePicker next=new SourcePicker(owner,root);active=next;
         try{
@@ -107,7 +108,7 @@ public final class SourcePicker {
             final Button toggle=new Button(context);toggle.setText(joined?"已加入\n移除":"未加入\n添加");toggle.setTextSize(16);toggle.setMinWidth(dp(100));toggle.setMinHeight(dp(56));
             toggle.setContentDescription(found.label+(joined?"，已加入，点击移除":"，未加入，点击添加"));
             toggle.setOnClickListener(new View.OnClickListener(){@Override public void onClick(View view){
-                Object owner=helper.get();if(owner==null||disposed)return;
+                Object owner=helper.get();if(owner==null||disposed||!SourceRuntime.helperLeaseCurrent(lease)||!SourceRuntime.viewOriginCurrent(anchor.get()))return;
                 SourceDirectory.membership(owner,entry,!SourceDirectory.joined(owner,entry));notifyDataSetChanged();
             }});
             row.addView(toggle,new LinearLayout.LayoutParams(dp(112),ViewGroup.LayoutParams.WRAP_CONTENT));return row;

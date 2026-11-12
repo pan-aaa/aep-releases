@@ -1,0 +1,112 @@
+{
+  "scope": "preimage conflict inventory only; no merge applied or semantic approval",
+  "actions": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "replace-method",
+      "header": "private void attach(MediaController next)",
+      "observationMethodSha256": "715029a50aa18cf5c9e23803703fb932829b1754858f202ca524d16ad0019989",
+      "netaPreimageSha256": "734f0bcff8e98e52c4a1415b1d55b24612e8147fc75cdaf90daa9dfc337cdf6c",
+      "exactPreimageMatches": false,
+      "lineEndingNormalizedMatches": true,
+      "requiresThreeWayFusion": false,
+      "requiresExactPreimageRebase": true,
+      "diff": "diff-BrowserSession-0.txt"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "replace-method",
+      "header": "void close()",
+      "observationMethodSha256": "dbbfde0eb038fa25c1d02e917e5dbe8cc7ca964e3906a3a2679f823aa7ab7405",
+      "netaPreimageSha256": "5bdf55a728e65b64200ce56e82b95587d70e969e831f710f498fc26f9a2c0c9d",
+      "exactPreimageMatches": false,
+      "lineEndingNormalizedMatches": true,
+      "requiresThreeWayFusion": false,
+      "requiresExactPreimageRebase": true,
+      "diff": "diff-BrowserSession-1.txt"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-method-after-anchor",
+      "header": "NetaControlState netaState()",
+      "anchorMatches": true,
+      "newHeaderAbsent": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-method-after-anchor",
+      "header": "boolean netaClick(boolean favorite)",
+      "anchorMatches": true,
+      "newHeaderAbsent": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "insert-field-after-anchor",
+      "header": "    private MediaController controller;",
+      "anchorCount": 1,
+      "fieldAbsent": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "replace-method",
+      "header": "private static void render()",
+      "observationMethodSha256": "3a361a7e5315ebf07c4798e177686a0d903acc9b7a0cadcceffd8055b88e7c87",
+      "netaPreimageSha256": "3a361a7e5315ebf07c4798e177686a0d903acc9b7a0cadcceffd8055b88e7c87",
+      "exactPreimageMatches": true,
+      "lineEndingNormalizedMatches": true,
+      "requiresThreeWayFusion": false,
+      "requiresExactPreimageRebase": false,
+      "diff": "diff-SourceRuntime-5.txt"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "replace-method",
+      "header": "public static boolean handleClick(Object owner, View view)",
+      "observationMethodSha256": "393a3001879fc38bfa516526e629463ec54b1eff4a2108328d1748984b05d15e",
+      "netaPreimageSha256": "f1de7758511cac080e8209a59164cba0e917de1ab57b3ec7963ab610e8b2c541",
+      "exactPreimageMatches": false,
+      "lineEndingNormalizedMatches": false,
+      "requiresThreeWayFusion": true,
+      "requiresExactPreimageRebase": true,
+      "diff": "diff-SourceRuntime-6.txt"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "kind": "insert-method-after-anchor",
+      "header": "static void refreshNetaControls(SelectionGuard.Stamp observed)",
+      "anchorMatches": true,
+      "newHeaderAbsent": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "replace-method",
+      "header": "void prepareOem()",
+      "observationMethodSha256": "0acbdf1cfdb2d19270c39c412247fbbc878d92bdf8c7735eb080e278741c1b6f",
+      "netaPreimageSha256": "0acbdf1cfdb2d19270c39c412247fbbc878d92bdf8c7735eb080e278741c1b6f",
+      "exactPreimageMatches": true,
+      "lineEndingNormalizedMatches": true,
+      "requiresThreeWayFusion": false,
+      "requiresExactPreimageRebase": false,
+      "diff": "diff-SourceCard-8.txt"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "insert-method-after-anchor",
+      "header": "void netaControls(SourceCatalog.Entry entry, NetaControlState state)",
+      "anchorMatches": true,
+      "newHeaderAbsent": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "kind": "insert-method-after-anchor",
+      "header": "private void netaButton(String id, String icon, String description, boolean enabled)",
+      "anchorMatches": true,
+      "newHeaderAbsent": true
+    }
+  ],
+  "threeWayMethodCount": 1,
+  "exactPreimageRebaseCount": 3,
+  "productionWrites": false,
+  "candidatesModified": false,
+  "independentReviewsPassed": false
+}

@@ -24,6 +24,8 @@
 
 
 # instance fields
+.field private final selectedLease:Ljava/lang/Object;
+
 .field private iconList:Ljava/util/List;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -37,11 +39,14 @@
 
 # direct methods
 .method public constructor <init>(Landroid/content/Context;)V
-    .locals 0
+    .locals 1
 
     .line 25
     invoke-direct {p0}, Landroidx/recyclerview/widget/RecyclerView$Adapter;-><init>()V
 
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->captureCardLease()Ljava/lang/Object;
+    move-result-object v0
+    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;->selectedLease:Ljava/lang/Object;
     return-void
 .end method
 
@@ -49,6 +54,11 @@
     .locals 1
 
     .line 51
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->sourceItemCurrent(Landroid/view/View;)Z
+    move-result v0
+    if-nez v0, :selected_source_view_current
+    return-void
+    :selected_source_view_current
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -117,6 +127,9 @@
     iget-object p1, p1, Landroidx/recyclerview/widget/RecyclerView$ViewHolder;->itemView:Landroid/view/View;
 
     check-cast p1, Landroid/widget/ImageView;
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;->selectedLease:Ljava/lang/Object;
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->sourceItemBound(Landroid/view/View;Ljava/lang/Object;)V
 
     .line 48
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaManager;

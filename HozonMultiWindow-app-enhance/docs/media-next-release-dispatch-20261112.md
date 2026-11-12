@@ -1,5 +1,25 @@
 # V220之后的卡片持续观察修复调度
 
+## 最新接续：V221融合独审通过，准备新冻结
+
+2026-11-12，原b023已完成融合代码与实际V221发行清单独立核对，当前空闲等待新冻结。固定融合独审RESULT `be1d7e71d3a4667dd3b40e28bba970e02a0224df8864a3fe5604c03d0d959a06`，MANIFEST `91b0482a98f3d2b485a190fbdb7f916ca76e186283c50ca187afe19dd81d0186`，SEAL `c2085a19aeba96a4baf4ff390e196b00cf9219d9b53545e43fdbb31d59eedd06`；规范/规格及融合阻碍均0。当前实际生产融合198文件、169生成类、12宿主类，累计210发行覆盖项；最终全APK/AEP尚未构建。主线负责批准、精确提交和新冻结，原b023继续独占完整构建。
+
+候选不唯一现由主线实际取证：车2request72在15:00:12搜索3项、2项合格且最小时长差并列，选ID前失败，健康采样document=0。具体专辑/版本缺证；经验搜词消歧没有实现，不计入V221修复，证据见 `patches/search-ambiguity-root-receipt-20261112/REPORT.md`。原歌词会话未有效执行此项，不再把投递记作完成。车2滚动原报告保留；其后误启动诊断候选已撤回，未并入生产。以下旧状态为历史检查点，以上述最新接续及实际冻结收据为准。
+
+## 当前接续：候选通过、生产组合验证完成
+
+以下为2026-11-12最新状态，后文候选待交、生产未改为历史检查点。持续观察r2两P1已由原53de增量独审关闭，规范/规格/阻碍均0；主线重算4外部摘要并实际 `seal_review.py --verify` 退出0，32文件338358 bytes。固定REVIEW `d47c56702a63f7495f24558f04ce7be0017dc6268f113be9859c748bf76ecb49`、RESULT `22e31bc67c98c109b4adad791418d2d688afde03129f64dfa14dfc6843a1dca0`、MANIFEST `7af18b1d30f87ed325c69cada9b7adf33aac86943fd82081c47c5e8c08b7efd7`、SEAL `47167e11b6ba6f9f39dd6fc152449479721ab758ab18e3df09cc706cf6fec821`。r2候选主线实际验封0：1569固定文件、原5520、158生产输入、11251原宿主匹配。
+
+吒友按钮独审已完成，规范/规格0阻断；主线核20载荷83886 bytes通过，RESULT `fcfc962a45dbf06368ecc589a0c1c27ff2b5dbee99d17ff173367ee46cf05deb`，MANIFEST `c3661f04ee0b235cad065b834eef7fa3079ec1fae19cf216eafa96c2457d313e`，SEAL `b59f14b8a82a8a2c746b38d1eec4c4e91898dcb9b3003cc316b9cf4aa2898deb`。源端切歌非原子竞态继续披露，真实新诊断样本0。
+
+主线在新独占 `patches/media-candidate-fusion-preflight-20261112-r2/` 重做前像与方法融合：11动作仅handleClick有实际文本冲突，保留r2 holder/View租约和explicit观察责任事务，只增加按钮分支。精确前检与应用均0；29手工源/配置/接线文件已合入生产，唯一过时SourceRuntime$6按固定前像备份后移除。宿主通过最小差异块应用并核结果摘要，未用旧候选覆盖其他变更。
+
+统一 `regenerate_features.py --install` 实际0，169生成类，报告 `.work/feature-generation-iq7s0ufs/report.json` SHA `71720209f4a144c6d4e1fd1654262b25b88bddefc14100d6ec2686a87f6f65bc`。组合实际11274宿主定义、6270SDK、181选定类（169生成+12宿主）ABI/API28汇编/严格回读全部通过，报告SHA `0262788a3e037499c126e816b280c8097f0d61fb0096d6000faf8565852d1ea3`；DEX `92beab20fd4e3057bd54ef5d9b7e6e21ed6c315707bcebabb621b5f98402c7ff`。合并导出器重放真实旧日志，8输出字节一致，报告SHA `3cc8b0eaae5df742e4c8000448ababb0fdb5ac03882a21b5afbc0d3e19407ee9`。新v5及neta_control实车记录仍0。
+
+绑定198生产文件的 `INTEGRATION-SNAPSHOT.json` SHA `6525805f0ea67ec1ba4b3338398f8a7c059d5e67ecc4858e81d6268b02a790f5` 已交原b023，在 `patches/media-combined-integration-builder-review-20261112/` 做融合增量独审。其首轮因服务器overloaded流断开终止，已核终态并沿原会话恢复，不重开或重复构建。release-plan已撤旧reviewed批准，原计划完整备份；新发行依赖、准确增删、版本、最终复审/提交/冻结及唯一完整包仍待推进。V220旧成品和旧冻结保持，尚未产新AEP。
+
+车2取证确认挂载V220，与此前车1未部署记录分开。滚动异常报告已收到：ROW_EMPTY存在清空邻句路径，复看前有新歌词请求，缺文档/行位置证据不能闭环偶发原因。已沿原会话追加新独占诊断候选任务 `patches/car2-lyric-gap-diagnostics-candidate-20261112/`，不写本轮已绑定生产。用户15:01:23候选不唯一样本沿原“歌词模块并行开发”会话接续，旧消歧方案仍未实施；首次仅确认无执行，已要求实际取证，不将派发当完成。
+
 ## 已交付基线
 
 V2.0.20（1112-1100）已完成离线APK/AEP检查并接收，未装车。用户更新对比继续固定1109-1433（V2.0.14），见`media-v220-v214-comparison.md`。已交付三修不重复实施，新方案不追写旧包或旧冻结。

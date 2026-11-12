@@ -2912,6 +2912,8 @@
     .line 221
     invoke-super {p0, p1}, Landroidx/fragment/app/FragmentActivity;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->desktopCreated(Landroid/app/Activity;)V
+
     invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssInit(Landroid/app/Activity;)V
 
     invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->initialize(Landroid/content/Context;)V
@@ -3685,6 +3687,7 @@
 .method protected onDestroy()V
     .locals 3
 
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->desktopDestroyed(Landroid/app/Activity;)V
     invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->ssRelease(Landroid/app/Activity;)V
 
     .line 1236
