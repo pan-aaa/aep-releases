@@ -6,6 +6,8 @@ tags:
 
 ## 当前推进点（2026-11-12，车1仍V218；三项紧急修复合包推进）
 
+- **11-12 V222同成品完整续验及本地主线接收完成，未装车。** session75640实际exit0，原verify/freeze前后/AEP结构均0，原失败与未知entry退出码保持，无新build/重签。root重算8件成品和V221最终ZIP后接收`f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4`，17载荷封存MANIFEST353330ee…；AEP`out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep` SHA b8256566…。逐版比较V221仅classes3+3签名条目变，说明`docs/media-v222-v221-comparison.md`；本次只新增候选诊断，歧义仍未修。Owner r3原独审规范/规格0、N1关闭，9载荷root验封0，仅后续串行集成；QQprovider/严格供词未完成。车2新方案原会话两次无交付，root接手`car2-lyric-gap-followup-plan-root-20261112`方法级计划，尚非实现。全地图保持开放，未远端推送。
+
 - **11-12 V222同成品续验已实际启动。** 原53de独占恢复driver/合同封存11载荷9839149B，root验封actual0，MANIFEST9ecfc67f…/合同47692dc5…，外置开始授权3d54da91…；唯一b023实际session75640，root直接观察PID44604存活，前置只读核对中。未重build/签名，原失败审计与未知exit保持，最终验包/接收仍待真实结果。逐版基线V221。Owner r3最小N1诊断修订、车2空行/断词方法方案均沿原会话接续，不混入冻结V222；全目标保持开放。
 
 - **11-12用户改为逐版对比；V222生成成功但最终核验被磁盘满阻断。** 每次新包对紧邻上一版，本次V222对V221，1109-1433仅历史累计参考；工程`docs/release-comparison-policy.md`及`media-v222-v221-comparison.md`已记录。唯一build阶段0/四件生成，最终verify因E盘Free=0失败，原entry-result写入亦ENOSPC，原入口精确exit未知、不补造。原freeze后检实际0/14679输入保持。root完整迁12个旧临时载荷至C并SHA核对、原路径junction保留，恢复约2.49GB；不动当前失败审计/out/生产。53de准备独占同成品续验合同，b023待正式委派，不重build。Owner r2独审53载荷主线验封0，F1/F2关闭、1P3非阻断，仅限后续版本集成；本包不变/严格供词未完成。下面“构建中”记录保留为历史阶段。

@@ -1,0 +1,59 @@
+{
+  "at": "2026-11-12T19:52:25.374+08:00",
+  "buildId": "multiwindow-05.33.33-20261112-184419814",
+  "audit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604",
+  "originalAudit": ".work/release-20261112T184333282",
+  "originalBuildExitCode": 0,
+  "originalEntryExitCode": null,
+  "originalFinalVerificationExitCode": null,
+  "newFullBuildInvocations": 0,
+  "sameArtifactAttempts": 1,
+  "automaticRetry": false,
+  "runtimeVerified": false,
+  "releaseAccepted": false,
+  "endedAt": "2026-11-12T20:20:41.612+08:00",
+  "status": "passed-same-artifact-recovery",
+  "exitCode": 0,
+  "originalFullBuildInvocations": 1,
+  "freezePrecheckExitCode": 0,
+  "finalVerificationExitCode": 0,
+  "freezePostcheckExitCode": 0,
+  "aepIndependentStructureExitCode": 0,
+  "v221ZipComparisonPassed": true,
+  "errors": [],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.aep.json",
+      "sha256": "bf53c5650a49cf919181d6d1502d5fa70a9c1cbee61949a53a241531294dfdfd",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+      "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+      "size": 207349766
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.json",
+      "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+      "size": 2170232
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+      "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+      "size": 207366438
+    }
+  ],
+  "productionFreeze": {
+    "path": "patches/search-diagnostics-release-freeze-20261112/FREEZE.json",
+    "sha256": "b7809ef7a9bfe4662951b8b9613969213cf5c8e194d6d8b74136f08efe8619d6",
+    "inputSetSha256": "b30ef86d90b8589cbd29c1064074fb15de4d386e84ee997642182b0245676360",
+    "inputCount": 14679
+  },
+  "originalFailurePreserved": true,
+  "allOutSizesMtimesUnchanged": true,
+  "originalFourArtifactsUnchanged": true,
+  "fullBuildStarted": false,
+  "contractSha256": "47692dc58519d454681eac83a086ab2fb04876e95d1e863969a5a028fe9763bd",
+  "preparationManifestSha256": "9ecfc67fd8c34b75f16567bd4f55458bbcb8bdd9e53ddc13ed7c9da8b2867ea1",
+  "mode": "verify-existing-artifact-recovery"
+}

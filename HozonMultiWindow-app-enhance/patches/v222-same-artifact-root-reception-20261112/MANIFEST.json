@@ -1,0 +1,72 @@
+{
+  "files": {
+    "FINAL-RECEPTION.json": {
+      "size": 4577,
+      "sha256": "f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4"
+    },
+    "PREPARATION-RECEPTION.json": {
+      "size": 727,
+      "sha256": "c315e3ddedbe04c50a328c0f4591336092ad031258170dcd82813d1b6c56507d"
+    },
+    "receive_preparation.py": {
+      "size": 4100,
+      "sha256": "f8ceb780dd97043dcc9c050bcecd3730619c4eb99eb03e5b81825b26166c5742"
+    },
+    "receive_recovery.py": {
+      "size": 5644,
+      "sha256": "265e95f78483097fb98cfcb13558bc01e5d21257e02c8ff9444f75a9e2322824"
+    },
+    "recovery-evidence/aep-structure.stderr.txt": {
+      "size": 310,
+      "sha256": "f026f18486c3ce68862a4887c605481b07155f74ffc2fc63f2ef87e9924c703b"
+    },
+    "recovery-evidence/aep-structure.stdout.json": {
+      "size": 13959,
+      "sha256": "08ab0f86a0dd6fed365c69b01405c6fe7ad8104670609262a679c06865b29eb8"
+    },
+    "recovery-evidence/entry-result.json": {
+      "size": 2504,
+      "sha256": "6d5554156f078989a8d2397c536bed005f7b0f045f0b903bedd1bdc54b4f6a48"
+    },
+    "recovery-evidence/final-verification.json": {
+      "size": 196193,
+      "sha256": "75e95a0e1e496f00a8ce1c750468d4f5116b43978362debefb92d037eeeb520e"
+    },
+    "recovery-evidence/freeze-postcheck.result.json": {
+      "size": 607,
+      "sha256": "63ee3636ed8fb80cb3ed2aeae029f6f673e1939695df2dca16f3fa98cc3896d0"
+    },
+    "recovery-evidence/freeze-precheck.result.json": {
+      "size": 607,
+      "sha256": "93ee751d1bb48502075cbfb60642e9d0be278a46adafb9aa1b3c1363f7aa0b50"
+    },
+    "recovery-evidence/invocation.json": {
+      "size": 3099373,
+      "sha256": "225372a613a98371c704c4f0c3088308bfc882252255d335cc95af6b1363490a"
+    },
+    "recovery-evidence/OUT-AFTER.json": {
+      "size": 12321,
+      "sha256": "ef3068ce76ae7978d0b45dcaf78393e8a856af9c843d559d29548bbe81ca1727"
+    },
+    "recovery-evidence/OUT-BEFORE.json": {
+      "size": 12321,
+      "sha256": "ef3068ce76ae7978d0b45dcaf78393e8a856af9c843d559d29548bbe81ca1727"
+    },
+    "recovery-evidence/RECOVERY-RESULT.json": {
+      "size": 2457,
+      "sha256": "191e3868e60f5d597d49c4776b834117c9c7e980b5042567c7f547ba81f19341"
+    },
+    "recovery-evidence/V221-FINAL-ZIP-COMPARISON.json": {
+      "size": 1935,
+      "sha256": "a83cc5057ef37e5c8925a445a00c127bf24b4c19b18e22bdd2f60a7644c2cef1"
+    },
+    "recovery-evidence/verify.result.json": {
+      "size": 661,
+      "sha256": "66dc1b9687f3005f8a229ce6b69dc8fadd423150f09fe50075d62fe0b52eef47"
+    },
+    "START-AUTHORIZATION.json": {
+      "size": 1114,
+      "sha256": "3d54da91e5aa5fc4cf87a4782ef2d3ff5e588c5e7856173b7127db6f6823f028"
+    }
+  }
+}

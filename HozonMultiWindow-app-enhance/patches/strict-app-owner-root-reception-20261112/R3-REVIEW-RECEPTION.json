@@ -1,0 +1,16 @@
+{
+  "status": "passed-root-independent-review-reception",
+  "files": 9,
+  "bytes": 30332,
+  "pins": {
+    "REVIEW.md": "5cf20f5c875d8043d8c2e7cacaf81130e06921e9596d859fa9f10d4900fef08b",
+    "RESULT.json": "57c820946e64e448140fa0a98f41a6fbbad9686ae3b73f382da2662faebe5f4c",
+    "MANIFEST.json": "d70dddc3453e070a4e21835c2ea53fb208fd3aea5f19c0e50b6189176d1ae9ee",
+    "SEAL.json": "46254503e824148c7cfba243ff2d25c95d64d3df97328e958b475d3e8cf6d2c7"
+  },
+  "N1Closed": true,
+  "mayIntegrateInSubsequentVersion": true,
+  "currentV222MayChange": false,
+  "providerMayRegister": false,
+  "completeStrictLyrics": false
+}

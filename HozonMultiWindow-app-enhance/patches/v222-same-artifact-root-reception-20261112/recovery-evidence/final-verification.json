@@ -1,0 +1,3269 @@
+{
+  "at": "2026-11-12T20:16:45.344+08:00",
+  "exitCode": 0,
+  "finalApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+  "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+  "size": 207349766,
+  "allDexExtracted": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "ba592c6c81fe219898da20862359dd42e1b9bb481dc577af44598404a52d1b5d",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "2a31cf533b7c3266f8f4863655a63a180eda5f756b8ddcae0ba0ed7ffee1ac12",
+      "classes": 5002
+    }
+  ],
+  "comparisons": [
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$1.smali",
+      "methods": 0,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "methods": 23,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$StateObservation.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali",
+      "methods": 8,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "methods": 31,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\adas\\DrivingStatusHelper.smali",
+      "methods": 20,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/adas/view/AdasNnpView;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\adas\\view\\AdasNnpView.smali",
+      "methods": 28,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestReceiver.smali",
+      "methods": 13,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "methods": 34,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$2.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/commonbase/base/BaseApplication;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\commonbase\\base\\BaseApplication.smali",
+      "methods": 12,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/App;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\App.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton.smali",
+      "methods": 12,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector$Pending.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "methods": 53,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavLogStore$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavLogStore.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "methods": 13,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$1.smali",
+      "methods": 0,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrSlot.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrStore.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.smali",
+      "methods": 30,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\multiwindow\\ui\\ShortcutButtonIcons.smali",
+      "methods": 8,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Binding.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Request.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics$Song.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.smali",
+      "methods": 22,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Cached.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$PlaybackReader.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$2$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run$2.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Run.smali",
+      "methods": 9,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider$Sample.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricProvider.smali",
+      "methods": 24,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Cancel.smali",
+      "methods": 5,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$Document.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient$MatchFailure.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.smali",
+      "methods": 8,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore$Budget.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "methods": 15,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.smali",
+      "methods": 5,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument$Row.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDocument.smali",
+      "methods": 11,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHealth$State.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHealth;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHealth.smali",
+      "methods": 20,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost$Rebind.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricHost.smali",
+      "methods": 26,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Session.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol$Track.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricProtocol.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$4.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$5.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$6.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$NativeMetadataPause.smali",
+      "methods": 9,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PausedDisplay.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingNative.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine$PendingState.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.smali",
+      "methods": 67,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/NativeLyricAdapter;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\NativeLyricAdapter.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Ticket.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$TrackIdentity.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard.smali",
+      "methods": 17,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$CandidateState.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$FailureObservation.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$NeteaseState.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$SearchState.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Trace.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Writer$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$Writer.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics.smali",
+      "methods": 43,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\SearchCandidateDiagnostics.smali",
+      "methods": 7,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.smali",
+      "methods": 15,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$2.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$4.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$Sink.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.smali",
+      "methods": 46,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\FollowDiagnostics.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlState.smali",
+      "methods": 10,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$3.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$4;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$4.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$5.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls$Pending.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls.smali",
+      "methods": 24,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Packet.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Request$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Request.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot$Result.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\OemMetadataSnapshot.smali",
+      "methods": 25,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Sample.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower$Watch.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\PlaybackSourceFollower.smali",
+      "methods": 29,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Descriptor.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Identity.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Proof.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Scan.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Seed.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription$1.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner$Subscription.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectedObservationOwner.smali",
+      "methods": 49,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Invalidator.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Stamp.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard.smali",
+      "methods": 15,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.smali",
+      "methods": 7,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar.smali",
+      "methods": 21,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities$Facts.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.smali",
+      "methods": 13,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.smali",
+      "methods": 14,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog$Entry.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog.smali",
+      "methods": 9,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDirectory.smali",
+      "methods": 23,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$1.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Found.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Result.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery.smali",
+      "methods": 5,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker.smali",
+      "methods": 22,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$2.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$4.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$5.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$CardLease.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$ObserverLease.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$ObserverRegistration.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$OemNotice.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$PackageReceiver.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$RecoverySink.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.smali",
+      "methods": 117,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$1.smali",
+      "methods": 0,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Envelope.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Request.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Scope.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$Search.smali",
+      "methods": 1,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics$State.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrRoutingDiagnostics.smali",
+      "methods": 25,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$1.smali",
+      "methods": 0,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$Data.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics$Window.smali",
+      "methods": 5,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrSurfacePositionDiagnostics.smali",
+      "methods": 23,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+      "methods": 17,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$3;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper$3.smali",
+      "methods": 3,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/libs/carmanager/CarServiceHelper;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\libs\\carmanager\\CarServiceHelper.smali",
+      "methods": 28,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity$10;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$10.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity$12;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\MainActivity$12.smali",
+      "methods": 7,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\MainActivity.smali",
+      "methods": 77,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout$FlingRunnable.smali",
+      "methods": 12,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\CardScrollLayout.smali",
+      "methods": 45,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\ThemeConstraintLayout$11.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "dex": "classes2.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes2\\com\\hozonauto\\multiwindow\\map\\nav\\view\\ThemeConstraintLayout$9.smali",
+      "methods": 6,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/cardlist/CardRouterManager;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\cardlist\\CardRouterManager.smali",
+      "methods": 9,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\CardMediaInfo.smali",
+      "methods": 39,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$4.smali",
+      "methods": 4,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$5.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+      "methods": 32,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali",
+      "methods": 19,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$5.smali",
+      "methods": 15,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali",
+      "methods": 84,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewAdapter.smali",
+      "methods": 8,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper$2.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper$3.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper$DelayRunnable.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper.smali",
+      "methods": 23,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread$1;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread$1.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\LooperUnityThread.smali",
+      "methods": 7,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrCardSwitcher;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\util\\SrCardSwitcher.smali",
+      "methods": 2,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\view\\LeftCardWarnViewHelper.smali",
+      "methods": 17,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    },
+    {
+      "class": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "dex": "classes3.dex",
+      "final": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\reverify-v222-recovery-20261112T195225251417-44604\\final-extracted\\classes3\\com\\hozonauto\\sr\\view\\UnityViewHelper.smali",
+      "methods": 29,
+      "instructionsBranchesRegistersExceptionsAndFieldsMatch": true
+    }
+  ],
+  "bothCanonicalRootsInFinalApk": [
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "fieldAndWriterRoot": "/storage/emulated/0/Download/zq-log/Mutwindown",
+      "canonicalProtectionRetained": true
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+      "fieldAndWriterRoot": "/storage/emulated/0/Download/zq-log/Mutwindown",
+      "canonicalProtectionRetained": true
+    }
+  ],
+  "fiveLoggerClasses": [
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+    "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;"
+  ],
+  "finalLoggerClosure": {
+    "edges": {
+      "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;": [
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "Ldalvik/annotation/EnclosingClass;",
+        "Ldalvik/annotation/InnerClass;",
+        "Ljava/lang/Object;"
+      ],
+      "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;": [
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "Ldalvik/annotation/EnclosingClass;",
+        "Ldalvik/annotation/InnerClass;",
+        "Ljava/lang/Integer;",
+        "Ljava/lang/Long;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/String;",
+        "Ljava/lang/StringBuilder;"
+      ],
+      "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;": [
+        "Landroid/util/Log;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+        "Ldalvik/annotation/MemberClasses;",
+        "Ldalvik/annotation/Signature;",
+        "Ldalvik/annotation/Throws;",
+        "Ljava/io/File;",
+        "Ljava/io/FileOutputStream;",
+        "Ljava/io/IOException;",
+        "Ljava/io/RandomAccessFile;",
+        "Ljava/lang/Class;",
+        "Ljava/lang/Integer;",
+        "Ljava/lang/Long;",
+        "Ljava/lang/Math;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/String;",
+        "Ljava/lang/StringBuilder;",
+        "Ljava/lang/System;",
+        "Ljava/lang/Throwable;",
+        "Ljava/nio/channels/FileChannel;",
+        "Ljava/nio/channels/FileLock;",
+        "Ljava/nio/channels/OverlappingFileLockException;",
+        "Ljava/nio/charset/Charset;",
+        "Ljava/nio/charset/StandardCharsets;",
+        "Ljava/text/SimpleDateFormat;",
+        "Ljava/util/Date;",
+        "Ljava/util/HashMap;",
+        "Ljava/util/Locale;",
+        "Ljava/util/Map;"
+      ],
+      "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;": [
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+        "Ldalvik/annotation/EnclosingMethod;",
+        "Ldalvik/annotation/InnerClass;",
+        "Ldalvik/annotation/Signature;",
+        "Ljava/io/File;",
+        "Ljava/lang/Long;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/String;",
+        "Ljava/util/Comparator;"
+      ],
+      "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;": [
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+        "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore$1;",
+        "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+        "Ldalvik/annotation/Throws;",
+        "Ljava/io/File;",
+        "Ljava/io/FileOutputStream;",
+        "Ljava/io/IOException;",
+        "Ljava/io/RandomAccessFile;",
+        "Ljava/lang/Class;",
+        "Ljava/lang/Integer;",
+        "Ljava/lang/Math;",
+        "Ljava/lang/Object;",
+        "Ljava/lang/String;",
+        "Ljava/lang/StringBuilder;",
+        "Ljava/lang/System;",
+        "Ljava/lang/Throwable;",
+        "Ljava/nio/channels/FileChannel;",
+        "Ljava/nio/channels/FileLock;",
+        "Ljava/nio/channels/OverlappingFileLockException;",
+        "Ljava/text/SimpleDateFormat;",
+        "Ljava/util/ArrayList;",
+        "Ljava/util/Collections;",
+        "Ljava/util/Comparator;",
+        "Ljava/util/Date;",
+        "Ljava/util/List;",
+        "Ljava/util/Locale;"
+      ]
+    },
+    "missing_logger_classes": [],
+    "unresolved_local_or_receiver_members": [],
+    "receiver_abi_references": [
+      "sAdasAlwaysOn:Z",
+      "sLccBandOn:Z",
+      "sNamingMode:I",
+      "sNnpIconOn:Z",
+      "sNnpState:I",
+      "sPilotState:I",
+      "sSrFileLogOn:Z",
+      "sSwapSide:Z",
+      "ssModeName(I)Ljava/lang/String;"
+    ],
+    "dex_system_annotations": [
+      "Ldalvik/annotation/EnclosingClass;",
+      "Ldalvik/annotation/EnclosingMethod;",
+      "Ldalvik/annotation/InnerClass;",
+      "Ldalvik/annotation/MemberClasses;",
+      "Ldalvik/annotation/Signature;",
+      "Ldalvik/annotation/Throws;"
+    ],
+    "platform_classes": [
+      "Landroid/util/Log;",
+      "Ljava/io/File;",
+      "Ljava/io/FileOutputStream;",
+      "Ljava/io/IOException;",
+      "Ljava/io/RandomAccessFile;",
+      "Ljava/lang/Class;",
+      "Ljava/lang/Integer;",
+      "Ljava/lang/Long;",
+      "Ljava/lang/Math;",
+      "Ljava/lang/Object;",
+      "Ljava/lang/String;",
+      "Ljava/lang/StringBuilder;",
+      "Ljava/lang/System;",
+      "Ljava/lang/Throwable;",
+      "Ljava/nio/channels/FileChannel;",
+      "Ljava/nio/channels/FileLock;",
+      "Ljava/nio/channels/OverlappingFileLockException;",
+      "Ljava/nio/charset/Charset;",
+      "Ljava/nio/charset/StandardCharsets;",
+      "Ljava/text/SimpleDateFormat;",
+      "Ljava/util/ArrayList;",
+      "Ljava/util/Collections;",
+      "Ljava/util/Comparator;",
+      "Ljava/util/Date;",
+      "Ljava/util/HashMap;",
+      "Ljava/util/List;",
+      "Ljava/util/Locale;",
+      "Ljava/util/Map;"
+    ],
+    "unresolved_external_classes": [],
+    "boundary": "仅日志生成类及receiver直接ABI；不证明六宿主/OEM/资源/JNI的全工程闭包或运行正确性。"
+  },
+  "hostToLoggerReferences": [
+    {
+      "from": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+      "member": "append(Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssTick(Ljava/lang/String;)Z"
+    },
+    {
+      "from": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssState(Ljava/lang/String;I)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogBroadcast(Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogSwap(Z)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogSwitchInt(Ljava/lang/String;I)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogIcons(Z)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogNaming(I)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogSwitch(Ljava/lang/String;Z)V"
+    },
+    {
+      "from": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogBroadcastResult(Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssTick(Ljava/lang/String;)Z"
+    },
+    {
+      "from": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLogGate(Ljava/lang/String;)V"
+    },
+    {
+      "from": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "target": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "member": "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+    }
+  ],
+  "loggingConstantsAndNamingVerified": true,
+  "businessV201Preserved": true,
+  "exactAllowedInputChanges": [
+    "res/layout/dock_card_item_media.xml",
+    "res/layout/dock_card_media_cover_or_lyric.xml",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+    "smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+    "smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali",
+    "smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+    "smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+    "smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+    "smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+    "smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali",
+    "smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+    "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+    "smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDocument.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHealth$State.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHealth.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali",
+    "smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+    "smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali"
+  ],
+  "previousRelease": "multiwindow-05.33.33-20261106-185723972",
+  "finalFeatureClasses": [
+    "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+    "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+    "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+    "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+    "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;",
+    "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHealth;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;",
+    "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+    "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+    "Lcom/hozonauto/netahome/dockcard/media/NativeLyricAdapter;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+    "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;",
+    "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+    "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+    "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+    "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+    "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+    "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;"
+  ],
+  "allDexDifferencesFromPrevious": [
+    {
+      "class": "Lcom/hozonauto/adas/DrivingStatusHelper;",
+      "methods": [
+        "updateNnpState(I)V",
+        "updatePilotState(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity$10;",
+      "methods": [
+        "lambda$onSrCardSwitch$0$MainActivity$10(Z)V",
+        "onSrCardSwitch(Z)V",
+        "sRouteDispatched(Ljava/lang/Runnable;I)V",
+        "sRoutePoint(II)V",
+        "sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity$12;",
+      "methods": [
+        "sRouteDispatched(Ljava/lang/Runnable;I)V",
+        "sRouteWrap(Ljava/lang/Runnable;Ljava/lang/Object;III)Ljava/lang/Runnable;",
+        "showFaultCard(ZZ)V",
+        "showSmallFaultCard(Z)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/MainActivity;",
+      "methods": [
+        "initRightFaultView()V",
+        "onCreate(Landroid/os/Bundle;)V",
+        "onDestroy()V",
+        "refreshAdapter(Lcom/hozonauto/commonbase/bean/RefrehAdapterBean;)V",
+        "refreshCard40(Lcom/hozonauto/commonbase/bean/CardSizeChange40Bean;)V",
+        "sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;",
+        "sRouteExit(Ljava/lang/Object;I)V",
+        "updateFaultState(ZZ)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "methods": [
+        "ssDiagnosticCounters()[J",
+        "ssLog(Ljava/lang/String;Ljava/lang/String;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;",
+      "methods": [
+        "onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "ssInit(Landroid/app/Activity;)V",
+        "ssRelease(Landroid/app/Activity;)V",
+        "ssSaveLccBand(Landroid/content/Context;Z)V",
+        "ssSaveNamingMode(Landroid/content/Context;I)V",
+        "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+        "ssSaveState(Landroid/content/Context;Z)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable;",
+      "methods": [
+        "run()V",
+        "sPositionTerminal()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;",
+      "methods": [
+        "changeToBigCard()V",
+        "changeToSmallCard()V",
+        "onAttachedToWindow()V",
+        "onDetachedFromWindow()V",
+        "onLayout(ZIIII)V",
+        "sPosition(I)V",
+        "sPositionDetach()V",
+        "sPositionLayout()V",
+        "sPositionRequest()V",
+        "sRouteCapture(Ljava/lang/Object;I)V",
+        "sRouteEnter(Ljava/lang/Object;III)Ljava/lang/Object;",
+        "sRouteExit(Ljava/lang/Object;I)V",
+        "sRouteLayout()V",
+        "sRoutePage(Ljava/lang/Object;II)V",
+        "sSrPage(I)V",
+        "sSrPageRequest(IZ)V",
+        "sSrPageWrite()V",
+        "setOverridePage(IZ)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11;",
+      "methods": [
+        "onAnimationEnd(Landroid/animation/Animator;)V",
+        "sPositionEnd()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9;",
+      "methods": [
+        "onAnimationEnd(Landroid/animation/Animator;)V",
+        "sPositionEnd()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/libs/carmanager/CarServiceHelper$3;",
+      "methods": [
+        "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/libs/carmanager/CarServiceHelper;",
+      "methods": [
+        "registADASListener([I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager$2;",
+      "methods": [
+        "run()V",
+        "sSrBoundary(IJ)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;",
+      "methods": [
+        "sSrRequest(Ljava/lang/String;Ljava/lang/Object;)J",
+        "sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread$1;",
+      "methods": [
+        "run()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/LooperUnityThread;",
+      "methods": [
+        "sendMessage(Landroid/car/hardware/CarPropertyValue;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrCardSwitcher;",
+      "methods": [
+        "closeFaultCard(Landroid/car/hardware/CarPropertyValue;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
+      "methods": [
+        "getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
+      "methods": [
+        "handleUnityReceiveMessage(Ljava/lang/String;)V",
+        "init()V",
+        "onDestroy()V",
+        "sSrDisplay(I)V",
+        "sSrDisplayCallback(Ljava/lang/Object;)V",
+        "sendCarPropertyValue(Landroid/car/hardware/CarPropertyValue;)V",
+        "sendSRData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V",
+        "setCurrSrStatus(Z)V",
+        "setUnityPaused(Z)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/view/LeftCardWarnViewHelper;",
+      "methods": [
+        "lambda$setAdasIds$0([I)V",
+        "onChangeEvent(Landroid/car/hardware/CarPropertyValue;)V",
+        "onConnectSuccess()V",
+        "onDisconnect()V",
+        "onErrorEvent(II)V",
+        "sendCanSignalToUnity(Landroid/car/hardware/CarPropertyValue;)V",
+        "setAdasIds([I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/view/UnityViewHelper;",
+      "methods": [
+        "hideSurfaceView()V",
+        "init(Landroid/widget/FrameLayout;Landroid/widget/FrameLayout;Landroid/app/Activity;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$SendCanSignalListener;Lcom/hozonauto/sr/view/LeftCardWarnViewHelper$ApaCanSignalListener;)V",
+        "onDestroy()V",
+        "onPause()V",
+        "onResume()V",
+        "onWindowFocusChanged(Z)V",
+        "sPositionShow(Landroid/view/SurfaceView;)V",
+        "sSrFocus(IZ)V",
+        "sSrObserve(I)V",
+        "sSrSurface(I)V",
+        "showSurfaceView()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/sr/unity/data/EnvironmentData;",
+      "methods": [
+        "makeDecisionPts()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/cardlist/CardRouterManager;",
+      "methods": [
+        "startMedia(I)V",
+        "startPlayActivity(II)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;",
+      "methods": [
+        "reset()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;Landroid/os/Handler;)V",
+        "onChange(ZLandroid/net/Uri;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;Landroid/os/Handler;Landroid/content/ContentResolver;)V",
+        "onChange(ZLandroid/net/Uri;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;",
+      "methods": [
+        "onProgressChanged(Landroid/widget/SeekBar;IZ)V",
+        "onStartTrackingTouch(Landroid/widget/SeekBar;)V",
+        "onStopTrackingTouch(Landroid/widget/SeekBar;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5;",
+      "methods": [
+        "onClick(Landroid/view/View;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;",
+      "methods": [
+        "<init>(Landroid/view/View;)V",
+        "initMusicCardSize()V",
+        "initNetEaseSource()V",
+        "lambda$initListener$1(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "lambda$new$0$DockCardMediaHolder(II)V",
+        "onMusicCardSizeChanged(Z)V",
+        "updateLyric(ILjava/util/List;)V",
+        "updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+        "updateProgress(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaManager;",
+      "methods": [
+        "addMediaInfo(ILcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+        "getCurrentMode()I",
+        "getSourceName(I)Ljava/lang/String;",
+        "mediaInfoChanged(I)V",
+        "mediaProgressChanged(I)V",
+        "removeMediaInfo(I)V",
+        "setCurrentMode(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
+      "methods": [
+        "lambda$onMediaInfoChanged$2$MediaStatusManager$5(I[BZ)V",
+        "lambda$onMediaSourceChanged$4(I)V",
+        "onLyricChanged(ILjava/util/List;)V",
+        "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+        "onMediaSourceChanged(I)V",
+        "onPlayStateChanged(IZ)V",
+        "onProgressChanged(I)V",
+        "onRepeatModeChanged(II)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "methods": [
+        "controlChangeFavState(I)V",
+        "controlChangeRepeatMode(I)V",
+        "controlMediaNext(I)V",
+        "controlMediaPause(I)V",
+        "controlMediaPlay(I)V",
+        "controlMediaPosition(II)V",
+        "controlMediaPrev(I)V",
+        "lambda$controlChangeFavState$16$MediaStatusManager(IZ)V",
+        "lambda$controlChangeRepeatMode$15$MediaStatusManager(II)V",
+        "lambda$controlMediaNext$13$MediaStatusManager(I)V",
+        "lambda$controlMediaPause$11$MediaStatusManager(I)V",
+        "lambda$controlMediaPlay$10$MediaStatusManager(I)V",
+        "lambda$controlMediaPosition$14$MediaStatusManager(II)V",
+        "lambda$controlMediaPrev$12$MediaStatusManager(I)V",
+        "lambda$onMediaServiceConnected$2$MediaStatusManager()V",
+        "lambda$openMusicApp$9$MediaStatusManager(II)V",
+        "lambda$updateCurCard$8$MediaStatusManager(I)V",
+        "mediaInfoChanged(IZ)V",
+        "openMusicApp(II)V",
+        "updateCurCard(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;)V",
+        "run()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;",
+      "methods": [
+        "<init>(Landroid/content/Context;)V",
+        "lambda$onBindViewHolder$0(ILandroid/view/View;)V",
+        "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)V",
+        "onClick(Landroid/view/View;)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)V",
+        "onSoundTypeSelect(I)V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable;",
+      "methods": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;)V",
+        "run()V"
+      ]
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;",
+      "methods": [
+        "access$600(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;I)V",
+        "access$600(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper;ILjava/lang/Object;)V",
+        "getNextSourceName(I)Ljava/lang/String;",
+        "init(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBinding;)V",
+        "initSoundIconPics()V",
+        "initSoundIconRecyclerView()V",
+        "initSoundIconView()V",
+        "lambda$setOnAudioSourceSelect$0$SoundIconViewHelper(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;)V",
+        "setCurrentSource(I)V",
+        "setHasNetEaseSource(Z)V",
+        "setOnAudioSourceSelect(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect;)V",
+        "showCurIcon(I)V",
+        "showIconView(ZZZ)V",
+        "soundItemSelect(I)V",
+        "soundItemSelect(ILjava/lang/Object;)V"
+      ]
+    }
+  ],
+  "finalArchiveChanges": [
+    "res/layout/dock_card_item_media.xml",
+    "res/layout/dock_card_media_cover_or_lyric.xml"
+  ],
+  "finalFeatureStaticChecks": {
+    "errors": [],
+    "unresolvedInheritedMembers": [
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+        "member": "notifyDataSetChanged()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setTextSize(IF)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setGravity(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setIncludeFontPadding(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setPadding(IIII)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setBackgroundColor(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setMaxLines(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setOnClickListener(Landroid/view/View$OnClickListener;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setVisibility(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getContext()Landroid/content/Context;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getPaint()Landroid/text/TextPaint;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getPaint()Landroid/text/TextPaint;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getPaint()Landroid/text/TextPaint;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getLayoutParams()Landroid/view/ViewGroup$LayoutParams;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getParent()Landroid/view/ViewParent;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getParent()Landroid/view/ViewParent;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setOnClickListener(Landroid/view/View$OnClickListener;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setOnLongClickListener(Landroid/view/View$OnLongClickListener;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "post(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getContext()Landroid/content/Context;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "getContext()Landroid/content/Context;",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setText(Ljava/lang/CharSequence;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setContentDescription(Ljava/lang/CharSequence;)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setTextColor(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setVisibility(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setEnabled(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setVisibility(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "setEnabled(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "target": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+        "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setClickable(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setFocusable(Z)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "setImportantForAccessibility(I)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "isAttachedToWindow()Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getVisibility()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWindowVisibility()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getHeight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "postDelayed(Ljava/lang/Runnable;J)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getWidth()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "removeCallbacks(Ljava/lang/Runnable;)Z",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "invalidate()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+        "member": "notifyDataSetChanged()V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getLeft()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getTop()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getRight()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "getBottom()I",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+        "member": "layout(IIII)V",
+        "reason": "may resolve in external ancestor; needs review"
+      },
+      {
+        "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+        "target": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+        "member": "notifyDataSetChanged()V",
+        "reason": "may resolve in external ancestor; needs review"
+      }
+    ],
+    "counts": {
+      "methods": 1473,
+      "invoke": 10638,
+      "booleanFields": 706,
+      "wideOperands": 4334,
+      "localMembers": 4635
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "nativeLibrariesUnchanged": [
+    {
+      "path": "lib/arm64-v8a/libRSSupport.so",
+      "sha256": "6005805edbe1aae53d6eb9f8299e120c6364056933fdaacd2b8472701f0ce01a",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libffavc.so",
+      "sha256": "6d9101d6dbd0145b25921639386c5232d7c352946b6ba486601d03380d7ddb49",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libil2cpp.so",
+      "sha256": "04bd387011fe0ae7abb355b96af1377bb17798c3ea1a3338a482174fa594fe66",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmain.so",
+      "sha256": "84023d99e962cf9caf75e1a0465e09587dac1c889b319cde203d5699535b562d",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libmmkv.so",
+      "sha256": "5b472aad3f567f186131b1872d8caba4916d066fd86509b97f32a305b90e61aa",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libpag.so",
+      "sha256": "dd9e97d466c878d0018d42cab437246fec3ee23ce5bdde207588c55f8b23d714",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni.so",
+      "sha256": "78431e398edb78091f31079f47478df270d50e32c2bc52869542db17ec7c1c03",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/librsjni_androidx.so",
+      "sha256": "bb99c864b4427cecc24840b6712a3270e3eb3c8cee216943145745c0d8c2c3f5",
+      "originalUnchanged": true
+    },
+    {
+      "path": "lib/arm64-v8a/libunity.so",
+      "sha256": "0fffd451abfc4f6bd289c58478eb5f5f1b2f6cead96ef250d17120e0a3d74059",
+      "originalUnchanged": true
+    }
+  ],
+  "identityAndCompatibilityUnchanged": true,
+  "historicalSixHostSnapshotsUnchanged": true,
+  "authorizedHostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "buildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "runtime": {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-2rykf3ur\\multiwindow-05.33.33-20261112-184419814.apk",
+    "apkSha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+    "signature": {
+      "verified": true,
+      "certificateSha256": [
+        "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+      ],
+      "verifier": "apksigner",
+      "contentSignatureVerified": true
+    },
+    "runtimeClassVerified": true,
+    "runtimeVersion": 1,
+    "runtimeDex": "classes.dex",
+    "canonicalSmaliSha256": "bab6165dab41ee5c9bf8f40dbfdaad9ca361e49cc70c92371f02263afb7ee1c0",
+    "entriesVerified": true,
+    "entry": [
+      {
+        "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+        "dex": "classes2.dex",
+        "verified": true,
+        "instructionIndex": 1,
+        "placement": "afterFrameworkSuper",
+        "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "prefixEvidence": [
+          "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+        ],
+        "notInHostCatch": true,
+        "beforeHostInitialization": true
+      }
+    ],
+    "entries": [
+      {
+        "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+        "dex": "classes2.dex",
+        "verified": true,
+        "instructionIndex": 1,
+        "placement": "afterFrameworkSuper",
+        "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "prefixEvidence": [
+          "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+        ],
+        "notInHostCatch": true,
+        "beforeHostInitialization": true
+      }
+    ],
+    "abis": [
+      "arm64-v8a"
+    ],
+    "librarySha256": {
+      "arm64-v8a": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b"
+    },
+    "libraries": {
+      "arm64-v8a": {
+        "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+        "dependencies": [
+          "libc.so",
+          "libdl.so",
+          "liblog.so",
+          "libm.so"
+        ],
+        "elf16KAligned": true,
+        "elfClass": 64,
+        "elfMachine": 183,
+        "jni": "Java_com_netamade_aep_RuntimeInjector_nativeInitialize",
+        "zipStored": true,
+        "zipDataOffset": 138477568,
+        "zip16KAligned": true,
+        "bundleVerified": true
+      }
+    },
+    "dex": [
+      {
+        "dex": "classes.dex",
+        "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+        "classes": 5503
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "ba592c6c81fe219898da20862359dd42e1b9bb481dc577af44598404a52d1b5d",
+        "classes": 772
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "2a31cf533b7c3266f8f4863655a63a180eda5f756b8ddcae0ba0ed7ffee1ac12",
+        "classes": 5002
+      }
+    ],
+    "dexZip16k": true,
+    "allDexScanned": true,
+    "tools": {
+      "java": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T184333282\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T184333282\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+      "javac": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T184333282\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T184333282\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+      "apktoolJar": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "apksigner": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat"
+    },
+    "runtimeVerified": false,
+    "allOriginalComponentsReviewed": false,
+    "reviewRequired": "AI 需对照原始 Manifest/继承/进程完成全部原注册组件入口矩阵；指定方法的静态前缀不证明所有进程、PM 缓存、包可见性或实际运行",
+    "cleanup": "retained",
+    "retainedWork": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T184333282\\temp\\aep-final-apk-j07h3_e8"
+  },
+  "aepCreate": {
+    "file": "多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+    "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+    "filesize": 207366438,
+    "headerSha256": "c948989bee6219219fb8269dda2e897fe9911442a2ebe538913ab1848dab5dbe",
+    "formatVersion": 2,
+    "apkSha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+    "apkSize": 207349766,
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": true,
+    "envelopeVerified": false,
+    "apkSignatureVerified": true,
+    "releaseId": "multiwindow-05.33.33-20261112-184419814",
+    "keyId": "aep2-platform-1",
+    "recipientKeyId": "aep2-platform-1",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "hostMinVersionCode": 228,
+    "verificationScope": "author-create-self-check",
+    "authorProfileSha256": "2cba9f5fb32ab6a9e59af805ff99bcff74472033f5dc507ed67af6cc9974383b",
+    "platformPublicKeySha256": "0b7d0f33f20790d228189a571f8f07f8b609c0fe31bad94e68ea4e24ac32ec6f",
+    "platformConfigSha256": "728ba0552b632c90b7a0cf3ca8283c048257c3199a8c09e0c797e29af72ece41"
+  },
+  "independentStructureExitCode": 0,
+  "independentStructure": {
+    "file": "多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+    "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+    "filesize": 207366438,
+    "headerSha256": "c948989bee6219219fb8269dda2e897fe9911442a2ebe538913ab1848dab5dbe",
+    "formatVersion": 2,
+    "apkSha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+    "apkSize": 207349766,
+    "headerVerified": true,
+    "loaderSchemaVerified": true,
+    "payloadVerified": false,
+    "envelopeVerified": false,
+    "apkSignatureVerified": false,
+    "releaseId": "multiwindow-05.33.33-20261112-184419814",
+    "keyId": "aep2-platform-1",
+    "recipientKeyId": "aep2-platform-1",
+    "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "hostMinVersionCode": 228,
+    "verificationScope": "structure-signature-only",
+    "metadata": {
+      "schemaVersion": 2,
+      "author": {
+        "id": "muwindown",
+        "name": "Pan",
+        "contact": "",
+        "homepage": "",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEZAUWsD4k3c/4xs6n4XjJyAqP4WoS0gAzO6jsKURp4b9HJFaGhwPQMBEah2aoOTqvippN9SD6fDoR2oCcvYPvBA=="
+      },
+      "enhancementId": "com.hozonauto.multiwindow",
+      "releaseId": "multiwindow-05.33.33-20261112-184419814",
+      "name": "多窗口桌面",
+      "package": "com.hozonauto.multiwindow",
+      "updateTime": "2026-11-12 18:44:19",
+      "description": "V1.3.1\n【增强修订】V2.0.22（搜词候选歧义诊断）\n【本轮诊断】真实搜词请求最多记录前三候选的字段校验、时长差、专辑关系与请求内匿名分组，复用现有本地有界日志并配套离线导出，不记录曲名、歌手、专辑或歌词正文。诊断失败保留原搜词返回和异常；旧日志导出兼容。匹配规则保持，候选不唯一仍可能出现，本包用于取得具体候选差异，未包含消歧、空行清屏或纵向滚动修复；真实新增日志与性能待实车验证。\n【前版保留】V2.0.21选中音源持续观察与吒友循环收藏\n【本轮修复】当前桌面选中的第三方音源在卡片暂时移除期间持续观察；沿Activity生命周期管理监听，恢复卡片时按当前音源、会话和曲目重新核验。补齐失效路由归还观察责任及同音源真实点击升级的交接，拦截旧卡片和旧回调副作用；不主动启动或控制播放器。实际恢复与长期稳定性待实车验证。\n【本轮新增】吒友爱听在已核验公开接口、合法当前会话及状态字段齐备时，复用卡片循环与收藏按钮；真实点击发送明确设置，未知状态不盲切。状态按当前媒体元数据同步，广播回执不直接确认成功。源端接口缺少指定歌曲原子比较，快速切歌竞态仍存在；其他第三方未新增这两按钮适配。\n【本轮诊断】新增有界本地持续观察与吒友控制诊断及离线导出，不记录歌词、曲名、歌手或账号正文。本包未修改经验搜词消歧、空行显示和纵向滚动规则；候选不唯一及车2偶发清屏继续另项闭环。\n【本轮修复】切换至另一播放器并成功绑定后退休旧手动抑制，修订A→B→A跟随；明确选中过的同包播放器清理重开后，通过同身份、同token两次真实播放观察被动恢复卡片，不启动或操控播放器。修复真实原车暂停元数据更新打断保词，允许已接受完整歌词在原车短词遮挡时退休为暂停画面；恢复、拖动、切曲、切源和销毁仍按原身份失效。三项实车结果待验证；未取得歌词、空会话及歧义播放仍不能保证恢复。\n【本轮诊断】首个空播放状态记录同次观察的入口、目录句柄、序号、UID和安装更新时间，复用有界本地日志及离线导出；不记录曲名歌词，不改变空状态和多播放会话裁决。未定位的会话阻断与偶发空白继续按日志闭环，SR恢复沿用户反馈，根因未证明。\n【本轮新增】增加有界SR路由请求关联与远父层观察，帮助定位页面切换、异步调度和父容器状态。配套离线导出保留真实页码和缺失字段；本包只增强诊断，SR无渲染根因与画面恢复尚未证明。\n【本轮新增】增加有界SR位置诊断，记录卡片布局、显示层相关位置和缓存可用性，并提供独立离线导出。未取得的字段明确为空，保留真实有符号页码。本包未增加SR位置恢复修复，车模、道路和环境显示仍需实车证据；新增观察不能证明底层场景绘制、最终事务或画面正常。\n【本轮修复】接入播放音源自动跟随，按实际播放与音源目录状态更新音乐卡片；修复同曲重复元数据导致封面更新被取消的顺序问题。暂停后保留已确认曲目的歌词画面，防止播放位置样本约5秒过期及迟到同值暂停回调引起清词；恢复、拖动、切歌、切源与真实会话关闭仍按身份失效。实际多软件跟随、暂停恢复和长期稳定性待驻车验证。\n【SR诊断】新增页面、生命周期、显隐、桥接请求与回调的有界本地诊断及离线导出；当前车模、道路和环境空白的恢复修复仍在核实，本包不宣称已解决SR渲染故障。该前序SR诊断增量未新增严格原生供词或第三方循环、收藏适配。\n【歌词稳定性诊断】新增供词、播放缓存、请求、显示提交与绘制状态的本地诊断；健康和事件分别两卷，每卷最多1MB，重复成功及失败合并。健康快照随既有活动回调约30秒采样，静默或休眠期间不保证持续记录。未记录歌词、曲名和歌手原文；新增离线健康导出器。偶发无词根因及长期留存、性能、真实显示待实车验证；本轮不改变匹配、重试、播放、SR或严格原生供词规则。\n【本轮音乐诊断】新增有界搜词形态和候选筛选计数，便于定位未匹配或歧义；不记录曲名歌手原文，不放宽匹配条件。离线导出器隔离无效新版记录，保留既有统计。修复展开音源栏与曲名歌手区域重叠；真实触摸、主题及诊断样本待驻车验证。该前序诊断未新增严格原生供词。\n【本轮歌词】首句开始前在歌词框中间显示等待提示、下一行按歌手普通色预览已读取首句；到时间后沿原进度高亮。覆盖开头空时间行与合法第三方会话经验歌词，保留文档空行及时间戳、曲中休止、身份和匹配规则，不把预览计为歌词成功。未新增严格原生供词或合成片头元信息；大小卡和主题像素待实车验证。\n【音乐卡片】小卡默认隐藏进度条，为歌词留出空间；大卡保留既有进度。歌手栏仅显示歌手，外部搜词等待与失败状态移至歌词框，状态不计为歌词显示成功。音源管理补充Media3服务及已有合法授权下的系统播放会话发现，加入状态以桌面实际音源列表为准；原厂仅备注、不按包名强映射，原厂及第三方均可增减，移除选择持久保留。实际像素、发现和连接能力待驻车验收。\n【生命周期】ROADTEST接收器由当前Activity持有并在销毁时释放；重复初始化先释放旧注册，旧Activity销毁不影响新实例，旧接收器回调不再执行命令。保留既有八命令、权限方式与换边广播；实车生命周期与布局效果待验。\n【歌词主题色】当前高亮句使用原厂歌名当前文字颜色，其余歌词使用歌手当前文字颜色；初始化与绘制前同步，颜色相同时不重复刷新。沿用原厂主题更新，暂停播放也可随主题刷新；实车切换效果待验收。\n【本次修复】外部音源小卡歌词区域最低高度由90px调整为75px，以适配实测80px空隙；沿用三行自适应绘制，原厂音源与大卡阈值保持。补齐布局拒绝、检索空结果、曲名、歌手、候选信息及版本时长不匹配的固定原因；经验匹配规则保持，实车像素与遮挡仍待验证。\n【网易可用性诊断】被动观察原厂安装标记读取、变化通知、helper开关和source8目录结果，区分missing、0、1、other及未观察；使用有界后台F10队列和独立离线导出。保持原厂等于1门控，不写设置、不自动修复安装标记；这些日志无法追溯历史写入者，语音与列表恢复需实车另验。\n【本次诊断】增加原有LCA/AVM属性订阅、注册、接收、门控、切卡和Unity桥调用的有界F10阶段记录；导航采集增加有界worker阶段、覆盖/截断和写入质量收据。只观察原逻辑，不改变告警阈值、转向控制、原厂灯效或导航有效性判断。调用返回不代表画面/声音成功；未新增蓝绿色小灯，消费者仍未验证。\n【既有音源管理】展开音源栏末尾增加＋，发现当前用户已安装的音源并管理加入/移除与持久化。打开应用、合法媒体连接、播放控制和歌词分别显示能力；新增或已加入不代表歌词可用。保留V2.0.9卡内歌词绘制修复。\n【歌词】按已授权原经验路径接入原车窗口及有界联网补词；标题/歌手/时长匹配后解析完整LRC，切源/切歌/seek/销毁取消旧请求。匿名回调仍无法严格证明源端身份，可能有切换后晚到旧词或旧进度；严格源适配另在研发，不标严格防串词通过。\n【布局】恢复紧凑歌名/歌手/小封面、圆盘上移及下方歌词区域，大卡最多五行；保留测量与无可用区域回退。实际字号、触摸、主题与可见性待驻车验证。\n【第三方音源】汽水、风火轮及用户添加的公开音源按安装、启动、合法服务和当前播放会话能力工作；连接失败显示原因，切换/断开释放旧连接及回调。Browser失败后仅在宿主已有合法系统媒体控制权限且选中应用唯一会话时兼容连接；按真实会话元数据走既有经验搜词并显示卡内歌词。连接、控制、经验匹配与严格源端供词分开判定，不绕过权限或签名，实车支持仍待逐源核实。\n【本地音乐诊断】有界后台队列复用F10两卷日志，记录源、选择/连接代次、请求/文档、清词、宿主和绘制事件，可离线导出时间线。已注册应用使用稳定包名键，额外最多64源，超限显式计数；不保存歌词、曲名、歌手、VIN、账号、token或私有路径，不上传，不改导航采集意愿。绘制记录不代替实际像素验收。\n【稳定性修复】静态目标为空时跳过诊断首项读取，避免该诊断在正常空组输入下中断后续处理；非空组日志保持。此修订仅增加两处长度保护，不调整轨迹算法、Unity缺口策略或LCC显隐。真实触发与长期运行仍待实车验收。\n【按钮状态】修复ADAS常显关闭后重建时初图仍为开启，以及广播或其他既有入口改选项后自定义按钮图标不同步。沿用原图标和选项含义，仅刷新现有按钮；原四按钮位置、点击、采集、权限和车辆逻辑保持。图标显示当前选项，偏好仍沿用原保存方式；实际页面与重建效果待实车验收。\n【采集入口】车况第二页原四按钮区域增加透明可见文字按钮，显示关闭、等待、进行中、异常；首次关闭，点击保存启用意愿，长按查看原因。布局后测量位置并避开已有交互；入口不可用则暂停新采样。仅驻车时操作。\n【恢复与停止】独立偏好持久化；重启先等待入口与有效数据，近期有效输入、配对输出且写入成功后显示进行中。停止撤销采样、清队列、等待在途复制与写入；保存失败明确提示。原F1开关不受影响。\n【本地预算】导航采集目录 /storage/emulated/0/Download/zq-log/Mutwindown/nav-collection/，样本最多1Hz、单条16384字节，健康记录最多1Hz/512字节；4个待处理快照、4条待写样本和1条合并健康槽有界。每卷10000000字节、最多5卷；追加时清理mtime超过3天的本通道文件。低空间100MB暂停、150MB恢复阈值，失败至少30秒再试。50MB峰值约49分钟，3天是年龄上限而非保留保证。\n【数据边界】仅现有SR白名单字段、输出、状态及门控，不新增车辆订阅，不采集VIN/账号/精确位置/路线，不上传。用独立编号与runnable关联，检测输入变化及原线程并发；诊断记录不伪装健康样本。来源时钟单位、坐标和Unity画面仍待实车验证。\n【既有能力】保留F10每卷10MB最多2新格式卷，F1每卷10MB最多5卷及追加时3天清理，原状态修复、导航计算、LCC/NNP显示规则、四按钮、作者/增强ID/VIN模式、证书、原厂SO与兼容条件。严格歌词源接口及其余地图工单继续。\n【验证边界】离线编译、静态门禁、最终签名APK全DEX/资源/运行库和AEP自检与独立结构核验不代替实车。首次上车须核对入口、启停、真实文件回读及恢复，短样本合格后自然用车积累。【本轮新增诊断】旧手动抑制退休、选中音源自动恢复的确认/拒绝/结果、真实暂停回执确认、完整歌词暂停保留及失效均有固定事件；本地有界日志和离线导出，监控同时保留跟随域。新增事件落盘及实车效果待验证。\n",
+      "compatibility": {
+        "allOf": [
+          {
+            "property": "ro.hozon.car.assembly.version",
+            "equals": "05.33.33"
+          },
+          {
+            "property": "ro.hozon.car.code",
+            "equals": "5"
+          }
+        ],
+        "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+        "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+      },
+      "apkSha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+      "apkSize": 207349766,
+      "activationMode": "vin",
+      "recipientKeyId": "aep2-platform-1",
+      "noncePrefix": "v40W4FrtrSY=",
+      "hostMinVersionCode": 228
+    }
+  },
+  "historicalOutUnchanged": true,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+      "size": 207349766,
+      "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+      "size": 207366438,
+      "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.json",
+      "size": 2170232,
+      "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.aep.json",
+      "size": 1228,
+      "sha256": "bf53c5650a49cf919181d6d1502d5fa70a9c1cbee61949a53a241531294dfdfd"
+    }
+  ],
+  "runtimeVerified": false,
+  "boundary": "仅静态生成/编译/最终APK/签名/运行库及AEP检查；未运行单元测试、ART/设备/Unity/轮转/多进程/磁盘故障/时间回拨/冲突耗尽/生命周期/同步I/O性能、AEP full信封解密。未推车安装发布提交；路径替换竞态及跨线程非原子快照仍存在。"
+}

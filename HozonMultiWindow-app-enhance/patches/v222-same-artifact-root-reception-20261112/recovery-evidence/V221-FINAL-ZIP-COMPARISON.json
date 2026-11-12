@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "scope": "signed-apk-zip-entry-bytes-and-aep-identity",
+  "baselineRevision": "V2.0.21",
+  "baselineBuildId": "multiwindow-05.33.33-20261112-162212652",
+  "baselineApkSha256": "6759773f4dd202cb2d2a3b578b4a6f7220ff3371808162f3e9b660f8e15b4ddd",
+  "newRevision": "V2.0.22",
+  "newBuildId": "multiwindow-05.33.33-20261112-184419814",
+  "newApkSha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+  "baselineEntries": 3111,
+  "newEntries": 3111,
+  "delta": {
+    "META-INF/APP-ENHA.RSA": {
+      "beforeSha256": "3a5823c4af83649aac84dbb05bdf53d0ca45b64560772193377a74e4419a4c0f",
+      "afterSha256": "0f661f5c2af3a7445674d5d3b05ffa776f45b7906db7fcfff9d8e0e0668d79c6"
+    },
+    "META-INF/APP-ENHA.SF": {
+      "beforeSha256": "a8298c4d372150f15986f830719b80b216fba2ce41c1db305f0950890fa0e82e",
+      "afterSha256": "732f9dcb365a71607820930564b694d65f31d446e8381d04815a13d40b3c6cee"
+    },
+    "META-INF/MANIFEST.MF": {
+      "beforeSha256": "01d1a248d366671fe20860aab8ae76a3335b200f157ba2628a8f4879d5224979",
+      "afterSha256": "fd1e786ee4528ea445e980733f59adf69506b7364f3cad8d6eb4ee3e906c7281"
+    },
+    "classes3.dex": {
+      "beforeSha256": "1e07899ab4935b14c4e5d41c6e828ff4b1c4bad6b091bfd853b913fdf1883530",
+      "afterSha256": "2a31cf533b7c3266f8f4863655a63a180eda5f756b8ddcae0ba0ed7ffee1ac12"
+    }
+  },
+  "nonSignatureChanges": [
+    "classes3.dex"
+  ],
+  "aepIdentityFieldsUnchanged": [
+    "enhancementId",
+    "authorKeyFingerprint",
+    "activationMode",
+    "hostMinVersionCode",
+    "authorProfileSha256",
+    "platformPublicKeySha256",
+    "platformConfigSha256"
+  ],
+  "manifestResourcesAndNativeLibrariesByteEqual": true,
+  "methodLevelV221ComparisonRun": false,
+  "runtimeVerified": false,
+  "boundary": "ZIP entry bytes exclude APK signing blocks and archive metadata; the unchanged original verifier separately enforces the historical 1857 cumulative baseline."
+}

@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\.work\reverify-v222-recovery-20261112T195225251417-44604\temp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\.work\reverify-v222-recovery-20261112T195225251417-44604\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData
