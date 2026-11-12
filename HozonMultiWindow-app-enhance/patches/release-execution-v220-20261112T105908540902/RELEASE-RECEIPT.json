@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "at": "2026-11-12T11:34:30.196+08:00",
+  "revision": "V2.0.20",
+  "buildId": "multiwindow-05.33.33-20261112-110056314",
+  "userComparisonBaseline": {
+    "label": "1109-1433",
+    "revision": "V214",
+    "buildId": "multiwindow-05.33.33-20261109-143339633",
+    "aep": "多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep",
+    "preciseOldNewSignedApkComparisonOwner": "main thread; not performed by this build execution"
+  },
+  "sourceCommit": "7edcef47ed7c1f8857b1a016fcaeddb427561665",
+  "freeze": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\three-bug-mainline-integration-r2-20261112\\FREEZE.json",
+    "size": 2898390,
+    "sha256": "84824fec69cff9e5125f6ea557adfbd66a6c4d03695a33f569fd3e03b07e4c02"
+  },
+  "inputSetSha256": "f41664088f68ffcea70758b78661c745d59f73797dab317bf75f51be7c9a2230",
+  "inputCount": 14647,
+  "executionDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902",
+  "originalAuditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938",
+  "actualEntryCommand": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+  ],
+  "entryPid": 5572,
+  "toolSession": {
+    "launchTerminalChunk": "737c24",
+    "sessionId": 70558,
+    "freezeCheckPid": 6116,
+    "completeReleaseEntryPid": 5572,
+    "executionDirectory": "E:/muwindown/HozonMultiWindow-app-enhance/patches/release-execution-v220-20261112T105908540902",
+    "sourceThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+    "headNote": "The source commit is 7edcef47ed7c1f8857b1a016fcaeddb427561665. Main thread reports HEAD e497de8516938a8a59527962917aa6ffe69ed461 contains only FREEZE itself; no rollback or FREEZE modification."
+  },
+  "completeEntryInvocationCount": 1,
+  "exitCodes": {
+    "initialFreezeCheck": 0,
+    "completeEntry": 0,
+    "buildAep": 0,
+    "finalVerification": 0,
+    "independentAepStructure": 0,
+    "postFreezeCheck": 0
+  },
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.apk",
+      "size": 207300614,
+      "sha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1100.aep",
+      "size": 207315663,
+      "sha256": "45c5537eb46002ad09de32a13dd10af9b84fdd3289cf4d139bf9a351758abe04"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.json",
+      "size": 2165843,
+      "sha256": "7f9026df05350f28b647094383eda0ea561a00a23ef497bd9ec95a60cdd62b78"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.aep.json",
+      "size": 1228,
+      "sha256": "2245a81bcecdadacc30eff4bb574a5291f287b3124559f22d106bc55bc087f4d"
+    }
+  ],
+  "originalAuditCopies": [
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\aep-structure.stderr.txt",
+        "size": 262,
+        "sha256": "d2fe57577d49e224c94716e76b47be34a0c755b42ddcc4d3756ba82d3f56799e"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\aep-structure.stderr.txt",
+        "size": 262,
+        "sha256": "d2fe57577d49e224c94716e76b47be34a0c755b42ddcc4d3756ba82d3f56799e"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\aep-structure.stdout.json",
+        "size": 12335,
+        "sha256": "3cb5125ca13a3423afb5ce2675d4e673acdd6c5f575d35b88b1bb0b6300ad741"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\aep-structure.stdout.json",
+        "size": 12335,
+        "sha256": "3cb5125ca13a3423afb5ce2675d4e673acdd6c5f575d35b88b1bb0b6300ad741"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\build-console.log",
+        "size": 686,
+        "sha256": "2abe6608c769de356f46dcdc50043d80a9d7b1d93de9879c82541b3bccbc733c"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\build-console.log",
+        "size": 686,
+        "sha256": "2abe6608c769de356f46dcdc50043d80a9d7b1d93de9879c82541b3bccbc733c"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\build-result.json",
+        "size": 1290,
+        "sha256": "14b26372e940965be449909ee4a77d291f5e6fe60ee7fb039abd67a8d7d702e9"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\build-result.json",
+        "size": 1290,
+        "sha256": "14b26372e940965be449909ee4a77d291f5e6fe60ee7fb039abd67a8d7d702e9"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\entry-result.json",
+        "size": 233,
+        "sha256": "0042eca674ed6e1ab9cabae46fab458511d5798b3720c40ecda92c0caeb78e07"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\entry-result.json",
+        "size": 233,
+        "sha256": "0042eca674ed6e1ab9cabae46fab458511d5798b3720c40ecda92c0caeb78e07"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\final-feature-static-checks.json",
+        "size": 20917,
+        "sha256": "df3c75405898988e4dfd6f42e05fe1414f24d61581a50c6d610543366e2258cc"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\final-feature-static-checks.json",
+        "size": 20917,
+        "sha256": "df3c75405898988e4dfd6f42e05fe1414f24d61581a50c6d610543366e2258cc"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\final-verification.json",
+        "size": 168623,
+        "sha256": "fcda994725242bdc4eba40f5913725a522ccc6b38cff94ccab2a6ed3c3cd118d"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\final-verification.json",
+        "size": 168623,
+        "sha256": "fcda994725242bdc4eba40f5913725a522ccc6b38cff94ccab2a6ed3c3cd118d"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\integration-result.json",
+        "size": 3123982,
+        "sha256": "ad5de5e4e62a6fffe930845d319361270d0e8bc7bcccebf652c0735202c48d96"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\integration-result.json",
+        "size": 3123982,
+        "sha256": "ad5de5e4e62a6fffe930845d319361270d0e8bc7bcccebf652c0735202c48d96"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\invocation.json",
+        "size": 3094833,
+        "sha256": "45fb0301c0c9d00faf7cc71894c8e73bf1b42110c627d2c03ec553b337e61e80"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\invocation.json",
+        "size": 3094833,
+        "sha256": "45fb0301c0c9d00faf7cc71894c8e73bf1b42110c627d2c03ec553b337e61e80"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\static-checks.json",
+        "size": 20917,
+        "sha256": "62d8b1dbf30208f5695799d78c66018190a61e29145310c155d70e13e5847baf"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\static-checks.json",
+        "size": 20917,
+        "sha256": "62d8b1dbf30208f5695799d78c66018190a61e29145310c155d70e13e5847baf"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\tool-versions.json",
+        "size": 3105,
+        "sha256": "0ae189b4c2f7a3d156b4f2f2bae5058b60c28e1a8cbb2e224a80f3b5c5e83d47"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\tool-versions.json",
+        "size": 3105,
+        "sha256": "0ae189b4c2f7a3d156b4f2f2bae5058b60c28e1a8cbb2e224a80f3b5c5e83d47"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\verify-console.log",
+        "size": 18024,
+        "sha256": "324c767099899f26b7039010f30536e29f4e965c96f1b4f92bc3b4832f845f92"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\verify-console.log",
+        "size": 18024,
+        "sha256": "324c767099899f26b7039010f30536e29f4e965c96f1b4f92bc3b4832f845f92"
+      }
+    }
+  ],
+  "buildStepLogCopies": [
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\aep-check.log",
+        "size": 1222,
+        "sha256": "2c3c6a550524f778097ab856c2c1a48513f192771fce7602f34fd82dcced7ad3"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\aep-check.log",
+        "size": 1222,
+        "sha256": "2c3c6a550524f778097ab856c2c1a48513f192771fce7602f34fd82dcced7ad3"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\aep-create.log",
+        "size": 1498,
+        "sha256": "967dddf29f0df06efd36f466ad691515ce8bdc049a3d263c28c8ee811c24ea14"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\aep-create.log",
+        "size": 1498,
+        "sha256": "967dddf29f0df06efd36f466ad691515ce8bdc049a3d263c28c8ee811c24ea14"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\apk-check.json",
+        "size": 4523,
+        "sha256": "f4fede92ca7f2ca5f186b42c23e1853e35eb3da6899ba978e42a6d618d4073d2"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\apk-check.json",
+        "size": 4523,
+        "sha256": "f4fede92ca7f2ca5f186b42c23e1853e35eb3da6899ba978e42a6d618d4073d2"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\apk-check.log",
+        "size": 4603,
+        "sha256": "4e442a66011098d8011539d6ee11063d7ffe57e4bea2c785bebbf258c5aa19b7"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\apk-check.log",
+        "size": 4603,
+        "sha256": "4e442a66011098d8011539d6ee11063d7ffe57e4bea2c785bebbf258c5aa19b7"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\apk-sign.log",
+        "size": 1107,
+        "sha256": "84d961ad1f20186abb2c6dceccbda3648a9fade8d0c3123e524e1dfdc7827905"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\apk-sign.log",
+        "size": 1107,
+        "sha256": "84d961ad1f20186abb2c6dceccbda3648a9fade8d0c3123e524e1dfdc7827905"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\apktool-build.log",
+        "size": 973,
+        "sha256": "6273f42e8352a98c69596b5128f2eb05fc0de4ddc2883d0e5d9c7ea3e378094f"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\apktool-build.log",
+        "size": 973,
+        "sha256": "6273f42e8352a98c69596b5128f2eb05fc0de4ddc2883d0e5d9c7ea3e378094f"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\cleanup-retained.json",
+        "size": 204,
+        "sha256": "cc2898ab1f36824be75031ebad14277c2f346523e8eb61490b4225f427285766"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\cleanup-retained.json",
+        "size": 204,
+        "sha256": "cc2898ab1f36824be75031ebad14277c2f346523e8eb61490b4225f427285766"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\metadata.json",
+        "size": 11190,
+        "sha256": "fec38a9cedf9030d9d6e3c70cdfdcd53da726dc4a46c6cece4ec45d13747cf8c"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\metadata.json",
+        "size": 11190,
+        "sha256": "fec38a9cedf9030d9d6e3c70cdfdcd53da726dc4a46c6cece4ec45d13747cf8c"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.aep.json",
+        "size": 1228,
+        "sha256": "2245a81bcecdadacc30eff4bb574a5291f287b3124559f22d106bc55bc087f4d"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.aep.json",
+        "size": 1228,
+        "sha256": "2245a81bcecdadacc30eff4bb574a5291f287b3124559f22d106bc55bc087f4d"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.json",
+        "size": 2165843,
+        "sha256": "7f9026df05350f28b647094383eda0ea561a00a23ef497bd9ec95a60cdd62b78"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.json",
+        "size": 2165843,
+        "sha256": "7f9026df05350f28b647094383eda0ea561a00a23ef497bd9ec95a60cdd62b78"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\runtime-install.json",
+        "size": 1170,
+        "sha256": "a0d59bdf4bd9267892f799ce410605b0df41d7fcb9e9281afeb7ad68da898721"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\runtime-install.json",
+        "size": 1170,
+        "sha256": "a0d59bdf4bd9267892f799ce410605b0df41d7fcb9e9281afeb7ad68da898721"
+      }
+    },
+    {
+      "original": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\runtime.log",
+        "size": 1250,
+        "sha256": "7439e74060236f1d1bfe2c8d843d5b735e5026c49cf6e69a7fae5abbbdb11f8f"
+      },
+      "copy": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\build-step-logs\\aep-build-d9bescbf\\runtime.log",
+        "size": 1250,
+        "sha256": "7439e74060236f1d1bfe2c8d843d5b735e5026c49cf6e69a7fae5abbbdb11f8f"
+      }
+    }
+  ],
+  "rawOuterStdout": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry.stdout.bin",
+    "size": 1601,
+    "sha256": "1fb53b9cf0b559ba47287f0f066d0259156ad7a39e524634d949b93bd5694f17"
+  },
+  "rawOuterStderr": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry.stderr.bin",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "postFreezeStdout": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\post-freeze-check.stdout.bin",
+    "size": 123,
+    "sha256": "48282a62514a84edb9fc893d2e353487837de2f8526a65c4d39d3d2c2e312d36"
+  },
+  "postFreezeStderr": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\post-freeze-check.stderr.bin",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "launcher": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\run_once.py",
+    "size": 5445,
+    "sha256": "d8de9c62a7375c6d4c9380399c48b7c78596d985f65e25f1e875b4800138d928"
+  },
+  "collector": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\collect_terminal_receipt.py",
+    "size": 10018,
+    "sha256": "52bb12ecd8717a48004b80e24d95ba982e1193ede5526c692fd9ad457fff0f6b"
+  },
+  "freezeUnchanged": true,
+  "historicalOutUnchanged": true,
+  "fullBuildRerun": false,
+  "resigned": false,
+  "verificationRelaxed": false,
+  "productionInputChanges": false,
+  "gitOperations": false,
+  "deviceOperations": false,
+  "remotePublished": false,
+  "runtimeVerified": false,
+  "aepEnvelopeFullDecryptionVerified": false,
+  "pendingDeviceValidation": [
+    "A -> B -> A playback/source/card following",
+    "Explicitly select NETA once -> cleanup -> reopen and play without card click",
+    "Netease timed lyrics -> pause >5/15/30 seconds -> resume/seek/switch without stale lyrics",
+    "New music_diag stages and music_follow persist, capture, and offline-export on real device"
+  ],
+  "remainingBoundaries": [
+    "Cold historical or auto-follow selections do not gain the new explicit same-package recovery authority",
+    "Same-package multi-token, selected null/paused new state and identity changes still require reliable session evidence",
+    "Direct lyric supply/disambiguation and continuity without a card remain follow-up research",
+    "SR behavior was restored following user feedback; its original root cause is not proven"
+  ],
+  "finalVerificationReceipt": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\final-verification.json",
+    "size": 168623,
+    "sha256": "fcda994725242bdc4eba40f5913725a522ccc6b38cff94ccab2a6ed3c3cd118d"
+  },
+  "verificationScopes": {
+    "allFinalDex": [
+      {
+        "dex": "classes.dex",
+        "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+        "classes": 5503
+      },
+      {
+        "dex": "classes2.dex",
+        "sha256": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27",
+        "classes": 772
+      },
+      {
+        "dex": "classes3.dex",
+        "sha256": "542ba7a672bcb03c7f14e1b0b64ad2a3bdb234641f1117eb44e4f2211cdd0e9b",
+        "classes": 4977
+      }
+    ],
+    "finalComparedClassCount": 186,
+    "featureClassCount": 146,
+    "originalNativeLibraryCount": 9,
+    "buildChecks": [
+      "apktool",
+      "signature",
+      "zipalign16K",
+      "finalApkRuntime",
+      "aepCreateSelfCheck",
+      "aepStructure"
+    ],
+    "runtime": {
+      "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.apk",
+      "apkSha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e",
+      "signature": {
+        "verified": true,
+        "certificateSha256": [
+          "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f"
+        ],
+        "verifier": "apksigner",
+        "contentSignatureVerified": true
+      },
+      "runtimeClassVerified": true,
+      "runtimeVersion": 1,
+      "runtimeDex": "classes.dex",
+      "canonicalSmaliSha256": "bab6165dab41ee5c9bf8f40dbfdaad9ca361e49cc70c92371f02263afb7ee1c0",
+      "entriesVerified": true,
+      "entry": [
+        {
+          "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+          "dex": "classes2.dex",
+          "verified": true,
+          "instructionIndex": 1,
+          "placement": "afterFrameworkSuper",
+          "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "prefixEvidence": [
+            "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+            "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+          ],
+          "notInHostCatch": true,
+          "beforeHostInitialization": true
+        }
+      ],
+      "entries": [
+        {
+          "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+          "dex": "classes2.dex",
+          "verified": true,
+          "instructionIndex": 1,
+          "placement": "afterFrameworkSuper",
+          "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+          "prefixEvidence": [
+            "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+            "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+          ],
+          "notInHostCatch": true,
+          "beforeHostInitialization": true
+        }
+      ],
+      "abis": [
+        "arm64-v8a"
+      ],
+      "librarySha256": {
+        "arm64-v8a": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b"
+      },
+      "libraries": {
+        "arm64-v8a": {
+          "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+          "dependencies": [
+            "libc.so",
+            "libdl.so",
+            "liblog.so",
+            "libm.so"
+          ],
+          "elf16KAligned": true,
+          "elfClass": 64,
+          "elfMachine": 183,
+          "jni": "Java_com_netamade_aep_RuntimeInjector_nativeInitialize",
+          "zipStored": true,
+          "zipDataOffset": 138428416,
+          "zip16KAligned": true,
+          "bundleVerified": true
+        }
+      },
+      "dex": [
+        {
+          "dex": "classes.dex",
+          "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+          "classes": 5503
+        },
+        {
+          "dex": "classes2.dex",
+          "sha256": "8580b81274802f28f0f56bbfc15bc39a91c42d86e68d62a074a6d9f80527ee27",
+          "classes": 772
+        },
+        {
+          "dex": "classes3.dex",
+          "sha256": "542ba7a672bcb03c7f14e1b0b64ad2a3bdb234641f1117eb44e4f2211cdd0e9b",
+          "classes": 4977
+        }
+      ],
+      "dexZip16k": true,
+      "allDexScanned": true,
+      "tools": {
+        "java": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+        "javac": "Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
+        "apktoolJar": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "apksigner": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat"
+      },
+      "runtimeVerified": false,
+      "allOriginalComponentsReviewed": false,
+      "reviewRequired": "AI 需对照原始 Manifest/继承/进程完成全部原注册组件入口矩阵；指定方法的静态前缀不证明所有进程、PM 缓存、包可见性或实际运行",
+      "cleanup": "retained",
+      "retainedWork": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\temp\\aep-final-apk-83x3lrdk"
+    },
+    "aepCreate": {
+      "headerVerified": true,
+      "payloadVerified": true,
+      "envelopeVerified": false,
+      "apkSignatureVerified": true,
+      "authorKeyFingerprint": "8c553b9f000d535826d398c326dc26ca2b9488ae90a0d0d28d01ce608381efe2",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "activationMode": "vin",
+      "verificationScope": "author-create-self-check"
+    },
+    "aepStructure": {
+      "headerVerified": true,
+      "loaderSchemaVerified": true,
+      "payloadVerified": false,
+      "envelopeVerified": false,
+      "apkSignatureVerified": false,
+      "verificationScope": "structure-signature-only"
+    }
+  }
+}

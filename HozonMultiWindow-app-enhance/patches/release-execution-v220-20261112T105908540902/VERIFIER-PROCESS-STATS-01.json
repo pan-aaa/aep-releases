@@ -1,0 +1,13 @@
+{
+  "ProcessId": 44156,
+  "ParentProcessId": 5572,
+  "CreationDate": "2026-11-12T11:14:03.780619+08:00",
+  "KernelModeTime": 167812500,
+  "UserModeTime": 863281250,
+  "ReadOperationCount": 89919,
+  "ReadTransferCount": 1814723468,
+  "WriteOperationCount": 6,
+  "WriteTransferCount": 28648864,
+  "WorkingSetSize": 229740544,
+  "ThreadCount": 1
+}

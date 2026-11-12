@@ -1,0 +1,510 @@
+{
+  "startedAt": "2026-11-12T10:59:57.438+08:00",
+  "wrapperPid": 20080,
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "python": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+  "freeze": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\three-bug-mainline-integration-r2-20261112\\FREEZE.json",
+  "expectedFreezeSha256": "84824fec69cff9e5125f6ea557adfbd66a6c4d03695a33f569fd3e03b07e4c02",
+  "freezeSha256": "84824fec69cff9e5125f6ea557adfbd66a6c4d03695a33f569fd3e03b07e4c02",
+  "buildInvocationCount": 1,
+  "deviceOperations": false,
+  "gitOperations": false,
+  "remoteOperations": false,
+  "sourceCommit": "7edcef47ed7c1f8857b1a016fcaeddb427561665",
+  "frozenInputs": 14647,
+  "freezeCheck": {
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\three-bug-mainline-integration-r2-20261112\\freeze_inputs.py",
+      "--check"
+    ],
+    "startedAt": "2026-11-12T10:59:57.468+08:00",
+    "pid": 6116,
+    "exitCode": 0,
+    "endedAt": "2026-11-12T11:00:05.626+08:00"
+  },
+  "outBefore": {
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261104-0104.aep.json": {
+      "bytes": 429,
+      "mtimeNs": 1793725855077289100
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261104-0104.apk": {
+      "bytes": 207042497,
+      "mtimeNs": 1793725809143328000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261104-0104.json": {
+      "bytes": 277,
+      "mtimeNs": 1793725824320485500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261105-0752.aep.json": {
+      "bytes": 1223,
+      "mtimeNs": 1793837450435423500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261105-0752.apk": {
+      "bytes": 207665158,
+      "mtimeNs": 1793837450384197400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261105-0752.json": {
+      "bytes": 2140499,
+      "mtimeNs": 1793837450421628400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-113532507.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1793937725997897500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-113532507.apk": {
+      "bytes": 207038470,
+      "mtimeNs": 1793937725710284500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-113532507.json": {
+      "bytes": 2141731,
+      "mtimeNs": 1793937725725705500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-130907944.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1793943298934288700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-130907944.apk": {
+      "bytes": 207054854,
+      "mtimeNs": 1793943298649678600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-130907944.json": {
+      "bytes": 2141667,
+      "mtimeNs": 1793943298666831700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-141108834.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1793947154797425400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-141108834.apk": {
+      "bytes": 207038470,
+      "mtimeNs": 1793947154478267400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-141108834.json": {
+      "bytes": 2141659,
+      "mtimeNs": 1793947154493520900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-180404674.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1793960929939166600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-180404674.apk": {
+      "bytes": 207054854,
+      "mtimeNs": 1793960929705943900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-180404674.json": {
+      "bytes": 2141805,
+      "mtimeNs": 1793960929738830000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1793963116668495200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk": {
+      "bytes": 207054854,
+      "mtimeNs": 1793962644407768900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.json": {
+      "bytes": 2142938,
+      "mtimeNs": 1793963119329621200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794019388913714300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.apk": {
+      "bytes": 207071238,
+      "mtimeNs": 1794019388623404300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.json": {
+      "bytes": 2143039,
+      "mtimeNs": 1794019388640497300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-111940565.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794022038387087300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-111940565.apk": {
+      "bytes": 207071238,
+      "mtimeNs": 1794022038135980900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-111940565.json": {
+      "bytes": 2143039,
+      "mtimeNs": 1794022038155248500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794025855492101200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.apk": {
+      "bytes": 207071238,
+      "mtimeNs": 1794025855220324500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.json": {
+      "bytes": 2143190,
+      "mtimeNs": 1794025855237513300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794029690816837900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk": {
+      "bytes": 207071238,
+      "mtimeNs": 1794029690524084300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.json": {
+      "bytes": 2143190,
+      "mtimeNs": 1794029690539631600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-154055052.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794124052185037700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-154055052.apk": {
+      "bytes": 207153158,
+      "mtimeNs": 1794124051977452000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-154055052.json": {
+      "bytes": 2151906,
+      "mtimeNs": 1794124051990454000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-171839487.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794129953221618600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-171839487.apk": {
+      "bytes": 207153158,
+      "mtimeNs": 1794129953003098500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-171839487.json": {
+      "bytes": 2151906,
+      "mtimeNs": 1794129953021096100
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794134892139453900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk": {
+      "bytes": 207185926,
+      "mtimeNs": 1794134891980215700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.json": {
+      "bytes": 2156242,
+      "mtimeNs": 1794134891992209700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-210319721.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794143351887156800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-210319721.apk": {
+      "bytes": 207202310,
+      "mtimeNs": 1794143351701003500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-210319721.json": {
+      "bytes": 2156874,
+      "mtimeNs": 1794143351714118800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794183878803775500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.apk": {
+      "bytes": 207202310,
+      "mtimeNs": 1794183878575138300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.json": {
+      "bytes": 2157229,
+      "mtimeNs": 1794183878591569700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-114613430.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794196439858712500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-114613430.apk": {
+      "bytes": 207202310,
+      "mtimeNs": 1794196439667644500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-114613430.json": {
+      "bytes": 2157229,
+      "mtimeNs": 1794196439678644700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-143339633.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794206462087735800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-143339633.apk": {
+      "bytes": 207202310,
+      "mtimeNs": 1794206461854266000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-143339633.json": {
+      "bytes": 2157229,
+      "mtimeNs": 1794206461869261500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-165052822.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794214700720219000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-165052822.apk": {
+      "bytes": 207202310,
+      "mtimeNs": 1794214700486601800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-165052822.json": {
+      "bytes": 2157229,
+      "mtimeNs": 1794214700502696700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-104404634.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794279160445641600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-104404634.apk": {
+      "bytes": 207235078,
+      "mtimeNs": 1794279160114198600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-104404634.json": {
+      "bytes": 2158400,
+      "mtimeNs": 1794279160132986300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-170916058.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794302305271471900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-170916058.apk": {
+      "bytes": 207267846,
+      "mtimeNs": 1794302304966600200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-170916058.json": {
+      "bytes": 2163471,
+      "mtimeNs": 1794302304986563100
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-204843727.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794315485393167500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-204843727.apk": {
+      "bytes": 207284230,
+      "mtimeNs": 1794315484995935400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-204843727.json": {
+      "bytes": 2164266,
+      "mtimeNs": 1794315485031065600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261111-022802529.aep.json": {
+      "bytes": 1228,
+      "mtimeNs": 1794335751040288700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261111-022802529.apk": {
+      "bytes": 207300614,
+      "mtimeNs": 1794335750718048200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261111-022802529.json": {
+      "bytes": 2165491,
+      "mtimeNs": 1794335750737701000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\signed.apk": {
+      "bytes": 207665158,
+      "mtimeNs": 1793837450789228600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1804.aep": {
+      "bytes": 207061836,
+      "mtimeNs": 1793960929937007400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1857.aep": {
+      "bytes": 207061828,
+      "mtimeNs": 1793963111500558500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep": {
+      "bytes": 207077778,
+      "mtimeNs": 1794019388909950000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1119.aep": {
+      "bytes": 207077779,
+      "mtimeNs": 1794022038386088900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep": {
+      "bytes": 207078178,
+      "mtimeNs": 1794025855489487200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep": {
+      "bytes": 207078465,
+      "mtimeNs": 1794029690814837200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1540.aep": {
+      "bytes": 207161478,
+      "mtimeNs": 1794124052184037500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1718.aep": {
+      "bytes": 207161742,
+      "mtimeNs": 1794129953219169200
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1841.aep": {
+      "bytes": 207194696,
+      "mtimeNs": 1794134892136649000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-2103.aep": {
+      "bytes": 207211688,
+      "mtimeNs": 1794143351885160000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep": {
+      "bytes": 207212720,
+      "mtimeNs": 1794183878801890100
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep": {
+      "bytes": 207213525,
+      "mtimeNs": 1794196439832074000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep": {
+      "bytes": 207213954,
+      "mtimeNs": 1794206462084726400
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1650.aep": {
+      "bytes": 207213933,
+      "mtimeNs": 1794214700718060800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep": {
+      "bytes": 207247588,
+      "mtimeNs": 1794279160442641100
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1709.aep": {
+      "bytes": 207281095,
+      "mtimeNs": 1794302305268264800
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-2048.aep": {
+      "bytes": 207297798,
+      "mtimeNs": 1794315485391167700
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1111-0228.aep": {
+      "bytes": 207314449,
+      "mtimeNs": 1794335751035642000
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep": {
+      "bytes": 207045128,
+      "mtimeNs": 1793725843462938500
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep": {
+      "bytes": 207672090,
+      "mtimeNs": 1793837450623311900
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.1-2026-1106-1135.aep": {
+      "bytes": 207045595,
+      "mtimeNs": 1793937725972840600
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1309.aep": {
+      "bytes": 207061228,
+      "mtimeNs": 1793943298930676300
+    },
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1411.aep": {
+      "bytes": 207044864,
+      "mtimeNs": 1793947154794204300
+    }
+  },
+  "auditDirectoriesBefore": [
+    "release-20261106T180402867",
+    "release-20261107T095604933",
+    "release-20261107T101843926",
+    "release-20261107T103323557",
+    "release-20261107T111852811",
+    "release-20261107T122255725",
+    "release-20261107T132722926",
+    "release-20261108T154033959",
+    "release-20261108T171818333",
+    "release-20261108T184124351",
+    "release-20261108T210258600",
+    "release-20261109T081655588",
+    "release-20261109T114544206",
+    "release-20261109T143305845",
+    "release-20261109T165026779",
+    "release-20261110T104330063",
+    "release-20261110T170833840",
+    "release-20261110T204757016",
+    "release-20261111T022726137",
+    "release-verify-recovery-20261107T105419879"
+  ],
+  "build": {
+    "command": [
+      "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+    ],
+    "startedAt": "2026-11-12T11:00:05.646+08:00",
+    "pid": 5572,
+    "exitCode": 0,
+    "endedAt": "2026-11-12T11:33:17.506+08:00"
+  },
+  "freezeSha256After": "84824fec69cff9e5125f6ea557adfbd66a6c4d03695a33f569fd3e03b07e4c02",
+  "newAuditDirectories": [
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938"
+  ],
+  "newArtifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.aep.json",
+      "bytes": 1228,
+      "sha256": "2245a81bcecdadacc30eff4bb574a5291f287b3124559f22d106bc55bc087f4d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.apk",
+      "bytes": 207300614,
+      "sha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.json",
+      "bytes": 2165843,
+      "sha256": "7f9026df05350f28b647094383eda0ea561a00a23ef497bd9ec95a60cdd62b78"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1100.aep",
+      "bytes": 207315663,
+      "sha256": "45c5537eb46002ad09de32a13dd10af9b84fdd3289cf4d139bf9a351758abe04"
+    }
+  ],
+  "oldArtifactsSizeAndMtimeUnchanged": true,
+  "copiedRawLogsAndReceipts": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\invocation.json",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\invocation.json",
+      "sha256": "45fb0301c0c9d00faf7cc71894c8e73bf1b42110c627d2c03ec553b337e61e80",
+      "bytes": 3094833
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\build-console.log",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\build-console.log",
+      "sha256": "2abe6608c769de356f46dcdc50043d80a9d7b1d93de9879c82541b3bccbc733c",
+      "bytes": 686
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\verify-console.log",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\verify-console.log",
+      "sha256": "324c767099899f26b7039010f30536e29f4e965c96f1b4f92bc3b4832f845f92",
+      "bytes": 18024
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\build-result.json",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\build-result.json",
+      "sha256": "14b26372e940965be449909ee4a77d291f5e6fe60ee7fb039abd67a8d7d702e9",
+      "bytes": 1290
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\entry-result.json",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\entry-result.json",
+      "sha256": "0042eca674ed6e1ab9cabae46fab458511d5798b3720c40ecda92c0caeb78e07",
+      "bytes": 233
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\tool-versions.json",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\tool-versions.json",
+      "sha256": "0ae189b4c2f7a3d156b4f2f2bae5058b60c28e1a8cbb2e224a80f3b5c5e83d47",
+      "bytes": 3105
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261112T110005938\\static-checks.json",
+      "copy": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\release-execution-v220-20261112T105908540902\\entry-audit-receipts\\release-20261112T110005938\\static-checks.json",
+      "sha256": "62d8b1dbf30208f5695799d78c66018190a61e29145310c155d70e13e5847baf",
+      "bytes": 20917
+    }
+  ],
+  "endedAt": "2026-11-12T11:33:18.471+08:00"
+}

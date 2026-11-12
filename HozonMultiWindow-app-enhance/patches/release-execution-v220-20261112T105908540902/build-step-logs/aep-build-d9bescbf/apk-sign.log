@@ -1,0 +1,5 @@
+2026-11-12T11:05:18.360+08:00 开始
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261112T110005938\temp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261112T110005938\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261112T110005938\temp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\.work\release-20261112T110005938\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData
+{"apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\multiwindow-05.33.33-20261112-110056314.apk", "sha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e", "filesize": 207300614, "certificateSha256": "30bf79743710d8e97bd6837b789cfa0cd8fe8048e37a3ef9fde6ed0275ccdb0f", "keystore": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\app-enhance-signing.keystore", "alias": "app-enhance", "checks": ["zipalign16K", "v1", "v2", "v3", "apksignerVerify"]}
+2026-11-12T11:05:28.124+08:00 exitCode=0
