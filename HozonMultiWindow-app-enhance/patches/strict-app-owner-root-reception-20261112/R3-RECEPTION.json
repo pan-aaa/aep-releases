@@ -1,0 +1,15 @@
+{
+  "status": "passed-author-integrity-reception-awaiting-independent-review",
+  "files": 1102,
+  "bytes": 12926409,
+  "pins": {
+    "MANIFEST.json": "6276e42f2d39b614a083f17dc284101e2a25c87a21f4654ca6f624f8d5ac1f46",
+    "RESULT.json": "63fc7b472345aba29ca273d7ea60aae4b9c362dd5581a6538ec8e8eea64daa52",
+    "REPORT.md": "f7dafb7fefb405a2d647acdc2606f7f7dbbe26d15a1bac81ffc11999f33738dd"
+  },
+  "sealSha256": "7bd349694db3582fa8a83234eb8411a5fca58142ff7fcff4e87221c23028e6a5",
+  "sourceDeltaLines": 1,
+  "mainlineIntegrationAuthorized": false,
+  "currentV222MayChange": false,
+  "completeStrictLyrics": false
+}

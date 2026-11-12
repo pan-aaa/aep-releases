@@ -1,0 +1,258 @@
+{
+  "status": "method-level-plan-with-current-frozen-source-evidence",
+  "sources": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "sha256": "2679b56f73e57d537ce6032dedf46c1576110076734275bd79d6d7687e6b49e2",
+      "bytes": 16911,
+      "anchors": {
+        "boolean present(": [
+          {
+            "line": 81,
+            "text": "boolean present(LyricDocument doc, int index, long duration, long elapsed, boolean playing, long epoch,"
+          },
+          {
+            "line": 90,
+            "text": "private boolean present(LyricDocument doc, int index, long duration, long elapsed, boolean playing, long epoch,"
+          }
+        ],
+        "void presentStatus(": [
+          {
+            "line": 86,
+            "text": "void presentStatus(String message, LyricProtocol.Track track) {"
+          }
+        ],
+        "LyricHealth.ROW_EMPTY": [
+          {
+            "line": 124,
+            "text": "?LyricHealth.ROW_INVALID:LyricHealth.ROW_EMPTY;"
+          }
+        ],
+        "view.clear();": [
+          {
+            "line": 98,
+            "text": "restore(); view.clear(); return false;"
+          },
+          {
+            "line": 125,
+            "text": "view.clear();"
+          },
+          {
+            "line": 145,
+            "text": "restoreOverlay(); view.clear(); return false;"
+          },
+          {
+            "line": 164,
+            "text": "restoreOverlay(); view.clear(); return false;"
+          },
+          {
+            "line": 179,
+            "text": "restoreOverlay(); view.clear(); McLyricEngine.diagnostic(\"host_geometry\", error); return false;"
+          },
+          {
+            "line": 242,
+            "text": "restore(); view.clear();"
+          }
+        ],
+        "view.setFrame(": [
+          {
+            "line": 173,
+            "text": "view.setFrame(doc.lines(), index, duration, elapsed, playing, epoch, big);"
+          }
+        ],
+        "void dispose(": [
+          {
+            "line": 238,
+            "text": "void dispose(boolean reattach) {"
+          }
+        ]
+      },
+      "matchesFrozenV222": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "sha256": "12e34c741226c6b94730018ee68570d2a25774eb8111aa1964a8750b1ff506b0",
+      "bytes": 8331,
+      "anchors": {
+        "void setFrame(": [
+          {
+            "line": 40,
+            "text": "void setFrame(List<String> text, int row, long duration, long elapsed,"
+          }
+        ],
+        "void clear(": [
+          {
+            "line": 59,
+            "text": "void clear() {"
+          }
+        ],
+        "void setStatus(": [
+          {
+            "line": 68,
+            "text": "void setStatus(String text) {"
+          },
+          {
+            "line": 73,
+            "text": "void setStatus(String text, String preview) {"
+          }
+        ],
+        "onDraw(": [
+          {
+            "line": 78,
+            "text": "@Override protected void onDraw(Canvas canvas) {"
+          },
+          {
+            "line": 79,
+            "text": "super.onDraw(canvas);"
+          }
+        ],
+        "int row = index + delta;": [
+          {
+            "line": 105,
+            "text": "int row = index + delta;"
+          }
+        ],
+        "ExternalLyrics.frameDrawn(epoch);": [
+          {
+            "line": 127,
+            "text": "ExternalLyrics.frameDrawn(epoch);"
+          }
+        ],
+        "onDetachedFromWindow(": [
+          {
+            "line": 149,
+            "text": "@Override protected void onDetachedFromWindow() {"
+          },
+          {
+            "line": 150,
+            "text": "removeCallbacks(this); playing = false; super.onDetachedFromWindow();"
+          }
+        ]
+      },
+      "matchesFrozenV222": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9",
+      "bytes": 6109,
+      "anchors": {
+        "MAX_LINES =": [
+          {
+            "line": 13,
+            "text": "public static final int MAX_LINES = 1024;"
+          }
+        ],
+        "Keep empty timed rows": [
+          {
+            "line": 28,
+            "text": "/** Keep empty timed rows as rests; an entirely empty document is rejected. */"
+          }
+        ],
+        "window(": [
+          {
+            "line": 89,
+            "text": "public static LyricDocument window(List<?> input, int index) {"
+          }
+        ],
+        "copy.get(index).isEmpty()": [
+          {
+            "line": 100,
+            "text": "if (copy.get(index).isEmpty()) return null;"
+          }
+        ],
+        "indexAt(": [
+          {
+            "line": 109,
+            "text": "public int indexAt(long progressMs) {"
+          },
+          {
+            "line": 125,
+            "text": "int next = indexAt(progressMs) + 1;"
+          }
+        ],
+        "nextChangeDelay(": [
+          {
+            "line": 124,
+            "text": "long nextChangeDelay(long progressMs) {"
+          }
+        ]
+      },
+      "matchesFrozenV222": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "sha256": "8d11a3f172a5467a12879cbd9a13881154fe337b7b3eff698a21fa588a9300e4",
+      "bytes": 21438,
+      "anchors": {
+        "void cancel()": [
+          {
+            "line": 160,
+            "text": "void cancel() { if (request != null) { Request old = request; request = null; old.close(); } }"
+          }
+        ],
+        "document = LyricDocument.parse(": [
+          {
+            "line": 224,
+            "text": "document = LyricDocument.parse(answer.lrc);"
+          }
+        ],
+        "static void present(": [
+          {
+            "line": 309,
+            "text": "static void present(LyricHost host) {"
+          }
+        ],
+        "validState(value.playback": [
+          {
+            "line": 319,
+            "text": "if (!validState(value.playback, now, request.track.durationMs)) {"
+          }
+        ],
+        "request.presented = host.present(": [
+          {
+            "line": 326,
+            "text": "request.presented = host.present(request.document, index, request.document.lineDuration(index, request.track.durationMs),"
+          }
+        ],
+        "static void frameDrawn(": [
+          {
+            "line": 331,
+            "text": "static void frameDrawn(long epoch) {"
+          }
+        ]
+      },
+      "matchesFrozenV222": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "sha256": "304e8c024b24ec80fecd1dc4edef23db4541bfbe9ecc70b331c3fb711bc302ec",
+      "bytes": 42165,
+      "anchors": {
+        "ExternalLyrics.present(host);": [
+          {
+            "line": 609,
+            "text": "ExternalLyrics.present(host);"
+          }
+        ],
+        "boolean presented = host.present(": [
+          {
+            "line": 638,
+            "text": "boolean presented = host.present(current ? selected : null, current ? index : -1, duration, elapsed, playing,"
+          }
+        ]
+      },
+      "matchesFrozenV222": true
+    }
+  ],
+  "originalVehicleReport": {
+    "path": "patches/car2-lyric-scroll-discontinuity-20261112/REPORT.md",
+    "sha256": "6f5f85b47d7a0e65b4f5a1850d46a68b8663e9feaa82cd80727cff815a44c186"
+  },
+  "planSha256": "5de3620392566eb403a8f3a5526d6bf1620a8ef519b113a51b20877c2d0c220c",
+  "productionChanged": false,
+  "implementationCompleted": false,
+  "vehicleUsed": false,
+  "withdrawnCandidateResumed": false,
+  "runtimeRootCauseClosed": false,
+  "openEvidence": "Original request28/request58 documents and exact per-frame positions are unavailable."
+}
