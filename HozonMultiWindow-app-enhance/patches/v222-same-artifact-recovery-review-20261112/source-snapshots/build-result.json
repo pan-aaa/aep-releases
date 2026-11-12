@@ -1,0 +1,33 @@
+{
+  "endedAt": "2026-11-12T18:53:54.256+08:00",
+  "buildId": "multiwindow-05.33.33-20261112-184419814",
+  "exitCode": 0,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.aep.json",
+      "sha256": "bf53c5650a49cf919181d6d1502d5fa70a9c1cbee61949a53a241531294dfdfd",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+      "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+      "size": 207349766
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.json",
+      "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+      "size": 2170232
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+      "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+      "size": 207366438
+    }
+  ],
+  "historicalOutUnchanged": true,
+  "protectedHostsUnchanged": true,
+  "cleanup": "retained",
+  "cleanupRetried": false,
+  "entryRerun": false,
+  "runtimeVerified": false
+}

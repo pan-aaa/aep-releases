@@ -1,0 +1,15 @@
+{
+  "scope": "preparation-collector-only",
+  "attempt": 1,
+  "processId": 6552,
+  "observedExitCodeAfterCancellation": 1,
+  "cancelledByReviewer": true,
+  "reason": "Serial duplicate protected/frozen file hashing on E: was slow; deduplicate the same required hashes and use eight read-only I/O workers.",
+  "outputsWrittenBeforeCancellation": 0,
+  "outputsFactSource": "Win32_Process.WriteTransferCount=0 and empty process output at termination",
+  "releaseGateExecuted": false,
+  "driverExecuted": false,
+  "fullBuildExecuted": false,
+  "originalEntryExitCode": null,
+  "originalFinalVerificationExitCode": null
+}

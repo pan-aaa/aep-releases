@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\muwindown\HozonMultiWindow-app-enhance\scripts\verify_release.py", line 201, in <module>
+    count=tools.disassemble(path,output); files=list(output.rglob('*.smali'))
+  File "E:\muwindown\HozonMultiWindow-app-enhance\.tools\app-enhance\scripts\aep_runtime.py", line 136, in disassemble
+    report = run(self.java, '-cp', str(self.jar) + os.pathsep + str(self.helper),
+                 'RuntimeDex', dex, output)
+  File "E:\muwindown\HozonMultiWindow-app-enhance\.tools\app-enhance\scripts\aep_runtime.py", line 32, in run
+    raise ValueError(f'命令失败 ({result.returncode}): {args[0]}\n{result.stdout}')
+Traceback (most recent call last):
+

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "scope": "v222-only-same-artifact-recovery",
+  "preparedAt": "2026-11-12T19:38:13.412033+08:00",
+  "formalDirectory": "patches/v222-same-artifact-recovery-review-20261112",
+  "stagingMigratedFrom": "C:/Users/W/.codex/build-cache/v222-recovery-review-staging-20261112/",
+  "mainlineThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "builderThreadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "buildId": "multiwindow-05.33.33-20261112-184419814",
+  "originalAudit": ".work/release-20261112T184333282",
+  "originalInvocation": {
+    "size": 3103178,
+    "sha256": "2dcf781ca25ee3b53f3c42073aa330c3185a1ba9731f28657133803cd9c53e1a"
+  },
+  "originalBuildResult": {
+    "size": 1290,
+    "sha256": "204e9ced8856e98c091ee484aa588907e9b2f1583999a170e9de55bd9d44326e"
+  },
+  "originalBuildExitCode": 0,
+  "originalEntryExitCode": null,
+  "originalFinalVerificationExitCode": null,
+  "outerTerminalObservation": {
+    "sessionId": 59789,
+    "exitCode": 1,
+    "source": "mainline delegation; outer tool/recorder terminal only",
+    "independentlyRecoveredFromMissingEntry": false
+  },
+  "absentOriginalResults": [
+    ".work/release-20261112T184333282/entry-result.json",
+    ".work/release-20261112T184333282/final-verification.json",
+    "patches/release-execution-v222-20261112/original-entry.result.json"
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.aep.json",
+      "sha256": "bf53c5650a49cf919181d6d1502d5fa70a9c1cbee61949a53a241531294dfdfd",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+      "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210",
+      "size": 207349766
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.json",
+      "sha256": "f819d492130bacb608c66833f3d5ef3446e6a0341f6d7af1c0e083249e339bcc",
+      "size": 2170232
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+      "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa",
+      "size": 207366438
+    }
+  ],
+  "v221Artifacts": [
+    {
+      "kind": "APK",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-162212652.apk",
+      "size": 207349766,
+      "sha256": "6759773f4dd202cb2d2a3b578b4a6f7220ff3371808162f3e9b660f8e15b4ddd"
+    },
+    {
+      "kind": "AEP",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1622.aep",
+      "size": 207365890,
+      "sha256": "2a83d01138e01d8eb6d3714539d16849784cac5ff5f54962ddda68f4fd01b539"
+    },
+    {
+      "kind": "record",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-162212652.json",
+      "size": 2169884,
+      "sha256": "1fab1f8fdd18a89cffcf91f0bdbc97f6934606a14936af586b0393b8e2ff1a34"
+    },
+    {
+      "kind": "AEP-sidecar",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-162212652.aep.json",
+      "size": 1228,
+      "sha256": "c5e20c2026a1220734b6a3a9c84fa68a46423623b04b6f247282a3255b016946"
+    }
+  ],
+  "v221Result": {
+    "path": "patches/release-execution-v221-20261112/RESULT.json",
+    "size": 4884,
+    "sha256": "d564f0f49ffd8cd9e140ecd223e7a417ade023cc6d6a196c02bd4c85da473545"
+  },
+  "productionFreeze": {
+    "path": "patches/search-diagnostics-release-freeze-20261112/FREEZE.json",
+    "sha256": "b7809ef7a9bfe4662951b8b9613969213cf5c8e194d6d8b74136f08efe8619d6",
+    "inputSetSha256": "b30ef86d90b8589cbd29c1064074fb15de4d386e84ee997642182b0245676360",
+    "inputCount": 14679
+  },
+  "sourcePins": {
+    ".tools/app-enhance/scripts/aep.py": {
+      "size": 16025,
+      "sha256": "f35d880b3dc3fd1acba1e361bf6a48371a8eb2ca148bc335e955224cee6c4dfd"
+    },
+    ".tools/app-enhance/scripts/aep_keys.py": {
+      "size": 3084,
+      "sha256": "0cf935767c52356c324c0fc6107aa1066cfd802e4b9fad7742729a20219dd427"
+    },
+    ".tools/app-enhance/scripts/aep_license.py": {
+      "size": 7753,
+      "sha256": "1c3fa1320e78e8ccb7fe1bb7a8cbcab4df390d219f8016372f3d90dc1666100b"
+    },
+    ".tools/app-enhance/scripts/aep_protocol.py": {
+      "size": 15264,
+      "sha256": "84307ef7b4240d18d1c4e16eb63ec894a5eb538ba185a3970e369a834722a676"
+    },
+    ".tools/app-enhance/scripts/aep_runtime.py": {
+      "size": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    },
+    ".tools/app-enhance/scripts/AepCrypto.java": {
+      "size": 9794,
+      "sha256": "f82ebaf7848c7e15e8e30435f1b920d2f44f77c9d419bd88367726fb80268a1b"
+    },
+    ".tools/app-enhance/scripts/build_aep.py": {
+      "size": 18418,
+      "sha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687"
+    },
+    ".tools/app-enhance/scripts/check_apk.py": {
+      "size": 12665,
+      "sha256": "a91d747252336559f6d275fd1a4a9a9f9f3f8c22b1d010df0dff285c1648545f"
+    },
+    ".tools/app-enhance/scripts/install_runtime.py": {
+      "size": 2915,
+      "sha256": "c9e8b6d27ceadbfb9db449440136dbac2ddf3bedc9c297a4448d4142311ab475"
+    },
+    ".tools/app-enhance/scripts/new_aep_record.py": {
+      "size": 2036,
+      "sha256": "68178c984dc8055500df4c04b45d9e9a8ea6687c8ac9c520c091eeb719fb4d11"
+    },
+    ".tools/app-enhance/scripts/RuntimeDex.java": {
+      "size": 1503,
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48"
+    },
+    ".tools/app-enhance/scripts/sign_apk.py": {
+      "size": 6754,
+      "sha256": "2771c3ae8bbc9149e9b6524f46177dedfe48e646f813d00d1bcd3388e418b1f4"
+    },
+    "metadata/build-baseline.json": {
+      "size": 10571,
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629"
+    },
+    "metadata/local-tools.json": {
+      "size": 516,
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    },
+    "metadata/release-plan.json": {
+      "size": 151999,
+      "sha256": "75bdb26c9952e3e504facbd8f982281dde89d5018008f9980e520ce0e782401a"
+    },
+    "patches/release-execution-v221-20261112/RESULT.json": {
+      "size": 4884,
+      "sha256": "d564f0f49ffd8cd9e140ecd223e7a417ade023cc6d6a196c02bd4c85da473545"
+    },
+    "patches/release-execution-v222-20261112/BUILD-STARTED.json": {
+      "size": 275,
+      "sha256": "7437841b5f22d04a411ff79cf722545c4528665934a456e1d1a98efe97c73ba1"
+    },
+    "patches/release-execution-v222-20261112/collect_result.py": {
+      "size": 9490,
+      "sha256": "e2ea252e5ddd93df3d35a7e98a49940137613acbe9a88b2d6ecd1f6a1b6be524"
+    },
+    "patches/release-execution-v222-20261112/execute.py": {
+      "size": 5582,
+      "sha256": "40855cbc29afbd8c851ce167590dfe3ccd95f776847971c7fb96da6ae16e8a08"
+    },
+    "patches/release-execution-v222-20261112/freeze-precheck.result.json": {
+      "size": 420,
+      "sha256": "afd6da14748ce8dffcc575a59e7185af5ddac425c2419f44ac4b8fd92b0a60e6"
+    },
+    "patches/release-execution-v222-20261112/freeze-precheck.stderr.txt": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "patches/release-execution-v222-20261112/freeze-precheck.stdout.txt": {
+      "size": 123,
+      "sha256": "d5b5d7e6e6637f56c7d8e7f15dfaaf3eab80a2133ad11f8096b18a8176729b7d"
+    },
+    "patches/release-execution-v222-20261112/INPUT-FREEZE.json": {
+      "size": 2315200,
+      "sha256": "b7809ef7a9bfe4662951b8b9613969213cf5c8e194d6d8b74136f08efe8619d6"
+    },
+    "patches/release-execution-v222-20261112/INPUT-REVIEW-RECEIPT.json": {
+      "size": 2314679,
+      "sha256": "6c041f08f8de8f1c363b9d41496dd1941f3d9169a508a32ed98b543f80e13fd8"
+    },
+    "patches/release-execution-v222-20261112/original-entry.process.json": {
+      "size": 338,
+      "sha256": "9b4054257bdc9195a6a9bd88cd2a0b8339aa4fd6057db641405dc77ed76faa53"
+    },
+    "patches/release-execution-v222-20261112/original-entry.stderr.txt": {
+      "size": 225,
+      "sha256": "18a5c0764414ab5b1844a01a1fbbdd2161e0d342cfff7d78712d55ed927413ae"
+    },
+    "patches/release-execution-v222-20261112/original-entry.stdout.txt": {
+      "size": 1464,
+      "sha256": "df2c2f3bb6db3ac1c5b91e8d2018342bc2eb0304a96de5aeb2cfb064a93b0ec0"
+    },
+    "patches/release-execution-v222-20261112/PROVENANCE.json": {
+      "size": 885,
+      "sha256": "b7a3772d3df000ff037355bcba584452cf1d1a931fac2e29b850d87bdc4c5bcf"
+    },
+    "patches/release-execution-v222-20261112/V221-ARTIFACTS-BEFORE.json": {
+      "size": 994,
+      "sha256": "ecead79992e4075c4502c0c92b7f6ec80c9fc7c52349cb0c65768d87d7f7edae"
+    },
+    "patches/search-diagnostics-release-freeze-20261112/FREEZE.json": {
+      "size": 2315200,
+      "sha256": "b7809ef7a9bfe4662951b8b9613969213cf5c8e194d6d8b74136f08efe8619d6"
+    },
+    "patches/search-diagnostics-release-freeze-20261112/freeze_inputs.py": {
+      "size": 4971,
+      "sha256": "f2e60a041422f4bca7034c5fd598d682b1a2f8ab2ec2beaf4f64ed3a5efc8b23"
+    },
+    "patches/search-diagnostics-release-freeze-20261112/REVIEW-RECEIPT.json": {
+      "size": 2314679,
+      "sha256": "6c041f08f8de8f1c363b9d41496dd1941f3d9169a508a32ed98b543f80e13fd8"
+    },
+    "scripts/_sr_observation_io.py": {
+      "size": 28397,
+      "sha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+    },
+    "scripts/_sr_position_io.py": {
+      "size": 28397,
+      "sha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+    },
+    "scripts/build_release.py": {
+      "size": 12144,
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6"
+    },
+    "scripts/capture_music_monitor.py": {
+      "size": 5429,
+      "sha256": "9a9c55002124ca7708f51603fdc8d59d93a393285e7e3b23c7e1c1f98db96893"
+    },
+    "scripts/export_lyric_health.py": {
+      "size": 12412,
+      "sha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247"
+    },
+    "scripts/migrate_app_enhance_tools.py": {
+      "size": 5111,
+      "sha256": "6808ecdcbd1d6409f03b9ec93d38581e7fff0a989812b38844ef0bb7a548b93f"
+    },
+    "scripts/neta_control_export.py": {
+      "size": 5832,
+      "sha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155"
+    },
+    "scripts/offline_music_export.py": {
+      "size": 24836,
+      "sha256": "a8eec60aa6c2385196a048c41a5a024d6c73abb854fce06c27d7aef38dbe0563"
+    },
+    "scripts/offline_sr_display_export.py": {
+      "size": 28397,
+      "sha256": "279a9b89ea21930f1deb6367110b3e60ae7dbe81fe7b41e5470f56edd9bff1b7"
+    },
+    "scripts/offline_sr_observation_export.py": {
+      "size": 12983,
+      "sha256": "5c4494c8bcfe71d71dbc57ae5b1729406c2c3c51c2e505a46ffdd5dd1a029c1f"
+    },
+    "scripts/offline_sr_position_export.py": {
+      "size": 9443,
+      "sha256": "234472dbe1f540474c1ccaca741c34b7388f436a83caedf88eff0960e78130b7"
+    },
+    "scripts/offline_turn_export.py": {
+      "size": 5318,
+      "sha256": "bf382b0e497baee0f46d386ae43b80b01996a869f2bfeac49d2c29136c89b34a"
+    },
+    "scripts/record_toolchain.py": {
+      "size": 5054,
+      "sha256": "7e36b81ca0a252d14f83b315adb0f63fac83a6f676de021878e11ad7cf973d11"
+    },
+    "scripts/regenerate_features.py": {
+      "size": 14615,
+      "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260"
+    },
+    "scripts/regenerate_logging.py": {
+      "size": 22724,
+      "sha256": "54ae18e65616ee57ed8d353ba17d22be0286551440c81762f263595e002eade2"
+    },
+    "scripts/release_contract.py": {
+      "size": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    "scripts/restore_log_methods.py": {
+      "size": 10506,
+      "sha256": "51cf542d5f9758fcc823e00523f06e7b3beb8893f27519174e4a024f3158fafc"
+    },
+    "scripts/reverify_release.py": {
+      "size": 54671,
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5"
+    },
+    "scripts/search_candidate_export.py": {
+      "size": 6775,
+      "sha256": "99ebd6418ba99bd82e155c75175bede965fdee6f8cc81cd271bc3d88d26b83b8"
+    },
+    "scripts/smali_overlay.py": {
+      "size": 16340,
+      "sha256": "faef85bccc2444d801c4d275f1a7bd7c27406938020b9f87910c5d098015ace2"
+    },
+    "scripts/smali_static_checks.py": {
+      "size": 11767,
+      "sha256": "2f7482f078bb319c1f8097b31c6d0e93762088d7f79cfec761d95332bb7b25bc"
+    },
+    "scripts/snapshot_log_methods.py": {
+      "size": 11184,
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+    },
+    "scripts/verify_release.py": {
+      "size": 19703,
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    }
+  },
+  "freezeCheckScript": "patches/search-diagnostics-release-freeze-20261112/freeze_inputs.py",
+  "unchangedVerifier": {
+    "path": "scripts/verify_release.py",
+    "size": 19703,
+    "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+  },
+  "originalAuditFilesManifest": {
+    "path": "ORIGINAL-AUDIT-FILES.json",
+    "size": 6677334,
+    "sha256": "512aed57fbaf82ba937ab5e617dc151fea3101e13b631aa53e32aca9a24583b3"
+  },
+  "originalAuditFileCount": 31372,
+  "originalAuditBytes": 345824778,
+  "allowedProductionDelta": [],
+  "originalProtectedCount": 14682,
+  "minimumFreeBytes": 2147483648,
+  "verifierCommandTemplate": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\verify_release.py",
+    "<new direct .work audit>"
+  ],
+  "v221Comparison": {
+    "scope": "signed-APK ZIP entry SHA256 and AEP identity",
+    "allowedNonSignatureChanges": [
+      "classes3.dex"
+    ],
+    "methodLevelComparison": false
+  },
+  "historicalProductionGate": {
+    "record": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "unchanged": true
+  },
+  "futureWrites": [
+    "patches/v222-same-artifact-recovery-review-20261112/RECOVERY-STARTED.json",
+    ".work/reverify-v222-recovery-*/"
+  ],
+  "newFullBuildInvocations": 0,
+  "continuationExecuted": false,
+  "deviceOperations": 0,
+  "gitOperations": 0,
+  "remoteOperations": 0,
+  "unitTestsRun": false,
+  "applicationExecuted": false,
+  "runtimeVerified": false,
+  "releaseAccepted": false
+}
