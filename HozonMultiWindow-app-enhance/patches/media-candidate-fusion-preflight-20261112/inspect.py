@@ -27,9 +27,10 @@ for a in m['actions']:
         actual=method(current,a['header']).encode('utf-8')
         row.update(observationMethodSha256=sha(actual),netaPreimageSha256=sha(old),
                    exactPreimageMatches=actual==old,requiresThreeWayFusion=actual!=old)
-        diff=''.join(difflib.unified_diff(old.decode().splitlines(True),actual.decode().splitlines(True),fromfile='neta-preimage',tofile='observation-candidate'))
+        # Display-only diff normalizes line endings; hashes above retain exact bytes.
+        diff=''.join(difflib.unified_diff(old.decode().replace('\r\n','\n').splitlines(True),actual.decode().replace('\r\n','\n').splitlines(True),fromfile='neta-preimage',tofile='observation-candidate'))
         dest=P/('diff-'+Path(a['path']).stem+'-'+str(len(rows))+'.txt')
-        dest.write_text(diff,encoding='utf-8')
+        dest.write_text(diff,encoding='utf-8',newline='')
         row['diff']=dest.name
     elif kind=='insert-method-after-anchor':
         actual=method(current,a['anchorHeader']).encode('utf-8')
