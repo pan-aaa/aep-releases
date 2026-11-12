@@ -49,18 +49,23 @@ def release(build):
 
 old_record, old_sidecar, old_files, old = release(OLD)
 new_record, new_sidecar, new_files, new = release(NEW)
-receipt_path = ROOT / 'patches/release-execution-v221-20261112/RELEASE-RECEIPT.json'
+receipt_path = ROOT / 'patches/release-execution-v221-20261112/RESULT.json'
 assert sha(receipt_path) == sys.argv[1]
 receipt = read(receipt_path)
-assert receipt['status'] == 'passed' and all(v == 0 for v in receipt['exitCodes'].values())
+assert receipt['status'] == 'passed-local-build-and-final-verification'
+assert receipt['buildId'] == NEW and receipt['entryInvocations'] == 1 and not receipt['entryRerun']
+exit_codes = {key: receipt[key] for key in ('freezePrecheckExitCode', 'buildExitCode', 'entryExitCode',
+    'finalVerificationExitCode', 'aepIndependentStructureExitCode', 'freezePostcheckExitCode')}
+assert all(value == 0 for value in exit_codes.values())
 for row in receipt['artifacts']:
     path = Path(row['path'])
     assert path.stat().st_size == row['size'] and sha(path) == row['sha256']
-for row in receipt['originalAuditCopies']:
-    for name in ['original', 'copy']:
-        item = row[name]
-        path = Path(item['path'])
-        assert path.stat().st_size == item['size'] and sha(path) == item['sha256']
+audit = Path(receipt['auditDirectory'])
+entry = read(audit / 'entry-result.json')
+assert entry['buildId'] == NEW and entry['exitCode'] == entry['buildExitCode'] == entry['finalVerificationExitCode'] == 0
+for row in read(receipt_path.parent / 'AUDIT-EVIDENCE.json')['files']:
+    path = ROOT / row['path']
+    assert path.stat().st_size == row['size'] and sha(path) == row['sha256']
 assert old['apkSha256'] == '392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7'
 assert old['aepSha256'] == '2d616c924575a4aca084d7bb561846bbf5b53847de50719f9daa71542d472bec'
 assert any(Path(row['path']).name == NEW + '.apk' and row['sha256'] == new['apkSha256'] for row in receipt['artifacts'])
@@ -90,7 +95,7 @@ report = {
     'nativeLibraryCount': sum(p.startswith('lib/') and p.endswith('.so') for p in new_files),
     'runtimeVerified': False,
     'finalReleaseReceiptSha256': sha(receipt_path),
-    'releaseExitCodes': receipt['exitCodes'],
+    'releaseExitCodes': exit_codes,
     'boundary': 'Archive and identity evidence only; final release gates and real vehicle scenarios are separate.',
 }
 with (HERE / 'FINAL-ARTIFACT-COMPARISON.json').open('x', encoding='utf-8', newline='\n') as stream:
