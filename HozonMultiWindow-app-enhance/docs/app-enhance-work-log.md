@@ -1,6 +1,18 @@
 # APK 增强工作记录
 
+## 2026-11-12 逐版对比规则、V222磁盘满及同成品续验准备
+
+用户更新每次出包与紧邻上一版对比，本次V222对V221；1109-1433保留历史累计参考。已更新调度说明并新增release-comparison-policy.md、media-v222-v221-comparison.md；新比较脚本只准备，未把失败入口当成功。
+
+V222唯一完整构建build阶段实际0，四成品已生成；最终verify_release.py:201反汇编上一累计基线DEX时E盘Free=0失败，原入口写entry-result亦OSError28。外层session59789实际终态1，原入口及verify精确退出码未知，原entry-result/final-verification缺失，不补造。APK e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210，AEP b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa，仅属生成成功而非最终接受。原只读freeze后检session76277实际exit0，14679输入/freeze b7809ef7…不变。
+
+root将12份旧aep-build下aep-create临时载荷完整迁至C:/Users/W/.codex/build-cache/muwindown-aep-payloads-20261112，156文件2487412766B逐文件SHA校验后以原路径junction保留；恢复约2.49GB。当前失败构建、源码、冻结、out及审计未迁移或删除。初始整目录预哈希因耗时在复制前终止，C目标空，未有源更改。收据patches/storage-recovery-v222-20261112/RESULT.json。原53de准备独占同成品续验driver，唯一b023等待正式委派，不重build/签名/覆盖旧失败审计。
+
+严格Owner r2独审53载荷442455B主线重算actual0，RESULT a633506cfc8d7bff5aef0399ca0f898256e203beef1413a13eb9dd2fbbf5402b，F1/F2关闭、仅N1空选择诊断分类P3。仅允许后续版本串行融合，V222不变；QQprovider和完整严格供词仍未批准。主线接收见strict-app-owner-root-reception-20261112/R2-REVIEW-RECEPTION.json。所有地图目标保持开放，无设备写入或远端推送。
+
 ## 2026-11-12 V222正式批准与新冻结
+
+用户随后直接澄清当前为“桌面正常，仅卡片或歌词异常”。本线不按桌面无法使用或救机处理，不执行解除增强或额外重启。V222唯一实际构建18:43:33启动，PID37952、记录器41860，实际build-id multiwindow-05.33.33-20261112-184419814，审计.work/release-20261112T184333282；尚未终态。
 
 原b023最终生产独审封存78载荷，root实际finish.py --check退出0；RESULT7a67046e374312123af8274f3939d3285f3beffa56d1fa6d58ceac423b5482eb、MANIFEST140079c2b54433419d60c306f09a76d568dfa041f68e865fb0c291c8d1515e05、SEALb364e2c42c5a0200aef1a9c7ec1a013c2ccce15f5da05b226a7557b22bd0cc6f。规范/规格0，批准只改reviewed。批准收据6c041f08f8de8f1c363b9d41496dd1941f3d9169a508a32ed98b543f80e13fd8，源提交5a6ac68；新FREEZE b7809ef7a9bfe4662951b8b9613969213cf5c8e194d6d8b74136f08efe8619d6绑定14679输入，主线freeze/check实际exit0，冻结提交f13e8f1。已交唯一原builder完整构建一次；暂未成品/装车/推送。严格Owner修订隔离保持，877载荷23658327字节root重算通过，53de增量复审，未计产品功能或混入V222。
 

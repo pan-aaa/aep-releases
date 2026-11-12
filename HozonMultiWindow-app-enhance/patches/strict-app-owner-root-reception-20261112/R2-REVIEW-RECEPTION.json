@@ -1,0 +1,16 @@
+{
+  "status": "passed-root-reception-only",
+  "files": 53,
+  "bytes": 442455,
+  "pins": {
+    "REVIEW.md": "32e5fdc81f7f0469c5b36d59124b1174ec29bbe10cb0c61f6867fe300b0ece8e",
+    "RESULT.json": "a633506cfc8d7bff5aef0399ca0f898256e203beef1413a13eb9dd2fbbf5402b",
+    "MANIFEST.json": "ff8b6d33add845d1bf429aeddc0fd4fa6b9c0c2b6e454ad627979914ac691570",
+    "SEAL.json": "d8537e5c6aadc5d2e2f7505d00390156dbbd8869a8ce5f20b59364403e58c616"
+  },
+  "mainMayIntegrateInLaterVersion": true,
+  "currentV222MayChange": false,
+  "providerMayRegister": false,
+  "nonblockingNote": "N1: empty selection diagnostic route misclassified; preserve for follow-up",
+  "boundary": "Does not establish real Owner issuance, v7 runtime logs or strict lyrics completion."
+}

@@ -1,0 +1,72 @@
+{
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-c0fgblff\\aep-create-s5u15dao",
+  "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-c0fgblff\\aep-create-s5u15dao",
+  "files": [
+    {
+      "path": "payload.apk",
+      "bytes": 207071238,
+      "sha256": "288c12a9a424cde237066dfc4c6327551ebc23f199547e1c10113c28c0a1ade0"
+    },
+    {
+      "path": "public-1.bin",
+      "bytes": 2915,
+      "sha256": "9b1404836dbabed504b31713fe2dbca0419f25f4fe347da8545164900088d048"
+    },
+    {
+      "path": "public-10.bin",
+      "bytes": 3299,
+      "sha256": "99e2f0c5a584412cb8c2186bc7664090b8ce37940e58c42c0ed133616c6af816"
+    },
+    {
+      "path": "public-2.bin",
+      "bytes": 3321,
+      "sha256": "bd4da33a1d7fc820b4ea6db27ac578ba534aaaab21a31dc4d1a12d7ff0b537e8"
+    },
+    {
+      "path": "public-3.bin",
+      "bytes": 178,
+      "sha256": "a2395f1916c34bd91fcfeb518edcae82fb1b6ee23c334676e9b7c04fa557d7aa"
+    },
+    {
+      "path": "public-4.bin",
+      "bytes": 3321,
+      "sha256": "bd4da33a1d7fc820b4ea6db27ac578ba534aaaab21a31dc4d1a12d7ff0b537e8"
+    },
+    {
+      "path": "public-5.bin",
+      "bytes": 71,
+      "sha256": "88bd91d18d274be2648f20ae2a78de75489812fafc33e94f2c8cd648bed6771b"
+    },
+    {
+      "path": "public-6.bin",
+      "bytes": 3299,
+      "sha256": "99e2f0c5a584412cb8c2186bc7664090b8ce37940e58c42c0ed133616c6af816"
+    },
+    {
+      "path": "public-7.bin",
+      "bytes": 178,
+      "sha256": "a2395f1916c34bd91fcfeb518edcae82fb1b6ee23c334676e9b7c04fa557d7aa"
+    },
+    {
+      "path": "public-8.bin",
+      "bytes": 3321,
+      "sha256": "bd4da33a1d7fc820b4ea6db27ac578ba534aaaab21a31dc4d1a12d7ff0b537e8"
+    },
+    {
+      "path": "public-9.bin",
+      "bytes": 71,
+      "sha256": "88bd91d18d274be2648f20ae2a78de75489812fafc33e94f2c8cd648bed6771b"
+    },
+    {
+      "path": "signature-2.der",
+      "bytes": 71,
+      "sha256": "88bd91d18d274be2648f20ae2a78de75489812fafc33e94f2c8cd648bed6771b"
+    },
+    {
+      "path": "classes/AepCrypto.class",
+      "bytes": 13040,
+      "sha256": "5ec4cad06543123990cb35b63ae34d0bf6a11a8d4c968663552b9dc2181cd05a"
+    }
+  ],
+  "at": "2026-11-12T19:17:23.786834+08:00"
+}

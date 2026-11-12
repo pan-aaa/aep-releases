@@ -1,0 +1,9 @@
+{
+  "source": "patches\\v222-v214-user-comparison-20261112\\compare_artifacts.py",
+  "sourceSha256": "87e84f4232052f2ab172f93f7306afb0b392a93a768fb3a7617497f650251d66",
+  "baseline": "V2.0.21",
+  "newRevision": "V2.0.22",
+  "reason": "User requested consecutive release comparisons on 2026-11-12",
+  "status": "prepared-only-awaiting-final-or-separately-reviewed-recovery-receipt",
+  "boundary": "Original comparator success receipt requirements retained; no result fabricated for interrupted entry."
+}

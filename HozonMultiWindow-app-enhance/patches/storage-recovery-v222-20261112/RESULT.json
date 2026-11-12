@@ -1,0 +1,108 @@
+{
+  "status": "completed-verified-relocation",
+  "relocations": [
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-17b410lq\\aep-create-r3tvnpwt",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-17b410lq\\aep-create-r3tvnpwt",
+      "files": 13,
+      "bytes": 207263448,
+      "manifest": "aep-build-17b410lq--aep-create-r3tvnpwt.json",
+      "manifestSha256": "83eb2b2b0fdf53fcaeeca136c0ac23b6d1a4bda38e91375e4cc1a66988eb9d42"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-3_yhfis2\\aep-create-lrooet9w",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-3_yhfis2\\aep-create-lrooet9w",
+      "files": 13,
+      "bytes": 207303983,
+      "manifest": "aep-build-3_yhfis2--aep-create-lrooet9w.json",
+      "manifestSha256": "7ff25c65783fef5006715968df642189d02bff507f56c55dbfff192587ec1d6b"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-6pz0yysr\\aep-create-qxis_a1_",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-6pz0yysr\\aep-create-qxis_a1_",
+      "files": 13,
+      "bytes": 207341188,
+      "manifest": "aep-build-6pz0yysr--aep-create-qxis_a1_.json",
+      "manifestSha256": "1d2161611309254499a2fd6dc12b739753cabb23ea08b6d4dd99354db27a3560"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-8fcglxea\\aep-create-edvkd7ax",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-8fcglxea\\aep-create-edvkd7ax",
+      "files": 13,
+      "bytes": 207198510,
+      "manifest": "aep-build-8fcglxea--aep-create-edvkd7ax.json",
+      "manifestSha256": "b3ea110d48d6d550c1fae9f08b895f1e32c75af985fb3325723d491638644a70"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-ans_iqo6\\aep-create-b75v7atq",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-ans_iqo6\\aep-create-b75v7atq",
+      "files": 13,
+      "bytes": 207232391,
+      "manifest": "aep-build-ans_iqo6--aep-create-b75v7atq.json",
+      "manifestSha256": "9c4bf365fcaabec4748de5eab7ce2592967f0e2994a34f6ad2bfe44fb38ac18b"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-bir_524q\\aep-create-z6qudkkk",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-bir_524q\\aep-create-z6qudkkk",
+      "files": 13,
+      "bytes": 207266019,
+      "manifest": "aep-build-bir_524q--aep-create-z6qudkkk.json",
+      "manifestSha256": "89b528408a36fae874cef76bdc1002a7bd4bedc50278bfcbcf405edbbcaae920"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-c0fgblff\\aep-create-s5u15dao",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-c0fgblff\\aep-create-s5u15dao",
+      "files": 13,
+      "bytes": 207104323,
+      "manifest": "aep-build-c0fgblff--aep-create-s5u15dao.json",
+      "manifestSha256": "aa03263fef8a7c93fba23ed304f5fd3d2922a0be2062114a13b5e6e37224a124"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-cukx0of8\\aep-create-xaa2kk2p",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-cukx0of8\\aep-create-xaa2kk2p",
+      "files": 13,
+      "bytes": 207359483,
+      "manifest": "aep-build-cukx0of8--aep-create-xaa2kk2p.json",
+      "manifestSha256": "5417133ba1faec8c04609219c303ac4a05e7c3570ac0a2fab06785bce0ae7a04"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-d9bescbf\\aep-create-ow4x4ac9",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-d9bescbf\\aep-create-ow4x4ac9",
+      "files": 13,
+      "bytes": 207384750,
+      "manifest": "aep-build-d9bescbf--aep-create-ow4x4ac9.json",
+      "manifestSha256": "11a3c64ba8c86eba202fe1f0c5a0467311caaebd2f8d8cac13eea39aaba74f18"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-h66kxnhr\\aep-create-byope_c5",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-h66kxnhr\\aep-create-byope_c5",
+      "files": 13,
+      "bytes": 207252423,
+      "manifest": "aep-build-h66kxnhr--aep-create-byope_c5.json",
+      "manifestSha256": "0b42f7155512f6e9c50e04ed15813331c62f111cb51a181705446f427f4c7c0a"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-hz07ajdq\\aep-create-79n7htzr",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-hz07ajdq\\aep-create-79n7htzr",
+      "files": 13,
+      "bytes": 207440355,
+      "manifest": "aep-build-hz07ajdq--aep-create-79n7htzr.json",
+      "manifestSha256": "49e77ce1f9f4a5b37e8e1786c816b8757536319ed8427d18cbe51182f501e560"
+    },
+    {
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-i1vqj10f\\aep-create-1axb1zga",
+      "destination": "C:\\Users\\W\\.codex\\build-cache\\muwindown-aep-payloads-20261112\\aep-build-i1vqj10f\\aep-create-1axb1zga",
+      "files": 13,
+      "bytes": 207265893,
+      "manifest": "aep-build-i1vqj10f--aep-create-1axb1zga.json",
+      "manifestSha256": "1f4084ba88cbd9dc04cf4401336d7f26d76aed83d73d2e5d655fc2b88827c712"
+    }
+  ],
+  "files": 156,
+  "bytesRelocated": 2487412766,
+  "freeBytesE": 2487529472,
+  "currentFailedBuildMoved": false,
+  "productionOrOutModified": false,
+  "oldPathsPreservedByJunction": true,
+  "initialAttempt": "Full cache prehash was stopped before copy or mutation; archive remained empty. Switched to 13-file payload directories."
+}
