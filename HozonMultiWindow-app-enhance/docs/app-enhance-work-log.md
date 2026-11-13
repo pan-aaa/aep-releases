@@ -817,3 +817,8 @@ r2同成品工具独审REVIEW摘要63716a6f…主线实际核对；materialize�
 2026-11-12 V221发行准备接收：原b023融合独审规范/规格均0、融合阻碍0，RESULT be1d7e71d3a4667dd3b40e28bba970e02a0224df8864a3fe5604c03d0d959a06；实际V221元数据累计210覆盖项及169类生成引用经root契约复验通过。新freeze_inputs.py --approve实际退出0，审批收据SHA739bf63ddd46cc602741dc6fa626078160efe02ac37550e7407e8cff3bc40951，仅release-plan reviewed由false变true，其余生产输入与审查快照一致。新冻结和完整构建待下一步执行，未上车/推送。候选不唯一车2request72确认搜索3项中2项并列、取LRC前失败，根本版本差异缺证，未计入已修复；滚动诊断误启动候选已撤回。全地图及严格源端供词仍未完成。
 
 2026-11-12 V221本地最终接收：唯一build multiwindow-05.33.33-20261112-162212652入口/build/final/AEP结构/冻结前后均0。主线fresh验封26载荷4708981B及四成品/审计摘要actual0；RESULT d564f0f49ffd8cd9e140ecd223e7a417ade023cc6d6a196c02bd4c85da473545，SEAL29e9a4cc81d9a9c820d32f51e0cd6e99175fa8482e34b01f288a65c9b4207863。直接V214/1109-1433最终归档比较0：仅classes2/3及签名变化，Manifest/资源/10SO/稳定身份一致。AEP 207365890B SHA2a83d01138e01d8eb6d3714539d16849784cac5ff5f54962ddda68f4fd01b539，APK207349766B SHA6759773f4dd202cb2d2a3b578b4a6f7220ff3371808162f3e9b660f8e15b4ddd。通俗累计说明docs/media-v221-v214-comparison.md。最终静态errors空，73外部父类提示与输入相同；未全外部ABI/full信封解密/运行。未装车/推送，消歧、清屏、滚动及全地图仍开放。
+
+
+## 2026-11-13 V223 同成品接收与空间整理
+
+唯一构建 0/1/1 的原始记录保留；原第二 DEX JVM 启动内存失败后，仅追加 Java 堆限制，以原 APK/AEP 完成原核验器复核。完整核验、相邻 V222 全 DEX/ZIP 比较、冻结前后检查和独立 exact-set 后检均为 0。四制品大小和 SHA-256 重新核对一致，正式接收见 patches/v223-protection-union-recovery-root-20261113/FINAL-RECEPTION.json。未部署、未重签、未运行单元测试。跨应用跟随、候选不唯一及严格原生供词仍未全部闭环，实车验证见 docs/media-v223-v222-comparison.md。其他研发暂停；D/E 空间审计、去重及远端备份记录保存在 C:/Users/W/.codex/disk-audits/muwindown-20261113/。
