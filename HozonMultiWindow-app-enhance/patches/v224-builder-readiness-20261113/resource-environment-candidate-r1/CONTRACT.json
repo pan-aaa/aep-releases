@@ -1,0 +1,37 @@
+{
+  "scope": "v224-full-entry-java-resource-environment-candidate-only",
+  "at": "2026-11-13T13:57:55.724+08:00",
+  "sourceThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "builderThreadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "productionPath": "scripts/build_release.py",
+  "beforeSha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6",
+  "beforeBytes": 12144,
+  "candidateSha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+  "candidateBytes": 12161,
+  "changedLines": 1,
+  "javaToolOptionsSuffix": " -Xms32m -Xmx512m",
+  "originalPropertiesPreserved": true,
+  "environmentIntegration": "same env explicitly sent to build/final verifier; invocation captures effective value; Java helpers inherit",
+  "unchangedDependencies": {
+    "scripts/verify_release.py": {
+      "bytes": 19703,
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    ".tools/app-enhance/scripts/build_aep.py": {
+      "bytes": 18418,
+      "sha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687"
+    },
+    ".tools/app-enhance/scripts/aep_runtime.py": {
+      "bytes": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    }
+  },
+  "parentReadinessManifestSha256": "c51e24107e821670707a003faec80c5ca80dece315e746ba20a76abced8a9930",
+  "parentReadinessManifestUnchanged": true,
+  "parentReadinessNewAuthorizedSubtree": "resource-environment-candidate-r1",
+  "liveProductionWritten": false,
+  "independentReviewApproved": false,
+  "fullBuildAuthorized": false,
+  "candidateExecuted": false,
+  "runtimeVerified": false
+}

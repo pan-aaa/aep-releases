@@ -1,0 +1,67 @@
+{
+  "scope": "v224-resource-environment-entry-candidate-only",
+  "files": [
+    {
+      "path": "before/scripts/build_release.py",
+      "bytes": 12144,
+      "sha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6"
+    },
+    {
+      "path": "candidate/scripts/build_release.py",
+      "bytes": 12161,
+      "sha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49"
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 1648,
+      "sha256": "08fc223c6523a4245d23b06aa99a4d02ebc783b6bd7412452b305198ef3201fd"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 2748,
+      "sha256": "49714ca87c50ad43ebe18087b28e572d97fc9ec7d4f1397ef438a2d553c18893"
+    },
+    {
+      "path": "resource-environment.patch",
+      "bytes": 1375,
+      "sha256": "343ee2e595a7123734b2c5a93d3c146696bde28ef895c9b213af9d328d25bb5e"
+    },
+    {
+      "path": "sources/.tools/app-enhance/scripts/aep_runtime.py",
+      "bytes": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    },
+    {
+      "path": "sources/.tools/app-enhance/scripts/build_aep.py",
+      "bytes": 18418,
+      "sha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687"
+    },
+    {
+      "path": "sources/scripts/verify_release.py",
+      "bytes": 19703,
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    {
+      "path": "static-check.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "static-check.stdout.bin",
+      "bytes": 1559,
+      "sha256": "4efb3f4e8c1740c519f102b4ade3c1c6569e6ae7d7e6b7cb5270037af1ce1f26"
+    },
+    {
+      "path": "STATIC-EVIDENCE.json",
+      "bytes": 2528,
+      "sha256": "eadf3cdfd1f0cc15959f2d4c6ec6d552f66126e8bcae5ca6b20a93fed7165646"
+    },
+    {
+      "path": "verify_static.py",
+      "bytes": 8184,
+      "sha256": "f8007dc193c64b479269c2d663a6c4a324db75e870553a1aec09bfc71dd63456"
+    }
+  ],
+  "productionWritten": false,
+  "fullBuildStarted": false
+}

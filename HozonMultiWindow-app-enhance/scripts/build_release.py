@@ -80,7 +80,7 @@ for key in ('TMP','TEMP','TMPDIR'): env[key]=str(AUDIT/'temp')
 for key in ('HOME','USERPROFILE','ANDROID_USER_HOME','ANDROID_SDK_HOME'): env[key]=str(AUDIT/'home')
 for key in ('XDG_CACHE_HOME','LOCALAPPDATA','APPDATA','PYTHONPYCACHEPREFIX'): env[key]=str(AUDIT/'cache')
 jdk=Path(config['jdk']); sdk=Path(config['sdk']); bt=sdk/'build-tools'/config['buildTools']
-env.update({'JAVA_HOME':str(jdk),'ANDROID_HOME':str(sdk),'ANDROID_SDK_ROOT':str(sdk),'PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Djava.io.tmpdir='+str(AUDIT/'temp')+' -Duser.home='+str(AUDIT/'java-home')+' -Dfile.encoding=UTF-8 -XX:-UsePerfData','AEP_JAVA':str(jdk/'bin/java.exe'),'AEP_JAVAC':str(jdk/'bin/javac.exe'),'AEP_KEYTOOL':str(jdk/'bin/keytool.exe')})
+env.update({'JAVA_HOME':str(jdk),'ANDROID_HOME':str(sdk),'ANDROID_SDK_ROOT':str(sdk),'PYTHONDONTWRITEBYTECODE':'1','PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Djava.io.tmpdir='+str(AUDIT/'temp')+' -Duser.home='+str(AUDIT/'java-home')+' -Dfile.encoding=UTF-8 -XX:-UsePerfData -Xms32m -Xmx512m','AEP_JAVA':str(jdk/'bin/java.exe'),'AEP_JAVAC':str(jdk/'bin/javac.exe'),'AEP_KEYTOOL':str(jdk/'bin/keytool.exe')})
 env['PATH']=os.pathsep.join([str(jdk/'bin'),str(bt),str(Path(config['python']).parent),env.get('PATH','')])
 for key in ('_JAVA_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH'): env.pop(key,None)
 versions={}

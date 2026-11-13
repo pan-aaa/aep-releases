@@ -1,0 +1,35 @@
+{
+  "scope": "v224-resource-environment-independent-review",
+  "files": [
+    {
+      "path": "audit_resource_candidate.py",
+      "bytes": 11325,
+      "sha256": "f136f1c7c4747196afd9d1e6ff8fbd02ad89ebeae91274829ed3956621ab0943"
+    },
+    {
+      "path": "EVIDENCE-AUDIT.json",
+      "bytes": 3664,
+      "sha256": "732070e832bc9253c89715a1d4759b88bfd7bb835d91921d75f2876b8f8ef013"
+    },
+    {
+      "path": "INITIAL-PINS.json",
+      "bytes": 480,
+      "sha256": "8ac4dc38fe018a2c2bd592fcbf5fe616175250eb5d1008e3345385fa80d64e02"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 3903,
+      "sha256": "855a544ed7885061c62991d129a4714faed517fa0b71bc3bf9af20f49c25a3ee"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 5625,
+      "sha256": "79ec1a026d3ef2ae419cf0def02972ab944bf0727400c2782ff881e23a8eb69e"
+    },
+    {
+      "path": "support/apksigner.bat",
+      "bytes": 3233,
+      "sha256": "549dd0028b0314a5112d6b56e2de7800e713f297da4508b513a735546e52ce38"
+    }
+  ]
+}
