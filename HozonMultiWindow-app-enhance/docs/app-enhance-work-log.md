@@ -861,3 +861,7 @@ root已实际读取跨应用REPORT及CORRECTION：12:28窗口独立网易唯一P
 原53de正式双轴P1/P2均0、integratable=true，SEAL59a09e64fb4bbaf5d1f0b027b9a7d362c646aaa8048c7b92c78c5e08ab9b29de、RESULT855a544ed7885061c62991d129a4714faed517fa0b71bc3bf9af20f49c25a3ee。root重核候选12及审查6载荷大小/摘要，生产前像0caf648d…精确一致后应用唯一字符串后缀；当前build_release.py后像915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49。初次接收命令900a85在已写目标后因Python缺tzdata生成收据失败，未掩盖该exit1；后续645b62以明确UTC+08:00重核前后像、只补收据，无第二次目标写入。精确diff及diff --check退出0。接收见patches/v224-resource-environment-mainline-20261113/INTEGRATION.json。
 
 此为构建资源设置集成，未改变车端业务或修复跨应用切源。真实apksigner命令行自带-Xmx1024M，不宣称所有JVM或总RSS受512MiB上限；新完整apktool阶段尚未执行。尚未整版批准/新冻结/完整构建，唯一builder已知必须等待root正式启动授权。OEM r2主线实际seal.py --check退出0（9624d3），1584载荷/30213899B，SEALefdc0fb6…、VALIDATION-RECEIPTacb9d27b…匹配，已交同一原53de另目录复审五项诊断关闭，不等待重复pins或混同业务修复。
+
+## 2026-11-13 OEM诊断r2复审阻塞接续
+
+原53de先报独立确认P2：OEM-DIAG-03的完整持久文本校验仍未关闭，API28 JSONArray构造未保证消费整个输入，尾随垃圾可能被误记为合法数组、成员0/1。root实际读取候选readStored及SCHEMA，确认目前直接new JSONArray(text)后给state3，已要求原ff85新独占r3准备最小严格JSON完整输入校验，兼顾JSONTokener本身宽松格式；不改原r2封存、不修改业务选择或新增设备采集/模拟/单测。原53de仍完成全封存、精确补丁、闭包和方法证据审查，正式收束前r3不做最终统一生成封存。r2不合入，未据诊断错误推定跨应用切源根因；资源环境已审集成维持，下一完整包仍未批准/冻结/启动。
