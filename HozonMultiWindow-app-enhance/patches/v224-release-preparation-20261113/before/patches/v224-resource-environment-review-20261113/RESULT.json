@@ -1,0 +1,69 @@
+{
+  "schema": "v224-resource-environment-independent-review-v1",
+  "at": "2026-11-13T14:10:41+08:00",
+  "candidate": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v224-builder-readiness-20261113\\resource-environment-candidate-r1",
+  "candidatePins": {
+    "SEAL.json": "f62e9f7681025b0448b8c2dd94f261e2874d037fa7a0f823af4bb1905a6eb8a1",
+    "MANIFEST.json": "4470defeff85fa3354a36281931ab9af6d7279a9985714fa40655ea6496f7d47",
+    "CONTRACT.json": "08fc223c6523a4245d23b06aa99a4d02ebc783b6bd7412452b305198ef3201fd"
+  },
+  "beforeSha256": "0caf648daa15caf96d8194c8cc8b8bfb1f573681f318c6b556125fdbed5228d6",
+  "candidateSha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+  "integratable": true,
+  "approvalScope": "Only fixed single-line resource environment candidate; root integration and new release freeze required before full entry",
+  "P1": 0,
+  "P2": 0,
+  "axes": {
+    "Standards": {
+      "agent": "/root/v224_resource_standards",
+      "P1": 0,
+      "P2": 0,
+      "findings": [],
+      "smellJudgments": [],
+      "report": "规范轴：成文违规 P1/P2＝0；坏味道（判断题）＝0。唯一 hunk build_release.py:83 仅追加堆参数。原环境传播、断言、真实失败退出和前后保护保留，未违反 spec.md:55、第95行及 SOP 唯一入口／最终签名包重提取要求。封存摘要、12载荷及3依赖一致，live仍为before。仅静态可集成；512MiB完整构建尚未验证，也不代表总RSS上限。未执行Java、构建、单测或设备操作。"
+    },
+    "Spec": {
+      "agent": "/root/v224_resource_spec",
+      "P1": 0,
+      "P2": 0,
+      "findings": [],
+      "report": "规格轴0项（P1/P2均0），未发现遗漏、范围蔓延或误实现。difflib确认候选入口仅第83行追加一次 -Xms32m -Xmx512m，原scratch、UTF-8及UsePerfData原样保留；第88/120/129行共用env，第115–117行记录同值。核验器第87→95行恢复环境后创建DexTools；构建及Java helpers继承环境。三依赖快照与live摘要一致，其余入口字节未变，符合“沿用唯一构建与最终核验链”（spec第55行）。未验证边界：512MiB完整构建、总进程RSS及设备效果。未执行作者脚本、入口、Java、整包或单测。集成时仍须复核精确前像并纳入新冻结。"
+    }
+  },
+  "evidenceAuditSha256": "732070e832bc9253c89715a1d4759b88bfd7bb835d91921d75f2876b8f8ef013",
+  "candidateChanged": false,
+  "productionChanged": false,
+  "oldSealsChanged": false,
+  "javaExecuted": false,
+  "entryExecuted": false,
+  "authorScriptsExecuted": false,
+  "fullBuildStarted": false,
+  "fullBuildApproved": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "integrationConditions": [
+    "Live production entry must equal exact reviewed before SHA",
+    "Apply exact candidate after bytes, preserve all original guards",
+    "Bind entry SHA, candidate/review pins and effective environment in new whole-release contract and freeze",
+    "Use existing unique builder and authorized full entry"
+  ],
+  "nonBlockingBoundaries": [
+    {
+      "id": "RESOURCE-BOUNDARY-01",
+      "summary": "Actual SDK apksigner.bat has command-line -Xmx1024M; inherited JAVA_TOOL_OPTIONS is not a universal 512MiB heap bound",
+      "location": {
+        "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+        "sha256": "549dd0028b0314a5112d6b56e2de7800e713f297da4508b513a735546e52ce38",
+        "savedSnapshot": "support/apksigner.bat",
+        "defaultCommandLineMaxHeap": "-Xmx1024M",
+        "inheritsJavaToolOptions": true,
+        "universal512MiBClaimSupported": false
+      }
+    },
+    {
+      "id": "RESOURCE-BOUNDARY-02",
+      "summary": "New full build apktool/D8 and total process RSS not validated; prior same-artifact recovery is evidence for verifier setting only"
+    }
+  ]
+}

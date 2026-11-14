@@ -1,0 +1,76 @@
+{
+  "status": "passed-static-semantics-and-origin-review",
+  "candidateDriverSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+  "candidateManifestSha256": "f839c373681cd6ac3f2c1f65cffc20b9aaf9575e9c4709472c1a73c446b4e9f6",
+  "candidateSealSha256": "07e2f6de628712a25af128888dfb99ef2d932469b1f97d1429a7b28ec28cd3e9",
+  "payloadFiles": 26,
+  "payloadBytes": 244591,
+  "unchangedOriginScripts": 8,
+  "inventoryEquivalence": {
+    "decodedGlob": "*",
+    "decodedExclusion": [
+      "build",
+      "dist",
+      "__pycache__"
+    ],
+    "otherGlobs": [
+      [
+        "target/java",
+        "*.java"
+      ],
+      [
+        "scripts",
+        "*.py"
+      ],
+      [
+        "metadata",
+        "*.json"
+      ]
+    ],
+    "hash": "SHA256-current-raw-bytes-streamed-1MiB",
+    "maximumReaders": 8,
+    "allFilesPathChecked": true,
+    "duplicateKeysRejected": true,
+    "keySetReenumerated": true,
+    "noDigestCacheOrMtimeShortcut": true,
+    "workerExceptionsPropagate": true,
+    "beforeAndAfterFullHashRequired": true,
+    "oldProductionInventoryNotModified": true,
+    "equivalenceBasis": "same path predicate, relative POSIX keys and SHA256 byte sequence; static source comparison",
+    "parallelInventoryExecutedByReviewer": false,
+    "atomicFilesystemSnapshotProved": false
+  },
+  "manualSemanticReview": {
+    "approveRequiresFivePins": true,
+    "finalReviewListManifestAndDoubleAxisRequired": true,
+    "driverManifestSealMustBeInReviewPins": true,
+    "completeUnapprovedInventoryMatchesIndependentSnapshot": true,
+    "metadataApplicationOnlyTwoExpectedFiles": true,
+    "businessSnapshotAepOmissionHandledByFullInventory": true,
+    "businessGenerationValidationReadbacksBound": true,
+    "original1857MethodAndOutsideContractsRetained": true,
+    "onlyProductionMutationReviewedFlag": true,
+    "approvalAndFreezeCreateExclusiveFiles": true,
+    "freezeAndCheckRevalidateInputsAndEvidence": true,
+    "fixedSingleBuilder": true,
+    "noBuildOrDeviceCommand": true,
+    "gitOnlyReadHeadInFreeze": true,
+    "runtimeAndCrossAppSuccessNotClaimed": true,
+    "preparationHelperAddedChecksReviewed": true,
+    "receiverOnlyTwoLiteralChanges": true,
+    "finalGenerationSources": 46,
+    "finalGenerationClasses": 205,
+    "cumulativeWhitelist": 246,
+    "adjacentBaselineV223CumulativeBaseline1857": true
+  },
+  "releaseModesExecuted": false,
+  "productionWritten": false,
+  "gitUsed": false,
+  "unitTestsRun": false,
+  "syntheticInputsUsed": false,
+  "fullProductionInventoryReadByThisScript": false,
+  "originFiles": 11,
+  "constantOnlyReleaseDriverChanges": 25,
+  "releaseDriverFunctions": 25,
+  "preparationHelperAdaptation": "seal.py literal adaptations; verify_candidate.py extends V224-only validation and origin/evidence bindings; exact fixed hunks manually reviewed"
+}

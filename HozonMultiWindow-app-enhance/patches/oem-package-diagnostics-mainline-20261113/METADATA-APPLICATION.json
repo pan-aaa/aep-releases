@@ -1,0 +1,35 @@
+{
+  "status": "metadata-applied-release-contract-passed-awaiting-independent-review",
+  "files": [
+    {
+      "path": "metadata/release-plan.json",
+      "beforeSha256": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c",
+      "afterSha256": "cd8bc68b29dd950982c0a7891f7b38387d72ccf8e89690d58d3d857802cf4a2a",
+      "candidate": "materialized/metadata/release-plan.json"
+    },
+    {
+      "path": "metadata/aep.json",
+      "beforeSha256": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1",
+      "afterSha256": "19e6d4f8f177c6a34e256b54edd8f840254ea37c69dfc00b05b86e120af84876",
+      "candidate": "materialized/metadata/aep.json"
+    }
+  ],
+  "candidateManifestSha256": "083432e3a72478f13ea5c21f1d14ca5c710494749db9937c4e5728753d6ff4ea",
+  "candidateResultSha256": "ce2c9377f1057a5fd746105822cf2a98d1afa2f9d78e932eb7571b77f28ef6ad",
+  "inputsBeforeSha256": "0081edad2013429428379ff5b2ca622d9d397551cc014e336bbfc86d8c43bafe",
+  "inputsAfterSha256": "511471aab43e159490b6dc5c133e291abd364b11a3b84df72c8c3e9cfdbf00b2",
+  "productionSnapshotSha256": "23c5f11719abd47de503ee7373d5521edf5463872a5901f2d0ca0f3d311c94dd",
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "cumulativeWhitelist": 246,
+  "sources": 46,
+  "generatedClasses": 205,
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "crossAppBugFixed": false
+}

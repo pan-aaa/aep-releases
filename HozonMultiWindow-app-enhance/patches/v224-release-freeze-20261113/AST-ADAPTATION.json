@@ -1,0 +1,179 @@
+{
+  "scope": "v224-freeze-driver-minimal-ast-adaptation",
+  "source": "patches/v223-release-freeze-20261113/freeze_inputs.py",
+  "sourceSha256": "e2127a1b424dad5842650b4c60e2641cf7deb4d93e1587b509fa2d4865f2ed49",
+  "candidateSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+  "sourceDiffSha256": "5a80a59d8ef4d25754c1a1d72943693c91e56fcd56ca5e87ecf0bc9b5609f285",
+  "structureUnchangedExceptConstantValues": true,
+  "functionNamesUnchanged": [
+    "require",
+    "sha",
+    "read",
+    "encode",
+    "relative",
+    "located",
+    "valid_key",
+    "valid_sha",
+    "save",
+    "add_evidence",
+    "verify_map",
+    "inventory_paths",
+    "inventory",
+    "verify_evidence_current",
+    "candidate_payloads",
+    "verify_candidate",
+    "final_pin_paths",
+    "verify_business",
+    "verify_metadata",
+    "verify_review",
+    "validate",
+    "parser_for_cli",
+    "main",
+    "input_digest",
+    "check_owner_flags"
+  ],
+  "constantChanges": [
+    {
+      "path": "Module.body[0].value.value",
+      "before": "Approve, freeze, or check the independently reviewed V223 inputs; no build entry.",
+      "after": "Approve, freeze, or check the independently reviewed V224 inputs; no build entry."
+    },
+    {
+      "path": "Module.body[11].value.right.value",
+      "before": "patches/music-route-mainline-root-20261113",
+      "after": "patches/oem-package-diagnostics-mainline-20261113"
+    },
+    {
+      "path": "Module.body[12].value.right.value",
+      "before": "patches/final-media-fusion-production-independent-review-20261113",
+      "after": "patches/v224-production-independent-review-20261113"
+    },
+    {
+      "path": "Module.body[13].value.right.value",
+      "before": "patches/v223-release-preparation-builder-20261113/materialized",
+      "after": "patches/v224-release-preparation-20261113/materialized"
+    },
+    {
+      "path": "Module.body[15].value.value",
+      "before": "V2.0.23",
+      "after": "V2.0.24"
+    },
+    {
+      "path": "Module.body[18].value.value",
+      "before": ".work/feature-generation-qko0s5l6/report.json",
+      "after": ".work/feature-generation-_ir66ndk/report.json"
+    },
+    {
+      "path": "Module.body[19].value.value",
+      "before": "206a192a607f9082039ce5260bdf8f3c3292bde0c48b6d27275cd0f97d4c1ea8",
+      "after": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6"
+    },
+    {
+      "path": "Module.body[20].value.value",
+      "before": "d9500409584bc02ad1cebe40fb35bb7e045f744495a35fd591f509c9e168dd0a",
+      "after": "e2adb86874fa116b78f89b5e46afb7ef1e2519d518361fc5d3d5556f60c85a50"
+    },
+    {
+      "path": "Module.body[21].value.value",
+      "before": "2d5b7f311ad23eafec5e36e8576ba1a407b6ddd0d3af53e443e39531dca7588d",
+      "after": "2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e"
+    },
+    {
+      "path": "Module.body[45].body[0].value.args[1].right.value",
+      "before": "V223-METADATA-BINDING.json",
+      "after": "V224-METADATA-BINDING.json"
+    },
+    {
+      "path": "Module.body[45].body[1].value.args[0].right.value",
+      "before": "V223-METADATA-BINDING.json",
+      "after": "V224-METADATA-BINDING.json"
+    },
+    {
+      "path": "Module.body[45].body[2].value.args[0].values[0].comparators[0].value",
+      "before": "v223-metadata-candidate-inputs",
+      "after": "v224-metadata-candidate-inputs"
+    },
+    {
+      "path": "Module.body[45].body[8].value.args[0].values[2].comparators[1].value",
+      "before": 197,
+      "after": 205
+    },
+    {
+      "path": "Module.body[45].body[22].value.args[0].comparators[0].func.value.right.value",
+      "before": "V223-METADATA-BINDING.json",
+      "after": "V224-METADATA-BINDING.json"
+    },
+    {
+      "path": "Module.body[45].body[24].value.args[0].values[4].comparators[0].value",
+      "before": 45,
+      "after": 46
+    },
+    {
+      "path": "Module.body[45].body[24].value.args[0].values[5].comparators[0].value",
+      "before": 197,
+      "after": 205
+    },
+    {
+      "path": "Module.body[45].body[27].value.args[0].values[0].comparators[0].value",
+      "before": "V2.0.22",
+      "after": "V2.0.23"
+    },
+    {
+      "path": "Module.body[45].body[27].value.args[0].values[1].comparators[0].value",
+      "before": "multiwindow-05.33.33-20261112-184419814",
+      "after": "multiwindow-05.33.33-20261113-034027526"
+    },
+    {
+      "path": "Module.body[46].body[1].value.args[0].values[6].comparators[0].value",
+      "before": 45,
+      "after": 46
+    },
+    {
+      "path": "Module.body[46].body[1].value.args[0].values[7].comparators[0].value",
+      "before": 197,
+      "after": 205
+    },
+    {
+      "path": "Module.body[47].body[1].value.args[0].comparators[0].value",
+      "before": "final-media-fusion-production-and-v223-metadata-independent-review",
+      "after": "oem-package-diagnostics-production-and-v224-metadata-independent-review"
+    },
+    {
+      "path": "Module.body[47].body[25].value.args[0].values[4].comparators[0].value",
+      "before": 45,
+      "after": 46
+    },
+    {
+      "path": "Module.body[47].body[25].value.args[0].values[5].comparators[0].value",
+      "before": 197,
+      "after": 205
+    },
+    {
+      "path": "Module.body[48].body[24].value.args[0].values[2].comparators[0].value",
+      "before": 45,
+      "after": 46
+    },
+    {
+      "path": "Module.body[48].body[24].value.args[0].values[3].comparators[0].value",
+      "before": 197,
+      "after": 205
+    }
+  ],
+  "preparationHelpers": {
+    "verify_candidate.py": {
+      "source": "patches/v223-release-freeze-20261113/verify_candidate.py",
+      "sourceSha256": "adfdfc822cbab4397929fbfeb71b3c357a82b87452bbfdcfe60e3c44032d9aac",
+      "candidateSha256": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+      "diffSha256": "16e38114d5e143845d1d79c88536615847553905b97f98e2f9a3eae77142f7e4"
+    },
+    "seal.py": {
+      "source": "patches/v223-release-freeze-20261113/seal.py",
+      "sourceSha256": "d5264fdd9d3a372d1e3aecfccfd2ea855eae104218d720187c2a617e2fd16ed4",
+      "candidateSha256": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+      "diffSha256": "36fe3f8e1d9400e9e553c450d0f9c2064a1d61138f3b3efd08a72166542dfa5f"
+    }
+  },
+  "productionWritten": false,
+  "approvalExecuted": false,
+  "freezeExecuted": false
+}

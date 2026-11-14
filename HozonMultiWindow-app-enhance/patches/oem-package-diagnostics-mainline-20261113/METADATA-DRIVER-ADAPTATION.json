@@ -1,0 +1,11 @@
+{
+  "template": "patches/music-route-mainline-root-20261113/apply_metadata.py",
+  "templateSha256": "39ed3cc3012517bf80475a383398bafc64fa606721f5180a2e4f0f8b3b711325",
+  "replacements": {
+    "patches/v223-release-preparation-builder-20261113/materialized": "patches/v224-release-preparation-20261113/materialized",
+    "'V2.0.23'": "'V2.0.24'",
+    "== 197": "== 205",
+    "sources=45, generatedClasses=197": "sources=46, generatedClasses=205"
+  },
+  "adaptedSha256": "cde52046eacc68d9211aea0c250f0e63fd4e236f814c46980fd85536e7888700"
+}

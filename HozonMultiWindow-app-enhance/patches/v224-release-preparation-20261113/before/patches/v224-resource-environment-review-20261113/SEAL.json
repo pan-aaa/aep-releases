@@ -1,0 +1,15 @@
+{
+  "status": "sealed-static-review-integratable-only-fixed-resource-candidate",
+  "at": "2026-11-13T14:10:41+08:00",
+  "manifestSha256": "b5233c6b57f325837aeb251fdd8e209f9a5ef0784ad20ce93bc67029320b683f",
+  "files": 6,
+  "bytes": 28230,
+  "resultSha256": "855a544ed7885061c62991d129a4714faed517fa0b71bc3bf9af20f49c25a3ee",
+  "reviewSha256": "79ec1a026d3ef2ae419cf0def02972ab944bf0727400c2782ff881e23a8eb69e",
+  "candidateSealSha256": "f62e9f7681025b0448b8c2dd94f261e2874d037fa7a0f823af4bb1905a6eb8a1",
+  "integratable": true,
+  "P1": 0,
+  "P2": 0,
+  "fullBuildStarted": false,
+  "productionWritten": false
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "v224-metadata-candidate-inputs",
+  "sourceThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "revision": "V2.0.24",
+  "businessInputsFinalized": true,
+  "productionReviewed": false,
+  "generation": {
+    "path": ".work/feature-generation-_ir66ndk/report.json",
+    "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6"
+  },
+  "validation": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/validation-candidate/REPORT.json",
+    "sha256": "e2adb86874fa116b78f89b5e46afb7ef1e2519d518361fc5d3d5556f60c85a50"
+  },
+  "sourceSnapshot": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/PRODUCTION-SNAPSHOT.json",
+    "sha256": "93fb0a67560b3e1825354e04fb3ca6d5c14571a175675e73e30e98d149baee79"
+  },
+  "actualHostInputs": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/validation-candidate/ACTUAL-HOST-INPUTS.json",
+    "sha256": "a8b2bf7bbe498842abbc26ff234910aae5784fa83b2eea2232b13fa551c28c25"
+  },
+  "abi": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+    "sha256": "73ee8d320c0d0df42eb5d5e75621c95bc59654587e73173c6b38b3b9507902aa"
+  },
+  "readbackMismatches": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/validation-candidate/READBACK-MISMATCHES.json",
+    "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "evidence": [
+    {
+      "path": "patches/oem-package-diagnostics-mainline-20261113/APPLICATION.json",
+      "sha256": "add452f5b9133b6a675d1649dc23e3d200ae9464a8f6f1175f4cff5311cfe211"
+    },
+    {
+      "path": "patches/oem-package-diagnostics-mainline-20261113/GENERATION.json",
+      "sha256": "f9ba33280178f94b3fbf054fb10f1d817f4b90b67f5e967aba1494df760cf8a2"
+    },
+    {
+      "path": "patches/cross-app-oem-package-diagnostics-r3-review-20261113/RESULT.json",
+      "sha256": "b2e0de0f98b289ec3f6dae72824c684d5ac17e538e7558ad4ae604fb3a38b4df"
+    },
+    {
+      "path": "patches/cross-app-oem-package-diagnostics-r3-review-20261113/SEAL.json",
+      "sha256": "8d00023dad3313146dcb618e0b17791e802f8a6356203454c1ff6d108d67be57"
+    },
+    {
+      "path": "patches/v224-resource-environment-mainline-20261113/INTEGRATION.json",
+      "sha256": "20a804a13e0d259402747926a6d95d8fd6464a40f78a78643d93c12540bb6909"
+    },
+    {
+      "path": "patches/v224-resource-environment-review-20261113/RESULT.json",
+      "sha256": "855a544ed7885061c62991d129a4714faed517fa0b71bc3bf9af20f49c25a3ee"
+    },
+    {
+      "path": "patches/v224-resource-environment-review-20261113/SEAL.json",
+      "sha256": "59a09e64fb4bbaf5d1f0b027b9a7d362c646aaa8048c7b92c78c5e08ab9b29de"
+    },
+    {
+      "path": "patches/neta-mode-favorite-v223-fusion-20261113/RESULT.json",
+      "sha256": "a65b9495001c81b7ddfb7e629558e17a7dd8edc86a81990c56c7ac1704dae57e"
+    },
+    {
+      "path": "patches/oem-package-diagnostics-mainline-20261113/INTEGRATION-VERIFICATION.json",
+      "sha256": "88b1e0c3b955951c9996bbfe8a4ef60563de697d5207b59f5c7a462faf8fada9"
+    },
+    {
+      "path": "patches/oem-package-diagnostics-mainline-20261113/REAL-OLD-LOG-EXPORT.json",
+      "sha256": "1ab463fec06b7fa00f3dd12b813c621426b4dcb1276b3cb48620225bd1e2f322"
+    }
+  ],
+  "trustedPreimages": {}
+}

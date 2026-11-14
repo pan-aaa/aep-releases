@@ -1,0 +1,41 @@
+{
+  "status": "passed-candidate-preparation-only",
+  "syntaxParsedSources": {
+    "freeze_inputs.py": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+    "seal.py": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+    "verify_candidate.py": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c"
+  },
+  "realHelpCommand": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v224-release-freeze-20261113\\freeze_inputs.py",
+    "--help"
+  ],
+  "realHelpExitCode": 0,
+  "helpStdoutSha256": "3779574987547c6797b46f6c5a45a6422f3fe0e884a48e62cb08541b90d67fbb",
+  "helpStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "originFiles": 11,
+  "materializedManifestSha256": "083432e3a72478f13ea5c21f1d14ca5c710494749db9937c4e5728753d6ff4ea",
+  "materializedResultSha256": "ce2c9377f1057a5fd746105822cf2a98d1afa2f9d78e932eb7571b77f28ef6ad",
+  "actualMaterializedWhitelist": 246,
+  "maxReaders": 8,
+  "astAdaptationSha256": "b83bf77b3d2fa7cfb8b08eb0018ec305640c5889d20d39330d8fce6df7477f23",
+  "constantOnlyDriverChanges": 25,
+  "actualHostDefinitions": 11310,
+  "sdkDefinitions": 6270,
+  "parallelInventoryExecuted": false,
+  "fullInventoryExecuted": false,
+  "finalReviewVerified": false,
+  "approvalExecuted": false,
+  "freezeExecuted": false,
+  "checkModeExecuted": false,
+  "fullBuildStarted": false,
+  "productionWritten": false,
+  "unitTestsRun": false,
+  "syntheticInputs": 0,
+  "gitCommands": 0,
+  "deviceOperations": 0,
+  "boundary": "Real source/candidate rehash, AST and actual --help only. No approve/freeze/check/build, no complete production scan while root metadata application is running. Parallel path-scope equivalence is documented and still needs final independent review."
+}

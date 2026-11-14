@@ -1,0 +1,25 @@
+[
+  {
+    "attempt": 1,
+    "startChunkId": "f81ef6",
+    "completionChunkId": "1c0174",
+    "exitCode": 1,
+    "scriptBeforeSha256": "9648013e71c4cfdaea61bd8f488cae858a556328affaf1127a6a6d3d3eaf5653",
+    "failure": "ValueError: Combined method copies",
+    "location": "audit_fixed_r3.py:176",
+    "cause": "Review audit compared17 combined V223 method copies directly to the author union of17 combined plus8 incremental copies.",
+    "inspectionChunkId": "9946fc",
+    "correction": "Require exact17 methods/ subset, then independently reconstruct8 r2-r3-methods/ copies and require exact25-file union, retaining all raw-byte checks.",
+    "candidateEvidenceChanged": false
+  },
+  {
+    "attempt": 2,
+    "startChunkId": "61306a",
+    "completionChunkId": "1a5692",
+    "exitCode": 0,
+    "scriptSha256": "4d4b8597de3ff8541a4a1798bc95769ec46962628982abb7b2852b014683c82b",
+    "evidenceAuditSha256": "ab672fa2276197f059b0736289f5bd0fa6f9ffb77ec9b442c677b9a661d9d3e7",
+    "candidateEvidenceChanged": false,
+    "note": "17份组合副本及8份增量副本各自从真实方法原字节重建，再严格核作者25份联合集合。完整静态证据核验通过。"
+  }
+]

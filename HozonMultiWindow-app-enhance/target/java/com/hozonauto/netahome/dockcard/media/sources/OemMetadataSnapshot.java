@@ -76,6 +76,7 @@ final class OemMetadataSnapshot {
         try { id = source(value); }
         catch (ReflectiveOperationException | RuntimeException invalid) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,2,0,null,-1); return false; }
         if (!SourceCatalog.isOem(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,3,id,null,-1); return false; }
+        try { OemPackageDiagnostics.metadata(id,value,sequence); } catch(Throwable ignored) { }
         final Packet packet;
         synchronized (LOCK) {
             Object revision = new Object(); REVISIONS[id] = revision;

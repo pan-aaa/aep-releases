@@ -1,0 +1,43 @@
+{
+  "status": "prepared-only-awaiting-final-business-input-binding",
+  "revision": "V2.0.24",
+  "expectedGeneration": {
+    "path": ".work/feature-generation-_ir66ndk/report.json",
+    "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6"
+  },
+  "inputMetadataSha256": {
+    "metadata/release-plan.json": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c",
+    "metadata/aep.json": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1"
+  },
+  "cumulativeGateBaseline": "multiwindow-05.33.33-20261106-185723972",
+  "userComparisonBaseline": "multiwindow-05.33.33-20261113-034027526",
+  "existingWhitelist": 238,
+  "expectedFinalSources": 46,
+  "expectedFinalGeneratedClasses": 205,
+  "finalBusinessBindingProvided": false,
+  "metadataCandidateMaterialized": false,
+  "wholeReleaseReviewRequiredBeforeMaterialize": false,
+  "reviewed": false,
+  "productionWritten": false,
+  "releaseApproved": false,
+  "freezeCreated": false,
+  "fullBuildStarted": false,
+  "unitTestsRun": false,
+  "syntheticEvents": 0,
+  "gitCommands": 0,
+  "deviceOperations": 0,
+  "remoteOperations": 0,
+  "runtimeVerified": false,
+  "evidence": {
+    "INPUTS.json": "ddf1f24151005fa12fd1a42db67201c4eb18e5fc56e522fea1de031c4bdf1f6e",
+    "PREPARATION-CHECK.json": "69c5e067eb6daa75e135a07e625e6fde4970cfe53914b094e5254b187b6ff51d",
+    "REPORT.md": "816289d544acff70f11240581ab8b3b14a455674485cf38e73225cf4152fb98a",
+    "PLAN.md": "fc5558a0de85ca8638d102130e9e927997ef9dbfcf74ecf67e7b07b08983387d",
+    "ROOT-BINDING-CONTRACT.md": "dd8e92a2fb9f63ff7a29b8773df17b2f19f85e34cd653201f351f13aed807d01",
+    "UPDATE-NOTES-DRAFT.md": "826425495eb5250c1c104bb53f4da7c8061703f6900e91763ef5697b2d19b8fa",
+    "COMMANDS.md": "f16f8a3aba0f3b8207b602cfbdd0b1858c9ed5411aaf7cc4c0c81f268dc55a29",
+    "prepare_metadata_candidate.py": "268042d67adc46c050d6dadd0802ce37c529b53d14fdd21851132b8ef363ffc6",
+    "preview/metadata/aep.json": "19e6d4f8f177c6a34e256b54edd8f840254ea37c69dfc00b05b86e120af84876"
+  },
+  "pending": "Root must pin final generation/validation/source snapshot; then materialize locally, review/apply metadata, run actual contracts and whole-release review, approve/freeze, separately authorize unique build."
+}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "reviewPins": {
+    "RESULT.json": "0d54591e088c979929b778fc62d3e79fcad66bdcb6164136074470148fd562c4",
+    "REVIEW.md": "7b15375f5f0f34a77f1f96c4516fdd696371e8f521a4bf8ad4759450752cdec3",
+    "MANIFEST.json": "0179a49d11b2d9106f1d670b48a3ff77a78601ae9367aaadda922a0f8a00b2dc",
+    "SEAL.json": "451ddc73a25e29d44f4395ec21341919b6daa8db0b52b18fc823a31128188afb"
+  },
+  "files": 17,
+  "bytes": 2426989,
+  "productionUnchanged": true,
+  "rootPinsUnchanged": true,
+  "auditExitCode": 0,
+  "productionWritten": false,
+  "metadataWritten": false,
+  "releaseApproved": false,
+  "newApkBuilt": false,
+  "runtimeVerified": false,
+  "previousPostSealSha256": "9dc89b6b59177fdb1f75da47193c423318327871915e32e9459f5d207de8699e",
+  "closureToolExitCode": 1,
+  "closureError": "TypeError: JSONEncoder.__init__() got an unexpected keyword argument 'flush'",
+  "closureErrorStage": "console rendering only, after all files and full post-seal input verification were written",
+  "finalIndependentVerification": "sealed exact payload set, all seal cross-pins, all root/extra pins, full14724 live inputs and unapproved metadata rechecked",
+  "finalIndependentVerificationExitCode": 0
+}

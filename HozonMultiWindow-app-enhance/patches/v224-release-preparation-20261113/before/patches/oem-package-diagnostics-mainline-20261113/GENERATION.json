@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "exitCode": 0,
+  "report": ".work/feature-generation-_ir66ndk/report.json",
+  "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6",
+  "sources": 46,
+  "generatedClasses": 205,
+  "reviewedCandidateGeneratedBytesIdentical": 205,
+  "releaseApproved": false
+}

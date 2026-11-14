@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-13T14:52:49.251537+08:00",
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\cross-app-oem-package-diagnostics-r3-20261113\\seal.py",
+    "--check"
+  ],
+  "exitCode": 0,
+  "sealSha256": "82b0310c6b499e0f1a96a357dd25caa07d26ae370cc413bc185166008fb270d5",
+  "receiptSha256": "8c2e5f9cf5a6ecc244b105d9cdef592d7f8009a0bb4369b523aa0922fdf9a7b5",
+  "sealedCandidateModified": false,
+  "earlierSchedulingFailure": {
+    "sealSession": 20760,
+    "prematureCheckSession": 7755,
+    "prematureCheckExitCode": 1,
+    "rootCause": "The author started the dependent --check before awaiting completion of --seal; MANIFEST.json had not been written yet.",
+    "failure": "FileNotFoundError for candidate MANIFEST.json",
+    "sealCompletionExitCode": 0,
+    "correction": "Waited for actual --seal exit 0, then ran this full --check sequentially.",
+    "candidateDefect": false,
+    "toolchainFailure": false,
+    "intermediateSealsCreated": 0
+  }
+}

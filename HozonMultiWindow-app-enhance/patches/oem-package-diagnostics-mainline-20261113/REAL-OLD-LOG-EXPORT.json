@@ -1,0 +1,23 @@
+{
+  "schema": "music-oem-package-export-v2",
+  "rows": [],
+  "inputs": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-cross-app-switch-20261113\\005-f10-switch-window.stdout",
+      "consumedBytes": 703160,
+      "sha256": "830a38cb4432eda59e578d1d772c0c3d5089cd442e69a695e8a7ecab815049a1",
+      "physicalLines": 1546
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-cross-app-switch-20261113\\013-lyrics-retained-window.stdout",
+      "consumedBytes": 58865,
+      "sha256": "86441816224ab6eb96086653094785aafc0c54eb50b18a2706258dd98bdb0600",
+      "physicalLines": 79
+    }
+  ],
+  "rejected": [],
+  "partial": false,
+  "omitted": 0,
+  "unrelated": 1625,
+  "runtimePositiveSamplesRequired": true
+}

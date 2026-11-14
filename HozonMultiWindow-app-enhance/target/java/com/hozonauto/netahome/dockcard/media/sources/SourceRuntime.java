@@ -65,6 +65,7 @@ public final class SourceRuntime {
             routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);
             SelectionGuard.select(null);
             context=activity.getApplicationContext(); observation=new SelectedObservationOwner(activity,++nextDesktopEpoch);
+            try { OemPackageDiagnostics.warm(context); } catch(Throwable ignored) { }
             registerPackages();
         } catch(RuntimeException ignored) { /* A hook must never abort the host lifecycle. */ }
     }
@@ -414,12 +415,15 @@ public final class SourceRuntime {
     static boolean followJoined(SourceCatalog.Entry entry) {
         Object h = helper.get(); return entry != null && h != null && SourceDirectory.joined(h, entry);
     }
+    /** Main-thread diagnostic snapshot only; never grants a directory lease. */
+    static Object diagnosticHelper() { return Looper.myLooper()==Looper.getMainLooper()?helper.get():null; }
     /** Called only by the real OEM source notification, before its old selection-only filter. */
     public static void onOemSourceChanged(Object controller, Object sink, int id) {
         synchronized (SourceRuntime.class) {
             OemNotice previous=pendingOem;
             latestOem = new OemNotice(controller, sink, id, directoryRoot.get());
             routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,0);
+            try { OemPackageDiagnostics.source(id,latestOem.traceSequence); } catch(Throwable ignored) { }
             if(previous!=null) routeNotice(previous,FollowDiagnostics.ROUTE_DELIVERY,6);
             if (!SourceCatalog.isOem(id)) { pendingOem = null; routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,1); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, id, 0, 0, 0); return; }
             pendingOem = latestOem;

@@ -1,0 +1,85 @@
+{
+  "status": "materialized-unapproved-metadata-candidate",
+  "at": "2026-11-13T15:43:47.172+08:00",
+  "revision": "V2.0.24",
+  "binding": {
+    "path": "patches/oem-package-diagnostics-mainline-20261113/V224-METADATA-BINDING.json",
+    "sha256": "2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e"
+  },
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "comparisonBaseline": {
+    "revision": "V2.0.23",
+    "buildId": "multiwindow-05.33.33-20261113-034027526",
+    "record": "out/multiwindow-05.33.33-20261113-034027526.json",
+    "recordSha256": "c79828feb7567dcb8d75deb8a1428df689fce3ebe9c60119ef98b3ba7ebd3951",
+    "receipt": "patches/v223-protection-union-recovery-root-20261113/FINAL-RECEPTION.json",
+    "receiptSha256": "b958ff209b404402eec45f82b28baaea70594a77c60b6d2e3c62775d960c1243",
+    "artifacts": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.apk",
+        "size": 207398918,
+        "sha256": "9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1113-0340.aep",
+        "size": 207417230,
+        "sha256": "7f0a3ea1f236473b213ba3255aca9ca03e3de3422504438d8449da445c2dbd74"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.json",
+        "size": 2174573,
+        "sha256": "c79828feb7567dcb8d75deb8a1428df689fce3ebe9c60119ef98b3ba7ebd3951"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.aep.json",
+        "size": 1228,
+        "sha256": "b6412a50aebb5fa186519ae6442a148363b413049fe4d8ebd5440ac48b1e3934"
+      }
+    ]
+  },
+  "featureGeneration": {
+    "report": ".work/feature-generation-_ir66ndk/report.json",
+    "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6"
+  },
+  "sources": 46,
+  "generatedClasses": 205,
+  "cumulativeWhitelist": 246,
+  "newWhitelistPaths": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Access.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Candidate.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Event.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.smali"
+  ],
+  "changedExistingWhitelistRows": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali"
+  ],
+  "productionWritten": false,
+  "reviewed": false,
+  "wholeReleaseReviewPassed": false,
+  "fullBuildStarted": false,
+  "freezeCreated": false,
+  "runtimeVerified": false
+}

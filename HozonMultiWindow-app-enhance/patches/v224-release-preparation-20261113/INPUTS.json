@@ -1,0 +1,166 @@
+{
+  "at": "2026-11-13T15:31:31.828+08:00",
+  "scope": "v224-release-metadata-preparation-only",
+  "productionWritten": false,
+  "inputs": {
+    "metadata/release-plan.json": {
+      "sha256": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c",
+      "bytes": 155196
+    },
+    "metadata/aep.json": {
+      "sha256": "306a51a504b7e6fe10f2f16495b67e3ec0efeca1625dd8dc324892e6747389b1",
+      "bytes": 14428
+    },
+    "scripts/build_release.py": {
+      "sha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+      "bytes": 12161
+    },
+    "scripts/release_contract.py": {
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    "scripts/verify_release.py": {
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    },
+    "scripts/reverify_release.py": {
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5",
+      "bytes": 54671
+    },
+    "scripts/snapshot_log_methods.py": {
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    "metadata/build-baseline.json": {
+      "sha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+      "bytes": 10571
+    },
+    "docs/release-comparison-policy.md": {
+      "sha256": "54f19b82c64269d58bf35aac14314f60d2a4202c64a287738d6277697b4910a1",
+      "bytes": 736
+    },
+    "docs/media-v223-v222-comparison.md": {
+      "sha256": "bba0b19eb260833d3fb5a873fe961219aae04cfa6aefa0f5e9d6de68142e0813",
+      "bytes": 4171
+    },
+    "patches/v223-protection-union-recovery-root-20261113/FINAL-RECEPTION.json": {
+      "sha256": "b958ff209b404402eec45f82b28baaea70594a77c60b6d2e3c62775d960c1243",
+      "bytes": 4097
+    },
+    ".tools/app-enhance/scripts/build_aep.py": {
+      "sha256": "7fd4ce34ec289ade621d3229307f69bb24ca91377dfa8a5780300d494750e687",
+      "bytes": 18418
+    },
+    ".tools/app-enhance/scripts/aep_runtime.py": {
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "bytes": 12172
+    },
+    "scripts/export_oem_package.py": {
+      "sha256": "e17263b32a2b4ede5547c6ea6e300a245c418134946a8f1aed3c9eba28e6e605",
+      "bytes": 7167
+    },
+    ".work/feature-generation-_ir66ndk/report.json": {
+      "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6",
+      "bytes": 535098
+    },
+    "patches/oem-package-diagnostics-mainline-20261113/APPLICATION.json": {
+      "sha256": "add452f5b9133b6a675d1649dc23e3d200ae9464a8f6f1175f4cff5311cfe211",
+      "bytes": 1955
+    },
+    "patches/oem-package-diagnostics-mainline-20261113/GENERATION.json": {
+      "sha256": "f9ba33280178f94b3fbf054fb10f1d817f4b90b67f5e967aba1494df760cf8a2",
+      "bytes": 316
+    },
+    "patches/cross-app-oem-package-diagnostics-r3-review-20261113/RESULT.json": {
+      "sha256": "b2e0de0f98b289ec3f6dae72824c684d5ac17e538e7558ad4ae604fb3a38b4df",
+      "bytes": 7947
+    },
+    "patches/cross-app-oem-package-diagnostics-r3-review-20261113/SEAL.json": {
+      "sha256": "8d00023dad3313146dcb618e0b17791e802f8a6356203454c1ff6d108d67be57",
+      "bytes": 477
+    },
+    "patches/v224-resource-environment-mainline-20261113/INTEGRATION.json": {
+      "sha256": "20a804a13e0d259402747926a6d95d8fd6464a40f78a78643d93c12540bb6909",
+      "bytes": 1803
+    },
+    "patches/v224-resource-environment-review-20261113/RESULT.json": {
+      "sha256": "855a544ed7885061c62991d129a4714faed517fa0b71bc3bf9af20f49c25a3ee",
+      "bytes": 3903
+    },
+    "patches/v224-resource-environment-review-20261113/SEAL.json": {
+      "sha256": "59a09e64fb4bbaf5d1f0b027b9a7d362c646aaa8048c7b92c78c5e08ab9b29de",
+      "bytes": 609
+    },
+    "patches/neta-mode-favorite-v223-fusion-20261113/RESULT.json": {
+      "sha256": "a65b9495001c81b7ddfb7e629558e17a7dd8edc86a81990c56c7ac1704dae57e",
+      "bytes": 2433
+    },
+    "out/multiwindow-05.33.33-20261106-185723972.json": {
+      "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+      "bytes": 2142938
+    },
+    "out/multiwindow-05.33.33-20261113-034027526.json": {
+      "sha256": "c79828feb7567dcb8d75deb8a1428df689fce3ebe9c60119ef98b3ba7ebd3951",
+      "bytes": 2174573
+    }
+  },
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "comparisonBaseline": {
+    "revision": "V2.0.23",
+    "buildId": "multiwindow-05.33.33-20261113-034027526",
+    "record": "out/multiwindow-05.33.33-20261113-034027526.json",
+    "recordSha256": "c79828feb7567dcb8d75deb8a1428df689fce3ebe9c60119ef98b3ba7ebd3951",
+    "receipt": "patches/v223-protection-union-recovery-root-20261113/FINAL-RECEPTION.json",
+    "receiptSha256": "b958ff209b404402eec45f82b28baaea70594a77c60b6d2e3c62775d960c1243",
+    "artifacts": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.apk",
+        "size": 207398918,
+        "sha256": "9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1113-0340.aep",
+        "size": 207417230,
+        "sha256": "7f0a3ea1f236473b213ba3255aca9ca03e3de3422504438d8449da445c2dbd74"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.json",
+        "size": 2174573,
+        "sha256": "c79828feb7567dcb8d75deb8a1428df689fce3ebe9c60119ef98b3ba7ebd3951"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.aep.json",
+        "size": 1228,
+        "sha256": "b6412a50aebb5fa186519ae6442a148363b413049fe4d8ebd5440ac48b1e3934"
+      }
+    ]
+  },
+  "expectedSources": 46,
+  "expectedGeneratedClasses": 205,
+  "expectedGeneration": {
+    "path": ".work/feature-generation-_ir66ndk/report.json",
+    "sha256": "c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6"
+  },
+  "requiredEvidence": [
+    "patches/oem-package-diagnostics-mainline-20261113/APPLICATION.json",
+    "patches/oem-package-diagnostics-mainline-20261113/GENERATION.json",
+    "patches/cross-app-oem-package-diagnostics-r3-review-20261113/RESULT.json",
+    "patches/cross-app-oem-package-diagnostics-r3-review-20261113/SEAL.json",
+    "patches/v224-resource-environment-mainline-20261113/INTEGRATION.json",
+    "patches/v224-resource-environment-review-20261113/RESULT.json",
+    "patches/v224-resource-environment-review-20261113/SEAL.json",
+    "patches/neta-mode-favorite-v223-fusion-20261113/RESULT.json"
+  ],
+  "finalBusinessInputBindingProvided": false,
+  "metadataCandidateMaterialized": false,
+  "previewDescriptionSha256": "2c1e32aa296331f3b712d11667b104be6e23c7573fe1007e184a1cdd6104d589",
+  "descriptionPrefixSha256": "d7ac1dcc96b5cbfd56c8cc851449c915418f80ec8980341c6899c0af053ccd2f",
+  "legacyDescriptionTailSha256": "692e4b7974b347137191d04ff29c7ebcd452c060749c0f3f9e7d59508241386f",
+  "fullBuildStarted": false,
+  "releaseApproved": false,
+  "runtimeVerified": false
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "v224-release-preparation-builder",
+  "status": "sealed-preparation-only",
+  "manifestSha256": "9f8c8f6b5a890961e9037372a6aefa50524114415df81ac7288b6b2fba1e4224",
+  "resultSha256": "e1ef7b1119d1935e2965112510624a386fe50774cc328ef2c3ece62b044416fc",
+  "files": 46,
+  "bytes": 5312447,
+  "productionWritten": false,
+  "metadataCandidateMaterialized": false,
+  "fullBuildStarted": false
+}

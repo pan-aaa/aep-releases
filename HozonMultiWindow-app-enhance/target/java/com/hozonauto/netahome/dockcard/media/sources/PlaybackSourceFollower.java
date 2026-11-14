@@ -160,7 +160,7 @@ final class PlaybackSourceFollower implements Runnable {
             }
         } catch (SecurityException denied) { reason = FollowDiagnostics.PERMISSION; }
         catch (RuntimeException unreadable) { reason = FollowDiagnostics.UNREADABLE; }
-        Sample facts = new Sample(reason, count, playing, 0, null, SourceCatalog.byUi(id));
+        Sample facts = new Sample(reason, count, playing, 0, null, SourceCatalog.byUi(id), 2);
         if (playing > 0 || (oemConflict && reason != FollowDiagnostics.OK)) {
             oemConflict = true; pendingToken = null; SourceRuntime.followUnavailable(this);
             SourceRuntime.routeOemDecision(trace,id,32+reason,count,playing,externalSelected);
@@ -319,6 +319,10 @@ final class PlaybackSourceFollower implements Runnable {
     }
     private static final class Sample {
         final int reason, count, playing, tokens; final Watch only; final SourceCatalog.Entry entry;
+        // Diagnostic construction facts only; never read by a selection or playback predicate.
+        final int candidateOrigin;
+        final long candidateWallMs, candidateMonoMs;
+        final SelectionGuard.Stamp candidateStamp;
         final long routeSequence, routeAt;
         final SelectionGuard.Stamp routeStamp;
         final int routeUid, routeCatalog, routeExternal, routeJoined;
@@ -332,8 +336,24 @@ final class PlaybackSourceFollower implements Runnable {
                int origin, int index) {
             this(why,size,active,packageTokens,selected,row,origin,index,-1,-1,-1);
         }
+        Sample(int why, int size, int active, int packageTokens, Watch selected, SourceCatalog.Entry row,
+               int diagnosticOrigin) {
+            this(why,size,active,packageTokens,selected,row,0,-1,-1,-1,-1,diagnosticOrigin,null);
+        }
         Sample(int why,int size,int active,int packageTokens,Watch selected,SourceCatalog.Entry row,
                int origin,int index,int catalog,int external,int joined) {
+            this(why,size,active,packageTokens,selected,row,origin,index,catalog,external,joined,1,null);
+        }
+        private Sample(int why,int size,int active,int packageTokens,Watch selected,SourceCatalog.Entry row,
+               int origin,int index,int catalog,int external,int joined,int diagnosticOrigin,Sample captured) {
+            int observedOrigin=diagnosticOrigin;long capturedWall=-1L,capturedMono=-1L;SelectionGuard.Stamp capturedStamp=null;
+            if(captured!=null) {
+                observedOrigin=captured.candidateOrigin;capturedWall=captured.candidateWallMs;
+                capturedMono=captured.candidateMonoMs;capturedStamp=captured.candidateStamp;
+            } else try {
+                capturedWall=System.currentTimeMillis();capturedMono=SystemClock.elapsedRealtime();capturedStamp=SelectionGuard.current();
+            } catch(Throwable unknown) { capturedWall=-1L;capturedMono=-1L;capturedStamp=null; }
+            candidateOrigin=observedOrigin;candidateWallMs=capturedWall;candidateMonoMs=capturedMono;candidateStamp=capturedStamp;
             reason = why; count = size; playing = active; tokens = packageTokens; only = selected; entry = row;
             routeSequence=why==FollowDiagnostics.NOT_JOINED?FollowDiagnostics.nextRouteSequence():0;
             routeAt=why==FollowDiagnostics.NOT_JOINED?SystemClock.elapsedRealtime():-1;
@@ -350,9 +370,14 @@ final class PlaybackSourceFollower implements Runnable {
             nullOrigin = capturedOrigin; nullSource = source; nullIndex = index;
             nullUid = uid; nullUpdated = updated; nullMonoMs = mono; nullSelection = selectedAtNull;
         }
-        Sample withReason(int why) { return new Sample(why, count, playing, tokens, only, entry); }
+        Sample withReason(int why) { return new Sample(why,count,playing,tokens,only,entry,0,-1,-1,-1,-1,candidateOrigin,this); }
     }
     private void log(int reason, int id, Sample facts) {
+        try { if(facts!=null) OemPackageDiagnostics.candidate(
+                facts.candidateOrigin,facts.reason,facts.count,facts.playing,facts.tokens,facts.only==null?null:facts.only.packageName,
+                facts.only==null?-1:facts.only.uid,facts.only==null?-1L:facts.only.updated,facts.only==null?-1L:facts.only.installed,
+                facts.candidateWallMs,facts.candidateMonoMs,facts.candidateStamp);
+        } catch(Throwable ignored) { }
         if(reason==FollowDiagnostics.NOT_JOINED && facts!=null && facts.routeSequence!=0)
             SourceRuntime.routeTrace(3,facts.routeSequence,0,FollowDiagnostics.ROUTE_NOT_JOINED,0,
                     facts.entry==null?0:facts.entry.uiId,facts.routeStamp,-1,facts.routeAt,

@@ -1,0 +1,67 @@
+[
+  {
+    "path": "AUDIT-ATTEMPTS.json",
+    "bytes": 1177,
+    "sha256": "413b315a85fe2d7d021533115bb1ca9c621e3d0b968c4b68257a47dc26149c3f"
+  },
+  {
+    "path": "audit_fixed_r3.py",
+    "bytes": 18269,
+    "sha256": "4d4b8597de3ff8541a4a1798bc95769ec46962628982abb7b2852b014683c82b"
+  },
+  {
+    "path": "author-reception/check.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "author-reception/check.stdout",
+    "bytes": 228,
+    "sha256": "a3d053dccf1939fc4f828ea3f84ccda17948ef9a4fa52a1e6a2d42d6b6cfb5b5"
+  },
+  {
+    "path": "author-reception/RECEIPT.json",
+    "bytes": 1094,
+    "sha256": "40cddcf804535548eb0ff3a50f3b2016209005c3b6ae7a26c30cca2db959cf85"
+  },
+  {
+    "path": "AXES.json",
+    "bytes": 1570,
+    "sha256": "58e114488a63a574d2f4e4375d793dbf14e694c31f3675ce6e54b7c35eb38479"
+  },
+  {
+    "path": "EVIDENCE-AUDIT.json",
+    "bytes": 6492,
+    "sha256": "ab672fa2276197f059b0736289f5bd0fa6f9ffb77ec9b442c677b9a661d9d3e7"
+  },
+  {
+    "path": "INITIAL-INVENTORY.json",
+    "bytes": 114,
+    "sha256": "d67535daa4ec1f19dafbcdf591b1391d50ac63af41b1d90d77d24732dd42be97"
+  },
+  {
+    "path": "INITIAL-PINS.json",
+    "bytes": 454,
+    "sha256": "70b5446d11773738066b9edba22a8007a18644373b576177bfc5ed0bbbd36cc9"
+  },
+  {
+    "path": "PARSER-REVIEW.md",
+    "bytes": 3947,
+    "sha256": "64587ff37edaf5ebd772766805e3423418433a59914aba2725cadb76e562c76e"
+  },
+  {
+    "path": "RESULT.json",
+    "bytes": 7947,
+    "sha256": "b2e0de0f98b289ec3f6dae72824c684d5ac17e538e7558ad4ae604fb3a38b4df"
+  },
+  {
+    "path": "REVIEW.md",
+    "bytes": 5531,
+    "sha256": "48c3f96de99fa4336b150889015f7f3b20cd27f9db2c75e73d2bc8b7a6ddc75f"
+  },
+  {
+    "path": "ROOT-PINS.json",
+    "bytes": 557,
+    "sha256": "88d3a19001ed2f009be2d6ce121d7a956d349315fea398ce9d0233c9eba7f549"
+  }
+]

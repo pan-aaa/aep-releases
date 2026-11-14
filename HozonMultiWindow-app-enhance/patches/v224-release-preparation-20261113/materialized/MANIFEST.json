@@ -1,0 +1,14 @@
+{
+  "files": {
+    "METADATA-CHANGES.json": "eb1aa44dec61d9fc348a3c2ce196615aefaa92c486a86258c1df7ebd5c4f602b",
+    "PRODUCTION-INPUTS-BEFORE.json": "0081edad2013429428379ff5b2ca622d9d397551cc014e336bbfc86d8c43bafe",
+    "RESULT.json": "ce2c9377f1057a5fd746105822cf2a98d1afa2f9d78e932eb7571b77f28ef6ad",
+    "ROOT-BINDING.json": "2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e",
+    "diffs/aep.json.diff": "aaf49c588c47e349677e0e2cf5223fc79ee4e5b964ec53e3b786ed8045716600",
+    "diffs/release-plan.json.diff": "2c0b5513363e733c5dcabec8441217b544ef60af8a6111826d9d73b1ce7bd80a",
+    "metadata/aep.json": "19e6d4f8f177c6a34e256b54edd8f840254ea37c69dfc00b05b86e120af84876",
+    "metadata/release-plan.json": "cd8bc68b29dd950982c0a7891f7b38387d72ccf8e89690d58d3d857802cf4a2a"
+  },
+  "productionWritten": false,
+  "reviewed": false
+}

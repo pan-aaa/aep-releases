@@ -1,0 +1,42 @@
+{
+  "status": "applied-reviewed-diagnostics",
+  "files": [
+    {
+      "path": "metadata/release-plan.json",
+      "beforeSha256": "c8625ab97be9eb5a8874b668e97b8c193bbf590f02828516c88457d2546f8cd0",
+      "afterSha256": "66fc54efe90cc138d01ed88c456a32cbbcdc78629745a3314198cbdfece1fa6c"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "beforeSha256": "251dd219cd62bb421f2bcefb3ff165dee22d8f0d8b8238a8896a4f1e75d1acfe",
+      "afterSha256": "03a83c899c5a5a78ed13b628eeaa46aadaf1ac5fb98af54b8d4fcaacb006ebc3"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "eaef44299e25ecef92750d74b6b8b15dc16386e408f5c189347bc3cfd5fcfeac",
+      "afterSha256": "a609070f49f620877565a032686604d278c624d189a1693547f1c85528043640"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "beforeSha256": "3f1bf9c50f8726580d7c9bd8842ef159380cb379be20159b836b2616a443b5bd",
+      "afterSha256": "91942d40d9557ff94f32f6d50fe17d888eeb518aad6ff16b42f637ff540e85f4"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
+      "beforeSha256": null,
+      "afterSha256": "e928b3c155e32589cea81a13ff56514e0ae7915653e87636946d831a6835196a"
+    },
+    {
+      "path": "scripts/export_oem_package.py",
+      "beforeSha256": null,
+      "afterSha256": "e17263b32a2b4ede5547c6ea6e300a245c418134946a8f1aed3c9eba28e6e605"
+    }
+  ],
+  "candidateSealSha256": "82b0310c6b499e0f1a96a357dd25caa07d26ae370cc413bc185166008fb270d5",
+  "reviewSealSha256": "8d00023dad3313146dcb618e0b17791e802f8a6356203454c1ff6d108d67be57",
+  "productionWritten": true,
+  "releaseApproved": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "businessCrossAppSwitchFixed": false
+}

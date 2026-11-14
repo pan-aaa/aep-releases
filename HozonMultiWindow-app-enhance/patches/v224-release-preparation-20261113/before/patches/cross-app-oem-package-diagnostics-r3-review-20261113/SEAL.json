@@ -1,0 +1,13 @@
+{
+  "schema": "independent-review-seal-v1",
+  "at": "2026-11-13T15:09:04.930+08:00",
+  "manifestSha256": "630bd41cc23be5910e47e7f6e14ab8938a654e56a5152ba4906a2fcae07e8c56",
+  "files": 13,
+  "bytes": 47380,
+  "candidateSealSha256": "82b0310c6b499e0f1a96a357dd25caa07d26ae370cc413bc185166008fb270d5",
+  "candidateManifestSha256": "266e36dc937bc3459ada7903e078145c69af66106a075a066e1af2911ea00386",
+  "integratable": true,
+  "P1": 0,
+  "P2": 0,
+  "closedFinding": "OEM-DIAG-03"
+}

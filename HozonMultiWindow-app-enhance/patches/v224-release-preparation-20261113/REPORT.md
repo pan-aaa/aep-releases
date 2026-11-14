@@ -1,0 +1,11 @@
+# V224 元数据候选准备
+
+当前只固定前像、说明预览和可接收最终绑定的驱动；未物化最终元数据、未改生产、未构建。真实准备检查以PREPARATION-CHECK.json为准；最终组合验证仍由root会话负责。
+
+流程源自 `patches/v223-release-preparation-builder-20261113/`；原脚本字节副本和适配摘要记录在sources及ORIGINS.json。版本向V224推进，上一版为V223，预期46源205类；真实累计白名单由1857原基线到当前生产独立计算，身份与VIN模式沿用。增加root快照覆盖已审资源入口、OEM导出器的明确要求；原五命令／SDK／ABI／strict回读及完整库存前后门禁保留。
+
+候选AEP只有description变更，其他metadata值及原历史description尾部精确保留，并用“既有累计记录”标识。新说明只计本轮诊断及资源环境；不重复把已有吒友控制当新功能，不声称跨应用跟随修复。新tag0及实车反射权限、成本、可信关联限制均明确。
+
+prepare_metadata_candidate.py只在root绑定的generation、最终validation和sourceSnapshot真实摘要全部通过后写本目录新materialized。不得拿候选r3隔离验证冒充root实际生产组合验证，也不得用当前INPUTS里的generation观察代替最终绑定。整版独审不作为物化前置，以避免循环依赖；物化及后续精确应用仍不能批准发行。
+
+父准备封存明确排除未来materialized子树，后者有独立完整清单；其他未知文件／链接仍拒绝。原候选、原失败审计及生产/metadata保持各自历史，不改旧封存。

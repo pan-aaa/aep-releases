@@ -1,0 +1,16 @@
+{
+  "scope": "oem-package-diagnostics-production-and-v224-metadata-independent-review",
+  "manifestSha256": "0179a49d11b2d9106f1d670b48a3ff77a78601ae9367aaadda922a0f8a00b2dc",
+  "resultSha256": "0d54591e088c979929b778fc62d3e79fcad66bdcb6164136074470148fd562c4",
+  "reviewSha256": "7b15375f5f0f34a77f1f96c4516fdd696371e8f521a4bf8ad4759450752cdec3",
+  "files": 17,
+  "bytes": 2426989,
+  "productionSnapshotSha256": "56f7cc56d6202ffe430c88dfc9bd14f68a97326ea767057744529f7308a062b2",
+  "rootPinsSha256": "8ac57e097b61ed5bb0c5692e01c3a2fea11019cb4452e9c5b366df3e47325953",
+  "productionWritten": false,
+  "metadataWritten": false,
+  "runtimeVerified": false,
+  "fullReflectionAbiVerified": false,
+  "crossAppOemFixed": false,
+  "newApkBuiltByReviewer": false
+}

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;)V
     .registers 2
 
-    .line 193
+    .line 194
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,14 +38,14 @@
 .method public run()V
     .registers 12
 
-    .line 195
+    .line 196
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$000()Ljava/lang/Object;
 
     move-result-object v1
 
     monitor-enter v1
 
-    .line 196
+    .line 197
     :try_start_5
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$600()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
@@ -59,7 +59,7 @@
 
     return-void
 
-    .line 197
+    .line 198
     :cond_f
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
@@ -81,12 +81,12 @@
 
     invoke-interface {v0}, Ljava/util/concurrent/BlockingQueue;->clear()V
 
-    .line 198
+    .line 199
     monitor-exit v1
     :try_end_24
     .catchall {:try_start_5 .. :try_end_24} :catchall_4f
 
-    .line 199
+    .line 200
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     iget-wide v1, v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->traceSequence:J
@@ -117,7 +117,7 @@
 
     invoke-static/range {v1 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$800(JJIIILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
 
-    .line 200
+    .line 201
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;->notice:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;
@@ -130,10 +130,10 @@
 
     invoke-static {v1, v0, v2, v2, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->record(IIIII)V
 
-    .line 201
+    .line 202
     return-void
 
-    .line 198
+    .line 199
     :catchall_4f
     move-exception v0
 

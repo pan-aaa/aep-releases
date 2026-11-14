@@ -1,0 +1,16 @@
+{
+  "status": "accepted-oem-diagnostic-production-and-v224-release-review",
+  "reviewPins": {
+    "RESULT.json": "0d54591e088c979929b778fc62d3e79fcad66bdcb6164136074470148fd562c4",
+    "REVIEW.md": "7b15375f5f0f34a77f1f96c4516fdd696371e8f521a4bf8ad4759450752cdec3",
+    "MANIFEST.json": "0179a49d11b2d9106f1d670b48a3ff77a78601ae9367aaadda922a0f8a00b2dc",
+    "SEAL.json": "451ddc73a25e29d44f4395ec21341919b6daa8db0b52b18fc823a31128188afb"
+  },
+  "reviewPayloadFiles": 17,
+  "reviewPayloadBytes": 2426989,
+  "rootPinsSha256": "8ac57e097b61ed5bb0c5692e01c3a2fea11019cb4452e9c5b366df3e47325953",
+  "releaseApproved": false,
+  "productionWritten": false,
+  "runtimeVerified": false,
+  "crossAppOemFixed": false
+}
