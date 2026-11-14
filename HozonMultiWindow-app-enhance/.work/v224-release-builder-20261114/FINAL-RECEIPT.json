@@ -1,0 +1,134 @@
+{
+  "status": "passed-new-v224-local-release",
+  "at": "2026-11-14T19:35:42.183+08:00",
+  "buildId": "multiwindow-05.33.33-20261114-190655486",
+  "revision": "V2.0.24",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.apk",
+      "size": 207415302,
+      "sha256": "97743cbe5bb540e9d262e9bcef90d2e07a4c5f2730bdeefab55982b41c83811e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1114-1906.aep",
+      "size": 207435497,
+      "sha256": "bc032043ccd60e94d2f8da30b4e9626001c78f66c19f94e25b1384b763a523d4"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.json",
+      "size": 2176014,
+      "sha256": "d4898d4e2d4f1e3d7b6eb0fbc5f748608a5b2901dcebf7f904ddcbd8d1deee6b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.aep.json",
+      "size": 1228,
+      "sha256": "9151f9769b8c309e1cdcc412c130e91a615bb51df9dc29894ea1805802c551fa"
+    }
+  ],
+  "execution": {
+    "status": "passed-entry-and-freeze-checks",
+    "buildId": "multiwindow-05.33.33-20261114-190655486",
+    "entryInvocations": 1,
+    "entryExitCode": 0,
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "freezePrecheckExitCode": 0,
+    "freezePostcheckExitCode": 0,
+    "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261114T190538159",
+    "entryPid": 15532,
+    "sessionId": 34351,
+    "freezeSha256": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5",
+    "inputSetSha256": "d38046e6b060119dcb93a70467996e75b5f092cd5bafd6a27f5342790fba5b51"
+  },
+  "adjacentBaseline": "multiwindow-05.33.33-20261113-034027526",
+  "adjacentComparison": {
+    "path": "patches/v224-final-reception-root-20261114/ARTIFACT-HASHES.json",
+    "sha256": "c1a066a6b69834b376b41a19963fb3d489717da1fff0db94406d118fd5248abb",
+    "performedBy": "root",
+    "actualSessionId": 34333,
+    "completionChunk": "85890a",
+    "exitCode": 0,
+    "changedEntries": [
+      "META-INF/APP-ENHA.RSA",
+      "META-INF/APP-ENHA.SF",
+      "META-INF/MANIFEST.MF",
+      "classes3.dex"
+    ],
+    "addedEntries": [],
+    "removedEntries": [],
+    "manifestResourcesNativeLibrariesUnchanged": true
+  },
+  "aepChecks": {
+    "create": {
+      "payloadVerified": true,
+      "envelopeVerified": false,
+      "apkSignatureVerified": true
+    },
+    "independentStructure": {
+      "exitCode": 0,
+      "headerVerified": true,
+      "loaderSchemaVerified": true,
+      "payloadVerified": false,
+      "envelopeVerified": false,
+      "apkSignatureVerified": false
+    }
+  },
+  "stableIdentityFields": [
+    "enhancementId",
+    "authorKeyFingerprint",
+    "activationMode",
+    "hostMinVersionCode",
+    "authorProfileSha256",
+    "platformPublicKeySha256",
+    "platformConfigSha256"
+  ],
+  "stableHeaderMetadataFields": [
+    "package",
+    "name",
+    "author",
+    "compatibility",
+    "enhancementId",
+    "activationMode",
+    "hostMinVersionCode"
+  ],
+  "certificateUnchanged": true,
+  "vinActivationUnchanged": true,
+  "sources": 46,
+  "finalFeatureClasses": 205,
+  "cumulativeWhitelist": 246,
+  "frozenInputCount": 14724,
+  "frozenSourceCommit": "b51464bf0523eef29e211b54719451cd658f9d3d",
+  "evidence": {
+    ".work/v224-release-builder-20261114/START-AUTHORIZATION.json": "134111345c0149890c752394401af6e1e58b4f2c899768e66359301c0d196bbc",
+    ".work/v224-release-builder-20261114/ENTRY-START.json": "3ab4ef79936b05fb6d2901c578a6906191a4cd9fb9c18f7b50ea738162dfe815",
+    ".work/v224-release-builder-20261114/ENTRY-END.json": "09431b68771466879cd0d03ae48b695deeb102e9ef9e856e5cf07b022dfff147",
+    ".work/v224-release-builder-20261114/entry.stdout.log": "f90915f9420283bb9410db5b9505cd46a91001c3d08afcb6c82dba09e3a59eb5",
+    ".work/v224-release-builder-20261114/entry.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v224-release-builder-20261114/freeze-postcheck.result.json": "b7d2005f010cc364f12e4991bd6f1d830ce0723d2dfdfd49a2addcd2baf7ed5f",
+    ".work/v224-release-builder-20261114/freeze-postcheck.stdout.json": "78fcbb8b93b0507cde7240c0371cbd786351b82cff3a8c41c35741798a3abdd3",
+    ".work/v224-release-builder-20261114/freeze-postcheck.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v224-release-builder-20261114/EXECUTION-RESULT.json": "0e97114dd76445c704ddc71d7b60921eecbc0ad8fdca00fb01e15341a5aa0162",
+    ".work/release-20261114T190538159/invocation.json": "729fea3cccf755a53ca8a3470b27f63b3c4e40814b8b4dcd977ce2020f8f33ce",
+    ".work/release-20261114T190538159/build-result.json": "df396af76c36140b92f790079f69648a2ed5f184d594f1815f7d4386b181e410",
+    ".work/release-20261114T190538159/entry-result.json": "c09222169693f8700533f6211f3fd8b4ea4bf4cfd6b0c4bf3c34ec638f22f830",
+    ".work/release-20261114T190538159/final-verification.json": "9229780ea8d04a27774923cb8e5114dd6809c121d461227a520ceb38e0dd343a",
+    ".work/release-20261114T190538159/build-console.log": "7669253a475f5df2fa2c6b2e2d0f9b67ebfe351ff610f89e605c52cb0a184299",
+    ".work/release-20261114T190538159/verify-console.log": "b04170d095cff09023a5250a5662d30c72e4c9da4f84c59c8188a17d5fcdae5c",
+    ".work/release-20261114T190538159/aep-structure.stdout.json": "3dcd76d975f863e7585da78dc9e22b0e6b0c83791adaee2dc9640682c3d7a26d",
+    ".work/release-20261114T190538159/aep-structure.stderr.txt": "86b646f98fbe0d170819495ff0014b485c2a266d5a09089e024d81d4582840f2",
+    "patches/v224-final-reception-root-20261114/ARTIFACT-HASHES.json": "c1a066a6b69834b376b41a19963fb3d489717da1fff0db94406d118fd5248abb",
+    "patches/v224-release-freeze-20261113/FREEZE.json": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5"
+  },
+  "unusedPreparedAdjacentComparatorExecuted": false,
+  "rootComparisonReused": true,
+  "fullBuildEntryInvocations": 1,
+  "rerun": false,
+  "resign": false,
+  "productionWritten": false,
+  "runtimeVerified": false,
+  "crossAppOemFixed": false,
+  "netaControlBusinessAdded": false,
+  "deviceOperations": 0,
+  "published": false,
+  "boundary": "Actual new signed APK/AEP and paired records; original complete entry, final verifier, create payload/signature self-check, independent structure and same-freeze pre/post all passed. Adjacent signed ZIP comparison reuses root actual evidence. No vehicle/ART/all-component runtime acceptance or AEP full envelope decryption; cross-app switching remains open."
+}

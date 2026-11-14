@@ -1,0 +1,101 @@
+{
+  "scope": "v224-single-complete-build-local-delivery",
+  "files": {
+    "adjacent-v223/ADAPTATION.diff": {
+      "bytes": 7471,
+      "sha256": "77e24d081dd66be9efe902a7e700307ebee961765a608f6bbfc1cbac4dfd6109"
+    },
+    "adjacent-v223/compare_v223.py": {
+      "bytes": 17104,
+      "sha256": "185a2683fc0d5bcd1a98d1c71f0ec29636426e35a6ee2ecff90be384f5802568"
+    },
+    "adjacent-v223/ORIGINS.json": {
+      "bytes": 755,
+      "sha256": "3a2c8cdf88a141c4d96e7b90915b579acfce6d9be4ef809319bba09e695458e8"
+    },
+    "adjacent-v223/source-compare_v222.py": {
+      "bytes": 16704,
+      "sha256": "19ae8d2e4b9a70c2360f89c10d53c55392a51282e417c65f3b5c1efc52ef457d"
+    },
+    "ENTRY-END.json": {
+      "bytes": 415,
+      "sha256": "09431b68771466879cd0d03ae48b695deeb102e9ef9e856e5cf07b022dfff147"
+    },
+    "ENTRY-START.json": {
+      "bytes": 585,
+      "sha256": "3ab4ef79936b05fb6d2901c578a6906191a4cd9fb9c18f7b50ea738162dfe815"
+    },
+    "entry.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "entry.stdout.log": {
+      "bytes": 1601,
+      "sha256": "f90915f9420283bb9410db5b9505cd46a91001c3d08afcb6c82dba09e3a59eb5"
+    },
+    "EXECUTION-RESULT.json": {
+      "bytes": 590,
+      "sha256": "0e97114dd76445c704ddc71d7b60921eecbc0ad8fdca00fb01e15341a5aa0162"
+    },
+    "FINAL-RECEIPT.json": {
+      "bytes": 6585,
+      "sha256": "88c5e982ccdaa4786840f41f3f2a8ece8d380ad17c511dd70acb7b525f1fb56f"
+    },
+    "finalize_receipt.py": {
+      "bytes": 8463,
+      "sha256": "99768ed78dc988717f776a08ff3e0ec786927e34ff5b12a3eac7d161bad9840f"
+    },
+    "freeze-postcheck.result.json": {
+      "bytes": 404,
+      "sha256": "b7d2005f010cc364f12e4991bd6f1d830ce0723d2dfdfd49a2addcd2baf7ed5f"
+    },
+    "freeze-postcheck.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "freeze-postcheck.stdout.json": {
+      "bytes": 209,
+      "sha256": "78fcbb8b93b0507cde7240c0371cbd786351b82cff3a8c41c35741798a3abdd3"
+    },
+    "REPORT.md": {
+      "bytes": 2936,
+      "sha256": "46926ea33defc14c9f1faf815805f5aba63fe65fff49a44ce5ebe2fec719769b"
+    },
+    "run_once.py": {
+      "bytes": 2383,
+      "sha256": "2813aeb24e0e8acf2ed56f350bab838e04662d798f20579125ba1369353db997"
+    },
+    "START-AUTHORIZATION.json": {
+      "bytes": 2478,
+      "sha256": "134111345c0149890c752394401af6e1e58b4f2c899768e66359301c0d196bbc"
+    }
+  },
+  "excludedRootFiles": [
+    "MANIFEST.json",
+    "SEAL.json"
+  ],
+  "externalEvidence": {
+    ".work/v224-release-builder-20261114/START-AUTHORIZATION.json": "134111345c0149890c752394401af6e1e58b4f2c899768e66359301c0d196bbc",
+    ".work/v224-release-builder-20261114/ENTRY-START.json": "3ab4ef79936b05fb6d2901c578a6906191a4cd9fb9c18f7b50ea738162dfe815",
+    ".work/v224-release-builder-20261114/ENTRY-END.json": "09431b68771466879cd0d03ae48b695deeb102e9ef9e856e5cf07b022dfff147",
+    ".work/v224-release-builder-20261114/entry.stdout.log": "f90915f9420283bb9410db5b9505cd46a91001c3d08afcb6c82dba09e3a59eb5",
+    ".work/v224-release-builder-20261114/entry.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v224-release-builder-20261114/freeze-postcheck.result.json": "b7d2005f010cc364f12e4991bd6f1d830ce0723d2dfdfd49a2addcd2baf7ed5f",
+    ".work/v224-release-builder-20261114/freeze-postcheck.stdout.json": "78fcbb8b93b0507cde7240c0371cbd786351b82cff3a8c41c35741798a3abdd3",
+    ".work/v224-release-builder-20261114/freeze-postcheck.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/v224-release-builder-20261114/EXECUTION-RESULT.json": "0e97114dd76445c704ddc71d7b60921eecbc0ad8fdca00fb01e15341a5aa0162",
+    ".work/release-20261114T190538159/invocation.json": "729fea3cccf755a53ca8a3470b27f63b3c4e40814b8b4dcd977ce2020f8f33ce",
+    ".work/release-20261114T190538159/build-result.json": "df396af76c36140b92f790079f69648a2ed5f184d594f1815f7d4386b181e410",
+    ".work/release-20261114T190538159/entry-result.json": "c09222169693f8700533f6211f3fd8b4ea4bf4cfd6b0c4bf3c34ec638f22f830",
+    ".work/release-20261114T190538159/final-verification.json": "9229780ea8d04a27774923cb8e5114dd6809c121d461227a520ceb38e0dd343a",
+    ".work/release-20261114T190538159/build-console.log": "7669253a475f5df2fa2c6b2e2d0f9b67ebfe351ff610f89e605c52cb0a184299",
+    ".work/release-20261114T190538159/verify-console.log": "b04170d095cff09023a5250a5662d30c72e4c9da4f84c59c8188a17d5fcdae5c",
+    ".work/release-20261114T190538159/aep-structure.stdout.json": "3dcd76d975f863e7585da78dc9e22b0e6b0c83791adaee2dc9640682c3d7a26d",
+    ".work/release-20261114T190538159/aep-structure.stderr.txt": "86b646f98fbe0d170819495ff0014b485c2a266d5a09089e024d81d4582840f2",
+    "patches/v224-final-reception-root-20261114/ARTIFACT-HASHES.json": "c1a066a6b69834b376b41a19963fb3d489717da1fff0db94406d118fd5248abb",
+    "patches/v224-release-freeze-20261113/FREEZE.json": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5"
+  },
+  "productionWritten": false,
+  "fullBuildInvocations": 1,
+  "runtimeVerified": false
+}

@@ -897,3 +897,19 @@ finalize_business.py原session89427终态0，258业务快照、INTEGRATION-VERIF
 用户多次要求继续，并明确授权主会话调度现有会话合并过审功能后加急出包。原独审会话曾遇账户并发额度和上游503中断；原上下文恢复后，独审audit第一次因错误将准备helper也限制为仅常量AST适配而exit1，失败脚本、metadata快照和AUDIT-ATTEMPTS保留。独审已纠正为冻结主驱动25常量/25函数结构检查，辅助工具按固定源/diff逐hunk审读；第二次session22885、final323a01实际exit0。AUDIT记录14724输入、46源205类、11310宿主、246累计项及303方法覆盖，生产前后保持。正式RESULT/REVIEW/MANIFEST/SEAL尚在封存，root没有越过接收/approve/freeze，也没有启动完整构建。
 
 root准备独立prepare_commit.py显式清单助手，仅语法检查通过；须正式接收及批准后才运行，保留无关用户改动，禁止全量add。原b023仍唯一完整builder，已只读核对入口与输入；本轮V224仅OEM包关联诊断及构建堆参数，跨独立应用切源业务仍open，无新诊断实车正样本。
+
+## 2026-11-14 V224正式接收、批准、提交及冻结
+
+正式独审17载荷2426989B主线receive_final_review.py实际退出0（0a24ed）。RESULT0d54591e…、REVIEW7b15375f…、MANIFEST0179a49d…、SEAL451ddc73…完整匹配；独审finish_review在全部文件完成后仅控制台json.dumps误传flush而exit1，POST-SEAL记录该错误，另行独立最终核验d650b1实际0，不把封存脚本本体称exit0。
+
+原freeze_inputs.py --approve原36199终态021451实际0，唯一reviewed标记转换，收据587569b0…。prepare_commit.py实际0、184显式路径；首次git add因忽略的生成报告/工具前像未完整加入，按同一精确清单-f补齐，封存diff中的空白上下文原样保留，生产target/scripts/metadata的diff --check为0。索引集合复核185项，仅获审生产与必要证据/状态文档，无关三项修改保持。生产提交b51464bf0523eef29e211b54719451cd658f9d3d。
+
+新freeze原87214/final6d1e15实际0、check原39062/final4f5619实际0，14724输入，FREEZE9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5、inputSetd38046e6b060119dcb93a70467996e75b5f092cd5bafd6a27f5342790fba5b51，sourceCommit b51464b；冻结记录提交8f9a6de。原b023已收到正式唯一完整构建一次授权，当前执行资源/冻结前检。尚无新成品、未装车、无远端发布，跨应用业务仍open；主线接收状态见RELEASE-HANDOFF.json。
+
+## 2026-11-14 V224唯一新构建与主线终验接收
+
+原b023默认完整入口仅一次，session34351/finaldca2fc实际exit0，buildId multiwindow-05.33.33-20261114-190655486，原审计.work/release-20261114T190538159，19:31:15最终终态。build/finalVerification/entry均0，同冻结前检24435/final7916ec0、后检1641/finald13d060，14724输入保持。生成新APK207415302B SHA97743cbe…、AEP207435497B SHAbc032043…及同build记录/sidecar。原终验3DEX、205功能类、246累计项、身份/兼容/原SO和AEP结构通过，AEP create payload/签名自检通过；full信封解密与车辆运行未执行。
+
+root原34333/final85890a实际0独立重算四件与V223 APK全部ZIP内容SHA，仅classes3.dex及三签名项变，无增删；ARTIFACT-HASHES.json保留当时pending阶段状态原字节，后续FINAL-RECEPTION承接。出包最终17载荷68683B，builder FINAL-RECEIPT88c5e982…/MANIFESTc530aff8…/SEALacc7f0af…；root实际全量载荷、交叉pins、引用证据及四成品重核0（9e84f5），主线FINAL-RECEPTION SHA4c3dddcf6f3ac04c9f9af7077f88523b795535892a5ef254245faf0a796e0ae3。
+
+docs/media-v224-v223-comparison.md更新实际成品、逐版差异、待验与遗留。root补最短实车取证说明V224-NEXT-STEPS.md（aa3cce07…），不冒充原作者完成；旧研究封存保持。未上车或远端发布，车1仍V223，跨独立应用切源未修复，本包只补诊断和构建heap参数，不把已有吒友循环收藏重复算新增。

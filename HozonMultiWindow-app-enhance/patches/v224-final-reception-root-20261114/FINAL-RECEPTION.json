@@ -1,0 +1,83 @@
+{
+  "status": "accepted-new-v224-local-release",
+  "buildId": "multiwindow-05.33.33-20261114-190655486",
+  "revision": "V2.0.24",
+  "builderReceiptSha256": "88c5e982ccdaa4786840f41f3f2a8ece8d380ad17c511dd70acb7b525f1fb56f",
+  "builderManifestSha256": "c530aff89959038d34870f35de88b0218e5b6a8887e2e4bd98921528eccabbfa",
+  "builderSealSha256": "acc7f0afa626a47d54a173c5010fa3d1c7eacd83010b0517b3594b908d7bddd6",
+  "builderPayloadFiles": 17,
+  "builderPayloadBytes": 68683,
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.apk",
+      "size": 207415302,
+      "sha256": "97743cbe5bb540e9d262e9bcef90d2e07a4c5f2730bdeefab55982b41c83811e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1114-1906.aep",
+      "size": 207435497,
+      "sha256": "bc032043ccd60e94d2f8da30b4e9626001c78f66c19f94e25b1384b763a523d4"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.json",
+      "size": 2176014,
+      "sha256": "d4898d4e2d4f1e3d7b6eb0fbc5f748608a5b2901dcebf7f904ddcbd8d1deee6b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.aep.json",
+      "size": 1228,
+      "sha256": "9151f9769b8c309e1cdcc412c130e91a615bb51df9dc29894ea1805802c551fa"
+    }
+  ],
+  "execution": {
+    "status": "passed-entry-and-freeze-checks",
+    "buildId": "multiwindow-05.33.33-20261114-190655486",
+    "entryInvocations": 1,
+    "entryExitCode": 0,
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "freezePrecheckExitCode": 0,
+    "freezePostcheckExitCode": 0,
+    "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261114T190538159",
+    "entryPid": 15532,
+    "sessionId": 34351,
+    "freezeSha256": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5",
+    "inputSetSha256": "d38046e6b060119dcb93a70467996e75b5f092cd5bafd6a27f5342790fba5b51"
+  },
+  "adjacentComparison": {
+    "path": "patches/v224-final-reception-root-20261114/ARTIFACT-HASHES.json",
+    "sha256": "c1a066a6b69834b376b41a19963fb3d489717da1fff0db94406d118fd5248abb",
+    "performedBy": "root",
+    "actualSessionId": 34333,
+    "completionChunk": "85890a",
+    "exitCode": 0,
+    "changedEntries": [
+      "META-INF/APP-ENHA.RSA",
+      "META-INF/APP-ENHA.SF",
+      "META-INF/MANIFEST.MF",
+      "classes3.dex"
+    ],
+    "addedEntries": [],
+    "removedEntries": [],
+    "manifestResourcesNativeLibrariesUnchanged": true
+  },
+  "aepChecks": {
+    "create": {
+      "payloadVerified": true,
+      "envelopeVerified": false,
+      "apkSignatureVerified": true
+    },
+    "independentStructure": {
+      "exitCode": 0,
+      "headerVerified": true,
+      "loaderSchemaVerified": true,
+      "payloadVerified": false,
+      "envelopeVerified": false,
+      "apkSignatureVerified": false
+    }
+  },
+  "runtimeVerified": false,
+  "crossAppOemFixed": false,
+  "deviceOperations": 0,
+  "published": false
+}

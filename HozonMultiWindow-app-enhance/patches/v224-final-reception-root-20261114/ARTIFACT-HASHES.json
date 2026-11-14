@@ -1,0 +1,38 @@
+{
+  "status": "hashes-and-adjacent-archive-diff-verified-final-entry-pending",
+  "buildId": "multiwindow-05.33.33-20261114-190655486",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.aep.json",
+      "sha256": "9151f9769b8c309e1cdcc412c130e91a615bb51df9dc29894ea1805802c551fa",
+      "size": 1228
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.apk",
+      "sha256": "97743cbe5bb540e9d262e9bcef90d2e07a4c5f2730bdeefab55982b41c83811e",
+      "size": 207415302
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.json",
+      "sha256": "d4898d4e2d4f1e3d7b6eb0fbc5f748608a5b2901dcebf7f904ddcbd8d1deee6b",
+      "size": 2176014
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1114-1906.aep",
+      "sha256": "bc032043ccd60e94d2f8da30b4e9626001c78f66c19f94e25b1384b763a523d4",
+      "size": 207435497
+    }
+  ],
+  "baselineBuildId": "multiwindow-05.33.33-20261113-034027526",
+  "changedEntries": [
+    "META-INF/APP-ENHA.RSA",
+    "META-INF/APP-ENHA.SF",
+    "META-INF/MANIFEST.MF",
+    "classes3.dex"
+  ],
+  "addedEntries": [],
+  "removedEntries": [],
+  "manifestResourcesNativeLibrariesUnchanged": true,
+  "runtimeVerified": false,
+  "crossAppOemFixed": false
+}

@@ -1,0 +1,102 @@
+--- patches/v223-release-builder-20261113/compare_v222.py
++++ adjacent-v223/compare_v223.py
+@@ -1,4 +1,4 @@
+-"""Compare actual signed V223 with adjacent V222 after the original complete release succeeds."""
++"""Compare actual signed V224 with adjacent V223 after the original complete release succeeds."""
+ from pathlib import Path
+ from types import SimpleNamespace
+ from concurrent.futures import ThreadPoolExecutor
+@@ -14,10 +14,10 @@
+ import zlib
+ 
+ P = Path(__file__).resolve().parent
+-R = P.parents[1]
+-OLD_ID = 'multiwindow-05.33.33-20261112-184419814'
+-OLD_RECEIPT = R / 'patches/v222-same-artifact-root-reception-20261112/FINAL-RECEPTION.json'
+-OLD_RECEIPT_SHA = 'f8526078e5e588472408d1073a0f313d46f5e963586b474e5e3aa3cee35729d4'
++R = Path('E:/muwindown/HozonMultiWindow-app-enhance')
++OLD_ID = 'multiwindow-05.33.33-20261113-034027526'
++OLD_RECEIPT = R / 'patches/v223-protection-union-recovery-root-20261113/FINAL-RECEPTION.json'
++OLD_RECEIPT_SHA = 'b958ff209b404402eec45f82b28baaea70594a77c60b6d2e3c62775d960c1243'
+ VERIFY_SHA = 'c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073'
+ DEX_NAME = re.compile(r'classes\d*\.dex')
+ SIG_ENTRIES = {'META-INF/APP-ENHA.RSA', 'META-INF/APP-ENHA.SF', 'META-INF/MANIFEST.MF'}
+@@ -162,7 +162,8 @@
+     assert sha(OLD_RECEIPT) == OLD_RECEIPT_SHA
+     old_receipt = read(OLD_RECEIPT)
+     assert old_receipt['buildId'] == OLD_ID and old_receipt['status'] == 'accepted-local-same-artifact-recovery'
+-    assert old_receipt['originalEntryExitCode'] is old_receipt['originalFinalVerificationExitCode'] is None
++    assert old_receipt['originalEntryExitCode'] == old_receipt['originalFinalVerificationExitCode'] == 1
++    assert old_receipt['originalBuildExitCode'] == 0
+     old = release(OLD_ID)
+     new = release(execution['buildId'])
+     assert new['buildId'] != OLD_ID
+@@ -173,14 +174,14 @@
+     final = read(audit / 'final-verification.json')
+     assert final['exitCode'] == final['independentStructureExitCode'] == 0 and final['runtimeVerified'] is False
+     assert final['finalApk'] == str(new['apk']) and final['sha256'] == sha(new['apk'])
+-    assert len(final['finalFeatureClasses']) == 197 and len(final['exactAllowedInputChanges']) == 238
++    assert len(final['finalFeatureClasses']) == 205 and len(final['exactAllowedInputChanges']) == 246
+     assert final['identityAndCompatibilityUnchanged'] and final['historicalOutUnchanged']
+     assert new['sidecar']['payloadVerified'] and new['sidecar']['apkSignatureVerified']
+     assert new['sidecar']['envelopeVerified'] is False
+     structure = final['independentStructure']
+     assert structure['headerVerified'] and structure['loaderSchemaVerified']
+     assert structure['payloadVerified'] is structure['envelopeVerified'] is structure['apkSignatureVerified'] is False
+-    save('ARTIFACTS.json', dict(baselineRevision='V2.0.22', newRevision='V2.0.23',
++    save('ARTIFACTS.json', dict(baselineRevision='V2.0.23', newRevision='V2.0.24',
+                               baseline=old['artifacts'], new=new['artifacts']))
+     entries = sorted(old['entries'].keys() | new['entries'].keys())
+     changed_payload = {name: dict(old=old['entries'].get(name), new=new['entries'].get(name)) for name in entries
+@@ -207,13 +208,18 @@
+     new_meta = structure['metadata']
+     metadata_stable = ['package', 'name', 'author', 'compatibility', 'enhancementId', 'activationMode', 'hostMinVersionCode']
+     assert all(old_meta[name] == new_meta[name] for name in metadata_stable)
+-    assert '【增强修订】V2.0.23' in new_meta['description'] and '【增强修订】V2.0.22' in old_meta['description']
++    assert '【增强修订】V2.0.24' in new_meta['description'] and '【增强修订】V2.0.23' in old_meta['description']
+     namespace, canonical_evidence = load_canonical()
+     from aep_runtime import DexTools
+     config = read(R / 'metadata/local-tools.json')
++    # Use the same reviewed heap suffix and isolated directories as the complete entry.
++    invocation = read(audit / 'invocation.json')
++    os.environ.update(invocation['environment'])
++    for key in ('_JAVA_OPTIONS', 'JDK_JAVA_OPTIONS', 'CLASSPATH'):
++        os.environ.pop(key, None)
+     args = SimpleNamespace(java=Path(config['jdk']) / 'bin/java.exe',
+                            javac=Path(config['jdk']) / 'bin/javac.exe', apktool_jar=R / config['apktoolJar'])
+-    extraction = P / 'v222-signed-extracted'
++    extraction = P / 'v223-signed-extracted'
+     extraction.mkdir()
+     tools = DexTools(args, extraction)
+     old_classes, old_dex = classes_from_signed(old, extraction, tools, namespace, fresh=True)
+@@ -246,8 +252,8 @@
+          addedClasses=sorted(new_classes.keys() - old_classes.keys()), removedClasses=[],
+          changedDecodedInputs=decoded_changes, allExistingClassesCompared=True,
+          exactMethodAndNonMethodDeclarationsCompared=True, runtimeVerified=False))
+-    report = dict(status='passed-adjacent-v222-signed-artifact-comparison', at=datetime.now().astimezone().isoformat(),
+-         baselineRevision='V2.0.22', newRevision='V2.0.23', baselineBuild=OLD_ID, buildId=new['buildId'],
++    report = dict(status='passed-adjacent-v223-signed-artifact-comparison', at=datetime.now().astimezone().isoformat(),
++         baselineRevision='V2.0.23', newRevision='V2.0.24', baselineBuild=OLD_ID, buildId=new['buildId'],
+          artifacts=new['artifacts'], baselineArtifacts=old['artifacts'],
+          changedArchivePayloadEntries=list(changed_payload), changedZipMetadataEntries=list(changed_zip_metadata),
+          baselineClassCount=len(old_classes), newClassCount=len(new_classes),
+@@ -257,14 +263,14 @@
+          manifestResourcesNativeLibrariesUnchanged=True,
+          nativeLibraries=[name for name in entries if name.startswith('lib/') and name.endswith('.so')],
+          stableIdentityFields=identity_fields, stableHeaderMetadataFields=metadata_stable,
+-         certificateUnchanged=True, vinActivationUnchanged=True, finalFeatureClasses=197, cumulativeWhitelist=238,
+-         baselineOriginalUnknownExitsPreserved=True, baselineOriginalEntryExitCode=None,
+-         baselineOriginalFinalVerificationExitCode=None, runtimeVerified=False,
++         certificateUnchanged=True, vinActivationUnchanged=True, finalFeatureClasses=205, cumulativeWhitelist=246,
++         baselineOriginalRealExitsPreserved=True, baselineOriginalBuildExitCode=0, baselineOriginalEntryExitCode=1,
++         baselineOriginalFinalVerificationExitCode=1, runtimeVerified=False,
+          evidence={name: sha(P / name) for name in ['ARTIFACTS.json', 'FULL-ARCHIVE-COMPARISON.json', 'FULL-DEX-COMPARISON.json']},
+          finalVerificationSha256=sha(audit / 'final-verification.json'),
+          boundary='Complete ZIP payload/metadata inventory, all signed DEX/class method+declaration comparison and '
+-                  'stable AEP identity checks only. Final V223 extraction is the freshly completed original verifier output '
+-                  'and every DEX is matched to signed APK bytes; V222 is freshly disassembled. '
++                  'stable AEP identity checks only. Final V224 extraction is the freshly completed original verifier output '
++                  'and every DEX is matched to signed APK bytes; V223 is freshly disassembled. '
+                   'No runtime/vehicle/ART/all-component/envelope verification or deployment.')
+     save('COMPARISON-RESULT.json', report)
+     print(json.dumps(report, ensure_ascii=False), flush=True)

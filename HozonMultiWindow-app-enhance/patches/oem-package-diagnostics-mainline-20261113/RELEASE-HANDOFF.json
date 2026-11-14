@@ -1,0 +1,33 @@
+{
+  "status": "approved-committed-frozen-builder-authorized",
+  "sourceCommit": "b51464bf0523eef29e211b54719451cd658f9d3d",
+  "freezeRecordCommit": "8f9a6de",
+  "inputs": 14724,
+  "freezeSha256": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5",
+  "approvalReceiptSha256": "587569b02cde1684ff2f3a1a8758483096c04510d45cdcf4db9f0e57861f1d08",
+  "rootCommands": {
+    "receive": {
+      "chunk": "0a24ed",
+      "exitCode": 0
+    },
+    "approve": {
+      "session": 36199,
+      "finalChunk": "021451",
+      "exitCode": 0
+    },
+    "freeze": {
+      "session": 87214,
+      "finalChunk": "6d1e15",
+      "exitCode": 0
+    },
+    "check": {
+      "session": 39062,
+      "finalChunk": "4f5619",
+      "exitCode": 0
+    }
+  },
+  "builderThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "runtimeVerified": false,
+  "crossAppOemFixed": false,
+  "deviceDeploymentAuthorized": false
+}

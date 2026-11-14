@@ -1,0 +1,14 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v224-release-freeze-20261113\\freeze_inputs.py",
+    "--check"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAt": "2026-11-14T19:33:29.569+08:00",
+  "endedAt": "2026-11-14T19:34:49.951+08:00",
+  "exitCode": 0
+}
