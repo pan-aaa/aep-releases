@@ -1,0 +1,52 @@
+[
+  {
+    "path": "ARTIFACT-HASHES.json",
+    "bytes": 1036433,
+    "sha256": "cf98a4f878b0c7e651dc3d332285afed816aee19cdb7c4e20eb5de54eac97e11"
+  },
+  {
+    "path": "ATTEMPTS.md",
+    "bytes": 1207,
+    "sha256": "1d32453fa649d5896c24f4485d988b9331e0f53030e528b5047a1269872f2b4c"
+  },
+  {
+    "path": "compare_artifacts.py",
+    "bytes": 4139,
+    "sha256": "fd55fe285ba40a47822344a1367853744f959325b07686dbb5cb61529d561409"
+  },
+  {
+    "path": "FINAL-FREEZE-CHECK.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "FINAL-FREEZE-CHECK.stdout.json",
+    "bytes": 209,
+    "sha256": "318a2230faf850387cd445cb33a6dd715a31986926e8cce4091a6ae7f59f1bed"
+  },
+  {
+    "path": "FINAL-RECEPTION.json",
+    "bytes": 4133,
+    "sha256": "b83cc12d0d998ea45988f8172eeab452ba81532afb436be15efe72828e57d179"
+  },
+  {
+    "path": "FREEZE-RECEPTION.json",
+    "bytes": 933,
+    "sha256": "c3a10a2eb0bafb2db24ff36122d57b15731c2c06202ab8e1a12937874342f248"
+  },
+  {
+    "path": "NEXT-ACCEPTANCE.md",
+    "bytes": 2297,
+    "sha256": "f5a2396dc754c7d29a2b7806971135a22ca653f926c321c67d07f7e319a01233"
+  },
+  {
+    "path": "receive_release.py",
+    "bytes": 7778,
+    "sha256": "059755bd5c8dcf5915a98207b170bc086b55146e8662f5796b98bdee018b2ec0"
+  },
+  {
+    "path": "REPORT.md",
+    "bytes": 1236,
+    "sha256": "8816bf6c6d84413d2ceb2662db2a4463dfe5f7d327f0405bc6f9fb79dee55302"
+  }
+]

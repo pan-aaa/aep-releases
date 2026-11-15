@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-15T19:15:49.735+08:00",
+  "defaultEntryInvocationsAuthorized": 1,
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+  ]
+}

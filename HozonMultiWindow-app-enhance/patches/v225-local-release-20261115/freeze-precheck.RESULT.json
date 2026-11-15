@@ -1,0 +1,22 @@
+{
+  "label": "freeze-precheck",
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-release-freeze-20261115\\freeze_inputs.py",
+    "--root-parameters",
+    "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+    "--expected-root-parameters-sha256",
+    "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8",
+    "--check"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "startedAt": "2026-11-15T19:15:49.745+08:00",
+  "stdout": "freeze-precheck.stdout.txt",
+  "stderr": "freeze-precheck.stderr.txt",
+  "pid": 22924,
+  "exitCode": 0,
+  "endedAt": "2026-11-15T19:16:37.328+08:00"
+}

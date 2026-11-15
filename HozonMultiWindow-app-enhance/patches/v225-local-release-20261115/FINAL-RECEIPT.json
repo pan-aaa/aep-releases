@@ -1,0 +1,127 @@
+{
+  "status": "built-once-and-verified-local-v225-release-awaiting-root-reception",
+  "at": "2026-11-15T19:35:05.854+08:00",
+  "revision": "V2.0.25",
+  "buildId": "multiwindow-05.33.33-20261115-191709351",
+  "sourceRootThread": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "buildOwnerThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.apk",
+      "size": 207415302,
+      "sha256": "426ff64b4f2a937b48844d91c761a3cf6a0ad78c8a9ad96bd0359da7614b76b3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1115-1917.aep",
+      "size": 207436774,
+      "sha256": "2acd871a1586630fb72e8931707b67e71712ef05cd97ad7d2c87cd296f9f37b6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.json",
+      "size": 2176351,
+      "sha256": "18e32326bb7d89a37c2421f25679b386d76af37ae6f7f1fbff063c39a2312fd1"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.aep.json",
+      "size": 1228,
+      "sha256": "50827c8abec5d8c18ced65016b04ea48266882d4ec3d40fa3deb98ed6ce8374e"
+    }
+  ],
+  "execution": {
+    "entryInvocations": 1,
+    "entryExitCode": 0,
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "freezePrecheckExitCode": 0,
+    "freezePostcheckExitCode": 0,
+    "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261115T191637549",
+    "freezeSha256": "0ea1410164ec62bf09ecc3400f84572fe14ea3efd591c63bf01e0981299cd48f",
+    "inputSetSha256": "ebc18eac97f28a31dbf8b8d8df5a892df356fcbd1ba3f3c1abd4d883378b0aa6",
+    "frozenSourceCommit": "4e07e165b8df83040c6775d7a014c8c78cc36ed2",
+    "observedBuildHead": "aee033e1c54a3f4bc94816e34fdae5f595571089",
+    "originalBuildEntrySha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+    "fullBuildRepeated": false
+  },
+  "originalBuildChecks": [
+    "apktool",
+    "signature",
+    "zipalign16K",
+    "finalApkRuntime",
+    "aepCreateSelfCheck",
+    "aepStructure"
+  ],
+  "allFinalDexScanned": true,
+  "generatedFeatureClasses": 207,
+  "historicalHostProtectionPassed": true,
+  "cumulativeComparisonBaseline": "multiwindow-05.33.33-20261106-185723972",
+  "cumulativeAllowedInputChanges": 248,
+  "adjacentComparison": {
+    "path": "V224-V225-ARTIFACT-COMPARISON.json",
+    "sha256": "c9e55fe632eda1edf6507da2d1c512571804a224a45790882ab1ef6a9a14c0ea",
+    "changedEntries": [
+      "META-INF/APP-ENHA.RSA",
+      "META-INF/APP-ENHA.SF",
+      "META-INF/MANIFEST.MF",
+      "classes3.dex"
+    ],
+    "addedSignedDexClasses": [
+      "Lcom/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics;",
+      "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState;"
+    ],
+    "resourcesUnchanged": true,
+    "androidManifestUnchanged": true,
+    "nativeLibrariesUnchanged": true,
+    "identityUnchanged": true
+  },
+  "auditPins": {
+    "path": "BUILD-AUDIT-PINS.json",
+    "sha256": "6d172a3a969da4f2831aabd73e0307189af59ecd95cbb4fddab8203e5ce7f1c4"
+  },
+  "aepChecks": {
+    "create": {
+      "verificationScope": "author-create-self-check",
+      "payloadVerified": true,
+      "envelopeVerified": false,
+      "apkSignatureVerified": true
+    },
+    "independentStructure": {
+      "verificationScope": "structure-signature-only",
+      "headerVerified": true,
+      "loaderSchemaVerified": true,
+      "payloadVerified": false,
+      "envelopeVerified": false,
+      "apkSignatureVerified": false
+    }
+  },
+  "releaseDisposition": {
+    "path": "patches/v225-mainline-integration-20261115/RELEASE-DISPOSITION.json",
+    "sha256": "5617837e638ed5a9befb48faf0df6afcd3f00730ab400961e2b39f9e90932a78"
+  },
+  "naturalAcceptanceStillOpen": [
+    "cold start and delegated callback reconciliation",
+    "actually joined public/OEM A-to-B-to-A source switching",
+    "eligible lyric document paused 35 seconds and resumed",
+    "car2 installed-version confirmation and adjacent-line scroll/rest/seek",
+    "Neta loop/favorite request-reply-metadata chain",
+    "album v9 natural tie cases",
+    "final-package SR regression"
+  ],
+  "occasionalBlankLyricsTrackedSeparately": true,
+  "finalArtifactsMutuallyMatched": true,
+  "sameFreezeBeforeAfter": true,
+  "metadataWritten": false,
+  "gitWritten": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0,
+  "installed": false,
+  "published": false,
+  "runtimeVerified": false,
+  "aepFullEnvelopeDecryptionExecuted": false,
+  "priorFailureRetained": {
+    "chunk": "be1ff4",
+    "exitCode": 1,
+    "reason": "Extra builder-only current HEAD equality assertion failed: root recorded frozen receipts in a new commit. No original gate executed or modified. Exact diff shows six added evidence files only; same FREEZE/input inventory remains authoritative.",
+    "fullBuildInvocations": 0
+  },
+  "boundary": "Local original full entry and original final-artifact gates passed; natural device acceptance and publication were not performed."
+}

@@ -1,0 +1,122 @@
+{
+  "status": "passed-original-default-entry-and-freeze-checks",
+  "at": "2026-11-15T19:33:22.353+08:00",
+  "entryInvocations": 1,
+  "commands": [
+    {
+      "label": "freeze-precheck",
+      "command": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-release-freeze-20261115\\freeze_inputs.py",
+        "--root-parameters",
+        "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+        "--expected-root-parameters-sha256",
+        "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8",
+        "--check"
+      ],
+      "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+      "startedAt": "2026-11-15T19:15:49.745+08:00",
+      "stdout": "freeze-precheck.stdout.txt",
+      "stderr": "freeze-precheck.stderr.txt",
+      "pid": 22924,
+      "exitCode": 0,
+      "endedAt": "2026-11-15T19:16:37.328+08:00"
+    },
+    {
+      "label": "original-default-entry",
+      "command": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+      ],
+      "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+      "startedAt": "2026-11-15T19:16:37.353+08:00",
+      "stdout": "original-default-entry.stdout.txt",
+      "stderr": "original-default-entry.stderr.txt",
+      "pid": 28296,
+      "exitCode": 0,
+      "endedAt": "2026-11-15T19:32:37.428+08:00"
+    },
+    {
+      "label": "freeze-postcheck",
+      "command": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-release-freeze-20261115\\freeze_inputs.py",
+        "--root-parameters",
+        "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+        "--expected-root-parameters-sha256",
+        "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8",
+        "--check"
+      ],
+      "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+      "startedAt": "2026-11-15T19:32:37.428+08:00",
+      "stdout": "freeze-postcheck.stdout.txt",
+      "stderr": "freeze-postcheck.stderr.txt",
+      "pid": 14616,
+      "exitCode": 0,
+      "endedAt": "2026-11-15T19:33:22.325+08:00"
+    }
+  ],
+  "auditDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261115T191637549",
+  "entryResult": {
+    "at": "2026-11-15T19:32:37.314+08:00",
+    "buildId": "multiwindow-05.33.33-20261115-191709351",
+    "buildExitCode": 0,
+    "finalVerificationExitCode": 0,
+    "exitCode": 0,
+    "cleanup": "retained",
+    "runtimeVerified": false
+  },
+  "buildResult": {
+    "endedAt": "2026-11-15T19:23:48.084+08:00",
+    "buildId": "multiwindow-05.33.33-20261115-191709351",
+    "exitCode": 0,
+    "artifacts": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.aep.json",
+        "sha256": "50827c8abec5d8c18ced65016b04ea48266882d4ec3d40fa3deb98ed6ce8374e",
+        "size": 1228
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.apk",
+        "sha256": "426ff64b4f2a937b48844d91c761a3cf6a0ad78c8a9ad96bd0359da7614b76b3",
+        "size": 207415302
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.json",
+        "sha256": "18e32326bb7d89a37c2421f25679b386d76af37ae6f7f1fbff063c39a2312fd1",
+        "size": 2176351
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1115-1917.aep",
+        "sha256": "2acd871a1586630fb72e8931707b67e71712ef05cd97ad7d2c87cd296f9f37b6",
+        "size": 207436774
+      }
+    ],
+    "historicalOutUnchanged": true,
+    "protectedHostsUnchanged": true,
+    "cleanup": "retained",
+    "cleanupRetried": false,
+    "entryRerun": false,
+    "runtimeVerified": false
+  },
+  "freezeSha256": "0ea1410164ec62bf09ecc3400f84572fe14ea3efd591c63bf01e0981299cd48f",
+  "inputSetSha256": "ebc18eac97f28a31dbf8b8d8df5a892df356fcbd1ba3f3c1abd4d883378b0aa6",
+  "freezePrecheckExitCode": 0,
+  "entryExitCode": 0,
+  "freezePostcheckExitCode": 0,
+  "fullBuildRepeated": false,
+  "metadataWritten": false,
+  "gitWritten": false,
+  "deviceOperations": 0,
+  "published": false,
+  "runtimeVerified": false
+}

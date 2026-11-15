@@ -935,3 +935,14 @@ docs/media-v224-v223-comparison.md更新实际成品、逐版差异、待验与�
 
 暂停保词、车2连续滚动和吒友循环/收藏均核为V223已有实现，不重复插入；20份旧日志34101053B缺合格暂停链，38/39/40均0；吒友真实request/reply/metadata链缺失，车2实际版本未知。具体自然场景见v225-existing-behavior-evidence-20261115/ACCEPTANCE.md，SR用户确认正常并列回归。当前只完成代码/静态集成，未装车、未批准发行、未冻结或完整打包。版本说明docs/media-v225-v224-comparison.md按V224相邻本地成品比较；偶发空白独立保留，运行待验不记已通过。
 
+
+
+## 2026-11-15 V225最终审查、单次完整出包与主线接收
+
+统一生产/metadata最终Standards及Spec均P1/P2=0，独立聚合43项13894273B；root实际receiver退出0。提交清单短审关闭COMMIT-PATH-01/P2，保留旧助手；479显式路径暂存核对通过，三项无关dirty排除且原hash不变。原approve只转换reviewed，原完整库存和累计method/outside/历史宿主门禁通过；源提交4e07e165b8df83040c6775d7a014c8c78cc36ed2，freeze提交aee033e1c54a3f4bc94816e34fdae5f595571089。FREEZE0ea1410164ec62bf09ecc3400f84572fe14ea3efd591c63bf01e0981299cd48f，14729生产输入/497证据，前后inputSet ebc18eac97f28a31dbf8b8d8df5a892df356fcbd1ba3f3c1abd4d883378b0aa6。
+
+唯一原builder获单次默认完整构建通知后，原入口仅一次。buildId multiwindow-05.33.33-20261115-191709351；19:16:37默认入口开始，19:17:09子构建启动，19:23:48build0，19:32:37最终发行验证0，19:33:22同FREEZE后检0；未重构建。207功能类/248累计/三DEX/历史宿主/SO/身份兼容/签名对齐通过。AEP生成自检载荷与APK签名通过，独立structure通过，未full信封解密。
+
+root再次原check退出0，独立真实解压内容对V224比较退出0（be0d71）：仅classes3.dex及3个签名记录变化，0条目增删，资源/Manifest/assets/SO不变。主线receive_release.py实际退出0（7e4efa），完整重核26builder载荷1175663B、12原审计及4成品。FINAL-RECEPTION b83cc12d0d998ea45988f8172eeab452ba81532afb436be15efe72828e57d179。APK426ff64b4f2a937b48844d91c761a3cf6a0ad78c8a9ad96bd0359da7614b76b3，207415302B；AEP2acd871a1586630fb72e8931707b67e71712ef05cd97ad7d2c87cd296f9f37b6，207436774B，标签1115-1917。四成品对应，原V224及失败材料保留；原始日志只在ignored.work，不入Git。
+
+当前是本地成品完成，未装车/重启/控制播放/发布，runtimeVerified=false。车1可证V223/车2未知；自然冷启动、实际目录内切源、暂停35秒恢复、车2滚动、吒友控制metadata、专辑v9和SR仍待验，偶发空白独立跟踪。用户的打包条件按可证明代码修订已集成并独审、必须新包才能验的行为明确列项处理，未把自然验收改为通过。详情docs/media-v225-local-release.md及root NEXT-ACCEPTANCE.md。

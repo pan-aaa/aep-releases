@@ -1,0 +1,86 @@
+{
+  "at": "2026-11-15T19:14:39.854+08:00",
+  "scope": "authorized-once-original-default-v225-local-full-release",
+  "sourceRootThread": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "buildOwnerThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "pins": {
+    "scripts/build_release.py": {
+      "path": "scripts/build_release.py",
+      "sha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+      "bytes": 12161
+    },
+    "patches/v225-release-freeze-20261115/freeze_inputs.py": {
+      "path": "patches/v225-release-freeze-20261115/freeze_inputs.py",
+      "sha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+      "bytes": 28826
+    },
+    "patches/v225-release-freeze-20261115/FREEZE.json": {
+      "path": "patches/v225-release-freeze-20261115/FREEZE.json",
+      "sha256": "0ea1410164ec62bf09ecc3400f84572fe14ea3efd591c63bf01e0981299cd48f",
+      "bytes": 2407997
+    },
+    "patches/v225-release-freeze-20261115/REVIEW-RECEIPT.json": {
+      "path": "patches/v225-release-freeze-20261115/REVIEW-RECEIPT.json",
+      "sha256": "4dbf64bef1c24b15a49bc4fcb972c0ac0a4762b91a0148225750c75d8d3c809f",
+      "bytes": 2408110
+    },
+    "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json": {
+      "path": "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+      "sha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8",
+      "bytes": 5791
+    },
+    "patches/v225-mainline-integration-20261115/FINAL-REVIEW-PINS.json": {
+      "path": "patches/v225-mainline-integration-20261115/FINAL-REVIEW-PINS.json",
+      "sha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+      "bytes": 9077
+    },
+    "patches/v225-production-independent-review-20261115/RESULT.json": {
+      "path": "patches/v225-production-independent-review-20261115/RESULT.json",
+      "sha256": "59f04dad7d0895387865d427e8f82eac2492f83c2fc871cf6bc46efc92d09cdc",
+      "bytes": 3759
+    },
+    "patches/v225-production-independent-review-20261115/SEAL.json": {
+      "path": "patches/v225-production-independent-review-20261115/SEAL.json",
+      "sha256": "026b811a7203ea39256c9e2caa4c66ab86991bf91f21e2587b6536987e0ff6ff",
+      "bytes": 839
+    }
+  },
+  "releaseDisposition": {
+    "path": "patches/v225-mainline-integration-20261115/RELEASE-DISPOSITION.json",
+    "sha256": "5617837e638ed5a9befb48faf0df6afcd3f00730ab400961e2b39f9e90932a78"
+  },
+  "freezeInputSetSha256": "ebc18eac97f28a31dbf8b8d8df5a892df356fcbd1ba3f3c1abd4d883378b0aa6",
+  "freezeInputs": 14729,
+  "freezeEvidence": 497,
+  "frozenSourceCommit": "4e07e165b8df83040c6775d7a014c8c78cc36ed2",
+  "observedHead": "aee033e1c54a3f4bc94816e34fdae5f595571089",
+  "postFreezeCommitChanges": [
+    "A\tHozonMultiWindow-app-enhance/patches/v225-final-reception-root-20261115/ATTEMPTS.md",
+    "A\tHozonMultiWindow-app-enhance/patches/v225-final-reception-root-20261115/FREEZE-RECEPTION.json",
+    "A\tHozonMultiWindow-app-enhance/patches/v225-mainline-integration-20261115/COMMIT-PATHS.txt",
+    "A\tHozonMultiWindow-app-enhance/patches/v225-mainline-integration-20261115/COMMIT-RESULT.json",
+    "A\tHozonMultiWindow-app-enhance/patches/v225-mainline-integration-20261115/STAGED-PATHS.txt",
+    "A\tHozonMultiWindow-app-enhance/patches/v225-release-freeze-20261115/FREEZE.json"
+  ],
+  "postFreezeCommitProductionChanges": false,
+  "precheckRequired": true,
+  "postcheckRequired": true,
+  "defaultFullEntryInvocationsAuthorized": 1,
+  "allowedWrites": [
+    "patches/v225-local-release-20261115/",
+    ".work/",
+    "out/"
+  ],
+  "metadataWrites": false,
+  "gitWrites": false,
+  "unitTests": false,
+  "deviceOperations": false,
+  "published": false,
+  "runtimeVerified": false,
+  "priorAttempt": {
+    "chunk": "be1ff4",
+    "exitCode": 1,
+    "reason": "Extra builder-only current HEAD equality assertion failed: root recorded frozen receipts in a new commit. No original gate executed or modified. Exact diff shows six added evidence files only; same FREEZE/input inventory remains authoritative.",
+    "fullBuildInvocations": 0
+  }
+}
