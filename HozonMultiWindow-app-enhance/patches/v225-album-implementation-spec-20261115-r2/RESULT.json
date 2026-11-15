@@ -1,0 +1,67 @@
+{
+  "reviewDate": "2026-11-15",
+  "axis": "Spec",
+  "scope": "v225-album-implementation-r2-independent-spec-review",
+  "status": "passed-static",
+  "candidate": "patches/v225-album-tie-resolution-20261115-r2",
+  "candidateSealSha256": "ca53b606496bdfb2d343a0067012c7bff1b6e5201efcc67679faf56858c17f9e",
+  "candidateResultSha256": "66ad2463a629c2519f7a9b48b2acbe1fbc76bd79fd7bf5ef8fe2c15d978df066",
+  "baseline": "patches/cross-app-authority-isolation-20261115/candidate/project",
+  "baselineSealSha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19",
+  "priorityCounts": {
+    "P1": 0,
+    "P2": 0
+  },
+  "openFindings": 0,
+  "findings": [],
+  "resolvedFindings": [
+    {
+      "id": "ALBUM-SPEC-01",
+      "predecessorResult": "patches/v225-album-implementation-spec-20261115/RESULT.json",
+      "predecessorResultSha256": "60aeb0d2c2eeab0adac57d380595fc85bebf04c61ffefdb1dde221a1d1157bb7",
+      "resolution": "The album exporter now locally expands supported real-log directory input under explicit budgets without altering shared legacy readers.",
+      "file": "candidate/project/scripts/album_tie_export.py",
+      "line": 95,
+      "verifiedBy": [
+        "album-directory.json",
+        "album-files.json",
+        "album-duplicates.json",
+        "album-source-cap.json",
+        "ALBUM-EVIDENCE.json"
+      ]
+    }
+  ],
+  "passedScope": [
+    "Original eligible/query/limit=3/deadline/byte budgets, title/artist/valid-ID/duration gates and <=8000ms threshold are unchanged.",
+    "At most three eligible minimum-difference rows are saved; finding a new lower difference resets the tie. Distinct IDs are counted only within the final minimum set.",
+    "Original single distinct-ID path does not acquire a new album requirement, even if album data is absent or conflicting; source media IDs do not enter the directory selection.",
+    "Only a multi-ID tie calls albumChoice. Every tied row is parsed before selection; duplicate-ID album disagreement rejects the resolution.",
+    "album/al fields are type-checked as JSONObject with actual String names, length 1..512 and nonempty normalization. Both advertised fields must be valid and conservatively equal.",
+    "Normalization uses NFKC, ROOT lowercasing and whitespace collapse; punctuation, parentheses and version terms remain. No substring matching or version deletion is added.",
+    "Source album absent, incomplete/malformed tied row, dual-field conflict, duplicate-ID conflict, zero exact-ID match and multiple exact-ID matches keep ambiguous_candidate fallback.",
+    "AlbumTieDiagnostics v9/stage57 uses five bounded integers and captured flow/request identity; emitter and exporter cross-field constraints agree. Old v6/v7/v8 schema meanings remain unchanged.",
+    "Diagnostic capture clones the five integers, reuses existing bounded writer/loss accounting and cannot replace match return/exception. No metadata or raw candidate ID is emitted.",
+    "54 actual preexisting output pairs are byte-identical across two real-file entries and the existing aggregate directory entry; offline_music_export.py and f10_contract.py remain byte-identical to r1.",
+    "Directory adapter consumes at most 33 source arguments as a sentinel, expands at most 4096 examined entries/33 matches per directory and delegates at most 33 expanded arguments to the unchanged shared bounded reader. All source/entry/match truncations mark input_partial; resolved path dedupe and file/byte/line/row/output limits remain.",
+    "Independent original-log replay reads 2 files for directory and explicit-file forms, deduplicates directory plus both files to 2 reads/2 duplicates, and marks 33 repeated source arguments partial with one file read. No new v9 rows were created."
+  ],
+  "evidence": {
+    "album": "ALBUM-EVIDENCE.json",
+    "actualSourceDiff": "actual-album-source.diff",
+    "builder": "BUILDER-CODE-REVIEW.json"
+  },
+  "evidenceBoundary": {
+    "newV9RuntimeSamples": 0,
+    "runtimeVerified": false,
+    "unitTestsRun": false,
+    "simulatedRows": false,
+    "deviceOperations": 0,
+    "productionWrites": false,
+    "candidateWrites": false,
+    "builderStagesExecuted": 0,
+    "existingStaticEvidence": "47-source/207-class r1 SDK/D8/actual host ABI/API28 strict five-command evidence reused only after independently verifying every source, installed class and generator script hash against r1; compilation not rerun",
+    "directoryEntryAndMatchLimitBoundary": "Statically traced against exact source; independently replayed source-argument truncation. No fabricated directory entries or log rows.",
+    "wholeReleaseReviewPassed": false,
+    "releaseApproved": false
+  }
+}

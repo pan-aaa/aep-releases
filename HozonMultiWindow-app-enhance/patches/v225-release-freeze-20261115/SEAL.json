@@ -1,0 +1,11 @@
+{
+  "status": "sealed-freeze-driver-candidate-only",
+  "manifestSha256": "c711d6a904d14e04e717451ca0044c0c2f258949ca86804c5826041362dcc9bb",
+  "resultSha256": "47c3ff5036205fce7bb05a996c6b2c80f6787a5f78f3e609a3edc3cf5254ca45",
+  "files": 54,
+  "bytes": 629690,
+  "productionWritten": false,
+  "approvalExecuted": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false
+}

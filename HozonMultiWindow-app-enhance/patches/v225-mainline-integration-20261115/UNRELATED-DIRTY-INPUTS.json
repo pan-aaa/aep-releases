@@ -1,0 +1,14 @@
+{
+  "docs/music-source-support.md": {
+    "bytes": 5821,
+    "sha256": "635fcee229d26f2377f9e53585cc697a4ed7ff0cda6a92cfc7aae5726208129b"
+  },
+  "patches/media-candidate-fusion-preflight-20261112/diff-SourceRuntime-6.txt": {
+    "bytes": 1265,
+    "sha256": "fe2b818034f3a0cf33cdccc92c5023d4b6d630c6c4924144fd2be88dfffa1a70"
+  },
+  "../specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md": {
+    "bytes": 3980,
+    "sha256": "820db5320cc6b668b44b56b045d488ea1f663ef56e642e74d4cbc9fc6f62706a"
+  }
+}

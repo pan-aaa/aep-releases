@@ -913,3 +913,25 @@ root准备独立prepare_commit.py显式清单助手，仅语法检查通过；�
 root原34333/final85890a实际0独立重算四件与V223 APK全部ZIP内容SHA，仅classes3.dex及三签名项变，无增删；ARTIFACT-HASHES.json保留当时pending阶段状态原字节，后续FINAL-RECEPTION承接。出包最终17载荷68683B，builder FINAL-RECEIPT88c5e982…/MANIFESTc530aff8…/SEALacc7f0af…；root实际全量载荷、交叉pins、引用证据及四成品重核0（9e84f5），主线FINAL-RECEPTION SHA4c3dddcf6f3ac04c9f9af7077f88523b795535892a5ef254245faf0a796e0ae3。
 
 docs/media-v224-v223-comparison.md更新实际成品、逐版差异、待验与遗留。root补最短实车取证说明V224-NEXT-STEPS.md（aa3cce07…），不冒充原作者完成；旧研究封存保持。未上车或远端发布，车1仍V223，跨独立应用切源未修复，本包只补诊断和构建heap参数，不把已有吒友循环收藏重复算新增。
+# 2026-11-15 冷启动偶发与歌词恢复续查
+
+用户反馈车1现用版本仍偶发需手点卡片，故原同源跟随正反馈仅保留为局部证据，恢复故障重新明确open。原跟随会话只回复上下文、没有候选的轮次不计实施；root与当前子代理接手实际自查，原需求不另建用户对话。
+
+只读连接车1，PID10928，挂载SHA `9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481` 匹配V223发行记录。现存两卷拉回12424734B，边界11-14 23:32至11-15 00:30；现有导出器实际退出0：music1727、lyric_health6、拒绝0。窗口music_follow573条均reason4，无用户指定故障时间，不归因此前故障；健康记录还有预算丢弃/事件抑制，不能宣称完整现场。原始内容只留ignored .work，无播放器/卡片/桌面操作。
+
+三Java候选修补两处首次PM身份读取失败永久缓存及稳定曲目临时搜词失败无重试。实际46源205类SDK/D8/API28、11310宿主/6270SDK ABI、汇编严格回读通过；独审发现的selected-only无关包读取新增阻塞已在r2修正。root实际验证2300载荷58980578B及结果引用退出0，seal `ce69993ad32c0bdf92ff038340884dd88ee5970fcb348a03ccc9aaa4cacaeebe`，独审R2无开放P1/P2。候选未应用生产/未出包/未装车，重试次数仅失败对象自动定时分支两次，非整首所有网络请求硬上限。
+
+后续两条仍同需求：首次选源意图anchor不完整的安全补全候选在独占目录验证；UI委托后静默失联正在实施被动周期对账，复用原2秒定时器，保留身份/代次/唯一会话保护，不控制播放。V224原封存与生产冻结保持。文件：patches/coldstart-recurrence-root-20261114、identity-anchor-retry-20261115、coldstart-independent-audit-20261115、selected-initial-anchor-recovery-20261115、delegated-observation-reconcile-20261115。
+
+## 2026-11-15 新主线接管、r2复审与统一实际集成
+
+用户明确授权新唯一调度01a1de30-b0e5-7c60-a4f1-314b6aa48cb0接管生产/Git，原调度和旧子代理停止；唯一完整builder仍01a1b52c-b023-7ea1-a393-445e36c96569，暂不启动完整构建。HEAD接管为6a6b505。root实际验冷启动组合1563项、跨源1543项，原组合应用草案只读检查通过。跨源四处最小业务修改两轴P1/P2均0，只定义已加入合法唯一公共会话的卡片显示策略，不证明声音焦点。
+
+严格专辑消歧设计两轴通过后实现r1：保留原曲名/歌手/ID/时长及前三候选门槛、单一最佳ID路径；仅多ID最小时长差并列时检查全部真实专辑信息，冲突或不完整继续拒绝。新增v9数字诊断与export/schema。两轴实现审查各发现同一目录输入P2，r1封存及失败记录保留；r2仅修有界目录展开适配，47源/207类及生成工具与r1逐字节相同。root实核r2两轴65审查载荷、报告身份与候选SEAL，P1/P2均0；独立真实目录/显式文件/混合去重和参数截断复核，54份旧导出输出一致，新v9正样本0。
+
+独立应用审计实际重核三个封存3625项、V224生产14724前像和49个Java候选路径，合同恰好9 Java/4脚本/4文档共17项；18363绑定输入结束零漂移。审查RESULT0123a991…，脚本a736d29a…、合同ddafccca…固定；root另核四份独审实际身份，接收凭据已落盘。apply_mainline.py --apply实际exit0（d4e701），先备份再令reviewed=false后精确落位。未复制隔离smali或候选生成器。
+
+原生产scripts/regenerate_features.py --install仅一次，session28954/final65f9c5实际exit0，report .work/feature-generation-ka_x46ao/report.json SHA974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f，47源207类已安装，全部源/生成类与受审候选逐字节相同。生产validate_production.py session64038/finalc8eed4实际exit0：11312真实宿主、6270SDK，ABI错误/继承未解析为空，五命令全0，207类API28严格回读一致，DEX5b9b5156…；生产target/scripts/metadata diff --check为0。旧导出证明按相同脚本摘要复用，不重复伪造日志样本。
+
+暂停保词、车2连续滚动和吒友循环/收藏均核为V223已有实现，不重复插入；20份旧日志34101053B缺合格暂停链，38/39/40均0；吒友真实request/reply/metadata链缺失，车2实际版本未知。具体自然场景见v225-existing-behavior-evidence-20261115/ACCEPTANCE.md，SR用户确认正常并列回归。当前只完成代码/静态集成，未装车、未批准发行、未冻结或完整打包。版本说明docs/media-v225-v224-comparison.md按V224相邻本地成品比较；偶发空白独立保留，运行待验不记已通过。
+

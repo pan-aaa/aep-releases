@@ -15,6 +15,7 @@ import com.hozonauto.netahome.dockcard.media.sources.SourceCatalog;
 import java.io.IOException;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.FutureTask;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -91,6 +92,7 @@ public final class ExternalLyrics {
         PlaybackState playback;
         Request request;
         long awaitUpdate;
+        int retriesForSong; // Retry budget survives pause/invalid-state cancellation; changes only for a new song/replay.
         boolean closed, refreshing;
         Binding(Context application, SelectionGuard.Stamp selected, MediaController actual) {
             context = application; stamp = selected; controller = actual; token = actual.getSessionToken();
@@ -123,13 +125,21 @@ public final class ExternalLyrics {
                     boolean replay = state != null && playback != null
                             && state.getLastPositionUpdateTime() > playback.getLastPositionUpdateTime()
                             && state.getPosition() + 1000L < position(playback, state.getLastPositionUpdateTime(), candidate.duration);
-                    if (changed || replay) { OfflineMusicDiagnostics.record(29, 17, trace); cancel(); }
+                    if (changed || replay) { OfflineMusicDiagnostics.record(29, 17, trace); cancel(); retriesForSong = 0; }
                     song = candidate; playback = state;
                     if (awaitUpdate != 0 && state != null && state.getLastPositionUpdateTime() >= awaitUpdate
                             && (awaitSong == null || changed || replay)) { awaitUpdate = 0; awaitSong = null; }
                     if (!validState(state, now, candidate.duration) || awaitUpdate != 0) {
                         OfflineMusicDiagnostics.record(30, 19, trace);
                         cancel(); SourceCapabilities.lyrics(stamp, "等待真实播放状态／进度");
+                    } else if (request != null && request.retryAt > 0
+                            && now >= request.retryAt && retriesForSong < 2
+                            && state.getState() == PlaybackState.STATE_PLAYING) {
+                        Request previous = request;
+                        LyricProtocol.Track retryTrack = previous.track;
+                        request = null; previous.close(); retriesForSong++;
+                        request = new Request(this, retryTrack);
+                        request.start();
                     } else if (request == null) {
                         long epoch = ++generations;
                         // id is a local request key if the player has no media ID; it is not an upstream identity claim.
@@ -189,6 +199,7 @@ public final class ExternalLyrics {
         LyricDocument document;
         LyricFrame frame;
         boolean presented, displayed;
+        long retryAt; // Zero means no automatic retry (permanent failure or exhausted budget).
         int healthStatus=1; // 1 inflight, 2 failed and held, 3 document, 4 closed. Diagnostics only.
         Request(Binding captured, LyricProtocol.Track identity) {
             binding = captured; track = identity; trace = OfflineMusicDiagnostics.request(track);
@@ -200,26 +211,27 @@ public final class ExternalLyrics {
             OfflineMusicDiagnostics.record(5, 0, trace);
             task = new FutureTask<Void>(new java.util.concurrent.Callable<Void>() {
                 @Override public Void call() {
-                    HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0;
+                    HistoricalLyricsClient.Document result = null; String failure = null; int diagnostic = 0; boolean retryable = false;
                     try { result = new HistoricalLyricsClient().fetch(track, cancellation, trace); }
-                    catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = HistoricalLyricsClient.failureReason(error); }
+                    catch (IOException | RuntimeException error) { failure = failure(error); diagnostic = HistoricalLyricsClient.failureReason(error); retryable = transientFailure(error); }
                     final HistoricalLyricsClient.Document answer = result; final String reason = failure;
                     final int resultReason = diagnostic;
+                    final boolean recoverable = retryable;
                     synchronized (Request.this) {
                         if (closed) return null;
                         delivery = new Runnable() { @Override public void run() {
                             delivery = null;
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
                             if (SystemClock.elapsedRealtime() >= deadline) {
-                                healthStatus=2;
-                                SourceCapabilities.lyrics(binding.stamp, "检索超时，重新选择可重试");
+                                failed(answer != null || recoverable);
+                                SourceCapabilities.lyrics(binding.stamp, retryAt > 0 ? "检索超时，稍后自动重试" : "检索超时，显示媒体信息");
                                 OfflineMusicDiagnostics.record(6, 2, trace); return;
                             }
                             binding.refresh(); // Actual selected token, immutable metadata and original playback clock rechecked.
                             if (!live()) { OfflineMusicDiagnostics.record(22, 10, trace); return; }
                             if (answer == null) {
-                                healthStatus=2;
-                                SourceCapabilities.lyrics(binding.stamp, reason == null ? "未匹配，显示媒体信息" : reason);
+                                failed(recoverable);
+                                SourceCapabilities.lyrics(binding.stamp, retryAt > 0 ? "检索暂时不可用，稍后自动重试" : reason == null ? "未匹配，显示媒体信息" : reason);
                                 OfflineMusicDiagnostics.record(6, resultReason == 0 ? 15 : resultReason, trace); return;
                             }
                             document = LyricDocument.parse(answer.lrc);
@@ -241,11 +253,20 @@ public final class ExternalLyrics {
                 }
             });
             try { WORK.execute(task); }
-            catch (RuntimeException busy) {
-                healthStatus=2;
-                SourceCapabilities.lyrics(binding.stamp, "请求队列忙，重新选择可重试");
+            catch (RejectedExecutionException busy) {
+                failed(true);
+                SourceCapabilities.lyrics(binding.stamp, retryAt > 0 ? "请求队列忙，稍后自动重试" : "请求队列忙，显示媒体信息");
                 OfflineMusicDiagnostics.record(6, 23, trace);
+            } catch (RuntimeException unavailable) {
+                failed(false);
+                SourceCapabilities.lyrics(binding.stamp, "检索未完成，显示媒体信息");
+                OfflineMusicDiagnostics.record(6, 15, trace);
             }
+        }
+        void failed(boolean retryable) {
+            healthStatus = 2;
+            retryAt = live() && retryable && document == null && binding.retriesForSong < 2
+                    ? SystemClock.elapsedRealtime() + (binding.retriesForSong == 0 ? 15000L : 60000L) : 0L;
         }
         synchronized void close() {
             if(frame!=null) frame.retire(0);
@@ -254,6 +275,18 @@ public final class ExternalLyrics {
             if (task != null) task.cancel(true); if (delivery != null) MAIN.removeCallbacks(delivery);
             WORK.purge(); OfflineMusicDiagnostics.record(23, 16, trace);
         }
+    }
+    /** Only typed transport failures or the client's explicit deadline can retry. Never classify
+     * all IOException/NETWORK diagnostics as transient: deterministic match and response errors use them too. */
+    private static boolean transientFailure(Exception error) {
+        if (error instanceof HistoricalLyricsClient.MatchFailure) return false;
+        String message = error.getMessage();
+        if ("cancelled".equals(message)) return false;
+        return error instanceof java.net.SocketTimeoutException
+                || error instanceof java.net.SocketException
+                || error instanceof java.net.UnknownHostException
+                || error instanceof java.io.InterruptedIOException
+                || error instanceof IOException && "deadline".equals(message);
     }
     private static String failure(Exception error) {
         if (error instanceof HistoricalLyricsClient.MatchFailure) {

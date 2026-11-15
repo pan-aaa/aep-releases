@@ -1,0 +1,3012 @@
+{
+  "datasets": [
+    {
+      "dataset": "car1-paused-20261110-pre-v223",
+      "files": [
+        {
+          "path": ".work/car1-paused-netease-20261110T130052/lyrics-logcat.stdout.txt",
+          "counts": {},
+          "firstValidWallMs": null,
+          "lastValidWallMs": null
+        },
+        {
+          "path": ".work/car1-paused-multiwindow-20261110T134854/lyrics-logcat.stdout.txt",
+          "counts": {},
+          "firstValidWallMs": null,
+          "lastValidWallMs": null
+        }
+      ],
+      "counts": {},
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 0,
+      "pausedAgeOver5sRows": 0,
+      "pausedAgeOver5sDocumentRows": 0,
+      "frameStages": {},
+      "healthStateCounts": [],
+      "pausedIdentityGroups": [],
+      "matchingStages": {},
+      "reasonCounts": {}
+    },
+    {
+      "dataset": "car1-health-20261112-pre-v223",
+      "files": [
+        {
+          "path": ".work/car1-music-readonly-20261112T1203/lyric-events-0.log",
+          "counts": {
+            "music_diag_physical": 569
+          },
+          "firstValidWallMs": 1794326372838,
+          "lastValidWallMs": 1794440369897
+        },
+        {
+          "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+          "counts": {
+            "lyric_health_physical": 219
+          },
+          "firstValidWallMs": 1794326372804,
+          "lastValidWallMs": 1794454786343
+        },
+        {
+          "path": ".work/car1-coldstart-2203-20261112/lyric-events-0.log",
+          "counts": {
+            "music_diag_physical": 1645
+          },
+          "firstValidWallMs": 1794458610633,
+          "lastValidWallMs": 1794493703198
+        },
+        {
+          "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+          "counts": {
+            "lyric_health_physical": 743
+          },
+          "firstValidWallMs": 1794458220625,
+          "lastValidWallMs": 1794493581862
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 2214,
+        "base_unique": 1426,
+        "lyric_health_physical": 962,
+        "health_unique": 743,
+        "exact_duplicate_rows": 776
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 71,
+      "pausedAgeOver5sRows": 64,
+      "pausedAgeOver5sDocumentRows": 26,
+      "frameStages": {},
+      "healthStateCounts": [
+        {
+          "route": "0",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 12
+        },
+        {
+          "route": "1",
+          "playback": "1",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "0",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "2",
+          "document": "0",
+          "display": "4",
+          "sampleAge": "1",
+          "rows": 2
+        },
+        {
+          "route": "1",
+          "playback": "2",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "0",
+          "display": "4",
+          "sampleAge": "1",
+          "rows": 3
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "2",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 9
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "2",
+          "display": "6",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 6
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "10",
+          "sampleAge": "0",
+          "rows": 6
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "0",
+          "rows": 126
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "7",
+          "sampleAge": "0",
+          "rows": 4
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "9",
+          "sampleAge": "0",
+          "rows": 6
+        },
+        {
+          "route": "2",
+          "playback": "1",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "0",
+          "rows": 109
+        },
+        {
+          "route": "2",
+          "playback": "1",
+          "document": "0",
+          "display": "7",
+          "sampleAge": "0",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 3
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "2",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 4
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 33
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "2",
+          "rows": 4
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "3",
+          "rows": 15
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "4",
+          "rows": 7
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 90
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 228
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "2",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 6
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 39
+        },
+        {
+          "route": "2",
+          "playback": "5",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 4
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "2",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 3
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 11
+        }
+      ],
+      "pausedIdentityGroups": [
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "4",
+          "connection": "15",
+          "flow": "18",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 119,
+              "wall_ms": "1794390323267",
+              "mono_ms": "69159376",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "4",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "4",
+          "connection": "15",
+          "flow": "19",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 120,
+              "wall_ms": "1794390323738",
+              "mono_ms": "69159847",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "4",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "5",
+          "connection": "17",
+          "flow": "22",
+          "request": "23",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 124,
+              "wall_ms": "1794390392303",
+              "mono_ms": "69228402",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "8"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "6",
+          "connection": "19",
+          "flow": "28",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 140,
+              "wall_ms": "1794390776321",
+              "mono_ms": "69612495",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "8",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "7",
+          "connection": "21",
+          "flow": "30",
+          "request": "31",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 144,
+              "wall_ms": "1794390839593",
+              "mono_ms": "69675780",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "3",
+              "draw_current": "0",
+              "last_clear": "1"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "7",
+          "connection": "21",
+          "flow": "32",
+          "request": "33",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-music-readonly-20261112T1203/lyric-health-0.log",
+              "line": 154,
+              "wall_ms": "1794391112747",
+              "mono_ms": "69948979",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "1"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "4",
+          "connection": "10",
+          "flow": "5",
+          "request": "6",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 311,
+              "wall_ms": "1794475928041",
+              "mono_ms": "476420",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "4",
+          "connection": "10",
+          "flow": "9",
+          "request": "10",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 327,
+              "wall_ms": "1794476353128",
+              "mono_ms": "901604",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 328,
+              "wall_ms": "1794476383357",
+              "mono_ms": "931829",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 329,
+              "wall_ms": "1794476413568",
+              "mono_ms": "962052",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 330,
+              "wall_ms": "1794476443790",
+              "mono_ms": "992289",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 331,
+              "wall_ms": "1794476474211",
+              "mono_ms": "1022703",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 332,
+              "wall_ms": "1794476504463",
+              "mono_ms": "1052955",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 333,
+              "wall_ms": "1794476534709",
+              "mono_ms": "1083210",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 334,
+              "wall_ms": "1794476565002",
+              "mono_ms": "1113511",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 211907
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "6",
+          "connection": "18",
+          "flow": "45",
+          "request": "46",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 433,
+              "wall_ms": "1794482266824",
+              "mono_ms": "6815369",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "8",
+          "connection": "22",
+          "flow": "47",
+          "request": "48",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 434,
+              "wall_ms": "1794482272192",
+              "mono_ms": "6820742",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "2",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "10",
+          "connection": "26",
+          "flow": "51",
+          "request": "52",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 438,
+              "wall_ms": "1794482372089",
+              "mono_ms": "6920650",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "10",
+          "connection": "26",
+          "flow": "65",
+          "request": "66",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 488,
+              "wall_ms": "1794483794918",
+              "mono_ms": "8343738",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 489,
+              "wall_ms": "1794483825122",
+              "mono_ms": "8373954",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 490,
+              "wall_ms": "1794483855347",
+              "mono_ms": "8404180",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 491,
+              "wall_ms": "1794483885563",
+              "mono_ms": "8434399",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 493,
+              "wall_ms": "1794483945848",
+              "mono_ms": "8494690",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 494,
+              "wall_ms": "1794483976060",
+              "mono_ms": "8524914",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 495,
+              "wall_ms": "1794484006326",
+              "mono_ms": "8555190",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 496,
+              "wall_ms": "1794484036567",
+              "mono_ms": "8585431",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 241693
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "10",
+          "connection": "26",
+          "flow": "75",
+          "request": "76",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 535,
+              "wall_ms": "1794485119158",
+              "mono_ms": "9667215",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 536,
+              "wall_ms": "1794485149366",
+              "mono_ms": "9697429",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 537,
+              "wall_ms": "1794485179587",
+              "mono_ms": "9727659",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 538,
+              "wall_ms": "1794485209796",
+              "mono_ms": "9757875",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 539,
+              "wall_ms": "1794485240034",
+              "mono_ms": "9788114",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 540,
+              "wall_ms": "1794485270238",
+              "mono_ms": "9818329",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 151114
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "10",
+          "connection": "26",
+          "flow": "83",
+          "request": "84",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 566,
+              "wall_ms": "1794485998929",
+              "mono_ms": "10547148",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "1",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 567,
+              "wall_ms": "1794486029176",
+              "mono_ms": "10577402",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 568,
+              "wall_ms": "1794486059443",
+              "mono_ms": "10607670",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 569,
+              "wall_ms": "1794486089664",
+              "mono_ms": "10637905",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 570,
+              "wall_ms": "1794486120113",
+              "mono_ms": "10668356",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 121208
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "10",
+          "connection": "26",
+          "flow": "85",
+          "request": "86",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 575,
+              "wall_ms": "1794486246547",
+              "mono_ms": "10794809",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "3",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 576,
+              "wall_ms": "1794486276786",
+              "mono_ms": "10825061",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "3",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 577,
+              "wall_ms": "1794486307032",
+              "mono_ms": "10855309",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "3",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 578,
+              "wall_ms": "1794486337270",
+              "mono_ms": "10885553",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 579,
+              "wall_ms": "1794486367525",
+              "mono_ms": "10915817",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 580,
+              "wall_ms": "1794486397777",
+              "mono_ms": "10946076",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 581,
+              "wall_ms": "1794486428045",
+              "mono_ms": "10976349",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 582,
+              "wall_ms": "1794486458327",
+              "mono_ms": "11006624",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 583,
+              "wall_ms": "1794486488583",
+              "mono_ms": "11036894",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 584,
+              "wall_ms": "1794486519563",
+              "mono_ms": "11067877",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 585,
+              "wall_ms": "1794486549791",
+              "mono_ms": "11098113",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 586,
+              "wall_ms": "1794486580080",
+              "mono_ms": "11128411",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 587,
+              "wall_ms": "1794486610311",
+              "mono_ms": "11158639",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 588,
+              "wall_ms": "1794486640616",
+              "mono_ms": "11188960",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 589,
+              "wall_ms": "1794486670905",
+              "mono_ms": "11219250",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 590,
+              "wall_ms": "1794486701238",
+              "mono_ms": "11249583",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 591,
+              "wall_ms": "1794486731522",
+              "mono_ms": "11279879",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 592,
+              "wall_ms": "1794486761790",
+              "mono_ms": "11310150",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 593,
+              "wall_ms": "1794486792042",
+              "mono_ms": "11340411",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 594,
+              "wall_ms": "1794486822311",
+              "mono_ms": "11370682",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 595,
+              "wall_ms": "1794486852554",
+              "mono_ms": "11400928",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 596,
+              "wall_ms": "1794486882763",
+              "mono_ms": "11431143",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 597,
+              "wall_ms": "1794486913000",
+              "mono_ms": "11461389",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 598,
+              "wall_ms": "1794486943272",
+              "mono_ms": "11491660",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 599,
+              "wall_ms": "1794486973506",
+              "mono_ms": "11521903",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 600,
+              "wall_ms": "1794487003808",
+              "mono_ms": "11552205",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 601,
+              "wall_ms": "1794487034326",
+              "mono_ms": "11582732",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 602,
+              "wall_ms": "1794487064651",
+              "mono_ms": "11613063",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 603,
+              "wall_ms": "1794487094888",
+              "mono_ms": "11643305",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 604,
+              "wall_ms": "1794487125272",
+              "mono_ms": "11673692",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 605,
+              "wall_ms": "1794487131332",
+              "mono_ms": "11679754",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 606,
+              "wall_ms": "1794487231139",
+              "mono_ms": "11779586",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 607,
+              "wall_ms": "1794487261841",
+              "mono_ms": "11810293",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 1015484
+        },
+        {
+          "process": "12047-98107504816",
+          "source": "app:io.neta.music",
+          "selection": "12",
+          "connection": "34",
+          "flow": "87",
+          "request": "88",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-coldstart-2203-20261112/lyric-health-0.log",
+              "line": 729,
+              "wall_ms": "1794492150170",
+              "mono_ms": "16698510",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        }
+      ],
+      "matchingStages": {
+        "availability": 617,
+        "selection": 13,
+        "host_geometry": 18,
+        "browser_connect": 42,
+        "session_compat": 24,
+        "metadata": 58,
+        "external_metadata": 182,
+        "external_playback": 192,
+        "clear": 77,
+        "request_started": 52,
+        "request_matched": 44,
+        "document_accepted": 40,
+        "browser_close": 25,
+        "package_change": 22,
+        "provider_started": 3,
+        "request_failed": 10,
+        "selected_recovery": 6,
+        "manual_veto_retired": 1
+      },
+      "reasonCounts": {
+        "ok": 720,
+        "observed": 135,
+        "geometry_width": 6,
+        "unavailable": 27,
+        "session_missing": 11,
+        "metadata_missing": 62,
+        "metadata_changed": 68,
+        "playback_missing": 192,
+        "cancelled": 73,
+        "disabled": 103,
+        "destroyed": 3,
+        "geometry_height": 3,
+        "title_mismatch": 6,
+        "failed": 7,
+        "lyrics_unavailable": 2,
+        "identity": 2,
+        "candidate_ambiguous": 1,
+        "refused": 2,
+        "search_empty": 1,
+        "launch": 2
+      }
+    },
+    {
+      "dataset": "car1-three-bug-20261112-pre-v223",
+      "files": [
+        {
+          "path": ".work/car1-three-bug-current-20261112T073124/events-current.stdout.txt",
+          "counts": {
+            "music_diag_physical": 522
+          },
+          "firstValidWallMs": 1794326372838,
+          "lastValidWallMs": 1794439873194
+        },
+        {
+          "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+          "counts": {
+            "lyric_health_physical": 182
+          },
+          "firstValidWallMs": 1794326372804,
+          "lastValidWallMs": 1794439872187
+        },
+        {
+          "path": ".work/car1-three-bug-current-20261112T073124/music-current.stdout.txt",
+          "counts": {
+            "music_diag_physical": 686,
+            "lyric_health_physical": 20
+          },
+          "firstValidWallMs": 1794403627058,
+          "lastValidWallMs": 1794439892234
+        },
+        {
+          "path": ".work/car1-three-bug-readonly-20261112T072424/lyric-events.stdout.txt",
+          "counts": {
+            "music_diag_physical": 477
+          },
+          "firstValidWallMs": null,
+          "lastValidWallMs": null
+        },
+        {
+          "path": ".work/car1-three-bug-readonly-20261112T072424/lyric-health.stdout.txt",
+          "counts": {
+            "lyric_health_physical": 164
+          },
+          "firstValidWallMs": null,
+          "lastValidWallMs": null
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 1685,
+        "base_unique": 1134,
+        "lyric_health_physical": 366,
+        "health_unique": 182,
+        "exact_duplicate_rows": 707
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 6,
+      "pausedAgeOver5sRows": 2,
+      "pausedAgeOver5sDocumentRows": 0,
+      "frameStages": {},
+      "healthStateCounts": [
+        {
+          "route": "0",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 4
+        },
+        {
+          "route": "1",
+          "playback": "1",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "0",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "2",
+          "document": "0",
+          "display": "4",
+          "sampleAge": "1",
+          "rows": 2
+        },
+        {
+          "route": "1",
+          "playback": "2",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "0",
+          "display": "4",
+          "sampleAge": "1",
+          "rows": 3
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "0",
+          "display": "8",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "2",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 9
+        },
+        {
+          "route": "1",
+          "playback": "3",
+          "document": "2",
+          "display": "6",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "10",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "0",
+          "rows": 52
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "7",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "9",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 17
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 31
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "2",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 6
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 39
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 1
+        }
+      ],
+      "pausedIdentityGroups": [
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "4",
+          "connection": "15",
+          "flow": "18",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 119,
+              "wall_ms": "1794390323267",
+              "mono_ms": "69159376",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "4",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "4",
+          "connection": "15",
+          "flow": "19",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 120,
+              "wall_ms": "1794390323738",
+              "mono_ms": "69159847",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "4",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "5",
+          "connection": "17",
+          "flow": "22",
+          "request": "23",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 124,
+              "wall_ms": "1794390392303",
+              "mono_ms": "69228402",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "8"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "oem:netease",
+          "selection": "6",
+          "connection": "19",
+          "flow": "28",
+          "request": "0",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 140,
+              "wall_ms": "1794390776321",
+              "mono_ms": "69612495",
+              "playback": "2",
+              "route": "1",
+              "document": "0",
+              "display": "8",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "7"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "7",
+          "connection": "21",
+          "flow": "30",
+          "request": "31",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 144,
+              "wall_ms": "1794390839593",
+              "mono_ms": "69675780",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "3",
+              "draw_current": "0",
+              "last_clear": "1"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "14055-5206045708974",
+          "source": "app:io.neta.music",
+          "selection": "7",
+          "connection": "21",
+          "flow": "32",
+          "request": "33",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-three-bug-current-20261112T073124/health-current.stdout.txt",
+              "line": 154,
+              "wall_ms": "1794391112747",
+              "mono_ms": "69948979",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "1"
+            }
+          ],
+          "observedSpanMs": 0
+        }
+      ],
+      "matchingStages": {
+        "availability": 571,
+        "selection": 7,
+        "host_geometry": 6,
+        "browser_connect": 19,
+        "session_compat": 17,
+        "metadata": 20,
+        "external_metadata": 32,
+        "external_playback": 178,
+        "clear": 18,
+        "request_started": 10,
+        "request_matched": 6,
+        "document_accepted": 7,
+        "browser_close": 9,
+        "package_change": 17,
+        "provider_started": 3,
+        "request_failed": 3,
+        "external_route": 77,
+        "host_hidden": 3,
+        "capability": 1,
+        "playback": 102,
+        "host_present": 16,
+        "view_draw": 12
+      },
+      "reasonCounts": {
+        "ok": 712,
+        "observed": 166,
+        "geometry_width": 2,
+        "unavailable": 13,
+        "session_missing": 7,
+        "metadata_missing": 3,
+        "metadata_changed": 20,
+        "playback_missing": 175,
+        "cancelled": 14,
+        "disabled": 15,
+        "destroyed": 2,
+        "geometry_height": 1,
+        "title_mismatch": 3,
+        "failed": 1
+      }
+    },
+    {
+      "dataset": "car2-video-window-20261112-pre-v223",
+      "files": [
+        {
+          "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1357.log",
+          "counts": {
+            "music_diag_physical": 3568,
+            "lyric_health_physical": 75
+          },
+          "firstValidWallMs": 1794463034617,
+          "lastValidWallMs": 1794465018877
+        },
+        {
+          "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+          "counts": {
+            "music_diag_physical": 2508,
+            "lyric_health_physical": 51
+          },
+          "firstValidWallMs": 1794465019721,
+          "lastValidWallMs": 1794466396856
+        },
+        {
+          "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-events-0.log",
+          "counts": {
+            "music_diag_physical": 277
+          },
+          "firstValidWallMs": 1794460506228,
+          "lastValidWallMs": 1794463008289
+        },
+        {
+          "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+          "counts": {
+            "lyric_health_physical": 186
+          },
+          "firstValidWallMs": 1794460506155,
+          "lastValidWallMs": 1794463022418
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 6353,
+        "base_unique": 6184,
+        "lyric_health_physical": 312,
+        "health_unique": 227,
+        "exact_duplicate_rows": 212
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 35,
+      "pausedAgeOver5sRows": 32,
+      "pausedAgeOver5sDocumentRows": 30,
+      "frameStages": {},
+      "healthStateCounts": [
+        {
+          "route": "0",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 4
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "0",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "10",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "11",
+          "sampleAge": "0",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "9",
+          "sampleAge": "0",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "12",
+          "sampleAge": "4",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 2
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "4",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "2",
+          "rows": 3
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "3",
+          "rows": 11
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "4",
+          "rows": 16
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "0",
+          "display": "12",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 55
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 108
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "3",
+          "display": "6",
+          "sampleAge": "1",
+          "rows": 13
+        },
+        {
+          "route": "2",
+          "playback": "6",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 4
+        }
+      ],
+      "pausedIdentityGroups": [
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "21",
+          "request": "22",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1357.log",
+              "line": 1885,
+              "wall_ms": "1794463201629",
+              "mono_ms": "316052795",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "51",
+          "request": "52",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1357.log",
+              "line": 22028,
+              "wall_ms": "1794464987225",
+              "mono_ms": "317838720",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1357.log",
+              "line": 22316,
+              "wall_ms": "1794465017693",
+              "mono_ms": "317869207",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 276,
+              "wall_ms": "1794465048195",
+              "mono_ms": "317899704",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 569,
+              "wall_ms": "1794465078421",
+              "mono_ms": "317929936",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 91216
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "57",
+          "request": "58",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 1243,
+              "wall_ms": "1794465139852",
+              "mono_ms": "317991383",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "1",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 1536,
+              "wall_ms": "1794465170182",
+              "mono_ms": "318021737",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 1903,
+              "wall_ms": "1794465200203",
+              "mono_ms": "318051738",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 2206,
+              "wall_ms": "1794465230350",
+              "mono_ms": "318081900",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 2495,
+              "wall_ms": "1794465260624",
+              "mono_ms": "318112183",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 2825,
+              "wall_ms": "1794465290924",
+              "mono_ms": "318142475",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 3155,
+              "wall_ms": "1794465321537",
+              "mono_ms": "318173103",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 3504,
+              "wall_ms": "1794465351533",
+              "mono_ms": "318203103",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 211720
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "59",
+          "request": "60",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/mutwindown-20261112-1430.log",
+              "line": 3558,
+              "wall_ms": "1794465356032",
+              "mono_ms": "318207599",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "26203-313356809531429",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "3",
+          "request": "4",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 9,
+              "wall_ms": "1794460537429",
+              "mono_ms": "313388094",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 10,
+              "wall_ms": "1794460567650",
+              "mono_ms": "313418318",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 11,
+              "wall_ms": "1794460597882",
+              "mono_ms": "313448552",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 60458
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "3",
+          "flow": "1",
+          "request": "2",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 18,
+              "wall_ms": "1794460637929",
+              "mono_ms": "313488607",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "12",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "3",
+          "request": "4",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 19,
+              "wall_ms": "1794460638605",
+              "mono_ms": "313489284",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "4",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        },
+        {
+          "process": "29493-313488397232098",
+          "source": "app:io.neta.music",
+          "selection": "1",
+          "connection": "4",
+          "flow": "19",
+          "request": "20",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 87,
+              "wall_ms": "1794462565858",
+              "mono_ms": "315416901",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "2",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 88,
+              "wall_ms": "1794462596777",
+              "mono_ms": "315447829",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 89,
+              "wall_ms": "1794462627071",
+              "mono_ms": "315478123",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 90,
+              "wall_ms": "1794462657570",
+              "mono_ms": "315508628",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "3",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 91,
+              "wall_ms": "1794462687637",
+              "mono_ms": "315538708",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 92,
+              "wall_ms": "1794462718185",
+              "mono_ms": "315569257",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 93,
+              "wall_ms": "1794462748830",
+              "mono_ms": "315599920",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 94,
+              "wall_ms": "1794462779679",
+              "mono_ms": "315630766",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 95,
+              "wall_ms": "1794462810180",
+              "mono_ms": "315661272",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 96,
+              "wall_ms": "1794462840678",
+              "mono_ms": "315691786",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 97,
+              "wall_ms": "1794462870690",
+              "mono_ms": "315721791",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 98,
+              "wall_ms": "1794462900927",
+              "mono_ms": "315752028",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 99,
+              "wall_ms": "1794462931057",
+              "mono_ms": "315782171",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 100,
+              "wall_ms": "1794462961307",
+              "mono_ms": "315812430",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 101,
+              "wall_ms": "1794462991631",
+              "mono_ms": "315842751",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            },
+            {
+              "path": ".work/car2-lyric-scroll-discontinuity-20261112/lyric-health-0.log",
+              "line": 102,
+              "wall_ms": "1794463022418",
+              "mono_ms": "315873545",
+              "playback": "2",
+              "route": "2",
+              "document": "3",
+              "display": "1",
+              "sample_age": "4",
+              "draw_current": "1",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 456644
+        }
+      ],
+      "matchingStages": {
+        "availability": 3495,
+        "playback": 878,
+        "view_draw": 267,
+        "host_present": 451,
+        "external_route": 633,
+        "host_no_document": 65,
+        "external_metadata": 85,
+        "clear": 35,
+        "external_playback": 101,
+        "metadata": 73,
+        "request_started": 31,
+        "request_failed": 7,
+        "request_matched": 21,
+        "document_accepted": 21,
+        "selection": 2,
+        "host_geometry": 8,
+        "browser_connect": 6,
+        "session_compat": 4,
+        "browser_close": 1
+      },
+      "reasonCounts": {
+        "ok": 4562,
+        "observed": 1441,
+        "metadata_changed": 54,
+        "cancelled": 35,
+        "playback_missing": 77,
+        "artist_mismatch": 1,
+        "title_mismatch": 6,
+        "geometry_width": 4,
+        "unavailable": 4
+      }
+    },
+    {
+      "dataset": "car1-v223-cross-app-20261113",
+      "files": [
+        {
+          "path": ".work/car1-v223-cross-app-switch-20261113/005-f10-switch-window.stdout",
+          "counts": {
+            "music_diag_physical": 1326,
+            "lyric_health_physical": 14
+          },
+          "firstValidWallMs": 1794543521734,
+          "lastValidWallMs": 1794544420903
+        },
+        {
+          "path": ".work/car1-v223-cross-app-switch-20261113/013-lyrics-retained-window.stdout",
+          "counts": {
+            "music_diag_physical": 65,
+            "lyric_health_physical": 14
+          },
+          "firstValidWallMs": null,
+          "lastValidWallMs": null
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 1391,
+        "base_unique": 1006,
+        "frame_valid": 187,
+        "lyric_health_physical": 28,
+        "health_unique": 14,
+        "exact_duplicate_rows": 64
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 1,
+      "pausedAgeOver5sRows": 0,
+      "pausedAgeOver5sDocumentRows": 0,
+      "frameStages": {
+        "lyric_frame_host": 7,
+        "lyric_frame_draw": 90,
+        "lyric_frame_document": 7,
+        "lyric_frame_clock": 1,
+        "lyric_frame_submit": 82
+      },
+      "healthStateCounts": [
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "0",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "2",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "1",
+          "rows": 3
+        },
+        {
+          "route": "2",
+          "playback": "3",
+          "document": "3",
+          "display": "1",
+          "sampleAge": "1",
+          "rows": 7
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "2",
+          "rows": 1
+        },
+        {
+          "route": "2",
+          "playback": "4",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "3",
+          "rows": 1
+        }
+      ],
+      "pausedIdentityGroups": [
+        {
+          "process": "8180-66313979635758",
+          "source": "app:io.neta.music",
+          "selection": "2",
+          "connection": "7",
+          "flow": "3",
+          "request": "4",
+          "holder": "1",
+          "observations": [
+            {
+              "path": ".work/car1-v223-cross-app-switch-20261113/005-f10-switch-window.stdout",
+              "line": 662,
+              "wall_ms": "1794544126997",
+              "mono_ms": "68677169",
+              "playback": "2",
+              "route": "2",
+              "document": "0",
+              "display": "2",
+              "sample_age": "1",
+              "draw_current": "0",
+              "last_clear": "0"
+            }
+          ],
+          "observedSpanMs": 0
+        }
+      ],
+      "matchingStages": {
+        "availability": 657,
+        "external_route": 65,
+        "session_compat": 3,
+        "metadata": 6,
+        "playback": 81,
+        "external_metadata": 9,
+        "external_playback": 81,
+        "request_started": 4,
+        "host_present": 48,
+        "request_matched": 4,
+        "document_accepted": 4,
+        "view_draw": 39,
+        "browser_close": 2,
+        "clear": 3
+      },
+      "reasonCounts": {
+        "ok": 767,
+        "observed": 154,
+        "metadata_changed": 5,
+        "cancelled": 3,
+        "playback_missing": 77
+      }
+    },
+    {
+      "dataset": "car1-v223-deployment-tail-20261113",
+      "files": [
+        {
+          "path": ".work/car1-v223-deploy-20261113/after-f10-tail.txt",
+          "counts": {
+            "music_diag_physical": 125
+          },
+          "firstValidWallMs": 1794542246355,
+          "lastValidWallMs": 1794542433412
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 125,
+        "base_unique": 94
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 0,
+      "pausedAgeOver5sRows": 0,
+      "pausedAgeOver5sDocumentRows": 0,
+      "frameStages": {},
+      "healthStateCounts": [],
+      "pausedIdentityGroups": [],
+      "matchingStages": {
+        "availability": 94
+      },
+      "reasonCounts": {
+        "ok": 94
+      }
+    },
+    {
+      "dataset": "car1-latest-mounted-v223-20261115",
+      "files": [
+        {
+          "path": ".work/car1-coldstart-readonly-20261115T003012/mutwindown-20261114-2332.log",
+          "counts": {
+            "music_diag_physical": 1391,
+            "lyric_health_physical": 6
+          },
+          "firstValidWallMs": 1794670375766,
+          "lastValidWallMs": 1794673144971
+        },
+        {
+          "path": ".work/car1-coldstart-readonly-20261115T003012/mutwindown-20261115-0019.log",
+          "counts": {
+            "music_diag_physical": 336
+          },
+          "firstValidWallMs": 1794673146975,
+          "lastValidWallMs": 1794673818765
+        }
+      ],
+      "counts": {
+        "music_diag_physical": 1727,
+        "base_unique": 1727,
+        "lyric_health_physical": 6,
+        "health_unique": 6
+      },
+      "repairCounts": {
+        "native_pause_receipt": 0,
+        "pause_document_retire": 0,
+        "pause_display_invalidated": 0
+      },
+      "repairReasonCounts": {
+        "native_pause_receipt": {},
+        "pause_document_retire": {},
+        "pause_display_invalidated": {}
+      },
+      "pausedHealthRows": 0,
+      "pausedAgeOver5sRows": 0,
+      "pausedAgeOver5sDocumentRows": 0,
+      "frameStages": {},
+      "healthStateCounts": [
+        {
+          "route": "2",
+          "playback": "0",
+          "document": "0",
+          "display": "2",
+          "sampleAge": "0",
+          "rows": 6
+        }
+      ],
+      "pausedIdentityGroups": [],
+      "matchingStages": {
+        "availability": 1720,
+        "external_route": 7
+      },
+      "reasonCounts": {
+        "disabled": 1720,
+        "observed": 7
+      }
+    }
+  ],
+  "repairWindows": [],
+  "limits": "Counts are retained diagnostic observations. Exact duplicate numeric rows within a dataset are removed; the same event in another dataset is not globally deduplicated. A zero row count does not prove no callback or defect. No synthetic sample and no new export generation. Health is opportunity sampled and frame diagnostics are budgeted; neither proves pixels."
+}

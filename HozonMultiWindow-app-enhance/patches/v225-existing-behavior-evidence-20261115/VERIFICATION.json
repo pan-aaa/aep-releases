@@ -1,0 +1,22 @@
+{
+  "status": "passed-local-evidence-integrity",
+  "atUtc": "2026-11-15T08:43:13.137973+00:00",
+  "checks": {
+    "inputHashDrift": [],
+    "inputFiles": 141,
+    "actualV223ApkHashMatches": true,
+    "recordedFinalVerificationExitCode": 0,
+    "recordedFinalVerificationApkHashMatches": true,
+    "retainedFinalClassComparisons": 17,
+    "retainedFinalClassComparisonsAllMatch": true,
+    "car2CandidateFiles": 10,
+    "car2CandidateFilesAllEqualCurrentAndV223": true,
+    "preservedMethodComparisons": 10,
+    "preservedMethodsAllEqualCombinedAndCrossApp": true,
+    "localLogFiles": 20,
+    "localLogBytes": 34101053,
+    "applicableAgentsFound": [],
+    "requiredDocumentsPresent": true
+  },
+  "boundary": "File integrity and static comparison only. No application, ART, device, playback, installation, network, unit tests, simulated events or fresh full APK verification."
+}

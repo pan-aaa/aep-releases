@@ -1,0 +1,36 @@
+{
+  "status": "passed-independent-static-cumulative-contract",
+  "reviewedFlagAtAudit": false,
+  "releasePlanSha256": "db3e4f9675010b1f7522c5733ffddedfef36ec725731d1c50d04cf0b845c2687",
+  "aepSha256": "82130eb7390864fd89e366e065a73583c18253fae365bf8305e40450b0b8e201",
+  "cumulativeBaseline": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "cumulativeWhitelist": 248,
+  "priorCumulativeWhitelist": 246,
+  "newWhitelistPaths": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState.smali"
+  ],
+  "originalExactChanges": 248,
+  "historicalHostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "descriptionPrefixSha256": "b33802ec326fe6a8a19310befdf8f0ec17d5fa3dc25b7068ad0810ef884c9c17",
+  "legacyDescriptionTailSha256": "20fb65d90da23695b31effb920596e6efc19cb290302186df8395365dba062e0",
+  "aepFieldsOutsideDescriptionPreserved": true,
+  "releasePlanChangedTopLevelFields": [
+    "allowedChanges",
+    "enhancementRevision",
+    "featureGeneration"
+  ],
+  "metadataApplicationSha256": "46492e2dbda262f12a1c5cf78f75cbf3d024294bb7cc80c1204fde9bfae80734",
+  "finalInputMapSha256": "4264e252a14b67a32239b785df3f78930e0e4358564c1b5cf27f4a40dedd4147",
+  "finalBusinessSnapshotSha256": "b0a5291b7b0e5213cc1d4daa156e5bd5db5c5a3adf39a3fd80cab81d5a4487be"
+}

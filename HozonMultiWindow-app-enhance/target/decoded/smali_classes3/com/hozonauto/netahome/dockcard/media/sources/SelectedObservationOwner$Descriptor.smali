@@ -30,10 +30,10 @@
 .method constructor <init>(Landroid/media/MediaMetadata;)V
     .registers 4
 
-    .line 432
+    .line 491
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 433
+    .line 492
     const-string v0, "android.media.metadata.MEDIA_ID"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->text(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
@@ -50,7 +50,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->title:Ljava/lang/String;
 
-    .line 434
+    .line 493
     const-string v0, "android.media.metadata.ARTIST"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->text(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
@@ -67,7 +67,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->album:Ljava/lang/String;
 
-    .line 435
+    .line 494
     const-string v0, "android.media.metadata.DURATION"
 
     invoke-virtual {p1, v0}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
@@ -76,14 +76,14 @@
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->duration:J
 
-    .line 436
+    .line 495
     return-void
 .end method
 
 .method static text(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 437
+    .line 496
     invoke-virtual {p0, p1}, Landroid/media/MediaMetadata;->getString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
@@ -120,7 +120,7 @@
 .method same(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;)Z
     .registers 6
 
-    .line 438
+    .line 497
     if-eqz p1, :cond_34
 
     iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;->duration:J

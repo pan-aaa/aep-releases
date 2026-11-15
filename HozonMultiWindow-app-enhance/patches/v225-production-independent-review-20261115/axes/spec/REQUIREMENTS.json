@@ -1,0 +1,142 @@
+[
+  {
+    "id": "S1",
+    "requirement": "Keep authority, source generation, host method overlays and stable product/author/activation identity.",
+    "specPath": "../specs/enhancement-roadmap/spec.md",
+    "quote": "作者稳定身份、增强身份、兼容条件、证书与原厂SO保持。Java权威源受控生成smali；宿主按方法修改，不用旧整文件覆盖。",
+    "evidence": [
+      "metadata/release-plan.json",
+      "metadata/aep.json",
+      "scripts/release_contract.py",
+      "patches/v224-release-freeze-20261113/FREEZE.json"
+    ],
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "specLine": 51,
+    "specSha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ],
+    "review": "Exact V224 delta, complete1857 cumulative method contract,14 historical protected files and stable metadata identity passed against final14729 inputs; whitelist248,303 method rows,39 existing smali overlays."
+  },
+  {
+    "id": "S2",
+    "requirement": "Preserve selected source and request/lifecycle protection.",
+    "specPath": "../specs/enhancement-roadmap/spec.md",
+    "quote": "必须防止旧异步请求覆盖新曲目、切源残留、空词误显示、回调乱序和销毁后更新。UI线程与任务释放遵守宿主约束，失败不得影响播放和桌面。",
+    "evidence": [
+      "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    ],
+    "review": "Current source traced: same stamp/current request checks precede delivery; delegated refresh uses existing publish and exact owner/card/browser lease. Unknown resets confirmation; missing/replaced/ambiguous require same selected token set >=1500ms twice; identity/public permission rejection uses existing route return.",
+    "specLine": 90,
+    "specSha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  },
+  {
+    "id": "S3",
+    "requirement": "Respect actual joined membership, independent OEM and public validation.",
+    "specPath": "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+    "quote": "原厂不要强映射，加入状态以桌面实际列表为准，原厂仅备注、各项可增减。",
+    "evidence": [
+      "patches/v225-independent-spec-20261115/CROSS-APP-REVIEW.json",
+      "docs/music-external-membership.md",
+      "docs/music-public-priority-policy.md"
+    ],
+    "review": "Reuses sealed cross-app Spec review by exact shipping source hash; complete unique legal joined public session wins card display only. Existing manual selection, two-read150ms, identity, token and UNKNOWN constraints remain; no audio-focus proof or automatic source restoration.",
+    "specLine": 52,
+    "specSha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  },
+  {
+    "id": "S4",
+    "requirement": "Resolve only existing eligible multi-ID final-minimum ties using complete conservative exact albums.",
+    "specPath": "patches/lyrics-pause-ambiguity-closure-20261115/FINDINGS-DESIGN.md",
+    "quote": "新增日志schema与离线导出器一起交付，不篡改既有格式或伪造样本。",
+    "evidence": [
+      "patches/v225-album-implementation-spec-20261115-r2/RESULT.json",
+      "docs/music-album-tie-schema.md",
+      "scripts/album_tie_export.py"
+    ],
+    "review": "Reuses sealed r2 review by exact47-source/207-installed-class and shipping script hashes; keeps original title/artist/positive ID/duration<=8000ms/first3 gates, all tied rows, both advertised album fields, duplicate-ID consistency, exactly one distinct ID exact NFKC/case/whitespace match; unchanged unique ID path. Real directory P2 closed; no new v9 positive sample.",
+    "specLine": 27,
+    "specSha256": "5c3dc52d14ec97d89a2001acb3f819179fb6d485f459fcfb6be5afc346ea03be",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  },
+  {
+    "id": "S5",
+    "requirement": "No repeated implementation or runtime overclaim for existing pause/scroll/control/SR behavior.",
+    "specPath": "../specs/enhancement-roadmap/spec.md",
+    "quote": "每项只选通过、不通过、未验证、阻塞、不适用并附理由与证据。最低稳定性窗口不代表长期、全车型、性能或算法正确。",
+    "evidence": [
+      "patches/v225-mainline-integration-20261115/ACCEPTANCE-STATUS.md",
+      "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md",
+      "docs/media-v225-v224-comparison.md"
+    ],
+    "review": "20 retained logs lack a complete eligible pause/document/retirement/display/resume window;38/39/40 and neta_control0. Car2 video predatesV223 and actual installed version unknown; controls ACK-only insufficient. Existing feature implementation retained with concrete natural-scene acceptance, not marked runtime passed.",
+    "specLine": 102,
+    "specSha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  },
+  {
+    "id": "S6",
+    "requirement": "Preserve unique builder/final verification chain and root-only formal transition.",
+    "specPath": "../specs/enhancement-roadmap/spec.md",
+    "quote": "调查历史发行、版本、生成目录的参数化，区分可变输入与不可弱化的身份、基线和摘要断言；沿用唯一构建与最终核验链。",
+    "evidence": [
+      "patches/v225-album-implementation-spec-20261115-r2/BUILDER-CODE-REVIEW.json",
+      "patches/v225-release-freeze-20261115/freeze_inputs.py",
+      "patches/v225-release-preparation-20261115/ROOT-BINDING-CONTRACT.md"
+    ],
+    "review": "Final driver matches the independently reviewed9-script code-only candidates; actual54-file629690-byte seal/origins, root parameters, two metadata preimages and54 final pins verified. No review receipt/FREEZE exists and reviewed remainsfalse; this reviewer executes no candidate entrypoint.",
+    "specLine": 55,
+    "specSha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  },
+  {
+    "id": "S7",
+    "requirement": "Use static gates and actual evidence, no unit or synthetic event testing.",
+    "specPath": "../specs/enhancement-roadmap/spec.md",
+    "quote": "不新增或运行单元测试。这里的测试指静态门禁、现有最终包检查、获准隔离验证及授权设备取证，不绕过app-enhance流程。",
+    "evidence": [
+      "patches/v225-mainline-integration-20261115/validation-candidate/REPORT.json",
+      "patches/v225-existing-behavior-evidence-20261115/RESULT.json"
+    ],
+    "review": "Inspected actual47-source/207-class,11312-host/6270-SDK five-command strict evidence. No compile/assembly/log replay repeated in this final review; no unit tests, synthetic rows, playback, device, build or production writes.",
+    "specLine": 95,
+    "specSha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+    "finalAudit": "passed-final-fixed-input-spec-review",
+    "finalEvidence": [
+      "AUDIT.json",
+      "METADATA-STATE.json",
+      "FINAL-VERIFICATION.json"
+    ]
+  }
+]

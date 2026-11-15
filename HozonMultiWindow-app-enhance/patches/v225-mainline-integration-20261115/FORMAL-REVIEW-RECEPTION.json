@@ -1,0 +1,40 @@
+{
+  "scope": "v225-root-formal-review-reception",
+  "sourceThreadId": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "reviews": [
+    {
+      "axis": "standards",
+      "albumReview": {
+        "path": "patches/v225-album-implementation-standards-20261115-r2/RESULT.json",
+        "sha256": "4c003a3127b33341e12033903be52b5e71647b9847b09785a42101790fc1fd67"
+      },
+      "albumSealSha256": "20c39858953562c42bce583c7c8ad2db71ee0552a97cfa3e92792fab610c0eed",
+      "albumReviewManifestFilesVerified": 53,
+      "crossReview": {
+        "path": "patches/v225-independent-standards-20261115/CROSS-APP-REVIEW.json",
+        "sha256": "167e971294e28361a26a9f9ba3e149e63f692c7c8708de7114a0407837f09bbd"
+      },
+      "P1": 0,
+      "P2": 0
+    },
+    {
+      "axis": "spec",
+      "albumReview": {
+        "path": "patches/v225-album-implementation-spec-20261115-r2/RESULT.json",
+        "sha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265"
+      },
+      "albumSealSha256": "795ce84c22062993c8a90cbc4e2f1651fc06fa9cc2492f5557c4df2022ad58a3",
+      "albumReviewManifestFilesVerified": 12,
+      "crossReview": {
+        "path": "patches/v225-independent-spec-20261115/CROSS-APP-REVIEW.json",
+        "sha256": "eccb1ca986639ac09250a34024c0b1520b66081c6c201b2c4a2c29233fc368df"
+      },
+      "P1": 0,
+      "P2": 0
+    }
+  ],
+  "applicationContractSha256": "ddafccca32ba8d59bd75de1952986c0bbdd8dedd283b515b5c11a180f1910f1c",
+  "applicationScriptSha256": "a736d29af77c48d2b5ed3deb7d010b9b8ef4f7e286e3f574cb0e3d372795738f",
+  "runtimeVerified": false,
+  "productionApplied": false
+}

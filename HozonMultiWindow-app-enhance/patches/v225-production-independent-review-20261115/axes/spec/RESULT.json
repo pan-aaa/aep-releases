@@ -1,0 +1,165 @@
+{
+  "reviewDate": "2026-11-15",
+  "axis": "Spec",
+  "kind": "independent-final-production-and-metadata-review",
+  "status": "passed-independent-production-spec-review-with-runtime-open",
+  "sourceThreadId": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "reviewScope": "v225-unified-production-and-metadata-independent-review",
+  "priorityCounts": {
+    "P1": 0,
+    "P2": 0
+  },
+  "findings": [],
+  "finalPins": {
+    "path": "patches/v225-mainline-integration-20261115/FINAL-REVIEW-PINS.json",
+    "sha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+    "items": 54
+  },
+  "baseline": {
+    "kind": "adjacent-formal-V224",
+    "path": "patches/v224-release-freeze-20261113/FREEZE.json",
+    "sha256": "9bfb792f48858e56a2e04524f50625b503f89a4d15384ee15acbbd4f6ab363a5",
+    "frozenInputs": 14724
+  },
+  "cumulativeBaseline": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f"
+  },
+  "finalReleaseInputs": {
+    "path": "patches/v225-mainline-integration-20261115/FINAL-RELEASE-INPUTS.json",
+    "sha256": "4264e252a14b67a32239b785df3f78930e0e4358564c1b5cf27f4a40dedd4147",
+    "files": 14729
+  },
+  "finalProductionSnapshot": {
+    "path": "patches/v225-mainline-integration-20261115/FINAL-PRODUCTION-SNAPSHOT.json",
+    "sha256": "b0a5291b7b0e5213cc1d4daa156e5bd5db5c5a3adf39a3fd80cab81d5a4487be"
+  },
+  "generation": {
+    "path": ".work/feature-generation-ka_x46ao/report.json",
+    "sha256": "974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f",
+    "sources": 47,
+    "classes": 207,
+    "matchesReviewedAlbumR2": true
+  },
+  "formalAudit": {
+    "script": "audit_spec.py",
+    "exitCode": 0,
+    "result": "AUDIT.json",
+    "freshSealVerification": "FINAL-VERIFICATION.json"
+  },
+  "delta": {
+    "changedFrozenInputs": 46,
+    "newProductionInputs": 5,
+    "removedProductionInputs": 0,
+    "unexpectedProductionDeltas": 0,
+    "shipping": {
+      "java": 9,
+      "scripts": 4,
+      "docs": 4
+    }
+  },
+  "cumulativeContract": {
+    "whitelist": 248,
+    "methodOverlayRows": 303,
+    "existingSmaliOverlays": 39,
+    "historicalProtectedFiles": 14,
+    "originalReadOnlyGates": [
+      "load_plan(ready=False)",
+      "check_changes(current=complete_decoded_map)",
+      "check_feature_generation",
+      "check_historical_hosts",
+      "verify_versions"
+    ]
+  },
+  "actualHostEvidence": {
+    "hosts": 11312,
+    "sdkDefinitions": 6270,
+    "commandsInspected": 5,
+    "allExitCodesZero": true,
+    "strictReadbacksIndependentlyCompared": 207,
+    "abiErrors": 0,
+    "readbackMismatches": 0,
+    "assembledDexSha256": "5b9b5156d9e934f1aeb735f216ef496d86c8db90d4341c05854662ff277ec8e2",
+    "completeReflectionAbiClaimed": false
+  },
+  "metadata": {
+    "releasePlanSha256": "db3e4f9675010b1f7522c5733ffddedfef36ec725731d1c50d04cf0b845c2687",
+    "aepSha256": "82130eb7390864fd89e366e065a73583c18253fae365bf8305e40450b0b8e201",
+    "changedFiles": 2,
+    "reviewed": false,
+    "aepOnlyDescriptionChanged": true,
+    "priorV224DescriptionTailPreserved": true,
+    "unrelatedInputsChanged": 0
+  },
+  "reusedIncrementalSpecReviews": [
+    {
+      "directory": "patches/v225-independent-spec-20261115",
+      "sealSha256": "d74a4afee328a902953e58a7469a4c9a86659f3cef6d59077d0cec7038c273ac",
+      "manifestSha256": "7bc72d1e770728e476dbbc6063ffb8f9610fecc33eb819f5f99fe8e44369ecba",
+      "files": 10
+    },
+    {
+      "directory": "patches/v225-album-implementation-spec-20261115-r2",
+      "sealSha256": "795ce84c22062993c8a90cbc4e2f1651fc06fa9cc2492f5557c4df2022ad58a3",
+      "manifestSha256": "5ed04f5194e248bda592e93fc6de7d15d12960f2772296b55119c01cc5b9eb22",
+      "files": 12
+    }
+  ],
+  "albumR1Finding": {
+    "id": "ALBUM-SPEC-01",
+    "priority": "P2",
+    "state": "closed-by-r2",
+    "r1ReviewUnmodified": true,
+    "newV9RuntimePositiveSamples": 0
+  },
+  "freezeDriver": {
+    "path": "patches/v225-release-freeze-20261115/freeze_inputs.py",
+    "sha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+    "candidateSealSha256": "a3f3bd1a32d4d6bd471447f7401800e2c0b47a95b2c66b72205484db6a145910",
+    "payloads": 54,
+    "bytes": 629690,
+    "reviewReceiptAbsent": true,
+    "formalFreezeAbsent": true,
+    "candidateEntryPointsExecuted": 0
+  },
+  "manualSpecAssessment": [
+    "Incomplete initial identity is not cached. Only unknown initial anchor fields may be filled after two stable real reads >=150ms; known UID/install/update anchors cannot rotate.",
+    "Delegated passive reconciliation retains exact owner/browser/card/stamp lease and bounded complete token/package reads. UNKNOWN resets confirmation; missing/replaced/ambiguous requires an identical token set twice >=1500ms plus fresh metadata-state-metadata fence.",
+    "A complete unique legal actually joined public session wins card display under independent OEM validation. Manual selection, identity, membership, stamp and confirmation protections remain. There is no forced mapping, removed-source restoration or audio-focus proof.",
+    "Album resolution keeps first3/title/artist/valid-ID/duration<=8000ms gates and only final-minimum multi-ID ties. Every tied row, both advertised album fields and same-ID consistency must be complete; conservative NFKC/case/whitespace exact matching must yield exactly one distinct ID. Unique-ID path is unchanged.",
+    "Typed transient/deadline failures retain15s/60s timed retry opportunities. They are not a global cap on all requests for a song. Numeric bounded diagnostics and r2 real-directory truncation reporting retain privacy boundaries.",
+    "Version/author/activation/compatibility/certificate/stock-SO fields and historical method scopes remain intact; final descriptions accurately separate V223 existing behavior from V225 changes."
+  ],
+  "runtimeBoundaries": [
+    "Cold start, actual independent-app/OEM bidirectional switching and callback silence still require natural vehicle acceptance on the final package. Public PLAYING evidence proves display policy only.",
+    "20 old logs contain no complete eligible pause/document/retirement/display/resume window; events38/39/40 and neta_control are zero. Existing V223 behavior is retained; new runtime success is not inferred.",
+    "Car2 historical video is V220, before V223 scroll repair, and its installed package is unknown. Controls require natural request/reply/metadata evidence; ACK-only is insufficient. User-confirmed V223 SR still needs final-package regression.",
+    "New album-v9 positive runtime samples remain0. Natural complete/absent/conflicting/multiple album cases remain open. Occasional lyric blank is tracked separately.",
+    "The user condition to handle other listed issues before packaging remains a root release decision. This static Spec pass does not close natural acceptance, approve release or authorize the builder."
+  ],
+  "reviewOutputs": {
+    "requirements": "REQUIREMENTS.json",
+    "audit": "AUDIT.json",
+    "allProductionInputs": "PRODUCTION-SNAPSHOT.json",
+    "boundInputs": "BOUND-INPUTS.json",
+    "metadataState": "METADATA-STATE.json",
+    "exactV224Delta": "V224-DELTA.json",
+    "freshVerification": "FINAL-VERIFICATION.json"
+  },
+  "staticSpecReviewPassed": true,
+  "wholeReleaseReviewPassed": false,
+  "standardsFinalReportRead": false,
+  "productionWritten": false,
+  "gitWritten": false,
+  "metadataWritten": false,
+  "compilerOrAssemblyRuns": 0,
+  "logReplays": 0,
+  "candidateEntrypointsExecuted": 0,
+  "unitTestsRun": false,
+  "syntheticRows": false,
+  "deviceOperations": 0,
+  "releaseApproved": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false
+}

@@ -1,0 +1,64 @@
+{
+  "scope": "v225-root-application-audit-reception",
+  "reviewResult": {
+    "path": "patches/v225-mainline-application-audit-20261115/RESULT.json",
+    "sha256": "0123a991a2c0a8769bd9906f0669caec9d1dc91efcb2a871bf8fa160f0a49c26"
+  },
+  "script": {
+    "path": "patches/v225-mainline-integration-20261115/apply_mainline.py",
+    "sha256": "a736d29af77c48d2b5ed3deb7d010b9b8ef4f7e286e3f574cb0e3d372795738f"
+  },
+  "contract": {
+    "path": "patches/v225-mainline-integration-20261115/APPLICATION-CONTRACT.json",
+    "sha256": "ddafccca32ba8d59bd75de1952986c0bbdd8dedd283b515b5c11a180f1910f1c"
+  },
+  "reviews": [
+    {
+      "path": "patches/v225-independent-standards-20261115/CROSS-APP-REVIEW.json",
+      "present": true,
+      "sha256": "167e971294e28361a26a9f9ba3e149e63f692c7c8708de7114a0407837f09bbd",
+      "status": "passed-static-review",
+      "counts": {
+        "P1": 0,
+        "P2": 0
+      },
+      "candidateSealSha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19"
+    },
+    {
+      "path": "patches/v225-album-implementation-standards-20261115-r2/RESULT.json",
+      "present": true,
+      "sha256": "4c003a3127b33341e12033903be52b5e71647b9847b09785a42101790fc1fd67",
+      "status": "approved",
+      "counts": {
+        "P1": 0,
+        "P2": 0
+      },
+      "candidateSealSha256": "ca53b606496bdfb2d343a0067012c7bff1b6e5201efcc67679faf56858c17f9e"
+    },
+    {
+      "path": "patches/v225-independent-spec-20261115/CROSS-APP-REVIEW.json",
+      "present": true,
+      "sha256": "eccb1ca986639ac09250a34024c0b1520b66081c6c201b2c4a2c29233fc368df",
+      "status": "acceptable-for-mainline-integration-with-runtime-open",
+      "counts": {
+        "P1": 0,
+        "P2": 0
+      },
+      "candidateSealSha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19"
+    },
+    {
+      "path": "patches/v225-album-implementation-spec-20261115-r2/RESULT.json",
+      "present": true,
+      "sha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265",
+      "status": "passed-static",
+      "counts": {
+        "P1": 0,
+        "P2": 0
+      },
+      "candidateSealSha256": "ca53b606496bdfb2d343a0067012c7bff1b6e5201efcc67679faf56858c17f9e"
+    }
+  ],
+  "P1": 0,
+  "P2": 0,
+  "productionApplied": false
+}

@@ -1,0 +1,58 @@
+{
+  "status": "passed-static-candidate",
+  "baselineSealSha256": "f6000ba9721cd82155d286ed9e70c2d88d1bdd1ebe3458f27021dc23c18be6cd",
+  "designReviewPath": "patches/coldstart-independent-audit-20261115/DESIGN-CROSS-APP-REVIEW.md",
+  "designReviewSha256": "b4a8b1b6f36398752bbf6e23f4f5aabb10de14407a4832a4dac0c685af08e2da",
+  "changes": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+    }
+  ],
+  "diffSha256": "d86e1bd20ccf197e1654d7ad7c17d12bf6c27b59b94b40b5b4a501626d77f865",
+  "generationPath": "candidate\\project\\.work\\feature-generation-o_izhg_e\\report.json",
+  "generationSha256": "e74c1b50619b2b3e4d372ea46c5445dbea507204f1722f0e37d909eba58f405c",
+  "validationPath": "validation-candidate\\REPORT.json",
+  "validationSha256": "c0479a698800758716e42f62d2b3dcb17d7383de00f241f0b3c02bfe89e55301",
+  "assembledDexSha256": "cf8796a3bff7f3e09c078228ecf272886f63607b75267486fa5e0d0fe5f2dfda",
+  "selectedClasses": 205,
+  "actualHostDefinitions": 11310,
+  "sdkDefinitions": 6270,
+  "strictReadback": true,
+  "productionWrites": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "simulatedEvents": false,
+  "baselineUnchanged": true,
+  "exportCompatibility": {
+    "inputPath": ".work/car1-v223-cross-app-switch-20261113/005-f10-switch-window.stdout",
+    "inputSha256": "830a38cb4432eda59e578d1d772c0c3d5089cd442e69a695e8a7ecab815049a1",
+    "inputBytes": 703160,
+    "simulatedRows": false,
+    "checks": [
+      {
+        "script": "export_music_identity.py",
+        "byteEqual": true,
+        "exitCode": 0,
+        "rows": 0,
+        "rejected": 0,
+        "partial": false
+      },
+      {
+        "script": "export_music_route.py",
+        "byteEqual": true,
+        "exitCode": 2,
+        "rows": 0,
+        "rejected": 49,
+        "partial": false
+      }
+    ]
+  },
+  "limitations": [
+    "Display policy does not prove audible audio focus.",
+    "Actual-list membership remains required; removed sources are never added.",
+    "Known OEM conflict preserves public observation; existing externalSelected+UNKNOWN branch unchanged.",
+    "Existing shared log suppression/drop limits remain; new-policy runtime samples zero."
+  ]
+}

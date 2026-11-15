@@ -1,0 +1,385 @@
+--- sealed-cross-app/scripts/album_tie_export.py
++++ r2/scripts/album_tie_export.py
+@@ -0,0 +1,158 @@
++"""Export v9 numeric album-tie decisions from retained real local logs; no device access."""
++import argparse
++from datetime import datetime
++import fnmatch
++import itertools
++import os
++from pathlib import Path
++import re
++
++from f10_contract import FAILURE_STAGES, LIMITS, export_bounded, serialize
++
++BASE = 'v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
++DETAIL = 'tie_ids source_album tie_albums_complete exact_album_ids decision'.split()
++FIELDS = BASE + DETAIL
++NUMBER = r'(?:0|[1-9][0-9]{0,18})'
++STAMP = r'(?P<timestamp>[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3})'
++STORE = (r' \[ssLog_recovered store=lyrics failures=(?P<store_failures>' + NUMBER
++         + r') lock_contentions=(?P<store_contentions>' + NUMBER + r') rotations=(?P<store_rotations>'
++         + NUMBER + r') budget_dropped=(?P<store_dropped>' + NUMBER + r')\]')
++F10 = (r' \[ssLog_recovered failures=(?P<failures>' + NUMBER + r') lock_contentions=(?P<contentions>'
++       + NUMBER + r') last=(?P<last>' + '|'.join(FAILURE_STAGES) + r')\]')
++ENVELOPE = re.compile(STAMP + r' \| music_diag \| (?P<payload>[A-Za-z0-9_.:= -]+?)(?:' + STORE + r')?(?:' + F10 + r')?\r?\n', re.ASCII)
++SOURCES = set('unknown oem:bluetooth oem:usb oem:fm oem:mini oem:qq oem:ximalaya oem:vohico oem:netease oem:bilibili oem:yunting'.split())
++
++def identifiable(line):
++    return ' | music_diag | ' in line and re.search(r'(?:^|\s)v=9(?:\s|$)', line.split(' | music_diag | ', 1)[1]) is not None
++
++def number(value):
++    if re.fullmatch(NUMBER, value) is None or int(value) >= 1 << 63:
++        raise ValueError('noncanonical_or_out_of_range_integer')
++    return int(value)
++
++def parse_line(line):
++    if not identifiable(line):
++        return None
++    if ' [truncated]' in line:
++        raise ValueError('writer_truncated')
++    match = ENVELOPE.fullmatch(line)
++    if match is None:
++        raise ValueError('envelope_or_recovery_suffix')
++    try:
++        datetime.strptime(match['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
++    except ValueError:
++        raise ValueError('timestamp_domain') from None
++    row = {}
++    parts = match['payload'].split()
++    for part in parts:
++        if part.count('=') != 1:
++            raise ValueError('field_spelling')
++        key, value = part.split('=', 1)
++        if key in row:
++            raise ValueError('duplicate_field')
++        row[key] = value
++    if set(row) != set(FIELDS) or len(parts) != len(FIELDS):
++        raise ValueError('field_set')
++    if row['v'] != '9' or row['stage'] != 'album_tie' or row['reason'] != 'observed':
++        raise ValueError('version_stage_reason')
++    process = re.fullmatch(r'([1-9][0-9]{0,9})-(' + NUMBER + r')', row['process'])
++    if process is None or int(process[1]) >= 1 << 31:
++        raise ValueError('process_identity')
++    number(process[2])
++    source, package = row['source'], row['package']
++    if source.startswith('app:'):
++        if source != 'app:' + package or len(package) > 255 or re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+', package) is None:
++            raise ValueError('source_package')
++    elif source not in SOURCES or package != 'none':
++        raise ValueError('source_package')
++    for key in FIELDS:
++        if key not in {'process', 'source', 'package', 'stage', 'reason'}:
++            row[key] = number(row[key])
++    if row['flow'] == 0 or row['request'] == 0 or row['count'] == 0:
++        raise ValueError('missing_request_or_count')
++    ties, source_ok, complete, exact, decision = (row[key] for key in DETAIL)
++    if not 0 <= ties <= 3 or source_ok not in (0, 1) or complete not in (0, 1) or not 0 <= exact <= ties or not 0 <= decision <= 3:
++        raise ValueError('album_enum_or_bound')
++    if (source_ok == 0 or complete == 0) and exact != 0:
++        raise ValueError('album_exact_without_complete_source')
++    if decision == 0 and (ties != 0 or complete != 0 or exact != 0):
++        raise ValueError('album_no_decision')
++    if decision == 1 and (ties != 1 or complete != 0 or exact != 0):
++        raise ValueError('album_original_unique')
++    if decision >= 2 and ties < 2:
++        raise ValueError('album_not_a_tie')
++    unique = source_ok == complete == exact == 1
++    if decision == 2 and not unique or decision == 3 and unique:
++        raise ValueError('album_decision_inconsistent')
++    row['timestamp'] = match['timestamp']
++    row['f10_recovery'] = None if match['failures'] is None else dict(
++        failures=number(match['failures']), lock_contentions=number(match['contentions']), last=match['last'])
++    row['store_recovery'] = None if match['store_failures'] is None else {
++        key: number(match['store_' + key]) for key in ('failures', 'contentions', 'rotations', 'dropped')}
++    return row
++
++def encoded(logs):
++    # Match the aggregate exporter's directory contract without changing its legacy readers.
++    given = list(itertools.islice(iter(logs), LIMITS['path_arguments'] + 1))
++    expansion = dict(source_arguments_examined=min(len(given), LIMITS['path_arguments']),
++                     source_argument_limit=len(given) > LIMITS['path_arguments'],
++                     directories=0, directory_entries_examined=0,
++                     directory_entry_limit=False, directory_match_limit=False)
++    def paths():
++        for raw in given[:LIMITS['path_arguments']]:
++            try:
++                text = os.fspath(raw)
++                if not isinstance(text, str) or len(text) > LIMITS['path_chars']:
++                    yield raw
++                    continue
++                path = Path(text)
++                if not path.is_dir():
++                    yield path
++                    continue
++                expansion['directories'] += 1
++                selected = []
++                with os.scandir(path) as entries:
++                    for index, entry in enumerate(entries):
++                        if index >= 4096:
++                            expansion['directory_entry_limit'] = True
++                            break
++                        expansion['directory_entries_examined'] += 1
++                        if fnmatch.fnmatchcase(entry.name, 'mutwindown-*.log'):
++                            selected.append(Path(entry.path))
++                            if len(selected) > LIMITS['path_arguments']:
++                                expansion['directory_match_limit'] = True
++                                break
++                yield from sorted(selected)
++            except (OSError, RuntimeError, ValueError, TypeError):
++                # Preserve normal input-issue accounting for an unavailable directory/path.
++                yield raw
++    result = export_bounded(paths(), 'music_diag', parse_line, 'music-album-tie-v1')
++    result['input_expansion'] = expansion
++    if expansion['source_argument_limit'] or expansion['directory_entry_limit'] or expansion['directory_match_limit']:
++        result['input_partial'] = True
++    result['boundary'] = ('decision 0: no candidate or decision not reached; 1: original unique ID, album gate not run; '
++                          '2: original minimum-difference tie resolved to one exact album ID; 3: still ambiguous. '
++                          'tie_ids counts distinct positive IDs only after all original title/artist/duration gates. '
++                          'complete checks every tied row, both album fields and same-ID consistency. '
++                          'Albums use conservative NFKC/case/whitespace equality, preserving punctuation/version words. '
++                          'v6 album_relation keeps its historical spelling and cannot substitute for v9. '
++                          'No metadata content or raw IDs. This remains empirical selection, not source identity, '
++                          'lyrics availability, audible playback or visible pixels. Inspect input_partial, rejected, '
++                          'rows_omitted, queue/I/O counters and rotation; missing rows prove no absence. '
++                          'Directory inputs expand mutwindown-*.log within 32 source arguments, '
++                          '4096 entries per directory and 33 matching sentinels; any truncation is explicit. '
++                          'The shared reader still deduplicates resolved files and enforces all original budgets.')
++    return serialize(result)
++
++def export(logs, out):
++    destination = Path(out) / 'album_tie.json'
++    with destination.open('xb') as stream:
++        stream.write(encoded(logs))
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('logs', nargs='+', type=Path)
++    parser.add_argument('--output', required=True, type=Path)
++    args = parser.parse_args()
++    with args.output.open('xb') as stream:
++        stream.write(encoded(args.logs))
+--- sealed-cross-app/scripts/offline_music_export.py
++++ r2/scripts/offline_music_export.py
+@@ -5,6 +5,7 @@
+ from search_candidate_export import export as export_search_candidates, identifiable as candidate_identifiable
+ from strict_owner_export import export as export_strict_owner, identifiable as owner_identifiable
+ from lyric_frame_export import export as export_lyric_frames, identifiable as frame_identifiable, STAGES as FRAME_STAGES
++from album_tie_export import export as export_album_tie, identifiable as album_identifiable
+ 
+ FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
+ SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
+@@ -216,7 +217,7 @@
+     while True:
+      line=stream.readline(65537)
+      if not line:break
+-     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line):
++     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line) or album_identifiable(line):
+       while line and not line.endswith('\n'):line=stream.readline(65537)
+       continue
+      if len(line)>65536 or not line.endswith('\n'):
+@@ -287,6 +288,7 @@
+  export_search_candidates(a.logs,a.out)
+  export_strict_owner(a.logs,a.out)
+  export_lyric_frames(a.logs,a.out)
++ export_album_tie(a.logs,a.out)
+  observation_write(a.out,observation_rows,observation_summary)
+  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
+ if __name__=='__main__':main()
+--- sealed-cross-app/target/java/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.java
++++ r2/target/java/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.java
+@@ -0,0 +1,25 @@
++package com.hozonauto.netahome.dockcard.media;
++
++/** v9 numeric decision only; no album, title, token or directory ID is retained. */
++final class AlbumTieDiagnostics {
++    private static final String[] FIELDS = {"tie_ids", "source_album", "tie_albums_complete",
++            "exact_album_ids", "decision"};
++    private AlbumTieDiagnostics() { }
++
++    static boolean valid(int[] v) {
++        if (v == null || v.length != 5 || v[0] < 0 || v[0] > 3 || v[1] < 0 || v[1] > 1
++                || v[2] < 0 || v[2] > 1 || v[3] < 0 || v[3] > v[0] || v[4] < 0 || v[4] > 3) return false;
++        if ((v[1] == 0 || v[2] == 0) && v[3] != 0) return false;
++        if (v[4] == 0) return v[0] == 0 && v[2] == 0 && v[3] == 0;
++        if (v[4] == 1) return v[0] == 1 && v[2] == 0 && v[3] == 0;
++        if (v[0] < 2) return false;
++        if (v[4] == 2) return v[1] == 1 && v[2] == 1 && v[3] == 1;
++        return !(v[1] == 1 && v[2] == 1 && v[3] == 1);
++    }
++
++    static String fields(int[] values) {
++        StringBuilder text = new StringBuilder();
++        for (int i = 0; i < FIELDS.length; i++) text.append(' ').append(FIELDS[i]).append('=').append(values[i]);
++        return text.toString();
++    }
++}
+--- sealed-cross-app/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java
++++ r2/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java
+@@ -106,6 +106,8 @@
+         if (envelope.optInt("code", 200) != 200) throw new IOException("search_status");
+         JSONObject result = envelope.optJSONObject("result");
+         JSONArray songs = result == null ? null : result.optJSONArray("songs");
++        String sourceAlbum = normalizeAlbum(track.album);
++        int[] albumDecision = {0, sourceAlbum.isEmpty() ? 0 : 1, 0, 0, 0};
+         try {
+         observation[12] = songs == null ? 0 : Math.min(4, songs.length());
+         if (songs == null || songs.length() == 0) {
+@@ -113,7 +115,9 @@
+             throw new MatchFailure("search_empty", OfflineMusicDiagnostics.SEARCH_EMPTY);
+         }
+         long selected = 0, best = Long.MAX_VALUE;
+-        boolean ambiguous = false;
++        long[] tiedIds = new long[3];
++        JSONObject[] tiedRows = new JSONObject[3];
++        int tiedCount = 0;
+         boolean titleMatched = false, validCandidate = false, artistMatched = false;
+         String title = normalize(track.title), artist = normalize(track.artist);
+         for (int i = 0; i < Math.min(3, songs.length()); i++) {
+@@ -143,9 +147,22 @@
+             artistMatched = true; observation[16]++;
+             if (difference > 8000L) continue;
+             observation[17]++;
+-            if (difference < best) { selected = id; best = difference; ambiguous = false; }
+-            else if (difference == best && selected != id) ambiguous = true;
+-        }
++            if (difference < best) { selected = id; best = difference; tiedCount = 0; }
++            if (difference == best) { tiedIds[tiedCount] = id; tiedRows[tiedCount++] = song; }
++        }
++        int distinct = 0;
++        for (int i = 0; i < tiedCount; i++) {
++            boolean seen = false;
++            for (int j = 0; j < i; j++) seen |= tiedIds[j] == tiedIds[i];
++            if (!seen) distinct++;
++        }
++        albumDecision[0] = distinct;
++        boolean ambiguous = distinct > 1;
++        if (ambiguous) {
++            albumDecision[4] = 3;
++            long narrowed = albumChoice(tiedRows, tiedIds, tiedCount, sourceAlbum, albumDecision);
++            if (narrowed > 0) { selected = narrowed; ambiguous = false; albumDecision[4] = 2; }
++        } else if (selected > 0) albumDecision[4] = 1;
+         observation[18] = selected == 0 ? 1 : ambiguous ? 2 : 3;
+         if (selected == 0) throw new MatchFailure("candidate_mismatch",
+                 !titleMatched ? OfflineMusicDiagnostics.TITLE_MISMATCH
+@@ -157,7 +174,54 @@
+         } finally {
+             try { SearchCandidateDiagnostics.record(trace, songs, track, observation[18]); }
+             catch (Throwable diagnosticUnavailable) { /* Preserve the original return or failure, including first class load. */ }
+-        }
++            try { OfflineMusicDiagnostics.albumTie(trace, albumDecision); }
++            catch (Throwable diagnosticUnavailable) { /* Numeric observation cannot change the search result. */ }
++        }
++    }
++
++    /** All rows are already eligible and share the original minimum duration difference. */
++    private static long albumChoice(JSONObject[] rows, long[] ids, int count, String source, int[] decision) {
++        String[] albums = new String[3];
++        for (int i = 0; i < count; i++) {
++            albums[i] = candidateAlbum(rows[i]);
++            if (albums[i].isEmpty()) return 0;
++            for (int j = 0; j < i; j++)
++                if (ids[j] == ids[i] && !albums[j].equals(albums[i])) return 0;
++        }
++        decision[2] = 1;
++        if (source.isEmpty()) return 0;
++        long selected = 0;
++        int matches = 0;
++        for (int i = 0; i < count; i++) {
++            boolean seen = false;
++            for (int j = 0; j < i; j++) seen |= ids[j] == ids[i];
++            if (!seen && source.equals(albums[i])) { matches++; selected = ids[i]; }
++        }
++        decision[3] = matches;
++        return matches == 1 ? selected : 0;
++    }
++
++    /** Both advertised fields must be real objects with readable, consistent string names. */
++    private static String candidateAlbum(JSONObject song) {
++        boolean first = song.has("album"), second = song.has("al");
++        if (!first && !second) return "";
++        String a = first ? albumField(song.opt("album")) : "";
++        String b = second ? albumField(song.opt("al")) : "";
++        if (first && a.isEmpty() || second && b.isEmpty() || first && second && !a.equals(b)) return "";
++        return first ? a : b;
++    }
++
++    private static String albumField(Object field) {
++        if (!(field instanceof JSONObject)) return "";
++        Object name = ((JSONObject) field).opt("name");
++        return name instanceof String ? normalizeAlbum((String) name) : "";
++    }
++
++    /** Keep punctuation and recording/version words; collapse whitespace only. */
++    private static String normalizeAlbum(String value) {
++        if (value == null || value.isEmpty() || value.length() > 512) return "";
++        return Normalizer.normalize(value, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)
++                .replaceAll("[\\p{Z}\\s]+", " ").trim();
+     }
+ 
+     /** Numeric shape only. Raw values never leave this worker-local snapshot. */
+--- sealed-cross-app/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java
++++ r2/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java
+@@ -23,7 +23,7 @@
+             STRICT_OWNER_BEGIN=47, STRICT_OWNER_REJECTED=48, STRICT_OWNER_ISSUED=49,
+             STRICT_OWNER_RETIRED=50, STRICT_OWNER_BOUNDARY=51,
+             LYRIC_FRAME_DOCUMENT=52, LYRIC_FRAME_CLOCK=53, LYRIC_FRAME_HOST=54,
+-            LYRIC_FRAME_SUBMIT=55, LYRIC_FRAME_DRAW=56;
++            LYRIC_FRAME_SUBMIT=55, LYRIC_FRAME_DRAW=56, ALBUM_TIE=57;
+     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
+             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
+             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
+@@ -43,7 +43,7 @@
+             "pause_document_retire","pause_display_invalidated","desktop_owner_created","desktop_owner_closed",
+             "selected_observation","selected_observation_invalidated","card_observation_handoff","search_candidates","strict_owner_begin","strict_owner_rejected",
+             "strict_owner_issued","strict_owner_retired","strict_owner_boundary",
+-            "lyric_frame_document","lyric_frame_clock","lyric_frame_host","lyric_frame_submit","lyric_frame_draw"};
++            "lyric_frame_document","lyric_frame_clock","lyric_frame_host","lyric_frame_submit","lyric_frame_draw","album_tie"};
+     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
+             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
+             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
+@@ -229,6 +229,18 @@
+         CandidateState(int[] values) { this.values=values.clone(); }
+         String fields() { return SearchCandidateDiagnostics.fields(values); }
+     }
++    /** One real request, fixed five-integer schema; old candidate projections stay unchanged. */
++    static void albumTie(Trace trace,int[] values) {
++        try {
++            if(trace==null || trace.request<=0 || trace.flow<=0 || !AlbumTieDiagnostics.valid(values)) return;
++            enqueue(ALBUM_TIE,OBSERVED,trace,null,null,null,null,null,new AlbumState(values));
++        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
++    }
++    private static final class AlbumState {
++        final int[] values;
++        AlbumState(int[] captured) { values=captured.clone(); }
++        String fields() { return AlbumTieDiagnostics.fields(values); }
++    }
+     private static final class OwnerState {
+         final long revision,ticket;
+         final int cause,route,record,pending;
+@@ -414,6 +426,9 @@
+         enqueue(stage,reason,trace,detail,search,candidates,owner,null);
+     }
+     private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner,final FrameState frame) {
++        enqueue(stage,reason,trace,detail,search,candidates,owner,frame,null);
++    }
++    private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner,final FrameState frame,final AlbumState album) {
+         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
+         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
+         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
+@@ -439,13 +454,13 @@
+         try { Writer.QUEUE.execute(new Runnable() { public void run() {
+             try {
+                 long[] io=RoadTestLog.ssDiagnosticCounters();
+-                String row="v="+(frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
++                String row="v="+(album!=null?9:frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
+                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
+                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
+                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
+                         +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields())
+-                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())
++                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())+(album==null?"":album.fields())
+                         +(stage<DESKTOP_OWNER_CREATED || stage> CARD_OBSERVATION_HANDOFF?"":" desktop_epoch="+captured.desktop+" card_epoch="+captured.card
+                         +" observation_epoch="+captured.observation+" observed_track_epoch="+captured.observedTrack+" intent_origin="+captured.origin);
+                 if(retained) LyricDiagnosticStore.write("music_diag",row);

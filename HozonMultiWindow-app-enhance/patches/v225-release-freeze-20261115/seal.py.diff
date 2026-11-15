@@ -1,0 +1,59 @@
+--- patches/v224-release-freeze-20261113/seal.py
++++ patches/v225-release-freeze-20261115/seal.py
+@@ -1,10 +1,11 @@
+-"""Seal/check candidate preparation only; this is not the V224 release FREEZE."""
++"""Seal/check candidate preparation only; this is not the V225 release FREEZE."""
+ from pathlib import Path
+ import argparse
+ import ast
+ import hashlib
+ import json
+ import sys
++from _v225_inputs import add_arguments, load
+ 
+ P = Path(__file__).resolve().parent
+ R = P.parents[1]
+@@ -37,11 +38,14 @@
+ 
+ 
+ parser = argparse.ArgumentParser(description=__doc__)
++add_arguments(parser)
+ parser.add_argument('--check', action='store_true')
+ args = parser.parse_args()
++configuration = load(args)
+ assert Path.cwd().resolve() == R and Path(sys.executable).resolve() == PY.resolve()
+ assert not sys.flags.optimize and sys.dont_write_bytecode
+ checks = read('PREPARATION-CHECK.json')
++assert checks['rootParameters'] == configuration['parameterBinding']
+ assert checks['status'] == 'passed-candidate-preparation-only' and checks['realHelpExitCode'] == 0
+ assert checks['approvalExecuted'] is checks['freezeExecuted'] is checks['fullBuildStarted'] is False
+ for name, digest in checks['syntaxParsedSources'].items():
+@@ -55,11 +59,12 @@
+     assert not any((P / name).exists() for name in ['RESULT.json', 'MANIFEST.json', 'SEAL.json',
+                                                   'REVIEW-RECEIPT.json', 'FREEZE.json'])
+     save('RESULT.json', dict(status='prepared-freeze-driver-candidate-awaiting-whole-release-review',
+-         revision='V2.0.24', buildOwnerThread='01a1b52c-b023-7ea1-a393-445e36c96569',
+-         sourceRootThread='01a1b16b-8c6a-7ee3-92f2-d395f939e163',
++         revision='V2.0.25', buildOwnerThread='01a1b52c-b023-7ea1-a393-445e36c96569',
++         sourceRootThread='01a1de30-b0e5-7c60-a4f1-314b6aa48cb0',
+          driverSha256=sha(P / 'freeze_inputs.py'), originFiles=checks['originFiles'],
+          actualMaterializedWhitelist=checks['actualMaterializedWhitelist'],
+-         expectedSources=46, expectedGeneratedClasses=205, maxReaders=8,
++         expectedSources=configuration['sources'], expectedGeneratedClasses=configuration['classes'], maxReaders=8,
++         rootParameters=configuration['parameterBinding'],
+          parallelInventoryExecuted=False, fullInventoryExecuted=False,
+          rootFinalMetadataPinsProvided=False, wholeReleaseReviewPassed=False,
+          productionWritten=False, gitWritten=False, approvalExecuted=False, freezeExecuted=False,
+@@ -67,9 +72,10 @@
+          runtimeVerified=False, deviceOperations=0,
+          pending='Root metadata application and three actual pins; once-only whole-release independent review '
+                  'must bind this immutable driver/MANIFEST/SEAL and freezeDriverReviewed=true. '
+-                 'Then root approves/commits/freezes; unique builder needs separate startup authorization.'))
++                 'Then root approves/commits/freezes; unique builder needs separate startup authorization '
++                 'after all required issue closures under the final root release scope.'))
+     rows = payloads()
+-    save('MANIFEST.json', dict(scope='v224-freeze-driver-candidate-only', files=rows,
++    save('MANIFEST.json', dict(scope='v225-freeze-driver-candidate-only', files=rows,
+                               excludedRootFiles=sorted(EXCLUDED)))
+     save('SEAL.json', dict(status='sealed-freeze-driver-candidate-only',
+          manifestSha256=sha(P / 'MANIFEST.json'), resultSha256=sha(P / 'RESULT.json'),

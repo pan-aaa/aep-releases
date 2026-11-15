@@ -1,0 +1,24 @@
+{
+  "scope": "v225-unified-production-and-metadata-independent-review",
+  "axis": "Spec",
+  "status": "sealed-independent-final-spec-review",
+  "priorityCounts": {
+    "P1": 0,
+    "P2": 0
+  },
+  "finalPinsSha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+  "manifestSha256": "b0bb6dc8d681181e4407ae1c7f6e1aa1b6b30bd4449ab0d2094b619066fe5a67",
+  "resultSha256": "adb02e3696b3c293410af208c3f65a823b201bfdbf45025de9c08283e6e34553",
+  "reviewSha256": "28821360903e46e651fb439ca660cd21ec3663e4bac670fff008d54e3bddbd07",
+  "files": 12,
+  "bytes": 2604516,
+  "productionInputs": 14729,
+  "boundInputs": 1099,
+  "productionUnchanged": true,
+  "staticSpecReviewPassed": true,
+  "runtimeVerified": false,
+  "releaseApproved": false,
+  "productionWritten": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false
+}

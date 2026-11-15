@@ -1,0 +1,112 @@
+--- patches/v224-release-preparation-20261113/prepare_metadata_candidate.py
++++ patches/v225-release-preparation-20261115/prepare_metadata_candidate.py
+@@ -1,4 +1,4 @@
+-"""Materialize two unapproved V224 metadata candidates locally; never apply or build."""
++"""Materialize two unapproved V225 metadata candidates locally; never apply or build."""
+ from pathlib import Path
+ from datetime import datetime, timezone, timedelta
+ import argparse
+@@ -7,11 +7,12 @@
+ import json
+ import re
+ import sys
++from _v225_inputs import add_arguments, load
+ 
+ P = Path(__file__).resolve().parent
+ R = P.parents[1]
+ PY = Path('E:/WorkBuddy/resources/vendor/python/python.exe')
+-MAINLINE = '01a1b16b-8c6a-7ee3-92f2-d395f939e163'
++MAINLINE = '01a1de30-b0e5-7c60-a4f1-314b6aa48cb0'
+ 
+ 
+ def require(ok, message):
+@@ -85,14 +86,17 @@
+     require(Path.cwd().resolve() == R and Path(sys.executable).resolve() == PY.resolve(), 'Wrong cwd/Python')
+     require(not sys.flags.optimize and sys.dont_write_bytecode, 'Use fixed Python -X utf8 -B, without -O')
+     require(not (P / 'materialized').exists(), 'Do not replace an existing candidate')
++    configuration = load(args)
+     inputs = read(P / 'INPUTS.json')
++    require(inputs['rootParameters'] == configuration['parameterBinding'], 'Captured root parameter binding differs')
++    require(dict(path=args.binding, sha256=args.expected_binding_sha256) == configuration['parameters']['businessBinding'], 'Explicit business binding differs from root parameters')
+     check_preimages(inputs)
+     binding_path = safe(args.binding)
+     require(sha(binding_path) == args.expected_binding_sha256, 'Root final binding SHA differs')
+     binding_bytes = binding_path.read_bytes()
+     binding = json.loads(binding_bytes)
+-    require(binding['scope'] == 'v224-metadata-candidate-inputs' and binding['sourceThreadId'] == MAINLINE
+-            and binding['revision'] == 'V2.0.24' and binding['businessInputsFinalized'] is True
++    require(binding['scope'] == 'v225-metadata-candidate-inputs' and binding['sourceThreadId'] == MAINLINE
++            and binding['revision'] == 'V2.0.25' and binding['businessInputsFinalized'] is True
+             and binding['productionReviewed'] is False, 'Not a fixed unapproved business input binding')
+     names = ['generation', 'validation', 'sourceSnapshot', 'actualHostInputs', 'abi', 'readbackMismatches']
+     require(binding['generation'] == inputs['expectedGeneration'], 'Root generation differs from prepared exact report')
+@@ -106,12 +110,12 @@
+     require(files['validation'].parent == files['actualHostInputs'].parent == files['abi'].parent
+             == files['readbackMismatches'].parent, 'Validation outputs must share the same actual audit')
+     validation, abi = read(files['validation']), read(files['abi'])
+-    require(validation['status'] == 'passed' and validation['selectedClasses'] == 205
++    require(validation['status'] == 'passed' and validation['selectedClasses'] == configuration['classes']
+             and validation['sourceGenerationSha256'] == binding['generation']['sha256']
+             and validation['strictDebugOnlyReadbackEqual'] is True
+             and validation['actualTargetUnchangedDuringValidation'] is True
+             and len(validation['commands']) == 5 and all(row['exitCode'] == 0 for row in validation['commands']),
+-            'Final 205-class actual validation not complete')
++            'Final actual validation not complete')
+     require(not abi['errors'] and not abi['unresolvedInheritedMembers']
+             and read(files['readbackMismatches']) == [], 'Final ABI/readback errors present')
+     require(validation['sdkDefinitions'] == 6270, 'Unexpected final SDK definition set')
+@@ -120,7 +124,7 @@
+                                   check_changes, check_feature_generation, check_historical_hosts, verify_versions)
+     from reverify_release import inventory
+     _, plan, previous = load_plan(ready=False)
+-    require(plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.23'
++    require(plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.24'
+             and plan['previousRecord'] == inputs['previousRecord'], 'Original release contract changed')
+     before_all = inventory()
+     now = {p[len('target/decoded/'):]: h for p, h in before_all.items() if p.startswith('target/decoded/')}
+@@ -131,11 +135,12 @@
+     generation = read(files['generation'])
+     require(generation['status'] == 'passed' and generation['installed'] is True
+             and generation['inputsUnchanged'] is True and generation['stubInDex'] is False
+-            and len(generation['sources']) == 46 and len(generation['generated']) == 205,
+-            'Wrong final 46-source/205-class installed generation')
++            and len(generation['sources']) == configuration['sources'] and len(generation['generated']) == configuration['classes'],
++            'Wrong final installed generation')
+     expected_snapshot = {row['path'] for row in generation['sources'] + generation['generated']}
+     expected_snapshot.add(generation['configuration']['path'])
+     expected_snapshot.update(['scripts/build_release.py', 'scripts/export_oem_package.py'])
++    expected_snapshot.update(inputs['requiredSnapshotPaths'])
+     require(expected_snapshot <= snapshot.keys(), 'Business snapshot omits final sources/generated/config')
+     for row in generation['classInputs']:
+         require(sha(files['generation'].parent / row['path']) == row['sha256'], 'Generated class input differs')
+@@ -169,7 +174,7 @@
+             row['outsideMethodsBeforeSha256'] = digest(outside_methods(before_bytes).encode())
+             row['outsideMethodsAfterSha256'] = digest(outside_methods(after).encode())
+         new_rows.append(row)
+-    candidate = dict(plan, reviewed=False, enhancementRevision='V2.0.24', allowedChanges=new_rows,
++    candidate = dict(plan, reviewed=False, enhancementRevision='V2.0.25', allowedChanges=new_rows,
+                      featureGeneration=dict(report=binding['generation']['path'],
+                                             sha256=binding['generation']['sha256']))
+     meta = read(P / 'before/metadata/aep.json')
+@@ -206,10 +211,11 @@
+                             candidate='materialized/' + relative))
+     outputs['METADATA-CHANGES.json'] = encode(dict(files=changes, productionWritten=False, reviewed=False))
+     outputs['RESULT.json'] = encode(dict(status='materialized-unapproved-metadata-candidate',
+-        at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='milliseconds'), revision='V2.0.24',
++        at=datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='milliseconds'), revision='V2.0.25',
+         binding=dict(path=args.binding, sha256=args.expected_binding_sha256),
+         previousRecord=plan['previousRecord'], comparisonBaseline=inputs['comparisonBaseline'],
+-        featureGeneration=candidate['featureGeneration'], sources=46, generatedClasses=205,
++        featureGeneration=candidate['featureGeneration'], sources=configuration['sources'], generatedClasses=configuration['classes'],
++        rootParameters=configuration['parameterBinding'],
+         cumulativeWhitelist=len(new_rows), newWhitelistPaths=sorted(changed - listed.keys()),
+         changedExistingWhitelistRows=sorted(row['path'] for row in new_rows
+             if row['path'] in listed and row != listed[row['path']]),
+@@ -233,6 +239,7 @@
+ 
+ if __name__ == '__main__':
+     parser = argparse.ArgumentParser(description=__doc__)
++    add_arguments(parser)
+     parser.add_argument('--binding', required=True, help='Root final business input binding; no release approval required')
+     parser.add_argument('--expected-binding-sha256', required=True)
+     args = parser.parse_args()

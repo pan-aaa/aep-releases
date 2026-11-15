@@ -1,0 +1,103 @@
+{
+  "schema": "v225-existing-behavior-evidence-v1",
+  "date": "2026-11-15",
+  "status": "local-evidence-review-complete-runtime-acceptance-open",
+  "exclusiveDirectory": "E:/muwindown/HozonMultiWindow-app-enhance/patches/v225-existing-behavior-evidence-20261115",
+  "actualInputsManifest": {
+    "path": "patches/v225-existing-behavior-evidence-20261115/INPUTS.json",
+    "bytes": 31904,
+    "sha256": "f42f2486b6027006ca258325edf8fd7d11517bc326f24a0fdf94284a7638b481"
+  },
+  "actualInputCount": 141,
+  "inputHashDriftCount": 0,
+  "actualV223Apk": "9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481",
+  "findings": {
+    "newPureTimeoutPauseDefectProven": false,
+    "newCodeDefects": 0,
+    "originalFiveSecondFixInV223": true,
+    "currentPreservesFiveSecondFix": true,
+    "combinedAndCrossAppPreservePauseCore": true,
+    "car2R2All10ApplicationPathsAlreadyInV223": true,
+    "netaControlsAlreadyInV223": true,
+    "repeatedImplementationRequired": false,
+    "completeV223NaturalPauseWindowFound": false,
+    "actualRepair38Rows": 0,
+    "actualRepair39Rows": 0,
+    "actualRepair40Rows": 0,
+    "crossAppV223UniqueFrameRows": 187,
+    "actualNetaControlRows": 0,
+    "runtimePauseVerified": false,
+    "runtimeCar2ScrollVerified": false,
+    "runtimeNetaControlsVerified": false,
+    "srUserConfirmedNormal": true,
+    "srNewPackageRegressionRequired": true
+  },
+  "acceptance": {
+    "existingV223CanCollectNaturalAcceptanceWithoutNewBusinessChange": true,
+    "car2CurrentInstalledVersionKnown": false,
+    "car2HistoricalVideoVersion": "V2.0.20",
+    "combinedAndCrossAppFinalAcceptanceRequiresNewPackageInstalled": true,
+    "blocker": "No retained complete V223 pause/document/retirement/display/resume window; no true neta control receipt chain; old car2 video predates V223."
+  },
+  "operations": {
+    "productionWritten": false,
+    "gitWritten": false,
+    "sharedLogsWritten": false,
+    "adbConnections": 0,
+    "playbackControls": 0,
+    "restarts": 0,
+    "installs": 0,
+    "fullPackagesBuilt": 0,
+    "unitTestsRun": false,
+    "simulatedMediaOrVehicleEvents": 0,
+    "rawSensitiveLogsCopied": false,
+    "subagentsSpawned": 0
+  },
+  "outputs": [
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/REPORT.md",
+      "bytes": 10522,
+      "sha256": "098be87861649840a25e02761fcefa3556e59ac64f66d5965f9418794250bafe"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md",
+      "bytes": 7970,
+      "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/SOURCE-COMPARISON.json",
+      "bytes": 25990,
+      "sha256": "38d7bab26729fe43c211e4d5e2103b24a3ffe64a63fbe16eb3fa3c674058da0a"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/LOCAL-LOG-SUMMARY.json",
+      "bytes": 91662,
+      "sha256": "6483f4db3b05f50226fa480b5cc7a91e45067e0532c667a1e4cec94fd5cf92f8"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/MEDIA-INPUTS.json",
+      "bytes": 962,
+      "sha256": "a32a97583f790be40ef636d0ce86eb3d4495f01cfddd52280f9786928e72e1d9"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/AGENTS-CHECK.json",
+      "bytes": 1059,
+      "sha256": "e4119c215b30627d973f06c972ec92768c5ae2227dfbf4b1df98737527b115dc"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/VERIFICATION.json",
+      "bytes": 902,
+      "sha256": "1e0b72e59073a640cd7135acb826596aaab260136e5a768d45bd62051f13d3ed"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/audit_local.py",
+      "bytes": 19649,
+      "sha256": "1ad8aeb006ec4c0411c097d54afd78ba839fa24a8c1435498d80a4c181f0d7a0"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/finalize_local.py",
+      "bytes": 5264,
+      "sha256": "4f0917336d44dfd40e923dd72235543252297d8f408fa97849f2df937a6c0fb3"
+    }
+  ]
+}

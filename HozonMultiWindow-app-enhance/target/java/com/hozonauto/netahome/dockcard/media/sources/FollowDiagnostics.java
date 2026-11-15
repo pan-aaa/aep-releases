@@ -116,6 +116,31 @@ final class FollowDiagnostics {
             append("music_route",row);
         } catch(Throwable ignored) { }
     }
+    private static long delegateSequence,delegateLastAt,delegateSuppressed,delegateCount;
+    private static int delegateLastResult=-1,delegateLastConfirmation=-1;
+    private static long delegateLastSelection=-1,delegateLastConnection=-1,delegateLastCard=-1;
+    /** Dedicated bounded delegate reconciliation schema; shares this existing diagnostics queue. */
+    static synchronized void delegate(int result,long desktop,long card,long observation,int origin,
+            int metadataChanged,int playbackChanged,int confirmation) {
+        try {
+            if(result<0 || result>9 || desktop<=0 || card<0 || observation<0 || origin<0 || origin>3
+                    || metadataChanged<0 || metadataChanged>1 || playbackChanged<0 || playbackChanged>1
+                    || confirmation<0 || confirmation>2) return;
+            SelectionGuard.Stamp stamp=SelectionGuard.current();long now=SystemClock.elapsedRealtime();
+            if(delegateCount<Long.MAX_VALUE) delegateCount++;
+            boolean same=result==delegateLastResult && confirmation==delegateLastConfirmation
+                    && stamp.selectionEpoch==delegateLastSelection && stamp.connectionEpoch==delegateLastConnection && card==delegateLastCard;
+            if(same && delegateLastAt!=0 && now-delegateLastAt<30000L) { if(delegateSuppressed<Long.MAX_VALUE)delegateSuppressed++;return; }
+            delegateLastResult=result;delegateLastConfirmation=confirmation;delegateLastSelection=stamp.selectionEpoch;
+            delegateLastConnection=stamp.connectionEpoch;delegateLastCard=card;delegateLastAt=now;
+            if(delegateSequence<Long.MAX_VALUE)delegateSequence++;
+            append("music_delegate","v=1 pid="+android.os.Process.myPid()+" seq="+delegateSequence+" mono_ms="+now
+                    +" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch+" desktop="+desktop
+                    +" card="+card+" observation="+observation+" origin="+origin+" result="+result
+                    +" metadata_changed="+metadataChanged+" playback_changed="+playbackChanged+" confirmation="+confirmation
+                    +" count="+delegateCount+" suppressed="+delegateSuppressed+" dropped="+DROPPED.get());
+        } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
+    }
     private static void append(final String tag,final String row) {
         try { QUEUE.execute(new Runnable(){@Override public void run(){
             try { RoadTestLog.ssLog(tag,row); }

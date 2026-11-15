@@ -1,0 +1,12 @@
+{
+  "records": 0,
+  "invalid": 0,
+  "truncated": 0,
+  "over_row_budget": 0,
+  "input_bytes": 12424734,
+  "input_errors": [],
+  "duplicate_files": 0,
+  "skipped_files": 0,
+  "row_limit": 8192,
+  "limits": "Per-request numeric projection of at most three candidates under unchanged matching. id_group only describes equal positive directory IDs inside that one captured request; it is not a source track ID and cannot join tracks/requests/processes. album_relation: 0 missing or out of bound, 1 equal under existing normalization, 2 different; neither proves recording identity. duration and difference are metadata, not position. outcome 0 can precede selection failure. Partial input, budgets, suppression, queue/I/O failure and rotation can lose rows. No content, raw IDs or candidate names are exported. No runtime correctness is inferred."
+}

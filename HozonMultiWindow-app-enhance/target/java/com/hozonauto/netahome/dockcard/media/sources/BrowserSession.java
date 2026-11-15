@@ -180,6 +180,118 @@ final class BrowserSession {
             return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,expectedInstalled,publicRoute && !observedRoute);
         } catch(RuntimeException unavailable) { return null; }
     }
+    // Delegate outcomes: unchanged, refreshed, connecting, unknown, missing, replaced, ambiguous,
+    // identity rejected, public permission rejected, stale. High bits only mark snapshot changes.
+    private int delegateResult=-1,delegateConfirmed;
+    private long delegateAt;
+    private java.util.ArrayList<MediaSession.Token> delegateCandidates;
+    private SourceRuntime.CardLease delegateLease;
+    int delegateConfirmation() { return delegateConfirmed; }
+    private int delegateReset(int result) {
+        delegateResult=-1;delegateConfirmed=0;delegateAt=0;delegateCandidates=null;delegateLease=null;
+        return result;
+    }
+    private int delegateConfirm(int result,java.util.ArrayList<MediaSession.Token> candidates,SourceRuntime.CardLease lease) {
+        long now=android.os.SystemClock.elapsedRealtime();
+        boolean same=delegateResult==result && delegateLease==lease && delegateCandidates!=null
+                && delegateCandidates.size()==candidates.size() && delegateCandidates.containsAll(candidates);
+        if(!same) { delegateResult=result;delegateCandidates=candidates;delegateLease=lease;delegateAt=now;delegateConfirmed=1; }
+        else if(now>=delegateAt && now-delegateAt>=1500L) delegateConfirmed=2;
+        return result;
+    }
+    private boolean delegateIdentity() throws Exception {
+        android.content.pm.PackageManager pm=context.getPackageManager();
+        android.content.pm.ApplicationInfo app=pm.getApplicationInfo(entry.packageName,0);
+        android.content.pm.PackageInfo info=pm.getPackageInfo(entry.packageName,PackageManager.GET_SIGNING_CERTIFICATES);
+        int setting=pm.getApplicationEnabledSetting(entry.packageName);
+        if(!app.enabled || (app.flags&android.content.pm.ApplicationInfo.FLAG_SUSPENDED)!=0
+                || setting==PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                || setting==PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+                || setting==PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED
+                || expectedUid<0 || expectedUpdated<0 || expectedInstalled<0 || app.uid!=expectedUid
+                || info.firstInstallTime!=expectedInstalled || info.lastUpdateTime!=expectedUpdated) return false;
+        if(info.signingInfo==null) throw new IllegalStateException("delegate_signer_unknown");
+        if(info.signingInfo.hasMultipleSigners()) return false;
+        android.content.pm.Signature[] signatures=info.signingInfo.getApkContentsSigners();
+        if(signatures==null || signatures.length==0 || signatures[0]==null)
+            throw new IllegalStateException("delegate_signer_unknown");
+        if(signatures.length!=1) return false;
+        byte[] digest=java.security.MessageDigest.getInstance("SHA-256").digest(signatures[0].toByteArray());
+        StringBuilder hex=new StringBuilder(64);
+        for(byte value:digest) hex.append(Character.forDigit((value>>>4)&15,16)).append(Character.forDigit(value&15,16));
+        return entry.signerSha256.equals(hex.toString());
+    }
+    private static String delegateText(MediaMetadata value,String key) {
+        CharSequence text=value.getText(key);
+        if(text==null) return null;
+        if(text.length()>512) throw new IllegalArgumentException("delegate_metadata_bound");
+        return text.toString();
+    }
+    private static boolean delegateSameText(MediaMetadata a,MediaMetadata b,String key) {
+        String x=delegateText(a,key),y=delegateText(b,key);return x==null?y==null:x.equals(y);
+    }
+    private static boolean delegateSameMetadata(MediaMetadata a,MediaMetadata b) {
+        if(a==null || b==null) return a==b;
+        // Non-short-circuit comparisons validate every bounded field, even when an earlier one differs.
+        return delegateSameText(a,b,MediaMetadata.METADATA_KEY_MEDIA_ID)
+                & delegateSameText(a,b,MediaMetadata.METADATA_KEY_TITLE)
+                & delegateSameText(a,b,MediaMetadata.METADATA_KEY_ARTIST)
+                & delegateSameText(a,b,MediaMetadata.METADATA_KEY_ALBUM)
+                & a.getLong(MediaMetadata.METADATA_KEY_DURATION)==b.getLong(MediaMetadata.METADATA_KEY_DURATION);
+    }
+    private static boolean delegateSamePlayback(PlaybackState a,PlaybackState b) {
+        return a!=null && b!=null && a.getState()==b.getState() && a.getPosition()==b.getPosition()
+                && a.getLastPositionUpdateTime()==b.getLastPositionUpdateTime()
+                && Float.floatToIntBits(a.getPlaybackSpeed())==Float.floatToIntBits(b.getPlaybackSpeed())
+                && a.getActions()==b.getActions();
+    }
+    int reconcileDelegated(SelectedObservationOwner owner,SourceRuntime.CardLease lease) {
+        SelectionGuard.main();
+        if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
+        if(controller==null) return delegateReset(2);
+        try {
+            if(context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")!=PackageManager.PERMISSION_GRANTED)
+                return delegateReset(publicRoute?8:3);
+            if(!delegateIdentity()) return delegateReset(7);
+            MediaSessionManager manager=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            List<MediaController> raw=manager==null?null:manager.getActiveSessions(null);
+            if(raw==null || raw.size()>64) return delegateReset(3);
+            MediaController only=null;
+            java.util.ArrayList<MediaController> seen=new java.util.ArrayList<MediaController>();
+            java.util.ArrayList<MediaSession.Token> selected=new java.util.ArrayList<MediaSession.Token>();
+            for(MediaController actual:raw) {
+                if(actual==null || actual.getSessionToken()==null || actual.getPackageName()==null) return delegateReset(3);
+                boolean duplicate=false;
+                for(MediaController prior:seen) if(prior.getSessionToken().equals(actual.getSessionToken())) {
+                    if(!prior.getPackageName().equals(actual.getPackageName())) return delegateReset(7);
+                    duplicate=true;break;
+                }
+                if(duplicate) continue;
+                seen.add(actual);
+                if(entry.packageName.equals(actual.getPackageName())) { selected.add(actual.getSessionToken());only=actual; }
+            }
+            if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
+            // A complete readable list is required before declaring absence or ambiguity.
+            if(selected.size()>1) return delegateConfirm(6,selected,lease);
+            if(only==null) return delegateConfirm(4,selected,lease);
+            if(!controller.getSessionToken().equals(only.getSessionToken())) return delegateConfirm(5,selected,lease);
+            delegateReset(0);
+            MediaMetadata first=only.getMetadata(); PlaybackState nextState=only.getPlaybackState(); MediaMetadata next=only.getMetadata();
+            if(first==null || next==null || nextState==null || !delegateSameMetadata(first,next)) return delegateReset(3);
+            boolean metadataChanged=!delegateSameMetadata(metadata,next),playbackChanged=!delegateSamePlayback(state,nextState);
+            if(!delegateIdentity()) return delegateReset(7);
+            if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
+            if(!metadataChanged && !playbackChanged) return 0;
+            if(!valid()) return delegateReset(9);
+            if(metadataChanged) metadata=next;
+            state=nextState;
+            // No attach, callback registration, route ticket or transport command. Existing publication gates remain.
+            publish();
+            // publish rechecks continuation/follower authority and can close/return this route.
+            if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
+            return 1|(metadataChanged?256:0)|(playbackChanged?512:0);
+        } catch(Exception unavailable) { return delegateReset(3); }
+    }
     boolean matchesToken(MediaSession.Token expected) {
         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
     }

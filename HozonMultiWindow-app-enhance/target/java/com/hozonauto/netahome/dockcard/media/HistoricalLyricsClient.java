@@ -106,6 +106,8 @@ final class HistoricalLyricsClient {
         if (envelope.optInt("code", 200) != 200) throw new IOException("search_status");
         JSONObject result = envelope.optJSONObject("result");
         JSONArray songs = result == null ? null : result.optJSONArray("songs");
+        String sourceAlbum = normalizeAlbum(track.album);
+        int[] albumDecision = {0, sourceAlbum.isEmpty() ? 0 : 1, 0, 0, 0};
         try {
         observation[12] = songs == null ? 0 : Math.min(4, songs.length());
         if (songs == null || songs.length() == 0) {
@@ -113,7 +115,9 @@ final class HistoricalLyricsClient {
             throw new MatchFailure("search_empty", OfflineMusicDiagnostics.SEARCH_EMPTY);
         }
         long selected = 0, best = Long.MAX_VALUE;
-        boolean ambiguous = false;
+        long[] tiedIds = new long[3];
+        JSONObject[] tiedRows = new JSONObject[3];
+        int tiedCount = 0;
         boolean titleMatched = false, validCandidate = false, artistMatched = false;
         String title = normalize(track.title), artist = normalize(track.artist);
         for (int i = 0; i < Math.min(3, songs.length()); i++) {
@@ -143,9 +147,22 @@ final class HistoricalLyricsClient {
             artistMatched = true; observation[16]++;
             if (difference > 8000L) continue;
             observation[17]++;
-            if (difference < best) { selected = id; best = difference; ambiguous = false; }
-            else if (difference == best && selected != id) ambiguous = true;
+            if (difference < best) { selected = id; best = difference; tiedCount = 0; }
+            if (difference == best) { tiedIds[tiedCount] = id; tiedRows[tiedCount++] = song; }
         }
+        int distinct = 0;
+        for (int i = 0; i < tiedCount; i++) {
+            boolean seen = false;
+            for (int j = 0; j < i; j++) seen |= tiedIds[j] == tiedIds[i];
+            if (!seen) distinct++;
+        }
+        albumDecision[0] = distinct;
+        boolean ambiguous = distinct > 1;
+        if (ambiguous) {
+            albumDecision[4] = 3;
+            long narrowed = albumChoice(tiedRows, tiedIds, tiedCount, sourceAlbum, albumDecision);
+            if (narrowed > 0) { selected = narrowed; ambiguous = false; albumDecision[4] = 2; }
+        } else if (selected > 0) albumDecision[4] = 1;
         observation[18] = selected == 0 ? 1 : ambiguous ? 2 : 3;
         if (selected == 0) throw new MatchFailure("candidate_mismatch",
                 !titleMatched ? OfflineMusicDiagnostics.TITLE_MISMATCH
@@ -157,7 +174,54 @@ final class HistoricalLyricsClient {
         } finally {
             try { SearchCandidateDiagnostics.record(trace, songs, track, observation[18]); }
             catch (Throwable diagnosticUnavailable) { /* Preserve the original return or failure, including first class load. */ }
+            try { OfflineMusicDiagnostics.albumTie(trace, albumDecision); }
+            catch (Throwable diagnosticUnavailable) { /* Numeric observation cannot change the search result. */ }
         }
+    }
+
+    /** All rows are already eligible and share the original minimum duration difference. */
+    private static long albumChoice(JSONObject[] rows, long[] ids, int count, String source, int[] decision) {
+        String[] albums = new String[3];
+        for (int i = 0; i < count; i++) {
+            albums[i] = candidateAlbum(rows[i]);
+            if (albums[i].isEmpty()) return 0;
+            for (int j = 0; j < i; j++)
+                if (ids[j] == ids[i] && !albums[j].equals(albums[i])) return 0;
+        }
+        decision[2] = 1;
+        if (source.isEmpty()) return 0;
+        long selected = 0;
+        int matches = 0;
+        for (int i = 0; i < count; i++) {
+            boolean seen = false;
+            for (int j = 0; j < i; j++) seen |= ids[j] == ids[i];
+            if (!seen && source.equals(albums[i])) { matches++; selected = ids[i]; }
+        }
+        decision[3] = matches;
+        return matches == 1 ? selected : 0;
+    }
+
+    /** Both advertised fields must be real objects with readable, consistent string names. */
+    private static String candidateAlbum(JSONObject song) {
+        boolean first = song.has("album"), second = song.has("al");
+        if (!first && !second) return "";
+        String a = first ? albumField(song.opt("album")) : "";
+        String b = second ? albumField(song.opt("al")) : "";
+        if (first && a.isEmpty() || second && b.isEmpty() || first && second && !a.equals(b)) return "";
+        return first ? a : b;
+    }
+
+    private static String albumField(Object field) {
+        if (!(field instanceof JSONObject)) return "";
+        Object name = ((JSONObject) field).opt("name");
+        return name instanceof String ? normalizeAlbum((String) name) : "";
+    }
+
+    /** Keep punctuation and recording/version words; collapse whitespace only. */
+    private static String normalizeAlbum(String value) {
+        if (value == null || value.isEmpty() || value.length() > 512) return "";
+        return Normalizer.normalize(value, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT)
+                .replaceAll("[\\p{Z}\\s]+", " ").trim();
     }
 
     /** Numeric shape only. Raw values never leave this worker-local snapshot. */

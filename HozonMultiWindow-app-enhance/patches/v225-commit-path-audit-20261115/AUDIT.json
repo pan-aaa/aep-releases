@@ -1,0 +1,1482 @@
+{
+  "scope": "v225-prepare-commit-static-short-review",
+  "helper": {
+    "path": "HozonMultiWindow-app-enhance/patches/v225-mainline-integration-20261115/prepare_commit.py",
+    "bytes": 4798,
+    "sha256": "037835b821480348eda86f29be9ff07352b8c007387b4cd8b6bd4d94693cb2b5"
+  },
+  "qualification": "Independent derivation from actual frozen/final maps; pending aggregate and root approval were not fabricated. Helper not imported or executed.",
+  "helperUnchangedDuringRead": true,
+  "productionSnapshotChanges": 51,
+  "selectedExistingOrPending": 465,
+  "selectedExisting": 464,
+  "selectedBytes": 50298253,
+  "selectedExtensions": {
+    ".csv": 18,
+    ".diff": 23,
+    ".java": 17,
+    ".json": 219,
+    ".md": 58,
+    ".py": 79,
+    ".smali": 36,
+    ".stderr": 4,
+    ".stdout": 4,
+    ".txt": 7
+  },
+  "manifestShapes": [
+    {
+      "directory": "patches/v225-production-independent-review-20261115",
+      "shape": "list",
+      "payloads": 43
+    },
+    {
+      "directory": "patches/v225-production-standards-20261115",
+      "shape": "list",
+      "payloads": 10
+    },
+    {
+      "directory": "patches/v225-production-spec-20261115",
+      "shape": "list",
+      "payloads": 12
+    },
+    {
+      "directory": "patches/v225-release-preparation-20261115",
+      "shape": "files-mapping",
+      "payloads": 111
+    },
+    {
+      "directory": "patches/v225-release-freeze-20261115",
+      "shape": "files-mapping",
+      "payloads": 54
+    },
+    {
+      "directory": "patches/v225-release-preparation-20261115/materialized",
+      "shape": "files-mapping",
+      "payloads": 8
+    }
+  ],
+  "missingSelected": [
+    "HozonMultiWindow-app-enhance/patches/v225-release-freeze-20261115/REVIEW-RECEIPT.json"
+  ],
+  "selectedWorkPaths": [
+    "HozonMultiWindow-app-enhance/.work/feature-generation-ka_x46ao/report.json"
+  ],
+  "deniedSuffixPaths": [],
+  "indexEmpty": true,
+  "unrelated": [
+    {
+      "path": "HozonMultiWindow-app-enhance/docs/music-source-support.md",
+      "hashUnchanged": true,
+      "sizeUnchanged": true,
+      "selected": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/media-candidate-fusion-preflight-20261112/diff-SourceRuntime-6.txt",
+      "hashUnchanged": true,
+      "sizeUnchanged": true,
+      "selected": false
+    },
+    {
+      "path": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "hashUnchanged": true,
+      "sizeUnchanged": true,
+      "selected": false
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "path": ".work/feature-generation-ka_x46ao/report.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f"
+    },
+    {
+      "path": "docs/media-v225-v224-comparison.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "06b774c8bfde09e1a5104c529ca7f01a6af39277422f064823afd7e1a822927a"
+    },
+    {
+      "path": "docs/music-album-tie-schema.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "484a588b3790f934a05fba94a7694b413202977ca1e3b61903b792281a61542c"
+    },
+    {
+      "path": "docs/music-delegate-schema.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "b8ffc001aae2d22f71ac49cedd207578801c85659af4ab446ce686ac3a6cf696"
+    },
+    {
+      "path": "docs/music-external-membership.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "b5c680ca7a9ff592c4907cae2a005b13d3dacedd4810fa3fde9a7787033159b5"
+    },
+    {
+      "path": "docs/music-public-priority-policy.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "2f033cc720bc344b7a342926ebe666f771dbbce85f341c885c3c4ae4c383a3c3"
+    },
+    {
+      "path": "metadata/aep.json",
+      "exists": true,
+      "tracked": true,
+      "selected": true,
+      "sha256": "82130eb7390864fd89e366e065a73583c18253fae365bf8305e40450b0b8e201"
+    },
+    {
+      "path": "metadata/release-plan.json",
+      "exists": true,
+      "tracked": true,
+      "selected": true,
+      "sha256": "db3e4f9675010b1f7522c5733ffddedfef36ec725731d1c50d04cf0b845c2687"
+    },
+    {
+      "path": "patches/coldstart-combined-mainline-prep-20261115/SEAL.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "f6000ba9721cd82155d286ed9e70c2d88d1bdd1ebe3458f27021dc23c18be6cd"
+    },
+    {
+      "path": "patches/cross-app-authority-isolation-20261115/SEAL.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19"
+    },
+    {
+      "path": "patches/v225-album-implementation-spec-20261115-r2/BUILDER-CODE-REVIEW.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "1817c66d2ab7bf413cece82bc62f9eb333a738565ed32f80c2a39437f449f3d8"
+    },
+    {
+      "path": "patches/v225-album-implementation-spec-20261115-r2/RESULT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265"
+    },
+    {
+      "path": "patches/v225-album-implementation-standards-20261115-r2/RESULT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "4c003a3127b33341e12033903be52b5e71647b9847b09785a42101790fc1fd67"
+    },
+    {
+      "path": "patches/v225-album-implementation-standards-20261115/BUILDER-CODE-REVIEW.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "39b2f59a4922c48e237d153e5cc5c9ea0a2b51084c647611cc9110146be82dbc"
+    },
+    {
+      "path": "patches/v225-album-tie-resolution-20261115-r2/SEAL.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "ca53b606496bdfb2d343a0067012c7bff1b6e5201efcc67679faf56858c17f9e"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/RESULT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "a24aa71bb2eac0e8e6689110d83c76d611f2483863aec493088a51aaef026b78"
+    },
+    {
+      "path": "patches/v225-independent-spec-20261115/CROSS-APP-REVIEW.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "eccb1ca986639ac09250a34024c0b1520b66081c6c201b2c4a2c29233fc368df"
+    },
+    {
+      "path": "patches/v225-independent-standards-20261115/CROSS-APP-REVIEW.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "167e971294e28361a26a9f9ba3e149e63f692c7c8708de7114a0407837f09bbd"
+    },
+    {
+      "path": "patches/v225-mainline-application-audit-20261115/RESULT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "0123a991a2c0a8769bd9906f0669caec9d1dc91efcb2a871bf8fa160f0a49c26"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/ACCEPTANCE-STATUS.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "9d6ab75e8f338c2951c77a9fdb7def90d5ae3a78fadd2ecbb9ff382b1cb9c4ab"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/AEP-DESCRIPTION-PREFIX.txt",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "b33802ec326fe6a8a19310befdf8f0ec17d5fa3dc25b7068ad0810ef884c9c17"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION-AUDIT-RECEPTION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "39d55d1c203757528e9605b96f70cef3cbcbb36d72d31ca6ab8aa20a4a976baa"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION-CONTRACT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "ddafccca32ba8d59bd75de1952986c0bbdd8dedd283b515b5c11a180f1910f1c"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "47ffb82bc98ae7dea6c0eea297d6c06ac98a910352e66577f9aabd7291c5ad61"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/BUILDER-CODE-RECEPTION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "1cd54220e27c0d2643b323731c21e67ef3127b3cc44d2d7b291faf93b1bdbead"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/FINAL-PRODUCTION-SNAPSHOT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "b0a5291b7b0e5213cc1d4daa156e5bd5db5c5a3adf39a3fd80cab81d5a4487be"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/FINAL-RELEASE-INPUTS.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "4264e252a14b67a32239b785df3f78930e0e4358564c1b5cf27f4a40dedd4147"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/FORMAL-REVIEW-RECEPTION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "d02b2198c428f06ba141608be0de0aff63397688639bddbe9beb2b44b8f88802"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/GENERATION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "cd748cb3575bba9092fc02e813ae564a92c7dc664c15297e78c1ac8346fd2922"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/INTEGRATION-VERIFICATION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "6c6248e302234d3e71f03d012820a714c30f569c87e0c1a8a812fc0f4cd5ff7a"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/METADATA-APPLICATION.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "46492e2dbda262f12a1c5cf78f75cbf3d024294bb7cc80c1204fde9bfae80734"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/PRODUCTION-SNAPSHOT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "15060f35b6f8058a8869fb77c7cbb1a4ac8917ba4c0f5841d7d99f70fda0975a"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/PRODUCTION-VALIDATION-DRIVER.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "cc7237055349d21da63b18a5d0900a8bd532c93690c72e1a5b583a59d8c299d5"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/ROOT-BINDING-ATTEMPTS.md",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "3f50e50e31644c984b1495539686e7011998f6148428ae3b6f8bfe92dbdb3218"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/V225-METADATA-BINDING.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "aadaf9cab55754b58cdd71031c3c8b858ccbfb662c332284afa53af8388db61e"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/apply_mainline.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "a736d29af77c48d2b5ed3deb7d010b9b8ef4f7e286e3f574cb0e3d372795738f"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/apply_metadata.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "c5d013de604a0f5597ea6f26812a85394cf6561949d90bc41a978c8833f30f6d"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/finalize_business.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "7a97fb672bc10ae31c9b5ce1cf8c9b082f0057551f0281f94fee369ff47494f3"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/prepare_final_review.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "6040014c82b0ca3c7304a745c7aca990893354f29e1a5bbb514d578b63690d6b"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/receive_final_review.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "84f78888eef1c639fa17d69b10191ea428ecbff900e27d12fb2a84a2d182750f"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/validate_production.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "2ed4bb2d8c28d6e037020fad577d57996f4377268bfe6d13b8e319c627c2d954"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "6946e477e366c02c4297cfd995df64ac75aab373a6d9d28f285664d08ca434bf"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/validation-candidate/READBACK-MISMATCHES.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/validation-candidate/REPORT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "d6512a0b3430751a73b5efdcc09f0873c9e6a6ef49693e09dc9260139e946e0f"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "7ce2d0c19792b1a8969e659c798b0e28a05a8d19922dd530efe09bf906766aad"
+    },
+    {
+      "path": "patches/v225-release-freeze-20261115/MANIFEST.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "c711d6a904d14e04e717451ca0044c0c2f258949ca86804c5826041362dcc9bb"
+    },
+    {
+      "path": "patches/v225-release-freeze-20261115/SEAL.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "a3f3bd1a32d4d6bd471447f7401800e2c0b47a95b2c66b72205484db6a145910"
+    },
+    {
+      "path": "patches/v225-release-freeze-20261115/_v225_inputs.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304"
+    },
+    {
+      "path": "patches/v225-release-freeze-20261115/freeze_inputs.py",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8"
+    },
+    {
+      "path": "patches/v225-release-preparation-20261115/materialized/MANIFEST.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "ddbf14a7f7742996090fa4b8844ded01fe4519928c22e9d0ba49de1cecb43b48"
+    },
+    {
+      "path": "patches/v225-release-preparation-20261115/materialized/METADATA-CHANGES.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "871c0b8395894d37a26765bd7433129a8b41aea30f843eb2fe376fad8e65f422"
+    },
+    {
+      "path": "patches/v225-release-preparation-20261115/materialized/RESULT.json",
+      "exists": true,
+      "tracked": false,
+      "selected": true,
+      "sha256": "e8826ba45e89284774c5d95f24d70c8ca4db5f824b28e0843262083a47baed47"
+    }
+  ],
+  "missingRequiredEvidence": [],
+  "beforeFiles": [
+    {
+      "path": "metadata/release-preimages/multiwindow-05.33.33-20261106-185723972/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "6fed7c689c413dce047caa768fd4dc0aed9911d45858b182f21f9b3931c1d53f"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager$2.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "e4cf1b80286ae5ebb84b7566667745d5f6c0b3e0a7217cfdb8bfee25632a29e9"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper$3.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "3b608be6dda1b833482fd2eba343fb331b902bf3a8715503d3c02bc000d1c2f6"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/libs/carmanager/CarServiceHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "25dacfb05142fa378999d8d88f41a327f8542c0c8491671024d962b3c63e691d"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$10.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "88f3cf9682814b3c79a357b263eeddabee3dd7c27f8b01a275fb52948b997ad8"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread$1.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "5002644c6ae07df76269cea6b790c4530dab7696615b192ca96814fcafaa513c"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes3/com/hozonauto/sr/util/LooperUnityThread.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "7c620aa9bfcbdb04c329242728e2814098e76ee148d5c7b95868feb7e56a2079"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes3/com/hozonauto/sr/util/SrCardSwitcher.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "50d770803d447c06f5699557bcec66e97921f27d2d4398d3303cc89468de2f47"
+    },
+    {
+      "path": "patches/diagnostics-next-20261108/before-production/target/decoded/smali_classes3/com/hozonauto/sr/view/LeftCardWarnViewHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "944c2a11701662119106fb444b6a4ffbd8efc4ac2b4258d2ba5e9f81f99e0841"
+    },
+    {
+      "path": "patches/logging-hosts/smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "a9a5124944b8988fea198b08e23f3bc1b847b033d5521eaf029a811fc88081f6"
+    },
+    {
+      "path": "patches/logging-hosts/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "926cbb105bfcd89fd73be165b133c186ebbbf64198d859b20f61e41486522f9f"
+    },
+    {
+      "path": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "b6538af23fced583debc06be97c28259733a54af385e113a7bfd53227ec971a0"
+    },
+    {
+      "path": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "72f339dd8b0fe7eac0b9f388672e5bb266cc6d6b7341583ecd8031e314d95da9"
+    },
+    {
+      "path": "patches/logging-hosts/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "195c86d52034dfe56d1f196c8b8570d9f05afd1810a4262fc779712e7baea692"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/cardlist/CardRouterManager.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "1771903ed18ca6403b28967d945f3714059d7ab5fbb66189cb7e96c8a1f6d177"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "794e306a613dbc563f95eb7bfd4f9c7c5fcf932ffc0ef36f1daa8a1e63937791"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "a927be5c72c2beb85a1031d21f9604d78b8a3afc835e272146747d39e45bdeeb"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "78c478462d26f16647e5d159704f92c98fb6ca403de61aef054468c9a5fa1f41"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "22e5805015f642e2843a95e2e2ed9bbfae6bca3c62147db6ddbab80623606102"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "67027e35e5591514662fd93426712700a7cf70ac95c9b87b15347f13669ab2f9"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "622a7bf97d8c6c047eab8105688338fb67714f3fcc23cd1819eff834443ee176"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "b75f563dc09bb21a081ff50719fe178ea602c65b8c0adaaa124cdb754fe36829"
+    },
+    {
+      "path": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "b80d61b87e595d204c3dd344f6b2790ce190268e995f652e2e4aeafb764f93ba"
+    },
+    {
+      "path": "patches/mainline-media-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "56adad4f8ea87261f6f674e0a380ac9faf908d05acefff123c9b509ba003b98f"
+    },
+    {
+      "path": "patches/mainline-media-next-20261108/before-production/target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "5e9e507b1febd8cb69917e07b386d807008e18bfe188658500d08d5e981bb55f"
+    },
+    {
+      "path": "patches/media-candidate-fusion-preflight-20261112-r2/production-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "acce452ec6f7f447f1a40ad148496ad2a860ed1b1dec23b5a7f42bceac3faf9f"
+    },
+    {
+      "path": "patches/media-candidate-fusion-preflight-20261112-r2/production-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/-$$Lambda$SoundIconViewHelper$-PxrjilJysBbj5RnjTN8l_X0Cmw.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "e5797139b9ea01a5f9783a784fe3cb400abeabb3f68dd24eabfca304e9ca4efb"
+    },
+    {
+      "path": "patches/media-candidate-fusion-preflight-20261112-r2/production-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "ab490a58ec82f751a3d2585c4e227028a1ab9434a53a1f26193dc084dc321236"
+    },
+    {
+      "path": "patches/media-candidate-fusion-preflight-20261112-r2/production-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "65575fa96dcd849d428656058f33296172998a9c97c62b859d80c96fb2f2e42d"
+    },
+    {
+      "path": "patches/media-candidate-fusion-preflight-20261112-r2/production-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "264111a024925766fcf395bf50f2ed4270bdfd449d8106eae9a81fb264117224"
+    },
+    {
+      "path": "patches/media-next-20261108/before-netease/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "9f2f687273bdcb83f1316098ce68cfc953f29c38c2ddb4155c10011f4346fd29"
+    },
+    {
+      "path": "patches/sr-routing-release-tools-preparation-r3-20261111/execution/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity$12.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "81b63dd7502d9d2fac609d6890724247c85905c847b88611d03099d5a4180353"
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/bridge/bean/manager/MultiWindowDataManager.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "3075fcbc9f1c9c64fca39c8a0c639b302a4fd97d844be80796e5e6a1fada44ef"
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "a50818712d81f89452bcba614753a3208ea74727d7f75982e7cdf0f511957717"
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "af552c93512989695c44dc5f8b25881bcfa17a208d7bb249d2670dc2d1556098"
+    },
+    {
+      "path": "patches/v217-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes3/com/hozonauto/sr/view/UnityViewHelper.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "51f5817e80c16cafa15110e6f5209b4adb5469459267e39f1d1b105251d239ca"
+    },
+    {
+      "path": "patches/v218-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout$FlingRunnable.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "d396db12350a30a2e0f0dc073d49aae07964d396c80f1c98d1e1c9a430129686"
+    },
+    {
+      "path": "patches/v218-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$11.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "277e07642e3c77916c80873c55b717a8c6b53cd5841788246dadc72280369382"
+    },
+    {
+      "path": "patches/v218-mainline-integration-20261110/historical-preimages/target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/ThemeConstraintLayout$9.smali",
+      "exists": true,
+      "tracked": true,
+      "selected": false,
+      "sha256": "ecd034845d630196e4928fa0f0f9effca7f850817efad8365c81878bf1e61d4b"
+    }
+  ],
+  "missingBeforeFiles": [],
+  "candidateSealIdentitySupplements": [
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/coldstart-combined-mainline-prep-20261115/MANIFEST.json",
+      "bytes": 371604,
+      "sha256": "d418b96ebb10446c1223eb76aeeb5b228f26a581fa649a155d65a5841eed17bc",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/coldstart-combined-mainline-prep-20261115/RESULT.json",
+      "bytes": 2226,
+      "sha256": "e64b3f0cb36beed8a6626593e8f5056bf4c7c34a5b7d914ef2fda1b5de1c710d",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/cross-app-authority-isolation-20261115/MANIFEST.json",
+      "bytes": 368219,
+      "sha256": "b9f470c2bac9d914f6898f822c508b9f1610e5af3759670374150bbf4c4921f8",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/cross-app-authority-isolation-20261115/RESULT.json",
+      "bytes": 2382,
+      "sha256": "b4896adb873f6f8877fc9f24856b02df959883a31841844e4d4bcd6ac364964e",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-tie-resolution-20261115-r2/MANIFEST.json",
+      "bytes": 116143,
+      "sha256": "18c98ea6aa4aa6b1123cf1eee0cbcf1d9bb42c76eee207282631234b97ec614a",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-tie-resolution-20261115-r2/RESULT.json",
+      "bytes": 2070,
+      "sha256": "66ad2463a629c2519f7a9b48b2acbe1fbc76bd79fd7bf5ef8fe2c15d978df066",
+      "sealHashMatches": true,
+      "tracked": false,
+      "selected": true
+    }
+  ],
+  "binaryCandidates": [],
+  "nonUtf8Candidates": [],
+  "threadtimeRawLogCandidates": [],
+  "credentialCandidates": [],
+  "commandOutputs": [
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory.stderr",
+      "bytes": 0,
+      "jsonSummary": null
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory.stdout",
+      "bytes": 104,
+      "jsonSummary": {
+        "records": 1727,
+        "availability_records": 0,
+        "search_records": 0,
+        "search_rejected": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory.stderr",
+      "bytes": 0,
+      "jsonSummary": null
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory.stdout",
+      "bytes": 104,
+      "jsonSummary": {
+        "records": 1727,
+        "availability_records": 0,
+        "search_records": 0,
+        "search_rejected": 0,
+        "rejected": 0
+      }
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-files.stderr",
+      "bytes": 0,
+      "jsonSummary": null
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-files.stdout",
+      "bytes": 0,
+      "jsonSummary": null
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-mixed.stderr",
+      "bytes": 0,
+      "jsonSummary": null
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-mixed.stdout",
+      "bytes": 0,
+      "jsonSummary": null
+    }
+  ],
+  "csvSummaries": [
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/lyric_frames.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "document_seq",
+        "view_revision",
+        "frame_kind",
+        "frame_cause",
+        "raw_position_ms",
+        "projected_position_ms",
+        "sample_age_ms",
+        "speed_bucket",
+        "row_index",
+        "row_count",
+        "row_time_ms",
+        "previous_time_ms",
+        "next_time_ms",
+        "row_empty",
+        "previous_text_index",
+        "next_text_index",
+        "transition",
+        "frame_suppressed",
+        "frame_seq"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/music_follow.csv",
+      "header": [
+        "v",
+        "pid",
+        "mono_ms",
+        "reason",
+        "source",
+        "sessions",
+        "playing",
+        "tokens",
+        "selection",
+        "connection",
+        "count",
+        "dropped",
+        "origin",
+        "null_source",
+        "null_known",
+        "null_index",
+        "null_uid",
+        "null_updated"
+      ],
+      "rows": 573,
+      "maxCellChars": 8
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/neta_control.csv",
+      "header": [
+        "v",
+        "pid",
+        "process_mono",
+        "mono_ms",
+        "stage",
+        "reason",
+        "selection",
+        "connection",
+        "binding",
+        "track",
+        "request",
+        "command",
+        "protocol",
+        "favorite",
+        "repeat",
+        "shuffle",
+        "mode",
+        "busy",
+        "count",
+        "dropped"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/netease_availability.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "android_user",
+        "availability_seq",
+        "flag_read_seq",
+        "flag_value",
+        "helper_before",
+        "helper_after",
+        "source8_before",
+        "source8_after"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/search_candidates.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "track_duration_ms",
+        "returned_bucket",
+        "candidate_count",
+        "match_outcome",
+        "c0_id_group",
+        "c0_title_pass",
+        "c0_valid_pass",
+        "c0_artist_pass",
+        "c0_duration_ms",
+        "c0_duration_diff_ms",
+        "c0_album_relation",
+        "c0_eligible",
+        "c1_id_group",
+        "c1_title_pass",
+        "c1_valid_pass",
+        "c1_artist_pass",
+        "c1_duration_ms",
+        "c1_duration_diff_ms",
+        "c1_album_relation",
+        "c1_eligible",
+        "c2_id_group",
+        "c2_title_pass",
+        "c2_valid_pass",
+        "c2_artist_pass",
+        "c2_duration_ms",
+        "c2_duration_diff_ms",
+        "c2_album_relation",
+        "c2_eligible"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/search_diagnostics.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "title_chars",
+        "artist_chars",
+        "album_chars",
+        "title_cf",
+        "artist_cf",
+        "album_cf",
+        "title_controls",
+        "artist_controls",
+        "album_controls",
+        "title_edge_zwsp",
+        "artist_edge_zwsp",
+        "album_edge_zwsp",
+        "returned_bucket",
+        "examined",
+        "title_pass",
+        "valid_pass",
+        "artist_pass",
+        "duration_pass",
+        "match_outcome"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/selected_observation.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "desktop_epoch",
+        "card_epoch",
+        "observation_epoch",
+        "observed_track_epoch",
+        "intent_origin"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/strict_owner.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "desktop_epoch",
+        "card_epoch",
+        "owner_revision",
+        "owner_ticket",
+        "owner_cause",
+        "owner_route",
+        "owner_record",
+        "owner_pending"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/baseline-directory/timeline.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow"
+      ],
+      "rows": 1727,
+      "maxCellChars": 17
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/lyric_frames.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "document_seq",
+        "view_revision",
+        "frame_kind",
+        "frame_cause",
+        "raw_position_ms",
+        "projected_position_ms",
+        "sample_age_ms",
+        "speed_bucket",
+        "row_index",
+        "row_count",
+        "row_time_ms",
+        "previous_time_ms",
+        "next_time_ms",
+        "row_empty",
+        "previous_text_index",
+        "next_text_index",
+        "transition",
+        "frame_suppressed",
+        "frame_seq"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/music_follow.csv",
+      "header": [
+        "v",
+        "pid",
+        "mono_ms",
+        "reason",
+        "source",
+        "sessions",
+        "playing",
+        "tokens",
+        "selection",
+        "connection",
+        "count",
+        "dropped",
+        "origin",
+        "null_source",
+        "null_known",
+        "null_index",
+        "null_uid",
+        "null_updated"
+      ],
+      "rows": 573,
+      "maxCellChars": 8
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/neta_control.csv",
+      "header": [
+        "v",
+        "pid",
+        "process_mono",
+        "mono_ms",
+        "stage",
+        "reason",
+        "selection",
+        "connection",
+        "binding",
+        "track",
+        "request",
+        "command",
+        "protocol",
+        "favorite",
+        "repeat",
+        "shuffle",
+        "mode",
+        "busy",
+        "count",
+        "dropped"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/netease_availability.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "android_user",
+        "availability_seq",
+        "flag_read_seq",
+        "flag_value",
+        "helper_before",
+        "helper_after",
+        "source8_before",
+        "source8_after"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/search_candidates.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "track_duration_ms",
+        "returned_bucket",
+        "candidate_count",
+        "match_outcome",
+        "c0_id_group",
+        "c0_title_pass",
+        "c0_valid_pass",
+        "c0_artist_pass",
+        "c0_duration_ms",
+        "c0_duration_diff_ms",
+        "c0_album_relation",
+        "c0_eligible",
+        "c1_id_group",
+        "c1_title_pass",
+        "c1_valid_pass",
+        "c1_artist_pass",
+        "c1_duration_ms",
+        "c1_duration_diff_ms",
+        "c1_album_relation",
+        "c1_eligible",
+        "c2_id_group",
+        "c2_title_pass",
+        "c2_valid_pass",
+        "c2_artist_pass",
+        "c2_duration_ms",
+        "c2_duration_diff_ms",
+        "c2_album_relation",
+        "c2_eligible"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/search_diagnostics.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "title_chars",
+        "artist_chars",
+        "album_chars",
+        "title_cf",
+        "artist_cf",
+        "album_cf",
+        "title_controls",
+        "artist_controls",
+        "album_controls",
+        "title_edge_zwsp",
+        "artist_edge_zwsp",
+        "album_edge_zwsp",
+        "returned_bucket",
+        "examined",
+        "title_pass",
+        "valid_pass",
+        "artist_pass",
+        "duration_pass",
+        "match_outcome"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/selected_observation.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "desktop_epoch",
+        "card_epoch",
+        "observation_epoch",
+        "observed_track_epoch",
+        "intent_origin"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/strict_owner.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow",
+        "desktop_epoch",
+        "card_epoch",
+        "owner_revision",
+        "owner_ticket",
+        "owner_cause",
+        "owner_route",
+        "owner_record",
+        "owner_pending"
+      ],
+      "rows": 0,
+      "maxCellChars": 0
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-album-implementation-standards-20261115-r2/real-replay/r2-directory/timeline.csv",
+      "header": [
+        "v",
+        "process",
+        "source",
+        "package",
+        "selection",
+        "connection",
+        "flow",
+        "request",
+        "wall_ms",
+        "mono_ms",
+        "stage",
+        "reason",
+        "count",
+        "queue_dropped",
+        "io_failures_before",
+        "lock_contentions_before",
+        "rotations_before",
+        "source_overflow"
+      ],
+      "rows": 1727,
+      "maxCellChars": 17
+    }
+  ],
+  "readBoundary": "Read only helper and selected/referenced commit evidence; no production inventory, final audit, build, unit test, device action, or Git mutation."
+}

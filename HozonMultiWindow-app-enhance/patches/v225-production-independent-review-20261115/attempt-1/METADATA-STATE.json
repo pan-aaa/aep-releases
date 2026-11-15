@@ -1,0 +1,18 @@
+{
+  "status": "passed-independent-static-cumulative-contract",
+  "reviewedFlagAtAudit": false,
+  "releasePlanSha256": "db3e4f9675010b1f7522c5733ffddedfef36ec725731d1c50d04cf0b845c2687",
+  "cumulativeBaseline": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "cumulativeWhitelist": 248,
+  "descriptionTailPreserved": true,
+  "metadataChangesOnly": [
+    "metadata/aep.json",
+    "metadata/release-plan.json"
+  ],
+  "actualBeforeAfterBackupsMatched": true,
+  "originalReleaseGatesPassed": true
+}

@@ -36,7 +36,7 @@ final class PlaybackSourceFollower implements Runnable {
     /** Reconcile public facts without recovery/selection. A proved same-token pause may continue. */
     boolean seedContinued(SelectedObservationOwner.Proof proof) {
         SelectionGuard.main();
-        if(!active() || proof==null || oemConflict || !proof.issuer.seedPermitted(proof)
+        if(!active() || proof==null || !proof.issuer.seedPermitted(proof)
                 || suppressed!=null && suppressed.equals(proof.token)) return false;
         if(continuationSeed!=null) clearContinued(continuationSeed);
         ArrayList<Watch> before=new ArrayList<Watch>(watches);
@@ -87,7 +87,6 @@ final class PlaybackSourceFollower implements Runnable {
             Sample facts = read(true); last = facts;
             if (facts.playing == 0 && facts.reason == FollowDiagnostics.NO_PLAYING) { suppressed = null; oemConflict = false; }
             if (facts.reason != FollowDiagnostics.OK) { reject(facts); return; }
-            if (oemConflict) { reject(facts.withReason(FollowDiagnostics.OEM_CONFLICT)); return; }
             if (suppressed != null && suppressed.equals(facts.only.token)) {
                 pendingToken = null; log(FollowDiagnostics.MANUAL, facts.entry.uiId, facts); return;
             }
@@ -118,7 +117,7 @@ final class PlaybackSourceFollower implements Runnable {
     /** Also used synchronously before metadata publication and explicit control of an automatic binding. */
     boolean permits(MediaController actual) {
         SelectionGuard.main();
-        if (!active() || actual == null || oemConflict) return false;
+        if (!active() || actual == null) return false;
         Sample facts = read(false);
         boolean allowed = (facts.reason == FollowDiagnostics.OK || facts.reason == FollowDiagnostics.NO_PLAYING)
                 && facts.only != null && facts.only.token.equals(actual.getSessionToken())
@@ -162,7 +161,8 @@ final class PlaybackSourceFollower implements Runnable {
         catch (RuntimeException unreadable) { reason = FollowDiagnostics.UNREADABLE; }
         Sample facts = new Sample(reason, count, playing, 0, null, SourceCatalog.byUi(id), 2);
         if (playing > 0 || (oemConflict && reason != FollowDiagnostics.OK)) {
-            oemConflict = true; pendingToken = null; SourceRuntime.followUnavailable(this);
+            // This notice has no OEM authority; independent public evidence remains intact.
+            oemConflict = true;
             SourceRuntime.routeOemDecision(trace,id,32+reason,count,playing,externalSelected);
             log(FollowDiagnostics.OEM_CONFLICT, id, facts); return false;
         }
@@ -206,7 +206,10 @@ final class PlaybackSourceFollower implements Runnable {
                 Watch value = watch(actual.getSessionToken());
                 if (value == null) {
                     if (!reconcile) return new Sample(FollowDiagnostics.CHANGED, raw.size(), 0, 0, null, null);
-                    value = new Watch(actual); watches.add(value); value.controller.registerCallback(value.callback, main);
+                    value = new Watch(actual);
+                    // An incomplete first capture is not an identity anchor. Retry on a later real scan.
+                    if (!value.captureComplete()) return new Sample(FollowDiagnostics.UNREADABLE, raw.size(), 0, 0, null, null);
+                    watches.add(value); value.controller.registerCallback(value.callback, main);
                 }
                 if (!value.packageName.equals(actual.getPackageName())) return new Sample(FollowDiagnostics.IDENTITY, raw.size(), 0, 0, value, null);
                 if (!present.contains(value)) present.add(value);
@@ -307,6 +310,7 @@ final class PlaybackSourceFollower implements Runnable {
             } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { }
             uid = identityUid; updated = identityUpdated; installed = identityInstalled;
         }
+        boolean captureComplete() { return uid >= 0 && updated >= 0 && installed >= 0; }
         boolean identity() {
             if (destroyed || replaced || uid < 0 || updated < 0 || installed < 0) return false;
             try {

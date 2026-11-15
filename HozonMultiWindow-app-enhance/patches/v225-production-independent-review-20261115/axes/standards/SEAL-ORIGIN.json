@@ -1,0 +1,19 @@
+{
+  "scope": "v225-unified-production-and-metadata-independent-review",
+  "axis": "Standards",
+  "status": "sealed-independent-static-standards-review",
+  "files": 10,
+  "bytes": 3426921,
+  "manifestSha256": "04f51fa0400482a10d27fb6db10ab3185524643d0587ca2eaba15ae19a4d2595",
+  "resultSha256": "53302cb0c916ca691e1948cc439ee51c3a9c319d5790483db546e3ba68546264",
+  "reviewSha256": "c26f5345f5d868607d615f4b349a0b52579ef555e5316da4e6bdd904cf374fcf",
+  "productionSnapshotSha256": "64cf05170680280a501bbe4c8284d239618dbcc31fd9758178ea0730fd75bef9",
+  "rootPinsSha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+  "productionWritten": false,
+  "metadataWritten": false,
+  "runtimeVerified": false,
+  "fullReflectionAbiVerified": false,
+  "crossAppOemFixed": false,
+  "newApkBuiltByReviewer": false,
+  "releaseApprovedByReviewer": false
+}

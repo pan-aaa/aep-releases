@@ -1,0 +1,56 @@
+{
+  "status": "passed-candidate-preparation-only",
+  "syntaxParsedSources": {
+    "_v225_inputs.py": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+    "freeze_inputs.py": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+    "seal.py": "384df845f662cf197d7cb7edc80e61def05232a77b41907d56865d1e45b54598",
+    "verify_candidate.py": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1"
+  },
+  "realHelpCommand": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-release-freeze-20261115\\freeze_inputs.py",
+    "--help"
+  ],
+  "realHelpExitCode": 0,
+  "helpStdoutSha256": "59296ec49d3c75929113361d548247d8395f4676a1248f589ba49e77031cb214",
+  "helpStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "originFiles": 11,
+  "materializedManifestSha256": "ddbf14a7f7742996090fa4b8844ded01fe4519928c22e9d0ba49de1cecb43b48",
+  "materializedResultSha256": "e8826ba45e89284774c5d95f24d70c8ca4db5f824b28e0843262083a47baed47",
+  "actualMaterializedWhitelist": 248,
+  "maxReaders": 8,
+  "astAdaptationSha256": "67f6556402565dbc1eeb4255612e16a3f6f40198b69739432e4612951b20afe9",
+  "changedDriverFunctions": [
+    "check_owner_flags",
+    "main",
+    "parser_for_cli",
+    "validate",
+    "verify_business",
+    "verify_metadata",
+    "verify_review"
+  ],
+  "actualHostDefinitions": 11312,
+  "rootParameters": {
+    "path": "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+    "sha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8"
+  },
+  "sources": 47,
+  "generatedClasses": 207,
+  "sdkDefinitions": 6270,
+  "parallelInventoryExecuted": false,
+  "fullInventoryExecuted": false,
+  "finalReviewVerified": false,
+  "approvalExecuted": false,
+  "freezeExecuted": false,
+  "checkModeExecuted": false,
+  "fullBuildStarted": false,
+  "productionWritten": false,
+  "unitTestsRun": false,
+  "syntheticInputs": 0,
+  "gitCommands": 0,
+  "deviceOperations": 0,
+  "boundary": "Real source/candidate rehash, AST and actual --help only. No approve/freeze/check/build, no complete production scan while root metadata application is running. Parallel path-scope equivalence is documented and still needs final independent review."
+}

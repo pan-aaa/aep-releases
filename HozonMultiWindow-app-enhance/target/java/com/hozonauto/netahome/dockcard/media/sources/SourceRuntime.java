@@ -765,6 +765,28 @@ public final class SourceRuntime {
             }
         }
     }
+    static boolean delegateCurrent(SelectedObservationOwner caller,BrowserSession route,SelectionGuard.Stamp stamp,CardLease lease) {
+        return observation==caller && caller!=null && caller.alive() && lease==cardLease
+                && cardLeaseCurrent(lease,true) && holder.get()==lease.holder.get()
+                && browser==route && route!=null && !route.closed() && SelectionGuard.accepts(stamp)
+                && caller.selectedIntent(SourceCatalog.byUi(stamp.uiId));
+    }
+    /** Passive compensation for lost callbacks; never starts a Browser, selects a source or controls playback. */
+    static void reconcileDelegated(SelectedObservationOwner caller) {
+        SelectionGuard.main();
+        BrowserSession route=browser; CardLease lease=cardLease; SelectionGuard.Stamp stamp=SelectionGuard.current();
+        if(!delegateCurrent(caller,route,stamp,lease)) { if(caller==observation && caller!=null) caller.delegateDiagnostic(9,0,0,0); return; }
+        int packed=route.reconcileDelegated(caller,lease),result=packed&255;
+        caller.delegateDiagnostic(result,(packed&256)==0?0:1,(packed&512)==0?0:1,route.delegateConfirmation());
+        if(!delegateCurrent(caller,route,stamp,lease)) return;
+        boolean lost=(result==4 || result==5 || result==6) && route.delegateConfirmation()==2;
+        if(!lost && result!=7 && result!=8) return;
+        // Keep the current stamp while returning its exact proof. Only the later accepted Owner proof reconnects.
+        route.returnObservationBeforeRetirement();
+        if(browser!=route || observation!=caller || !SelectionGuard.accepts(stamp)) return;
+        route.close(); browser=null; cancelSeek(); followedToken=null;
+        clear("等待选中音源的媒体会话");
+    }
     static void browserRouteFailed(BrowserSession route,SelectedObservationOwner.Proof proof,SelectionGuard.Stamp stamp,boolean destroyed) {
         if(browser!=route || observation==null || !SelectionGuard.accepts(stamp)) return;
         if(proof!=null) {

@@ -1,0 +1,134 @@
+{
+  "scope": "v225-metadata-candidate-inputs",
+  "sourceThreadId": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "revision": "V2.0.25",
+  "businessInputsFinalized": true,
+  "productionReviewed": false,
+  "generation": {
+    "path": ".work/feature-generation-ka_x46ao/report.json",
+    "sha256": "974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f"
+  },
+  "validation": {
+    "path": "patches/v225-mainline-integration-20261115/validation-candidate/REPORT.json",
+    "sha256": "d6512a0b3430751a73b5efdcc09f0873c9e6a6ef49693e09dc9260139e946e0f"
+  },
+  "sourceSnapshot": {
+    "path": "patches/v225-mainline-integration-20261115/PRODUCTION-SNAPSHOT.json",
+    "sha256": "15060f35b6f8058a8869fb77c7cbb1a4ac8917ba4c0f5841d7d99f70fda0975a"
+  },
+  "actualHostInputs": {
+    "path": "patches/v225-mainline-integration-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+    "sha256": "6946e477e366c02c4297cfd995df64ac75aab373a6d9d28f285664d08ca434bf"
+  },
+  "abi": {
+    "path": "patches/v225-mainline-integration-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+    "sha256": "7ce2d0c19792b1a8969e659c798b0e28a05a8d19922dd530efe09bf906766aad"
+  },
+  "readbackMismatches": {
+    "path": "patches/v225-mainline-integration-20261115/validation-candidate/READBACK-MISMATCHES.json",
+    "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "evidence": [
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION.json",
+      "sha256": "47ffb82bc98ae7dea6c0eea297d6c06ac98a910352e66577f9aabd7291c5ad61"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION-CONTRACT.json",
+      "sha256": "ddafccca32ba8d59bd75de1952986c0bbdd8dedd283b515b5c11a180f1910f1c"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/GENERATION.json",
+      "sha256": "cd748cb3575bba9092fc02e813ae564a92c7dc664c15297e78c1ac8346fd2922"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/FORMAL-REVIEW-RECEPTION.json",
+      "sha256": "d02b2198c428f06ba141608be0de0aff63397688639bddbe9beb2b44b8f88802"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/APPLICATION-AUDIT-RECEPTION.json",
+      "sha256": "39d55d1c203757528e9605b96f70cef3cbcbb36d72d31ca6ab8aa20a4a976baa"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/BUILDER-CODE-RECEPTION.json",
+      "sha256": "1cd54220e27c0d2643b323731c21e67ef3127b3cc44d2d7b291faf93b1bdbead"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/PRODUCTION-VALIDATION-DRIVER.json",
+      "sha256": "cc7237055349d21da63b18a5d0900a8bd532c93690c72e1a5b583a59d8c299d5"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/ACCEPTANCE-STATUS.md",
+      "sha256": "9d6ab75e8f338c2951c77a9fdb7def90d5ae3a78fadd2ecbb9ff382b1cb9c4ab"
+    },
+    {
+      "path": "patches/v225-mainline-application-audit-20261115/RESULT.json",
+      "sha256": "0123a991a2c0a8769bd9906f0669caec9d1dc91efcb2a871bf8fa160f0a49c26"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/RESULT.json",
+      "sha256": "a24aa71bb2eac0e8e6689110d83c76d611f2483863aec493088a51aaef026b78"
+    },
+    {
+      "path": "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md",
+      "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac"
+    },
+    {
+      "path": "patches/coldstart-combined-mainline-prep-20261115/SEAL.json",
+      "sha256": "f6000ba9721cd82155d286ed9e70c2d88d1bdd1ebe3458f27021dc23c18be6cd"
+    },
+    {
+      "path": "patches/cross-app-authority-isolation-20261115/SEAL.json",
+      "sha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19"
+    },
+    {
+      "path": "patches/v225-album-tie-resolution-20261115-r2/SEAL.json",
+      "sha256": "ca53b606496bdfb2d343a0067012c7bff1b6e5201efcc67679faf56858c17f9e"
+    },
+    {
+      "path": "patches/v225-independent-standards-20261115/CROSS-APP-REVIEW.json",
+      "sha256": "167e971294e28361a26a9f9ba3e149e63f692c7c8708de7114a0407837f09bbd"
+    },
+    {
+      "path": "patches/v225-album-implementation-standards-20261115-r2/RESULT.json",
+      "sha256": "4c003a3127b33341e12033903be52b5e71647b9847b09785a42101790fc1fd67"
+    },
+    {
+      "path": "patches/v225-independent-spec-20261115/CROSS-APP-REVIEW.json",
+      "sha256": "eccb1ca986639ac09250a34024c0b1520b66081c6c201b2c4a2c29233fc368df"
+    },
+    {
+      "path": "patches/v225-album-implementation-spec-20261115-r2/RESULT.json",
+      "sha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265"
+    },
+    {
+      "path": "patches/v225-album-implementation-standards-20261115/BUILDER-CODE-REVIEW.json",
+      "sha256": "39b2f59a4922c48e237d153e5cc5c9ea0a2b51084c647611cc9110146be82dbc"
+    },
+    {
+      "path": "patches/v225-album-implementation-spec-20261115-r2/BUILDER-CODE-REVIEW.json",
+      "sha256": "1817c66d2ab7bf413cece82bc62f9eb333a738565ed32f80c2a39437f449f3d8"
+    },
+    {
+      "path": "docs/music-album-tie-schema.md",
+      "sha256": "484a588b3790f934a05fba94a7694b413202977ca1e3b61903b792281a61542c"
+    },
+    {
+      "path": "docs/music-delegate-schema.md",
+      "sha256": "b8ffc001aae2d22f71ac49cedd207578801c85659af4ab446ce686ac3a6cf696"
+    },
+    {
+      "path": "docs/music-external-membership.md",
+      "sha256": "b5c680ca7a9ff592c4907cae2a005b13d3dacedd4810fa3fde9a7787033159b5"
+    },
+    {
+      "path": "docs/music-public-priority-policy.md",
+      "sha256": "2f033cc720bc344b7a342926ebe666f771dbbce85f341c885c3c4ae4c383a3c3"
+    },
+    {
+      "path": "patches/v225-mainline-integration-20261115/INTEGRATION-VERIFICATION.json",
+      "sha256": "6c6248e302234d3e71f03d012820a714c30f569c87e0c1a8a812fc0f4cd5ff7a"
+    }
+  ],
+  "trustedPreimages": {}
+}

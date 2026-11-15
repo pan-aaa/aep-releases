@@ -1,0 +1,62 @@
+[
+  {
+    "path": "actual-album-source.diff",
+    "bytes": 23264,
+    "sha256": "4b655e4e9dc4eeed63afc775b48c612d32bb23fac2b3bb40d3c5cb59c2e3910e"
+  },
+  {
+    "path": "actual-builder-source.diff",
+    "bytes": 50925,
+    "sha256": "574a816dec2fdf1315667f463a32bcecf7a070c694bd33a61d09b15fb8fdd563"
+  },
+  {
+    "path": "album-directory.json",
+    "bytes": 2253,
+    "sha256": "66a599d0b4b3773846af9909533506c220ce8baf1352d246062f5b24bb903a48"
+  },
+  {
+    "path": "album-duplicates.json",
+    "bytes": 2253,
+    "sha256": "cac969fe2aefbc3cb583d087fd07ef32eb87417efad7c914c20fea792cc49535"
+  },
+  {
+    "path": "ALBUM-EVIDENCE.json",
+    "bytes": 70672,
+    "sha256": "86f37ea1e7c2c13f6455f26200b46e24aa07766d5b115c58e47e62ecea53c8d8"
+  },
+  {
+    "path": "album-files.json",
+    "bytes": 2252,
+    "sha256": "b75ce0da5254faf45eade2d3724b7aace2e2760d6f0d686c67d296172be9bbc4"
+  },
+  {
+    "path": "album-source-cap.json",
+    "bytes": 2057,
+    "sha256": "d18d955c28cce8791402c058c64521086ea1e10a1e5a816cae6919b91e7621fe"
+  },
+  {
+    "path": "BUILDER-CODE-REVIEW.json",
+    "bytes": 11695,
+    "sha256": "1817c66d2ab7bf413cece82bc62f9eb333a738565ed32f80c2a39437f449f3d8"
+  },
+  {
+    "path": "BUILDER-CODE-REVIEW.md",
+    "bytes": 546,
+    "sha256": "eef488f37dd0ae6f8ae92d4071a81f2bc8917da355563d957f028bebce9ad664"
+  },
+  {
+    "path": "BUILDER-EVIDENCE.json",
+    "bytes": 9452,
+    "sha256": "3f8d3b8d0a242bb9dbb5cad786db38d129e99f2cb9d00277f881bb4307709375"
+  },
+  {
+    "path": "RESULT.json",
+    "bytes": 4662,
+    "sha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265"
+  },
+  {
+    "path": "REVIEW.md",
+    "bytes": 511,
+    "sha256": "c22002586d4a896d691dfeacefd7b81d5c3ca013ed17f2a3161e12cfd4aa1265"
+  }
+]

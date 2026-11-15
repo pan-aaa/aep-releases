@@ -1,0 +1,19 @@
+{
+  "status": "received-independent-v225-static-review",
+  "reviewDirectory": "patches/v225-production-independent-review-20261115",
+  "reviewScope": "v225-unified-production-and-metadata-independent-review",
+  "reviewResultSha256": "59f04dad7d0895387865d427e8f82eac2492f83c2fc871cf6bc46efc92d09cdc",
+  "reviewSealSha256": "026b811a7203ea39256c9e2caa4c66ab86991bf91f21e2587b6536987e0ff6ff",
+  "manifestSha256": "8f7a983b1666630fc4f24ada62af3325c0c0e4dcb7b3a9edc8f45d2ded9202bf",
+  "payloadFiles": 43,
+  "payloadBytes": 13894273,
+  "productionInputs": 14729,
+  "rootPinsSha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+  "productionUnchanged": true,
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

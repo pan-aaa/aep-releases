@@ -1,0 +1,23 @@
+{
+  "scope": "v225-album-r2-and-builder-code-independent-spec-review",
+  "axis": "Spec",
+  "priorityCounts": {
+    "P1": 0,
+    "P2": 0
+  },
+  "files": 12,
+  "bytes": 180542,
+  "manifestSha256": "5ed04f5194e248bda592e93fc6de7d15d12960f2772296b55119c01cc5b9eb22",
+  "resultSha256": "a5c2324050e143a81a2840bdfa31eaf56aed73920d61b81265df8b52a0130265",
+  "reviewSha256": "c22002586d4a896d691dfeacefd7b81d5c3ca013ed17f2a3161e12cfd4aa1265",
+  "builderReviewSha256": "1817c66d2ab7bf413cece82bc62f9eb333a738565ed32f80c2a39437f449f3d8",
+  "builderReviewTextSha256": "eef488f37dd0ae6f8ae92d4071a81f2bc8917da355563d957f028bebce9ad664",
+  "productionWritten": false,
+  "candidateWritten": false,
+  "builderStagesExecuted": 0,
+  "unitTestsRun": false,
+  "syntheticInputs": 0,
+  "runtimeVerified": false,
+  "wholeReleaseReviewPassed": false,
+  "releaseApproved": false
+}

@@ -1,0 +1,178 @@
+--- patches/v224-release-freeze-20261113/freeze_inputs.py
++++ patches/v225-release-freeze-20261115/freeze_inputs.py
+@@ -1,4 +1,4 @@
+-"""Approve, freeze, or check the independently reviewed V224 inputs; no build entry."""
++"""Approve, freeze, or check the independently reviewed V225 inputs; no build entry."""
+ from pathlib import Path
+ from concurrent.futures import ThreadPoolExecutor
+ import argparse
+@@ -7,20 +7,14 @@
+ import re
+ import subprocess
+ import sys
++from _v225_inputs import add_arguments, load
+ 
+ P = Path(__file__).absolute().parent
+ R = P.parents[1]
+-I = R / 'patches/oem-package-diagnostics-mainline-20261113'
+-V = R / 'patches/v224-production-independent-review-20261113'
+-C = R / 'patches/v224-release-preparation-20261113/materialized'
+ PY = Path('E:/WorkBuddy/resources/vendor/python/python.exe')
+-REVISION = 'V2.0.24'
+-ROOT_THREAD = '01a1b16b-8c6a-7ee3-92f2-d395f939e163'
++REVISION = 'V2.0.25'
++ROOT_THREAD = '01a1de30-b0e5-7c60-a4f1-314b6aa48cb0'
+ BUILD_OWNER = '01a1b52c-b023-7ea1-a393-445e36c96569'
+-GENERATION = '.work/feature-generation-_ir66ndk/report.json'
+-GENERATION_SHA = 'c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6'
+-VALIDATION_SHA = 'e2adb86874fa116b78f89b5e46afb7ef1e2519d518361fc5d3d5556f60c85a50'
+-BUSINESS_BINDING_SHA = '2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e'
+ PREVIOUS = dict(path='out/multiwindow-05.33.33-20261106-185723972.json',
+                 sha256='edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f',
+                 buildId='multiwindow-05.33.33-20261106-185723972')
+@@ -178,9 +172,9 @@
+ 
+ 
+ def verify_business(evidence, final_inputs):
+-    add_evidence(evidence, I / 'V224-METADATA-BINDING.json', BUSINESS_BINDING_SHA)
+-    binding = read(I / 'V224-METADATA-BINDING.json')
+-    require(binding['scope'] == 'v224-metadata-candidate-inputs'
++    add_evidence(evidence, I / 'V225-METADATA-BINDING.json', BUSINESS_BINDING_SHA)
++    binding = read(I / 'V225-METADATA-BINDING.json')
++    require(binding['scope'] == 'v225-metadata-candidate-inputs'
+             and binding['sourceThreadId'] == ROOT_THREAD and binding['revision'] == REVISION
+             and binding['businessInputsFinalized'] is True and binding['productionReviewed'] is False,
+             'Wrong final business binding')
+@@ -194,7 +188,7 @@
+     require(binding['evidence'], 'Missing business evidence')
+     validation = read(I / 'validation-candidate/REPORT.json')
+     require(validation['status'] == 'passed' and validation['sourceGenerationSha256'] == GENERATION_SHA
+-            and validation['generatedClasses'] == validation['selectedClasses'] == 205
++            and validation['generatedClasses'] == validation['selectedClasses'] == CLASS_COUNT
+             and validation['strictDebugOnlyReadbackEqual'] is True
+             and validation['actualTargetUnchangedDuringValidation'] is True, 'Validation incomplete')
+     commands = validation['commands']
+@@ -215,17 +209,19 @@
+     for name, digest in manifest['files'].items():
+         add_evidence(evidence, located(name, C), digest)
+     add_evidence(evidence, C / 'MANIFEST.json')
+-    require((C / 'ROOT-BINDING.json').read_bytes() == (I / 'V224-METADATA-BINDING.json').read_bytes(),
++    require((C / 'ROOT-BINDING.json').read_bytes() == (I / 'V225-METADATA-BINDING.json').read_bytes(),
+             'Materialized binding differs')
+     materialized = read(C / 'RESULT.json')
++    require(materialized['rootParameters'] == CONFIGURATION['parameterBinding'],
++            'Materialized root parameter binding differs')
+     require(materialized['revision'] == REVISION and materialized['reviewed'] is False
+             and materialized['productionWritten'] is False and materialized['fullBuildStarted'] is False
+-            and materialized['sources'] == 46 and materialized['generatedClasses'] == 205,
++            and materialized['sources'] == SOURCE_COUNT and materialized['generatedClasses'] == CLASS_COUNT,
+             'Wrong materialized candidate')
+     require(materialized['previousRecord'] == PREVIOUS, 'Cumulative baseline changed')
+     adjacent = materialized['comparisonBaseline']
+-    require(adjacent['revision'] == 'V2.0.23'
+-            and adjacent['buildId'] == 'multiwindow-05.33.33-20261113-034027526', 'Adjacent baseline changed')
++    require(adjacent['revision'] == 'V2.0.24'
++            and adjacent['buildId'] == 'multiwindow-05.33.33-20261114-190655486', 'Adjacent baseline changed')
+     add_evidence(evidence, located(adjacent['record']), adjacent['recordSha256'])
+     add_evidence(evidence, located(adjacent['receipt']), adjacent['receiptSha256'])
+     return binding, materialized
+@@ -237,7 +233,7 @@
+             and application['reviewed'] is False and application['releaseApproved'] is False
+             and application['fullBuildStarted'] is False and application['runtimeVerified'] is False
+             and application['crossAppBugFixed'] is False
+-            and application['sources'] == 46 and application['generatedClasses'] == 205,
++            and application['sources'] == SOURCE_COUNT and application['generatedClasses'] == CLASS_COUNT,
+             'Metadata application incomplete')
+     require(application['inputsAfterSha256'] == sha(I / 'FINAL-RELEASE-INPUTS.json')
+             and application['productionSnapshotSha256'] == sha(I / 'FINAL-PRODUCTION-SNAPSHOT.json')
+@@ -281,7 +277,7 @@
+ 
+ def verify_review(evidence, final_inputs, unapproved):
+     seal = read(V / 'SEAL.json')
+-    require(seal['scope'] == 'oem-package-diagnostics-production-and-v224-metadata-independent-review',
++    require(seal['scope'] == CONFIGURATION['parameters']['reviewScope'],
+             'Wrong independent review scope')
+     for name, key in [('MANIFEST.json', 'manifestSha256'), ('RESULT.json', 'resultSha256'),
+                       ('REVIEW.md', 'reviewSha256'), ('PRODUCTION-SNAPSHOT.json', 'productionSnapshotSha256'),
+@@ -331,7 +327,7 @@
+     require(audit['status'] == 'passed' and audit['productionUnchangedDuringAudit'] is True
+             and audit['productionInputs'] == len(final_inputs)
+             and audit['standardsOpenFindings'] == audit['specOpenFindings'] == audit['unexpectedProductionDeltas'] == 0
+-            and audit['javaSources'] == 46 and audit['generatedClasses'] == 205,
++            and audit['javaSources'] == SOURCE_COUNT and audit['generatedClasses'] == CLASS_COUNT,
+             'Independent audit incomplete')
+     metadata = read(V / 'METADATA-STATE.json')
+     require(metadata['status'] == 'passed-independent-static-cumulative-contract'
+@@ -344,6 +340,8 @@
+ 
+ def validate(final_pins, approved):
+     evidence = {}
++    add_evidence(evidence, located(CONFIGURATION['parameterBinding']['path']), CONFIGURATION['parameterBinding']['sha256'])
++    add_evidence(evidence, P / '_v225_inputs.py')
+     verify_candidate(evidence)
+     require(set(final_pins) == set(final_pin_paths()), 'Missing final root pins')
+     for key, path in final_pin_paths().items():
+@@ -375,8 +373,8 @@
+     protected, _ = check_historical_hosts(plan)
+     verify_versions(plan, read(R / 'metadata/aep.json'))
+     require(plan['featureGeneration'] == dict(report=GENERATION, sha256=GENERATION_SHA)
+-            and generation['installed'] is True and len(generation['sources']) == 46
+-            and len(generation['generated']) == 205, 'Final generation set differs')
++            and generation['installed'] is True and len(generation['sources']) == SOURCE_COUNT
++            and len(generation['generated']) == CLASS_COUNT, 'Final generation set differs')
+     add_evidence(evidence, located(PREVIOUS['path']), PREVIOUS['sha256'])
+     for item in plan['allowedChanges']:
+         if item.get('beforeFile') is not None:
+@@ -399,6 +397,7 @@
+ 
+ def parser_for_cli():
+     parser = argparse.ArgumentParser(description=__doc__)
++    add_arguments(parser)
+     mode = parser.add_mutually_exclusive_group(required=True)
+     for name in ('approve', 'freeze', 'check'):
+         mode.add_argument('--' + name, action='store_true')
+@@ -411,6 +410,15 @@
+ def main():
+     parser = parser_for_cli()
+     args = parser.parse_args()
++    global CONFIGURATION, I, V, C, GENERATION, GENERATION_SHA, VALIDATION_SHA, BUSINESS_BINDING_SHA, SOURCE_COUNT, CLASS_COUNT
++    CONFIGURATION = load(args)
++    parameters = CONFIGURATION['parameters']
++    I, V, C = (located(parameters[key]) for key in ('integrationDirectory', 'reviewDirectory', 'materializedDirectory'))
++    GENERATION = CONFIGURATION['binding']['generation']['path']
++    GENERATION_SHA = CONFIGURATION['binding']['generation']['sha256']
++    VALIDATION_SHA = CONFIGURATION['binding']['validation']['sha256']
++    BUSINESS_BINDING_SHA = parameters['businessBinding']['sha256']
++    SOURCE_COUNT, CLASS_COUNT = CONFIGURATION['sources'], CONFIGURATION['classes']
+     require(Path.cwd().resolve() == R.resolve() and Path(sys.executable).resolve() == PY.resolve()
+             and not sys.flags.optimize and sys.dont_write_bytecode, 'Wrong cwd/Python/flags; use -X utf8 -B')
+     located(relative(P / 'freeze_inputs.py'))
+@@ -437,6 +445,8 @@
+                 'Approved plan bytes differ')
+         verify_evidence_current(evidence)
+         receipt = dict(status='approved', revision=REVISION, inputs=after, finalPins=final_pins,
++                       sourceRootThread=ROOT_THREAD,
++                       rootParameters=CONFIGURATION['parameterBinding'],
+                        evidence=evidence, beforeInputSetSha256=input_digest(before),
+                        inputSetSha256=input_digest(after), reviewedFlagOnly=True,
+                        planBeforeSha256=before['metadata/release-plan.json'],
+@@ -463,6 +473,8 @@
+         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=R, text=True).strip()
+         require(re.fullmatch('[0-9a-f]{40}', commit), 'Invalid source commit')
+         frozen = dict(frozen=True, revision=REVISION, inputs=values,
++                      sourceRootThread=ROOT_THREAD,
++                      rootParameters=CONFIGURATION['parameterBinding'],
+                       inputSetSha256=input_digest(values), sourceCommit=commit,
+                       finalPins=approval['finalPins'], evidence=evidence, buildOwnerThread=BUILD_OWNER,
+                       rootOnlyWriter=True, runtimeVerified=False, fullBuildStarted=False,
+@@ -484,7 +496,9 @@
+ 
+ 
+ def check_owner_flags(value):
+-    require(value['revision'] == REVISION and value['buildOwnerThread'] == BUILD_OWNER
++    require(value['sourceRootThread'] == ROOT_THREAD
++            and value['rootParameters'] == CONFIGURATION['parameterBinding']
++            and value['revision'] == REVISION and value['buildOwnerThread'] == BUILD_OWNER
+             and value['rootOnlyWriter'] is True and value['runtimeVerified'] is False
+             and value['fullBuildStarted'] is False and value['deviceDeploymentApproved'] is False,
+             'Revision/builder/authorization boundary changed')

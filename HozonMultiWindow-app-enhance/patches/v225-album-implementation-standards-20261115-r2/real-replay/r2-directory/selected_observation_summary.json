@@ -1,0 +1,18 @@
+{
+  "records": 0,
+  "invalid": 0,
+  "truncated": 0,
+  "invalid_recovery_suffix": 0,
+  "over_row_budget": 0,
+  "recovered_rows": 0,
+  "stages": {},
+  "reasons": {},
+  "origins": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "row_limit": 8192,
+  "limits": "Activity/card/observation generations are local correlation only. origin: 0 none, 1 explicit, 2 automatic, 3 restored. observed_track_epoch is a bounded metadata descriptor generation, never a player track ID. selected_observation ok proves callback registration; card_observation_handoff ok proves UI acceptance, neither proves lyrics or pixels. Owner1+Browser1+follower<=64 may overlap during handoff. Missing rows can reflect suppression, budgets, rotation, process exit or partial capture. Input order retained. Legacy summaries exclude identifiable v5 rejections."
+}

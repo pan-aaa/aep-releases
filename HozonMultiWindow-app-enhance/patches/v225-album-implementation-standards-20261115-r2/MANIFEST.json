@@ -1,0 +1,267 @@
+[
+  {
+    "path": "ACTUAL-SCRIPTS.diff",
+    "bytes": 4453,
+    "sha256": "3561174b8265d820955a609224ec2b350b97aa75db4062c0e9e9c205081d2914"
+  },
+  {
+    "path": "ATTEMPTS.md",
+    "bytes": 540,
+    "sha256": "f9430151a0ae3ba6eabd29602b27fe83a05243ebce92f464b1d7a62d1fcd300d"
+  },
+  {
+    "path": "BOUND-INPUTS.json",
+    "bytes": 10116,
+    "sha256": "a099936fac29387b06144b027ec14c17b1877631cab650781e21c901e6edbefe"
+  },
+  {
+    "path": "real-replay/baseline-directory/lyric_frames.csv",
+    "bytes": 449,
+    "sha256": "9eae30cac7217a5121f2506e7a036925a7b508a9f4444ac6bc07fabe7bfe91a9"
+  },
+  {
+    "path": "real-replay/baseline-directory/lyric_frames_summary.json",
+    "bytes": 1800,
+    "sha256": "e05f84c05826ad20795f8bc74e0ac6f8e0e5684299b1e1dd2fb53cf7da7ca374"
+  },
+  {
+    "path": "real-replay/baseline-directory/music_follow.csv",
+    "bytes": 27085,
+    "sha256": "a2a8f566e9e509fc6c5d3e069663d8f59f26a8eba863bb4f92a9e3b833313ce9"
+  },
+  {
+    "path": "real-replay/baseline-directory/music_follow_summary.json",
+    "bytes": 1398,
+    "sha256": "9d19554501203b5c583fbdcca6164657cf5ee11d0c245516300d5381e92d8988"
+  },
+  {
+    "path": "real-replay/baseline-directory/neta_control.csv",
+    "bytes": 152,
+    "sha256": "84760b45cd2aec8f7bb1ecb16829843ed2e929ec00eae719e555f7b749dcdaf7"
+  },
+  {
+    "path": "real-replay/baseline-directory/neta_control_summary.json",
+    "bytes": 1247,
+    "sha256": "0702519a4c2d53ba34c7b13f2b70d119b24c8088007c2baaa4d841cd5be593a8"
+  },
+  {
+    "path": "real-replay/baseline-directory/netease_availability.csv",
+    "bytes": 299,
+    "sha256": "e8d34032fb673fc93f75b10788f8d3a714f9dd428696746fd1d7a89a525c2f69"
+  },
+  {
+    "path": "real-replay/baseline-directory/netease_availability_summary.json",
+    "bytes": 537,
+    "sha256": "624cd3d9175e1d18341cf5b0de8df9878ada3a63c01bcf0950339e2d816e4a15"
+  },
+  {
+    "path": "real-replay/baseline-directory/search_candidates.csv",
+    "bytes": 612,
+    "sha256": "442110d2fa3d6bcd0d4d1d31d9f7015013e4a57f0c881b0ea6da0130553ee6bb"
+  },
+  {
+    "path": "real-replay/baseline-directory/search_candidates_summary.json",
+    "bytes": 845,
+    "sha256": "46cc17a763702940a4786eef3f1f175e2d1f7ff2c86eecac3ed2fe295afe63c9"
+  },
+  {
+    "path": "real-replay/baseline-directory/search_diagnostics.csv",
+    "bytes": 435,
+    "sha256": "7bd892ddd331c360fdd5fa8008e3b10e97e7a399c1b7c0cf14c92784a77fb364"
+  },
+  {
+    "path": "real-replay/baseline-directory/search_diagnostics_summary.json",
+    "bytes": 1008,
+    "sha256": "d90651617c45242e80812feb02798aeb82cbbba52beaaaf980d69b72b33e6b5c"
+  },
+  {
+    "path": "real-replay/baseline-directory/selected_observation.csv",
+    "bytes": 266,
+    "sha256": "d75ca215e638b2d48695603203466befbe995f2933a439b63922c602d868e85f"
+  },
+  {
+    "path": "real-replay/baseline-directory/selected_observation_summary.json",
+    "bytes": 855,
+    "sha256": "bcd01d966aa0d5dbe955f903c276cfd9e0cc9afcdf921eaab88373c805bbe460"
+  },
+  {
+    "path": "real-replay/baseline-directory/strict_owner.csv",
+    "bytes": 292,
+    "sha256": "9823594b91fbf7a0b0734a71daa5ab0fbb84c565f2a66f2777ec7435c8936828"
+  },
+  {
+    "path": "real-replay/baseline-directory/strict_owner_summary.json",
+    "bytes": 4565,
+    "sha256": "f406ef0069013b49d23bf7b485c2f9ade42d97e44b4f74fe67a10a4c6bab25c8"
+  },
+  {
+    "path": "real-replay/baseline-directory/summary.json",
+    "bytes": 1677,
+    "sha256": "58a54fd80945c2790c1c865c1309f1dec67a3ec108d5ec1e435b0d48f8e52872"
+  },
+  {
+    "path": "real-replay/baseline-directory/timeline.csv",
+    "bytes": 214350,
+    "sha256": "8eb0d69101ce2cffe84da34b152c030c416455e4643a676043352028f2ea680d"
+  },
+  {
+    "path": "real-replay/baseline-directory.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/baseline-directory.stdout",
+    "bytes": 104,
+    "sha256": "ae0da5fd736ce90e575bce4a64104f0c5ac6a6a5bbde4f0fccfde51571787975"
+  },
+  {
+    "path": "real-replay/r2-directory/album_tie.json",
+    "bytes": 2253,
+    "sha256": "50f05c25ddb4dc1d3471140734d3b11d45bcd861759221948d3b2c97b6867148"
+  },
+  {
+    "path": "real-replay/r2-directory/lyric_frames.csv",
+    "bytes": 449,
+    "sha256": "9eae30cac7217a5121f2506e7a036925a7b508a9f4444ac6bc07fabe7bfe91a9"
+  },
+  {
+    "path": "real-replay/r2-directory/lyric_frames_summary.json",
+    "bytes": 1800,
+    "sha256": "e05f84c05826ad20795f8bc74e0ac6f8e0e5684299b1e1dd2fb53cf7da7ca374"
+  },
+  {
+    "path": "real-replay/r2-directory/music_follow.csv",
+    "bytes": 27085,
+    "sha256": "a2a8f566e9e509fc6c5d3e069663d8f59f26a8eba863bb4f92a9e3b833313ce9"
+  },
+  {
+    "path": "real-replay/r2-directory/music_follow_summary.json",
+    "bytes": 1398,
+    "sha256": "9d19554501203b5c583fbdcca6164657cf5ee11d0c245516300d5381e92d8988"
+  },
+  {
+    "path": "real-replay/r2-directory/neta_control.csv",
+    "bytes": 152,
+    "sha256": "84760b45cd2aec8f7bb1ecb16829843ed2e929ec00eae719e555f7b749dcdaf7"
+  },
+  {
+    "path": "real-replay/r2-directory/neta_control_summary.json",
+    "bytes": 1247,
+    "sha256": "0702519a4c2d53ba34c7b13f2b70d119b24c8088007c2baaa4d841cd5be593a8"
+  },
+  {
+    "path": "real-replay/r2-directory/netease_availability.csv",
+    "bytes": 299,
+    "sha256": "e8d34032fb673fc93f75b10788f8d3a714f9dd428696746fd1d7a89a525c2f69"
+  },
+  {
+    "path": "real-replay/r2-directory/netease_availability_summary.json",
+    "bytes": 537,
+    "sha256": "624cd3d9175e1d18341cf5b0de8df9878ada3a63c01bcf0950339e2d816e4a15"
+  },
+  {
+    "path": "real-replay/r2-directory/search_candidates.csv",
+    "bytes": 612,
+    "sha256": "442110d2fa3d6bcd0d4d1d31d9f7015013e4a57f0c881b0ea6da0130553ee6bb"
+  },
+  {
+    "path": "real-replay/r2-directory/search_candidates_summary.json",
+    "bytes": 845,
+    "sha256": "46cc17a763702940a4786eef3f1f175e2d1f7ff2c86eecac3ed2fe295afe63c9"
+  },
+  {
+    "path": "real-replay/r2-directory/search_diagnostics.csv",
+    "bytes": 435,
+    "sha256": "7bd892ddd331c360fdd5fa8008e3b10e97e7a399c1b7c0cf14c92784a77fb364"
+  },
+  {
+    "path": "real-replay/r2-directory/search_diagnostics_summary.json",
+    "bytes": 1008,
+    "sha256": "d90651617c45242e80812feb02798aeb82cbbba52beaaaf980d69b72b33e6b5c"
+  },
+  {
+    "path": "real-replay/r2-directory/selected_observation.csv",
+    "bytes": 266,
+    "sha256": "d75ca215e638b2d48695603203466befbe995f2933a439b63922c602d868e85f"
+  },
+  {
+    "path": "real-replay/r2-directory/selected_observation_summary.json",
+    "bytes": 855,
+    "sha256": "bcd01d966aa0d5dbe955f903c276cfd9e0cc9afcdf921eaab88373c805bbe460"
+  },
+  {
+    "path": "real-replay/r2-directory/strict_owner.csv",
+    "bytes": 292,
+    "sha256": "9823594b91fbf7a0b0734a71daa5ab0fbb84c565f2a66f2777ec7435c8936828"
+  },
+  {
+    "path": "real-replay/r2-directory/strict_owner_summary.json",
+    "bytes": 4565,
+    "sha256": "f406ef0069013b49d23bf7b485c2f9ade42d97e44b4f74fe67a10a4c6bab25c8"
+  },
+  {
+    "path": "real-replay/r2-directory/summary.json",
+    "bytes": 1677,
+    "sha256": "58a54fd80945c2790c1c865c1309f1dec67a3ec108d5ec1e435b0d48f8e52872"
+  },
+  {
+    "path": "real-replay/r2-directory/timeline.csv",
+    "bytes": 214350,
+    "sha256": "8eb0d69101ce2cffe84da34b152c030c416455e4643a676043352028f2ea680d"
+  },
+  {
+    "path": "real-replay/r2-directory.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/r2-directory.stdout",
+    "bytes": 104,
+    "sha256": "ae0da5fd736ce90e575bce4a64104f0c5ac6a6a5bbde4f0fccfde51571787975"
+  },
+  {
+    "path": "real-replay/r2-files.json",
+    "bytes": 2252,
+    "sha256": "3e798c2f31a0986f539b72831ab441ed6ecfa5e10e18316cafb8516d987b2cb7"
+  },
+  {
+    "path": "real-replay/r2-files.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/r2-files.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/r2-mixed.json",
+    "bytes": 2253,
+    "sha256": "f5db08a3a9423494308a71a5528138fed05f61598c653697afae769409a245b6"
+  },
+  {
+    "path": "real-replay/r2-mixed.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/r2-mixed.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "real-replay/RESULT.json",
+    "bytes": 8975,
+    "sha256": "c696897074ebb4cb74d02532f484ce6e925cac78d8757b79649a57c257591c9e"
+  },
+  {
+    "path": "RESULT.json",
+    "bytes": 2653,
+    "sha256": "4c003a3127b33341e12033903be52b5e71647b9847b09785a42101790fc1fd67"
+  },
+  {
+    "path": "REVIEW.md",
+    "bytes": 3003,
+    "sha256": "dfb7f71b8ee0a415d429e52efa9a0616473a566401d9c18b0506f4524874bfea"
+  }
+]

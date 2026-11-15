@@ -1,0 +1,1 @@
+BUILDER-CODE-REVIEW（Spec）：P1=0，P2=0，仅代码静态通过。独立重哈希87项CODE-MANIFEST、9脚本AST/内存编译、7份原脚本差异与6项生产脚本pin；未导入或运行候选。实际root参数、1857前像、五项验证、完整库存、独立审查、五个最终SHA及唯一reviewed转换门禁保留；8线程仍逐次新读，范围等于原inventory。此结论不批准发行；实际capture/materialize/生产审查/approve/freeze/check尚未执行，业务闭环归root。详见JSON与BUILDER-EVIDENCE.json。

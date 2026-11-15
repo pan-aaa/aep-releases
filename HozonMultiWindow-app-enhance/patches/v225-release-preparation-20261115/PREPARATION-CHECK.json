@@ -1,0 +1,43 @@
+{
+  "status": "passed-preparation-only",
+  "actualCapturedInputs": 51,
+  "capturedMetadataFiles": 2,
+  "priorCumulativeOverlays": 246,
+  "syntaxParsedSources": {
+    "_v225_inputs.py": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+    "capture_preimages.py": "10ed4863d2276eec7228de5dffd410e891a8f142cd0cf77a5a1979934b239e1b",
+    "prepare_metadata_candidate.py": "40bb5a8f0259529e4473b42f548942a52f0571361951c3b804f105495028518f",
+    "seal.py": "ebd19c82f311e6afee3c0b756705ed64fdf652ddfade8a0f7d8e7290fc3b8649",
+    "verify_preparation.py": "ed70bf9edf9df1460e209a8d11ef066f67851b1733b0c3bf8910625673a2bb73"
+  },
+  "rootParameters": {
+    "path": "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+    "sha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8"
+  },
+  "sources": 47,
+  "generatedClasses": 207,
+  "realHelpCommand": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-release-preparation-20261115\\prepare_metadata_candidate.py",
+    "--help"
+  ],
+  "realHelpExitCode": 0,
+  "helpStdoutSha256": "953c0ce3206c12f362928be3ddb115a4009f157c4092092fb26a16b7f8aead68",
+  "helpStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "descriptionOnlyChange": true,
+  "legacyDescriptionTailPreserved": true,
+  "finalBusinessBindingProvided": true,
+  "metadataCandidateMaterialized": false,
+  "productionWritten": false,
+  "releaseApproved": false,
+  "wholeReleaseReviewPassed": false,
+  "fullBuildStarted": false,
+  "unitTestsRun": false,
+  "syntheticInputs": 0,
+  "deviceOperations": 0,
+  "gitCommands": 0,
+  "boundary": "Actual metadata/preimage/dependency rehash, AST syntax and --help only; final-input/materialize gates not executed."
+}

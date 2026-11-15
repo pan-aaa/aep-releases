@@ -1,0 +1,21 @@
+{
+  "status": "ROOT-BINDING-01-closed-before-execution",
+  "originalFindingPriority": "P2",
+  "initialFinalizerSha256": "ccc5ec28956c71640cc66e5938b1ba94493b760ec225ed1873942a56571feac6",
+  "currentFinalizerSha256": "7a97fb672bc10ae31c9b5ce1cf8c9b082f0057551f0281f94fee369ff47494f3",
+  "astChange": "Only one docs/music-delegate-schema.md constant changed to scripts/export_delegate.py; comments omitted by AST.",
+  "delegateRolePaths": [
+    "scripts/export_delegate.py",
+    "scripts/export_delegate.py"
+  ],
+  "bothDelegateRolesInOriginalSnapshot": true,
+  "readableSchemaStillPinnedAsEvidence": true,
+  "originalLoaderAndInventoryUnchanged": true,
+  "prospectiveBusinessSnapshotFiles": 279,
+  "oldBindingAttemptExecuted": false,
+  "productionInputsChangedByReview": false,
+  "otherInitialBoundInputsUnchanged": true,
+  "initialBoundInputs": 15201,
+  "currentBoundInputs": 15206,
+  "allCurrentBoundInputsRehashed": true
+}

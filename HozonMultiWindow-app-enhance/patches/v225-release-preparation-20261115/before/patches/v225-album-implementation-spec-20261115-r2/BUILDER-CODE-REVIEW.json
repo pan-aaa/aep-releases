@@ -1,0 +1,279 @@
+{
+  "reviewDate": "2026-11-15",
+  "axis": "Spec",
+  "scope": "v225-builder-code-independent-spec-review",
+  "status": "passed-code-only-static",
+  "priorityCounts": {
+    "P1": 0,
+    "P2": 0
+  },
+  "openFindings": 0,
+  "findings": [],
+  "candidates": [
+    {
+      "path": "patches\\v225-release-preparation-20261115",
+      "codeSealSha256": "49b5fc4b07c93bac572017de9829eaa2180c5200b82d2cf717b096e74a279218",
+      "codeManifestSha256": "69bf5793324b576c8fc0102a9e6a819ba58081383cd06dc4ba0334738fda65f1",
+      "staticCheckSha256": "fc5f78a2138567466eae147481cadb1a2c70180b7c9d894170b0a326467f9f82",
+      "verifiedManifestFiles": 51,
+      "verifiedManifestBytes": 471404,
+      "scripts": [
+        {
+          "candidate": "capture_preimages.py",
+          "candidateSha256": "10ed4863d2276eec7228de5dffd410e891a8f142cd0cf77a5a1979934b239e1b",
+          "original": "patches/v224-release-preparation-20261113/capture_preimages.py",
+          "originalSha256": "a24b369611b7581b2b3dd546098e64cac61eb967912c7125352b474d59fdd5dc",
+          "diffSha256": "91ca7de67194d1d72b8ee8cad847005af653c3fa40682d245a9b9bd2c75bb635",
+          "astUnchangedFunctions": [
+            "save",
+            "sha",
+            "write"
+          ],
+          "astChangedFunctions": [],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "prepare_metadata_candidate.py",
+          "candidateSha256": "40bb5a8f0259529e4473b42f548942a52f0571361951c3b804f105495028518f",
+          "original": "patches/v224-release-preparation-20261113/prepare_metadata_candidate.py",
+          "originalSha256": "268042d67adc46c050d6dadd0802ce37c529b53d14fdd21851132b8ef363ffc6",
+          "diffSha256": "0dae19c3db49987de148afba5f28612139995cc22023b4850ac261537b91716f",
+          "astUnchangedFunctions": [
+            "bound",
+            "check_preimages",
+            "check_snapshot",
+            "digest",
+            "encode",
+            "read",
+            "require",
+            "safe",
+            "sha"
+          ],
+          "astChangedFunctions": [
+            "materialize"
+          ],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "verify_preparation.py",
+          "candidateSha256": "ed70bf9edf9df1460e209a8d11ef066f67851b1733b0c3bf8910625673a2bb73",
+          "original": "patches/v224-release-preparation-20261113/verify_preparation.py",
+          "originalSha256": "e11cca82165aaae2482129b34f54b4645391b50accb75022a8dc5c09db64e4d2",
+          "diffSha256": "57719a77daad993bb0906c280bff4336c8bee3ab20af0128cede90baa51cc2e6",
+          "astUnchangedFunctions": [],
+          "astChangedFunctions": [],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "seal.py",
+          "candidateSha256": "ebd19c82f311e6afee3c0b756705ed64fdf652ddfade8a0f7d8e7290fc3b8649",
+          "original": "patches/v224-release-preparation-20261113/seal.py",
+          "originalSha256": "8a0e5a592279c015dbad1adba0c6eb9ebf64754672ff56867c58db4cbe0e1758",
+          "diffSha256": "26fb781fab4edf15d8585592e50c6e8590f04532ad1e1e5cf851aeb290d7f038",
+          "astUnchangedFunctions": [
+            "payloads",
+            "read",
+            "save",
+            "sha"
+          ],
+          "astChangedFunctions": [
+            "verify_inputs"
+          ],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "_v225_inputs.py",
+          "candidateSha256": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+          "original": null,
+          "diffSha256": "d3bb7965f8208cffb0af177497b866a6f2551eaca532c309faed2fee9c6d6a5a",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        }
+      ]
+    },
+    {
+      "path": "patches\\v225-release-freeze-20261115",
+      "codeSealSha256": "ee64588be356ce930c75ce0f356de7ba141ce208168bce2c4e949b1e1c54f8e7",
+      "codeManifestSha256": "d2c8001f6d6e776c36cc4539612c7fd6bf71b8575b26a88d2ee528dc731cfb01",
+      "staticCheckSha256": "fc5f78a2138567466eae147481cadb1a2c70180b7c9d894170b0a326467f9f82",
+      "verifiedManifestFiles": 36,
+      "verifiedManifestBytes": 447944,
+      "scripts": [
+        {
+          "candidate": "freeze_inputs.py",
+          "candidateSha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+          "original": "patches/v224-release-freeze-20261113/freeze_inputs.py",
+          "originalSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+          "diffSha256": "3d63bffe6f3bc5fc9b6114f6110365957f5face702053e44b7a616de8ae46287",
+          "astUnchangedFunctions": [
+            "add_evidence",
+            "candidate_payloads",
+            "encode",
+            "final_pin_paths",
+            "input_digest",
+            "inventory",
+            "inventory_paths",
+            "located",
+            "read",
+            "relative",
+            "require",
+            "save",
+            "sha",
+            "valid_key",
+            "valid_sha",
+            "verify_candidate",
+            "verify_evidence_current",
+            "verify_map"
+          ],
+          "astChangedFunctions": [
+            "check_owner_flags",
+            "main",
+            "parser_for_cli",
+            "validate",
+            "verify_business",
+            "verify_metadata",
+            "verify_review"
+          ],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "verify_candidate.py",
+          "candidateSha256": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1",
+          "original": "patches/v224-release-freeze-20261113/verify_candidate.py",
+          "originalSha256": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+          "diffSha256": "a4a9eb2f30a4c8df20529c372232630b110cbab32c1833e5c694114d5b56db07",
+          "astUnchangedFunctions": [
+            "read",
+            "save",
+            "sha"
+          ],
+          "astChangedFunctions": [
+            "main"
+          ],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "seal.py",
+          "candidateSha256": "384df845f662cf197d7cb7edc80e61def05232a77b41907d56865d1e45b54598",
+          "original": "patches/v224-release-freeze-20261113/seal.py",
+          "originalSha256": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+          "diffSha256": "1d418f52b880df78e6e889a86cae64e65560407e20873d5621159805bd4d20b3",
+          "astUnchangedFunctions": [
+            "payloads",
+            "read",
+            "save",
+            "sha"
+          ],
+          "astChangedFunctions": [],
+          "compiledInMemory": true,
+          "executed": false
+        },
+        {
+          "candidate": "_v225_inputs.py",
+          "candidateSha256": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+          "original": null,
+          "diffSha256": "8dc19854d3b6e37f16d6e9330f1a71438e880cf9325dc5f8707e4ba6e1495c22",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        }
+      ]
+    }
+  ],
+  "passedScope": [
+    {
+      "requirement": "Preserve trusted release identity and comparison baselines",
+      "evidence": [
+        "_v225_inputs.py:10-18",
+        "capture_preimages.py:57-76",
+        "prepare_metadata_candidate.py:158-188"
+      ],
+      "result": "New dispatcher and unique builder remain explicit; actual1857 cumulative record and V224 adjacent receipt are hash-bound; existing cumulative overlays and trusted beforeFile/method/outside-method checks remain."
+    },
+    {
+      "requirement": "Use finalized actual root inputs without placeholders",
+      "evidence": [
+        "_v225_inputs.py:71-159",
+        "prepare_metadata_candidate.py:91-109"
+      ],
+      "result": "Every future stage requires actual root parameter path/SHA. Materializer additionally requires the same business binding. Strict field/path/duplicate-key checks, immutable prefix/delegate/evidence hashes and actual nonempty source/class counts apply."
+    },
+    {
+      "requirement": "Preserve real generation and strict validation gates",
+      "evidence": [
+        "_v225_inputs.py:127-154",
+        "prepare_metadata_candidate.py:129-152",
+        "freeze_inputs.py:174-228",
+        "freeze_inputs.py:367-395"
+      ],
+      "result": "Exactly five original validation labels/exit0, SDK6270, empty ABI/unresolved/readback mismatch, complete host-map equality at materialization, installed generated input and exact original release-contract functions remain."
+    },
+    {
+      "requirement": "Preserve full inventory equivalence and fresh observations",
+      "evidence": [
+        "scripts/release_contract.py:51",
+        "scripts/reverify_release.py:18",
+        "freeze_inputs.py:103-125"
+      ],
+      "result": "Decoded predicate and all Java/Python/metadata globs match original inventory; bounded8 readers compute fresh hashes and reenumerate key sets; full before/after equality surrounds original contract checks."
+    },
+    {
+      "requirement": "Do not transform code readiness into release approval",
+      "evidence": [
+        "freeze_inputs.py:278-339",
+        "freeze_inputs.py:341-395",
+        "freeze_inputs.py:410-509"
+      ],
+      "result": "Actual independent full-input review scope and0 open findings are required. Approve needs all five actual final SHA arguments; only exact reviewed=false to true production-plan bytes may change. Receipt/freeze binds dispatcher, parameters, builder, full inputs, evidence and reviewed-only transition; check rejects drift. No build entry is invoked."
+    },
+    {
+      "requirement": "Keep own-write, metadata and claim boundaries",
+      "evidence": [
+        "capture_preimages.py:46-54",
+        "prepare_metadata_candidate.py:190-243",
+        "ROOT-BINDING-CONTRACT.md"
+      ],
+      "result": "Capture/materialize write exclusive own candidate outputs, preserve package/activation/author and original AEP description tail. CODE-SEAL is explicitly code-only; future preimage reviewed=false state must be provided by root, not silently edited here."
+    }
+  ],
+  "independentChecks": {
+    "codeManifestFilesVerified": 87,
+    "candidateScriptsAstParsed": 9,
+    "candidateScriptsCompiledInMemory": 9,
+    "originalAdaptedScriptDiffsVerified": 7,
+    "originalProductionPinsRehashed": 6,
+    "sharedHelperByteEqual": true
+  },
+  "evidence": "BUILDER-EVIDENCE.json",
+  "actualDiff": "actual-builder-source.diff",
+  "boundary": {
+    "candidateModulesExecuted": 0,
+    "candidateHelpCommandsExecuted": 0,
+    "captureExecuted": false,
+    "materializeExecuted": false,
+    "approvalExecuted": false,
+    "freezeExecuted": false,
+    "checkModeExecuted": false,
+    "fullProductionInventoryExecuted": false,
+    "wholeReleaseReviewPassed": false,
+    "releaseApproved": false,
+    "productionWritten": false,
+    "fullBuildStarted": false,
+    "runtimeVerified": false,
+    "unitTestsRun": false,
+    "syntheticInputs": 0,
+    "deviceOperations": 0
+  },
+  "futureRequirements": [
+    "Root must provide actual finalized parameters, reviewed=false capture preimages, final generation/validation/delegate input hashes and final review scope.",
+    "Root retains all business issue closure decisions; this static report does not establish source identity, audio focus, runtime album choice, APK correctness or release readiness.",
+    "Future capture/materialize/independent full-production review/approve/freeze/check gates remain unexecuted."
+  ]
+}

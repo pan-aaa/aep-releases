@@ -32,19 +32,19 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;Landroid/media/session/MediaController;J)V
     .registers 5
 
-    .line 417
+    .line 476
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 419
+    .line 478
     new-instance p1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;
 
     invoke-direct {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;)V
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->callback:Landroid/media/session/MediaController$Callback;
 
-    .line 417
+    .line 476
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {p2}, Landroid/media/session/MediaController;->getSessionToken()Landroid/media/session/MediaSession$Token;
@@ -63,7 +63,7 @@
 .method valid()Z
     .registers 5
 
-    .line 418
+    .line 477
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->destroyed:Z
 
     if-nez v0, :cond_2a

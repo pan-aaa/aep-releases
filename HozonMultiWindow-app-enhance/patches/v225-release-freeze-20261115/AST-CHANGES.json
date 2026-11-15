@@ -1,0 +1,1424 @@
+{
+  "scope": "v225-code-only-parameterized-ast-adaptation",
+  "fileAnalyses": {
+    "freeze_inputs.py": {
+      "source": "patches/v224-release-freeze-20261113/freeze_inputs.py",
+      "sourceBytes": 27836,
+      "sourceSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+      "captured": "source-originals/freeze_inputs.py",
+      "candidate": "freeze_inputs.py",
+      "candidateBytes": 28826,
+      "candidateSha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+      "diff": "freeze_inputs.py.diff",
+      "diffBytes": 10955,
+      "diffSha256": "3d63bffe6f3bc5fc9b6114f6110365957f5face702053e44b7a616de8ae46287",
+      "topLevelFunctionNames": [
+        "add_evidence",
+        "candidate_payloads",
+        "check_owner_flags",
+        "encode",
+        "final_pin_paths",
+        "input_digest",
+        "inventory",
+        "inventory_paths",
+        "located",
+        "main",
+        "parser_for_cli",
+        "read",
+        "relative",
+        "require",
+        "save",
+        "sha",
+        "valid_key",
+        "valid_sha",
+        "validate",
+        "verify_business",
+        "verify_candidate",
+        "verify_evidence_current",
+        "verify_map",
+        "verify_metadata",
+        "verify_review"
+      ],
+      "unchangedFunctions": [
+        "add_evidence",
+        "candidate_payloads",
+        "encode",
+        "final_pin_paths",
+        "input_digest",
+        "inventory",
+        "inventory_paths",
+        "located",
+        "read",
+        "relative",
+        "require",
+        "save",
+        "sha",
+        "valid_key",
+        "valid_sha",
+        "verify_candidate",
+        "verify_evidence_current",
+        "verify_map"
+      ],
+      "changedFunctions": [
+        "check_owner_flags",
+        "main",
+        "parser_for_cli",
+        "validate",
+        "verify_business",
+        "verify_metadata",
+        "verify_review"
+      ],
+      "addedTopLevelFunctions": [],
+      "removedTopLevelFunctions": [],
+      "functions": {
+        "require": {
+          "sourceLine": 34,
+          "candidateLine": 28,
+          "sourceAstSha256": "95ed15b88b3b6c7b88bde1e84b8a2d618008ed49f62129659be39b79a7e0bf48",
+          "candidateAstSha256": "95ed15b88b3b6c7b88bde1e84b8a2d618008ed49f62129659be39b79a7e0bf48"
+        },
+        "sha": {
+          "sourceLine": 39,
+          "candidateLine": 33,
+          "sourceAstSha256": "fede6ef1253a9f69f79eb582ba335c33a4a41bf785867f5cee97ae8c0f06e508",
+          "candidateAstSha256": "fede6ef1253a9f69f79eb582ba335c33a4a41bf785867f5cee97ae8c0f06e508"
+        },
+        "read": {
+          "sourceLine": 47,
+          "candidateLine": 41,
+          "sourceAstSha256": "170787b3048c75fbf1fc6e94372516b9282a6366ccfb49df0df57ffbca7c9b17",
+          "candidateAstSha256": "170787b3048c75fbf1fc6e94372516b9282a6366ccfb49df0df57ffbca7c9b17"
+        },
+        "encode": {
+          "sourceLine": 51,
+          "candidateLine": 45,
+          "sourceAstSha256": "28ec6cf8cca2b084a00ba18931a0f6c0f38d545105214d1c4d424fdc13b60383",
+          "candidateAstSha256": "28ec6cf8cca2b084a00ba18931a0f6c0f38d545105214d1c4d424fdc13b60383"
+        },
+        "relative": {
+          "sourceLine": 55,
+          "candidateLine": 49,
+          "sourceAstSha256": "05d201bb45176db41a1f3540ebbb34750d1238a73ddbdd440a493f3985f5000a",
+          "candidateAstSha256": "05d201bb45176db41a1f3540ebbb34750d1238a73ddbdd440a493f3985f5000a"
+        },
+        "located": {
+          "sourceLine": 59,
+          "candidateLine": 53,
+          "sourceAstSha256": "f32d20ef775c6e676e48e80336c25ef1a1880031bde1bb09198b75aa7eb57e2f",
+          "candidateAstSha256": "f32d20ef775c6e676e48e80336c25ef1a1880031bde1bb09198b75aa7eb57e2f"
+        },
+        "valid_key": {
+          "sourceLine": 71,
+          "candidateLine": 65,
+          "sourceAstSha256": "88c76841681865e65f2740506691b27ef95bbf86d6b60de7d5320e1581e3ba18",
+          "candidateAstSha256": "88c76841681865e65f2740506691b27ef95bbf86d6b60de7d5320e1581e3ba18"
+        },
+        "valid_sha": {
+          "sourceLine": 77,
+          "candidateLine": 71,
+          "sourceAstSha256": "8a4039269e6b1bf811a50797b9dd5763d201afb6370027dfe86beb262788f401",
+          "candidateAstSha256": "8a4039269e6b1bf811a50797b9dd5763d201afb6370027dfe86beb262788f401"
+        },
+        "save": {
+          "sourceLine": 82,
+          "candidateLine": 76,
+          "sourceAstSha256": "24ffb83a40f4ea7b57484daa5db4ab535e8d398fb52f03628e66327f6b21b7fc",
+          "candidateAstSha256": "24ffb83a40f4ea7b57484daa5db4ab535e8d398fb52f03628e66327f6b21b7fc"
+        },
+        "add_evidence": {
+          "sourceLine": 88,
+          "candidateLine": 82,
+          "sourceAstSha256": "e08f7df796068bfd3c43b06a10fefc674f52e7c27117a4039324a69393af194a",
+          "candidateAstSha256": "e08f7df796068bfd3c43b06a10fefc674f52e7c27117a4039324a69393af194a"
+        },
+        "verify_map": {
+          "sourceLine": 102,
+          "candidateLine": 96,
+          "sourceAstSha256": "ad20f370d4cb25df7d9f5ff1d5b6aaa6e6d33389bf44cc013cc246ff19e6a79d",
+          "candidateAstSha256": "ad20f370d4cb25df7d9f5ff1d5b6aaa6e6d33389bf44cc013cc246ff19e6a79d"
+        },
+        "inventory_paths": {
+          "sourceLine": 109,
+          "candidateLine": 103,
+          "sourceAstSha256": "689d6d56a01e6ecc6a2c07af17ab3f0860e8cff32838668f1067d1a58c794694",
+          "candidateAstSha256": "689d6d56a01e6ecc6a2c07af17ab3f0860e8cff32838668f1067d1a58c794694"
+        },
+        "inventory": {
+          "sourceLine": 121,
+          "candidateLine": 115,
+          "sourceAstSha256": "143814c3060713ef38267fa4c96e364ac8e367f2c9520d303538cfed1b73fc79",
+          "candidateAstSha256": "143814c3060713ef38267fa4c96e364ac8e367f2c9520d303538cfed1b73fc79"
+        },
+        "verify_evidence_current": {
+          "sourceLine": 134,
+          "candidateLine": 128,
+          "sourceAstSha256": "42500044eaf6c4e6a4f7766fa19d00d86a75c45708f7813b19b658df97209324",
+          "candidateAstSha256": "42500044eaf6c4e6a4f7766fa19d00d86a75c45708f7813b19b658df97209324"
+        },
+        "candidate_payloads": {
+          "sourceLine": 142,
+          "candidateLine": 136,
+          "sourceAstSha256": "621cb837f7071ad067a6cdfb692fb06b48ae8e2c3a502bbc96a5003980b7b394",
+          "candidateAstSha256": "621cb837f7071ad067a6cdfb692fb06b48ae8e2c3a502bbc96a5003980b7b394"
+        },
+        "verify_candidate": {
+          "sourceLine": 152,
+          "candidateLine": 146,
+          "sourceAstSha256": "1d7f977b5e216925125a56bd0d3df78ecc318c55d2273a68a8271cb9103092f2",
+          "candidateAstSha256": "1d7f977b5e216925125a56bd0d3df78ecc318c55d2273a68a8271cb9103092f2"
+        },
+        "final_pin_paths": {
+          "sourceLine": 173,
+          "candidateLine": 167,
+          "sourceAstSha256": "0de1e0957d914a3734066ebd52d2997fc88c780003672e38f728fc68544341a7",
+          "candidateAstSha256": "0de1e0957d914a3734066ebd52d2997fc88c780003672e38f728fc68544341a7"
+        },
+        "verify_business": {
+          "sourceLine": 180,
+          "candidateLine": 174,
+          "sourceAstSha256": "3612e0f93de26d06c2e1001488fd35aa7d55ea6e6ddd03c4c438eb935fbef19b",
+          "candidateAstSha256": "bb7ae35705ecf080bab6dc659a0ca98a6610b91459ae91e5aa17a2f7cd5edf67"
+        },
+        "verify_metadata": {
+          "sourceLine": 234,
+          "candidateLine": 230,
+          "sourceAstSha256": "459d7eb0f6d6f4fd547c0eba396486a354f8cf1c0e3e88ddc31bcc240acb8ca3",
+          "candidateAstSha256": "c7f3677a43ac4d31332b3c7d4a110f288a26ed5b51166c136bd5578ed982edfc"
+        },
+        "verify_review": {
+          "sourceLine": 282,
+          "candidateLine": 278,
+          "sourceAstSha256": "6a6c1a98a67ffd51e64e8ffb7ffe7d9178e1f0417bf9de3dc6e8c2e9bd5426f1",
+          "candidateAstSha256": "f1045e6ef9882d966dedce3566e2ba7c8403b0f87fce9b29f6c669f771f39c78"
+        },
+        "validate": {
+          "sourceLine": 345,
+          "candidateLine": 341,
+          "sourceAstSha256": "8934f159b99936798125c6f6e1a62774032f2000038cda6c2b5d3ed6852a7628",
+          "candidateAstSha256": "e19fd8c295da14b9a739b67e07b9910d538b78bf8b1d42288e55e1b2d3dc168a"
+        },
+        "parser_for_cli": {
+          "sourceLine": 400,
+          "candidateLine": 398,
+          "sourceAstSha256": "6a4456b12aff443e32a34ae7b9a4521311662e8fcd6900c73ed67db4d19f6b72",
+          "candidateAstSha256": "1ef7cdfe886ec12c5be0c9795f8afde61af5fda443fcf13633c764e09f537d33"
+        },
+        "main": {
+          "sourceLine": 411,
+          "candidateLine": 410,
+          "sourceAstSha256": "b56c0b75e78fcf71b2928f9079c40053588bf038b4ae3b733c71ed962b2c5328",
+          "candidateAstSha256": "e19ff3d53a2fdca0535e27731613f853b3c577dcc205fae6baacf087408d2397"
+        },
+        "input_digest": {
+          "sourceLine": 482,
+          "candidateLine": 494,
+          "sourceAstSha256": "39b77d7eab8419bbc0098e67d2d013d583e3140d4edde7ab9f3140bbf1ee750f",
+          "candidateAstSha256": "39b77d7eab8419bbc0098e67d2d013d583e3140d4edde7ab9f3140bbf1ee750f"
+        },
+        "check_owner_flags": {
+          "sourceLine": 486,
+          "candidateLine": 498,
+          "sourceAstSha256": "9abd8ded1535ba10ed383d7d24a24b3fc7710e3b148d79a212450f64068d683a",
+          "candidateAstSha256": "e40752c87ff4841e1e8af3a610f6b671e14b702ca1e46af693112c7ea6ba4999"
+        }
+      },
+      "topLevelChanges": [
+        {
+          "operation": "replace",
+          "before": [
+            {
+              "kind": "Expr",
+              "line": 1,
+              "astSha256": "c61c3e74dc83dab0e89ddc7a05c0bb367f1db7cde94a0e3d1e0dbd5f8fc3965c",
+              "source": "'Approve, freeze, or check the independently reviewed V224 inputs; no build entry.'"
+            }
+          ],
+          "after": [
+            {
+              "kind": "Expr",
+              "line": 1,
+              "astSha256": "61fe7e3fbc97bc898047e649442056465e6e346c69dcde6552f7f69c349db41f",
+              "source": "'Approve, freeze, or check the independently reviewed V225 inputs; no build entry.'"
+            }
+          ]
+        },
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "ImportFrom",
+              "line": 10,
+              "astSha256": "760b51e9f7f566336e7d492e801ec65215242557977d9df005e07c0a70eaf983",
+              "source": "from _v225_inputs import add_arguments, load"
+            }
+          ]
+        },
+        {
+          "operation": "delete",
+          "before": [
+            {
+              "kind": "Assign",
+              "line": 13,
+              "astSha256": "42381d917c688267c7964564174e4d1a76dc8980fe828682c38a4580bdb9b708",
+              "source": "I = R / 'patches/oem-package-diagnostics-mainline-20261113'"
+            },
+            {
+              "kind": "Assign",
+              "line": 14,
+              "astSha256": "5ebe8978c3fd24ce8e190145b7bdc6508a5617f38e7abb6cfecb5aa3cbe31373",
+              "source": "V = R / 'patches/v224-production-independent-review-20261113'"
+            },
+            {
+              "kind": "Assign",
+              "line": 15,
+              "astSha256": "9a50ddf15062d71f473648940ecab93faee2521240dbd69cef236ac1641f73ef",
+              "source": "C = R / 'patches/v224-release-preparation-20261113/materialized'"
+            }
+          ],
+          "after": []
+        },
+        {
+          "operation": "replace",
+          "before": [
+            {
+              "kind": "Assign",
+              "line": 17,
+              "astSha256": "afb2697b6ab1ff6eac59a298d7a10c1cc5b6f806f589fc0db983dc2be73d1f80",
+              "source": "REVISION = 'V2.0.24'"
+            },
+            {
+              "kind": "Assign",
+              "line": 18,
+              "astSha256": "ae534b37281fd26bdcd73c2869eff3c86a7c2336342525a431d6898a8d96fd53",
+              "source": "ROOT_THREAD = '01a1b16b-8c6a-7ee3-92f2-d395f939e163'"
+            }
+          ],
+          "after": [
+            {
+              "kind": "Assign",
+              "line": 15,
+              "astSha256": "f3551527d855bc825a60f09d856aa8d0537822bc5d7be6c2d6427afd8778f31e",
+              "source": "REVISION = 'V2.0.25'"
+            },
+            {
+              "kind": "Assign",
+              "line": 16,
+              "astSha256": "ff0e2f3ff2b58de5ebcb009ce039cc6249037fdfb453b19437e34784353ce56d",
+              "source": "ROOT_THREAD = '01a1de30-b0e5-7c60-a4f1-314b6aa48cb0'"
+            }
+          ]
+        },
+        {
+          "operation": "delete",
+          "before": [
+            {
+              "kind": "Assign",
+              "line": 20,
+              "astSha256": "0d14ff9c74c393ade0cf5ae171d6cabdd505cbb911607f7b715bd560aed91180",
+              "source": "GENERATION = '.work/feature-generation-_ir66ndk/report.json'"
+            },
+            {
+              "kind": "Assign",
+              "line": 21,
+              "astSha256": "8748aaefe308ab6c9bc454fc97086c9a8cf68216cbb051c5563a07bda4e1ac99",
+              "source": "GENERATION_SHA = 'c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6'"
+            },
+            {
+              "kind": "Assign",
+              "line": 22,
+              "astSha256": "0f51ebf7970b2270c1638aa7235fe2eede9845623797412118f2d96580db699b",
+              "source": "VALIDATION_SHA = 'e2adb86874fa116b78f89b5e46afb7ef1e2519d518361fc5d3d5556f60c85a50'"
+            },
+            {
+              "kind": "Assign",
+              "line": 23,
+              "astSha256": "1c5c719964c0fa5917f9c800889a6d683a57e527da2c21f71b47e050417134ca",
+              "source": "BUSINESS_BINDING_SHA = '2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e'"
+            }
+          ],
+          "after": []
+        }
+      ],
+      "gates": {
+        "sourceCount": 82,
+        "candidateCount": 83,
+        "exactConditionMatches": 72,
+        "originalConditionsNotMatchedExactly": [
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 183,
+            "condition": "binding['scope'] == 'v224-metadata-candidate-inputs' and binding['sourceThreadId'] == ROOT_THREAD and (binding['revision'] == REVISION) and (binding['businessInputsFinalized'] is True) and (binding['productionReviewed'] is False)",
+            "conditionAstSha256": "351afaeb5c11b8bf1394daebc3968c6e513ae7bc3226b1a13f597ff6e26f1ee5",
+            "message": "'Wrong final business binding'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 196,
+            "condition": "validation['status'] == 'passed' and validation['sourceGenerationSha256'] == GENERATION_SHA and (validation['generatedClasses'] == validation['selectedClasses'] == 205) and (validation['strictDebugOnlyReadbackEqual'] is True) and (validation['actualTargetUnchangedDuringValidation'] is True)",
+            "conditionAstSha256": "c4aff55eed1debeeb824e959702c7789ca8623bbf087586783d6a52a5dc89562",
+            "message": "'Validation incomplete'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 218,
+            "condition": "(C / 'ROOT-BINDING.json').read_bytes() == (I / 'V224-METADATA-BINDING.json').read_bytes()",
+            "conditionAstSha256": "119b939dc448b81a752c56b95a325258f10d3bcc81b13cc40a20b83d9b2c2871",
+            "message": "'Materialized binding differs'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 221,
+            "condition": "materialized['revision'] == REVISION and materialized['reviewed'] is False and (materialized['productionWritten'] is False) and (materialized['fullBuildStarted'] is False) and (materialized['sources'] == 46) and (materialized['generatedClasses'] == 205)",
+            "conditionAstSha256": "2db88b3242b26b6f3fd1d8363db5b13ac12585ba3b69e136cb127fb9b0c23f0a",
+            "message": "'Wrong materialized candidate'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 227,
+            "condition": "adjacent['revision'] == 'V2.0.23' and adjacent['buildId'] == 'multiwindow-05.33.33-20261113-034027526'",
+            "conditionAstSha256": "8f7facba968eaf17335360e95ff318404005f4af56ffeb159ef79744e77be9a9",
+            "message": "'Adjacent baseline changed'"
+          },
+          {
+            "owner": "verify_metadata",
+            "kind": "require",
+            "line": 236,
+            "condition": "application['status'] == 'metadata-applied-release-contract-passed-awaiting-independent-review' and application['reviewed'] is False and (application['releaseApproved'] is False) and (application['fullBuildStarted'] is False) and (application['runtimeVerified'] is False) and (application['crossAppBugFixed'] is False) and (application['sources'] == 46) and (application['generatedClasses'] == 205)",
+            "conditionAstSha256": "f6549e00dfbaf1a58ceff17589f49bee5e3b3ac15316048bac6e0cb9afa19a61",
+            "message": "'Metadata application incomplete'"
+          },
+          {
+            "owner": "verify_review",
+            "kind": "require",
+            "line": 284,
+            "condition": "seal['scope'] == 'oem-package-diagnostics-production-and-v224-metadata-independent-review'",
+            "conditionAstSha256": "418bc21f597baeb6e86e9d5e6e3b64477d54b6f74df1ad66cdc32398adc62a66",
+            "message": "'Wrong independent review scope'"
+          },
+          {
+            "owner": "verify_review",
+            "kind": "require",
+            "line": 331,
+            "condition": "audit['status'] == 'passed' and audit['productionUnchangedDuringAudit'] is True and (audit['productionInputs'] == len(final_inputs)) and (audit['standardsOpenFindings'] == audit['specOpenFindings'] == audit['unexpectedProductionDeltas'] == 0) and (audit['javaSources'] == 46) and (audit['generatedClasses'] == 205)",
+            "conditionAstSha256": "7341ac4d368df38bee5ef05b0ca03565e033094b97beaf1f38a2450a5de86df2",
+            "message": "'Independent audit incomplete'"
+          },
+          {
+            "owner": "validate",
+            "kind": "require",
+            "line": 377,
+            "condition": "plan['featureGeneration'] == dict(report=GENERATION, sha256=GENERATION_SHA) and generation['installed'] is True and (len(generation['sources']) == 46) and (len(generation['generated']) == 205)",
+            "conditionAstSha256": "fc7d2bedb007082aa09401c11c270dd7664bdf9f3f5c3398900fb6fdd956a1f2",
+            "message": "'Final generation set differs'"
+          },
+          {
+            "owner": "check_owner_flags",
+            "kind": "require",
+            "line": 487,
+            "condition": "value['revision'] == REVISION and value['buildOwnerThread'] == BUILD_OWNER and (value['rootOnlyWriter'] is True) and (value['runtimeVerified'] is False) and (value['fullBuildStarted'] is False) and (value['deviceDeploymentApproved'] is False)",
+            "conditionAstSha256": "6d5f10ad36ba4adb40267e19160b9f217ee285f0ae7bbd94aeeb6d7d26863eeb",
+            "message": "'Revision/builder/authorization boundary changed'"
+          }
+        ],
+        "candidateConditionsNotMatchedExactly": [
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 177,
+            "condition": "binding['scope'] == 'v225-metadata-candidate-inputs' and binding['sourceThreadId'] == ROOT_THREAD and (binding['revision'] == REVISION) and (binding['businessInputsFinalized'] is True) and (binding['productionReviewed'] is False)",
+            "conditionAstSha256": "5b6cbdd117b7a8745540f78903f5f452baa718d2201f6bc09dec32cd41c35b51",
+            "message": "'Wrong final business binding'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 190,
+            "condition": "validation['status'] == 'passed' and validation['sourceGenerationSha256'] == GENERATION_SHA and (validation['generatedClasses'] == validation['selectedClasses'] == CLASS_COUNT) and (validation['strictDebugOnlyReadbackEqual'] is True) and (validation['actualTargetUnchangedDuringValidation'] is True)",
+            "conditionAstSha256": "5bcd22cec464e6e1d453c1fb4d8693d96238cf330b72863f0aa63fd82735c24d",
+            "message": "'Validation incomplete'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 212,
+            "condition": "(C / 'ROOT-BINDING.json').read_bytes() == (I / 'V225-METADATA-BINDING.json').read_bytes()",
+            "conditionAstSha256": "65fc2292f14c6734b624bd41c69c6fd20b83796ca9ea2b985392b5f184fd9b4e",
+            "message": "'Materialized binding differs'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 215,
+            "condition": "materialized['rootParameters'] == CONFIGURATION['parameterBinding']",
+            "conditionAstSha256": "7275926d1f6b84232ade9594c6c9ecfe8a1caca536e66ef92cd846e85ff6db04",
+            "message": "'Materialized root parameter binding differs'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 217,
+            "condition": "materialized['revision'] == REVISION and materialized['reviewed'] is False and (materialized['productionWritten'] is False) and (materialized['fullBuildStarted'] is False) and (materialized['sources'] == SOURCE_COUNT) and (materialized['generatedClasses'] == CLASS_COUNT)",
+            "conditionAstSha256": "86b7aa889448f4e7f2bdbc0e8f373a240f7e0c4988b4fefc52f850dc4cd173a6",
+            "message": "'Wrong materialized candidate'"
+          },
+          {
+            "owner": "verify_business",
+            "kind": "require",
+            "line": 223,
+            "condition": "adjacent['revision'] == 'V2.0.24' and adjacent['buildId'] == 'multiwindow-05.33.33-20261114-190655486'",
+            "conditionAstSha256": "29bf92e23ad035f56bc44c1c072b87aa33ddcf525f3c778445bb4c73adfda822",
+            "message": "'Adjacent baseline changed'"
+          },
+          {
+            "owner": "verify_metadata",
+            "kind": "require",
+            "line": 232,
+            "condition": "application['status'] == 'metadata-applied-release-contract-passed-awaiting-independent-review' and application['reviewed'] is False and (application['releaseApproved'] is False) and (application['fullBuildStarted'] is False) and (application['runtimeVerified'] is False) and (application['crossAppBugFixed'] is False) and (application['sources'] == SOURCE_COUNT) and (application['generatedClasses'] == CLASS_COUNT)",
+            "conditionAstSha256": "3a1f74ce24f7dcb0fc57f7e0649bc603a2be35e1c9909d4b69954ee21d3aba73",
+            "message": "'Metadata application incomplete'"
+          },
+          {
+            "owner": "verify_review",
+            "kind": "require",
+            "line": 280,
+            "condition": "seal['scope'] == CONFIGURATION['parameters']['reviewScope']",
+            "conditionAstSha256": "b57bcf77b815ea60edc8bcc3362ce0f6bd7b6bacf9e49ab26ed4211857c97411",
+            "message": "'Wrong independent review scope'"
+          },
+          {
+            "owner": "verify_review",
+            "kind": "require",
+            "line": 327,
+            "condition": "audit['status'] == 'passed' and audit['productionUnchangedDuringAudit'] is True and (audit['productionInputs'] == len(final_inputs)) and (audit['standardsOpenFindings'] == audit['specOpenFindings'] == audit['unexpectedProductionDeltas'] == 0) and (audit['javaSources'] == SOURCE_COUNT) and (audit['generatedClasses'] == CLASS_COUNT)",
+            "conditionAstSha256": "e41ad1eb45e7ec18a3e347108fc3bf09a1a88da671d84b40d2509ecb0b207502",
+            "message": "'Independent audit incomplete'"
+          },
+          {
+            "owner": "validate",
+            "kind": "require",
+            "line": 375,
+            "condition": "plan['featureGeneration'] == dict(report=GENERATION, sha256=GENERATION_SHA) and generation['installed'] is True and (len(generation['sources']) == SOURCE_COUNT) and (len(generation['generated']) == CLASS_COUNT)",
+            "conditionAstSha256": "b8bab8242559ddb6b97d805afdd1aff9c6809679d50ce91668b6408246922f02",
+            "message": "'Final generation set differs'"
+          },
+          {
+            "owner": "check_owner_flags",
+            "kind": "require",
+            "line": 499,
+            "condition": "value['sourceRootThread'] == ROOT_THREAD and value['rootParameters'] == CONFIGURATION['parameterBinding'] and (value['revision'] == REVISION) and (value['buildOwnerThread'] == BUILD_OWNER) and (value['rootOnlyWriter'] is True) and (value['runtimeVerified'] is False) and (value['fullBuildStarted'] is False) and (value['deviceDeploymentApproved'] is False)",
+            "conditionAstSha256": "1d55eb76f32c6f76c76b2e1927a8e6a5518b82af0fb8806b2563e8ef2078e439",
+            "message": "'Revision/builder/authorization boundary changed'"
+          }
+        ],
+        "interpretation": "Exact condition AST comparison with function owner; differences require manual assessment with the complete diff. No semantic-equivalence claim."
+      }
+    },
+    "verify_candidate.py": {
+      "source": "patches/v224-release-freeze-20261113/verify_candidate.py",
+      "sourceBytes": 9996,
+      "sourceSha256": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+      "captured": "source-originals/verify_candidate.py",
+      "candidate": "verify_candidate.py",
+      "candidateBytes": 9928,
+      "candidateSha256": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1",
+      "diff": "verify_candidate.py.diff",
+      "diffBytes": 10856,
+      "diffSha256": "a4a9eb2f30a4c8df20529c372232630b110cbab32c1833e5c694114d5b56db07",
+      "topLevelFunctionNames": [
+        "main",
+        "read",
+        "save",
+        "sha"
+      ],
+      "unchangedFunctions": [
+        "read",
+        "save",
+        "sha"
+      ],
+      "changedFunctions": [
+        "main"
+      ],
+      "addedTopLevelFunctions": [],
+      "removedTopLevelFunctions": [],
+      "functions": {
+        "sha": {
+          "sourceLine": 24,
+          "candidateLine": 26,
+          "sourceAstSha256": "dea095f888fc12e5f2187d68be78584a748cff0db26ee4e55397ba1469cd00bf",
+          "candidateAstSha256": "dea095f888fc12e5f2187d68be78584a748cff0db26ee4e55397ba1469cd00bf"
+        },
+        "read": {
+          "sourceLine": 28,
+          "candidateLine": 30,
+          "sourceAstSha256": "170787b3048c75fbf1fc6e94372516b9282a6366ccfb49df0df57ffbca7c9b17",
+          "candidateAstSha256": "170787b3048c75fbf1fc6e94372516b9282a6366ccfb49df0df57ffbca7c9b17"
+        },
+        "save": {
+          "sourceLine": 32,
+          "candidateLine": 34,
+          "sourceAstSha256": "03904aaa5338e0d13568042f1f0443953ace066c1c870f99b01f2407cc785efb",
+          "candidateAstSha256": "03904aaa5338e0d13568042f1f0443953ace066c1c870f99b01f2407cc785efb"
+        },
+        "main": {
+          "sourceLine": 38,
+          "candidateLine": 40,
+          "sourceAstSha256": "c468c157a03deea8098397c000375854df8d98e36a74b9a04037004d514a2768",
+          "candidateAstSha256": "b16989b95f1a84b0644e5b59b8072bbb742c7a4a5988f2c887212f5a6eae22c5"
+        }
+      },
+      "topLevelChanges": [
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "Import",
+              "line": 8,
+              "astSha256": "356e6775028bc09e699d8b986887aaebc5e3e8e414a507fe911e3ba7da1264d9",
+              "source": "import argparse"
+            },
+            {
+              "kind": "ImportFrom",
+              "line": 9,
+              "astSha256": "760b51e9f7f566336e7d492e801ec65215242557977d9df005e07c0a70eaf983",
+              "source": "from _v225_inputs import add_arguments, load"
+            }
+          ]
+        },
+        {
+          "operation": "replace",
+          "before": [
+            {
+              "kind": "Assign",
+              "line": 12,
+              "astSha256": "16943ee51d4e1564a1e30883c0fb37dcf565186a246d7ba2814ce4a01ea896be",
+              "source": "SOURCES = ['patches/v223-release-freeze-20261113/freeze_inputs.py', 'patches/v223-release-freeze-20261113/verify_candidate.py', 'patches/v223-release-freeze-20261113/seal.py', 'patches/final-media-fusion-production-independent-review-20261113/ROOT-PINS.json', 'patches/final-media-fusion-production-independent-review-20261113/RESULT.json', 'patches/final-media-fusion-production-independent-review-20261113/SEAL.json', 'scripts/build_release.py', 'scripts/release_contract.py', 'scripts/reverify_release.py', 'scripts/verify_release.py', 'scripts/snapshot_log_methods.py']"
+            }
+          ],
+          "after": [
+            {
+              "kind": "Assign",
+              "line": 14,
+              "astSha256": "7df1af191ef948faafc4a2babeb796afc66e176268a67a16983a81dea08e754f",
+              "source": "SOURCES = ['patches/v224-release-freeze-20261113/freeze_inputs.py', 'patches/v224-release-freeze-20261113/verify_candidate.py', 'patches/v224-release-freeze-20261113/seal.py', 'patches/v224-production-independent-review-20261113/ROOT-PINS.json', 'patches/v224-production-independent-review-20261113/RESULT.json', 'patches/v224-production-independent-review-20261113/SEAL.json', 'scripts/build_release.py', 'scripts/release_contract.py', 'scripts/reverify_release.py', 'scripts/verify_release.py', 'scripts/snapshot_log_methods.py']"
+            }
+          ]
+        }
+      ],
+      "gates": {
+        "sourceCount": 42,
+        "candidateCount": 37,
+        "exactConditionMatches": 23,
+        "originalConditionsNotMatchedExactly": [
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 53,
+            "condition": "origins[SOURCES[0]]['sha256'] == 'e2127a1b424dad5842650b4c60e2641cf7deb4d93e1587b509fa2d4865f2ed49'",
+            "conditionAstSha256": "96d3ddfff2b57c02991c9facf7a6e3c3f82808772b0b27f651f85be647678cfe",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 72,
+            "condition": "constants['MAX_READERS'] == 8 and constants['REVISION'] == 'V2.0.24'",
+            "conditionAstSha256": "0ee359ca6f5cae1bb4fea3a676571b6c89e6a1aee3d551c34a6c63970bb861bf",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 74,
+            "condition": "constants['GENERATION_SHA'] == 'c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6'",
+            "conditionAstSha256": "3b1e986e270b8c42235d2081e68e5d319e952ec21ccc38f22997877f4952fe0a",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 75,
+            "condition": "constants['VALIDATION_SHA'] == 'e2adb86874fa116b78f89b5e46afb7ef1e2519d518361fc5d3d5556f60c85a50'",
+            "conditionAstSha256": "a52fb7f5652763a254c19336c0aab355973b44d1b30d7f94d20e297bea40aa40",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 76,
+            "condition": "constants['BUSINESS_BINDING_SHA'] == '2671f0d56be1158a7a2ad01f83f2ac9328deb3ecf4ce0b1eb5d98c2bfbe1751e'",
+            "conditionAstSha256": "c3551c1fe12376b3e2b7569f8f5d3487624978ce84ad9ab1a14b5ca86481ac0c",
+            "message": null
+          },
+          {
+            "owner": "main.compare",
+            "kind": "assert",
+            "line": 86,
+            "condition": "type(left) is type(right)",
+            "conditionAstSha256": "fc3520f1405c14d43598c753a548afe4d4152b26871443384a0c2eaf5651327a",
+            "message": "location"
+          },
+          {
+            "owner": "main.compare",
+            "kind": "assert",
+            "line": 88,
+            "condition": "list(left._fields) == list(right._fields)",
+            "conditionAstSha256": "d618d117cca2011bb239fa2222044a4ea935f65f9108169339dc68cae8013b84",
+            "message": "location"
+          },
+          {
+            "owner": "main.compare",
+            "kind": "assert",
+            "line": 92,
+            "condition": "len(left) == len(right)",
+            "conditionAstSha256": "cd769931b38126e1a726722108ec6c586fecb71de9432b8e9d1d77006af63a96",
+            "message": "location"
+          },
+          {
+            "owner": "main.compare",
+            "kind": "assert",
+            "line": 96,
+            "condition": "location.endswith('.value')",
+            "conditionAstSha256": "b6a6a14b13f2558a577df6f52d42827afcad186eec7912a326bc4b6b89ceee76",
+            "message": "location"
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 99,
+            "condition": "actual_deltas == adaptation['constantChanges']",
+            "conditionAstSha256": "d3274493d9150e140af002edfb6375761a77a8451854af6b8fc6e6261e853c9d",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 100,
+            "condition": "adaptation['structureUnchangedExceptConstantValues'] is True",
+            "conditionAstSha256": "2e678e7dd87b1b8895ce9c58c7e44849159f7a2cb90ff5078c75d8c6c04989ae",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 115,
+            "condition": "result['sources'] == 46 and result['generatedClasses'] == 205",
+            "conditionAstSha256": "8ee2d8df2bbd19db86688134b7c265f437ad17a2121495d380795638cf2347b7",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 117,
+            "condition": "result['cumulativeWhitelist'] == len(plan['allowedChanges']) == 246",
+            "conditionAstSha256": "4c612914ad21da5d91fa838ab444c6307705d31c49a43481d7de66a8dabbd9bd",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 118,
+            "condition": "plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.24'",
+            "conditionAstSha256": "e39b13100f429a81476e369d40c12529717c9e2b441bdf964998ae93eaa84e8a",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 119,
+            "condition": "plan['featureGeneration'] == dict(report=constants['GENERATION'], sha256=constants['GENERATION_SHA'])",
+            "conditionAstSha256": "14045a62c534703d1b9601187d866021f35698e5b401a4724000a5c12173da74",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 121,
+            "condition": "sha(binding_path) == constants['BUSINESS_BINDING_SHA']",
+            "conditionAstSha256": "e1df43cad31d1c589e10a53d45e2c8142a3269910f7615df549e4c074fa0880f",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 125,
+            "condition": "sha(validation_path) == constants['VALIDATION_SHA']",
+            "conditionAstSha256": "e7833d59a6b5ab8da90872a958c0084e59f7748266c653a8fc3df9938f3b6865",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 127,
+            "condition": "validation['actualTargetDefinitions'] == 11310 and validation['sdkDefinitions'] == 6270",
+            "conditionAstSha256": "7b75d311f2e3a1c445d70708813a7c7ee41e23137a273e3befb497df6934fd8c",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 128,
+            "condition": "validation['generatedClasses'] == validation['selectedClasses'] == 205",
+            "conditionAstSha256": "b741a8afd7a48287ec6167e664faca30238f4d270c4d8dc75b486c00b70b0c83",
+            "message": null
+          }
+        ],
+        "candidateConditionsNotMatchedExactly": [
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 59,
+            "condition": "origins[SOURCES[0]]['sha256'] == 'aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb'",
+            "conditionAstSha256": "17ededd68af37a0c54ff7e0bec05f544d895ce3770a3d3f469a2cbff361df0de",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 78,
+            "condition": "constants['MAX_READERS'] == 8 and constants['REVISION'] == 'V2.0.25'",
+            "conditionAstSha256": "dbd57d334a0ab011371085090dfe06f3fbec1c760618e8df42eb77c754110163",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 89,
+            "condition": "original_functions.keys() == candidate_functions.keys()",
+            "conditionAstSha256": "bb5ed9c74faf780ce9fb5904e3f88c4ccab392c017ad2381bbb91651b6e1fc6e",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 92,
+            "condition": "actual_unchanged == adaptation['unchangedFunctions']",
+            "conditionAstSha256": "5ef1ae8e695273c8f9bd1bbc770b3548d4ba779a9cab91d15f82d7b56b62ef41",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 93,
+            "condition": "actual_changed == adaptation['changedFunctions']",
+            "conditionAstSha256": "df0e8f04122d91662dfae0a375f1131c1ff4876fcbac7617dd71be7fb3c1855f",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 108,
+            "condition": "result['sources'] == configuration['sources'] and result['generatedClasses'] == configuration['classes']",
+            "conditionAstSha256": "bd2f90a10ee85fd05cfb23709215515baa1c52324264ddffc77655c4b2388b11",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 110,
+            "condition": "result['cumulativeWhitelist'] == len(plan['allowedChanges'])",
+            "conditionAstSha256": "b98d54992f2f3d5144cbf71cb669d7a9ec8dcd3e1758139a1abcc321ea8d0cdc",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 111,
+            "condition": "plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.25'",
+            "conditionAstSha256": "087208c54e7f1e5b78b84c4520edb6b131388f668ae7c2d52e8f1f2b9be31d4b",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 112,
+            "condition": "result['rootParameters'] == configuration['parameterBinding']",
+            "conditionAstSha256": "8598cb1481463cb0bf05695dac3a6ea64fa37ad4283d65465cbb958245e8c19f",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 113,
+            "condition": "plan['featureGeneration'] == dict(report=configuration['binding']['generation']['path'], sha256=configuration['binding']['generation']['sha256'])",
+            "conditionAstSha256": "45df8aa89cf2850627f295a94225d5a9fdcc6806ccd7f9d0c04ce4992c951a41",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 115,
+            "condition": "sha(binding_path) == configuration['parameters']['businessBinding']['sha256']",
+            "conditionAstSha256": "422da1ecf9f884d030d212ede51897fa68c950267ffc67872330b576a12670e5",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 118,
+            "condition": "len(read(configuration['files']['actualHostInputs'])) == validation['actualTargetDefinitions']",
+            "conditionAstSha256": "8840e0bb2e4bc252fe3e3d3246b3f121121ea8607a4718c49e0d9c1094668a9d",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 119,
+            "condition": "validation['sdkDefinitions'] == 6270",
+            "conditionAstSha256": "d2d5fa21587f95afb7caea2cbd6ce9897c007d77ab79ec93c42ec61e4d469d42",
+            "message": null
+          },
+          {
+            "owner": "main",
+            "kind": "assert",
+            "line": 120,
+            "condition": "validation['generatedClasses'] == validation['selectedClasses'] == configuration['classes']",
+            "conditionAstSha256": "dc717e020a25ee25cd7a5d353da44fb74771fc1d8956e59bebaec9d64a80c422",
+            "message": null
+          }
+        ],
+        "interpretation": "Exact condition AST comparison with function owner; differences require manual assessment with the complete diff. No semantic-equivalence claim."
+      }
+    },
+    "seal.py": {
+      "source": "patches/v224-release-freeze-20261113/seal.py",
+      "sourceBytes": 4596,
+      "sourceSha256": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+      "captured": "source-originals/seal.py",
+      "candidate": "seal.py",
+      "candidateBytes": 4950,
+      "candidateSha256": "384df845f662cf197d7cb7edc80e61def05232a77b41907d56865d1e45b54598",
+      "diff": "seal.py.diff",
+      "diffBytes": 3515,
+      "diffSha256": "1d418f52b880df78e6e889a86cae64e65560407e20873d5621159805bd4d20b3",
+      "topLevelFunctionNames": [
+        "payloads",
+        "read",
+        "save",
+        "sha"
+      ],
+      "unchangedFunctions": [
+        "payloads",
+        "read",
+        "save",
+        "sha"
+      ],
+      "changedFunctions": [],
+      "addedTopLevelFunctions": [],
+      "removedTopLevelFunctions": [],
+      "functions": {
+        "sha": {
+          "sourceLine": 15,
+          "candidateLine": 16,
+          "sourceAstSha256": "dea095f888fc12e5f2187d68be78584a748cff0db26ee4e55397ba1469cd00bf",
+          "candidateAstSha256": "dea095f888fc12e5f2187d68be78584a748cff0db26ee4e55397ba1469cd00bf"
+        },
+        "read": {
+          "sourceLine": 19,
+          "candidateLine": 20,
+          "sourceAstSha256": "a8bacfd717005154f85092baad0ec463798fa92d19f0b345a83af9ab8695ab9e",
+          "candidateAstSha256": "a8bacfd717005154f85092baad0ec463798fa92d19f0b345a83af9ab8695ab9e"
+        },
+        "save": {
+          "sourceLine": 23,
+          "candidateLine": 24,
+          "sourceAstSha256": "03904aaa5338e0d13568042f1f0443953ace066c1c870f99b01f2407cc785efb",
+          "candidateAstSha256": "03904aaa5338e0d13568042f1f0443953ace066c1c870f99b01f2407cc785efb"
+        },
+        "payloads": {
+          "sourceLine": 29,
+          "candidateLine": 30,
+          "sourceAstSha256": "325ec6ae7e878c50f7b68f250419edb70b93e8d838156c8f356eb1425d5a6b1d",
+          "candidateAstSha256": "325ec6ae7e878c50f7b68f250419edb70b93e8d838156c8f356eb1425d5a6b1d"
+        }
+      },
+      "topLevelChanges": [
+        {
+          "operation": "replace",
+          "before": [
+            {
+              "kind": "Expr",
+              "line": 1,
+              "astSha256": "46b23d2da94d2961dfa39c6018e05940e3d55e01a33bda45f878c85bacb99132",
+              "source": "'Seal/check candidate preparation only; this is not the V224 release FREEZE.'"
+            }
+          ],
+          "after": [
+            {
+              "kind": "Expr",
+              "line": 1,
+              "astSha256": "1780b4dce0ffb686abf14f959ddd12cba759b44f04a37a762373e82c4d97ea09",
+              "source": "'Seal/check candidate preparation only; this is not the V225 release FREEZE.'"
+            }
+          ]
+        },
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "ImportFrom",
+              "line": 8,
+              "astSha256": "760b51e9f7f566336e7d492e801ec65215242557977d9df005e07c0a70eaf983",
+              "source": "from _v225_inputs import add_arguments, load"
+            }
+          ]
+        },
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "Expr",
+              "line": 41,
+              "astSha256": "9563f57d4b5254f574ae212a58509777ed3241dae0601cc551c30c97260e8d6e",
+              "source": "add_arguments(parser)"
+            }
+          ]
+        },
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "Assign",
+              "line": 44,
+              "astSha256": "71986804e8046a5266560e156c64663078b446fd9d73d0591eb847d934850b78",
+              "source": "configuration = load(args)"
+            }
+          ]
+        },
+        {
+          "operation": "insert",
+          "before": [],
+          "after": [
+            {
+              "kind": "Assert",
+              "line": 48,
+              "astSha256": "963dde916f71f7b0c8bb6aec251a41f66671550cca8291c88fe3630c3651b2b6",
+              "source": "assert checks['rootParameters'] == configuration['parameterBinding']"
+            }
+          ]
+        },
+        {
+          "operation": "replace",
+          "before": [
+            {
+              "kind": "If",
+              "line": 54,
+              "astSha256": "d8096e697ff9c470097f11e943be4b31dbd4315806be39a2f175d39eda13eb58",
+              "source": "if not args.check:\n    assert not any(((P / name).exists() for name in ['RESULT.json', 'MANIFEST.json', 'SEAL.json', 'REVIEW-RECEIPT.json', 'FREEZE.json']))\n    save('RESULT.json', dict(status='prepared-freeze-driver-candidate-awaiting-whole-release-review', revision='V2.0.24', buildOwnerThread='01a1b52c-b023-7ea1-a393-445e36c96569', sourceRootThread='01a1b16b-8c6a-7ee3-92f2-d395f939e163', driverSha256=sha(P / 'freeze_inputs.py'), originFiles=checks['originFiles'], actualMaterializedWhitelist=checks['actualMaterializedWhitelist'], expectedSources=46, expectedGeneratedClasses=205, maxReaders=8, parallelInventoryExecuted=False, fullInventoryExecuted=False, rootFinalMetadataPinsProvided=False, wholeReleaseReviewPassed=False, productionWritten=False, gitWritten=False, approvalExecuted=False, freezeExecuted=False, checkModeExecuted=False, fullBuildStarted=False, unitTestsRun=False, runtimeVerified=False, deviceOperations=0, pending='Root metadata application and three actual pins; once-only whole-release independent review must bind this immutable driver/MANIFEST/SEAL and freezeDriverReviewed=true. Then root approves/commits/freezes; unique builder needs separate startup authorization.'))\n    rows = payloads()\n    save('MANIFEST.json', dict(scope='v224-freeze-driver-candidate-only', files=rows, excludedRootFiles=sorted(EXCLUDED)))\n    save('SEAL.json', dict(status='sealed-freeze-driver-candidate-only', manifestSha256=sha(P / 'MANIFEST.json'), resultSha256=sha(P / 'RESULT.json'), files=len(rows), bytes=sum((row['bytes'] for row in rows.values())), productionWritten=False, approvalExecuted=False, freezeExecuted=False, fullBuildStarted=False))"
+            }
+          ],
+          "after": [
+            {
+              "kind": "If",
+              "line": 58,
+              "astSha256": "83975d650079d68688347a8f4bbf49ce8ae966ae2278527cc5c462992891eac3",
+              "source": "if not args.check:\n    assert not any(((P / name).exists() for name in ['RESULT.json', 'MANIFEST.json', 'SEAL.json', 'REVIEW-RECEIPT.json', 'FREEZE.json']))\n    save('RESULT.json', dict(status='prepared-freeze-driver-candidate-awaiting-whole-release-review', revision='V2.0.25', buildOwnerThread='01a1b52c-b023-7ea1-a393-445e36c96569', sourceRootThread='01a1de30-b0e5-7c60-a4f1-314b6aa48cb0', driverSha256=sha(P / 'freeze_inputs.py'), originFiles=checks['originFiles'], actualMaterializedWhitelist=checks['actualMaterializedWhitelist'], expectedSources=configuration['sources'], expectedGeneratedClasses=configuration['classes'], maxReaders=8, rootParameters=configuration['parameterBinding'], parallelInventoryExecuted=False, fullInventoryExecuted=False, rootFinalMetadataPinsProvided=False, wholeReleaseReviewPassed=False, productionWritten=False, gitWritten=False, approvalExecuted=False, freezeExecuted=False, checkModeExecuted=False, fullBuildStarted=False, unitTestsRun=False, runtimeVerified=False, deviceOperations=0, pending='Root metadata application and three actual pins; once-only whole-release independent review must bind this immutable driver/MANIFEST/SEAL and freezeDriverReviewed=true. Then root approves/commits/freezes; unique builder needs separate startup authorization after all required issue closures under the final root release scope.'))\n    rows = payloads()\n    save('MANIFEST.json', dict(scope='v225-freeze-driver-candidate-only', files=rows, excludedRootFiles=sorted(EXCLUDED)))\n    save('SEAL.json', dict(status='sealed-freeze-driver-candidate-only', manifestSha256=sha(P / 'MANIFEST.json'), resultSha256=sha(P / 'RESULT.json'), files=len(rows), bytes=sum((row['bytes'] for row in rows.values())), productionWritten=False, approvalExecuted=False, freezeExecuted=False, fullBuildStarted=False))"
+            }
+          ]
+        }
+      ],
+      "gates": {
+        "sourceCount": 12,
+        "candidateCount": 13,
+        "exactConditionMatches": 12,
+        "originalConditionsNotMatchedExactly": [],
+        "candidateConditionsNotMatchedExactly": [
+          {
+            "owner": "<module>",
+            "kind": "assert",
+            "line": 48,
+            "condition": "checks['rootParameters'] == configuration['parameterBinding']",
+            "conditionAstSha256": "af9bd8ba599df3f75ab4000029b118d2ac2ee4aeeb39dde6ee60fc3eadaa4250",
+            "message": null
+          }
+        ],
+        "interpretation": "Exact condition AST comparison with function owner; differences require manual assessment with the complete diff. No semantic-equivalence claim."
+      }
+    }
+  },
+  "newParameterHelper": {
+    "path": "_v225_inputs.py",
+    "sha256": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+    "topLevelFunctions": [
+      "add_arguments",
+      "bound",
+      "load",
+      "read",
+      "require",
+      "safe",
+      "sha"
+    ],
+    "gates": [
+      {
+        "owner": "safe",
+        "kind": "require",
+        "line": 34,
+        "condition": "isinstance(relative, str) and relative and (':' not in relative) and ('\\\\' not in relative)",
+        "conditionAstSha256": "69161ccd64aa208864ebd9355d34a03316259000f0dffd5f7c798401f8770c42",
+        "message": "'Expected project-relative POSIX path'"
+      },
+      {
+        "owner": "safe",
+        "kind": "require",
+        "line": 36,
+        "condition": "all((part not in ('', '.', '..') for part in relative.split('/')))",
+        "conditionAstSha256": "fcef85a8cba24aef2cd7b3653ae03f3ddbf4de1a0c4cf5ac3f3f9892e47d51a4",
+        "message": "'Unsafe path'"
+      },
+      {
+        "owner": "safe",
+        "kind": "require",
+        "line": 38,
+        "condition": "path.resolve().is_relative_to(R)",
+        "conditionAstSha256": "c7c283074d9d8b604ff7c85b3c567adace5ace88d6e317fcc6ee199711bc996d",
+        "message": "'Path escapes project'"
+      },
+      {
+        "owner": "safe",
+        "kind": "require",
+        "line": 40,
+        "condition": "not item.is_symlink() and (not item.is_junction())",
+        "conditionAstSha256": "195bd357f5cf408f3793efe9104f0508a1be4dcfdea2a7c476f8a5c14f6ccfe5",
+        "message": "'Linked path refused: ' + str(item)"
+      },
+      {
+        "owner": "bound",
+        "kind": "require",
+        "line": 47,
+        "condition": "isinstance(row, dict) and set(row) == {'path', 'sha256'}",
+        "conditionAstSha256": "d32d509137e35ba0876f545f16f2609352492e2489c2adae3c0ec30500c392f1",
+        "message": "'Expected path/sha256 binding'"
+      },
+      {
+        "owner": "bound",
+        "kind": "require",
+        "line": 48,
+        "condition": "isinstance(row['sha256'], str) and re.fullmatch('[0-9a-f]{64}', row['sha256'])",
+        "conditionAstSha256": "168b0a11284bf8e31eb09e360e1cefa2041cf1081ab6d1ce2bad0f161fd1ea94",
+        "message": "'Invalid SHA256'"
+      },
+      {
+        "owner": "bound",
+        "kind": "require",
+        "line": 50,
+        "condition": "path.is_file() and sha(path) == row['sha256']",
+        "conditionAstSha256": "521315d6f5e46566a751c50c949aa00beae2a72e109a0107f5488bf505eb0898",
+        "message": "'Bound file differs: ' + row['path']"
+      },
+      {
+        "owner": "read.unique",
+        "kind": "require",
+        "line": 58,
+        "condition": "key not in result",
+        "conditionAstSha256": "d3d8d99e6a657fbd81faf264ea2842a4c6b692cfe7f2335d0e1daaf558e4ddfa",
+        "message": "'Duplicate JSON key: ' + key"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 70,
+        "condition": "Path.cwd().resolve() == R and Path(sys.executable).resolve() == Path('E:/WorkBuddy/resources/vendor/python/python.exe').resolve() and (not sys.flags.optimize) and sys.dont_write_bytecode",
+        "conditionAstSha256": "6ae015e4c8c0734e7c28b4ab6fbb45d13e646b7afffc238b6ea3b9bee4269166",
+        "message": "'Use fixed Python -X utf8 -B from project root, without -O'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 76,
+        "condition": "set(values) == {'scope', 'sourceThreadId', 'revision', 'businessBinding', 'metadataPreimages', 'integrationDirectory', 'reviewDirectory', 'materializedDirectory', 'reviewScope', 'descriptionPrefix', 'requiredEvidence', 'delegateInputs'}",
+        "conditionAstSha256": "06a2fad5246a3ec07552072f3d0d857a2880977187ae4f1f95ea3a40a07d5a8e",
+        "message": "'Unexpected root parameter fields'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 79,
+        "condition": "values['scope'] == 'v225-release-preparation-parameters' and values['sourceThreadId'] == ROOT_THREAD and (values['revision'] == 'V2.0.25')",
+        "conditionAstSha256": "cfad19568fc9f966d8342e8548182a0c0e3411c2260767e18b5fa8f2a3c423c9",
+        "message": "'Wrong V225 root parameter scope'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 82,
+        "condition": "values[key].startswith('patches/')",
+        "conditionAstSha256": "12e79c4540c96991ff167e1a563648fbf57de4e454cbc6c11be9aced802f881a",
+        "message": "'Release directories must be project patches paths'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 84,
+        "condition": "values['materializedDirectory'] == MATERIALIZED",
+        "conditionAstSha256": "ac1b2a376d23be55a76a0ca8448104501d585d08ceb247fe11b898c12ef27bd9",
+        "message": "'Wrong materialized output directory'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 85,
+        "condition": "len({values[key] for key in ('integrationDirectory', 'reviewDirectory', 'materializedDirectory')}) == 3",
+        "conditionAstSha256": "3be89cfe9d917d6705e800992aebc390066415602d9f16538bdfeabd6d6ad622",
+        "message": "'Release directories must be distinct'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 87,
+        "condition": "isinstance(values['reviewScope'], str) and 'v225' in values['reviewScope'] and values['reviewScope'].endswith('independent-review')",
+        "conditionAstSha256": "9ba55758d26b917cfcfcee737c6119743abecf5ea3ea7abf51408c9a87568e65",
+        "message": "'Explicit V225 review scope required'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 89,
+        "condition": "isinstance(values['metadataPreimages'], dict) and set(values['metadataPreimages']) == {'metadata/release-plan.json', 'metadata/aep.json'}",
+        "conditionAstSha256": "9e5f9506bf834b45ee743aa854cc373292e4525f1237842c3cff1305f0a40625",
+        "message": "'Both exact metadata preimage digests required'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 93,
+        "condition": "isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest)",
+        "conditionAstSha256": "0894f30d4a507cb1aafb24c14a8ef48dce1f09cb443f0fc1b01193eec51516d7",
+        "message": "'Invalid metadata preimage SHA'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 96,
+        "condition": "prefix.startswith('V1.3.1\\n【增强修订】V2.0.25') and prefix.endswith('\\n') and ('\\r' not in prefix)",
+        "conditionAstSha256": "2f2dd2072e43209aaccb7b4aeb8ecfe0c9a9f62556e7d2d94310ff66e08f6dce",
+        "message": "'Wrong actual V225 UTF-8/LF description prefix'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 98,
+        "condition": "values['descriptionPrefix']['path'] != 'patches/v225-release-preparation-20261115/AEP-PREFIX.txt'",
+        "conditionAstSha256": "22a715683bfa2eef172ca6be61eb323105bfd8fe601a6e3ee49e42d4bbf294c7",
+        "message": "'Root prefix must be an external immutable input'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 101,
+        "condition": "binding_path == safe(values['integrationDirectory']) / 'V225-METADATA-BINDING.json'",
+        "conditionAstSha256": "d7eef1efb187cfd17a7cdaed4ffef3e728f067dff5d081b3ef4f432b64ab7a83",
+        "message": "'Business binding must be root integration V225-METADATA-BINDING.json'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 104,
+        "condition": "binding['scope'] == 'v225-metadata-candidate-inputs' and binding['sourceThreadId'] == ROOT_THREAD and (binding['revision'] == 'V2.0.25') and (binding['businessInputsFinalized'] is True) and (binding['productionReviewed'] is False)",
+        "conditionAstSha256": "1a03066daa5c0c9a4493927aa148c46b0742075b53be44d6e9ed834a2bfdb5ca",
+        "message": "'Not a finalized unapproved V225 business binding'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 109,
+        "condition": "files['validation'] == safe(values['integrationDirectory']) / 'validation-candidate/REPORT.json'",
+        "conditionAstSha256": "be8c8a20da7c18b5560d842dc992c589db081582236f00b79a9a8641ddf75c12",
+        "message": "'Validation must be the root actual production audit'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 111,
+        "condition": "len({files[name].parent for name in ('validation', 'actualHostInputs', 'abi', 'readbackMismatches')}) == 1",
+        "conditionAstSha256": "289a587c4db2d0bdac5fea52e8a621155ea45a8059385531c4110de99c47d4b0",
+        "message": "'Validation outputs must share one actual audit'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 113,
+        "condition": "isinstance(binding['evidence'], list) and binding['evidence']",
+        "conditionAstSha256": "690f0bd0d6476d3a386720ddd26a52233e2b76732e1af16d779eba67c8a7d90f",
+        "message": "'Business evidence required'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 115,
+        "condition": "len(evidence) == len(binding['evidence'])",
+        "conditionAstSha256": "b258ceba56fa2467b6e53e5490cbf979608c25b301410d0c118c53923b0b2400",
+        "message": "'Duplicate business evidence path'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 118,
+        "condition": "isinstance(values['requiredEvidence'], list) and values['requiredEvidence']",
+        "conditionAstSha256": "b8675334c15f2828745bd857e735b643b48b6ad92938d9a17c6786ecfd531f0d",
+        "message": "'Explicit required evidence pins required'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 122,
+        "condition": "row['path'] not in required_paths",
+        "conditionAstSha256": "d1bd69282b8d27fc2014e5bbf58486b7867401c0fac16e47ad21323aaa201cf8",
+        "message": "'Duplicate required evidence path'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 124,
+        "condition": "evidence.get(row['path']) == row['sha256']",
+        "conditionAstSha256": "1da63a69ef84157687ff1036e6896d9daaf3ff75a8e19af590a755c44b258df6",
+        "message": "'Business binding omits required evidence'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 125,
+        "condition": "set(values['delegateInputs']) == {'musicDelegateSchema', 'musicDelegateExporter'}",
+        "conditionAstSha256": "252f384323e1f4aa7880f19f42746547251c4ff7869ad1880dc4efc32e744a66",
+        "message": "'Explicit final delegate schema and exporter pins required'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 131,
+        "condition": "source_count > 0 and class_count > 0 and (generation['status'] == 'passed') and (generation['installed'] is True) and (generation['inputsUnchanged'] is True) and (generation['stubInDex'] is False)",
+        "conditionAstSha256": "79df7bda3bcdcdb3233769bc9516adcae962b068ece1f75817b830d2b42d536e",
+        "message": "'Final installed generation incomplete'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 134,
+        "condition": "validation['status'] == 'passed' and validation['sourceGenerationSha256'] == binding['generation']['sha256'] and (validation['generatedClasses'] == validation['selectedClasses'] == class_count) and (validation['strictDebugOnlyReadbackEqual'] is True) and (validation['actualTargetUnchangedDuringValidation'] is True) and (len(validation['commands']) == 5) and all((row['exitCode'] == 0 for row in validation['commands']))",
+        "conditionAstSha256": "0e4eae31c9efc9521ec4375a92a7780b5746b92080d5aae7366e4c53a96fd7e6",
+        "message": "'Actual final production validation incomplete'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 140,
+        "condition": "{row['label'] for row in validation['commands']} == {'compile-drivers', 'assemble-selected-union-api28', 'readback-selected-union', 'compile-locals-reader', 'readback-host-locals'}",
+        "conditionAstSha256": "a2654303d45c31629c0b00bfcbaf0c40f3101ee300d1c05a5c459f56865017f4",
+        "message": "'Actual validation command labels differ from the original gate'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 143,
+        "condition": "validation['sdkDefinitions'] == 6270",
+        "conditionAstSha256": "d2d5fa21587f95afb7caea2cbd6ce9897c007d77ab79ec93c42ec61e4d469d42",
+        "message": "'Original SDK definition gate changed'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 145,
+        "condition": "abi['errors'] == abi['unresolvedInheritedMembers'] == [] and read(files['readbackMismatches']) == []",
+        "conditionAstSha256": "1ae49c6cfd26562298fe6fb1e7769b1ac4ab291ac15df0298a3da8c5af935116",
+        "message": "'ABI or strict readback errors present'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 148,
+        "condition": "len(host_inputs) == validation['actualTargetDefinitions'] and host_inputs",
+        "conditionAstSha256": "80a8f7a7f2cb6814c91bcbd4fb05c69c9ab2859ca65df2871593a9a60da65b76",
+        "message": "'Actual host inventory count differs'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 153,
+        "condition": "expected_snapshot <= snapshot.keys()",
+        "conditionAstSha256": "e0953fbef16eed1ee4405de0ef2ebfbeeb4acc5ac354dd7543309a5265f201cd",
+        "message": "'Root snapshot omits sources/generated/config/builder/exporter/delegate inputs'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 156,
+        "condition": "(value if isinstance(value, str) else value['sha256']) == row['sha256']",
+        "conditionAstSha256": "f8753af828d5ad0da4d27a8bfab857a3d416e33603252374b2edc6619de56593",
+        "message": "'Delegate snapshot binding differs'"
+      },
+      {
+        "owner": "load",
+        "kind": "require",
+        "line": 157,
+        "condition": "sha(safe('scripts/build_release.py')) == BUILD_ENTRY_SHA",
+        "conditionAstSha256": "b4fcdcb6e6662c62590204e6e30b90a2a252c5a5585b314be93305e7845dab2d",
+        "message": "'Reviewed unique build entry differs'"
+      }
+    ]
+  },
+  "structureUnchangedExceptConstantValues": false,
+  "syntaxOnly": true,
+  "candidateModulesExecuted": false,
+  "finalBindingExecuted": false,
+  "productionWritten": false,
+  "approvalExecuted": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false,
+  "explanation": "AST-EXPLANATION.md",
+  "dispatchThreadId": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "source": "patches/v224-release-freeze-20261113/freeze_inputs.py",
+  "sourceSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+  "candidateSha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+  "sourceDiffSha256": "3d63bffe6f3bc5fc9b6114f6110365957f5face702053e44b7a616de8ae46287",
+  "unchangedFunctions": [
+    "add_evidence",
+    "candidate_payloads",
+    "encode",
+    "final_pin_paths",
+    "input_digest",
+    "inventory",
+    "inventory_paths",
+    "located",
+    "read",
+    "relative",
+    "require",
+    "save",
+    "sha",
+    "valid_key",
+    "valid_sha",
+    "verify_candidate",
+    "verify_evidence_current",
+    "verify_map"
+  ],
+  "changedFunctions": [
+    "check_owner_flags",
+    "main",
+    "parser_for_cli",
+    "validate",
+    "verify_business",
+    "verify_metadata",
+    "verify_review"
+  ],
+  "preparationHelpers": {
+    "verify_candidate.py": {
+      "source": "patches/v224-release-freeze-20261113/verify_candidate.py",
+      "sourceSha256": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+      "candidateSha256": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1",
+      "diffSha256": "a4a9eb2f30a4c8df20529c372232630b110cbab32c1833e5c694114d5b56db07"
+    },
+    "seal.py": {
+      "source": "patches/v224-release-freeze-20261113/seal.py",
+      "sourceSha256": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+      "candidateSha256": "384df845f662cf197d7cb7edc80e61def05232a77b41907d56865d1e45b54598",
+      "diffSha256": "1d418f52b880df78e6e889a86cae64e65560407e20873d5621159805bd4d20b3"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "v225-root-binding-helper-audit-reception",
+  "reviewResult": {
+    "path": "patches/v225-root-binding-audit-20261115/RESULT.json",
+    "sha256": "fe577d2e2d365f406276bfb4300165a17020b8650a415e2044a683c257bb9d7c"
+  },
+  "scripts": {
+    "finalize_business.py": {
+      "bytes": 9437,
+      "sha256": "7a97fb672bc10ae31c9b5ce1cf8c9b082f0057551f0281f94fee369ff47494f3"
+    },
+    "apply_metadata.py": {
+      "bytes": 5509,
+      "sha256": "c5d013de604a0f5597ea6f26812a85394cf6561949d90bc41a978c8833f30f6d"
+    },
+    "prepare_final_review.py": {
+      "bytes": 4233,
+      "sha256": "6040014c82b0ca3c7304a745c7aca990893354f29e1a5bbb514d578b63690d6b"
+    },
+    "receive_final_review.py": {
+      "bytes": 3392,
+      "sha256": "84f78888eef1c639fa17d69b10191ea428ecbff900e27d12fb2a84a2d182750f"
+    }
+  },
+  "closedFinding": "ROOT-BINDING-01",
+  "P1": 0,
+  "P2": 0
+}

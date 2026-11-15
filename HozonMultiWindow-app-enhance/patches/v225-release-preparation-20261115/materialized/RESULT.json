@@ -1,0 +1,101 @@
+{
+  "status": "materialized-unapproved-metadata-candidate",
+  "at": "2026-11-15T18:01:34.493+08:00",
+  "revision": "V2.0.25",
+  "binding": {
+    "path": "patches/v225-mainline-integration-20261115/V225-METADATA-BINDING.json",
+    "sha256": "aadaf9cab55754b58cdd71031c3c8b858ccbfb662c332284afa53af8388db61e"
+  },
+  "previousRecord": {
+    "path": "out/multiwindow-05.33.33-20261106-185723972.json",
+    "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
+    "buildId": "multiwindow-05.33.33-20261106-185723972"
+  },
+  "comparisonBaseline": {
+    "revision": "V2.0.24",
+    "buildId": "multiwindow-05.33.33-20261114-190655486",
+    "record": "out/multiwindow-05.33.33-20261114-190655486.json",
+    "recordSha256": "d4898d4e2d4f1e3d7b6eb0fbc5f748608a5b2901dcebf7f904ddcbd8d1deee6b",
+    "receipt": "patches/v224-final-reception-root-20261114/FINAL-RECEPTION.json",
+    "receiptSha256": "4c3dddcf6f3ac04c9f9af7077f88523b795535892a5ef254245faf0a796e0ae3",
+    "artifacts": [
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.apk",
+        "size": 207415302,
+        "sha256": "97743cbe5bb540e9d262e9bcef90d2e07a4c5f2730bdeefab55982b41c83811e"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1114-1906.aep",
+        "size": 207435497,
+        "sha256": "bc032043ccd60e94d2f8da30b4e9626001c78f66c19f94e25b1384b763a523d4"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.json",
+        "size": 2176014,
+        "sha256": "d4898d4e2d4f1e3d7b6eb0fbc5f748608a5b2901dcebf7f904ddcbd8d1deee6b"
+      },
+      {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.aep.json",
+        "size": 1228,
+        "sha256": "9151f9769b8c309e1cdcc412c130e91a615bb51df9dc29894ea1805802c551fa"
+      }
+    ]
+  },
+  "featureGeneration": {
+    "report": ".work/feature-generation-ka_x46ao/report.json",
+    "sha256": "974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f"
+  },
+  "sources": 47,
+  "generatedClasses": 207,
+  "rootParameters": {
+    "path": "patches/v225-mainline-integration-20261115/ROOT-PARAMETERS.json",
+    "sha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8"
+  },
+  "cumulativeWhitelist": 248,
+  "newWhitelistPaths": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState.smali"
+  ],
+  "changedExistingWhitelistRows": [
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali"
+  ],
+  "productionWritten": false,
+  "reviewed": false,
+  "wholeReleaseReviewPassed": false,
+  "fullBuildStarted": false,
+  "freezeCreated": false,
+  "runtimeVerified": false
+}

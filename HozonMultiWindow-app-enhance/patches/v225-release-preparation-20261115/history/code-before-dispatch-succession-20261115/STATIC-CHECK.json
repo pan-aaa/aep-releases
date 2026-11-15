@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "status": "passed-code-only-static-checks",
+  "at": "2026-11-15T10:03:44.338+08:00",
+  "scope": "v225-scripts-only-preparation-no-final-business-input-execution",
+  "python": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "pythonFlags": [
+    "-X",
+    "utf8",
+    "-B"
+  ],
+  "candidateScriptCount": 9,
+  "rawOriginalScriptCopies": 7,
+  "adaptedDiffsVerified": 7,
+  "newHelperDiffsVerified": 2,
+  "helperCopiesByteEqual": true,
+  "parameterHelperSha256": "c483e106951bbbeac3a050b1840d2fa57c757580243949250a472fbf4a8cf8f7",
+  "directories": [
+    {
+      "directory": "patches/v225-release-preparation-20261115",
+      "candidateScripts": {
+        "_v225_inputs.py": {
+          "bytes": 9971,
+          "sha256": "c483e106951bbbeac3a050b1840d2fa57c757580243949250a472fbf4a8cf8f7",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "capture_preimages.py": {
+          "bytes": 6435,
+          "sha256": "10ed4863d2276eec7228de5dffd410e891a8f142cd0cf77a5a1979934b239e1b",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "prepare_metadata_candidate.py": {
+          "bytes": 14783,
+          "sha256": "0e56319d6a8b26537a9275b660a02f8f38a04b569155b1d846389c78ded4267e",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "seal.py": {
+          "bytes": 5472,
+          "sha256": "ebd19c82f311e6afee3c0b756705ed64fdf652ddfade8a0f7d8e7290fc3b8649",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "verify_preparation.py": {
+          "bytes": 4615,
+          "sha256": "ed70bf9edf9df1460e209a8d11ef066f67851b1733b0c3bf8910625673a2bb73",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        }
+      },
+      "sourceCopies": 4,
+      "adaptedDiffsVerified": 4,
+      "newHelperDiffsVerified": 1,
+      "sourceOriginsSha256": "d9e904ca875e4d9e4849860edcf7433bff58c1192dc6853017179bc82fc668bc",
+      "astChangesSha256": "70e80328f278fd4e1637dace57f7b1bb46b9ac2be057106202e3727590269ab0",
+      "noFutureRuntimeOutputsPresent": true
+    },
+    {
+      "directory": "patches/v225-release-freeze-20261115",
+      "candidateScripts": {
+        "_v225_inputs.py": {
+          "bytes": 9971,
+          "sha256": "c483e106951bbbeac3a050b1840d2fa57c757580243949250a472fbf4a8cf8f7",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "freeze_inputs.py": {
+          "bytes": 28664,
+          "sha256": "9fe34a8cc19d6901a68408019fbaec6fa95c4f1795652ff0b6c3a903a3b7e036",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "seal.py": {
+          "bytes": 4950,
+          "sha256": "4b3275b2630b087978ef80328b15905350223126adc8197e3f13edec896edb63",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        },
+        "verify_candidate.py": {
+          "bytes": 9928,
+          "sha256": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1",
+          "astParsed": true,
+          "compiledInMemory": true,
+          "executed": false
+        }
+      },
+      "sourceCopies": 3,
+      "adaptedDiffsVerified": 3,
+      "newHelperDiffsVerified": 1,
+      "sourceOriginsSha256": "5c6a75e2ea53278b37614baa8828874770fa14973fc44b9dd7cdb89346513fa8",
+      "astChangesSha256": "261ed1af523441acbb1435065adae22c65ab3f5ad788e6000b5087aedc2adeb5",
+      "noFutureRuntimeOutputsPresent": true
+    }
+  ],
+  "selectedOriginalPinsVerified": {
+    "scripts/build_release.py": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+    "scripts/release_contract.py": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+    "scripts/verify_release.py": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+    "scripts/reverify_release.py": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5",
+    "scripts/snapshot_log_methods.py": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+    "scripts/export_oem_package.py": "e17263b32a2b4ede5547c6ea6e300a245c418134946a8f1aed3c9eba28e6e605",
+    "patches/v224-release-preparation-20261113/capture_preimages.py": "a24b369611b7581b2b3dd546098e64cac61eb967912c7125352b474d59fdd5dc",
+    "patches/v224-release-preparation-20261113/prepare_metadata_candidate.py": "268042d67adc46c050d6dadd0802ce37c529b53d14fdd21851132b8ef363ffc6",
+    "patches/v224-release-preparation-20261113/verify_preparation.py": "e11cca82165aaae2482129b34f54b4645391b50accb75022a8dc5c09db64e4d2",
+    "patches/v224-release-preparation-20261113/seal.py": "8a0e5a592279c015dbad1adba0c6eb9ebf64754672ff56867c58db4cbe0e1758",
+    "patches/v224-release-freeze-20261113/freeze_inputs.py": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+    "patches/v224-release-freeze-20261113/verify_candidate.py": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+    "patches/v224-release-freeze-20261113/seal.py": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+    "patches/v224-release-preparation-20261113/SEAL.json": "2d4af90adb95758150da827cd8df02ba8d04d10f99356a218fe71b79da688f67",
+    "patches/v224-release-freeze-20261113/SEAL.json": "07e2f6de628712a25af128888dfb99ef2d932469b1f97d1429a7b28ec28cd3e9",
+    "patches/v224-final-reception-root-20261114/FINAL-RECEPTION.json": "4c3dddcf6f3ac04c9f9af7077f88523b795535892a5ef254245faf0a796e0ae3",
+    "out/multiwindow-05.33.33-20261106-185723972.json": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f"
+  },
+  "selectedHistoricSealBindingsVerified": {
+    "v224-release-preparation-20261113": {
+      "sealSha256": "2d4af90adb95758150da827cd8df02ba8d04d10f99356a218fe71b79da688f67",
+      "manifestSha256": "9f8c8f6b5a890961e9037372a6aefa50524114415df81ac7288b6b2fba1e4224",
+      "resultSha256": "e1ef7b1119d1935e2965112510624a386fe50774cc328ef2c3ece62b044416fc",
+      "selectedPayloads": [
+        "capture_preimages.py",
+        "prepare_metadata_candidate.py",
+        "verify_preparation.py",
+        "seal.py"
+      ],
+      "fullHistoricPayloadReverification": false
+    },
+    "v224-release-freeze-20261113": {
+      "sealSha256": "07e2f6de628712a25af128888dfb99ef2d932469b1f97d1429a7b28ec28cd3e9",
+      "manifestSha256": "f839c373681cd6ac3f2c1f65cffc20b9aaf9575e9c4709472c1a73c446b4e9f6",
+      "resultSha256": "a2af9c7a52692a4fcf117363690e1a86ac4233912fa6e9dfb81c76a6a142feb1",
+      "selectedPayloads": [
+        "freeze_inputs.py",
+        "verify_candidate.py",
+        "seal.py"
+      ],
+      "fullHistoricPayloadReverification": false
+    }
+  },
+  "historicInventoryExplanationByteEqual": true,
+  "staleV224FinalQuantityAndGenerationConstantsInCandidateAst": false,
+  "noFormalRuntimeOutputsPresent": true,
+  "candidateModulesExecuted": 0,
+  "candidateHelpCommandsExecuted": 0,
+  "captureExecuted": false,
+  "materializeExecuted": false,
+  "approveExecuted": false,
+  "freezeExecuted": false,
+  "checkModeExecuted": false,
+  "buildExecuted": false,
+  "productionWritten": false,
+  "metadataWritten": false,
+  "oldSourcesOrSealsWritten": false,
+  "gitWritten": false,
+  "gitReadonlyCommandsThisContinuation": 2,
+  "deviceOperations": 0,
+  "remoteOperations": 0,
+  "unitTestsRun": false,
+  "syntheticInputs": 0,
+  "newAgentsOrChats": 0,
+  "finalRootParametersProvided": false,
+  "finalBusinessBindingExecuted": false,
+  "wholeReleaseReviewPassed": false,
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "businessAcceptance": "Not established by code-only preparation; root still owns final issue closure and acceptance.",
+  "releaseCondition": "Except intermittent lyric blank, all currently listed issues must close before root schedules packaging.",
+  "knownPreparationFailures": [
+    {
+      "command": "73a64d",
+      "exitCode": 1,
+      "kind": "Historical source-adaptation exact-replacement assertion before freeze driver write; corrected later without executing the candidate."
+    },
+    {
+      "command": "6079fa",
+      "outerExitCode": 0,
+      "kind": "rg Windows wildcard-path error; following directory listing masked child failure. Corrected scoped search ac882a exited 0."
+    }
+  ],
+  "limitations": [
+    "Syntax and static source/diff/hash evidence only; no candidate import, execution, real final binding validation or business acceptance.",
+    "Selected V224 seal/source bindings rehashed; full historical or production inventory not run.",
+    "Code manifest records this static snapshot only; future stage evidence will receive its own formal manifests/seals."
+  ]
+}

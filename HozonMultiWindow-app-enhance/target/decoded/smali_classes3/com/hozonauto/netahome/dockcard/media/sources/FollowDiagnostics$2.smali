@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 120
+    .line 145
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$tag:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$row:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public run()V
     .registers 3
 
-    .line 121
+    .line 146
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$tag:Ljava/lang/String;
 
@@ -57,7 +57,7 @@
     :try_end_7
     .catchall {:try_start_0 .. :try_end_7} :catchall_8
 
-    .line 122
+    .line 147
     goto :goto_10
 
     :catchall_8
@@ -69,7 +69,7 @@
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
 
-    .line 123
+    .line 148
     :goto_10
     return-void
 .end method

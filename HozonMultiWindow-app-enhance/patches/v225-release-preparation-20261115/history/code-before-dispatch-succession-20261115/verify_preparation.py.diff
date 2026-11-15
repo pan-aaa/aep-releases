@@ -1,0 +1,66 @@
+--- patches/v224-release-preparation-20261113/verify_preparation.py
++++ patches/v225-release-preparation-20261115/verify_preparation.py
+@@ -5,6 +5,8 @@
+ import json
+ import subprocess
+ import sys
++import argparse
++from _v225_inputs import add_arguments, load
+ 
+ P = Path(__file__).resolve().parent
+ R = P.parents[1]
+@@ -13,7 +15,12 @@
+ assert not sys.flags.optimize and sys.dont_write_bytecode
+ sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+ read = lambda path: json.loads(path.read_bytes())
++parser = argparse.ArgumentParser(description=__doc__)
++add_arguments(parser)
++args = parser.parse_args()
++configuration = load(args)
+ inputs = read(P / 'INPUTS.json')
++assert inputs['rootParameters'] == configuration['parameterBinding']
+ for relative, row in inputs['inputs'].items():
+     captured, live = P / 'before' / relative, R / relative
+     assert captured.stat().st_size == live.stat().st_size == row['bytes']
+@@ -27,15 +34,14 @@
+ assert inputs['descriptionPrefixSha256'] == sha(P / 'AEP-PREFIX.txt')
+ assert hashlib.sha256(tail.encode()).hexdigest() == inputs['legacyDescriptionTailSha256']
+ assert hashlib.sha256(preview['description'].encode()).hexdigest() == inputs['previewDescriptionSha256']
+-assert plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.23'
++assert plan['reviewed'] is False and plan['enhancementRevision'] == 'V2.0.24'
+ assert plan['previousRecord'] == inputs['previousRecord']
+-assert len(plan['allowedChanges']) == 238
+-assert inputs['expectedSources'] == 46 and inputs['expectedGeneratedClasses'] == 205
+-assert inputs['expectedGeneration'] == dict(path='.work/feature-generation-_ir66ndk/report.json',
+-    sha256='c68fa6c80b7d3622080d4a805d9145f2f0c2c8fd341504bec09811b646e4ceb6')
++assert len(plan['allowedChanges']) == 246
++assert inputs['expectedSources'] == configuration['sources'] and inputs['expectedGeneratedClasses'] == configuration['classes']
++assert inputs['expectedGeneration'] == configuration['binding']['generation']
+ assert sha(R / inputs['expectedGeneration']['path']) == inputs['expectedGeneration']['sha256']
+ assert plan['previousRecord']['buildId'] == 'multiwindow-05.33.33-20261106-185723972'
+-assert inputs['comparisonBaseline']['buildId'] == 'multiwindow-05.33.33-20261113-034027526'
++assert inputs['comparisonBaseline']['buildId'] == 'multiwindow-05.33.33-20261114-190655486'
+ assert preview['package'] == preview['enhancementId'] == 'com.hozonauto.multiwindow'
+ assert preview['activationMode'] == 'vin'
+ assert not (P / 'materialized').exists()
+@@ -47,16 +53,18 @@
+ command = [str(PY), '-X', 'utf8', '-B', str(P / 'prepare_metadata_candidate.py'), '--help']
+ result = subprocess.run(command, cwd=R, capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW)
+ assert result.returncode == 0 and b'--binding' in result.stdout and b'--expected-binding-sha256' in result.stdout
++assert b'--root-parameters' in result.stdout and b'--expected-root-parameters-sha256' in result.stdout
+ with (P / 'driver-help.stdout.txt').open('xb') as stream:
+     stream.write(result.stdout)
+ with (P / 'driver-help.stderr.txt').open('xb') as stream:
+     stream.write(result.stderr)
+ report = dict(status='passed-preparation-only', actualCapturedInputs=len(inputs['inputs']),
+-    capturedMetadataFiles=2, priorCumulativeOverlays=238, syntaxParsedSources=sources,
++    capturedMetadataFiles=2, priorCumulativeOverlays=246, syntaxParsedSources=sources,
++    rootParameters=configuration['parameterBinding'], sources=configuration['sources'], generatedClasses=configuration['classes'],
+     realHelpCommand=command, realHelpExitCode=result.returncode,
+     helpStdoutSha256=sha(P / 'driver-help.stdout.txt'), helpStderrSha256=sha(P / 'driver-help.stderr.txt'),
+     descriptionOnlyChange=True, legacyDescriptionTailPreserved=True,
+-    finalBusinessBindingProvided=False, metadataCandidateMaterialized=False,
++    finalBusinessBindingProvided=True, metadataCandidateMaterialized=False,
+     productionWritten=False, releaseApproved=False, wholeReleaseReviewPassed=False,
+     fullBuildStarted=False, unitTestsRun=False, syntheticInputs=0, deviceOperations=0, gitCommands=0,
+     boundary='Actual metadata/preimage/dependency rehash, AST syntax and --help only; final-input/materialize gates not executed.')

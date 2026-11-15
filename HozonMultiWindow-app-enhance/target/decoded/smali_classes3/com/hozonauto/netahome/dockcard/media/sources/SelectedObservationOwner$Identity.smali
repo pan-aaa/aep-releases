@@ -34,12 +34,12 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;Landroid/media/session/MediaController;)V
     .registers 8
 
-    .line 393
+    .line 451
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 394
+    .line 452
     invoke-virtual {p2}, Landroid/media/session/MediaController;->getSessionToken()Landroid/media/session/MediaSession$Token;
 
     move-result-object v0
@@ -52,10 +52,10 @@
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->packageName:Ljava/lang/String;
 
-    .line 395
+    .line 453
     nop
 
-    .line 396
+    .line 454
     const/4 p2, -0x1
 
     const-wide/16 v0, -0x1
@@ -79,7 +79,7 @@
 
     iget p2, v2, Landroid/content/pm/ApplicationInfo;->uid:I
 
-    .line 397
+    .line 455
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1000(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)Landroid/content/Context;
 
     move-result-object p1
@@ -94,7 +94,7 @@
 
     move-result-object p1
 
-    .line 398
+    .line 456
     iget-wide v2, p1, Landroid/content/pm/PackageInfo;->lastUpdateTime:J
     :try_end_36
     .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_15 .. :try_end_36} :catch_3f
@@ -108,7 +108,7 @@
 
     goto :goto_41
 
-    .line 399
+    .line 457
     :catch_39
     move-exception p1
 
@@ -133,23 +133,56 @@
     :goto_41
     nop
 
-    .line 400
+    .line 458
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->uid:I
 
     iput-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->updated:J
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->installed:J
 
-    .line 401
+    .line 459
     return-void
 .end method
 
 
 # virtual methods
+.method captureComplete()Z
+    .registers 5
+
+    .line 460
+    iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->uid:I
+
+    if-ltz v0, :cond_14
+
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->updated:J
+
+    const-wide/16 v2, 0x0
+
+    cmp-long v0, v0, v2
+
+    if-ltz v0, :cond_14
+
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->installed:J
+
+    cmp-long v0, v0, v2
+
+    if-ltz v0, :cond_14
+
+    const/4 v0, 0x1
+
+    goto :goto_15
+
+    :cond_14
+    const/4 v0, 0x0
+
+    :goto_15
+    return v0
+.end method
+
 .method valid()Z
     .registers 8
 
-    .line 403
+    .line 462
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->replaced:Z
 
     const/4 v1, 0x0
@@ -176,7 +209,7 @@
 
     goto :goto_58
 
-    .line 404
+    .line 463
     :cond_18
     :try_start_18
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
@@ -195,7 +228,7 @@
 
     move-result-object v0
 
-    .line 405
+    .line 464
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1000(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)Landroid/content/Context;
@@ -212,7 +245,7 @@
 
     move-result-object v2
 
-    .line 406
+    .line 465
     iget-boolean v3, v0, Landroid/content/pm/ApplicationInfo;->enabled:Z
 
     if-eqz v3, :cond_53
@@ -247,7 +280,7 @@
     :cond_53
     return v1
 
-    .line 407
+    .line 466
     :catch_54
     move-exception v0
 
@@ -259,7 +292,7 @@
     :goto_57
     return v1
 
-    .line 403
+    .line 462
     :cond_58
     :goto_58
     return v1

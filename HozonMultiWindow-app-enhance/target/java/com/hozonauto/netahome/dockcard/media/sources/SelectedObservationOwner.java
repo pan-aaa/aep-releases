@@ -34,7 +34,10 @@ final class SelectedObservationOwner implements Runnable {
     private long selection=-1, observationEpoch, trackEpoch, memberEpoch, scheduledAt, pendingAt;
     private int origin, expectedUid=-1;
     private long expectedUpdated=-1, expectedInstalled=-1;
-    private boolean packageRecheck;
+    private boolean packageRecheck, initialAnchorPending;
+    private int initialCandidateUid=-1;
+    private long initialCandidateUpdated=-1, initialCandidateInstalled=-1, initialCandidateAt;
+    private long initialCandidateSelection=-1, initialCandidateMembership=-1, initialCandidateObservation=-1;
     private long packageCandidateUpdated=-1, packageCandidateAt;
     private SourceCatalog.Entry entry;
     private SelectionGuard.Stamp intentStamp;
@@ -116,16 +119,56 @@ final class SelectedObservationOwner implements Runnable {
     private void anchor(SourceCatalog.Entry value) {
         expectedUid=-1; expectedUpdated=-1; expectedInstalled=-1;
         packageRecheck=false; packageCandidateUpdated=-1; packageCandidateAt=0;
+        resetInitialCandidate();
         try {
             expectedUid=context.getPackageManager().getApplicationInfo(value.packageName,0).uid;
             PackageInfo info=context.getPackageManager().getPackageInfo(value.packageName,0);
             expectedUpdated=info.lastUpdateTime; expectedInstalled=info.firstInstallTime;
         } catch (PackageManager.NameNotFoundException | RuntimeException ignored) { }
+        initialAnchorPending=expectedUid<0 || expectedUpdated<0 || expectedInstalled<0;
+    }
+    private void resetInitialCandidate() {
+        initialCandidateUid=-1; initialCandidateUpdated=-1; initialCandidateInstalled=-1; initialCandidateAt=0;
+        initialCandidateSelection=-1; initialCandidateMembership=-1; initialCandidateObservation=-1;
+    }
+    /** Complete a never-established intent anchor; never rotate an already complete identity. */
+    private boolean completeInitialAnchor() {
+        if (!initialAnchorPending) return true;
+        if (!current() || delegated) { resetInitialCandidate(); return false; }
+        int reason=15;
+        try {
+            SourceAvailability available=SourceAvailability.inspect(context,entry);
+            ApplicationInfo app=context.getPackageManager().getApplicationInfo(entry.packageName,0);
+            PackageInfo info=context.getPackageManager().getPackageInfo(entry.packageName,0);
+            int uid=app.uid; long updated=info.lastUpdateTime, installed=info.firstInstallTime;
+            if (!available.installed || !available.enabled || !app.enabled || uid<0 || updated<0 || installed<0) reason=15;
+            else if (available.uid!=uid || expectedUid>=0 && expectedUid!=uid
+                    || expectedUpdated>=0 && expectedUpdated!=updated
+                    || expectedInstalled>=0 && expectedInstalled!=installed) reason=4;
+            else if (!SourceAvailability.knownSigner(context,entry)) reason=5;
+            else if (!current() || delegated || !permission()) reason=15;
+            else {
+                long now=SystemClock.elapsedRealtime();
+                if (initialCandidateUid!=uid || initialCandidateUpdated!=updated || initialCandidateInstalled!=installed
+                        || initialCandidateSelection!=selection || initialCandidateMembership!=memberEpoch
+                        || initialCandidateObservation!=observationEpoch) {
+                    initialCandidateUid=uid; initialCandidateUpdated=updated; initialCandidateInstalled=installed;
+                    initialCandidateSelection=selection; initialCandidateMembership=memberEpoch;
+                    initialCandidateObservation=observationEpoch; initialCandidateAt=now;
+                    log(43,0); request(150L); return false;
+                }
+                if (now-initialCandidateAt<150L) { request(150L); return false; }
+                // Both real reads passed availability, known signer and every previously known field.
+                expectedUid=uid; expectedUpdated=updated; expectedInstalled=installed;
+                initialAnchorPending=false; resetInitialCandidate(); log(43,1); return true;
+            }
+        } catch (PackageManager.NameNotFoundException | RuntimeException unavailable) { reason=15; }
+        resetInitialCandidate(); log(43,reason); return false;
     }
     void cardDelegated(Seed seed) {
         SelectionGuard.main();
         if (!current()) return;
-        if (packageRecheck) { request(0L); return; }
+        if (packageRecheck || initialAnchorPending) { request(0L); return; }
         if (seed!=null && seed.stamp.selectionEpoch==selection && seed.stamp.key.equals(entry.key)
                 && seed.uid==expectedUid && seed.updated==expectedUpdated && seed.installed==expectedInstalled) {
             if (origin==EXPLICIT && seed.explicitPublic) explicitPublic=true;
@@ -230,7 +273,8 @@ final class SelectedObservationOwner implements Runnable {
         if (entry!=null) log(44,reason);
         releaseSubscriptions(); verifiedToken=null; pendingToken=null; descriptor=null; identities.clear();
         observationEpoch++; trackEpoch++; delegated=false; packageCandidateUpdated=-1; packageCandidateAt=0;
-        if (retire) { entry=null; intentStamp=null; selection=-1; origin=NONE; expectedUid=-1; expectedUpdated=-1; expectedInstalled=-1; packageRecheck=false; explicitPublic=false; }
+        resetInitialCandidate();
+        if (retire) { initialAnchorPending=false; entry=null; intentStamp=null; selection=-1; origin=NONE; expectedUid=-1; expectedUpdated=-1; expectedInstalled=-1; packageRecheck=false; explicitPublic=false; }
     }
     private void request(long delay) {
         if (!alive() || delegated || entry==null) return;
@@ -245,12 +289,18 @@ final class SelectedObservationOwner implements Runnable {
     @Override public void run() {
         scheduledAt=0;
         if (!alive()) { SourceRuntime.desktopLost(this); close(); return; }
-        if (delegated) { watchDesktop(); return; } // no session query/listener/target while UI owns observation
+        if (delegated) {
+            SourceRuntime.reconcileDelegated(this);
+            // A successful return already queued immediate observation; never replace it with this timer.
+            if (delegated) watchDesktop();
+            return;
+        }
         if (!current()) return;
         if (running) { request(150L); return; }
         running=true;
         try {
             if (!permission()) { invalidate(3,false); log(43,3); return; }
+            if (!completeInitialAnchor()) return;
             if (!recheckPackage()) return;
             if (sessions==null) sessions=(MediaSessionManager)context.getSystemService(Context.MEDIA_SESSION_SERVICE);
             if (sessions==null) { log(43,15); return; }
@@ -367,7 +417,15 @@ final class SelectedObservationOwner implements Runnable {
         for (MediaController value:present) {
             Identity anchor=null;
             for (Identity known:identities) if (known.token.equals(value.getSessionToken())) { anchor=known; break; }
-            if (anchor==null) { anchor=new Identity(value); identities.add(anchor); }
+            if (anchor==null) {
+                anchor=new Identity(value);
+                // Do not make a transient first PM read failure permanent for this live token.
+                if (!anchor.captureComplete()) {
+                    if (global || entry.packageName.equals(value.getPackageName())) return new Scan(15,null);
+                    continue; // A selected-only read never required an unrelated package identity.
+                }
+                identities.add(anchor);
+            }
             if (!anchor.packageName.equals(value.getPackageName())) return new Scan(4,null);
             if (entry.packageName.equals(value.getPackageName())) {
                 if (!anchor.valid()) return new Scan(4,null);
@@ -399,6 +457,7 @@ final class SelectedObservationOwner implements Runnable {
             } catch (PackageManager.NameNotFoundException | RuntimeException ignored) { }
             uid=captured; updated=version; installed=first;
         }
+        boolean captureComplete() { return uid>=0 && updated>=0 && installed>=0; }
         boolean valid() {
             if (replaced || uid<0 || updated<0 || installed<0) return false;
             try { ApplicationInfo app=context.getPackageManager().getApplicationInfo(packageName,0);
@@ -449,6 +508,10 @@ final class SelectedObservationOwner implements Runnable {
     void close() {
         SelectionGuard.main(); if (closed) return;
         invalidate(16,true); closed=true; releaseSubscriptions(); members.clear(); desktop.clear(); log(42,9);
+    }
+    void delegateDiagnostic(int result,int metadataChanged,int playbackChanged,int confirmation) {
+        FollowDiagnostics.delegate(result,desktopEpoch,SourceRuntime.cardEpoch(),observationEpoch,origin,
+                metadataChanged,playbackChanged,confirmation);
     }
     void rejectedDestroy() { log(42,10); }
     private void log(int stage,int reason) {

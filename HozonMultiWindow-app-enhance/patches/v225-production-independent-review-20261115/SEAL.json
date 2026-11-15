@@ -1,0 +1,18 @@
+{
+  "scope": "v225-unified-production-and-metadata-independent-review",
+  "status": "sealed-independent-static-production-review",
+  "manifestSha256": "8f7a983b1666630fc4f24ada62af3325c0c0e4dcb7b3a9edc8f45d2ded9202bf",
+  "resultSha256": "59f04dad7d0895387865d427e8f82eac2492f83c2fc871cf6bc46efc92d09cdc",
+  "reviewSha256": "14091d8550c8660e9577b4e052833839478c730ad17e75c9f5eaaa0ad56be3a8",
+  "productionSnapshotSha256": "5c27aeeff05674605bfe511989508cc12e0ad3970dd0078684a6d067dbae8d24",
+  "rootPinsSha256": "ee4fe4e476970008c08343e66be91bc34432fa09f6e1d2310ddc16aa8157ffe4",
+  "files": 43,
+  "bytes": 13894273,
+  "productionWritten": false,
+  "metadataWritten": false,
+  "runtimeVerified": false,
+  "fullReflectionAbiVerified": false,
+  "crossAppOemFixed": false,
+  "newApkBuiltByReviewer": false,
+  "releaseApprovedByReviewer": false
+}

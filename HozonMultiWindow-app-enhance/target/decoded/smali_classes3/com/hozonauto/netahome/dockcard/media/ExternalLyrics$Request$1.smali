@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;)V
     .registers 2
 
-    .line 201
+    .line 212
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 201
+    .line 212
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->call()Ljava/lang/Void;
 
     move-result-object v0
@@ -61,18 +61,18 @@
 .end method
 
 .method public call()Ljava/lang/Void;
-    .registers 8
+    .registers 11
 
-    .line 203
+    .line 214
     nop
 
-    .line 204
-    const/4 v0, 0x0
+    .line 215
+    const/4 v1, 0x0
 
     :try_start_2
-    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;
+    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;
 
-    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;-><init>()V
+    invoke-direct {v0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;-><init>()V
 
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
@@ -86,101 +86,129 @@
 
     iget-object v4, v4, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    invoke-virtual {v1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->fetch(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
+    invoke-virtual {v0, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->fetch(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
 
-    move-result-object v1
+    move-result-object v0
     :try_end_17
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_17} :catch_1d
-    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_17} :catch_1b
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_17} :catch_1f
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_17} :catch_1d
 
-    .line 205
+    .line 216
     const/4 v2, 0x0
 
-    move v3, v2
+    move-object v6, v0
 
-    move-object v2, v0
+    move-object v8, v1
 
-    goto :goto_28
+    move v7, v2
 
-    :catch_1b
-    move-exception v1
+    move v9, v7
 
-    goto :goto_1e
+    goto :goto_30
 
     :catch_1d
-    move-exception v1
+    move-exception v0
 
-    :goto_1e
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$600(Ljava/lang/Exception;)Ljava/lang/String;
+    goto :goto_20
+
+    :catch_1f
+    move-exception v0
+
+    :goto_20
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$600(Ljava/lang/Exception;)Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->failureReason(Ljava/lang/Exception;)I
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;->failureReason(Ljava/lang/Exception;)I
 
-    move-result v1
+    move-result v3
 
-    move v3, v1
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$700(Ljava/lang/Exception;)Z
 
-    move-object v1, v0
+    move-result v0
 
-    .line 206
-    :goto_28
+    move v7, v0
+
+    move-object v6, v1
+
+    move-object v8, v2
+
+    move v9, v3
+
+    .line 217
+    :goto_30
     nop
 
-    .line 207
+    .line 218
     nop
 
-    .line 208
-    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+    .line 219
+    nop
 
-    monitor-enter v4
-
-    .line 209
-    :try_start_2d
-    iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
-
-    iget-boolean v5, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->closed:Z
-
-    if-eqz v5, :cond_35
-
-    monitor-exit v4
-
-    return-object v0
-
-    .line 210
-    :cond_35
-    iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
-
-    new-instance v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;
-
-    invoke-direct {v6, p0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;Ljava/lang/String;I)V
-
-    iput-object v6, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->delivery:Ljava/lang/Runnable;
-
-    .line 238
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$200()Landroid/os/Handler;
-
-    move-result-object v1
-
+    .line 220
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
-    iget-object v2, v2, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->delivery:Ljava/lang/Runnable;
+    monitor-enter v2
 
-    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    .line 221
+    :try_start_36
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
-    .line 239
-    monitor-exit v4
+    iget-boolean v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->closed:Z
 
-    .line 240
-    return-object v0
+    if-eqz v0, :cond_3e
 
-    .line 239
-    :catchall_4b
+    monitor-exit v2
+
+    return-object v1
+
+    .line 222
+    :cond_3e
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+
+    new-instance v4, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;
+    :try_end_42
+    .catchall {:try_start_36 .. :try_end_42} :catchall_55
+
+    move-object v5, p0
+
+    :try_start_43
+    invoke-direct/range {v4 .. v9}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;-><init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;ZLjava/lang/String;I)V
+
+    iput-object v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->delivery:Ljava/lang/Runnable;
+
+    .line 250
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$200()Landroid/os/Handler;
+
+    move-result-object v0
+
+    iget-object v3, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+
+    iget-object v3, v3, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->delivery:Ljava/lang/Runnable;
+
+    invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 251
+    monitor-exit v2
+
+    .line 252
+    return-object v1
+
+    .line 251
+    :catchall_55
     move-exception v0
 
-    monitor-exit v4
-    :try_end_4d
-    .catchall {:try_start_2d .. :try_end_4d} :catchall_4b
+    move-object v5, p0
+
+    :goto_57
+    monitor-exit v2
+    :try_end_58
+    .catchall {:try_start_43 .. :try_end_58} :catchall_59
 
     throw v0
+
+    :catchall_59
+    move-exception v0
+
+    goto :goto_57
 .end method

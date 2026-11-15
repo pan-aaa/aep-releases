@@ -1,0 +1,57 @@
+[
+  {
+    "path": "AUDIT.json",
+    "bytes": 47573,
+    "sha256": "f49970c3ec421e6b8c6e3bda9e372173935619e3981973342ce0c33105457e46"
+  },
+  {
+    "path": "BASELINE-IGNORES.json",
+    "bytes": 67049,
+    "sha256": "d2f883e72a9413475f3e96602b39d58c7ed0d72290d6e121622758c268164f95"
+  },
+  {
+    "path": "CLOSURE.json",
+    "bytes": 38165,
+    "sha256": "df82123f1454142da6b4fac985a862dea10bb22bd1cf916200f8f78b9a477495"
+  },
+  {
+    "path": "COMMANDS.md",
+    "bytes": 1698,
+    "sha256": "6a4d916386e6b7d301f99599e02a476e17d2a59957c6b0463d211d8ea1d2894a"
+  },
+  {
+    "path": "INITIAL-FINDING.json",
+    "bytes": 1701,
+    "sha256": "7ad70192304b30fee40cec26c354c9366a7515713e50881cb07001aa82386f3f"
+  },
+  {
+    "path": "inspect_commit_paths.py",
+    "bytes": 10841,
+    "sha256": "35c2d134ff32b01f5dd5efd9ddfa2490a49f8b69828cde50bb47dc6a7ac9607c"
+  },
+  {
+    "path": "RESULT.json",
+    "bytes": 1658,
+    "sha256": "56b02299f4edb077a7e99891defde2a2d606db0cbf2b7a634dbef6ba27a985d6"
+  },
+  {
+    "path": "REVIEW.md",
+    "bytes": 4218,
+    "sha256": "06efaf66a249637025ecabda3fb74cdd6bf143b6bff3762ed697bd6dafdfc3da"
+  },
+  {
+    "path": "STATIC-SELECTED-INPUTS.json",
+    "bytes": 109272,
+    "sha256": "73fb8d40ad029f09d9ad76378ffba0e614963169ffb9586e4999c4fa10b0734f"
+  },
+  {
+    "path": "STATIC-SELECTED-PATHS.txt",
+    "bytes": 51721,
+    "sha256": "46da681753800f111db65f8d4aa761147b37d4cd05f51c890cefc09152870146"
+  },
+  {
+    "path": "verify_closure.py",
+    "bytes": 2735,
+    "sha256": "6bdff16a40ca585ec5d0e88479fd9c648db3f623fcb6b14b3e1fb422709229f7"
+  }
+]

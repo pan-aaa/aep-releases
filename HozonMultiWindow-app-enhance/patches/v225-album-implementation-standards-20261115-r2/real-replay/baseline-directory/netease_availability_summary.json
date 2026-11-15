@@ -1,0 +1,6 @@
+{
+  "records": 0,
+  "groups": [],
+  "rejected_or_truncated": 0,
+  "limits": "Fixed source8 observations only. flag_read_seq identifies the latest observed OEM read within this process, not a write audit or cross-thread transaction. The process UID determines android_user. unknown is a bounded diagnostic read failure, never absence. Gaps may be rate suppression, queue loss, rotation or missing input; latest row is an observation, not proof of current state or a repair. No installation, account or lyric content is inferred."
+}

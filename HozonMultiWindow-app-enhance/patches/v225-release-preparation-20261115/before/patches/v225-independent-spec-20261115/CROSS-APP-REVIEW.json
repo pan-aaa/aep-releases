@@ -1,0 +1,56 @@
+{
+  "reviewDate": "2026-11-15",
+  "axis": "Spec",
+  "kind": "independent-implementation-review",
+  "status": "acceptable-for-mainline-integration-with-runtime-open",
+  "reviewedHead": "6a6b505371886871f657a84b1a8347b6dc6339cc",
+  "candidateCommitted": false,
+  "baseline": "patches/coldstart-combined-mainline-prep-20261115/candidate/project",
+  "baselineSealSha256": "f6000ba9721cd82155d286ed9e70c2d88d1bdd1ebe3458f27021dc23c18be6cd",
+  "candidate": "patches/cross-app-authority-isolation-20261115/candidate/project",
+  "candidateSealSha256": "70072553f024a291727994434c44c6f9539f8cb3a14d62ec05bff0b04e44ca19",
+  "diffCommand": "git -c core.longpaths=true diff --no-index -- E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-combined-mainline-prep-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java E:/muwindown/HozonMultiWindow-app-enhance/patches/cross-app-authority-isolation-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+  "diffExitCodeMeaning": "1 denotes the expected nonempty no-index diff, not a validation failure",
+  "changedJava": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+  "changedJavaSha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592",
+  "findings": [],
+  "priorityCounts": {"P1": 0, "P2": 0},
+  "specQuotes": [
+    {"path": "../specs/enhancement-roadmap/map.md", "line": 9, "quote": "原厂通知与公共播放会话独立校验、唯一合法已加入公共会话优先显示"},
+    {"path": "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md", "line": 52, "quote": "原厂不要强映射，加入状态以桌面实际列表为准，原厂仅备注、各项可增减。"},
+    {"path": "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md", "line": 52, "quote": "移除不被默认补回"},
+    {"path": "../specs/enhancement-roadmap/spec.md", "line": 90, "quote": "必须防止旧异步请求覆盖新曲目、切源残留、空词误显示、回调乱序和销毁后更新。UI线程与任务释放遵守宿主约束，失败不得影响播放和桌面。"},
+    {"path": "patches/cross-app-authority-isolation-20261115/DESIGN.md", "line": 17, "quote": "It defines a card-display policy: complete unique joined public evidence wins display authority."}
+  ],
+  "checkedImplementation": [
+    {"check": "public-policy-scope", "result": "pass", "evidence": "PlaybackSourceFollower removes only the OEM latch veto from seedContinued/run/permits. OEM rejection still sets its own conflict latch and returns false; no public discovery or ownership predicates were removed."},
+    {"check": "known-oem-conflict-preserves-public", "result": "pass", "evidence": "acceptsOem lines 163-168 no longer clear pendingToken or call followUnavailable; pendingStamp, observers and public binding are untouched in this branch."},
+    {"check": "unknown-external-branch", "result": "unchanged", "evidence": "acceptsOem lines 169-171 retain externalSelected && reason != OK, pendingToken clearing, followUnavailable and diagnostic return. The preceding already-latched OEM-conflict branch keeps its original condition."},
+    {"check": "complete-public-read", "result": "unchanged", "evidence": "read lines 183-256 require existing permission, bounded list, readable token/package/state for all sessions, identity checks, <=1 PLAYING, one package token, external catalog entry, actual joined membership and availability identity. UNKNOWN is not converted to absence."},
+    {"check": "confirmation-and-manual-intent", "result": "unchanged", "evidence": "run lines 90-106 preserve suppressed token, same pending token plus identical SelectionGuard stamp across >=150ms; manualSelection and package invalidation remain intact. followPublic rechecks permits and joined membership synchronously before commit."},
+    {"check": "identity-and-continuation", "result": "unchanged", "evidence": "Watch captures UID/install/update and refuses incomplete capture; identity() rechecks them and enabled state. seedContinued retains issuer proof, same token, package, UID/install/update and permits checks."},
+    {"check": "oem-route-protection", "result": "pass", "evidence": "SourceRuntime deliverPendingOem requires freshness, latest actual notice, actual joined membership and acceptsOem before followOem. Known PLAYING still rejects the OEM notice; no source-package mapping is introduced."},
+    {"check": "old-metadata-and-lyrics", "result": "pass", "evidence": "followSelection invokes beforeHostUpdate, closes Browser, cancels snapshot, changes selection stamp, calls onNativeIngress/invalidateLyrics. OemMetadataSnapshot rechecks stamp and allowed OEM source at native delivery and snapshot delivery; McLyricEngine queued native lyrics recheck INGRESS, stamp, permitsAnonymousOem and track identity. ExternalLyrics closes with the old Browser stamp."},
+    {"check": "actual-membership-resolution", "result": "pass", "evidence": "SourceDirectory.joined reads actual iconList; picker displays OEM remarks versus exact external package and explicit Add/Remove. Discovery registers separate app/OEM entries and does not join by discovery. Unjoined apps remain rejected."},
+    {"check": "no-new-automatic-control", "result": "pass", "evidence": "The new four edits introduce no transport command, app launch, setCurrentMode/setMediaSource, metadata fabrication, mapping or insertion. Passive followSelection does not call explicit beforeSelect/onPageSelect/selectExternal control paths."},
+    {"check": "diagnostic-boundary", "result": "pass", "evidence": "Existing numeric FollowDiagnostics/route observations remain bounded and exportable. DIAGNOSTICS explicitly scopes reason14 to OEM reception rejection; public confirmation/binding remain separately observable. Old-export compatibility includes preserved exit2/49 rejected route rows and is not runtime proof."}
+  ],
+  "verificationBoundary": {
+    "independentlyExecuted": ["fixed SEAL/diff/source hashing", "actual git diff --no-index", "primary source and host callback inspection", "scoped source tree comparison"],
+    "existingCandidateEvidenceInspected": ["46-source/205-class generation report reference", "actual SDK/11310-host/6270-SDK member validation report", "API28 assembly and strict readback with empty mismatch list", "old-real-log export compatibility results"],
+    "buildRepeatedByReviewer": false,
+    "fullApkBuiltByReviewer": false,
+    "unitTestsRun": false,
+    "deviceOperations": 0,
+    "simulatedEvents": false,
+    "productionWrites": false,
+    "runtimeVerified": false
+  },
+  "openRuntimeBoundaries": [
+    "This policy selects card display authority. A complete unique public PLAYING session is not proof of the audible audio-focus winner.",
+    "An independent player missing from actual iconList still cannot follow. The existing exact-app Add action is the voluntary remedy; no removed source is restored automatically.",
+    "Natural independent-app to OEM-app and reverse switching, manual suppression, unknown/multiple sessions and retained callback behavior still require vehicle acceptance after mainline integration and a new package.",
+    "New-policy real diagnostic positive samples are zero. Suppressed, dropped or absent log rows do not prove a negative fact.",
+    "This review covers the four incremental edits and affected contracts; it does not certify unrelated baseline behavior or close other urgent bugs."
+  ]
+}

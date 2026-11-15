@@ -1,0 +1,56 @@
+{
+  "scope": "v225-code-only-actual-v224-script-origins",
+  "files": [
+    {
+      "source": "patches/v224-release-freeze-20261113/freeze_inputs.py",
+      "sourceBytes": 27836,
+      "sourceSha256": "aae2d21d176c494a6e2165e7e6bfb13cad1da53d3df3e0d8fa0a3e3b9f4caccb",
+      "captured": "source-originals/freeze_inputs.py",
+      "candidate": "freeze_inputs.py",
+      "candidateBytes": 28826,
+      "candidateSha256": "7016a93e0b1354782dba1c99f5aede7019e0e25e0d73b2d2f2c8238f2243d4e8",
+      "diff": "freeze_inputs.py.diff",
+      "diffBytes": 10955,
+      "diffSha256": "3d63bffe6f3bc5fc9b6114f6110365957f5face702053e44b7a616de8ae46287"
+    },
+    {
+      "source": "patches/v224-release-freeze-20261113/verify_candidate.py",
+      "sourceBytes": 9996,
+      "sourceSha256": "b4fcf41403316bc90332cda839d8ea3d454102e20aeed7654d3a22a8d2ac004c",
+      "captured": "source-originals/verify_candidate.py",
+      "candidate": "verify_candidate.py",
+      "candidateBytes": 9928,
+      "candidateSha256": "35d82330cd5eccaaf686728310a2bc0d5a78bf4d3b05473a15f5e2b1e3cbf6a1",
+      "diff": "verify_candidate.py.diff",
+      "diffBytes": 10856,
+      "diffSha256": "a4a9eb2f30a4c8df20529c372232630b110cbab32c1833e5c694114d5b56db07"
+    },
+    {
+      "source": "patches/v224-release-freeze-20261113/seal.py",
+      "sourceBytes": 4596,
+      "sourceSha256": "439908ff54b68765fac24360613892b79c9a4f97a243f735dc5a7ce01fb9a9d9",
+      "captured": "source-originals/seal.py",
+      "candidate": "seal.py",
+      "candidateBytes": 4950,
+      "candidateSha256": "384df845f662cf197d7cb7edc80e61def05232a77b41907d56865d1e45b54598",
+      "diff": "seal.py.diff",
+      "diffBytes": 3515,
+      "diffSha256": "1d418f52b880df78e6e889a86cae64e65560407e20873d5621159805bd4d20b3"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "_v225_inputs.py",
+      "bytes": 9971,
+      "sha256": "27eed4fea20fba119abdc74f21db885e4af6df3392c5167fbdc341654d25f304",
+      "diff": "_v225_inputs.py.diff",
+      "diffSha256": "8dc19854d3b6e37f16d6e9330f1a71438e880cf9325dc5f8707e4ba6e1495c22"
+    }
+  ],
+  "sourcesCopiedAsRawBytes": true,
+  "lineEndingNormalization": false,
+  "candidateModulesExecuted": false,
+  "productionWritten": false,
+  "dispatchThreadId": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "previousCodePreserved": "history/code-before-dispatch-succession-20261115"
+}

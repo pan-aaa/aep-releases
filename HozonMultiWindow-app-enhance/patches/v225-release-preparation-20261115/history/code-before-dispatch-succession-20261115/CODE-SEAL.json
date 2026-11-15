@@ -1,0 +1,15 @@
+{
+  "scope": "v225-code-only-static-snapshot",
+  "status": "sealed-code-only-not-a-release-freeze",
+  "manifestSha256": "f3377c488995efa6602aba0c32ca7625f2b2845e98fec28fb2ffc5b0c4b7d566",
+  "staticCheckSha256": "afda4f19983116447a8553e2b793f8c7d2748d36b75221ae6375fca3a5056f73",
+  "files": 24,
+  "bytes": 224513,
+  "candidateModulesExecuted": 0,
+  "finalBindingExecuted": false,
+  "productionWritten": false,
+  "releaseApproved": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false
+}

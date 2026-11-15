@@ -5,6 +5,7 @@ from neta_control_export import export as export_neta_control
 from search_candidate_export import export as export_search_candidates, identifiable as candidate_identifiable
 from strict_owner_export import export as export_strict_owner, identifiable as owner_identifiable
 from lyric_frame_export import export as export_lyric_frames, identifiable as frame_identifiable, STAGES as FRAME_STAGES
+from album_tie_export import export as export_album_tie, identifiable as album_identifiable
 
 FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
 SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
@@ -216,7 +217,7 @@ def main():
     while True:
      line=stream.readline(65537)
      if not line:break
-     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line):
+     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line) or album_identifiable(line):
       while line and not line.endswith('\n'):line=stream.readline(65537)
       continue
      if len(line)>65536 or not line.endswith('\n'):
@@ -287,6 +288,7 @@ def main():
  export_search_candidates(a.logs,a.out)
  export_strict_owner(a.logs,a.out)
  export_lyric_frames(a.logs,a.out)
+ export_album_tie(a.logs,a.out)
  observation_write(a.out,observation_rows,observation_summary)
  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
 if __name__=='__main__':main()
