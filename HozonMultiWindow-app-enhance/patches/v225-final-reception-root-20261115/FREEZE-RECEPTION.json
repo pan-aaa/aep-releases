@@ -1,0 +1,20 @@
+{
+  "status": "approved-committed-frozen-and-check-passed-single-builder-dispatched",
+  "at": "2026-11-15T19:09:46.870+08:00",
+  "sourceCommit": "4e07e165b8df83040c6775d7a014c8c78cc36ed2",
+  "rootThread": "01a1de30-b0e5-7c60-a4f1-314b6aa48cb0",
+  "buildOwnerThread": "01a1b52c-b023-7ea1-a393-445e36c96569",
+  "inputs": 14729,
+  "evidence": 497,
+  "freezeSha256": "0ea1410164ec62bf09ecc3400f84572fe14ea3efd591c63bf01e0981299cd48f",
+  "approvalSha256": "4dbf64bef1c24b15a49bc4fcb972c0ac0a4762b91a0148225750c75d8d3c809f",
+  "rootParametersSha256": "5877fc857953b8ba3fdc9af9ceead10b5cf5c1be3f55587c74605255f1dfbed8",
+  "inputSetSha256": "ebc18eac97f28a31dbf8b8d8df5a892df356fcbd1ba3f3c1abd4d883378b0aa6",
+  "approveExitCode": 0,
+  "freezeExitCode": 0,
+  "checkExitCode": 0,
+  "commitSha": "4e07e165b8df83040c6775d7a014c8c78cc36ed2",
+  "runtimeVerified": false,
+  "deviceDeploymentApproved": false,
+  "remotePublicationApproved": false
+}
