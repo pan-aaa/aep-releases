@@ -1,0 +1,57 @@
+--- before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java
+@@ -119,21 +119,19 @@
+         }
+ 
+         boolean observe() {
+-            if (!live()) return false;
++            if (!live()) { OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 1, 1); return false; }
+             Sample sample = playback.read(track);
+             long now = SystemClock.elapsedRealtime();
+-            if (!live() || sample == null || sample.track != track || sample.sequence <= 0
+-                    || sample.sequence < lastObservation || sample.observedElapsedMs < 0
+-                    || now < sample.observedElapsedMs
+-                    || sample.state < LyricProtocol.PLAYING || sample.state > LyricProtocol.STOPPED
+-                    || sample.positionMs < 0 || sample.positionMs > Integer.MAX_VALUE
+-                    || sample.positionMs > track.durationMs
+-                    || (last != null && sample.observedElapsedMs < last.observedElapsedMs)) {
++            int pauseCause = sampleRejection(sample, now);
++            if (pauseCause != 0) {
++                OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 1, pauseCause);
+                 LyricDiagnostics.record(LyricDiagnostics.SAMPLE_REJECTED, diagnosticRequest); return false;
+             }
+             if (now - sample.observedElapsedMs > MAX_AGE_MS) {
+-                if (sample == last && documentSent && sample.state == LyricProtocol.PAUSED
+-                        && McLyricEngine.retireHistoricalPause(session, sample)) {
++                if (sample != last) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 1);
++                else if (!documentSent) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 2);
++                else if (sample.state != LyricProtocol.PAUSED) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 3);
++                else if (McLyricEngine.retireHistoricalPause(session, sample)) {
+                     // The engine closed this session. Normal close below still cancels every Run task;
+                     // it must not issue a real disconnect for the separate display-only record.
+                     session = null;
+@@ -144,6 +142,24 @@
+             last = sample; lastObservation = sample.sequence;
+             if (!send(LyricProtocol.POSITION, null)) return false;
+             return sample.state != LyricProtocol.STOPPED;
++        }
++
++        /** Same original observe predicate, grouped only to expose the first rejection. */
++        int sampleRejection(Sample sample, long now) {
++            if (!live()) return 1;
++            if (sample == null
++                    || sample.track != track) return 2;
++            if (sample.sequence <= 0
++                    || sample.sequence < lastObservation) return 3;
++            if (sample.observedElapsedMs < 0
++                    || now < sample.observedElapsedMs) return 4;
++            if (sample.state < LyricProtocol.PLAYING
++                    || sample.state > LyricProtocol.STOPPED) return 5;
++            if (sample.positionMs < 0
++                    || sample.positionMs > Integer.MAX_VALUE) return 6;
++            if (sample.positionMs > track.durationMs) return 7;
++            if ((last != null && sample.observedElapsedMs < last.observedElapsedMs)) return 8;
++            return 0;
+         }
+ 
+         boolean send(int kind, String lrc) {

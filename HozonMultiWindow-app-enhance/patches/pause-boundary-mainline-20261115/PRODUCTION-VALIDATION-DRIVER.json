@@ -1,0 +1,12 @@
+{
+  "template": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-app-owner-mainline-20261112\\validate_production.py",
+  "templateSha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+  "generation": ".work/feature-generation-z0e39p5d/report.json",
+  "generationSha256": "92faac8819a3d18ae7eeb8f8aca756c1d504baa372f3512ce28088a2e0e2e2a5",
+  "adaptedSha256": "c56457726926b9a19a2d9049486a76d87894e40ca77128389c3ce86337eb34eb",
+  "adaptations": [
+    "actual installed production generation path/hash only"
+  ],
+  "sourcesAndGeneratedByteEqualToReviewedCandidate": true,
+  "assertionsUnchanged": true
+}

@@ -1,0 +1,393 @@
+--- before/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java
+@@ -503,20 +503,9 @@
+         LyricProtocol.requireLocalMain();
+         synchronized (McLyricEngine.class) {
+             long now = SystemClock.elapsedRealtime();
+-            if (sender == null || sender != session || sender.closed
+-                    || !"historical.metadata.search".equals(sender.provider)
+-                    || host == null || !host.root.isAttachedToWindow() || track == null
+-                    || sender.track != track || sender.ingress != trackIngress || trackIngress != INGRESS.get()
+-                    || sample == null || sample != historicalSample || sample.track != track
+-                    || sample.state != LyricProtocol.PAUSED || sample.positionMs != progressMs
+-                    || now < sample.observedElapsedMs || now - sample.observedElapsedMs <= 5000L
+-                    || now < sender.lastReceivedMs || now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS
+-                    || playing || !explicitPlayback || historicalAwaitProgress || confirmedPause == null
+-                    || confirmedPause.track != track || confirmedPause.state != LyricProtocol.PAUSED
+-                    || sample.sequence < confirmedPause.sequence
+-                    || sample.observedElapsedMs < confirmedPause.observedElapsedMs
+-                    || !SelectionGuard.accepts(confirmedPauseSelection) || !SelectionGuard.permitsAnonymousOem()
+-                    || confirmedPause.positionMs != sample.positionMs || !pauseDocumentAvailable()) {
++            int pauseCause = pauseRetirementRejection(sender, sample, now);
++            OfflineMusicDiagnostics.pauseRetirementBoundary(sender == null ? track : sender.track, pauseCause);
++            if (pauseCause != 0) {
+                 if (confirmedPauseSelection != null && sender != null && sender == session
+                         && track != null && sender.track == track && sample == historicalSample)
+                     OfflineMusicDiagnostics.repair(39, 7, OfflineMusicDiagnostics.capture(confirmedPauseSelection));
+@@ -528,6 +517,42 @@
+         }
+         render();
+         return true;
++    }
++
++    /** First failed original short-circuit group; never evaluates a later gate for logging. */
++    private static int pauseRetirementRejection(LyricProtocol.Session sender, HistoricalLyricProvider.Sample sample, long now) {
++        if (sender == null
++                || sender != session
++                || sender.closed
++                || !"historical.metadata.search".equals(sender.provider)) return 1;
++        if (host == null
++                || !host.root.isAttachedToWindow()
++                || track == null) return 2;
++        if (sender.track != track) return 3;
++        if (sender.ingress != trackIngress
++                || trackIngress != INGRESS.get()) return 4;
++        if (sample == null
++                || sample != historicalSample
++                || sample.track != track) return 5;
++        if (sample.state != LyricProtocol.PAUSED) return 6;
++        if (sample.positionMs != progressMs) return 7;
++        if (now < sample.observedElapsedMs
++                || now - sample.observedElapsedMs <= 5000L) return 8;
++        if (now < sender.lastReceivedMs
++                || now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS) return 9;
++        if (playing) return 10;
++        if (!explicitPlayback) return 11;
++        if (historicalAwaitProgress) return 12;
++        if (confirmedPause == null
++                || confirmedPause.track != track
++                || confirmedPause.state != LyricProtocol.PAUSED) return 13;
++        if (sample.sequence < confirmedPause.sequence
++                || sample.observedElapsedMs < confirmedPause.observedElapsedMs) return 14;
++        if (!SelectionGuard.accepts(confirmedPauseSelection)
++                || !SelectionGuard.permitsAnonymousOem()) return 15;
++        if (confirmedPause.positionMs != sample.positionMs) return 16;
++        if (!pauseDocumentAvailable()) return 17;
++        return 0;
+     }
+ 
+     /** Read-only duplicate rejection also covers the interval before the first Run retirement. */
+
+--- before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java
+@@ -119,21 +119,19 @@
+         }
+ 
+         boolean observe() {
+-            if (!live()) return false;
++            if (!live()) { OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 1, 1); return false; }
+             Sample sample = playback.read(track);
+             long now = SystemClock.elapsedRealtime();
+-            if (!live() || sample == null || sample.track != track || sample.sequence <= 0
+-                    || sample.sequence < lastObservation || sample.observedElapsedMs < 0
+-                    || now < sample.observedElapsedMs
+-                    || sample.state < LyricProtocol.PLAYING || sample.state > LyricProtocol.STOPPED
+-                    || sample.positionMs < 0 || sample.positionMs > Integer.MAX_VALUE
+-                    || sample.positionMs > track.durationMs
+-                    || (last != null && sample.observedElapsedMs < last.observedElapsedMs)) {
++            int pauseCause = sampleRejection(sample, now);
++            if (pauseCause != 0) {
++                OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 1, pauseCause);
+                 LyricDiagnostics.record(LyricDiagnostics.SAMPLE_REJECTED, diagnosticRequest); return false;
+             }
+             if (now - sample.observedElapsedMs > MAX_AGE_MS) {
+-                if (sample == last && documentSent && sample.state == LyricProtocol.PAUSED
+-                        && McLyricEngine.retireHistoricalPause(session, sample)) {
++                if (sample != last) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 1);
++                else if (!documentSent) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 2);
++                else if (sample.state != LyricProtocol.PAUSED) OfflineMusicDiagnostics.pauseBoundary(diagnosticRequest, 2, 3);
++                else if (McLyricEngine.retireHistoricalPause(session, sample)) {
+                     // The engine closed this session. Normal close below still cancels every Run task;
+                     // it must not issue a real disconnect for the separate display-only record.
+                     session = null;
+@@ -144,6 +142,24 @@
+             last = sample; lastObservation = sample.sequence;
+             if (!send(LyricProtocol.POSITION, null)) return false;
+             return sample.state != LyricProtocol.STOPPED;
++        }
++
++        /** Same original observe predicate, grouped only to expose the first rejection. */
++        int sampleRejection(Sample sample, long now) {
++            if (!live()) return 1;
++            if (sample == null
++                    || sample.track != track) return 2;
++            if (sample.sequence <= 0
++                    || sample.sequence < lastObservation) return 3;
++            if (sample.observedElapsedMs < 0
++                    || now < sample.observedElapsedMs) return 4;
++            if (sample.state < LyricProtocol.PLAYING
++                    || sample.state > LyricProtocol.STOPPED) return 5;
++            if (sample.positionMs < 0
++                    || sample.positionMs > Integer.MAX_VALUE) return 6;
++            if (sample.positionMs > track.durationMs) return 7;
++            if ((last != null && sample.observedElapsedMs < last.observedElapsedMs)) return 8;
++            return 0;
+         }
+ 
+         boolean send(int kind, String lrc) {
+
+--- before/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java
+@@ -23,7 +23,7 @@
+             STRICT_OWNER_BEGIN=47, STRICT_OWNER_REJECTED=48, STRICT_OWNER_ISSUED=49,
+             STRICT_OWNER_RETIRED=50, STRICT_OWNER_BOUNDARY=51,
+             LYRIC_FRAME_DOCUMENT=52, LYRIC_FRAME_CLOCK=53, LYRIC_FRAME_HOST=54,
+-            LYRIC_FRAME_SUBMIT=55, LYRIC_FRAME_DRAW=56, ALBUM_TIE=57;
++            LYRIC_FRAME_SUBMIT=55, LYRIC_FRAME_DRAW=56, ALBUM_TIE=57, PAUSE_BOUNDARY=58;
+     public static final int OBSERVED=0, OK=1, TIMEOUT=2, PERMISSION=3, IDENTITY=4,
+             SIGNER=5, SERVICE=6, REFUSED=7, SUSPENDED=8, DESTROYED=9, STALE=10,
+             UNAVAILABLE=11, DISABLED=12, LAUNCH=13, NO_LYRICS=14, FAILED=15, CANCELLED=16,
+@@ -43,7 +43,7 @@
+             "pause_document_retire","pause_display_invalidated","desktop_owner_created","desktop_owner_closed",
+             "selected_observation","selected_observation_invalidated","card_observation_handoff","search_candidates","strict_owner_begin","strict_owner_rejected",
+             "strict_owner_issued","strict_owner_retired","strict_owner_boundary",
+-            "lyric_frame_document","lyric_frame_clock","lyric_frame_host","lyric_frame_submit","lyric_frame_draw","album_tie"};
++            "lyric_frame_document","lyric_frame_clock","lyric_frame_host","lyric_frame_submit","lyric_frame_draw","album_tie","pause_boundary"};
+     private static final String[] REASONS={"observed","ok","timeout","permission","identity","signer",
+             "service","refused","suspended","destroyed","stale","unavailable","disabled","launch",
+             "lyrics_unavailable","failed","cancelled","metadata_changed","metadata_missing","playback_missing",
+@@ -241,6 +241,25 @@
+         AlbumState(int[] captured) { values=captured.clone(); }
+         String fields() { return AlbumTieDiagnostics.fields(values); }
+     }
++    /** Fixed numeric failure boundary; no extra source reads and no change to lyric admission. */
++    static void pauseRetirementBoundary(LyricProtocol.Track captured,int cause) {
++        try { pauseBoundary(track(captured),3,cause); }
++        catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
++    }
++    static void pauseBoundary(Trace trace,int phase,int cause) {
++        try {
++            if(trace==null || !PauseBoundaryDiagnostics.valid(phase,cause)) return;
++            // Only the internal suppression key changes; public identity fields remain the original trace.
++            Trace captured=new Trace(trace.slot,trace.selection,trace.connection,trace.flow,trace.request,
++                    trace.desktop,trace.card,trace.observation,trace.observedTrack,phase*32+cause);
++            enqueue(PAUSE_BOUNDARY,OBSERVED,captured,null,null,null,null,null,null,new PauseState(phase,cause));
++        } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED); }
++    }
++    private static final class PauseState {
++        final int phase,cause;
++        PauseState(int phase,int cause) { this.phase=phase;this.cause=cause; }
++        String fields() { return PauseBoundaryDiagnostics.fields(phase,cause); }
++    }
+     private static final class OwnerState {
+         final long revision,ticket;
+         final int cause,route,record,pending;
+@@ -429,6 +448,9 @@
+         enqueue(stage,reason,trace,detail,search,candidates,owner,frame,null);
+     }
+     private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner,final FrameState frame,final AlbumState album) {
++        enqueue(stage,reason,trace,detail,search,candidates,owner,frame,album,null);
++    }
++    private static synchronized void enqueue(final int stage,final int reason,Trace trace,final NeteaseState detail,final SearchState search,final CandidateState candidates,final OwnerState owner,final FrameState frame,final AlbumState album,final PauseState pause) {
+         if(stage<0 || stage>=STAGES.length || reason<0 || reason>=REASONS.length) return;
+         final Trace captured=trace==null ? current() : trace; if(captured==null) return;
+         final long mono=SystemClock.elapsedRealtime(), wall=System.currentTimeMillis();
+@@ -454,13 +476,13 @@
+         try { Writer.QUEUE.execute(new Runnable() { public void run() {
+             try {
+                 long[] io=RoadTestLog.ssDiagnosticCounters();
+-                String row="v="+(album!=null?9:frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
++                String row="v="+(pause!=null?10:album!=null?9:frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
+                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
+                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
+                         +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
+                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
+                         +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields())
+-                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())+(album==null?"":album.fields())
++                        +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())+(album==null?"":album.fields())+(pause==null?"":pause.fields())
+                         +(stage<DESKTOP_OWNER_CREATED || stage> CARD_OBSERVATION_HANDOFF?"":" desktop_epoch="+captured.desktop+" card_epoch="+captured.card
+                         +" observation_epoch="+captured.observation+" observed_track_epoch="+captured.observedTrack+" intent_origin="+captured.origin);
+                 if(retained) LyricDiagnosticStore.write("music_diag",row);
+
+--- /dev/null
++++ candidate/target/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java
+@@ -0,0 +1,14 @@
++package com.hozonauto.netahome.dockcard.media;
++
++/** Two bounded integers only. Causes are the first failed original predicate group. */
++final class PauseBoundaryDiagnostics {
++    private PauseBoundaryDiagnostics() { }
++    static boolean valid(int phase,int cause) {
++        return phase==1 && cause>=1 && cause<=8
++                || phase==2 && cause>=1 && cause<=3
++                || phase==3 && cause>=0 && cause<=17;
++    }
++    static String fields(int phase,int cause) {
++        return " pause_phase="+phase+" pause_cause="+cause;
++    }
++}
+
+--- /dev/null
++++ candidate/scripts/pause_boundary_export.py
+@@ -0,0 +1,143 @@
++"""Export v10 numeric pause boundaries from retained real local logs; no device access."""
++import argparse
++from datetime import datetime
++import fnmatch
++import itertools
++import os
++from pathlib import Path
++import re
++
++from f10_contract import FAILURE_STAGES, LIMITS, export_bounded, serialize
++
++BASE = 'v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
++DETAIL = 'pause_phase pause_cause'.split()
++FIELDS = BASE + DETAIL
++NUMBER = r'(?:0|[1-9][0-9]{0,18})'
++STAMP = r'(?P<timestamp>[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3})'
++STORE = (r' \[ssLog_recovered store=lyrics failures=(?P<store_failures>' + NUMBER
++         + r') lock_contentions=(?P<store_contentions>' + NUMBER + r') rotations=(?P<store_rotations>'
++         + NUMBER + r') budget_dropped=(?P<store_dropped>' + NUMBER + r')\]')
++F10 = (r' \[ssLog_recovered failures=(?P<failures>' + NUMBER + r') lock_contentions=(?P<contentions>'
++       + NUMBER + r') last=(?P<last>' + '|'.join(FAILURE_STAGES) + r')\]')
++ENVELOPE = re.compile(STAMP + r' \| music_diag \| (?P<payload>[A-Za-z0-9_.:= -]+?)(?:' + STORE + r')?(?:' + F10 + r')?\r?\n', re.ASCII)
++SOURCES = set('unknown oem:bluetooth oem:usb oem:fm oem:mini oem:qq oem:ximalaya oem:vohico oem:netease oem:bilibili oem:yunting'.split())
++
++def identifiable(line):
++    return ' | music_diag | ' in line and re.search(r'(?:^|\s)v=10(?:\s|$)', line.split(' | music_diag | ', 1)[1]) is not None
++
++def number(value):
++    if re.fullmatch(NUMBER, value) is None or int(value) >= 1 << 63:
++        raise ValueError('noncanonical_or_out_of_range_integer')
++    return int(value)
++
++def parse_line(line):
++    if not identifiable(line):
++        return None
++    if ' [truncated]' in line:
++        raise ValueError('writer_truncated')
++    match = ENVELOPE.fullmatch(line)
++    if match is None:
++        raise ValueError('envelope_or_recovery_suffix')
++    try:
++        datetime.strptime(match['timestamp'], '%Y-%m-%d %H:%M:%S.%f')
++    except ValueError:
++        raise ValueError('timestamp_domain') from None
++    row = {}
++    parts = match['payload'].split()
++    for part in parts:
++        if part.count('=') != 1:
++            raise ValueError('field_spelling')
++        key, value = part.split('=', 1)
++        if key in row:
++            raise ValueError('duplicate_field')
++        row[key] = value
++    if set(row) != set(FIELDS) or len(parts) != len(FIELDS):
++        raise ValueError('field_set')
++    if row['v'] != '10' or row['stage'] != 'pause_boundary' or row['reason'] != 'observed':
++        raise ValueError('version_stage_reason')
++    process = re.fullmatch(r'([1-9][0-9]{0,9})-(' + NUMBER + r')', row['process'])
++    if process is None or int(process[1]) >= 1 << 31:
++        raise ValueError('process_identity')
++    number(process[2])
++    source, package = row['source'], row['package']
++    if source.startswith('app:'):
++        if source != 'app:' + package or len(package) > 255 or re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+', package) is None:
++            raise ValueError('source_package')
++    elif source not in SOURCES or package != 'none':
++        raise ValueError('source_package')
++    for key in FIELDS:
++        if key not in {'process', 'source', 'package', 'stage', 'reason'}:
++            row[key] = number(row[key])
++    if row['count'] == 0:
++        raise ValueError('missing_count')
++    phase, cause = (row[key] for key in DETAIL)
++    if not (phase == 1 and 1 <= cause <= 8 or phase == 2 and 1 <= cause <= 3
++            or phase == 3 and 0 <= cause <= 17):
++        raise ValueError('pause_phase_cause')
++    row['timestamp'] = match['timestamp']
++    row['f10_recovery'] = None if match['failures'] is None else dict(
++        failures=number(match['failures']), lock_contentions=number(match['contentions']), last=match['last'])
++    row['store_recovery'] = None if match['store_failures'] is None else {
++        key: number(match['store_' + key]) for key in ('failures', 'contentions', 'rotations', 'dropped')}
++    return row
++
++def encoded(logs):
++    # Match the aggregate exporter's directory contract without changing its legacy readers.
++    given = list(itertools.islice(iter(logs), LIMITS['path_arguments'] + 1))
++    expansion = dict(source_arguments_examined=min(len(given), LIMITS['path_arguments']),
++                     source_argument_limit=len(given) > LIMITS['path_arguments'],
++                     directories=0, directory_entries_examined=0,
++                     directory_entry_limit=False, directory_match_limit=False)
++    def paths():
++        for raw in given[:LIMITS['path_arguments']]:
++            try:
++                text = os.fspath(raw)
++                if not isinstance(text, str) or len(text) > LIMITS['path_chars']:
++                    yield raw
++                    continue
++                path = Path(text)
++                if not path.is_dir():
++                    yield path
++                    continue
++                expansion['directories'] += 1
++                selected = []
++                with os.scandir(path) as entries:
++                    for index, entry in enumerate(entries):
++                        if index >= 4096:
++                            expansion['directory_entry_limit'] = True
++                            break
++                        expansion['directory_entries_examined'] += 1
++                        if fnmatch.fnmatchcase(entry.name, 'mutwindown-*.log'):
++                            selected.append(Path(entry.path))
++                            if len(selected) > LIMITS['path_arguments']:
++                                expansion['directory_match_limit'] = True
++                                break
++                yield from sorted(selected)
++            except (OSError, RuntimeError, ValueError, TypeError):
++                # Preserve normal input-issue accounting for an unavailable directory/path.
++                yield raw
++    result = export_bounded(paths(), 'music_diag', parse_line, 'music-pause-boundary-v1')
++    result['input_expansion'] = expansion
++    if expansion['source_argument_limit'] or expansion['directory_entry_limit'] or expansion['directory_match_limit']:
++        result['input_partial'] = True
++    result['boundary'] = ('Phase 1: first failed observe predicate group; phase 2: stale sample did not enter retirement; '
++                          'phase 3: first failed retirement gate, cause 0 means retirement admitted. '
++                          'SCHEMA.md defines exact fixed causes. flow/request may be zero; count is cumulative per source/stage/reason, not per cause. '
++                          'No source getter, metadata, lyric text, ID or token. '
++                          'This is a boundary observation, not proof of pixels, the incident root cause or continuous pause. '
++                          'Missing rows can reflect rate suppression, queue/I/O budgets, process death or partial input. '
++                          'Original file/directory expansion and all shared reader budgets remain unchanged.')
++    return serialize(result)
++
++def export(logs, out):
++    destination = Path(out) / 'pause_boundary.json'
++    with destination.open('xb') as stream:
++        stream.write(encoded(logs))
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('logs', nargs='+', type=Path)
++    parser.add_argument('--output', required=True, type=Path)
++    args = parser.parse_args()
++    with args.output.open('xb') as stream:
++        stream.write(encoded(args.logs))
+
+--- before/scripts/offline_music_export.py
++++ candidate/scripts/offline_music_export.py
+@@ -6,6 +6,7 @@
+ from strict_owner_export import export as export_strict_owner, identifiable as owner_identifiable
+ from lyric_frame_export import export as export_lyric_frames, identifiable as frame_identifiable, STAGES as FRAME_STAGES
+ from album_tie_export import export as export_album_tie, identifiable as album_identifiable
++from pause_boundary_export import export as export_pause_boundary, identifiable as pause_identifiable
+ 
+ FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
+ SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
+@@ -217,7 +218,7 @@
+     while True:
+      line=stream.readline(65537)
+      if not line:break
+-     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line) or album_identifiable(line):
++     if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line) or album_identifiable(line) or pause_identifiable(line):
+       while line and not line.endswith('\n'):line=stream.readline(65537)
+       continue
+      if len(line)>65536 or not line.endswith('\n'):
+@@ -289,6 +290,7 @@
+  export_strict_owner(a.logs,a.out)
+  export_lyric_frames(a.logs,a.out)
+  export_album_tie(a.logs,a.out)
++ export_pause_boundary(a.logs,a.out)
+  observation_write(a.out,observation_rows,observation_summary)
+  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
+ if __name__=='__main__':main()

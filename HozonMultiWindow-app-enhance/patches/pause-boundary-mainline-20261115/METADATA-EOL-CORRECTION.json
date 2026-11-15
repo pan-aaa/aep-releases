@@ -1,0 +1,15 @@
+{
+  "reason": "Preserve original release-plan LF bytes; JSON serializer used Windows CRLF. JSON value is byte-independent identical; source/generation unchanged.",
+  "before": {
+    "bytes": 161037,
+    "sha256": "1a2703f81f54d6360247c38a4cae763fa88cf1a7c976a340148bb8b1f700fd41"
+  },
+  "after": {
+    "bytes": 158042,
+    "sha256": "dd949494176e54392d6ea524cf057b63283e8436e3a40d7531ba9ffd920c4a85"
+  },
+  "jsonEqual": true,
+  "reviewed": false,
+  "cumulativeAllowedChanges": 250,
+  "staticContractRecheckPassed": true
+}

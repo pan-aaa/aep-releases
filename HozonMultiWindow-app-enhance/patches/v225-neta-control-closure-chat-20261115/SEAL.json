@@ -1,0 +1,8 @@
+{
+  "schema": "neta-control-static-seal-v1",
+  "date": "2026-11-15",
+  "manifestSha256": "4a492d8a3ae41b16e00a581645bb24dfae7a9f10df83ee5baff82f0c3a533178",
+  "files": 20,
+  "bytes": 215035,
+  "runtimeVerified": false
+}

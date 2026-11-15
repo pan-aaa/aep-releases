@@ -1,0 +1,15 @@
+{
+  "template": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\strict-app-owner-mainline-20261112\\validate_production.py",
+  "templateSha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+  "adaptedSha256": "395462d4763241dd9384051b968a59dc9b064c58057e1ee89599a5434fa36bba",
+  "generation": "candidate\\project\\.work\\feature-generation-beot8xrt\\report.json",
+  "generationSha256": "8bec57d239ccd94b1dafac6a61839e713e332f5bf7a6dc4a09e6d9260ab692fc",
+  "assertionsUnchanged": true,
+  "adaptations": [
+    "P=Path(__file__).resolve().parent;R=P.parent.parent;C=R",
+    "    gp=R/'.work/feature-generation-7ou7p3ud/report.json'\n    assert sha(gp)=='5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd'",
+    "assert all(sha(R/row['path'])==row['sha256'] for row in generation['sources'])",
+    "assert sha(R/generation['configuration']['path'])==generation['configuration']['sha256']",
+    "selected={row['class']:R/row['generatedPath'] for row in generation['generated']}"
+  ]
+}

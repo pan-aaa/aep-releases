@@ -1,0 +1,117 @@
+{
+  "ATTEMPTS.md": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/ATTEMPTS.md",
+    "bytes": 351,
+    "sha256": "ca995b05b5622a40bc58d080f09d8ddceb75a1a4a74ac3fbad006175404ac8bc"
+  },
+  "canonical-diffs/HistoricalLyricProvider$Run.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/HistoricalLyricProvider$Run.smali.diff",
+    "bytes": 40596,
+    "sha256": "203225e6cdfa764b070f2e096cb336ee78af2224daf62f6931ccf88d48b715bb"
+  },
+  "canonical-diffs/McLyricEngine.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/McLyricEngine.smali.diff",
+    "bytes": 76672,
+    "sha256": "59c3a3ede5c65db9afa5db15f7b66998daaa4f013bc3f02200c398783af49346"
+  },
+  "canonical-diffs/OfflineMusicDiagnostics$2.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/OfflineMusicDiagnostics$2.smali.diff",
+    "bytes": 48956,
+    "sha256": "1bbcf76b319cf1e57ec5c2ef92d4adafb4c4117c9cd802845e730ad419f283e8"
+  },
+  "canonical-diffs/OfflineMusicDiagnostics$PauseState.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/OfflineMusicDiagnostics$PauseState.smali.diff",
+    "bytes": 1805,
+    "sha256": "1d603de07baa934122c6668875f873cc975ff3b5cb265dbb46d451b5f5d4054a"
+  },
+  "canonical-diffs/OfflineMusicDiagnostics.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/OfflineMusicDiagnostics.smali.diff",
+    "bytes": 86436,
+    "sha256": "7391bd7155f15c3dcb3d0d571d6905cec7569331a546f740381fd9210865101b"
+  },
+  "canonical-diffs/PauseBoundaryDiagnostics.smali.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/canonical-diffs/PauseBoundaryDiagnostics.smali.diff",
+    "bytes": 1994,
+    "sha256": "475eaf65e1f51b346ecbcaf7d317b49a709e52259d2248e178ae41d98e8ef24e"
+  },
+  "EVIDENCE.md": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/EVIDENCE.md",
+    "bytes": 4661,
+    "sha256": "68588a4d987f0ba908261acf28a6a7473a1e5c0d74b08dbcfe6d1009447638fb"
+  },
+  "finalize_review.py": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/finalize_review.py",
+    "bytes": 4623,
+    "sha256": "ed625470e0131157bdeeafb39d3b920a4db298205069bcf9d4109d50ac8efb17"
+  },
+  "GENERATED-REVIEW.json": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/GENERATED-REVIEW.json",
+    "bytes": 6450,
+    "sha256": "7dd8763111d3bf33496978b713aa03c7ac137317e3d9a4e6432998ed4445f43d"
+  },
+  "INPUT-HASHES.json": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/INPUT-HASHES.json",
+    "bytes": 992236,
+    "sha256": "cd0361b6e3a5fcca4f10f1de38115ec5eb7ef8c4d81093c701f62405edf828f9"
+  },
+  "inspect_inputs.py": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/inspect_inputs.py",
+    "bytes": 17304,
+    "sha256": "203e0273f75b4c03ad5a2385307d655d71df3d438937a69f0ef3f8597be64e61"
+  },
+  "REPORT.md": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/REPORT.md",
+    "bytes": 596,
+    "sha256": "9037211fd4548f4cade1efff6b132f78fd78d79fc677e3facfdc195abe555902"
+  },
+  "RESULT.json": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/RESULT.json",
+    "bytes": 5408,
+    "sha256": "3e09744e42c3e92555542f5d6f44d171bdbc1dc7f4e830e8c9509a32d0130d02"
+  },
+  "source-diffs/HistoricalLyricProvider.java.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/HistoricalLyricProvider.java.diff",
+    "bytes": 3770,
+    "sha256": "d4b705efe08745b8b1bd45969479b860065ef195cb91f06c6c7c0f04db29f3e9"
+  },
+  "source-diffs/McLyricEngine.java.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/McLyricEngine.java.diff",
+    "bytes": 4499,
+    "sha256": "c993355bd91d65054e3c42363742a315e3b38c5464fa2482d43b43ba4ffdc339"
+  },
+  "source-diffs/offline_music_export.py.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/offline_music_export.py.diff",
+    "bytes": 2081,
+    "sha256": "be2e3bb1b9ea31147b039ab455b55084eabeeee1b755d7ab8f95ae8e5e8ec7eb"
+  },
+  "source-diffs/OfflineMusicDiagnostics.java.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/OfflineMusicDiagnostics.java.diff",
+    "bytes": 6577,
+    "sha256": "8fcbf93d166ec0a20785049a06474682584e75cf39edaeb985042c4ebcb4127c"
+  },
+  "source-diffs/pause_boundary_export.py.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/pause_boundary_export.py.diff",
+    "bytes": 8039,
+    "sha256": "7901304e41e96600e8ed7f138e27b1b6971088d652de0ba81ed0a22d58e1f93f"
+  },
+  "source-diffs/PauseBoundaryDiagnostics.java.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/source-diffs/PauseBoundaryDiagnostics.java.diff",
+    "bytes": 789,
+    "sha256": "fa04140e09842e8cf1967d30f33ac910af50a2c497267de1890612437e63c347"
+  },
+  "STANDARDS-SOURCES.md": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STANDARDS-SOURCES.md",
+    "bytes": 2275,
+    "sha256": "8383e8d82f745a9195ccd3f7444fd6d50aa018301effc3e5a7c14557c2a137f3"
+  },
+  "STATIC-CHECKS.json": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STATIC-CHECKS.json",
+    "bytes": 1167,
+    "sha256": "c65409e7170d2c57e62f1862828e133268ebc7ab332848bbebb5e998a6f97adc"
+  },
+  "VALIDATOR-ADAPTATIONS.diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/VALIDATOR-ADAPTATIONS.diff",
+    "bytes": 1992,
+    "sha256": "57f0fda0952d6d44f9eac0db434a435d4db89160140dfa84358b0c4cee6775ac"
+  }
+}

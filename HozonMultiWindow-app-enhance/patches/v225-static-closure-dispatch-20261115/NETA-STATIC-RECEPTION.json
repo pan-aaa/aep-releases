@@ -1,0 +1,16 @@
+{
+  "schema": "root-static-reception-v1",
+  "receivedAt": "2026-11-15T22:48:15.600189+08:00",
+  "task": "neta-control",
+  "status": "static-delivery-accepted-runtime-open",
+  "deliveredPayloads": 20,
+  "deliveredBytes": 215035,
+  "allInputPinsRechecked": 64,
+  "manifestSha256": "4a492d8a3ae41b16e00a581645bb24dfae7a9f10df83ee5baff82f0c3a533178",
+  "sealSha256": "dc7fb7be569508e1ed52f267d9556021a5211521d390315787b409d9d2bef621",
+  "reportSha256": "46b1200e9cc36f9031ba659079745e3787c1cc7e5a20a36dbd4c1d1cc72d6683",
+  "authorVerifierExitCode": 0,
+  "noProductionIncrement": true,
+  "coverageLimitation": "S01: control metadata callback silence is outside passive reconciliation; no field root cause proved",
+  "runtimeVerified": false
+}

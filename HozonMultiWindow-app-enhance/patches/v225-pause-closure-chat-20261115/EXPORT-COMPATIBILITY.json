@@ -1,0 +1,319 @@
+{
+  "scope": "real-old-log-parser-compatibility",
+  "unitTestsRun": false,
+  "simulatedRows": false,
+  "newV10RuntimeSamples": 0,
+  "commands": [
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-deploy-20261113\\after-f10-tail.txt",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v225-pause-closure-chat-20261115\\export-validation\\0-before"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-pause-closure-chat-20261115\\candidate\\project\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-deploy-20261113\\after-f10-tail.txt",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v225-pause-closure-chat-20261115\\export-validation\\0-after"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-cross-app-switch-20261113\\005-f10-switch-window.stdout",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v225-pause-closure-chat-20261115\\export-validation\\1-before"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+        "-X",
+        "utf8",
+        "-B",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-pause-closure-chat-20261115\\candidate\\project\\scripts\\offline_music_export.py",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-v223-cross-app-switch-20261113\\005-f10-switch-window.stdout",
+        "--out",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v225-pause-closure-chat-20261115\\export-validation\\1-after"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "compatibility": [
+    {
+      "input": 0,
+      "output": "album_tie.json",
+      "byteEqual": true,
+      "sha256": "26b14cd6e887dc07e57757599533483fd96f58dcc497da56c6bf6d4d395e4965"
+    },
+    {
+      "input": 0,
+      "output": "lyric_frames.csv",
+      "byteEqual": true,
+      "sha256": "9eae30cac7217a5121f2506e7a036925a7b508a9f4444ac6bc07fabe7bfe91a9"
+    },
+    {
+      "input": 0,
+      "output": "lyric_frames_summary.json",
+      "byteEqual": true,
+      "sha256": "be5cf318a7676cc0171ec2e6101531be0af6157834c12adf2e0f0d5a45c9c19d"
+    },
+    {
+      "input": 0,
+      "output": "music_follow.csv",
+      "byteEqual": true,
+      "sha256": "a43abb2adda8566ba5e75b199bd571947ba70230e2abf754252b1f695cd950b4"
+    },
+    {
+      "input": 0,
+      "output": "music_follow_summary.json",
+      "byteEqual": true,
+      "sha256": "01746fc293528ee1dd5b7df50316ef71319861440132cf411a012044783ea6d3"
+    },
+    {
+      "input": 0,
+      "output": "neta_control.csv",
+      "byteEqual": true,
+      "sha256": "84760b45cd2aec8f7bb1ecb16829843ed2e929ec00eae719e555f7b749dcdaf7"
+    },
+    {
+      "input": 0,
+      "output": "neta_control_summary.json",
+      "byteEqual": true,
+      "sha256": "e067ab3a0e92fc3ac48180dc836cb1f51e208e654c4677db7db2db16ed0ffdaa"
+    },
+    {
+      "input": 0,
+      "output": "netease_availability.csv",
+      "byteEqual": true,
+      "sha256": "e8d34032fb673fc93f75b10788f8d3a714f9dd428696746fd1d7a89a525c2f69"
+    },
+    {
+      "input": 0,
+      "output": "netease_availability_summary.json",
+      "byteEqual": true,
+      "sha256": "624cd3d9175e1d18341cf5b0de8df9878ada3a63c01bcf0950339e2d816e4a15"
+    },
+    {
+      "input": 0,
+      "output": "search_candidates.csv",
+      "byteEqual": true,
+      "sha256": "442110d2fa3d6bcd0d4d1d31d9f7015013e4a57f0c881b0ea6da0130553ee6bb"
+    },
+    {
+      "input": 0,
+      "output": "search_candidates_summary.json",
+      "byteEqual": true,
+      "sha256": "376743889e03d20e2fc07dbc41eb0e0be8f9109428212a1dab6ee8a1eb8e9579"
+    },
+    {
+      "input": 0,
+      "output": "search_diagnostics.csv",
+      "byteEqual": true,
+      "sha256": "7bd892ddd331c360fdd5fa8008e3b10e97e7a399c1b7c0cf14c92784a77fb364"
+    },
+    {
+      "input": 0,
+      "output": "search_diagnostics_summary.json",
+      "byteEqual": true,
+      "sha256": "d90651617c45242e80812feb02798aeb82cbbba52beaaaf980d69b72b33e6b5c"
+    },
+    {
+      "input": 0,
+      "output": "selected_observation.csv",
+      "byteEqual": true,
+      "sha256": "5cad2e627727f434d826f345b146b608a475cab2659701ccb9cf20cce6cd3077"
+    },
+    {
+      "input": 0,
+      "output": "selected_observation_summary.json",
+      "byteEqual": true,
+      "sha256": "4f0907e70ba39f86afddbaa8ef733ddb554da60103d740a5d7623f5dd64858ba"
+    },
+    {
+      "input": 0,
+      "output": "strict_owner.csv",
+      "byteEqual": true,
+      "sha256": "9823594b91fbf7a0b0734a71daa5ab0fbb84c565f2a66f2777ec7435c8936828"
+    },
+    {
+      "input": 0,
+      "output": "strict_owner_summary.json",
+      "byteEqual": true,
+      "sha256": "815ea0320f61da27e69ff25193ce56dbc858dc8261960630c22f339c4241f4f3"
+    },
+    {
+      "input": 0,
+      "output": "summary.json",
+      "byteEqual": true,
+      "sha256": "6ecae6ac1acff6e053020995baa1e3661483d6a201b16deb4cb9c21351ca9b06"
+    },
+    {
+      "input": 0,
+      "output": "timeline.csv",
+      "byteEqual": true,
+      "sha256": "b0a5506c52342d85d2d6dd74e183bd266add867266436a7c0d84736ee29919e9"
+    },
+    {
+      "input": 1,
+      "output": "album_tie.json",
+      "byteEqual": true,
+      "sha256": "badf04d102804365b4cb3bba960cf74784ec1a0186f24f8a9ab741050614a200"
+    },
+    {
+      "input": 1,
+      "output": "lyric_frames.csv",
+      "byteEqual": true,
+      "sha256": "9eae30cac7217a5121f2506e7a036925a7b508a9f4444ac6bc07fabe7bfe91a9"
+    },
+    {
+      "input": 1,
+      "output": "lyric_frames_summary.json",
+      "byteEqual": true,
+      "sha256": "143e55d62d2e94beeec0ee9ebdd65bddeb492133cdd87f2b57e75aa4554ab9e6"
+    },
+    {
+      "input": 1,
+      "output": "music_follow.csv",
+      "byteEqual": true,
+      "sha256": "b09611f0d2ccf32c0c6797e40a0c7b71d6afed75d8f340e9a53b7adacff7c7a6"
+    },
+    {
+      "input": 1,
+      "output": "music_follow_summary.json",
+      "byteEqual": true,
+      "sha256": "dbf6d9f7b772c7a48fec9107e01e5057b2d4db06ffc96547731272e5b2e88c78"
+    },
+    {
+      "input": 1,
+      "output": "neta_control.csv",
+      "byteEqual": true,
+      "sha256": "84760b45cd2aec8f7bb1ecb16829843ed2e929ec00eae719e555f7b749dcdaf7"
+    },
+    {
+      "input": 1,
+      "output": "neta_control_summary.json",
+      "byteEqual": true,
+      "sha256": "803f0eb242bfa770bf336f14f9eb1a58b16fc062eaeda0555c8d48c048fd932f"
+    },
+    {
+      "input": 1,
+      "output": "netease_availability.csv",
+      "byteEqual": true,
+      "sha256": "e8d34032fb673fc93f75b10788f8d3a714f9dd428696746fd1d7a89a525c2f69"
+    },
+    {
+      "input": 1,
+      "output": "netease_availability_summary.json",
+      "byteEqual": true,
+      "sha256": "624cd3d9175e1d18341cf5b0de8df9878ada3a63c01bcf0950339e2d816e4a15"
+    },
+    {
+      "input": 1,
+      "output": "search_candidates.csv",
+      "byteEqual": true,
+      "sha256": "442110d2fa3d6bcd0d4d1d31d9f7015013e4a57f0c881b0ea6da0130553ee6bb"
+    },
+    {
+      "input": 1,
+      "output": "search_candidates_summary.json",
+      "byteEqual": true,
+      "sha256": "46087c1409ed3eb5bcd16cbe7ffb374e2cf51bf85a18694b986c00599326774d"
+    },
+    {
+      "input": 1,
+      "output": "search_diagnostics.csv",
+      "byteEqual": true,
+      "sha256": "948d1c534ac81d88d74ff64456531c7e6778d75d7f07734a825a6dd26b649126"
+    },
+    {
+      "input": 1,
+      "output": "search_diagnostics_summary.json",
+      "byteEqual": true,
+      "sha256": "f71eea1aa5ed6d1025d28171e8fb1ea7ba57e25f45c10c0b1d51d63e6d43e470"
+    },
+    {
+      "input": 1,
+      "output": "selected_observation.csv",
+      "byteEqual": true,
+      "sha256": "d75ca215e638b2d48695603203466befbe995f2933a439b63922c602d868e85f"
+    },
+    {
+      "input": 1,
+      "output": "selected_observation_summary.json",
+      "byteEqual": true,
+      "sha256": "7d9e1ce9ab29e84a11f553161041709dfc2f58ec608fc83a5a6da1d26a66f331"
+    },
+    {
+      "input": 1,
+      "output": "strict_owner.csv",
+      "byteEqual": true,
+      "sha256": "9823594b91fbf7a0b0734a71daa5ab0fbb84c565f2a66f2777ec7435c8936828"
+    },
+    {
+      "input": 1,
+      "output": "strict_owner_summary.json",
+      "byteEqual": true,
+      "sha256": "c12f6ddad9adaded8368399696edd82203e8ed8fbb43e188e76145aa5052661f"
+    },
+    {
+      "input": 1,
+      "output": "summary.json",
+      "byteEqual": true,
+      "sha256": "4f16bca64bbcf32d6464d8d442e1ee999601cdb8af76ab42392680c757207361"
+    },
+    {
+      "input": 1,
+      "output": "timeline.csv",
+      "byteEqual": true,
+      "sha256": "881a7a1f4cca4aeb635af8b52f9e7ff8bfc54a1bad3ec1c7cc488cb907121465"
+    }
+  ],
+  "inputs": [
+    {
+      "path": ".work/car1-v223-deploy-20261113/after-f10-tail.txt",
+      "bytes": 676705,
+      "sha256": "9da83959dc5545b37f39f3e2ba2cb4224dec595e28649be2203e7206e558cfca"
+    },
+    {
+      "path": ".work/car1-v223-cross-app-switch-20261113/005-f10-switch-window.stdout",
+      "bytes": 703160,
+      "sha256": "830a38cb4432eda59e578d1d772c0c3d5089cd442e69a695e8a7ecab815049a1"
+    }
+  ],
+  "pause": [
+    {
+      "input": 0,
+      "rows": 0,
+      "partial": false,
+      "rejected": 0,
+      "sha256": "cb2cad96910bde704693b28d1fb186f49a30b4324445dfcdf50fd11ad721c862"
+    },
+    {
+      "input": 1,
+      "rows": 0,
+      "partial": false,
+      "rejected": 0,
+      "sha256": "5dd455e35bbcb39cab300009f280520cd51642d05680fe55bd1a52aba02292c8"
+    }
+  ],
+  "status": "passed"
+}

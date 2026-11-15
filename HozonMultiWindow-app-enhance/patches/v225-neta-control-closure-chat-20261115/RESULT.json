@@ -1,0 +1,43 @@
+{
+  "schema": "neta-control-static-delivery-v1",
+  "date": "2026-11-15",
+  "timezone": "Asia/Shanghai",
+  "head": "bd8b81a8cb022682099614eaf35b9a4fbb418585",
+  "status": "static-delivery-complete-runtime-open",
+  "productionPatchRequiredByCurrentEvidence": false,
+  "productionPatchFiles": [],
+  "confirmedCurrentControlContractErrors": [],
+  "coverageLimitations": [
+    {
+      "id": "S01",
+      "conclusion": "Control metadata callback silence is outside delegated passive comparison.",
+      "classification": "confirmed coverage limitation; no demonstrated current-contract violation",
+      "runtimeCauseProved": false,
+      "response": "documented; no new polling, control broadcast or BrowserSession patch"
+    }
+  ],
+  "staticReport": "REPORT.md",
+  "staticCheck": "STATIC-RECHECK.json",
+  "freshSdkActualHostAbi": "SDK-ACTUAL-HOST-ABI.json",
+  "retainedStrictReadbackRecheck": "READBACK-RECHECK.json",
+  "sourceAndProtocolComparison": "REVIEWED-COMPARISON.json",
+  "auditProcessExitCode": 0,
+  "freshCompilerExecuted": false,
+  "freshD8Executed": false,
+  "freshAssemblyExecuted": false,
+  "freshDexDisassemblyExecuted": false,
+  "naturalRuntimeChainsAdded": 0,
+  "current0010ApkAcquired": false,
+  "sourceAtomicExpectedSongContract": false,
+  "unobservedAbaRuledOut": false,
+  "productionChanged": false,
+  "gitOrIndexChanged": false,
+  "oldSealsChanged": false,
+  "fullBuildExecuted": false,
+  "deviceOperations": 0,
+  "connectionRetries": 0,
+  "unitTestsRun": false,
+  "applicationSimulation": false,
+  "runtimeVerified": false,
+  "remaining": "User-provided future natural event window; V225 stays an unaccepted candidate."
+}

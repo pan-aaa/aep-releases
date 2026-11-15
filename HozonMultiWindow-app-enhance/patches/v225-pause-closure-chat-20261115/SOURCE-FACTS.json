@@ -1,0 +1,624 @@
+{
+  "anchors": {
+    "track_content_comparison": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "line": 26,
+      "code": "boolean sameSong(Track other) {"
+    },
+    "session_event_identity": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "line": 57,
+      "code": "if (closed || version != VERSION || identity != track || sequence < 0"
+    },
+    "oem_ingress": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 173,
+      "code": "public static synchronized void onNativeIngress() {"
+    },
+    "metadata_capture": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 195,
+      "code": "public static NativeMetadataPause captureNativeMetadataPause(Object info, long receivedMs,"
+    },
+    "metadata_confirm": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 221,
+      "code": "public static void acceptNativeMetadataPause(NativeMetadataPause observed) {"
+    },
+    "metadata_rebuild": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 379,
+      "code": "if (!next.sameSong(track) || trackIngress != revision) {"
+    },
+    "track_clear": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 400,
+      "code": "private static void clearTrack(int diagnosticReason) {"
+    },
+    "progress_position": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 335,
+      "code": "public static void onProgress(int positionMs) {"
+    },
+    "retire_gates": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 502,
+      "code": "static boolean retireHistoricalPause(LyricProtocol.Session sender, HistoricalLyricProvider.Sample sample) {"
+    },
+    "refusal_log_filter": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 520,
+      "code": "if (confirmedPauseSelection != null && sender != null && sender == session"
+    },
+    "confirmed_position_gate": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 519,
+      "code": "|| confirmedPause.positionMs != sample.positionMs || !pauseDocumentAvailable()) {"
+    },
+    "held_record": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 726,
+      "code": "private static final class PausedDisplay {"
+    },
+    "held_validity": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 566,
+      "code": "private static PausedDisplay retainedPause() {"
+    },
+    "held_render_owner": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 641,
+      "code": "selected==nativeWindow?selected:held!=null && selected==held.document?held:session,track);"
+    },
+    "stale_sample_exit": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 134,
+      "code": "if (now - sample.observedElapsedMs > MAX_AGE_MS) {"
+    },
+    "retire_preconditions": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 135,
+      "code": "if (sample == last && documentSent && sample.state == LyricProtocol.PAUSED"
+    },
+    "frame_owner_equality": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+      "line": 42,
+      "code": "return !retired && document==doc && owner==source && track==song"
+    },
+    "frame_owner_replacement": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 34,
+      "code": "if(frame==null || !frame.matches(doc,source,track)) {"
+    },
+    "external_valid_state": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 173,
+      "code": "private static boolean validState(PlaybackState state, long now, long duration) {"
+    },
+    "external_cancel": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 170,
+      "code": "void cancel() { if (request != null) { Request old = request; request = null; old.close(); } }"
+    },
+    "bound_pause_continuation": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "line": 233,
+      "code": "// A bound source may pause normally; only discovery requires PLAYING."
+    },
+    "external_delegate_same_token": {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "line": 277,
+      "code": "if(!controller.getSessionToken().equals(only.getSessionToken())) return delegateConfirm(5,selected,lease);"
+    },
+    "boolean_pause_callback": {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "line": 768,
+      "code": ".method public onPlayStateChanged(IZ)V"
+    },
+    "metadata_callback": {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "line": 236,
+      "code": ".method public onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V"
+    }
+  },
+  "mutation_sites": [
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 102,
+      "code": "confirmedPause = null; confirmedPauseSelection = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 109,
+      "code": "confirmedPause = historicalSample; confirmedPauseSelection = update.selection;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 250,
+      "code": "confirmedPause = null; confirmedPauseSelection = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 257,
+      "code": "confirmedPause = historicalSample; confirmedPauseSelection = observed.selection;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 330,
+      "code": "nativeWindow = next; nativeIndex = index; nativeAtMs = now;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 349,
+      "code": "nativeWindow = null; nativeIndex = -1;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 404,
+      "code": "track = null; trackIngress = -1; historicalSample = null; historicalAttempt = -1;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 405,
+      "code": "nativeWindow = null; providerDocument = null; nativeIndex = -1;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 407,
+      "code": "confirmedPause = null; confirmedPauseSelection = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 419,
+      "code": "if (host != null) { host.restore(); host.view.clear(); }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 433,
+      "code": "if (active) { confirmedPause = null; confirmedPauseSelection = null; }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 445,
+      "code": "if (session != null) { session.closed = true; providerDocument = null; }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 463,
+      "code": "LyricDocument document = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 475,
+      "code": "if (kind == LyricProtocol.DOCUMENT) { providerDocument = document; providerDocumentPresented = false; }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 476,
+      "code": "else if (kind == LyricProtocol.CLEAR) { providerDocument = null; providerDocumentPresented = false; }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 478,
+      "code": "nativeWindow = null; nativeIndex = -1; metadataFallback = true;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 482,
+      "code": "providerDocument = null; nativeWindow = null; nativeIndex = -1; metadataFallback = true;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 494,
+      "code": "session = null; providerDocument = null; providerDocumentPresented = false; invalidatePausedDisplay(16);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 525,
+      "code": "pausedDisplay = new PausedDisplay(sender, sample, confirmedPauseSelection, documentPositionNow());"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 527,
+      "code": "sender.closed = true; session = null; providerDocument = null; providerDocumentPresented = false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 563,
+      "code": "pausedDisplay = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 615,
+      "code": "ExternalLyrics.stop();"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 620,
+      "code": "session.closed = true; session = null; providerDocument = null;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 625,
+      "code": "nativeWindow = null; nativeIndex = -1; metadataFallback = true;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 672,
+      "code": "historicalSample = new HistoricalLyricProvider.Sample(track, ++historicalObservation, observed,"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 699,
+      "code": "ExternalLyrics.stop();"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 125,
+      "code": "restore();view.clear(LyricFrame.INVALID_IDENTITY);return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 133,
+      "code": "restore(); view.clear(LyricFrame.HIDDEN); return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 186,
+      "code": "restoreOverlay(); view.clear(LyricFrame.GEOMETRY); return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 205,
+      "code": "restoreOverlay(); view.clear(LyricFrame.GEOMETRY); return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 226,
+      "code": "restoreOverlay(); view.clear(LyricFrame.FAILED); McLyricEngine.diagnostic(\"host_geometry\", error); return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "line": 298,
+      "code": "restore(); view.clear(LyricFrame.DISPOSED);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 127,
+      "code": "void clear() { clear(LyricFrame.CLEAR); }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 132,
+      "code": "cancelTransition();rest=false;document=null;identity=null;count=0;index=-1;epoch=-1;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 165,
+      "code": "if(!drawableNow()) { clear(LyricFrame.HIDDEN);return; }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 169,
+      "code": "clear(LyricFrame.INVALID_IDENTITY);return;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 259,
+      "code": "clear(LyricFrame.DETACHED);super.onDetachedFromWindow();"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 266,
+      "code": "if(visibility!=VISIBLE) clear(LyricFrame.WINDOW);else invalidate();"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 270,
+      "code": "if(w<=0 || h<=0) clear(LyricFrame.GEOMETRY);else { cancelMotion();buildWindow(); }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 272,
+      "code": "@Override public void run() { if(drawableNow()) invalidate();else clear(LyricFrame.HIDDEN); }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 140,
+      "code": "request = null; previous.close(); retriesForSong++;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 170,
+      "code": "void cancel() { if (request != null) { Request old = request; request = null; old.close(); } }"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 274,
+      "code": "closed = true; document = null; cancellation.cancel();"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "line": 331,
+      "code": "ExternalLyrics.close(stamp);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "line": 430,
+      "code": "ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, \"连接已关闭\");"
+    }
+  ],
+  "timer_sites": [
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 14,
+      "code": "private static final long NATIVE_LEASE_MS = 30000L;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 460,
+      "code": "if (SystemClock.elapsedRealtime() - sender.lastReceivedMs >= LyricProtocol.LEASE_MS) {"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 471,
+      "code": "|| now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS) return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 513,
+      "code": "|| now < sender.lastReceivedMs || now - sender.lastReceivedMs >= LyricProtocol.LEASE_MS"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 619,
+      "code": "if (session != null && now - session.lastReceivedMs >= LyricProtocol.LEASE_MS) {"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 624,
+      "code": "if (nativeWindow != null && now - nativeAtMs >= NATIVE_LEASE_MS) {"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 659,
+      "code": "if (session != null) deadline = Math.min(deadline, session.lastReceivedMs + LyricProtocol.LEASE_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 660,
+      "code": "if (nativeWindow != null) deadline = Math.min(deadline, nativeAtMs + NATIVE_LEASE_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "line": 665,
+      "code": "if (host != null && deadline != Long.MAX_VALUE) MAIN.postDelayed(EXPIRY, Math.max(1L, deadline - now));"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 29,
+      "code": "private static final long MAX_AGE_MS = 5000L, POLL_MS = 1000L, CACHE_TTL_MS = 1800000L;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 113,
+      "code": "request(); if (live()) main.postDelayed(this, POLL_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 134,
+      "code": "if (now - sample.observedElapsedMs > MAX_AGE_MS) {"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 153,
+      "code": "if (age < 0 || age > MAX_AGE_MS) return false;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 169,
+      "code": "if (live()) main.postDelayed(this, POLL_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "line": 192,
+      "code": "main.postDelayed(requestTimeout, HistoricalLyricsClient.DEADLINE_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "line": 14,
+      "code": "public static final long LEASE_MS = 15000L;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "line": 214,
+      "code": "&& elapsed<durationMs)) postDelayed(this,32L);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 166,
+      "code": "if (!closed && current == this && SelectionGuard.accepts(stamp)) MAIN.postDelayed(this, 1000L);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "line": 137,
+      "code": "MAIN.postDelayed(request.timeout, DEADLINE_MS);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "line": 99,
+      "code": "browser.connect(); main.postDelayed(timeout, 10000L);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "line": 343,
+      "code": "main.postDelayed(timeout, 10000L); return;"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "line": 79,
+      "code": "main.removeCallbacks(this); scheduledAt = due == 0 ? 1 : due; main.postDelayed(this, delay);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "line": 283,
+      "code": "main.removeCallbacks(this); scheduledAt=due==0 ? 1 : due; main.postDelayed(this,delay);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "line": 287,
+      "code": "main.removeCallbacks(this); scheduledAt=SystemClock.elapsedRealtime()+2000L; main.postDelayed(this,2000L);"
+    },
+    {
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "line": 507,
+      "code": "if (pendingOem == notice) { MAIN.removeCallbacks(OEM_DELIVERY); MAIN.postDelayed(OEM_DELIVERY, remaining); }"
+    }
+  ],
+  "host_calls": [
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": ".method public onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+      "line": 254,
+      "code": "invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onNativeIngress()V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": ".method public onPlayStateChanged(IZ)V",
+      "line": 781,
+      "code": "invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onPlaybackState(IZ)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "method": ".method public onProgressChanged(I)V",
+      "line": 812,
+      "code": "invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->guardProgressTask(Ljava/lang/Runnable;)Ljava/lang/Runnable;"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": ".method public mediaInfoChanged(I)V",
+      "line": 505,
+      "code": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataChanged(I)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": ".method public mediaProgressChanged(I)V",
+      "line": 592,
+      "code": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onProgress(I)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": ".method public removeMediaInfo(I)V",
+      "line": 664,
+      "code": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onMetadataRemoved(I)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "method": ".method public setCurrentMode(I)V",
+      "line": 700,
+      "code": "invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onSourceChanged(I)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "method": ".method public controlMediaPosition(II)V",
+      "line": 1724,
+      "code": "invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onSeek(II)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public onMusicCardSizeChanged(Z)V",
+      "line": 2419,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public onMusicCardSizeChanged(Z)V",
+      "line": 2474,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public onMusicCardSizeChanged(Z)V",
+      "line": 2524,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public onMusicCardSizeChanged(Z)V",
+      "line": 2584,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public onMusicCardSizeChanged(Z)V",
+      "line": 2594,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateLyric(ILjava/util/List;)V",
+      "line": 2760,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateLyric(ILjava/util/List;)V",
+      "line": 2793,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateLyric(ILjava/util/List;)V",
+      "line": 2811,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateLyric(ILjava/util/List;)V",
+      "line": 2819,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 2843,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->beforeHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 2891,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 2931,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 2974,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 3677,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 3701,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    },
+    {
+      "file": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "method": ".method public updateMediaView(Lcom/hozonauto/netahome/dockcard/media/CardMediaInfo;)V",
+      "line": 3774,
+      "code": "invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->afterHostUpdate(Ljava/lang/Object;)V"
+    }
+  ]
+}

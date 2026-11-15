@@ -1,0 +1,142 @@
+{
+  "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java": {
+    "bytes": 42866,
+    "sha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java": {
+    "bytes": 15670,
+    "sha256": "bcfd3b13a2ec9f84faca998a9f324c9ba3b35698024f0c9a935b80040f94720a"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java": {
+    "bytes": 3782,
+    "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java": {
+    "bytes": 20598,
+    "sha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java": {
+    "bytes": 15615,
+    "sha256": "576ecd78753a7bb10a2e5a131c6c8cc78c0918f848c72bb432569be6075074ec"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/LyricFrame.java": {
+    "bytes": 6489,
+    "sha256": "9f5bc1b37ec0d41e916fee008c71c0b5b880d5461752de571a2694d6078dad26"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/LyricHealth.java": {
+    "bytes": 6879,
+    "sha256": "b5e20e16625f43d90300f1bfa0eef46242430aaa3adcc80839cbca3cd705d982"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+    "bytes": 24644,
+    "sha256": "61add9a21be6ccdc4939171e2da562d5d3279277827de500aba65c0783c7e27a"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": {
+    "bytes": 33609,
+    "sha256": "374b0ea6d85f9274cf733bbd96e27ad6df42bffc29a0b4068db5109ab53d1958"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java": {
+    "bytes": 9488,
+    "sha256": "8810527e899ed8af199fa75e64c1455016579a405ef707c49ba88905c682c959"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java": {
+    "bytes": 18955,
+    "sha256": "91942d40d9557ff94f32f6d50fe17d888eeb518aad6ff16b42f637ff540e85f4"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": {
+    "bytes": 3450,
+    "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+    "bytes": 30315,
+    "sha256": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java": {
+    "bytes": 27195,
+    "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java": {
+    "bytes": 32326,
+    "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+  },
+  "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": {
+    "bytes": 65283,
+    "sha256": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali": {
+    "bytes": 28732,
+    "sha256": "f60209992bf02207c77b121de7d162e5fb52782eae060d6f318005acf4ea4e7f"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali": {
+    "bytes": 23372,
+    "sha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali": {
+    "bytes": 85121,
+    "sha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893"
+  },
+  "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali": {
+    "bytes": 166768,
+    "sha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1"
+  },
+  "scripts/offline_music_export.py": {
+    "bytes": 25476,
+    "sha256": "43253dd4f716dbd84bd4b8bfdb980272b378e916cb78d47371de107237d73495"
+  },
+  "scripts/export_lyric_health.py": {
+    "bytes": 12412,
+    "sha256": "8d878c6c5bc37ac05fb4b176cfa772ec47f74f0f65aea446df18ffed2bd9d247"
+  },
+  "scripts/lyric_frame_export.py": {
+    "bytes": 8232,
+    "sha256": "94e86bafb73408eb106e2de091fe9e129db8295fb925e9fafbaa6feb7fe39f78"
+  },
+  "scripts/export_music_route.py": {
+    "bytes": 10041,
+    "sha256": "4fdd6e67113516015730d581f37feaa8f40e588a612898928b8a18037e57f343"
+  },
+  "scripts/capture_music_monitor.py": {
+    "bytes": 7326,
+    "sha256": "10c9a50214916bb1a30f849ec6fd1dce4eab34769c59c393b78d1b72653fdd17"
+  },
+  "../specs/enhancement-roadmap/spec.md": {
+    "bytes": 16306,
+    "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+  },
+  "../specs/enhancement-roadmap/map.md": {
+    "bytes": 117108,
+    "sha256": "e77b09c8440b63a0ea34cb99762e705fc8c7d1ab49c89570465abef1965f4282"
+  },
+  "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md": {
+    "bytes": 16398,
+    "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11"
+  },
+  "patches/v225-mainline-integration-20261115/ACCEPTANCE-STATUS.md": {
+    "bytes": 2835,
+    "sha256": "9d6ab75e8f338c2951c77a9fdb7def90d5ae3a78fadd2ecbb9ff382b1cb9c4ab"
+  },
+  "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md": {
+    "bytes": 7970,
+    "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac"
+  },
+  "patches/v225-existing-behavior-evidence-20261115/REPORT.md": {
+    "bytes": 10522,
+    "sha256": "098be87861649840a25e02761fcefa3556e59ac64f66d5965f9418794250bafe"
+  },
+  "patches/v225-existing-behavior-evidence-20261115/LOCAL-LOG-SUMMARY.json": {
+    "bytes": 91662,
+    "sha256": "6483f4db3b05f50226fa480b5cc7a91e45067e0532c667a1e4cec94fd5cf92f8"
+  },
+  "patches/v225-pause-runtime-investigation-20261115/CHECKPOINT.md": {
+    "bytes": 8737,
+    "sha256": "d20f43d0bb3491dd2f266a76369b14eab1d9a2a91007ca98cef419ca563efdf8"
+  },
+  "patches/v225-pause-runtime-investigation-20261115/INPUTS.json": {
+    "bytes": 3670,
+    "sha256": "5b519631cd7ecbc4bf4cb7791a72efb336fb1ea17c124cb8249758271421275d"
+  },
+  "docs/media-v225-local-release.md": {
+    "bytes": 3558,
+    "sha256": "4f69cf758afde61229da9ae62cd0d9f21327d9cfb35701b16b594e4d0132ccb8"
+  }
+}

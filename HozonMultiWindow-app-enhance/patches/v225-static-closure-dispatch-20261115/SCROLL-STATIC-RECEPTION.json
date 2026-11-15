@@ -1,0 +1,15 @@
+{
+  "schema": "root-static-reception-v1",
+  "receivedAt": "2026-11-15T22:52:51.060038+08:00",
+  "task": "scroll",
+  "status": "static-delivery-accepted-runtime-open",
+  "contractSha256": "49f3ca2b3d576e7677985b53614dfa5c6f66b0b3c4cffb4d973131d274bc5fb0",
+  "deliveredPayloads": 7,
+  "deliveredBytes": 230219,
+  "focusedInputPinsRechecked": 137,
+  "allInputAndEvidencePinsRechecked": 137,
+  "reportSha256": "af500755d2ca23368a942b068cd6afc0ff9895d88e9c9ac331ac34e5c0a5662c",
+  "noProductionIncrement": true,
+  "independentHashVerificationExitCode": 0,
+  "runtimeVerified": false
+}

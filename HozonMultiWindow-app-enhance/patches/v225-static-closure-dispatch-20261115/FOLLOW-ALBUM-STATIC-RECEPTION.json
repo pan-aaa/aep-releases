@@ -1,0 +1,15 @@
+{
+  "schema": "root-static-reception-v1",
+  "receivedAt": "2026-11-15T22:52:50.404742+08:00",
+  "task": "follow-album",
+  "status": "static-delivery-accepted-runtime-open",
+  "contractSha256": "bcab0932abc95c2431a2234ce6b4d485fcae38df46995f6f407c9704b2473410",
+  "deliveredPayloads": 4,
+  "deliveredBytes": 43445,
+  "focusedInputPinsRechecked": 34,
+  "allInputAndEvidencePinsRechecked": 42,
+  "reportSha256": "6c52edfa14c7ef800a7d7e52881f84be8e4931ed11a8b31b9a71078f87e630b1",
+  "noProductionIncrement": true,
+  "independentHashVerificationExitCode": 0,
+  "runtimeVerified": false
+}

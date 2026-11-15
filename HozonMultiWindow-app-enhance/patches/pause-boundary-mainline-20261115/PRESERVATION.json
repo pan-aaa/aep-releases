@@ -1,0 +1,30 @@
+{
+  "status": "unchanged",
+  "retainedCandidateArtifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261115-191709351.apk",
+      "bytes": 207415302,
+      "sha256": "426ff64b4f2a937b48844d91c761a3cf6a0ad78c8a9ad96bd0359da7614b76b3"
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1115-1917.aep",
+      "bytes": 207436774,
+      "sha256": "2acd871a1586630fb72e8931707b67e71712ef05cd97ad7d2c87cd296f9f37b6"
+    }
+  ],
+  "unrelatedFiles": {
+    "docs/music-source-support.md": {
+      "bytes": 5821,
+      "sha256": "635fcee229d26f2377f9e53585cc697a4ed7ff0cda6a92cfc7aae5726208129b"
+    },
+    "patches/media-candidate-fusion-preflight-20261112/diff-SourceRuntime-6.txt": {
+      "bytes": 1265,
+      "sha256": "fe2b818034f3a0cf33cdccc92c5023d4b6d630c6c4924144fd2be88dfffa1a70"
+    },
+    "../specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md": {
+      "bytes": 3980,
+      "sha256": "820db5320cc6b668b44b56b045d488ea1f663ef56e642e74d4cbc9fc6f62706a"
+    }
+  },
+  "fullBuildStarted": false
+}

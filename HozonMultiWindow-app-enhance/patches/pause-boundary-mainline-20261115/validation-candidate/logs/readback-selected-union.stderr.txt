@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\pause-boundary-mainline-20261115\validation-candidate\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\patches\pause-boundary-mainline-20261115\validation-candidate\home -XX:-UsePerfData

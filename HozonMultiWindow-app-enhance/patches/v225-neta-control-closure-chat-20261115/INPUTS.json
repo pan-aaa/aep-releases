@@ -1,0 +1,335 @@
+{
+  "schema": "neta-control-static-inputs-v1",
+  "head": "bd8b81a8cb022682099614eaf35b9a4fbb418585",
+  "files": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls.java",
+      "bytes": 17846,
+      "sha256": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlState.java",
+      "bytes": 4453,
+      "sha256": "af569a2e36844c7170633de15f5f7bfc5505f940adf9f06a3b1900759b690991",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics.java",
+      "bytes": 3162,
+      "sha256": "8e85b94b27fddb4586f3c0c17f16d89f51f2aebf51311ce44873961e4b0b8c1f",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.java",
+      "bytes": 30315,
+      "sha256": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.java",
+      "bytes": 65283,
+      "sha256": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.java",
+      "bytes": 9533,
+      "sha256": "2b60c08b4c27e42996511653eba5c8c2b73920067121df8b2f1d690d2da2f149",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72",
+      "snapshot": "before/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\neta_control_export.py",
+      "bytes": 5832,
+      "sha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\offline_music_export.py",
+      "bytes": 25476,
+      "sha256": "43253dd4f716dbd84bd4b8bfdb980272b378e916cb78d47371de107237d73495"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\吒友爱听对外广播接口 (1).md",
+      "bytes": 15180,
+      "sha256": "374d513d8299f095d45ec9fbb8912ffa388ac5d252d8d977df6423d0fd5c05b6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-mainline-integration-20261115\\ACCEPTANCE-STATUS.md",
+      "bytes": 2835,
+      "sha256": "9d6ab75e8f338c2951c77a9fdb7def90d5ae3a78fadd2ecbb9ff382b1cb9c4ab"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-existing-behavior-evidence-20261115\\ACCEPTANCE.md",
+      "bytes": 7970,
+      "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\media-v225-local-release.md",
+      "bytes": 3558,
+      "sha256": "4f69cf758afde61229da9ae62cd0d9f21327d9cfb35701b16b594e4d0132ccb8"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\local-tools.json",
+      "bytes": 516,
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\smali_static_checks.py",
+      "bytes": 11767,
+      "sha256": "2f7482f078bb319c1f8097b31c6d0e93762088d7f79cfec761d95332bb7b25bc"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\snapshot_log_methods.py",
+      "bytes": 11184,
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\verify_release.py",
+      "bytes": 19703,
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\release_contract.py",
+      "bytes": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\support\\platform_abi.py",
+      "bytes": 1845,
+      "sha256": "25566e36abbeffae4258dd537495f955368e1593da11ea5fc37637b1bd44603b"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep_runtime.py",
+      "bytes": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\map.md",
+      "bytes": 117108,
+      "sha256": "e77b09c8440b63a0ea34cb99762e705fc8c7d1ab49c89570465abef1965f4282"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\10-lyrics-migration.md",
+      "bytes": 16398,
+      "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11"
+    },
+    {
+      "path": "E:\\muwindown\\specs\\enhancement-roadmap\\tickets\\selected-source-observation-20261112.md",
+      "bytes": 5946,
+      "sha256": "5581574d44554216d6bd23860073628d90c13ee24d49a86f8f788408422eedcc"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+      "bytes": 166768,
+      "sha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$5.smali",
+      "bytes": 23656,
+      "sha256": "1229e49e20191a614c430c5469192e48e46f6b84c35dd083c4f55ece7308e821"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_list.xml",
+      "bytes": 404,
+      "sha256": "9a3a2819d0c27c19a45c8511fb117eb01fb0593bdf3b5c5d2de257be9dead0c5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_cycle_loop.xml",
+      "bytes": 391,
+      "sha256": "a573e85d44caa32c180c55ddf03c546a0dccaee41638782b5dc3ef39340c6641"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_single_loop.xml",
+      "bytes": 394,
+      "sha256": "7e4a25864d002466968f8c29556713d1a0eb37ca2af91e846f5ca2095fcfba68"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_random_loop.xml",
+      "bytes": 394,
+      "sha256": "201f72d17519214858d527c48cfdac80bd8410802d54e9a53de870b9e7fa930f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_collect.xml",
+      "bytes": 306,
+      "sha256": "ae6ce446b1d61947375b32673164678048e0d4d2cc03e679664853b3e05ce519"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\dock_card_button_uncollect.xml",
+      "bytes": 310,
+      "sha256": "4bd6c25c4200efce00d503e034841e38c055bb97c769b68607a6a390cbb5ecb6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\layout\\dock_card_media_play_panel.xml",
+      "bytes": 2283,
+      "sha256": "36be5e4282c95f08367a4453b92cacf52b2668d3d1e2bd9d5130fa8022b24b54"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControls.java",
+      "bytes": 17846,
+      "sha256": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlState.java",
+      "bytes": 4453,
+      "sha256": "af569a2e36844c7170633de15f5f7bfc5505f940adf9f06a3b1900759b690991"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\NetaControlDiagnostics.java",
+      "bytes": 3162,
+      "sha256": "8e85b94b27fddb4586f3c0c17f16d89f51f2aebf51311ce44873961e4b0b8c1f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\scripts\\neta_control_export.py",
+      "bytes": 5832,
+      "sha256": "675cf15a9f33ed2843577bb2bdcd0e8645021294562e773b3ac80c4412904155"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\make_method_patches.py",
+      "bytes": 6070,
+      "sha256": "0d9ad3ae1d48988a9cf856dac257c0cd7da91ed7d4680b76e7d463bee07307c3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.java",
+      "bytes": 22636,
+      "sha256": "baeef5026f22d01bc050f30664b8bbbeaf36c5875e133eda621c03fb44aae5df"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.java",
+      "bytes": 64109,
+      "sha256": "eaef44299e25ecef92750d74b6b8b15dc16386e408f5c189347bc3cfd5fcfeac"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-v223-fusion-20261113\\candidate\\target\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.java",
+      "bytes": 9533,
+      "sha256": "2b60c08b4c27e42996511653eba5c8c2b73920067121df8b2f1d690d2da2f149"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\evidence-final-r4\\STATIC-V009-MATRIX.json",
+      "bytes": 15408,
+      "sha256": "5d9b0f7f84be48a58e33699b3f1dbf1eeb2db94b2732d06fd9e033e8534db891"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\io\\neta\\music\\playback\\PlaybackBroadcastReceiver.smali",
+      "bytes": 7296,
+      "sha256": "3ea9f3c566622b5717a4b869fb535ed7debc1bb90326d31f6935c655067d7cd5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\ay0.smali",
+      "bytes": 41836,
+      "sha256": "f028bdad37b922e681bd8f5f2d99e8a93935f76eae4dc06ff8b1ecbbf2b0e50c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\ue6.smali",
+      "bytes": 304672,
+      "sha256": "d8e2d6ff6cee7efaae9f46b4a198a62a06e1fdef37ea56e1f48c65c912b3e689"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\ue6.smali",
+      "bytes": 304672,
+      "sha256": "d8e2d6ff6cee7efaae9f46b4a198a62a06e1fdef37ea56e1f48c65c912b3e689"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\ue6.smali",
+      "bytes": 304672,
+      "sha256": "d8e2d6ff6cee7efaae9f46b4a198a62a06e1fdef37ea56e1f48c65c912b3e689"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\uj6.smali",
+      "bytes": 40893,
+      "sha256": "702559be3fcc0387eaa5d6ae30bd5852f2cf3084b5007a7fdaa9d69e77f28219"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\s38.smali",
+      "bytes": 11942,
+      "sha256": "4e757da2b7ead17ddd334d2b3c8a6bc12298da0e9c5b3f8fb97aae3aa7d948c1"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\r38.smali",
+      "bytes": 15019,
+      "sha256": "48cce765e5ee9c01c4e2e90fc7d383ba8ff1c68ad3f2360d2df143a423918e07"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes\\hr8.smali",
+      "bytes": 37875,
+      "sha256": "b7cac577cbfeb7d5781d87f83b54b62c85cdf85a2ace18ee1986c071a3ef84f6"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes\\nl5.smali",
+      "bytes": 875175,
+      "sha256": "3e416497742931a6809c24ec83b3079ecf2930a7361fe7bbfc8a98fd0346d8a8"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes\\n44.smali",
+      "bytes": 92294,
+      "sha256": "46a6b444517e752266cd20a718d5e4154f857e77eb065262dd954ce3126d959e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\dw4.smali",
+      "bytes": 114360,
+      "sha256": "9a5f2d7d0c4e5329fc1342a3b357f12bac6424aedaced826c6dd9d4c6b0239fe"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\h05.smali",
+      "bytes": 30484,
+      "sha256": "985bf0f204412ec295d25c746087f91054a91ce31b21f39b78fe93c6a98c6e06"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\h05.smali",
+      "bytes": 30484,
+      "sha256": "985bf0f204412ec295d25c746087f91054a91ce31b21f39b78fe93c6a98c6e06"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\h05.smali",
+      "bytes": 30484,
+      "sha256": "985bf0f204412ec295d25c746087f91054a91ce31b21f39b78fe93c6a98c6e06"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes\\q72.smali",
+      "bytes": 60521,
+      "sha256": "32a603c3fda50ced48103242b0eb305e92c483113337a290c74b9722168e8cbd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes2\\t25.smali",
+      "bytes": 4826,
+      "sha256": "88604e953716925807bc6ae2c16cdfd94146e391fbb637f3474c8e923c94b879"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-mode-favorite-adaptation-20261112\\static-v009\\smali\\classes\\io\\neta\\music\\playback\\PlaybackService.smali",
+      "bytes": 63285,
+      "sha256": "4bd452fe81e7a44774944e0ecfc27ebb70ba4525704665a8fbb0782861f8d7fd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-ka_x46ao\\report.json",
+      "bytes": 542382,
+      "sha256": "974eae827d59f789f7bcf9c391d9b2444b3df4573aa54fbace7c23518c3f843f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v225-mainline-integration-20261115\\validation-candidate\\REPORT.json",
+      "bytes": 4845,
+      "sha256": "d6512a0b3430751a73b5efdcc09f0873c9e6a6ef49693e09dc9260139e946e0f"
+    }
+  ]
+}

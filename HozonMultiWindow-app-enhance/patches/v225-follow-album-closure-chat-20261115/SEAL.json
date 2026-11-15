@@ -1,0 +1,41 @@
+{
+  "schema": "v225-follow-album-static-delivery-v1",
+  "scope": "Four focused text/JSON payloads only. No production/application patch, full inventory, copied tree or runtime acceptance.",
+  "checks": {
+    "focused_status": true,
+    "input_count": true,
+    "all_release_pins_equal": true,
+    "no_reported_failure": true,
+    "runtime_remains_unverified": true,
+    "no_behavior_candidate": true,
+    "report_exists": true
+  },
+  "payload_files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 15401,
+      "sha256": "6c52edfa14c7ef800a7d7e52881f84be8e4931ed11a8b31b9a71078f87e630b1"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 17534,
+      "sha256": "c4bab7dd196a684fd58eb061b5bb968ad441426361b6cb3aee7b6124f3a2d2af"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1405,
+      "sha256": "273b888a316336bbbd6c4cdb98e1ec68ee27b5f9317361d7de0a0b8183b2f992"
+    },
+    {
+      "path": "verify_inputs.py",
+      "bytes": 9105,
+      "sha256": "d932a2c3f55320cdf19745156a7bcd7765471e6d3ee00e1816077c91f8bf120f"
+    }
+  ],
+  "payload_bytes": 43445,
+  "production_changed": false,
+  "unit_tests_run": false,
+  "simulation_run": false,
+  "device_operations": 0,
+  "runtime_verified": false
+}

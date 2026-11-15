@@ -1,0 +1,3 @@
+# 主线静态集成过程记录
+
+1. receive_reviews.py首次实际退出1：Spec读取要求记录后，root在STATUS.md追加了独审进度。原7396字节SHA eaab47d514190cfeba9705888d337cd0447ab2d49c98f5d3ead1d6cca48c0636保持为当前完整前缀，差异仅新增进度段落。接收器保留原前缀STATUS-AS-REVIEWED.md并精确核验追加起点；候选、源码、工具及其它全部输入仍要求原字节一致。未写生产，未修改审查报告。

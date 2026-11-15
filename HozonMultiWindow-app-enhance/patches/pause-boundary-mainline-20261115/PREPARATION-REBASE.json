@@ -1,0 +1,15 @@
+{
+  "reason": "Root reception expanded to independently hash both real log inputs and compare all 38 retained output pairs; unsealed application preparation refreshed to the final reception pin. No production writes.",
+  "beforeReception": {
+    "path": "patches/v225-static-closure-dispatch-20261115/PAUSE-CANDIDATE-RECEPTION.json",
+    "bytes": 3979,
+    "sha256": "428fe38d445fe17e6ae0772bee845f11532a2b2e1f03101b5ab9e88f8b28531f"
+  },
+  "afterReception": {
+    "path": "patches/v225-static-closure-dispatch-20261115/PAUSE-CANDIDATE-RECEPTION.json",
+    "bytes": 4056,
+    "sha256": "96c915f0a4d86edf36fca18ce8fe231346bbd77bffc86becc5cc5e427a305f0e"
+  },
+  "initialContractSha256": "8b0d81793a4ec1398b0b63322638d7752e1ecea17b41c539fad5a600b6a87727",
+  "contractSha256": "1dd0e4d248f0a76a880da9577be7d68ae49dc6441468bd137ee91d1d1ad98090"
+}
