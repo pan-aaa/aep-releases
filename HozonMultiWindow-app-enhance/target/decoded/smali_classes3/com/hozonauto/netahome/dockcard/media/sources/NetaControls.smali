@@ -64,6 +64,8 @@
 
 .field private sequence:J
 
+.field private sessionDestroyed:Z
+
 .field private final stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
 .field private state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
@@ -257,7 +259,16 @@
     return-void
 .end method
 
-.method static synthetic access$600(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
+.method static synthetic access$602(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;Z)Z
+    .registers 2
+
+    .line 23
+    iput-boolean p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sessionDestroyed:Z
+
+    return p1
+.end method
+
+.method static synthetic access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
     .registers 2
 
     .line 23
@@ -266,7 +277,7 @@
     return-void
 .end method
 
-.method static synthetic access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z
+.method static synthetic access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z
     .registers 1
 
     .line 23
@@ -277,7 +288,7 @@
     return p0
 .end method
 
-.method static synthetic access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+.method static synthetic access$900(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
     .registers 1
 
     .line 23
@@ -876,7 +887,7 @@
 .method private log(III)V
     .registers 15
 
-    .line 258
+    .line 260
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iget-wide v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->binding:J
@@ -2382,7 +2393,7 @@
 .method close()V
     .registers 4
 
-    .line 252
+    .line 254
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
@@ -2391,7 +2402,7 @@
 
     return-void
 
-    .line 253
+    .line 255
     :cond_8
     const/4 v0, 0x5
 
@@ -2415,7 +2426,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->presented:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
 
-    .line 254
+    .line 256
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->callbackRegistered:Z
 
     if-eqz v0, :cond_2c
@@ -2437,7 +2448,7 @@
     :goto_2a
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->callbackRegistered:Z
 
-    .line 255
+    .line 257
     :cond_2c
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->listening:Z
 
@@ -2464,7 +2475,7 @@
     :goto_3d
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->listening:Z
 
-    .line 256
+    .line 258
     :cond_3f
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
 
@@ -2487,9 +2498,32 @@
     :goto_4c
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
 
-    .line 257
+    .line 259
     :cond_4e
     return-void
+.end method
+
+.method retryable()Z
+    .registers 2
+
+    .line 252
+    iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
+
+    if-eqz v0, :cond_a
+
+    iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sessionDestroyed:Z
+
+    if-nez v0, :cond_a
+
+    const/4 v0, 0x1
+
+    goto :goto_b
+
+    :cond_a
+    const/4 v0, 0x0
+
+    :goto_b
+    return v0
 .end method
 
 .method snapshot(Landroid/media/MediaMetadata;)Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;

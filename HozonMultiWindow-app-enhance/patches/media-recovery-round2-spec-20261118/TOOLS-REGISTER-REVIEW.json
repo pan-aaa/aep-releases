@@ -1,0 +1,82 @@
+{
+  "schema": "independent-spec-tool-register-repair-review-v1",
+  "accepted": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "inputPins": [
+    {
+      "path": "patches/media-recovery-round2-20261118/inspect_generated.py",
+      "sha256": "acb25cc204a5a98858d671f0ec00b168aa198c9ff3eaadceefc68d06403eb11e",
+      "bytes": 7100
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/receive_generated_reviews.py",
+      "sha256": "fa8c8f9f032a851b3cb7f9fc8540b2944049ccd063b646dcdb61f8e316f496ee",
+      "bytes": 3380
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/before-checker-fix/inspect_generated.py",
+      "sha256": "4da9a53c051694f1fb2db7e72ea93c75b717e02e90e50ef1060b17ace63ef207",
+      "bytes": 7094
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/before-checker-fix/receive_generated_reviews.py",
+      "sha256": "57904a9713a5ab05125852377be5968e141faefa5ffa7f1be11a0630ebc7dc65",
+      "bytes": 2449
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/CHECKER-REPAIR.md",
+      "sha256": "b7b4e933e91345e2ce039597c7244ec8037b1a267a2cbdaf64e58a11075f3c9e",
+      "bytes": 1347
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/TOOLS-REVIEW.json",
+      "sha256": "8c04f9e7b77816d9b7eb2df8bab40b458ecb387bee367f5f5d152c94f1a24423",
+      "bytes": 7677
+    },
+    {
+      "path": ".work/feature-generation-2dmdukg6/report.json",
+      "sha256": "56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0",
+      "bytes": 547527
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    },
+    {
+      "path": "scripts/release_contract.py",
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    {
+      "path": "scripts/snapshot_log_methods.py",
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    {
+      "path": ".tools/app-enhance/scripts/aep_runtime.py",
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "bytes": 12172
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+      "sha256": "2f66bfdcd555226408f7048064cc024a96ff1395d62c280039517d744d6e170c",
+      "bytes": 151398
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls.smali",
+      "sha256": "f88d4d4156da79a1dcfdb69c3eca1db3cfbcc7b3c13a8be00dc030f69bf48614",
+      "bytes": 85359
+    }
+  ],
+  "observations": [
+    "The exact checker repair changes only the two expected frame rows to the generated .registers 1 and .registers 2 declarations. Instruction bodies, descriptors, one-to-one bridge matching, class/field/method allowlists, and strict readback normalization remain unchanged.",
+    "The receiver preserves and checks fixed original SHA256 preimages for exactly two superseded tooling pins. Both independent axes must accept and hash-pin both current scripts; every other original tool pin and every repair/generated pin remains checked.",
+    "Original source/tool receipts are preserved. The repair is a static execution-tool correction after one production generation, with no additional generation or production payload change."
+  ],
+  "runtimeVerified": false,
+  "scope": "Supplemental static tool repair review; no production tool execution by reviewer."
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "static_input_receipt_only",
+  "baseline_commit": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "head": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "file_count": 18,
+  "head_matches_baseline": true,
+  "exact_file_set": true,
+  "changed_since_capture": [],
+  "baseline_mismatches": [],
+  "input_manifest_sha256": "1cb3f05c8637329e22cd29a66d8a3205e5454b0a528a48a3b118a55ba994c1f9",
+  "report_sha256": "7e0125f7b433b4bb17e62c626be8d94268d42f34d72d3e19af2868ce2cdfef46",
+  "capture_script_sha256": "22ef7d9e326720710aa588cb7a485ae5f673cce316725530749ef22ecd12714b",
+  "unit_tests_run": false,
+  "app_code_executed": false,
+  "compile_or_build_run": false,
+  "device_or_network_operations": false,
+  "accepted": true
+}

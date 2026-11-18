@@ -41,7 +41,7 @@
     .line 249
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
@@ -53,7 +53,7 @@
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 

@@ -49,10 +49,10 @@ final class BrowserSession {
     };
     private final MediaController.Callback callback = new MediaController.Callback() {
         @Override public void onMetadataChanged(MediaMetadata value) {
-            if (valid()) { metadata = value; log(25, value == null ? 11 : 1); publish(); }
+            if (valid()) { metadata = value; recoverNetaControls(); log(25, value == null ? 11 : 1); publish(); }
         }
         @Override public void onPlaybackStateChanged(PlaybackState value) {
-            if (valid()) { state = value; log(26, value == null ? 11 : 1); publish(); }
+            if (valid()) { state = value; recoverNetaControls(); log(26, value == null ? 11 : 1); publish(); }
         }
         @Override public void onSessionDestroyed() { destroyedToken=true; fail("播放会话已关闭，可打开应用后重试"); }
     };
@@ -308,7 +308,16 @@ final class BrowserSession {
             netaControls.start();
         }
         publish();
-        if(continuation==null) publishStrictOwner();
+        if(continuation==null) {
+            publishStrictOwner();
+            SourceRuntime.browserRouteAttached(this,stamp);
+        }
+    }
+    // Only real controller callbacks retry controls. Passive reconciliation stays read-only.
+    private void recoverNetaControls() {
+        if (netaControls == null || !netaControls.retryable() || controller == null) return;
+        netaControls = new NetaControls(context, entry, stamp, controller, expectedUid, expectedUpdated);
+        netaControls.start();
     }
     boolean strictMembershipSensitive() { return continuation!=null; }
     void publishStrictOwner() {

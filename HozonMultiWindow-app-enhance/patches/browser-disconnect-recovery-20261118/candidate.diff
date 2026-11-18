@@ -1,0 +1,32 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
+@@ -308,7 +308,10 @@
+             netaControls.start();
+         }
+         publish();
+-        if(continuation==null) publishStrictOwner();
++        if(continuation==null) {
++            publishStrictOwner();
++            SourceRuntime.browserRouteAttached(this,stamp);
++        }
+     }
+     boolean strictMembershipSensitive() { return continuation!=null; }
+     void publishStrictOwner() {
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
+@@ -787,6 +787,15 @@
+         route.close(); browser=null; cancelSeek(); followedToken=null;
+         clear("等待选中音源的媒体会话");
+     }
++    /** Retain an established UI token before a later failure returns observation responsibility. */
++    static void browserRouteAttached(BrowserSession route,SelectionGuard.Stamp stamp) {
++        SelectionGuard.main();
++        SelectedObservationOwner owner=observation;
++        if(!delegateCurrent(owner,route,stamp,cardLease)) return;
++        SelectedObservationOwner.Seed seed=route.continuationSeed();
++        if(seed!=null) owner.cardDelegated(seed);
++    }
++
+     static void browserRouteFailed(BrowserSession route,SelectedObservationOwner.Proof proof,SelectionGuard.Stamp stamp,boolean destroyed) {
+         if(browser!=route || observation==null || !SelectionGuard.accepts(stamp)) return;
+         if(proof!=null) {

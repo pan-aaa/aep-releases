@@ -1,0 +1,63 @@
+{
+  "schema": "independent-spec-review-v1",
+  "baseCommit": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "acceptedForStaticIntegration": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "candidateSources": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "67f27af5830ee8cf73bd4f8f1388f33922b99572f7f1d3828dfa4b484c5c7af6",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+  },
+  "scope": "Pinned source candidate only; execution tool and generated result reception are separate gates.",
+  "inputPins": {
+    "docs/media-static-closure-20261116.md": "7bbb3c3040e1b71e013d86531b9176b4a40c39ddad8725864f1ed675231aedca",
+    "docs/media-static-recovery-20261118.md": "dd2f4daa78aaf08c3d165b73a72f840ca7b4824c7fbf800d88e8d17b798ce634",
+    "docs/media-v225-local-release.md": "4f69cf758afde61229da9ae62cd0d9f21327d9cfb35701b16b594e4d0132ccb8",
+    "docs/music-delegate-schema.md": "b8ffc001aae2d22f71ac49cedd207578801c85659af4ab446ce686ac3a6cf696",
+    "docs/music-source-support.md": "635fcee229d26f2377f9e53585cc697a4ed7ff0cda6a92cfc7aae5726208129b",
+    "docs/neta-public-interface-research-receipt-20261112.md": "19f7f4d1abbe658e17121469d13b6c57fca8505eba77d59aa3ddd8522541c7aa",
+    "metadata/release-plan.json": "237bbd399922fe944d6ab25afe908e7c7711e13db9e96d6e075fc73bd5035050",
+    "patches/browser-disconnect-recovery-20261118/REPORT.md": "2deae57dcd1b6a6488835d61c6b73292aa24631691c8e45dbc765c62300ed8a0",
+    "patches/browser-disconnect-recovery-20261118/SHA256.json": "8df730aaeb5d297bb8539b81f6c94274c94574ffaf78802284431cbcd75f837e",
+    "patches/media-recovery-round2-20261118/CANDIDATE.json": "e949123fefd127df3740ef591cd8790df528930a7440a748c0de3d7cdc4614fc",
+    "patches/media-recovery-round2-20261118/PLAN.md": "3e68b1427085178a23ab1e47410df0c183ca82d56b7a8b60171a272d97f65076",
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da",
+    "patches/media-recovery-round2-20261118/candidate.diff": "3a7032bc9c39087d82fec882dddde9148c3062e5a721581fbe6d92ed38e5c74e",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "67f27af5830ee8cf73bd4f8f1388f33922b99572f7f1d3828dfa4b484c5c7af6",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+    "patches/media-recovery-round2-20261118/prepare_candidate.py": "c5bdc43110a10da24614cc4964beff7a703d9be1afbc5dfb1e94fcf9e7108b47",
+    "patches/v225-neta-control-closure-chat-20261115/REPORT.md": "46b1200e9cc36f9031ba659079745e3787c1cc7e5a20a36dbd4c1d1cc72d6683",
+    "patches/v225-static-closure-dispatch-20261115/NETA-STATIC-RECEPTION.json": "32d074f5f3aca1cc9c4050f060642b85336808c03989287605a948d2b7f09351",
+    "scripts/release_contract.py": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+    "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali": "9381e28ac7e7cb6f5f4671ab9127f096591c53fbb8cf611bba9fef57267df981",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da"
+  },
+  "sourceReview": {
+    "path": "patches/media-recovery-round2-spec-20261118/SOURCE-REVIEW.json",
+    "sha256": "cd7ed9fe35e7735dcf2c77746e657618a255364ae90d085ad93b36669baf40e6"
+  },
+  "report": {
+    "path": "patches/media-recovery-round2-spec-20261118/REPORT.md",
+    "sha256": "a5dd1db960f46af2a35c044cca0156fe926b0b28cb5b063f99579b0af15c13a7"
+  },
+  "toolsReviewPending": true,
+  "generationReviewPending": true,
+  "runtimeVerified": false,
+  "fullApkBuilt": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "independent-spec-source-review-v1",
+  "baseCommit": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "findings": [],
+  "checks": [
+    {
+      "requirementPath": "patches/media-recovery-round2-20261118/PLAN.md:13",
+      "quote": "仅在非continuation attach尾部经既有route/stamp/CardLease/holder及严格seed验证补交。不得放宽身份、权限、唯一会话、销毁失效、新token播放门；不新增轮询。",
+      "evidence": [
+        "candidate BrowserSession.java:298-314: attach follows callback registration and publication; new helper only runs when continuation==null.",
+        "candidate SourceRuntime.java:768-772,791-796: current observation/Browser/stamp/attached lease/holder/selection required before seed delivery.",
+        "candidate BrowserSession.java:167-181: seed requires current stamp, live controller, non-destroyed token, existing public grant, UID/signer/update/install identity and exact unique selected token.",
+        "SelectedObservationOwner.java:168-181: existing selected intent and identity anchors are compared, then read revalidates exact token before retaining verifiedToken.",
+        "SelectedObservationOwner.java:210-221,317-340,373-446: uiFailed(false) retains proved token for paused continuation; tokenDestroyed clears/replaces it; fresh token still needs two PLAYING samples 150ms apart; proof includes observation/member/desktop/selection/lease gates.",
+        "Existing reconnect tail at candidate SourceRuntime.java:734 remains; synchronous attach may deliver twice through original idempotent delegation path without adding callback registrations or timers."
+      ],
+      "result": "satisfied"
+    },
+    {
+      "requirementPath": "patches/media-recovery-round2-20261118/PLAN.md:15",
+      "quote": "仅在真实Browser metadata/playback callback通过valid后对关闭且未收到sessionDestroyed的旧适配器重建；新实例完整执行原start/gate/endpoint校验。真实sessionDestroyed置终态，不允许此路径恢复。新实例沿原启动行为只读query_mode/query_favorite；不自动发送模式/收藏变更命令。",
+      "evidence": [
+        "candidate BrowserSession.java:50-57,316-321: only metadata/playback callbacks call recovery, after valid(); recovery requires prior adapter.closed && !sessionDestroyed and non-null controller.",
+        "candidate NetaControls.java:58,251-258: destruction sets terminal flag before invalidate, even if already closed; ordinary close cancels pending and removes old subscriptions/receiver.",
+        "candidate NetaControls.java:63-81,100-117: each new instance revalidates selection, joined source, UID/signer/version/update/public grant/exact token and endpoint before registering.",
+        "candidate NetaControls.java:149-151,154-194,242-245: startup sends original query_mode/query_favorite only; favorite/unfavorite/set_mode remain reachable only from original gated click path."
+      ],
+      "result": "satisfied"
+    },
+    {
+      "requirementPath": "patches/media-recovery-round2-20261118/PLAN.md:17",
+      "quote": "恢复不能放在publish/netaState：两秒被动reconcile也可publish，原合同不允许它attach或注册callback。当前修补保持callback静默时不主动重建，不声称修复旧S01静默覆盖限制。旧控件请求、nonce和pending不会转移，迟到回复不能确认新控件状态。",
+      "evidence": [
+        "candidate BrowserSession.java:248-293,393-398,462 and candidate SourceRuntime.java:774-788,866-872 remain without new recovery entry; original passive snapshot publication cannot rebuild adapter.",
+        "candidate NetaControls.java:32-40,65,185,196-239,248-258: new binding/nonce/action/pending separation; old close clears pending, queued late receive rejects closed; fresh instance requires exact id/action/command/generation and ACK remains ACK_ONLY.",
+        "patches/v225-static-closure-dispatch-20261115/NETA-STATIC-RECEPTION.json: S01 coverageLimitation remains runtime-open.",
+        "patches/v225-neta-control-closure-chat-20261115/REPORT.md:69,73-75 documents previous closed-adapter reattach dependency and event-driven/no-polling contract; this candidate changes the explicitly authorized real-callback recovery case only."
+      ],
+      "result": "satisfied"
+    },
+    {
+      "requirementPath": "docs/media-static-closure-20261116.md:9",
+      "quote": "可信metadata确认实际状态，request/reply/metadata同窗口关联；ACK不等于状态成功，源端非原子边界仍在。",
+      "evidence": [
+        "candidate NetaControls.java:129-152 retains live controller reread and event=true metadata confirmation; no response payload is copied into persistent state.",
+        "Real host SourceRuntime handleClick reaches BrowserSession.netaClick; render reaches BrowserSession.netaState; DockCardMediaHolder binds actual card and SoundIconViewHelper invokes beforeSelect; MainActivity supplies desktop lifecycle."
+      ],
+      "result": "satisfied"
+    }
+  ],
+  "scope": "Only the pinned three-source candidate and unchanged source/host dependencies were reviewed. No runtime effect or field root cause is asserted.",
+  "deviceOperations": 0,
+  "unitTestsRun": false,
+  "syntheticEventsCreated": false,
+  "fullApkBuilt": false,
+  "productionToolsRunByReviewer": false,
+  "toolsReviewPending": true,
+  "generationReviewPending": true
+}

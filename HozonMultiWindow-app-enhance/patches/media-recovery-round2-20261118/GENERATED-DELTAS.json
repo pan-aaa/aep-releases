@@ -1,0 +1,137 @@
+{
+  "status": "exact_recovery_deltas_verified",
+  "sources": 48,
+  "generatedClasses": 209,
+  "rawChangedClasses": 10,
+  "executableChangedClasses": 5,
+  "classes": [
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+      "beforeSha256": "f4cad472e0454e745246dda274f8b5d023a9db5b2fa0c29b867e1c267c9725a0",
+      "afterSha256": "942b64b38bc9bb8e222c52a3f1f0068bc469fd2cf7a6e650b05067051f334d9f",
+      "executableMethodsChanged": [
+        "onMetadataChanged(Landroid/media/MediaMetadata;)V",
+        "onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V"
+      ],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+      "beforeSha256": "6d5ea5865f24b65afef679331513a58b7f9ab2cce8b6ad8b2bd22feebc3c71de",
+      "afterSha256": "e4a27eda19f9be6d3cc30b449dc7b452407bb3e323597352e7aa43762a456398",
+      "executableMethodsChanged": [],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+      "beforeSha256": "402ea36b5df1642adae6a3fc081e8091bf54db65de241b47930be7a6e42582fb",
+      "afterSha256": "02c039b69c63ddfb808ad9f8f88c1d2dbc6d5a3b5381b1399448d19aa3c08319",
+      "executableMethodsChanged": [],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+      "beforeSha256": "7afcbe53a622fbd3a675704a71383fbd0700aab352db815d9b4f24ed1a9868fc",
+      "afterSha256": "2f66bfdcd555226408f7048064cc024a96ff1395d62c280039517d744d6e170c",
+      "executableMethodsChanged": [
+        "attach(Landroid/media/session/MediaController;)V"
+      ],
+      "addedMethods": [
+        "access$900(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V",
+        "recoverNetaControls()V"
+      ],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$3.smali",
+      "beforeSha256": "910144fe57d2a111f4e1e7bc74746ed610773772406de50cfcc16b00db8c92b5",
+      "afterSha256": "4a6ffdb62d77efd43246f29849b8be3437d054acb4d0a948d16e98cc25d9a708",
+      "executableMethodsChanged": [
+        "onSessionDestroyed()V"
+      ],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$4;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$4.smali",
+      "beforeSha256": "dad9b1a3cde12952eefd74959add4d4b1ac45a54ce3770b0df3619adb2603f0e",
+      "afterSha256": "d738e0b37b27272e82af8d1f7e192391eb929fe24aba3943c70a0497313ebfd5",
+      "executableMethodsChanged": [],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls$5.smali",
+      "beforeSha256": "f5bbe0d5f89a3dc2095817b8ab80b0c73651418f6a4cb58da493e357fb654b9c",
+      "afterSha256": "f0d40c6420dc62561120c36e10b791de3a41ddd3229d31c29b786f4355c28c96",
+      "executableMethodsChanged": [],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/NetaControls.smali",
+      "beforeSha256": "cf8a328124301fdefd2f7c382ee121592d92de5c4fb6c320fb138faba39f1103",
+      "afterSha256": "f88d4d4156da79a1dcfdb69c3eca1db3cfbcc7b3c13a8be00dc030f69bf48614",
+      "executableMethodsChanged": [],
+      "addedMethods": [
+        "access$602(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;Z)Z",
+        "retryable()Z"
+      ],
+      "fieldAdded": true
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+      "beforeSha256": "1a55dad9959f9941f7114a59f0884de07b5d0c446500637410d4e1156bff6e3f",
+      "afterSha256": "5b39f27ecaf540628330739288e569e2bcde4dc59602e6d8b276879e4297db9e",
+      "executableMethodsChanged": [],
+      "addedMethods": [],
+      "fieldAdded": false
+    },
+    {
+      "className": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "beforeSha256": "ffae1d01c5be753f20729ca56986eed97fd315b3ae54c4fa9b0e15f80c14976b",
+      "afterSha256": "0cf47e8cb22c24fd58c6a07f34290a6315b0b87f46d44562beb089913e687c42",
+      "executableMethodsChanged": [],
+      "addedMethods": [
+        "browserRouteAttached(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)V"
+      ],
+      "fieldAdded": false
+    }
+  ],
+  "bridgeRenames": {
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1002(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1102(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1102(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1202(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Ljava/util/List;)Landroid/media/session/MediaController;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Ljava/util/List;)Landroid/media/session/MediaController;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1800(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1000(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$600(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z",
+    "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;"
+  },
+  "generation": ".work/feature-generation-2dmdukg6/report.json",
+  "generationSha256": "56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0",
+  "canonicalSourceSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+  "beforeGeneration": {
+    "path": ".work/feature-generation-q9bep9tn/report.json",
+    "sha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1"
+  },
+  "classSetsEqual": true,
+  "allOtherFieldsAndMethodsEqual": true
+}

@@ -1,0 +1,35 @@
+{
+  "baseCommit": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "sources": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "beforeSha256": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+      "afterSha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+      "candidatePath": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
+      "beforeSha256": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+      "afterSha256": "67f27af5830ee8cf73bd4f8f1388f33922b99572f7f1d3828dfa4b484c5c7af6",
+      "candidatePath": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da",
+      "afterSha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+      "candidatePath": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java"
+    }
+  ],
+  "priorProductionInventory": {
+    "path": "patches/media-static-continuation-20261118/PRODUCTION-INPUTS-FINAL.json",
+    "sha256": "af55db5ddcb4ab49ced2158d005dcbd1ceed4068ffbeea9aa6f430220e64cf37"
+  },
+  "authorPins": {
+    "path": "patches/browser-disconnect-recovery-20261118/SHA256.json",
+    "sha256": "8df730aaeb5d297bb8539b81f6c94274c94574ffaf78802284431cbcd75f837e"
+  },
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "unitTestsRun": false,
+  "runtimeVerified": false
+}

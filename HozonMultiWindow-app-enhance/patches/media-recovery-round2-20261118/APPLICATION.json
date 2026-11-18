@@ -1,0 +1,43 @@
+{
+  "status": "reviewed_source_applied",
+  "sources": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
+      "sha256": "67f27af5830ee8cf73bd4f8f1388f33922b99572f7f1d3828dfa4b484c5c7af6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    }
+  ],
+  "beforeGeneration": {
+    "path": ".work/feature-generation-q9bep9tn/report.json",
+    "sha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1"
+  },
+  "reviews": [
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/RESULT.json",
+      "sha256": "749bf0e77b49f1362d011b02f9dc1ae801f10a635e3ed0bff4beff0b2fdb76ed"
+    },
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/TOOLS-REVIEW.json",
+      "sha256": "c3196188b2f50ac2c30a16733228066a7b3cc7d3c6f9d34ced76d79b86ca7aa3"
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/RESULT.json",
+      "sha256": "17b225c4f9d55d691d7c920d170949d159032441109237a68f0c86593ad9a82d"
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/TOOLS-REVIEW.json",
+      "sha256": "8c04f9e7b77816d9b7eb2df8bab40b458ecb387bee367f5f5d152c94f1a24423"
+    }
+  ],
+  "reviewed": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

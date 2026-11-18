@@ -49,7 +49,7 @@
     .line 61
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$800(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Z
 
     move-result p1
 
@@ -59,7 +59,7 @@
 
     const/4 v0, 0x4
 
-    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$600(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
 
     :cond_e
     return-void

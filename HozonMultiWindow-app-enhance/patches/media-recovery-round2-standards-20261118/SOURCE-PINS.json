@@ -1,0 +1,25 @@
+{
+  "baseCommit": "6d196e80d714affd10e558d8325ba451e59f86a5",
+  "inputPins": {
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "abc6f4965035c016541d7ce13f166dd7fd56954ee79ec569621c36ffa8cc19ad",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java": "67f27af5830ee8cf73bd4f8f1388f33922b99572f7f1d3828dfa4b484c5c7af6",
+    "patches/media-recovery-round2-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da",
+    "patches/media-recovery-round2-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+    "patches/media-recovery-round2-20261118/PLAN.md": "3e68b1427085178a23ab1e47410df0c183ca82d56b7a8b60171a272d97f65076",
+    "patches/media-recovery-round2-20261118/CANDIDATE.json": "e949123fefd127df3740ef591cd8790df528930a7440a748c0de3d7cdc4614fc",
+    "patches/media-recovery-round2-20261118/candidate.diff": "3a7032bc9c39087d82fec882dddde9148c3062e5a721581fbe6d92ed38e5c74e",
+    "patches/media-recovery-round2-20261118/prepare_candidate.py": "c5bdc43110a10da24614cc4964beff7a703d9be1afbc5dfb1e94fcf9e7108b47",
+    "patches/media-static-continuation-20261118/PRODUCTION-INPUTS-FINAL.json": "af55db5ddcb4ab49ced2158d005dcbd1ceed4068ffbeea9aa6f430220e64cf37",
+    "patches/browser-disconnect-recovery-20261118/SHA256.json": "8df730aaeb5d297bb8539b81f6c94274c94574ffaf78802284431cbcd75f837e",
+    "docs/release-tools-implementation.md": "78c644c2f7a364298c7eb02051ba6768779786a9feb236f88231d225e903ed44",
+    "docs/release-comparison-policy.md": "54f19b82c64269d58bf35aac14314f60d2a4202c64a287738d6277697b4910a1",
+    "docs/agent-operating-memory.md": "bb7bd4b62a2439668b4ed7d410afb8c08dd04219780b0d46ee30232b0376a03d",
+    "docs/baseline-and-seams.md": "41a7390c0f60bf201cfb4023237a3d9d2d672305552de17d152426476d340d64",
+    "docs/music-delegate-schema.md": "b8ffc001aae2d22f71ac49cedd207578801c85659af4ab446ce686ac3a6cf696",
+    "docs/media-static-recovery-20261118.md": "dd2f4daa78aaf08c3d165b73a72f840ca7b4824c7fbf800d88e8d17b798ce634",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+  }
+}

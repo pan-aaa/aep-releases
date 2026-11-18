@@ -51,9 +51,15 @@
     .line 58
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$602(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;Z)Z
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
+
     const/4 v1, 0x4
 
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$600(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;I)V
 
     return-void
 .end method

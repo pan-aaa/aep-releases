@@ -33,7 +33,7 @@ final class NetaControls {
     private final Handler main=new Handler(Looper.getMainLooper());
     private final String replyAction,processNonce=UUID.randomUUID().toString();
     private MediaSessionManager manager;
-    private boolean closed,registered,callbackRegistered,listening,endpoint,queriesStarted;
+    private boolean closed,sessionDestroyed,registered,callbackRegistered,listening,endpoint,queriesStarted;
     private long trackGeneration,sequence,presentedTrackGeneration;
     private NetaControlState state=NetaControlState.UNKNOWN;
     private NetaControlState presented=NetaControlState.UNKNOWN;
@@ -55,7 +55,7 @@ final class NetaControls {
     private final BroadcastReceiver receiver=new BroadcastReceiver(){@Override public void onReceive(Context ignored,Intent intent){receive(intent);}};
     private final MediaController.Callback callback=new MediaController.Callback(){
         @Override public void onMetadataChanged(android.media.MediaMetadata ignored){refresh(true);}
-        @Override public void onSessionDestroyed(){invalidate(NetaControlDiagnostics.SESSION);}
+        @Override public void onSessionDestroyed(){sessionDestroyed=true;invalidate(NetaControlDiagnostics.SESSION);}
     };
     private final MediaSessionManager.OnActiveSessionsChangedListener listener=new MediaSessionManager.OnActiveSessionsChangedListener(){
         @Override public void onActiveSessionsChanged(List<MediaController> ignored){if(!gate())invalidate(NetaControlDiagnostics.SESSION);}
@@ -248,6 +248,8 @@ final class NetaControls {
     private void cancelPending(){pending=null;main.removeCallbacks(timeout);}
     private void changed(){main.post(new Runnable(){@Override public void run(){if(SelectionGuard.accepts(stamp))SourceRuntime.refreshNetaControls(stamp);}});}
     private void invalidate(int reason){if(closed)return;log(NetaControlDiagnostics.INVALIDATE,reason,0);close();changed();}
+    // A real Browser callback may retry a failed binding; a destroyed session is terminal.
+    boolean retryable() { return closed && !sessionDestroyed; }
     void close() {
         SelectionGuard.main();if(closed)return;
         log(NetaControlDiagnostics.INVALIDATE,NetaControlDiagnostics.CLOSED,0);closed=true;cancelPending();state=NetaControlState.UNKNOWN;presented=NetaControlState.UNKNOWN;

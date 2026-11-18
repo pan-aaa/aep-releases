@@ -990,3 +990,14 @@ validate_production session20597/final50e39d实际exit0：11314真实宿主定�
 finalize_production session95453/finale46f8c实际exit0：14733生产输入仅一份Java、一份smali和release-plan变化；累计250项允许变化、14项保护历史输入及原宿主覆盖合同通过；三无关dirty保持。release-plan仅更新生成报告绑定及对应累计摘要，原LF保持，reviewed=false，未升版本或批准发行。实际修补已合入main工作区，精确文本提交清单与工具短审留本轮目录。
 
 本轮根会话唯一写生产/Git，使用既有三个子代理；没有新建应用会话、ADB重试、设备/播放操作、单元测试、合成样本或完整APK/AEP。新恢复修补与上轮v10诊断尚未进入APK，旧V225仍为未验收历史候选。暂停、滚动、吒友控制、自然冷启动/跨源、专辑及SR的真实运行验收继续开放；收到复发日志/事件区间后对应核验。结果docs/media-static-recovery-20261118.md，完整证据patches/media-static-continuation-20261118及两轴审查目录。
+
+
+## 2026-11-18 第二轮Browser及吒友控件恢复静态集成
+
+用户继续要求修复。沿用app-enhance、系统化调试、并行双轴审查及完成前验证；两车离线，root唯一生产/Git写者，三个调查子代理及两个独立新上下文审查子代理分工。Browser调查证实async attach成功后漏补seed，导致同token暂停在非销毁失败后被当新token拒绝。root证实NetaControls暂时读取失败单独close后，Browser后续合法callback仍永远复用closed适配器。最小组合候选3源：attach经既有精确门补交严格seed；真实metadata/playback callback合法后只重建closed且非sessionDestroyed控件。所有原身份/版本/权限/唯一token/成员/lease和新token PLAYING门保留；被动对账不重建、不新增轮询或mutation，不复活旧请求状态。
+
+暂停及视图两路分别固定16/18份输入，未发现新静态可证业务缺陷，无业务候选。保留精确暂停位置、ingress、hidden-rest及seek真实证据门。源码与工具两轴P1/P2/P3均0；apply实际exit0并重核完整14733输入及三原dirty后仅应用3份Java。原生成器一次exit0，报告.work/feature-generation-2dmdukg6/report.json SHA56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0，48源209类。首次inspect因root写错bridge frame预期exit1，前像及失败记录保留；只把两条.locals0改为精确.registers1/2，两轴独立增量审通过，inspect重新exit0：10类原始变化、5类业务/新增执行变化、12个旧bridge精确重编号，其余类字段方法保持。
+
+真实host/API28验证实际exit0：11314宿主、6270SDK，ABI errors/unresolved空，五命令0、209类严格回读一致且生产在验证期间未变；DEX342d276a9800729bf22204ee9d7ff929552bb0d11c13c4a8787d392867879787。两轴独立接收实际生成、闭包、bridge和回读，root接收器逐项复核pin并exit0。finalizer实际exit0：14733生产输入仅3Java+10smali+release-plan变，累计250项允许变化、14历史保护及原覆盖合同通过，三无关dirty摘要保持。release-plan仅生成绑定/对应累计摘要变化，原LF及reviewed=false保持，版本及发行批准不变。
+
+无ADB、设备/播放操作、网络访问、单元测试、合成车辆日志事件、完整APK/AEP或推送。静态修补及集成验证完成，不能认定两车现场根因或实车通过；真实歌词/滚动/吒友控制及冷启动跨源、专辑/SR验收继续开放，按用户后续复发日志/事件区间收证。结果docs/media-static-recovery-round2-20261118.md，本轮完整证据patches/media-recovery-round2-20261118及双轴审查目录。

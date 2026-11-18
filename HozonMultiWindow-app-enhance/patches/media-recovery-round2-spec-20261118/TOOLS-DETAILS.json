@@ -1,0 +1,38 @@
+{
+  "schema": "independent-spec-tool-details-v1",
+  "findings": [],
+  "requirementSource": "patches/media-recovery-round2-20261118/PLAN.md:5-9,23",
+  "requirementQuotes": [
+    "root唯一应用生产；原生成器执行一次，限定源码/类/方法/字段差异，实际宿主、SDK和API28严格回读。",
+    "两轴接收实际生成及验证结果；更新生成绑定和累计变化摘要，保留reviewed=false、原版本及发行状态。",
+    "完整生产输入仅候选3份Java、对应smali和release-plan可变；生成器和脚本等生产工具保持。"
+  ],
+  "checks": [
+    {
+      "files": ["apply_candidate.py", "prepare_candidate.py"],
+      "result": "Source candidate composition uses fixed preimages, author pins, exact single replacements and exclusive evidence output. Apply requires fixed HEAD, empty index, matching zero-finding source/tool reviews and all review source/tool pins, unchanged complete production inventory, prior plan/generation and unrelated dirty files before copying exactly three reviewed postimages."
+    },
+    {
+      "files": ["generate.py", "prepare_tools.py", "TOOL-ADAPTATIONS.json"],
+      "result": "Generate and validate drivers are byte-identical to the prior accepted templates. The finalizer differs by exactly the seven recorded replacements. Generation calls only scripts/regenerate_features.py --install, records a single fresh report, writes its receipt exclusively and refuses a second execution receipt. Fixed Python, optimization refusal, tool hashes, API28 partition/closure and compile-only-stub exclusion remain in the unchanged production generator."
+    },
+    {
+      "files": ["inspect_generated.py"],
+      "result": "Exactly 48 source keys and 209 generated class keys remain. Only the three application source pins may differ. Existing generator scripts/configuration remain equal. Class declarations remain equal; only private NetaControls.sessionDestroyed:Z is added. Only BrowserSession.recoverNetaControls, NetaControls.retryable and SourceRuntime.browserRouteAttached are ordinary method additions. Only BrowserSession.attach, BrowserSession$2 metadata/playback callbacks and NetaControls$3 destruction callback may change. Existing synthetic accessors are paired uniquely using the full normalized body, never by access number alone, and remapped in one regex pass. Exactly two new synthetic accessors must match the complete expected instructions and descriptors. This retains an exact five-class semantic scope."
+    },
+    {
+      "files": ["validate_production.py"],
+      "result": "Only the fixed fresh generation report path/SHA is substituted in the pinned validator template. Current target definitions and the actual SDK are read for ABI resolution; five isolated driver/assembly/readback commands remain, including API28 CandidateAssembler. Class closure, strict canonical readback and target-unchanged checks remain. Inspector and validator canonical_smali/uncomment functions are AST-equivalent despite separate import locations. Existing debug/label/field order, const-string width and bounded const numeric spelling normalization remains; no new broad instruction/register/range normalization is introduced."
+    },
+    {
+      "files": ["receive_generated_reviews.py", "finalize_production.py"],
+      "result": "Both axes must accept and pin the same generation before metadata changes. Receipt rechecks both generated/tool review pins, command success, ABI/readback and assembled DEX SHA. Finalizer changes only featureGeneration and cumulative allowedChanges hashes/method summaries for the exact raw generated delta; reviewed remains false, versions/issuance fields remain. Complete production inventory keys and changed paths must equal three Java sources, generated class paths and release-plan; three unrelated dirty files remain pinned."
+    },
+    {
+      "files": ["prepare_commit.py"],
+      "result": "Commit preparation requires main at the fixed base, empty index, successful integration and exact production diff. Only explicit production paths, generation report, two named docs and bounded text evidence scopes enter the manifest. Binary verification output is excluded; no Git mutation or commit is performed by the preparer."
+    }
+  ],
+  "reviewerExecution": "Only file reads, hashing, byte/string comparisons and AST parsing were performed; no inspected production tool was executed.",
+  "limitations": "Acceptance covers the pinned tooling and its declared gates. Fresh generation, actual command outputs and final integration still require independent reception. Runtime and incident causality remain unverified."
+}

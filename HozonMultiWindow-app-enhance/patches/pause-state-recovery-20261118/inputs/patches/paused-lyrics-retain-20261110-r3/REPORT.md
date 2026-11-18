@@ -1,0 +1,13 @@
+# 暂停保词 r3 隔离修订
+
+仅修改 McLyricEngine.java，修正 r2 正式独审发现的首次退休前缺口：原迟到重复暂停拒收依赖 held 已存在；较早入队的同值事件可先于poll执行并替换原sample，导致poll无法退休、只close清词。现在两个入口共享只读 pausedDocumentAt 判断，覆盖原有效held及尚未退休但已成功present、真实暂停已确认且全部身份/位置资格仍有效的历史文档。
+
+迟到同值事件在任何display/sample/confirmedPause修改之前返回，保留原sample对象，让随后poll按原sample和原租期退休或关闭。helper不提交、不渲染、不改时钟、不续租、不创建新保留；PLAYING恢复、新位置、seek、身份/host/Stamp失效及真正close仍沿原失效路径。r2中的+500ms、healthState/render共同文档选择、5秒新提交限制与15秒原租期不变。
+
+实际verification-01已完成6条工具命令且均exit0：JDK17编译24源码、SDK36.1/D8 minAPI28、11199个OEM类与6270个SDK类、10个入向类55方法、89生成类以及汇编回读。检查658方法、4672调用、223布尔field操作、1783宽操作数，无错误或未解析继承成员。assembled.dex SHA256=cc5230ec4590e9266c869fbaaeda692f8c66ad2c4ac2112006111a635e7aea9b。
+
+封存r2最终DEX作前像，未重复生成无修订基线；48项所需输入逐字固定。只变1份Java，新增1个只读helper及Java8访问桥，无新增类/字段。84类除.line调试行外完全相同；变化5类均在McLyricEngine类族（含访问桥编号变化）。HistoricalLyricProvider全部类及observe/run/close/send逐指令不变。精确最小源码差异、实际DEX摘录和比较见artifact-review/与ARTIFACT-REVIEW.json，顺序Standards/Spec自审见REVIEW.md。
+
+McLyricEngine新SHA256=f268df1dd18f56855f26fdd5e1c124adc2d185f131687f5764dc6dd8c13bdaf8；HistoricalLyricProvider保持r2的bcfd3b13a2ec9f84faca998a9f324c9ba3b35698024f0c9a935b80040f94720a。集成须使用r3引擎+r2历史provider并统一生成完整当前源码闭包，不能拼接单个方法或synthetic accessor。r2封存摘要仍67df96770eb70c1f690c59388a2ce0b216a2693ae2c4b3acf164814f31aa52f6，原失败和正式独审缺陷保留。
+
+本轮无应用代码执行、单测、子代理、设备操作、生产修改、APK/AEP构建或第三方控制扩展。当前交付是已静态验证的独审候选，实车暂停/恢复/seek/像素与完整运行因果未验证。
