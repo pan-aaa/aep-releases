@@ -975,3 +975,18 @@ root精确应用七路径实际exit0，reviewed先置false。原生产生成器�
 finalize实际exit0，14733完整生产输入/26实际变化/250累计项及历史宿主合同通过。原序列化写CRLF，root恢复release-plan原LF，JSON值完全相同并重验累计/生成/历史合同，原像、最终库存和METADATA-EOL-CORRECTION收据保留。reviewed=false，无新版本或发行批准；V225原冻结/成品保留历史字节，当前新诊断尚未入包。两份旧APK/AEP完整摘要及三无关dirty再次匹配，原唯一builder已收到不新构建状态。
 
 本轮无ADB重试、安装/重启/播放控制、单测、合成样本/事件或完整APK/AEP。四路静态完成不等于用户运行故障关闭，继续等后续真实日志或事件区间。当前结果docs/media-static-closure-20261116.md，接收/应用/验证/保全证据patches/pause-boundary-mainline-20261115及v225-static-closure-dispatch-20261115。root统一准备精确提交，所有无关修改保留。
+
+
+## 2026-11-18 已关闭歌词绑定的恢复修补与静态集成
+
+用户要求继续，两车离线且先做静态的边界保持。root重新核对上一轮250项已提交文件、14733项生产输入和8项接收证据，全部与检查点一致；三处原有无关修改保持。既有retry-lifecycle子代理定点发现一项新P2：Binding身份复核失败后close但current占位，Browser仍存活且后续同stamp/token合法发布时observe复用closed对象，歌词刷新不能重建。该链静态可达，不认定为两车现场根因；其余指定重试及取消边界无新增可证缺陷。
+
+最小候选只给ExternalLyrics.observe的重建条件增加current.closed，沿既有stop/new Binding/refresh重新准入，保留身份/UID/签名/代次/token检查；不复活旧Request/Track/Frame，不新增timer或轮询。原失败对象15/60秒两次自动重试合同保持，不声称整曲网络请求上限。规范/规格两轴候选审查P1/P2/P3均0，root接收实际exit0；规格工具短审指出inspect缺少aep_runtime目录，按local-tools配置修正两行导入路径并获两轴复审，原RESULT固定。
+
+apply_candidate实际exit0，源码后像928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa。原生产生成器一次session19858终态0，报告.work/feature-generation-q9bep9tn/report.json SHA0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1，48源209类。inspect实际exit0：仅ExternalLyrics一类原始变化，唯一执行变化observe，其余208类字节不变；类/字段/方法集合不变。
+
+validate_production session20597/final50e39d实际exit0：11314真实宿主定义、6270SDK，ABI errors/unresolved均空；五命令全0，209类API28严格回读一致，生产输入在验证期间未变。DEX5957b60d8a1f10d2c125d0233105aec970d686c56dcb67122898c6c495deab3a。两轴独立核实际源码、生成和全部回读后GENERATED-RECEPTION accepted=true，root重核229+19项输入pin及工具收据实际exit0（051bc7）。
+
+finalize_production session95453/finale46f8c实际exit0：14733生产输入仅一份Java、一份smali和release-plan变化；累计250项允许变化、14项保护历史输入及原宿主覆盖合同通过；三无关dirty保持。release-plan仅更新生成报告绑定及对应累计摘要，原LF保持，reviewed=false，未升版本或批准发行。实际修补已合入main工作区，精确文本提交清单与工具短审留本轮目录。
+
+本轮根会话唯一写生产/Git，使用既有三个子代理；没有新建应用会话、ADB重试、设备/播放操作、单元测试、合成样本或完整APK/AEP。新恢复修补与上轮v10诊断尚未进入APK，旧V225仍为未验收历史候选。暂停、滚动、吒友控制、自然冷启动/跨源、专辑及SR的真实运行验收继续开放；收到复发日志/事件区间后对应核验。结果docs/media-static-recovery-20261118.md，完整证据patches/media-static-continuation-20261118及两轴审查目录。

@@ -1,0 +1,13 @@
+{
+  "source": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+  "beforeSha256": "61add9a21be6ccdc4939171e2da562d5d3279277827de500aba65c0783c7e27a",
+  "candidatePath": "candidate/ExternalLyrics.java",
+  "afterSha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa",
+  "beforeBytes": 24644,
+  "afterBytes": 24662,
+  "edit": "Add current.closed to the existing observe replacement condition; retain original stop/new Binding/refresh.",
+  "diffSha256": "6387ce83ed8719e0d8532636aa307b7cae4a297e2d832ab6d4541880dbbdcd85",
+  "compiled": false,
+  "productionModified": false,
+  "runtimeVerified": false
+}

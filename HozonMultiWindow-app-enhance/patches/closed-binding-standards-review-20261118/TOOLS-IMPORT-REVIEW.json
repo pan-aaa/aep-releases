@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "axis": "Standards",
+  "accepted": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "inputPins": [
+    {
+      "path": "patches/media-static-continuation-20261118/inspect_generated.py",
+      "bytes": 4473,
+      "sha256": "5347041659063a5a457696f690161219a1187aea1d3437f1102f98f8fd2b9f64"
+    },
+    {
+      "path": "metadata/local-tools.json",
+      "bytes": 516,
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    }
+  ],
+  "previousToolSha256": "4e5deff908177ca73c6837fbc01cd053288ee97b7f0279d574a8dec2d4325787",
+  "review": "Exact diff is two pre-import lines loading metadata/local-tools.json and inserting configured toolRoot/scripts. Removing those lines reproduces the prior reviewed SHA-256 byte-for-byte. The configured runtime module exists; the added directory does not shadow release_contract or snapshot_log_methods. All canonical/delta assertions and output behavior remain byte-identical.",
+  "moduleResolution": {
+    "aep_runtime": {
+      "path": ".tools/app-enhance/scripts/aep_runtime.py",
+      "bytes": 12172,
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+    },
+    "release_contract": {
+      "path": "scripts/release_contract.py",
+      "bytes": 17003,
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653"
+    },
+    "snapshot_log_methods": {
+      "path": "scripts/snapshot_log_methods.py",
+      "bytes": 11184,
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"
+    }
+  },
+  "syntaxAstParsed": true,
+  "originalResultUnchanged": true,
+  "originalFinalizationReviewUnchanged": true,
+  "acceptanceBoundary": "Accepts the corrected import-path pin, superseding only the inspect_generated.py pin in TOOLS-FINALIZATION-REVIEW.json. No generation/ABI/readback success inferred.",
+  "productionWrites": false,
+  "gitWrites": false,
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

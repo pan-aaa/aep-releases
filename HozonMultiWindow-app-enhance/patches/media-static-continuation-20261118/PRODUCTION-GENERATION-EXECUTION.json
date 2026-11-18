@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\regenerate_features.py",
+    "--install"
+  ],
+  "exitCode": 0,
+  "productionGeneratorExecutions": 1,
+  "newReports": [
+    ".work/feature-generation-q9bep9tn/report.json"
+  ],
+  "fullApkBuilt": false,
+  "runtimeVerified": false,
+  "report": ".work/feature-generation-q9bep9tn/report.json",
+  "sha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1"
+}

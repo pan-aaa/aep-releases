@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "axis": "Standards",
+  "accepted": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "inputPins": [
+    {
+      "path": "patches/media-static-continuation-20261118/prepare_commit.py",
+      "bytes": 4963,
+      "sha256": "2a4908017a71582846eae411fa74a965730bd1b7d1669844f91ba8707ec9d6fc"
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/receive_generated_reviews.py",
+      "bytes": 3605,
+      "sha256": "f7e6906b8afa50d77d50dd7aa49c0234991ab01498948d7e95e869cac5045011"
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/RESULT.json",
+      "bytes": 15853,
+      "sha256": "6c66bb6879e6d74d5665f11512981beb07a79957d9b36cb2ae01198412f7ecf1"
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/GENERATED-RECEPTION.json",
+      "bytes": 64693,
+      "sha256": "e8c2966174e640fe0713b6d091583db4a940c955a1253560d0893734f922bdb6"
+    }
+  ],
+  "preparationReview": "prepare_commit.py:23-36 checks fixed main/HEAD, empty index, completed static integration and exact three production diff paths. :38-65 uses explicit text artifact names, including final COMMIT-TOOLS-REVIEW.json. :68-74 validates in-project paths, existence and text suffixes. :75-80 rechecks unrelated dirty hashes/sizes. :86-89 writes only a new COMMIT-PATHS.json; Git commands are read-only symbolic-ref/rev-parse/diff. No staging, commit, push, device or build action.",
+  "generatedReceptionReview": "receive_generated_reviews.py rechecks exact new-generation hash, both accepted zero-finding receptions and every current input SHA/optional size, three tool review receipts and actual validation/ABI/readback/DEX. Its only supersession exception is the exact prior inspect_generated.py hash, now covered by TOOLS-IMPORT-REVIEW. Writes only exclusive new GENERATED-REVIEW-RECEPTION.json. No production or Git writes.",
+  "lastPrepareAdjustment": "Final change from reviewed 694b17e1... to pinned 2a490801... is exactly one explicit COMMIT-TOOLS-REVIEW.json manifest member; removing that line reproduces the previous SHA byte-for-byte.",
+  "normativeBasis": [
+    "app-enhance SKILL.md: coordinated records and authorization boundaries",
+    "app-enhance references/sop.md: section 5 evidence limits and preserving unrelated changes"
+  ],
+  "syntaxAstParsed": true,
+  "readOnlyGitCommands": [
+    "diff",
+    "symbolic-ref",
+    "rev-parse",
+    "diff",
+    "rev-parse"
+  ],
+  "originalResultUnchanged": true,
+  "productionWrites": false,
+  "gitWrites": false,
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

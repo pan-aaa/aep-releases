@@ -1,0 +1,1509 @@
+{
+  "scope": "pause-diagnostic-reviewed-static-integration",
+  "paths": [
+    "HozonMultiWindow-app-enhance/.work/feature-generation-z0e39p5d/report.json",
+    "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md",
+    "HozonMultiWindow-app-enhance/docs/media-static-closure-20261116.md",
+    "HozonMultiWindow-app-enhance/docs/music-pause-boundary-schema.md",
+    "HozonMultiWindow-app-enhance/metadata/release-plan.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION-CONTRACT.initial.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION-CONTRACT.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/ATTEMPTS.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/INTEGRATION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/METADATA-EOL-CORRECTION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PLAN-AFTER-BINDING-CRLF.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PLAN-BEFORE-GENERATION-BINDING.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PREPARATION-REBASE.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRESERVATION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-GENERATION-EXECUTION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-INPUTS-FINAL.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-VALIDATION-DRIVER.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/REVIEW-RECEPTION.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/STATUS-AS-REVIEWED.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/UNRELATED-PREIMAGES.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/release-plan.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/scripts/offline_music_export.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/finalize_production.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/generate.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/integrate.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/prepare_commit.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/production-generation.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/production-generation.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/receive_reviews.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validate_production.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/READBACK-MISMATCHES.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/REPORT.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/assemble-selected-union-api28.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/assemble-selected-union-api28.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-drivers.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-drivers.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-locals-reader.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-locals-reader.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-host-locals.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-host-locals.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-selected-union.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-selected-union.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/ATTEMPTS.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/CANONICAL-DELTAS.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/CANONICAL-DIFFS.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/EVIDENCE.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REPORT.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-MANIFEST.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-SEAL.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/SOURCE-DIFFS.txt",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/STATIC-EVIDENCE.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/TOOLING-EVIDENCE.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/audit_review.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/audit_tooling.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/seal_review.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/ATTEMPTS.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/EVIDENCE.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/GENERATED-REVIEW.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/INPUT-HASHES.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/OUTPUT-HASHES.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/REPORT.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STANDARDS-SOURCES.md",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STATIC-CHECKS.json",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/VALIDATOR-ADAPTATIONS.diff",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/finalize_review.py",
+    "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/inspect_inputs.py",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/ATTEMPTS.md",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/DELIVERY.json",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/DIAGNOSTIC-CAPABILITIES.md",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/HOST-ENTRY-INDEX.json",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/REPORT.md",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/audit_static.py",
+    "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/REPORT.md",
+    "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/SEAL.json",
+    "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/verify_inputs.py",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/MANIFEST.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/READBACK-RECHECK.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/REPORT.md",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/REVIEWED-COMPARISON.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/SDK-ACTUAL-HOST-ABI.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/SEAL.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/STATIC-RECHECK.json",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit-attempt-01.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit-attempt-01.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit_static.py",
+    "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/verify_delivery.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/ATTEMPTS.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/CANDIDATE-BASELINE.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/CHANGES.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-HistoricalLyricProvider.java.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-McLyricEngine.java.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-OfflineMusicDiagnostics.java.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-PauseBoundaryDiagnostics.java.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-offline_music_export.py.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-pause_boundary_export.py.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/EXPORT-COMPATIBILITY.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/FROZEN-MANIFEST.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/FROZEN-SEAL.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/GENERATED-DELTAS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/GENERATION-ARGUMENTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/HANDOFF.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/MANIFEST.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/NEXT-EVIDENCE.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/PLAN.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/RESULT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SCHEMA.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SOURCE-CONTRACT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SOURCE-FACTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/STATIC-TRACE.md",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/VALIDATION-DRIVER.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/audit_static.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/scripts/offline_music_export.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/.work/feature-generation-6prn6aw0/report.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/.work/feature-generation-beot8xrt/report.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/scripts/offline_music_export.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/scripts/pause_boundary_export.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/check_source_contract.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/freeze_review.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generate.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Cached.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run$2$1.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run$2.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PausedDisplay.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PendingNative.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PendingState.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$1.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$2.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$FailureObservation.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$FrameState.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$OwnerState.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$PauseState.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$Writer$1.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$Writer.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/PauseBoundaryDiagnostics.smali.diff",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/prepare_candidate.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/seal_review.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validate.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validate_exports.py",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/READBACK-MISMATCHES.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/REPORT.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/assemble-selected-union-api28.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/assemble-selected-union-api28.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-drivers.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-drivers.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-locals-reader.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-locals-reader.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-host-locals.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-host-locals.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-selected-union.stderr.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-selected-union.stdout.txt",
+    "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/verify_frozen.py",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/FOLLOW-ALBUM-STATIC-RECEPTION.json",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/NETA-STATIC-RECEPTION.json",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/PAUSE-CANDIDATE-RECEPTION.json",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/PAUSE-DIAGNOSTIC-DESIGN-REVIEW.md",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/SCROLL-STATIC-RECEPTION.json",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/STATUS.md",
+    "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/receive_pause_candidate.py",
+    "HozonMultiWindow-app-enhance/scripts/offline_music_export.py",
+    "HozonMultiWindow-app-enhance/scripts/pause_boundary_export.py",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+    "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java",
+    "specs/enhancement-roadmap/map.md"
+  ],
+  "count": 250,
+  "files": [
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-z0e39p5d/report.json",
+      "bytes": 547082,
+      "sha256": "92faac8819a3d18ae7eeb8f8aca756c1d504baa372f3512ce28088a2e0e2e2a5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md",
+      "bytes": 229991,
+      "sha256": "b3a36fd749fad82b28d4e84946ea81ce95b9d9dec1b5a0d73582fabf151e308e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/docs/media-static-closure-20261116.md",
+      "bytes": 3858,
+      "sha256": "7bbb3c3040e1b71e013d86531b9176b4a40c39ddad8725864f1ed675231aedca"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/docs/music-pause-boundary-schema.md",
+      "bytes": 3835,
+      "sha256": "0f8ebc57e821ad9c05f39ae7b4a5756ccd1872875fbe1e3458011c8723448fba"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/metadata/release-plan.json",
+      "bytes": 158042,
+      "sha256": "dd949494176e54392d6ea524cf057b63283e8436e3a40d7531ba9ffd920c4a85"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION-CONTRACT.initial.json",
+      "bytes": 3614,
+      "sha256": "8b0d81793a4ec1398b0b63322638d7752e1ecea17b41c539fad5a600b6a87727"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION-CONTRACT.json",
+      "bytes": 3685,
+      "sha256": "1dd0e4d248f0a76a880da9577be7d68ae49dc6441468bd137ee91d1d1ad98090"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/APPLICATION.json",
+      "bytes": 918,
+      "sha256": "2179e4f3595038a0392aea0f2285630d86c6254a12aaaccdd27ec15dd497e8a3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/ATTEMPTS.md",
+      "bytes": 473,
+      "sha256": "fa4b2839e93f0151052880fdabc514ebafef630f38c7d5789c51347b033f0dd6"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/INTEGRATION.json",
+      "bytes": 4437,
+      "sha256": "8ccaed44469f753214bfcc262d067b26727b231e03d209e72a7e466b8acdc1b7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/METADATA-EOL-CORRECTION.json",
+      "bytes": 522,
+      "sha256": "cdfd96ed6fcd7e03c0367cde1b2ee33c444f886698bf6157a386490192ef9b34"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PLAN-AFTER-BINDING-CRLF.json",
+      "bytes": 161037,
+      "sha256": "1a2703f81f54d6360247c38a4cae763fa88cf1a7c976a340148bb8b1f700fd41"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PLAN-BEFORE-GENERATION-BINDING.json",
+      "bytes": 157572,
+      "sha256": "db3e4f9675010b1f7522c5733ffddedfef36ec725731d1c50d04cf0b845c2687"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PREPARATION-REBASE.json",
+      "bytes": 857,
+      "sha256": "4807f03093ad9f1fbb00cdb422ccf795ef53a7555dd009b441f3b00f0d080ad3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRESERVATION.json",
+      "bytes": 1068,
+      "sha256": "89e949fc2ccee5ecc0df15bd004dc241a9f41d2d9fce28181596bb9b7e2915ad"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-GENERATION-EXECUTION.json",
+      "bytes": 557,
+      "sha256": "0bc6a3f318bd3541bb0d71379e4f81213ab1ee16541e213eca79b48463f985d0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-INPUTS-FINAL.json",
+      "bytes": 2292453,
+      "sha256": "410f461ea0eea56ad9d067ed60fb6d5dadf5c90b0c5ec2b249902224356aea5c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-INPUTS.json",
+      "bytes": 2307188,
+      "sha256": "bc48cbc55523165448d0b2bddcfb4f42d41c23506fe773963193b92bace35787"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/PRODUCTION-VALIDATION-DRIVER.json",
+      "bytes": 649,
+      "sha256": "a98da724cb35282e7cdef7aee889bd6eb772109e1174dee2927352829410ea1d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/REVIEW-RECEPTION.json",
+      "bytes": 7116,
+      "sha256": "bdeadc5f0cb4bd6a076a41e525a5e0ca6270408675fba715e6a72c7bf93e4da2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/STATUS-AS-REVIEWED.md",
+      "bytes": 7396,
+      "sha256": "eaab47d514190cfeba9705888d337cd0447ab2d49c98f5d3ead1d6cca48c0636"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/UNRELATED-PREIMAGES.json",
+      "bytes": 519,
+      "sha256": "518d43ff79a3be904e815ef4edf481167c548ce6c5f14b8a44460c44cc51a7e5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/release-plan.json",
+      "bytes": 157571,
+      "sha256": "1845ee3a034bf04e336ac82a8f4bd839eca984e5183b9007473541199caa6728"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/scripts/offline_music_export.py",
+      "bytes": 25476,
+      "sha256": "43253dd4f716dbd84bd4b8bfdb980272b378e916cb78d47371de107237d73495"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "bytes": 15670,
+      "sha256": "bcfd3b13a2ec9f84faca998a9f324c9ba3b35698024f0c9a935b80040f94720a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "bytes": 42866,
+      "sha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "bytes": 33609,
+      "sha256": "374b0ea6d85f9274cf733bbd96e27ad6df42bffc29a0b4068db5109ab53d1958"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/finalize_production.py",
+      "bytes": 7343,
+      "sha256": "cb18c9a5d1cd91476a6976c141accda83db1a40c05276d574b43ce8b4fb50ea2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/generate.py",
+      "bytes": 1525,
+      "sha256": "06c54fcff4897f09ee9dc861840e3e42267672e07fc4c3be0a501d1f988ed8bf"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/integrate.py",
+      "bytes": 4717,
+      "sha256": "7a08408611703bd4e10338d210ff40f0004d4c0296250ade6db4656da6d77957"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/prepare_commit.py",
+      "bytes": 3886,
+      "sha256": "a5b76eb0a3f06377aaa853e58d56c0d5733a791d640c57076f588110227a2b86"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/production-generation.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/production-generation.stdout.txt",
+      "bytes": 178,
+      "sha256": "78d3987d0cbf86a5170d4b395c6a2e727f4f8c023bd20d33a65d4f51a7773dc5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/receive_reviews.py",
+      "bytes": 3815,
+      "sha256": "48c6b7bb712eab7d5237f27b775b80e4d293a9cbb17da5407cf1160d919f027f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validate_production.py",
+      "bytes": 2145,
+      "sha256": "e0d478b33c8ee6a246f3336f0a08f4e149269d942998fe9bdc1428c27650adbe"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+      "bytes": 1847268,
+      "sha256": "a7890333600ad230228ad4075de2da3c77b525040cef1bbf6a6a63a8b902a955"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/READBACK-MISMATCHES.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/REPORT.json",
+      "bytes": 4821,
+      "sha256": "66bc5133b4743ca11956554e1da516f30b1c7df8c2818b9f1334523fe501a80d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+      "bytes": 460,
+      "sha256": "e556679b11417c5203e5f4b55afdede6e1e40d6a1b20f7dbff57b93d7c65576b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/assemble-selected-union-api28.stderr.txt",
+      "bytes": 292,
+      "sha256": "573e20e1c2d22c0fda901c6f26956b75b1f0013545ad75df2da6ecae653ddd09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/assemble-selected-union-api28.stdout.txt",
+      "bytes": 15,
+      "sha256": "83932d79fc65ff4aceebf0f8ba816a3e63191aa2360b21ec00274287fda7d3d3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-drivers.stderr.txt",
+      "bytes": 292,
+      "sha256": "573e20e1c2d22c0fda901c6f26956b75b1f0013545ad75df2da6ecae653ddd09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-drivers.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-locals-reader.stderr.txt",
+      "bytes": 292,
+      "sha256": "573e20e1c2d22c0fda901c6f26956b75b1f0013545ad75df2da6ecae653ddd09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/compile-locals-reader.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-host-locals.stderr.txt",
+      "bytes": 292,
+      "sha256": "573e20e1c2d22c0fda901c6f26956b75b1f0013545ad75df2da6ecae653ddd09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-host-locals.stdout.txt",
+      "bytes": 13,
+      "sha256": "746e281ec226aaac402fbb38b4df21b3c0ee0b9542ece1868779ef8370cc461a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-selected-union.stderr.txt",
+      "bytes": 292,
+      "sha256": "573e20e1c2d22c0fda901c6f26956b75b1f0013545ad75df2da6ecae653ddd09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-mainline-20261115/validation-candidate/logs/readback-selected-union.stdout.txt",
+      "bytes": 13,
+      "sha256": "746e281ec226aaac402fbb38b4df21b3c0ee0b9542ece1868779ef8370cc461a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/ATTEMPTS.md",
+      "bytes": 872,
+      "sha256": "f4b38a46f77e7d1c6866bf44628753d603ed6a2897e5e3c6ef47afe1e7e19c80"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/CANONICAL-DELTAS.json",
+      "bytes": 4327,
+      "sha256": "5ce97a9c1f480f9e2cb780f8dc28dff9b28835de8f276a10ba187984123a3045"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/CANONICAL-DIFFS.txt",
+      "bytes": 96530,
+      "sha256": "5ac5c3c114c4c8752f497a7c01d7b435dc0bdcd7ec6dd10277e415b08fe36fd9"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/EVIDENCE.md",
+      "bytes": 7954,
+      "sha256": "ce4800aa9c500e32e9786bf7041452dd8cd65412c27abf4aaa7dfd5e96901603"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REPORT.md",
+      "bytes": 908,
+      "sha256": "c0feaf0b2549c85d4ab0e52aeb4be28ce821f6901c61e11e065702fa4f00e1aa"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/RESULT.json",
+      "bytes": 5356,
+      "sha256": "2b5a32f4940c909d7b5ab12800e37fc70c9c905dff83e7afbaf1722311719d2b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-INPUTS.json",
+      "bytes": 4104610,
+      "sha256": "f2ccd7f1e66b33535eb9b65aa1b9226e306cc05af82754fb1ead89dceabbc95e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-MANIFEST.json",
+      "bytes": 2933,
+      "sha256": "2dd2bd1c0d7019d539fb1b278bd0008f812ed43fdcb08c94aa12a43baaa7670e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/REVIEW-SEAL.json",
+      "bytes": 972,
+      "sha256": "aa12e11304a6be7cbc1e766e36fd656965802767ed2192b8f8de95c7cfc5e654"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/SOURCE-DIFFS.txt",
+      "bytes": 24834,
+      "sha256": "9c05ed7b143e2518e43ec73d2fa4bdba170ce6ce06d9e4cceae769caf88fec94"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/STATIC-EVIDENCE.json",
+      "bytes": 14690,
+      "sha256": "34c87df9bdcb4d41ed5b6d61c8861f68e7ecbf20144b4efa9e948dd2b3f99bfd"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/TOOLING-EVIDENCE.json",
+      "bytes": 4918,
+      "sha256": "8692ae0d6736dcddd5b43cc95d37a56fac5afbcc65aa763835adcc0b883309b2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/audit_review.py",
+      "bytes": 19059,
+      "sha256": "f87388e2a16cc740510cab95e4d073ea4955b6f78f038b919cb808042c310a47"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/audit_tooling.py",
+      "bytes": 6848,
+      "sha256": "3fa5051e93a2729c5b09d56524121d6050ce37ab0ca86bf6bc5de4ac9b21412f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-spec-review-20261115/seal_review.py",
+      "bytes": 5007,
+      "sha256": "fe0dd1b775bb0b346c4e173525d6d0411b339d2019c6f99a7412fd3f2fe628b7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/ATTEMPTS.md",
+      "bytes": 351,
+      "sha256": "ca995b05b5622a40bc58d080f09d8ddceb75a1a4a74ac3fbad006175404ac8bc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/EVIDENCE.md",
+      "bytes": 4661,
+      "sha256": "68588a4d987f0ba908261acf28a6a7473a1e5c0d74b08dbcfe6d1009447638fb"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/GENERATED-REVIEW.json",
+      "bytes": 6450,
+      "sha256": "7dd8763111d3bf33496978b713aa03c7ac137317e3d9a4e6432998ed4445f43d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/INPUT-HASHES.json",
+      "bytes": 992236,
+      "sha256": "cd0361b6e3a5fcca4f10f1de38115ec5eb7ef8c4d81093c701f62405edf828f9"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/OUTPUT-HASHES.json",
+      "bytes": 6674,
+      "sha256": "953e2d26db0141183ffdaccac5314df4a08d9da224f06f0d6f060344090443bf"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/REPORT.md",
+      "bytes": 596,
+      "sha256": "9037211fd4548f4cade1efff6b132f78fd78d79fc677e3facfdc195abe555902"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/RESULT.json",
+      "bytes": 5408,
+      "sha256": "3e09744e42c3e92555542f5d6f44d171bdbc1dc7f4e830e8c9509a32d0130d02"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STANDARDS-SOURCES.md",
+      "bytes": 2275,
+      "sha256": "8383e8d82f745a9195ccd3f7444fd6d50aa018301effc3e5a7c14557c2a137f3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/STATIC-CHECKS.json",
+      "bytes": 1167,
+      "sha256": "c65409e7170d2c57e62f1862828e133268ebc7ab332848bbebb5e998a6f97adc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/VALIDATOR-ADAPTATIONS.diff",
+      "bytes": 1992,
+      "sha256": "57f0fda0952d6d44f9eac0db434a435d4db89160140dfa84358b0c4cee6775ac"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/finalize_review.py",
+      "bytes": 4623,
+      "sha256": "ed625470e0131157bdeeafb39d3b920a4db298205069bcf9d4109d50ac8efb17"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/pause-boundary-standards-review-20261115/inspect_inputs.py",
+      "bytes": 17304,
+      "sha256": "203e0273f75b4c03ad5a2385307d655d71df3d438937a69f0ef3f8597be64e61"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/ATTEMPTS.md",
+      "bytes": 1106,
+      "sha256": "7e804d4fba1a48844359c572cf0797536f99f4359cb7a9ef1f561e4646b02dff"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/DELIVERY.json",
+      "bytes": 1651,
+      "sha256": "49f3ca2b3d576e7677985b53614dfa5c6f66b0b3c4cffb4d973131d274bc5fb0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/DIAGNOSTIC-CAPABILITIES.md",
+      "bytes": 6502,
+      "sha256": "93824f2c80ce76c7c8a0ef344f5aec9a25972ebcd1c6cca9e08d03f5bbb8f7d7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/HOST-ENTRY-INDEX.json",
+      "bytes": 152246,
+      "sha256": "b70ac2262dc76aee8241eb35a100c57aa91b3dc0baabd715959d9c0c6ce4013c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/INPUTS.json",
+      "bytes": 30967,
+      "sha256": "38b94847bb6144921e3748e0fabcd0f3cc59030f6e07dfba337247f173dc5817"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/REPORT.md",
+      "bytes": 10121,
+      "sha256": "af500755d2ca23368a942b068cd6afc0ff9895d88e9c9ac331ac34e5c0a5662c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/RESULT.json",
+      "bytes": 16068,
+      "sha256": "ff053db1bc81f07c57b951d232a05c0f4100b2ddbe32c3043eaf8b93c4706195"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-car2-scroll-closure-chat-20261115/audit_static.py",
+      "bytes": 13209,
+      "sha256": "f2e5d82ff1ff7c8edb0d0ae304e6067c4c256aba63bc9999e8e26642f40223cc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/INPUTS.json",
+      "bytes": 17534,
+      "sha256": "c4bab7dd196a684fd58eb061b5bb968ad441426361b6cb3aee7b6124f3a2d2af"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/REPORT.md",
+      "bytes": 15401,
+      "sha256": "6c52edfa14c7ef800a7d7e52881f84be8e4931ed11a8b31b9a71078f87e630b1"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/RESULT.json",
+      "bytes": 1405,
+      "sha256": "273b888a316336bbbd6c4cdb98e1ec68ee27b5f9317361d7de0a0b8183b2f992"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/SEAL.json",
+      "bytes": 1213,
+      "sha256": "bcab0932abc95c2431a2234ce6b4d485fcae38df46995f6f407c9704b2473410"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-follow-album-closure-chat-20261115/verify_inputs.py",
+      "bytes": 9105,
+      "sha256": "d932a2c3f55320cdf19745156a7bcd7765471e6d3ee00e1816077c91f8bf120f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/INPUTS.json",
+      "bytes": 18188,
+      "sha256": "a35276bcdd7a6155f1e3aa545e22825f6ee841d346e87ea2c46851c9c1f6bd54"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/MANIFEST.json",
+      "bytes": 4103,
+      "sha256": "4a492d8a3ae41b16e00a581645bb24dfae7a9f10df83ee5baff82f0c3a533178"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/READBACK-RECHECK.json",
+      "bytes": 6769,
+      "sha256": "747d2620bc5868883a3c2d7bc17f640250b2d3128a942ff52f0be105f3202099"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/REPORT.md",
+      "bytes": 12736,
+      "sha256": "46b1200e9cc36f9031ba659079745e3787c1cc7e5a20a36dbd4c1d1cc72d6683"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/RESULT.json",
+      "bytes": 1685,
+      "sha256": "642612ce307ad02530cc0318397152d46bee12d52e58dc9c5926e623d2a4579c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/REVIEWED-COMPARISON.json",
+      "bytes": 9553,
+      "sha256": "ca5228cf60d4a655c0705e490552fa40809a4dc4777e7c25d36a28c767e51da2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/SDK-ACTUAL-HOST-ABI.json",
+      "bytes": 458,
+      "sha256": "54dd519a426afff033585bd4ec9290b196c0e9202a2bde41285562fa4d2fc990"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/SEAL.json",
+      "bytes": 228,
+      "sha256": "dc7fb7be569508e1ed52f267d9556021a5211521d390315787b409d9d2bef621"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/STATIC-RECHECK.json",
+      "bytes": 2019,
+      "sha256": "634e1de00cc96c45356b34df3d7fa9f0e2331407ad522c582cc629130e71c370"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit-attempt-01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit-attempt-01.stdout.txt",
+      "bytes": 1824,
+      "sha256": "e236b73ae473a295efca38d733d75d104f1d9be1da38b76f4389d1d0475eb7ea"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/audit_static.py",
+      "bytes": 12935,
+      "sha256": "7d95fc7f043250ae33d3ef38204defe86df2204bee2e778759a87389353879d4"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-neta-control-closure-chat-20261115/verify_delivery.py",
+      "bytes": 4302,
+      "sha256": "674e79a166f409adfcd9562bda2541a57c91cfe377933bf57f3a3c3037bfb335"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/ATTEMPTS.md",
+      "bytes": 2115,
+      "sha256": "6ceab168101a191f62afeda94591f5caef57efdea6128da8ce000ea9cc652a64"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/CANDIDATE-BASELINE.json",
+      "bytes": 35226,
+      "sha256": "f9d5f1e228a416ad5eb9dc6ac7f0428ebde350f29aeb14dcf32dc54e1fdefeee"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/CHANGES.json",
+      "bytes": 1399,
+      "sha256": "ba7d5de916be6accbefb8ff66f57c2103efe820db848f3e3da536f864485b9ab"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-HistoricalLyricProvider.java.txt",
+      "bytes": 3543,
+      "sha256": "94f46f6ace1f6b7abf800470fa346cd4da32af3289855e4dffdf20676156bb43"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-McLyricEngine.java.txt",
+      "bytes": 4325,
+      "sha256": "e3a6759e09c3bef30def2dd7e8a4ac5fae275fab53e2a746cf5ee3a049bf3206"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-OfflineMusicDiagnostics.java.txt",
+      "bytes": 6403,
+      "sha256": "6fcb4f490771597fdc67444dc4844dcc93851c35180400050044d3e5313c17a7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-PauseBoundaryDiagnostics.java.txt",
+      "bytes": 698,
+      "sha256": "a04c68cfeb83edb87bf2a17854f35e1903d289d41f662dfb4e000c48e27d8dd0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-offline_music_export.py.txt",
+      "bytes": 1907,
+      "sha256": "cb48d7a35ab2a7df927a61dc7205f834ae595a360d3bd3c5b8c05774af8d074f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/DIFF-pause_boundary_export.py.txt",
+      "bytes": 7948,
+      "sha256": "efcd56c6775bbeeecfa02b138c3d65bb09cb7e4201cdd377fb7d8cf03c80de07"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/EXPORT-COMPATIBILITY.json",
+      "bytes": 10364,
+      "sha256": "5e560b937ccdbbaa57427e90312a4ceb5f30a18bb032b85d80dfd5b1e693b2b4"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/FROZEN-MANIFEST.json",
+      "bytes": 443160,
+      "sha256": "1c3a2ee448c3743b22a40bb32e24295f9673476463d80c8db6917f356d782336"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/FROZEN-SEAL.json",
+      "bytes": 4889,
+      "sha256": "91d91de35bf62dba0946b3ae8e31410744d0e3e661c8674159952a9dd0f557c7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/GENERATED-DELTAS.json",
+      "bytes": 6760,
+      "sha256": "840294ea2316c89ebe08384bceafb2b413fabc57207b251f0d3775e4ef433c28"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/GENERATION-ARGUMENTS.json",
+      "bytes": 175568,
+      "sha256": "b62c642a2b953c509e9ccd9095acbb2f434605754045f493fccb43b3a1fc3e09"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/HANDOFF.md",
+      "bytes": 4589,
+      "sha256": "e824cf4538bbd69765abf8cd6aeb0c173d89112f8e0e10194b65713683d8a5a9"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/INPUTS.json",
+      "bytes": 6223,
+      "sha256": "38bfe754a250d0b93a34e881c115660de61400a36d7ebf5d8456172e22799d43"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/MANIFEST.json",
+      "bytes": 769,
+      "sha256": "302a7c038a4622ea7c997debc00b8da1f66e52f09a75b94042e91928f4876712"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/NEXT-EVIDENCE.md",
+      "bytes": 3662,
+      "sha256": "4352f97086804412477974a214b5a54e3242b34ca4dac85f53d658c24a44d474"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/PLAN.md",
+      "bytes": 1340,
+      "sha256": "7909207f3b8bce16c418a24c54f76fdda0d50a58d1d8252c649ebbd992016649"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/RESULT.json",
+      "bytes": 1863,
+      "sha256": "618f315146c0015aa6f5f57fb9fc03df41da9040a506e688db220990f5e44ff3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SCHEMA.md",
+      "bytes": 3835,
+      "sha256": "0f8ebc57e821ad9c05f39ae7b4a5756ccd1872875fbe1e3458011c8723448fba"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SOURCE-CONTRACT.json",
+      "bytes": 755,
+      "sha256": "4ca3b6fff5dd698da97cef56de91e9f91b88c6585d0f2b5848e1123a11946563"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/SOURCE-FACTS.json",
+      "bytes": 28123,
+      "sha256": "6cc37b63843970abbc5f8658afd1991b8bb13a96444132f6bc2ab1ac6fabebee"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/STATIC-TRACE.md",
+      "bytes": 10498,
+      "sha256": "eda7668d8816dc3d0bbce1a3934b37e1220f3b157c6666d202ca74d17e907d85"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/VALIDATION-DRIVER.json",
+      "bytes": 1040,
+      "sha256": "ea84a5a85b0caece4f4578914ba2e786f220bbc3034637469dc726571427072b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/audit_static.py",
+      "bytes": 12592,
+      "sha256": "b4947e8113a0752905f498175e5f62e5ac1a59d4b8b306da588bdf2e30efa589"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/scripts/offline_music_export.py",
+      "bytes": 25476,
+      "sha256": "43253dd4f716dbd84bd4b8bfdb980272b378e916cb78d47371de107237d73495"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "bytes": 15670,
+      "sha256": "bcfd3b13a2ec9f84faca998a9f324c9ba3b35698024f0c9a935b80040f94720a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "bytes": 42866,
+      "sha256": "c51b5ac1abe4ae7e3c92e18d6b89fa838b04a79d8a990ffae5e4e5685e7321a3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/before/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "bytes": 33609,
+      "sha256": "374b0ea6d85f9274cf733bbd96e27ad6df42bffc29a0b4068db5109ab53d1958"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/.work/feature-generation-6prn6aw0/report.json",
+      "bytes": 98698,
+      "sha256": "0e1b1d6881d3547a2a4dc36adb16b221fe159427fb38e25988964bec18b5609f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/.work/feature-generation-beot8xrt/report.json",
+      "bytes": 577952,
+      "sha256": "8bec57d239ccd94b1dafac6a61839e713e332f5bf7a6dc4a09e6d9260ab692fc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/scripts/offline_music_export.py",
+      "bytes": 25643,
+      "sha256": "a65a24af11d5be353374a195c027419d72254bc9719bbff8703f295298e2346e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/scripts/pause_boundary_export.py",
+      "bytes": 7580,
+      "sha256": "a1fc52dacc9445a612ae69c10270a1a1d1c71f6f2a16c72978cf81117aad26cc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "bytes": 16511,
+      "sha256": "8388bb80d89e6230740df2e11d91c065464e22631f5251317f111ad807c4fc1b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "bytes": 43635,
+      "sha256": "af6dc738544a300be0fd0f82899f53c570fc2ba2287fc84c6e35b87bf2cdefce"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "bytes": 35290,
+      "sha256": "f4431392ab7dc5851f9bcf58f9e697ee041b332e6c0d645e2964cad8eb29cc8e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/candidate/project/target/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java",
+      "bytes": 542,
+      "sha256": "f5dfc23303b232bf929acbb0b4b8f6d2959b2f88cab7dfb001204abe5b253694"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/check_source_contract.py",
+      "bytes": 4193,
+      "sha256": "b64773453a394365c79289db7f18c8ff5318056c2555fccd19df4638ea065734"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/freeze_review.py",
+      "bytes": 3572,
+      "sha256": "23ab5b44afb11dbb6f650365863f3f3dc88460a2e2d786623e63b97e600fa37a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generate.py",
+      "bytes": 1881,
+      "sha256": "09797e340e5a5b5135d9d611478d4e3b540c9d97ad2e0eccfee9eed480c620b0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+      "bytes": 944,
+      "sha256": "6c7a425868c42e000bcd403228a30d51ede18b9b440669a54a7e0058103f56e8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+      "bytes": 15867,
+      "sha256": "284fab5a91a8ebfc6f11868a9062c3e3e5919160a3fb3c0cd66c4ff0aa56dc37"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+      "bytes": 9272,
+      "sha256": "f6448594cf184c67f36e32318f9fd96b4c507cf4edd9f21cab4149728747bb18"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+      "bytes": 41473,
+      "sha256": "001e2c31f8909e95c2cfd085f3e94b215ecd7c42e81ad88df5c206a2b4e70cb0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+      "bytes": 28194,
+      "sha256": "cab27ae2076bbc26c45e7063448536bc8079e2375fcfa22c7158ef968f130366"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+      "bytes": 4256,
+      "sha256": "ddf6b9cf557e9c11f6865c886c7f9b6671fac812c20fd2c1fa0556d4ab0bf0c8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+      "bytes": 2971,
+      "sha256": "b8abf6a987bd33820fdf9d156b6e4be8aacc5e20b3141116b53f3e711201f300"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+      "bytes": 2588,
+      "sha256": "b88fb81dc660fb17130afb6324bde4ecb843d86b48daef9dec6eb4052000dd6c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "bytes": 179689,
+      "sha256": "71277fd8733aa254989d2677c775b82ba215236a9565962ca53da6780cd6103a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "bytes": 16049,
+      "sha256": "2f7d248bb294d6a58144caa79da705c0d8477557cfeb470ddba480a0e0c8519d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "bytes": 27933,
+      "sha256": "96442f1350c93dff0fb2cb553482a479ffd089ef03d09102c8bf6d29232c87ef"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+      "bytes": 1133,
+      "sha256": "73dee1ca7523a8a5371a6d49f6e97d3bd850aa8ab62f3351fa6bbb1bf9b201b2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+      "bytes": 1271,
+      "sha256": "9098b26289459b5219180f5badf28a6deecf35e56142336a927f05a3a12ef305"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+      "bytes": 5205,
+      "sha256": "b99aaad261e98598f52d6dc8ec46c83c7e50f29799d2fc2b13c0fc7b1cb1f419"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+      "bytes": 1389,
+      "sha256": "1ecf808015b55590db2996c016fa5214ef6ea3a0d55c5cc8628dab72808fcaef"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+      "bytes": 1111,
+      "sha256": "47d644012663ecb70fd8d9c84bf0abe3a6bc864d6b7f14d547183b69d8f73f2b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+      "bytes": 2255,
+      "sha256": "af5194e8d2cffce857cdd2c0380818ba7fe6bec05152fff70504f11ec9ebb7ff"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+      "bytes": 126853,
+      "sha256": "64ab02c3df8e68f1247a9c64f30955a911a10eb35c278cfdd956720cd012113d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-after/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+      "bytes": 1863,
+      "sha256": "b9b46a57ba243c8f2750336f505345378314a02451955718d353c7a8e9524e6f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+      "bytes": 944,
+      "sha256": "9a18696e086b91a8b1feb614321121800f3f4e1299391441a27727f0e02c8d89"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+      "bytes": 15867,
+      "sha256": "f2259d7661b7fb4e44a86398b9825f107ecf0acf1171f75fc19740873e461ec9"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+      "bytes": 9272,
+      "sha256": "515400f9d058765f7039016f0b1bf900d82938f94575447c393d5ce805d62507"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+      "bytes": 38186,
+      "sha256": "f11a4d7c01ccb65f453e59a1b8cd869b05b83be726d39ed58eb3d1adf14cd771"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+      "bytes": 28194,
+      "sha256": "0d940c8f5031e1b4d4a6c4228687824ac07dea5d490b790fb0d2336c2765f215"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+      "bytes": 4256,
+      "sha256": "6e2901fe0df0ea601650f7d838797090a1c576ccb05d7cc921453c080ce4c67f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+      "bytes": 2971,
+      "sha256": "b1dcddaa88ed5cc9b85a3e95ceb2a67a621edde910155dc8ddfb58f99b2bda44"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+      "bytes": 2588,
+      "sha256": "0a355e0e068b646be7eafd87d583017885db70d570613e362486a9cdf9f34819"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "bytes": 177400,
+      "sha256": "b51627ca05e92b39cce6267c05daf6655bc66e2773c6d3880ae4041dbcf8b37a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "bytes": 16049,
+      "sha256": "220ef65366cbbbaf86622814db11d53be73bb33e2f49d007bc1926b972476f85"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "bytes": 26441,
+      "sha256": "1d9cbe23ecba0c67f7e440d0ecffc4f5661be4a734da2af99c3987130d6b9313"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+      "bytes": 1133,
+      "sha256": "e37edd42f30202cb752e2f0ab87824b55c6fa287f1645eff0bf7a4eb82887f4e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+      "bytes": 1271,
+      "sha256": "da056040788c4e238cd980d526e7944e02077393afc4b4f13a619e9e095eb3ce"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+      "bytes": 5205,
+      "sha256": "dce8d5f72e26bb324a77e683c5d9f37f0aa9692aa47ce91f1a9adff16c64d637"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+      "bytes": 1111,
+      "sha256": "82f7292c30635bacd3348ed6e628893a2132f6b382c51037b91c0b928f4e8c6f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+      "bytes": 2255,
+      "sha256": "5fd3f38fefc6930ab6f62de4dccdd3bc527dd80b2e7a260dc6024134df4cf748"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+      "bytes": 119434,
+      "sha256": "cb2ca6d5b16ea2e284235b8066cb60b3efded4e148edee386b36124b77f1ab45"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Cached.smali.diff",
+      "bytes": 541,
+      "sha256": "4a19d8a2d39af552081651b6fb2192d6e20a4a90e62f8f91ded40aec7ac096b2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run$2$1.smali.diff",
+      "bytes": 4342,
+      "sha256": "bc7587fe1549269b739d2c449a9d595ad5111dda8f23d5bd0012b95c841dc1d7"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run$2.smali.diff",
+      "bytes": 4782,
+      "sha256": "274d59f26d8894f0c19064b24be75a7504c375af018a945458b89df939cd5b31"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider$Run.smali.diff",
+      "bytes": 33631,
+      "sha256": "9dad083b3f98baa8bc1c952bcf2470715e03a75f9958ea0a5f0c8897d04bbbbf"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/HistoricalLyricProvider.smali.diff",
+      "bytes": 5230,
+      "sha256": "331cebb92438bc8c4d8a81363912c6116b26599a3b9990f38e15964eeb648e46"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PausedDisplay.smali.diff",
+      "bytes": 2507,
+      "sha256": "eb7db4bb633024c687ac9121eb19caba66caae8a46a9013a8e3f564f4b14ec88"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PendingNative.smali.diff",
+      "bytes": 2305,
+      "sha256": "5f3dd65ad153c45e3fa9e99c04902b0e4c158eb4b4a37dba03f9b6466f90b6b5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine$PendingState.smali.diff",
+      "bytes": 1610,
+      "sha256": "887c8273e168ded7005dd750e1269f7490c52b1e67fbb52f6ece4598e5b8b683"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/McLyricEngine.smali.diff",
+      "bytes": 58020,
+      "sha256": "3b6889b8131c26b97ee85cf6e0a0700ccb25f476c8217b6c2e4b73c17d69114c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$1.smali.diff",
+      "bytes": 2230,
+      "sha256": "f3e20f177c18f8c164135f5b33d33d53982b508ca195751bcddb491fa94f4c38"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$2.smali.diff",
+      "bytes": 20707,
+      "sha256": "1a5e0fbb0284b37cf556c2a6984a89d0a064b1ef15b3a72f71fa21af121fcdc5"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$FailureObservation.smali.diff",
+      "bytes": 772,
+      "sha256": "c1aa7ea3a2aeb0044b488d823529bd31a51381c4610bdf7402e80717b43e3804"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$FrameState.smali.diff",
+      "bytes": 800,
+      "sha256": "cbaca59b8f5676638b72a3645e38d33b2fe293803429532d2737ce3dcc43737e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$OwnerState.smali.diff",
+      "bytes": 1495,
+      "sha256": "3ce4f07caba6299f4ff33e5e014417a58c5466656c0e27e35ece4a3c78a2dd97"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$PauseState.smali.diff",
+      "bytes": 1704,
+      "sha256": "f9839995e5ce86040173950afd70ff88f90b98e21ecb742f9504ff0afc862b67"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$Writer$1.smali.diff",
+      "bytes": 650,
+      "sha256": "b4641db84d9384b2be0f9df9983e3aad21ca123494f1ba2b17a9159071bc1d6f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics$Writer.smali.diff",
+      "bytes": 1149,
+      "sha256": "4fea6088bc62273714b3756afb367159c618a2ffa2a08a17b2aba0f2f0790d40"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/OfflineMusicDiagnostics.smali.diff",
+      "bytes": 50822,
+      "sha256": "7e004dbd23b9e633b764cbe68f107bab70854d680bf271fd086ab13bbac0c994"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/generated-diffs/PauseBoundaryDiagnostics.smali.diff",
+      "bytes": 2199,
+      "sha256": "4963b0150b52be70e1ebfbe8759e7d4be11867e703da9c0383e15d584c571058"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/prepare_candidate.py",
+      "bytes": 13749,
+      "sha256": "11dee907ec33f324c8ff1897154a56c858ae7d08ba393c6f2f64b00eb7b045a8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/seal_review.py",
+      "bytes": 2586,
+      "sha256": "a0cb74d76b757a830c6ba6cd36dbf35a8413db1d2d24ff2ef650210ea0b03481"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validate.py",
+      "bytes": 2266,
+      "sha256": "da71b8ccdc0c801e485dabcb298a2b76727255bcd1048983b1015d90578c1347"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validate_exports.py",
+      "bytes": 2756,
+      "sha256": "5979f31b728bd04ddbc7cd7b5f26901941e2d480e44b464f1e185f3d460afb2a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/ACTUAL-HOST-INPUTS.json",
+      "bytes": 1846912,
+      "sha256": "6946e477e366c02c4297cfd995df64ac75aab373a6d9d28f285664d08ca434bf"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/READBACK-MISMATCHES.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/REPORT.json",
+      "bytes": 5262,
+      "sha256": "dc13d7b510ec76bf0714857c1d4ce2c95a70040918df203c90d21d2731ec92c6"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+      "bytes": 460,
+      "sha256": "e556679b11417c5203e5f4b55afdede6e1e40d6a1b20f7dbff57b93d7c65576b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/assemble-selected-union-api28.stderr.txt",
+      "bytes": 292,
+      "sha256": "aad251e73fd05e7d02fa05afeb5e971359ca8a34ef60b6786728849af1d0afae"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/assemble-selected-union-api28.stdout.txt",
+      "bytes": 15,
+      "sha256": "83932d79fc65ff4aceebf0f8ba816a3e63191aa2360b21ec00274287fda7d3d3"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-drivers.stderr.txt",
+      "bytes": 292,
+      "sha256": "aad251e73fd05e7d02fa05afeb5e971359ca8a34ef60b6786728849af1d0afae"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-drivers.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-locals-reader.stderr.txt",
+      "bytes": 292,
+      "sha256": "aad251e73fd05e7d02fa05afeb5e971359ca8a34ef60b6786728849af1d0afae"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/compile-locals-reader.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-host-locals.stderr.txt",
+      "bytes": 292,
+      "sha256": "aad251e73fd05e7d02fa05afeb5e971359ca8a34ef60b6786728849af1d0afae"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-host-locals.stdout.txt",
+      "bytes": 13,
+      "sha256": "746e281ec226aaac402fbb38b4df21b3c0ee0b9542ece1868779ef8370cc461a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-selected-union.stderr.txt",
+      "bytes": 292,
+      "sha256": "aad251e73fd05e7d02fa05afeb5e971359ca8a34ef60b6786728849af1d0afae"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/validation-candidate/logs/readback-selected-union.stdout.txt",
+      "bytes": 13,
+      "sha256": "746e281ec226aaac402fbb38b4df21b3c0ee0b9542ece1868779ef8370cc461a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-pause-closure-chat-20261115/verify_frozen.py",
+      "bytes": 1365,
+      "sha256": "9eccbed9782c1280e3c951277a0849d2aabc923618b02f20beb800f8d07a2638"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/FOLLOW-ALBUM-STATIC-RECEPTION.json",
+      "bytes": 598,
+      "sha256": "ee12a5aec7fa1bad258a92b826af5449a0821c10a5cb10cd968379a42b88b474"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/NETA-STATIC-RECEPTION.json",
+      "bytes": 754,
+      "sha256": "32d074f5f3aca1cc9c4050f060642b85336808c03989287605a948d2b7f09351"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/PAUSE-CANDIDATE-RECEPTION.json",
+      "bytes": 4056,
+      "sha256": "96c915f0a4d86edf36fca18ce8fe231346bbd77bffc86becc5cc5e427a305f0e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/PAUSE-DIAGNOSTIC-DESIGN-REVIEW.md",
+      "bytes": 1586,
+      "sha256": "097ab3c03468c873fd01901535f6a0c4e3580e42492b943329ca390db58a5c01"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/SCROLL-STATIC-RECEPTION.json",
+      "bytes": 595,
+      "sha256": "95926adc2cc50da4c78e38586d6cf55d347fab395d452cc554c9e6cb18d42351"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/STATUS.md",
+      "bytes": 10358,
+      "sha256": "986c34a6954689043d2cfa8633278b9b6476092a146ca6dcf22dc1aa25e268b2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/v225-static-closure-dispatch-20261115/receive_pause_candidate.py",
+      "bytes": 10285,
+      "sha256": "37e4a6f85039a437dbdad8363f58c884ba0ac1dc0f98aeffa4ac9b0780535ca8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/scripts/offline_music_export.py",
+      "bytes": 25643,
+      "sha256": "a65a24af11d5be353374a195c027419d72254bc9719bbff8703f295298e2346e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/scripts/pause_boundary_export.py",
+      "bytes": 7580,
+      "sha256": "a1fc52dacc9445a612ae69c10270a1a1d1c71f6f2a16c72978cf81117aad26cc"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+      "bytes": 944,
+      "sha256": "6c7a425868c42e000bcd403228a30d51ede18b9b440669a54a7e0058103f56e8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+      "bytes": 15867,
+      "sha256": "284fab5a91a8ebfc6f11868a9062c3e3e5919160a3fb3c0cd66c4ff0aa56dc37"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+      "bytes": 9272,
+      "sha256": "f6448594cf184c67f36e32318f9fd96b4c507cf4edd9f21cab4149728747bb18"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+      "bytes": 41473,
+      "sha256": "001e2c31f8909e95c2cfd085f3e94b215ecd7c42e81ad88df5c206a2b4e70cb0"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+      "bytes": 28194,
+      "sha256": "cab27ae2076bbc26c45e7063448536bc8079e2375fcfa22c7158ef968f130366"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+      "bytes": 4256,
+      "sha256": "ddf6b9cf557e9c11f6865c886c7f9b6671fac812c20fd2c1fa0556d4ab0bf0c8"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+      "bytes": 2971,
+      "sha256": "b8abf6a987bd33820fdf9d156b6e4be8aacc5e20b3141116b53f3e711201f300"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+      "bytes": 2588,
+      "sha256": "b88fb81dc660fb17130afb6324bde4ecb843d86b48daef9dec6eb4052000dd6c"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "bytes": 179689,
+      "sha256": "71277fd8733aa254989d2677c775b82ba215236a9565962ca53da6780cd6103a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "bytes": 16049,
+      "sha256": "2f7d248bb294d6a58144caa79da705c0d8477557cfeb470ddba480a0e0c8519d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "bytes": 27933,
+      "sha256": "96442f1350c93dff0fb2cb553482a479ffd089ef03d09102c8bf6d29232c87ef"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+      "bytes": 1133,
+      "sha256": "73dee1ca7523a8a5371a6d49f6e97d3bd850aa8ab62f3351fa6bbb1bf9b201b2"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+      "bytes": 1271,
+      "sha256": "9098b26289459b5219180f5badf28a6deecf35e56142336a927f05a3a12ef305"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+      "bytes": 5205,
+      "sha256": "b99aaad261e98598f52d6dc8ec46c83c7e50f29799d2fc2b13c0fc7b1cb1f419"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+      "bytes": 1389,
+      "sha256": "1ecf808015b55590db2996c016fa5214ef6ea3a0d55c5cc8628dab72808fcaef"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+      "bytes": 1111,
+      "sha256": "47d644012663ecb70fd8d9c84bf0abe3a6bc864d6b7f14d547183b69d8f73f2b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+      "bytes": 2255,
+      "sha256": "af5194e8d2cffce857cdd2c0380818ba7fe6bec05152fff70504f11ec9ebb7ff"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+      "bytes": 126853,
+      "sha256": "64ab02c3df8e68f1247a9c64f30955a911a10eb35c278cfdd956720cd012113d"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+      "bytes": 1863,
+      "sha256": "b9b46a57ba243c8f2750336f505345378314a02451955718d353c7a8e9524e6f"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "bytes": 16511,
+      "sha256": "8388bb80d89e6230740df2e11d91c065464e22631f5251317f111ad807c4fc1b"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "bytes": 43635,
+      "sha256": "af6dc738544a300be0fd0f82899f53c570fc2ba2287fc84c6e35b87bf2cdefce"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "bytes": 35290,
+      "sha256": "f4431392ab7dc5851f9bcf58f9e697ee041b332e6c0d645e2964cad8eb29cc8e"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java",
+      "bytes": 542,
+      "sha256": "f5dfc23303b232bf929acbb0b4b8f6d2959b2f88cab7dfb001204abe5b253694"
+    },
+    {
+      "path": "specs/enhancement-roadmap/map.md",
+      "bytes": 117716,
+      "sha256": "18b9cf4a445bd3067180c96e392373bbd953766e100ba35f00bfbb58bea549a6"
+    }
+  ],
+  "note": "Explicit production and necessary text/source evidence only. Raw logs, tools, compiled intermediates and retained packages remain local. No release approval."
+}

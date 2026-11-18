@@ -1,0 +1,11 @@
+{
+  "template": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+  "templateSha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+  "generation": ".work/feature-generation-q9bep9tn/report.json",
+  "generationSha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1",
+  "assertionsUnchanged": true,
+  "adaptedSha256": "ff48b1fe5c0e979fa43d7b5d4ed82fe7c9139a26ba14f6938cd12fdcd2492865",
+  "adaptations": [
+    "generation report path and SHA only"
+  ]
+}

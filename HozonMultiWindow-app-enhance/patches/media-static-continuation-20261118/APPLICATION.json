@@ -1,0 +1,34 @@
+{
+  "status": "reviewed_source_applied",
+  "source": {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+    "bytes": 24662,
+    "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa"
+  },
+  "candidate": {
+    "path": "patches/retry-lifecycle-static-20261118/candidate/ExternalLyrics.java",
+    "bytes": 24662,
+    "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa"
+  },
+  "beforeGeneration": {
+    "path": ".work/feature-generation-z0e39p5d/report.json",
+    "bytes": 547082,
+    "sha256": "92faac8819a3d18ae7eeb8f8aca756c1d504baa372f3512ce28088a2e0e2e2a5"
+  },
+  "reviews": [
+    {
+      "path": "patches/closed-binding-standards-review-20261118/RESULT.json",
+      "bytes": 15853,
+      "sha256": "6c66bb6879e6d74d5665f11512981beb07a79957d9b36cb2ae01198412f7ecf1"
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/RESULT.json",
+      "bytes": 15497,
+      "sha256": "ad71b6ae461f6ff2e5ff1321f2ad421fe1e78bae56f42c581a8d5c125666a16b"
+    }
+  ],
+  "reviewed": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

@@ -1052,29 +1052,35 @@
 
     move-result v0
 
-    if-eqz v0, :cond_3e
+    if-eqz v0, :cond_44
 
     invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->external()Z
 
     move-result v0
 
-    if-eqz v0, :cond_3e
+    if-eqz v0, :cond_44
 
     if-nez p2, :cond_12
 
-    goto :goto_3e
+    goto :goto_44
 
     .line 41
     :cond_12
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
-    if-eqz v0, :cond_2a
+    if-eqz v0, :cond_30
+
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+
+    iget-boolean v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->closed:Z
+
+    if-nez v0, :cond_30
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    if-ne v0, p1, :cond_2a
+    if-ne v0, p1, :cond_30
 
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
@@ -1088,10 +1094,10 @@
 
     move-result v0
 
-    if-nez v0, :cond_38
+    if-nez v0, :cond_3e
 
     .line 42
-    :cond_2a
+    :cond_30
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->stop()V
 
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
@@ -1105,7 +1111,7 @@
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     .line 44
-    :cond_38
+    :cond_3e
     sget-object p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
 
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;->refresh()V
@@ -1114,8 +1120,8 @@
     return-void
 
     .line 40
-    :cond_3e
-    :goto_3e
+    :cond_44
+    :goto_44
     return-void
 .end method
 

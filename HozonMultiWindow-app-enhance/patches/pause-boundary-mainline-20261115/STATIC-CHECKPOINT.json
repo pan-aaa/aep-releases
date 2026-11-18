@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-16",
+  "status": "current_static_scope_completed",
+  "sourceCommit": "df3d80e6ec317ab7bb4b5dff181265e61124fd05",
+  "committedPaths": 250,
+  "productionInputs": 14733,
+  "productionInputSetSha256": "b7893f58888a495bfbff4962c1ed79d9187499596235c360ff58203e26fb3492",
+  "evidence": {
+    "INTEGRATION.json": {
+      "bytes": 4437,
+      "sha256": "8ccaed44469f753214bfcc262d067b26727b231e03d209e72a7e466b8acdc1b7"
+    },
+    "REVIEW-RECEPTION.json": {
+      "bytes": 7116,
+      "sha256": "bdeadc5f0cb4bd6a076a41e525a5e0ca6270408675fba715e6a72c7bf93e4da2"
+    },
+    "PRODUCTION-GENERATION-EXECUTION.json": {
+      "bytes": 557,
+      "sha256": "0bc6a3f318bd3541bb0d71379e4f81213ab1ee16541e213eca79b48463f985d0"
+    },
+    "PRODUCTION-VALIDATION-DRIVER.json": {
+      "bytes": 649,
+      "sha256": "a98da724cb35282e7cdef7aee889bd6eb772109e1174dee2927352829410ea1d"
+    },
+    "METADATA-EOL-CORRECTION.json": {
+      "bytes": 522,
+      "sha256": "cdfd96ed6fcd7e03c0367cde1b2ee33c444f886698bf6157a386490192ef9b34"
+    },
+    "PRESERVATION.json": {
+      "bytes": 1068,
+      "sha256": "89e949fc2ccee5ecc0df15bd004dc241a9f41d2d9fce28181596bb9b7e2915ad"
+    },
+    "PRODUCTION-INPUTS-FINAL.json": {
+      "bytes": 2292453,
+      "sha256": "410f461ea0eea56ad9d067ed60fb6d5dadf5c90b0c5ec2b249902224356aea5c"
+    },
+    "COMMIT-PATHS.json": {
+      "bytes": 94732,
+      "sha256": "dd26082e40b539315cef8660bd25f695af09006b6f7b750d74e57d114cf844b5"
+    }
+  },
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "businessRootCauseConfirmed": false,
+  "unrelatedFilesPreserved": 3,
+  "incidentStatus": "open_await_user_real_recurrence_interval",
+  "boundary": "All four requested static investigations received. Pause diagnostic added and integrated. Current source differs from retained V225 package; no package/build/runtime acceptance claimed."
+}

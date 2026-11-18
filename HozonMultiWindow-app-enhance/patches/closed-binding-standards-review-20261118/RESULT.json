@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "axis": "Standards",
+  "reviewDate": "2026-11-18",
+  "fixedHead": "df3d80e6ec317ab7bb4b5dff181265e61124fd05",
+  "candidatePath": "patches/retry-lifecycle-static-20261118/candidate/ExternalLyrics.java",
+  "candidateSha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa",
+  "beforeSha256": "61add9a21be6ccdc4939171e2da562d5d3279277827de500aba65c0783c7e27a",
+  "acceptedForStaticIntegration": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "acceptanceBoundary": "Source and preparation-driver review only. Generated-class/actual-host ABI/strict readback reception will be recorded separately in GENERATED-RECEPTION.json.",
+  "inputPins": [
+    {
+      "path": "patches/retry-lifecycle-static-20261118/INPUTS.json",
+      "bytes": 9560,
+      "sha256": "c0b52cc441a00103b3d66984675f21b899ed651ad38cede48477d4b228f9ad89"
+    },
+    {
+      "path": "patches/retry-lifecycle-static-20261118/CANDIDATE.json",
+      "bytes": 643,
+      "sha256": "e832570f59db9a5a1a6a3a026cf948fde5b47d0b394f79a9dfd4f2665c043eb9"
+    },
+    {
+      "path": "patches/retry-lifecycle-static-20261118/REPORT.md",
+      "bytes": 9065,
+      "sha256": "9eb196116a1d8fbabc4f7cb5cb8feb937c02ebdc39d375ccdd6f5eddb16d541d"
+    },
+    {
+      "path": "patches/retry-lifecycle-static-20261118/ExternalLyrics.closed-binding.diff",
+      "bytes": 795,
+      "sha256": "6387ce83ed8719e0d8532636aa307b7cae4a297e2d832ab6d4541880dbbdcd85"
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/PLAN.md",
+      "bytes": 2338,
+      "sha256": "6dea6c6777176cb2f10000bf98f5c77565f7c97bd8dcfdd65cbce233c84ad9b0"
+    }
+  ],
+  "inputVerification": {
+    "inputs": 19,
+    "references": 15,
+    "allMatch": true,
+    "checks": [
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+        "sha256": "61add9a21be6ccdc4939171e2da562d5d3279277827de500aba65c0783c7e27a",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+        "sha256": "86411622928c1551ddbc23b173bab61b4b251560930112406701a787ee3b7077",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+        "sha256": "af6dc738544a300be0fd0f82899f53c570fc2ba2287fc84c6e35b87bf2cdefce",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+        "sha256": "f4431392ab7dc5851f9bcf58f9e697ee041b332e6c0d645e2964cad8eb29cc8e",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricHealth.java",
+        "sha256": "b5e20e16625f43d90300f1bfa0eef46242430aaa3adcc80839cbca3cd705d982",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+        "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+        "sha256": "9b908f33d707eb4e4ffbbcfcfc031c3baf953aaf5a70d756431a81a037887d01",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+        "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "sha256": "cf9bcdd08f5088e190dcc2d99645ca9a721306656d3bd9ba0c6265061d4464da",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+        "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+        "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+        "sha256": "d9fb8c1cd766bcbb9b061723b5a0304ad43055505e1ba7f01908bf15349e954e",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+        "sha256": "a2befdc1241ac1e14832de69e636a6fa417601b108aac02ace4829a27fc71f3b",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+        "sha256": "0f4f0be1ffd4e122dcd584729947920a27df4dba5ffb93d5734adac8d6ef2421",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+        "sha256": "e902d33d1562097878e570b9b24aef8644a628b5837d6b4589ad9c420d8e2b99",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+        "sha256": "063dcef23993069053a097a64c3dd05a3d1c92127c5b2bd4131e02f4ea7611bb",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+        "sha256": "fb86c3705258aa04f7ba6532234fcc17caafce0cb7c20a83b1dbcd12c6e7540f",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+        "sha256": "81ab4cfbfba9f17f567b460da1619e1ac90716538cf4b4b31d576566e792b75a",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "inputs",
+        "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+        "sha256": "49d0066538a1db6c50de70fff2aa12d58a0ea6bf0d5542bb4aefdcd94fbfb407",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": ".work/feature-generation-z0e39p5d/report.json",
+        "sha256": "92faac8819a3d18ae7eeb8f8aca756c1d504baa372f3512ce28088a2e0e2e2a5",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/pause-boundary-mainline-20261115/INTEGRATION.json",
+        "sha256": "8ccaed44469f753214bfcc262d067b26727b231e03d209e72a7e466b8acdc1b7",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/pause-boundary-mainline-20261115/validation-candidate/REPORT.json",
+        "sha256": "66bc5133b4743ca11956554e1da516f30b1c7df8c2818b9f1334523fe501a80d",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/pause-boundary-mainline-20261115/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+        "sha256": "e556679b11417c5203e5f4b55afdede6e1e40d6a1b20f7dbff57b93d7c65576b",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/pause-boundary-mainline-20261115/validation-candidate/candidate-host.dex",
+        "sha256": "f19808b63f10b1df95fe2b799a2766fb2058099534aeb9976c63e51cda35a42f",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/lyrics-open-audit-20261115/INPUTS.json",
+        "sha256": "6ab0f2151e735838466fef4d04ebf15aa3121b6942e4042e093498475886d575",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/lyrics-open-audit-20261115/REPORT.md",
+        "sha256": "fc74e3b7ca342691e5f83a056c93f5b20b67fb2e3b54cf7aa8fea4f52a7f37b2",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/coldstart-independent-audit-20261115/REVIEW-COMBINED-FINAL.md",
+        "sha256": "9d9c16e5fb47eeac2fe66d1a1b5ea1cbdbb95f20cfc60c51e68987dcb72d3ec3",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/coldstart-independent-audit-20261115/REVIEW-COMBINED-RESULT.json",
+        "sha256": "619f6f58d701944df3eb6d9956d47b6332b34228126ed81aa6f1df8f2d9978ce",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/v225-follow-album-closure-chat-20261115/INPUTS.json",
+        "sha256": "c4bab7dd196a684fd58eb061b5bb968ad441426361b6cb3aee7b6124f3a2d2af",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/v225-follow-album-closure-chat-20261115/REPORT.md",
+        "sha256": "6c52edfa14c7ef800a7d7e52881f84be8e4931ed11a8b31b9a71078f87e630b1",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/v225-follow-album-closure-chat-20261115/RESULT.json",
+        "sha256": "273b888a316336bbbd6c4cdb98e1ec68ee27b5f9317361d7de0a0b8183b2f992",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "docs/media-static-closure-20261116.md",
+        "sha256": "7bbb3c3040e1b71e013d86531b9176b4a40c39ddad8725864f1ed675231aedca",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "docs/media-v225-v224-comparison.md",
+        "sha256": "06b774c8bfde09e1a5104c529ca7f01a6af39277422f064823afd7e1a822927a",
+        "matchesPinnedSha256": true
+      },
+      {
+        "group": "references",
+        "path": "patches/v225-existing-behavior-evidence-20261115/ACCEPTANCE.md",
+        "sha256": "1d72a17fe311cb5b544cd1679d9d94fad40a78e6eb655b0d179219b23db2a2ac",
+        "matchesPinnedSha256": true
+      }
+    ]
+  },
+  "normativeSources": [
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/SKILL.md",
+      "clauses": [
+        "working root and sole coordinator record",
+        "no unit tests; disclose missing runtime evidence"
+      ]
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/sop.md",
+      "clauses": [
+        "2 minimal scope, callers and lifecycle",
+        "3 source generation and static evidence boundary",
+        "5 evidence limits"
+      ]
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/smali.md",
+      "clauses": [
+        "before modification: descriptors, callers, initialization/destruction/errors",
+        "modification rules 1 and 7",
+        "post-modification 1,4,5,6"
+      ]
+    }
+  ],
+  "localStandardsDiscovery": {
+    "exactAncestorChecks": [
+      "E:/",
+      "E:/muwindown",
+      "E:/muwindown/HozonMultiWindow-app-enhance",
+      "E:/muwindown/HozonMultiWindow-app-enhance/target",
+      "E:/muwindown/HozonMultiWindow-app-enhance/target/java"
+    ],
+    "boundedRgRoots": [
+      "target/java",
+      "scripts",
+      "docs"
+    ],
+    "names": [
+      "AGENTS.md",
+      "CODING_STANDARDS.md",
+      "CONTRIBUTING.md"
+    ],
+    "found": []
+  },
+  "sourceReview": {
+    "onlyHunk": "candidate/ExternalLyrics.java:41 adds current.closed; all other bytes equal before",
+    "oldObjectTermination": "ExternalLyrics.java:49-50 nulls current and closes old; Binding.close:171 sets closed/removes timer/cancels Request; Request.close:271-276 retires frame, clears document, cancels terminal Cancel and worker/delivery; live:208 and delivery:224/231 reject old object",
+    "readmission": "observe:39-44 retains trusted local main/stamp/external/controller gate and stop/new Binding/refresh; Binding:97-105 captures token/catalog/uid and rechecks current stamp, package/token and signer/uid",
+    "mainThread": "Only caller BrowserSession.publish:384-388; callback registered with main Handler at :302 and :26; metadata/state callbacks :51-55. connect/reconcile entries assert SelectionGuard.main; LyricProtocol.requireLocalMain:72-74 explicitly verifies local Binder UID and main Looper.",
+    "retryScope": "Existing same-request 15/60 second two-retry conditions :135-142,266-269 unchanged; new Binding starts new lifecycle budget, without reviving old Track/Frame/Request.",
+    "javaAndroidAbi": "Existing boolean Binding.closed field read only; no added public/private fields, methods, imports, or Android/OEM API dependency. Actual generated descriptors and registers remain pending root generation."
+  },
+  "preparationDrivers": {
+    "files": [
+      {
+        "path": "patches/media-static-continuation-20261118/apply_candidate.py",
+        "bytes": 3066,
+        "sha256": "1eda0857be0993a14c88fabad2fe9b169df037ed03d2c631218c23daeb764d7f"
+      },
+      {
+        "path": "patches/media-static-continuation-20261118/generate.py",
+        "bytes": 1696,
+        "sha256": "78de065c18cd0af9f013c2758bfdb11bafe59b227552ec797a1dd10421fdcbf9"
+      },
+      {
+        "path": "patches/media-static-continuation-20261118/validate_production.py",
+        "bytes": 1762,
+        "sha256": "79c75bf8872ed3cfb48db7d48eca85240b28ed8be6a809fa19396d1e396bce29"
+      }
+    ],
+    "validationTemplate": {
+      "path": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+      "bytes": 8257,
+      "sha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60"
+    },
+    "syntaxAstParsed": true,
+    "review": "apply checks exact once-only source replacement, before/generation pins, both fixed candidate reviews, and reviewed=false before backup/write. generate invokes unchanged production entry once. validate pins existing template and replaces only generation path/hash while retaining all assertions. No source-level standards findings."
+  },
+  "smellBaseline": {
+    "hardRule": false,
+    "repositoryStandardsTakePrecedence": true,
+    "newActionableFindings": 0,
+    "assessed": [
+      "Mysterious Name",
+      "Duplicated Code",
+      "Feature Envy",
+      "Data Clumps",
+      "Primitive Obsession",
+      "Repeated Switches",
+      "Shotgun Surgery",
+      "Divergent Change",
+      "Speculative Generality",
+      "Message Chains",
+      "Middle Man",
+      "Refused Bequest"
+    ]
+  },
+  "actualVerification": [
+    {
+      "command": "git diff --no-index -- target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java patches/retry-lifecycle-static-20261118/candidate/ExternalLyrics.java",
+      "exitCode": 1,
+      "meaning": "one expected hunk; diff exit 1 means differences exist"
+    },
+    {
+      "command": "git diff --quiet df3d80e6ec317ab7bb4b5dff181265e61124fd05 -- target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "exitCode": 0
+    },
+    {
+      "command": "Independent SHA-256 checks of 19 manifest inputs and 15 references; exact byte replacement and preparation-driver AST parsing",
+      "exitCode": 0
+    }
+  ],
+  "generatedReception": "pending",
+  "compiledByThisReview": false,
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "productionWrites": false,
+  "gitWrites": false,
+  "runtimeVerified": false
+}

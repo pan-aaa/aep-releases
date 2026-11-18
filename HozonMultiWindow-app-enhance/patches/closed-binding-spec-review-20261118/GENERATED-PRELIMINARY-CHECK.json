@@ -1,0 +1,26 @@
+{
+  "status": "independently_checked_generated_delta",
+  "generationSha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1",
+  "sourcesChecked": 48,
+  "generatedClassesChecked": 209,
+  "unchangedRawClasses": 208,
+  "rawChangedClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;"
+  ],
+  "semanticChanged": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "methods": [
+        "observe(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/session/MediaController;)V"
+      ]
+    }
+  ],
+  "canonicalSourceSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+  "classAndFieldContractsEqual": true,
+  "methodSetsEqual": true,
+  "actualSdkApi28Reception": "pending",
+  "unitTestsRun": false,
+  "syntheticEventsRun": false,
+  "productionWrites": false,
+  "runtimeVerified": false
+}

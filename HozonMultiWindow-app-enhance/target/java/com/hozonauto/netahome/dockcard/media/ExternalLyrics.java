@@ -38,7 +38,7 @@ public final class ExternalLyrics {
     public static void observe(Context context, SelectionGuard.Stamp stamp, MediaController controller) {
         LyricProtocol.requireLocalMain();
         if (!SelectionGuard.accepts(stamp) || !stamp.external() || controller == null) return;
-        if (current == null || current.stamp != stamp || !current.token.equals(controller.getSessionToken())) {
+        if (current == null || current.closed || current.stamp != stamp || !current.token.equals(controller.getSessionToken())) {
             stop(); current = new Binding(context.getApplicationContext(), stamp, controller);
         }
         current.refresh();

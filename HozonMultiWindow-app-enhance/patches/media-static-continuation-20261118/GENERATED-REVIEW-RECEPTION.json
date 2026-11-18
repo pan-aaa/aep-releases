@@ -1,0 +1,38 @@
+{
+  "status": "both_generated_reviews_received",
+  "generation": {
+    "path": ".work/feature-generation-q9bep9tn/report.json",
+    "sha256": "0d30d114bc35a69ecb623b165474dc111f33b80750bfbb71025db86ee076eab1"
+  },
+  "reviews": [
+    {
+      "path": "patches/closed-binding-standards-review-20261118/GENERATED-RECEPTION.json",
+      "sha256": "e8c2966174e640fe0713b6d091583db4a940c955a1253560d0893734f922bdb6",
+      "inputsChecked": 229
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/GENERATED-RECEPTION.json",
+      "sha256": "cb86d82996aa660c43ca3850eaeebbdfe8dc9e7c6203df551a02d0fb3cb803cd",
+      "inputsChecked": 19
+    }
+  ],
+  "toolReviews": [
+    {
+      "path": "patches/closed-binding-standards-review-20261118/TOOLS-FINALIZATION-REVIEW.json",
+      "sha256": "82627fa1e866fbaed9ce2608730018b6f0ccd26343294208c1a45eba51bdcc09"
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/TOOLS-IMPORT-REVIEW.json",
+      "sha256": "f26dd7bc350a7023a82c34ac752c58056b757977ec7ed29c642069dd264c83d6"
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/TOOLS-FINALIZATION-REVIEW.json",
+      "sha256": "62e2f8cc94544fd5bfc09152b1f6a94fbf934a54d4ec4720e92584ee91bda0bf"
+    }
+  ],
+  "strictReadbackEqual": true,
+  "actualHostDefinitions": 11314,
+  "sdkDefinitions": 6270,
+  "runtimeVerified": false,
+  "releaseApproved": false
+}
