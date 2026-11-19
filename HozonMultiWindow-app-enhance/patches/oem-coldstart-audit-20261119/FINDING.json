@@ -1,0 +1,45 @@
+{
+  "id": "C03",
+  "priority_suggestion": "P2",
+  "title": "Restored OEM selection does not synchronize the host mode used by connection reselect/snapshot",
+  "confirmed_static": true,
+  "runtime_cause_proven": false,
+  "primary_current_path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+  "primary_current_lines": [
+    630,
+    646
+  ],
+  "supporting": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "lines": [
+        221,
+        255
+      ]
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "lines": [
+        568,
+        574
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "lines": [
+        2134,
+        2167
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "lines": [
+        2257,
+        2271
+      ]
+    }
+  ],
+  "scenario": "legacy A; qualified automatic OEM B persists new selected B but not legacy; process restart restores B selection and A manager; commonControl reselects/snapshots A; mismatched metadata is rejected",
+  "design": "C03-DESIGN.md",
+  "production_changes": false
+}

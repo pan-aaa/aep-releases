@@ -1,0 +1,409 @@
+{
+  "kind": "read-only artifact/source integrity; not compile/unit/runtime testing",
+  "all_input_hashes_match": true,
+  "input_hash_checks": [
+    {
+      "path": "input/original.apk",
+      "matches": true
+    },
+    {
+      "path": ".tools/apktool/apktool-2.12.1.jar",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/APK-INPUTS.json",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager$1.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager$Holder.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$1.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$HelpHolder.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original-extra.receipt.json",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original-extra.stdout.txt",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original.receipt.json",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original.stdout.txt",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/reader/ReadSelectedDex.class",
+      "matches": true
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/CROSS-APP-OEM.md",
+      "matches": true
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/REPORT.md",
+      "matches": true
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+      "matches": true
+    },
+    {
+      "path": "patches/v225-follow-album-closure-chat-20261115/REPORT.md",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager$1.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager$Holder.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$1.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$HelpHolder.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect.smali",
+      "matches": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "matches": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "matches": true
+    },
+    {
+      "path": "patches/oem-coldstart-audit-20261119/bytecode/original-activity/classes2.dex/com/hozonauto/multiwindow/MainActivity.smali",
+      "matches": true
+    },
+    {
+      "path": ".work/ref-decoded/apktool.yml",
+      "matches": true
+    },
+    {
+      "path": ".work/dec-stock2100/apktool.yml",
+      "matches": true
+    },
+    {
+      "path": ".work/dec-stock2100/classes.dex",
+      "matches": true
+    },
+    {
+      "path": ".work/dec-stock2100/classes2.dex",
+      "matches": true
+    },
+    {
+      "path": ".work/dec-stock2100/classes3.dex",
+      "matches": true
+    },
+    {
+      "path": ".work/dec2100/apktool.yml",
+      "matches": true
+    },
+    {
+      "path": ".work/dec2100/classes.dex",
+      "matches": true
+    },
+    {
+      "path": ".work/dec2100/classes2.dex",
+      "matches": true
+    },
+    {
+      "path": ".work/dec2100/classes3.dex",
+      "matches": true
+    }
+  ],
+  "original_dex_checks": [
+    {
+      "member": "classes.dex",
+      "matches": true
+    },
+    {
+      "member": "classes2.dex",
+      "matches": true
+    },
+    {
+      "member": "classes3.dex",
+      "matches": true
+    }
+  ],
+  "normalized_methods": 44,
+  "normalized_equal_methods": 23,
+  "connection_lifecycle_equalities": [
+    {
+      "method": "bindAudioServer()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "bindMediaServer()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "bindAndRegister(Landroid/content/Context;)V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V",
+      "all_occurrences_equal": true,
+      "occurrences": 2
+    },
+    {
+      "method": "onServiceDisconnected(Landroid/content/ComponentName;)V",
+      "all_occurrences_equal": true,
+      "occurrences": 2
+    },
+    {
+      "method": "binderDied()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "unBindAudioServer()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "unBindMediaServer()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    },
+    {
+      "method": "onResume()V",
+      "all_occurrences_equal": true,
+      "occurrences": 1
+    }
+  ],
+  "original_activity_readback_exit": 0,
+  "external_service_presence": {
+    "receipt_exit": 1,
+    "stdout": "selected_classes=0\n",
+    "interpretation": "exact remote service class not selected; not a runtime service test"
+  },
+  "production_mutation": false,
+  "runtime_validation": false
+}

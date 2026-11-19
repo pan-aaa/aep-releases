@@ -1,0 +1,112 @@
+{
+  "review": "neta-upstream-compat-standards-r3-generated-20261120",
+  "accepted": true,
+  "verdict": "ACCEPT_ACTUAL_GENERATED_ARTIFACTS",
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "findings": [],
+  "sourceSealSha256": "3f085b21777358d228f23c3a8844a02d4021f47e2716aac5f9f7c60ceadc9026",
+  "generationSha256": "753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231",
+  "verificationSha256": "740850a8c6ff10a754e96c97741dd6ae76900e2459e1dea7cc9678a3c7415a4a",
+  "inputPins": "GENERATED-INPUT-PINS.json",
+  "inputPinsSha256": "28fe5470feed727cbdb31ee5d21fdc7494440cab6ef573bdb685600d882f3b5e",
+  "verified": {
+    "sourceFiles": 49,
+    "compileSourceCopies": 49,
+    "compiledClasses": 211,
+    "generatedClasses": 211,
+    "selectedSmali": 211,
+    "actualReadbackClasses": 211,
+    "localsReadbackClasses": 211,
+    "actualHostHashesIndependentlyVerified": 11316,
+    "actualHostOwnersIndependentlyVerified": 11316,
+    "sdkDefinitionsIndependentlyCounted": 6270,
+    "generatorCommands": 9,
+    "validationCommands": 5,
+    "allCommandExitsZero": true,
+    "abiErrors": 0,
+    "unresolvedInheritedMembers": 0,
+    "strictReadbackMismatches": 0,
+    "strictCanonicalComparisonIndependentlyRepeated": true,
+    "dexOwnerSetsAndHeaderSignaturesVerified": true,
+    "rawChangedClasses": 7,
+    "semanticChangedClasses": 3,
+    "addedClasses": 0,
+    "removedClasses": 0,
+    "adapters": {
+      "GENERATION-ADAPTER.json": {
+        "exactReconstruction": true,
+        "guards": 31,
+        "runFunctionAstUnchanged": true,
+        "allOtherCodeBoundByReconstruction": true
+      },
+      "VALIDATION-ADAPTER.json": {
+        "exactReconstruction": true,
+        "guards": 19,
+        "runFunctionAstUnchanged": true,
+        "allOtherCodeBoundByReconstruction": true
+      }
+    }
+  },
+  "generatedDeltas": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+      "beforeSha256": "30fe00764457689d4d0baef6da4b1777bf6c3fe6d2416f445aaf11ad84af6f29",
+      "afterSha256": "963ef61c574fdcdbe29e143416c8f3f628162b4681d13f902598e2c89f2d0c85",
+      "semanticChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+      "beforeSha256": "4bec44784a4721e73802883ca4126bfcfc7c6b8df7e578fc52ec86f4a6e1ec30",
+      "afterSha256": "7f754e83581cadebe24fcb40a36d18ce81c2498122c4e359d775cba8ab337b42",
+      "semanticChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+      "beforeSha256": "e2bf5b24f99730c49b16ef04a509493c90d2b4be3675529bc1b5993c9dc5995a",
+      "afterSha256": "028b33b757ff5fc526e579781ae82be6920cbfd5048c91456ff8203ef65c6c76",
+      "semanticChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+      "beforeSha256": "16792ae22de8afa906c0b5b56d261cac45837754d7eb1612a28cdbb924c52253",
+      "afterSha256": "e65ac257a5da932097cc1c5ae00fcfcffe108eff4b730ff10a4eab34b10c7ed7",
+      "semanticChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "beforeSha256": "b09d9370f62d4cfea43f2a6f1ffaf721006881dae3a9cd30e1924fe023da5476",
+      "afterSha256": "90a66e0a86332c24e6b098ec811508a9ef853a2b0c9098c9557500e8f84d00d2",
+      "semanticChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+      "beforeSha256": "91bff4631e679ca6531360536ec68ccf1492b16a13df6134ef0aef2b8e7c78c2",
+      "afterSha256": "4bed95cea1b0893ed950410fe8111ef58ebbb0d7148263cc70bc7f664beecd5f",
+      "semanticChanged": true
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+      "beforeSha256": "ff6b65d33647eb4821cc4a3335026efdec334a3e161a6b74fa5f70f3a41e4770",
+      "afterSha256": "2ae6b0a22dcb6063b08c1583da612f850fee63df6b59ff520f55be5c5f75989d",
+      "semanticChanged": true
+    }
+  ],
+  "productionApplication": "PENDING_ROOT",
+  "runtimeVerified": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "buildOrGenerationRunByReviewer": false,
+  "deviceOperationsByReviewer": 0,
+  "boundary": "Actual static outputs and strict existing canonical API28 roundtrip accepted; no APK or device behavior certification."
+}

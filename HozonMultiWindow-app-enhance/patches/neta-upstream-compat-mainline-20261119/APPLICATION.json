@@ -1,0 +1,70 @@
+{
+  "status": "reviewed_upstream_compat_sources_applied",
+  "sources": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": "9f0f4a53d0da2a1d300a8419d257fd32dc47d7b2cde4524f323c77b116deb589",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": "ee5d4708cf2060b86b7d61c164a40dfb4dde4efccab60d43b669d19befb7551f"
+  },
+  "reviews": [
+    {
+      "path": "patches/neta-upstream-compat-20261119/standards-r3/SOURCE-RESULT.json",
+      "sha256": "dada9ee11ff0464e9e493a0ec434c6f1e657dd8264fb011a753dca8ea6cd8e69",
+      "bytes": 1807
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/standards-r3/SOURCE-INPUT-PINS.json",
+      "sha256": "9e6356b4a0fa99f035515841784b24975b9d62cca0141c1c410304ff33738cc8",
+      "bytes": 50625
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/standards-r3/GENERATED-RESULT.json",
+      "sha256": "c6a56c52bc5300cb8c67430b1355194c3f9c2780025bc56f52a912e2836b18ff",
+      "bytes": 5086
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/standards-r3/GENERATED-INPUT-PINS.json",
+      "sha256": "28fe5470feed727cbdb31ee5d21fdc7494440cab6ef573bdb685600d882f3b5e",
+      "bytes": 455976
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/spec-r3/SOURCE-RESULT.json",
+      "sha256": "db85ef08952d1d82348becac4aed5f111be0739cb8852debd6582b4b8d18124c",
+      "bytes": 1649
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/spec-r3/SOURCE-INPUT-PINS.json",
+      "sha256": "725437728c703f5bf267f79b684d2302a1beb9a194cc38efc5f0422ea2423dbd",
+      "bytes": 29854
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/spec-r3/GENERATED-RESULT.json",
+      "sha256": "964d1ff2267375978384cba21303cb8d9de4ae4a2066a761d9158c635d9dc0f0",
+      "bytes": 1342
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/spec-r3/GENERATED-INPUT-PINS.json",
+      "sha256": "c0f1d3d8cb62edcb8598c20d6021c9b36593a4b7bef5918ee1935d3ab4160076",
+      "bytes": 371101
+    }
+  ],
+  "candidateManifest": {
+    "path": "patches/neta-upstream-compat-20261119/author-r3/SOURCE-SEAL.json",
+    "sha256": "3f085b21777358d228f23c3a8844a02d4021f47e2716aac5f9f7c60ceadc9026",
+    "bytes": 14853
+  },
+  "candidateVerification": {
+    "path": "patches/neta-upstream-compat-20261119/author-r3/VERIFICATION.json",
+    "sha256": "740850a8c6ff10a754e96c97741dd6ae76900e2459e1dea7cc9678a3c7415a4a",
+    "bytes": 69191
+  },
+  "candidateGeneration": {
+    "path": "patches/neta-upstream-compat-20261119/author-r3/candidate-generation-wyhy_p7b/report.json",
+    "sha256": "753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231",
+    "bytes": 537158
+  },
+  "baseline": {
+    "path": "patches/neta-upstream-contract-audit-20261119/root/PRODUCTION-BASELINE.json",
+    "sha256": "167d1c307434b15ffbd3c30c99004b291a6aed60ab056e25ff46c65182f7d9d8",
+    "bytes": 2322641
+  },
+  "runtimeVerified": false
+}

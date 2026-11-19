@@ -1,0 +1,57 @@
+{
+  "status": "upstream_compat_static_integration_verified",
+  "sources": 49,
+  "generatedClasses": 211,
+  "generation": {
+    "path": ".work/feature-generation-aa2jlx1e/report.json",
+    "sha256": "0d7c2e1b4eed5619d920b2c6cbef93f19d62ee12b724028c52e588de7d7123f2",
+    "bytes": 522287
+  },
+  "rawChangedClasses": 7,
+  "semanticChangedClasses": 3,
+  "actualHostDefinitions": 11316,
+  "sdkDefinitions": 6270,
+  "strictReadbackEqual": true,
+  "generatedReviews": [
+    {
+      "path": "patches/neta-upstream-compat-20261119/standards-r3/PRODUCTION-RECEPTION.json",
+      "sha256": "d0fffbd24f35563af8a47f6ba536c4fde43087d1b60736ddad1becc0d2feb3c7",
+      "bytes": 519881
+    },
+    {
+      "path": "patches/neta-upstream-compat-20261119/spec-r3/PRODUCTION-RECEPTION.json",
+      "sha256": "0963b91469de5614a15814f43721d55f8f21ffab98c1d4bc483017f90565d39f",
+      "bytes": 442362
+    }
+  ],
+  "changedProductionInputs": [
+    "metadata/release-plan.json",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java"
+  ],
+  "productionInputs": 14737,
+  "cumulativeAllowedChanges": 252,
+  "historicalProtected": 14,
+  "historicalHostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "unrelatedFilesPreserved": 3,
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullApkBuilt": false,
+  "runtimeVerified": false,
+  "incidentRootCauseConfirmed": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

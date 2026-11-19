@@ -1,0 +1,46 @@
+{
+  "template": {
+    "path": "patches/neta-source-static-20261119/validate_candidate_r2.py",
+    "sha256": "56bbac29728364eddaef4c5d2c9e864cc18caef243bc7800b437f0341ef71793"
+  },
+  "adapter": {
+    "path": "patches/neta-upstream-compat-20261119/author-r3/validate_candidate.py",
+    "sha256": "374ec1e7c7ffe825fdf69a1a18c1785ce86c697e955cee0e6971a0762a34ebe9"
+  },
+  "bindings": [
+    {
+      "before": "P=Path(__file__).resolve().parent;R=P.parent.parent;C=R",
+      "after": "P=Path(__file__).resolve().parent;R=P.parents[2];C=R"
+    },
+    {
+      "before": "W=R/'.work/neta-source-static-20261119/validation-r2'",
+      "after": "W=P/'validation'"
+    },
+    {
+      "before": "gp=R/'.work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json'",
+      "after": "gp=R/'patches/neta-upstream-compat-20261119/author-r3/candidate-generation-wyhy_p7b/report.json'"
+    },
+    {
+      "before": "assert sha(gp)=='d429cf896137ab711a8be88350a274bd44b84a3f27652e7cac5da89d8d71b839'",
+      "after": "assert sha(gp)=='753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231'"
+    },
+    {
+      "before": "sourceBinding='isolated r2 source closure; production host read-only'",
+      "after": "sourceBinding='fixed upstream compatibility isolated closure; production host read-only'"
+    }
+  ],
+  "runFunctionAstIdentical": true,
+  "guardCountRetained": true,
+  "sourceGeneration": {
+    "path": "patches/neta-upstream-compat-20261119/author-r3/candidate-generation-wyhy_p7b/report.json",
+    "sha256": "753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231",
+    "installed": false
+  },
+  "sourcePathsPrechecked": true,
+  "productionWrites": false,
+  "unitTestsRun": false,
+  "syntheticEvents": false,
+  "actualSdkAndHost": true,
+  "api28": true,
+  "strictOriginalCanonicalComparison": true
+}

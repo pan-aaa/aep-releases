@@ -122,11 +122,11 @@ public final class ExternalLyrics {
         Request request;
         NetaSessionLyrics.Input projection, inspected;
         LyricDocument inspectedDocument;
-        Song inspectedSong, sourceBase;
+        Song inspectedSong, loadingBase;
         MediaMetadata projectedRaw, projectedMetadata;
-        long awaitUpdate;
+        long awaitUpdate, loadingUntil;
         int retriesForSong; // Retry budget survives pause/invalid-state cancellation; changes only for a new song/replay.
-        boolean closed, refreshing;
+        boolean closed, refreshing, scheduled;
         Binding(Context application, SelectionGuard.Stamp selected, MediaController actual) {
             context = application; stamp = selected; controller = actual; token = actual.getSessionToken();
             entry = SourceCatalog.byUi(stamp.uiId); uid = entry == null ? -1 : SourceAvailability.inspect(context, entry).uid;
@@ -158,7 +158,7 @@ public final class ExternalLyrics {
         }
         void refresh(boolean search) {
             if (refreshing) return;
-            MAIN.removeCallbacks(this);
+            if (search) { MAIN.removeCallbacks(this); scheduled = false; }
             refreshing = true;
             try {
                 if (!valid()) { OfflineMusicDiagnostics.record(22, 10, trace); close(); return; }
@@ -174,8 +174,8 @@ public final class ExternalLyrics {
                 catch (RuntimeException unavailable) { afterExtras = null; }
                 NetaSessionLyrics.Input previousProjection = projection;
                 NetaSessionLyrics.Input source = NetaSessionLyrics.fence(before, afterExtras);
-                Song candidate = first == null ? null : source == null ? new Song(first) : new Song(first, source.artist);
-                Song after = second == null ? null : source == null ? new Song(second) : new Song(second, source.artist);
+                Song candidate = first == null ? null : neta ? new Song(first, source == null ? "" : source.artist) : new Song(first);
+                Song after = second == null ? null : neta ? new Song(second, source == null ? "" : source.artist) : new Song(second);
                 if (candidate == null || !candidate.same(after)) {
                     OfflineMusicDiagnostics.record(29, candidate == null ? 18 : 17, trace);
                     cancel(); clearProjection(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
@@ -187,8 +187,11 @@ public final class ExternalLyrics {
                             && state.getLastPositionUpdateTime() > playback.getLastPositionUpdateTime()
                             && state.getPosition() + 1000L < position(playback, state.getLastPositionUpdateTime(), candidate.duration);
                     boolean projectionOnly = changed && candidate.sameBase(song)
-                            && (source != null || previousProjection != null || candidate.sameBase(sourceBase));
-                    if (sourceBase != null && (!candidate.sameBase(sourceBase) || replay)) sourceBase = null;
+                            && (source != null || previousProjection != null);
+                    if (!candidate.sameBase(loadingBase) || replay) { loadingBase = null; loadingUntil = 0L; }
+                    if (source != null && "loading".equals(source.state) && loadingBase == null) {
+                        loadingBase = new Song(first, ""); loadingUntil = now + 2000L;
+                    }
                     if (changed || replay) {
                         OfflineMusicDiagnostics.record(29, 17, trace); cancel();
                         if (!candidate.sameBase(song) || replay) clearMetadataMemo();
@@ -203,7 +206,7 @@ public final class ExternalLyrics {
                     } else {
                         if (source != null) {
                             if (inspected == null || !inspected.same(source) || !candidate.same(inspectedSong)) {
-                                inspected = source; inspectedSong = candidate; inspectedDocument = source.document();
+                                inspected = source; inspectedSong = candidate; inspectedDocument = source.document(first);
                             }
                             source = inspected;
                             projection(source);
@@ -216,12 +219,12 @@ public final class ExternalLyrics {
                                 request = new Request(this, track, source);
                                 request.accept(sourceDocument);
                             }
-                            // A bounded marker only: never retains the original artist or lyrics after invalidation.
-                            sourceBase = new Song(first, "");
                         } else {
                             if (request != null && request.sessionInput != null) retireRequest();
-                            if (sourceBase != null && candidate.sameBase(sourceBase)) {
-                                SourceCapabilities.sessionLyrics(stamp, "暂不可用，显示媒体信息");
+                            boolean loading = source != null && "loading".equals(source.state) && now < loadingUntil;
+                            if (neta && (source == null || !source.hasArtist() || loading)) {
+                                retireRequest();
+                                SourceCapabilities.sessionLyrics(stamp, loading ? "等待源应用完整歌词" : "暂不可用，显示媒体信息");
                             } else if (search && request != null && request.retryAt > 0
                                     && now >= request.retryAt && retriesForSong < 2
                                     && state.getState() == PlaybackState.STATE_PLAYING) {
@@ -251,10 +254,12 @@ public final class ExternalLyrics {
             } finally {
                 refreshing = false;
             }
-            if (!closed && current == this && SelectionGuard.accepts(stamp)) MAIN.postDelayed(this, 1000L);
+            if (!closed && current == this && SelectionGuard.accepts(stamp) && !scheduled) {
+                scheduled = true; MAIN.postDelayed(this, 1000L);
+            }
             McLyricEngine.refreshExternal();
         }
-        @Override public void run() { refresh(); }
+        @Override public void run() { scheduled = false; refresh(); }
         LyricProtocol.Track track(Song candidate) {
             long epoch = ++generations;
             // A missing ID remains only a local search key, never an upstream identity claim.
@@ -264,7 +269,7 @@ public final class ExternalLyrics {
         void retireRequest() { if (request != null) { Request old = request; request = null; old.close(); } }
         void clearInspection() { inspected = null; inspectedSong = null; inspectedDocument = null; }
         void cancel() { retireRequest(); clearInspection(); }
-        void close() { closed = true; MAIN.removeCallbacks(this); cancel(); clearProjection(); playback = null; song = null; sourceBase = null; }
+        void close() { closed = true; MAIN.removeCallbacks(this); scheduled = false; cancel(); clearProjection(); playback = null; song = null; loadingBase = null; loadingUntil = 0L; }
     }
     private static boolean validState(PlaybackState state, long now, long duration) {
         if (state == null || duration <= 0 || duration > Integer.MAX_VALUE || state.getPosition() < 0

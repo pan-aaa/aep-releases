@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe",
+    "-cp",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car1-neta-update-coldstart-followup-20261112\\bytecode\\reader",
+    "ReadSelectedDex",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\oem-coldstart-audit-20261119\\bytecode\\original-server-presence",
+    "Lof/mediaserver/hz/service/MediaService;"
+  ],
+  "started": "2026-11-19T23:02:26.057615+08:00",
+  "ended": "2026-11-19T23:02:27.227452+08:00",
+  "exit": 1
+}

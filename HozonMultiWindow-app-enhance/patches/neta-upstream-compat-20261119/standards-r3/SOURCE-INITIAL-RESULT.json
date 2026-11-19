@@ -1,0 +1,47 @@
+{
+  "review": "neta-upstream-compat-standards-r3-source-20261119",
+  "accepted": true,
+  "verdict": "ACCEPT_SOURCE_ONLY",
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "findings": [],
+  "sourceSealSha256": "3f085b21777358d228f23c3a8844a02d4021f47e2716aac5f9f7c60ceadc9026",
+  "inputPins": "SOURCE-INPUT-PINS.json",
+  "inputPinsSha256": "a94eadfcec20feffc19752a7b8cccfa8535c5ef3f944ed695b74c7ee224a1a1a",
+  "verified": {
+    "productionSources": 49,
+    "watchedInputs": 10,
+    "candidateSources": 49,
+    "priorRevisionSources": 49,
+    "changedAgainstProduction": 2,
+    "changedAgainstR2": 1,
+    "completeDiffReconstructed": true,
+    "revisionDiffReconstructed": true,
+    "upstreamFiles": 7,
+    "upstreamGitBlobSha1Verified": true,
+    "productionBaselinePreviouslyVerified": 14737
+  },
+  "resolvedFindings": [
+    "S1 optional artist acceptance",
+    "S2 explicit source LRC identity conflict",
+    "S3 per-header version regex compilation",
+    "S4 nested artist split/normalization allocations"
+  ],
+  "integrationDriver": {
+    "path": "patches/neta-upstream-compat-mainline-20261119/integrate.py",
+    "kind": "integrationDriver",
+    "bytes": 18810,
+    "sha256": "d598fc7f3838ed86fc2bb668217dbe841ba4665bb52bdc08657bf97b42af8fdd"
+  },
+  "timingPolicy": "Two-second first-observation eligibility grace; retrieval only on next existing active observation, retaining the existing one-second polling remainder.",
+  "generatedReception": "PENDING",
+  "runtimeValidated": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "buildRunByReviewer": false,
+  "prohibitedActionsPerformed": [],
+  "report": "SOURCE-REVIEW.md"
+}

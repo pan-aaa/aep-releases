@@ -1,0 +1,49 @@
+{
+  "review": "neta-upstream-compat-standards-r3-commit-tools-20261120",
+  "accepted": true,
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "findings": [],
+  "inputPins": [
+    {
+      "path": "patches/neta-upstream-compat-mainline-20261119/prepare_commit.py",
+      "bytes": 4479,
+      "sha256": "7e52514500869b268469e608bd5a23db84a85b037e6e1256a84e8fd7fa908bf6"
+    },
+    {
+      "path": "patches/neta-upstream-compat-mainline-20261119/verify_commit.py",
+      "bytes": 3979,
+      "sha256": "1f76501554556dc6dd24363830c6a3c59888a93cf78b458e8f730b21040373ea"
+    }
+  ],
+  "scope": "Read-only exact tools review; no manifest preparation, Git staging, Git commit or production mutation executed by reviewer.",
+  "verified": {
+    "completeSourcesRead": true,
+    "syntaxAstParsed": true,
+    "prepareAssertions": 13,
+    "verifyAssertions": 22,
+    "actualGitRoot": "E:/muwindown",
+    "gitAutocrlf": "input"
+  },
+  "conclusions": [
+    "prepare_commit requires fixed base HEAD, empty index, passed static integration and no runtime/release/APK approval; it rehashes the final production inventory rows and three unrelated preserved files before writing a new manifest.",
+    "File enumeration is bounded to the four declared evidence/audit scopes, explicit changed production inputs, two specified documentation files and actual production generation report/logs. Only declared text suffixes enter. validation subtrees are excluded from general recursion and receive only the five named receipts/source plus text logs. class/dex/jar/APK and COMMIT-PATHS.z are not enumerated.",
+    "The manifest rejects paths outside the application root, forbidden .local/out/input/reference components and the three unrelated preserved files. It rejects NUL bytes and literal private-key header lines, decodes UTF-8-sig or the one named compile stderr as cp936, and preserves original bytes while calculating size/SHA256/Git blob SHA1.",
+    "COMMIT-MANIFEST.json and NUL-separated COMMIT-PATHS.z use exclusive creation. Paths are repo-relative under the independently confirmed E:/muwindown Git root. The path list is the frozen manifest set plus the manifest itself.",
+    "verify_commit rehashes every working-tree manifest member and computes the manifest raw Git blob. stage requires base HEAD, exact cached changed path set, exactly normal stage-0 mode-100644 entries and every indexed blob SHA equal to raw original bytes; CRLF/filter transformations cannot pass that blob check.",
+    "post requires HEAD parent equal to fixed base, empty index, exact commit changed path set and exact HEAD tree modes/types/raw blobs. It also reconstructs and compares the complete 14737 production inventory and rechecks the three unrelated files.",
+    "Both tools invoke read-only Git operations only. prepare writes the two manifest artifacts; verify writes no artifacts. Actual raw-byte staging/commit remains a separate root operation."
+  ],
+  "boundaries": [
+    "Accepted only at these exact tool hashes. This does not accept a not-yet-created manifest, actual staged set or future commit; root must run the stage and post gates against the frozen manifest.",
+    "The literal private-key-header check is a narrow content guard, not a general secret detector. No broader scanning assurance is inferred.",
+    "The verification supports the intended single-parent commit; it does not authorize a merge, APK build, release, device execution or playback claim."
+  ],
+  "runtimeVerified": false,
+  "releaseApproved": false,
+  "toolsExecutedByReviewer": false,
+  "gitMutationByReviewer": false
+}

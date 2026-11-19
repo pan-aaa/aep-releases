@@ -1,0 +1,258 @@
+--- target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java
++++ patches/neta-upstream-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java
+@@ -122,11 +122,11 @@
+         Request request;
+         NetaSessionLyrics.Input projection, inspected;
+         LyricDocument inspectedDocument;
+-        Song inspectedSong, sourceBase;
++        Song inspectedSong, loadingBase;
+         MediaMetadata projectedRaw, projectedMetadata;
+-        long awaitUpdate;
++        long awaitUpdate, loadingUntil;
+         int retriesForSong; // Retry budget survives pause/invalid-state cancellation; changes only for a new song/replay.
+-        boolean closed, refreshing;
++        boolean closed, refreshing, scheduled;
+         Binding(Context application, SelectionGuard.Stamp selected, MediaController actual) {
+             context = application; stamp = selected; controller = actual; token = actual.getSessionToken();
+             entry = SourceCatalog.byUi(stamp.uiId); uid = entry == null ? -1 : SourceAvailability.inspect(context, entry).uid;
+@@ -158,7 +158,7 @@
+         }
+         void refresh(boolean search) {
+             if (refreshing) return;
+-            MAIN.removeCallbacks(this);
++            if (search) { MAIN.removeCallbacks(this); scheduled = false; }
+             refreshing = true;
+             try {
+                 if (!valid()) { OfflineMusicDiagnostics.record(22, 10, trace); close(); return; }
+@@ -174,8 +174,8 @@
+                 catch (RuntimeException unavailable) { afterExtras = null; }
+                 NetaSessionLyrics.Input previousProjection = projection;
+                 NetaSessionLyrics.Input source = NetaSessionLyrics.fence(before, afterExtras);
+-                Song candidate = first == null ? null : source == null ? new Song(first) : new Song(first, source.artist);
+-                Song after = second == null ? null : source == null ? new Song(second) : new Song(second, source.artist);
++                Song candidate = first == null ? null : neta ? new Song(first, source == null ? "" : source.artist) : new Song(first);
++                Song after = second == null ? null : neta ? new Song(second, source == null ? "" : source.artist) : new Song(second);
+                 if (candidate == null || !candidate.same(after)) {
+                     OfflineMusicDiagnostics.record(29, candidate == null ? 18 : 17, trace);
+                     cancel(); clearProjection(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
+@@ -187,8 +187,11 @@
+                             && state.getLastPositionUpdateTime() > playback.getLastPositionUpdateTime()
+                             && state.getPosition() + 1000L < position(playback, state.getLastPositionUpdateTime(), candidate.duration);
+                     boolean projectionOnly = changed && candidate.sameBase(song)
+-                            && (source != null || previousProjection != null || candidate.sameBase(sourceBase));
+-                    if (sourceBase != null && (!candidate.sameBase(sourceBase) || replay)) sourceBase = null;
++                            && (source != null || previousProjection != null);
++                    if (!candidate.sameBase(loadingBase) || replay) { loadingBase = null; loadingUntil = 0L; }
++                    if (source != null && "loading".equals(source.state) && loadingBase == null) {
++                        loadingBase = new Song(first, ""); loadingUntil = now + 2000L;
++                    }
+                     if (changed || replay) {
+                         OfflineMusicDiagnostics.record(29, 17, trace); cancel();
+                         if (!candidate.sameBase(song) || replay) clearMetadataMemo();
+@@ -203,7 +206,7 @@
+                     } else {
+                         if (source != null) {
+                             if (inspected == null || !inspected.same(source) || !candidate.same(inspectedSong)) {
+-                                inspected = source; inspectedSong = candidate; inspectedDocument = source.document();
++                                inspected = source; inspectedSong = candidate; inspectedDocument = source.document(first);
+                             }
+                             source = inspected;
+                             projection(source);
+@@ -216,12 +219,12 @@
+                                 request = new Request(this, track, source);
+                                 request.accept(sourceDocument);
+                             }
+-                            // A bounded marker only: never retains the original artist or lyrics after invalidation.
+-                            sourceBase = new Song(first, "");
+                         } else {
+                             if (request != null && request.sessionInput != null) retireRequest();
+-                            if (sourceBase != null && candidate.sameBase(sourceBase)) {
+-                                SourceCapabilities.sessionLyrics(stamp, "暂不可用，显示媒体信息");
++                            boolean loading = source != null && "loading".equals(source.state) && now < loadingUntil;
++                            if (neta && (source == null || !source.hasArtist() || loading)) {
++                                retireRequest();
++                                SourceCapabilities.sessionLyrics(stamp, loading ? "等待源应用完整歌词" : "暂不可用，显示媒体信息");
+                             } else if (search && request != null && request.retryAt > 0
+                                     && now >= request.retryAt && retriesForSong < 2
+                                     && state.getState() == PlaybackState.STATE_PLAYING) {
+@@ -251,10 +254,12 @@
+             } finally {
+                 refreshing = false;
+             }
+-            if (!closed && current == this && SelectionGuard.accepts(stamp)) MAIN.postDelayed(this, 1000L);
++            if (!closed && current == this && SelectionGuard.accepts(stamp) && !scheduled) {
++                scheduled = true; MAIN.postDelayed(this, 1000L);
++            }
+             McLyricEngine.refreshExternal();
+         }
+-        @Override public void run() { refresh(); }
++        @Override public void run() { scheduled = false; refresh(); }
+         LyricProtocol.Track track(Song candidate) {
+             long epoch = ++generations;
+             // A missing ID remains only a local search key, never an upstream identity claim.
+@@ -264,7 +269,7 @@
+         void retireRequest() { if (request != null) { Request old = request; request = null; old.close(); } }
+         void clearInspection() { inspected = null; inspectedSong = null; inspectedDocument = null; }
+         void cancel() { retireRequest(); clearInspection(); }
+-        void close() { closed = true; MAIN.removeCallbacks(this); cancel(); clearProjection(); playback = null; song = null; sourceBase = null; }
++        void close() { closed = true; MAIN.removeCallbacks(this); scheduled = false; cancel(); clearProjection(); playback = null; song = null; loadingBase = null; loadingUntil = 0L; }
+     }
+     private static boolean validState(PlaybackState state, long now, long duration) {
+         if (state == null || duration <= 0 || duration > Integer.MAX_VALUE || state.getPosition() < 0
+--- target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java
++++ patches/neta-upstream-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java
+@@ -2,12 +2,17 @@
+ 
+ import android.media.MediaMetadata;
+ import android.os.Bundle;
++import java.util.Locale;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
+ 
+ /** The selected Neta session's recording document header, not a playback event protocol. */
+ final class NetaSessionLyrics {
+     static final String PACKAGE = "io.neta.music";
+     private static final String PREFIX = "io.neta.music.lyrics.";
+     private static final String LYRIC = "android.media.metadata.LYRIC";
++    private static final Pattern LENGTH = Pattern.compile("(\\d{1,3}):([0-5]?\\d)(?:[.:](\\d{1,3}))?");
++    private static final String[] VERSIONS = { "live", "伴奏", "翻唱", "升调", "降调", "remix", "dj", "sped", "slowed", "ktv", "remaster" };
+     private NetaSessionLyrics() { }
+ 
+     static final class Input {
+@@ -16,14 +21,16 @@
+             id = mediaId; state = status; artist = originalArtist; lrc = lyrics;
+         }
+         boolean sameHeader(Input other) {
+-            return other != null && id.equals(other.id) && state.equals(other.state) && artist.equals(other.artist);
++            return other != null && id.equals(other.id) && state.equals(other.state);
+         }
+         boolean same(Input other) {
+-            return sameHeader(other) && (lrc == null ? other.lrc == null : lrc.equals(other.lrc));
++            return sameHeader(other) && artist.equals(other.artist)
++                    && (lrc == null ? other.lrc == null : lrc.equals(other.lrc));
+         }
+-        LyricDocument document() {
++        boolean hasArtist() { return !artist.isEmpty(); }
++        LyricDocument document(MediaMetadata metadata) {
+             if (!"ready".equals(state) || lrc == null) return null;
+-            try { return LyricDocument.parse(lrc); }
++            try { return agrees(lrc, metadata, artist) ? LyricDocument.parse(lrc) : null; }
+             catch (RuntimeException malformed) { return null; }
+         }
+     }
+@@ -37,10 +44,11 @@
+             Object mediaId = raw.get(PREFIX + "MEDIA_ID"), state = raw.get(PREFIX + "STATE");
+             Object artist = raw.get(PREFIX + "ARTIST");
+             if (!(version instanceof Long) || ((Long) version).longValue() != 1L
+-                    || !(mediaId instanceof String) || !(state instanceof String) || !(artist instanceof String)) return null;
+-            String id = (String) mediaId, status = (String) state, original = (String) artist;
++                    || !(mediaId instanceof String) || !(state instanceof String)) return null;
++            String id = (String) mediaId, status = (String) state;
++            String original = artist instanceof String && bounded((String) artist) ? (String) artist : "";
+             if (!bounded(id) || id.indexOf(':') <= 0 || id.indexOf(':') == id.length() - 1
+-                    || !bounded(original) || !("ready".equals(status) || "loading".equals(status) || "unavailable".equals(status))) return null;
++                    || !("ready".equals(status) || "loading".equals(status) || "unavailable".equals(status))) return null;
+             CharSequence actual = metadata.getText(MediaMetadata.METADATA_KEY_MEDIA_ID);
+             if (actual == null || actual.length() > 512 || !id.contentEquals(actual)) return null;
+             Object lyric = raw.get(LYRIC);
+@@ -51,13 +59,99 @@
+ 
+     static Input fence(Input first, Input second) {
+         if (first == null || !first.sameHeader(second)) return null;
+-        return first.same(second) ? first : new Input(first.id, first.state, first.artist, null);
++        if (first.same(second)) return first;
++        String artist = first.artist.equals(second.artist) ? first.artist : "";
++        String lrc = first.lrc == null || !first.lrc.equals(second.lrc) ? null : first.lrc;
++        return new Input(first.id, first.state, artist, lrc);
+     }
+ 
+     static MediaMetadata restoreArtist(MediaMetadata raw, Input identity) {
++        if (!identity.hasArtist()) return raw;
+         CharSequence artist = raw.getText(MediaMetadata.METADATA_KEY_ARTIST);
+         if (artist != null && identity.artist.contentEquals(artist)) return raw;
+         return new MediaMetadata.Builder(raw).putString(MediaMetadata.METADATA_KEY_ARTIST, identity.artist).build();
++    }
++
++    /** A source-document rejection boundary, independent of empirical search matching. */
++    private static boolean agrees(String lrc, MediaMetadata metadata, String artist) {
++        CharSequence name = metadata.getText(MediaMetadata.METADATA_KEY_TITLE);
++        String title = name == null || name.length() > 512 ? "" : name.toString();
++        int expectedVersions = versions(title);
++        long duration = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
++        for (int start = 0; start < lrc.length();) {
++            int end = lrc.indexOf('\n', start);
++            if (end < 0) end = lrc.length();
++            String line = lrc.substring(start, end).trim();
++            start = end + 1;
++            if (line.startsWith("\uFEFF")) line = line.substring(1).trim();
++            if (!line.startsWith("[") || !line.endsWith("]")) continue;
++            int colon = line.indexOf(':');
++            if (colon <= 1) continue;
++            String key = line.substring(1, colon).trim().toLowerCase(Locale.ROOT);
++            if (!"ti".equals(key) && !"ar".equals(key) && !"length".equals(key)) continue;
++            String value = line.substring(colon + 1, line.length() - 1).trim();
++            if (value.isEmpty()) continue;
++            if (!bounded(value)) return false;
++            if ("ti".equals(key)) {
++                if (!compatible(title, value)) return false;
++                int actualVersions = versions(value);
++                if (actualVersions != 0 && actualVersions != expectedVersions) return false;
++            }
++            if ("ar".equals(key) && !compatibleArtist(artist, value)) return false;
++            if ("length".equals(key) && duration > 0) {
++                Matcher time = LENGTH.matcher(value);
++                if (time.matches()) {
++                    String fraction = time.group(3);
++                    long millis = fraction == null ? 0L : Long.parseLong(fraction) * (fraction.length() == 1 ? 100L : fraction.length() == 2 ? 10L : 1L);
++                    long length = Long.parseLong(time.group(1)) * 60000L + Long.parseLong(time.group(2)) * 1000L + millis;
++                    if (Math.abs(length - duration) > Math.max(15000L, duration / 10L)) return false;
++                }
++            }
++        }
++        return true;
++    }
++
++    private static boolean compatible(String expected, String actual) {
++        String left = normalized(expected), right = normalized(actual);
++        return left.isEmpty() || right.isEmpty() || left.contains(right) || right.contains(left);
++    }
++
++    private static boolean compatibleArtist(String expected, String actual) {
++        if (compatible(expected, actual)) return true;
++        String separator = "(?i)\\s+(?:feat\\.?|ft\\.?|featuring|with)\\s+|[/\\\\&、,，;；+×]";
++        for (String left : expected.split(separator)) for (String right : actual.split(separator)) {
++            if (!normalized(left).isEmpty() && !normalized(right).isEmpty() && compatible(left, right)) return true;
++        }
++        return false;
++    }
++
++    private static String normalized(String value) {
++        String lower = value.toLowerCase(Locale.ROOT);
++        StringBuilder text = new StringBuilder(lower.length());
++        for (int i = 0; i < lower.length(); i++) if (Character.isLetterOrDigit(lower.charAt(i))) text.append(lower.charAt(i));
++        return text.toString();
++    }
++
++    private static int versions(String value) {
++        String lower = value.toLowerCase(Locale.ROOT);
++        int result = lower.contains("现场") ? 1 : 0;
++        for (int i = 0; i < VERSIONS.length; i++) {
++            String version = VERSIONS[i];
++            boolean found = version.charAt(0) > 127 ? lower.contains(version)
++                    : versionWord(lower, version);
++            if (found) result |= 1 << i;
++        }
++        return result;
++    }
++
++    private static boolean versionWord(String text, String version) {
++        for (int at = text.indexOf(version); at >= 0; at = text.indexOf(version, at + 1)) {
++            int end = at + version.length();
++            boolean left = at > 0 && text.charAt(at - 1) >= 'a' && text.charAt(at - 1) <= 'z';
++            boolean right = end < text.length() && text.charAt(end) >= 'a' && text.charAt(end) <= 'z';
++            if (!left && !right) return true;
++        }
++        return false;
+     }
+ 
+     private static boolean bounded(String value) {

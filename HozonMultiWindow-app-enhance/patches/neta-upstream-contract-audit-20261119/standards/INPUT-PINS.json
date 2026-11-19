@@ -1,0 +1,167 @@
+{
+  "audit": "neta-upstream-contract-standards-20261119",
+  "date": "2026-11-19",
+  "localHead": "596b4ec1a9f8df217f050b14a39d6e97d23219b5",
+  "upstream": {
+    "repository": "https://github.com/neta-is-ok/neta-car-music",
+    "commit": "4b7c9d7aba59d4d3596b95babd1fc4b08e6f1d2f",
+    "commitDate": "2026-11-19T14:23:31Z",
+    "archiveUrl": "https://codeload.github.com/neta-is-ok/neta-car-music/zip/4b7c9d7aba59d4d3596b95babd1fc4b08e6f1d2f",
+    "archiveSha256": "a6ecad12e2bec9a72bcb5243830ece0f115100f622c5f2cc6f00740e4962738f",
+    "archiveBytes": 5143843
+  },
+  "upstreamDocumentation": {
+    "requestedPath": "docs/desktop-lyrics-integration.md",
+    "presentInPinnedSnapshot": false,
+    "basisUsed": [
+      "README.md:50-66",
+      "app/src/main/java/io/neta/music/playback/SessionLyrics.kt:15-87"
+    ]
+  },
+  "execution": {
+    "upstreamCode": false,
+    "candidateCode": false,
+    "tests": false,
+    "build": false,
+    "device": false,
+    "productionWrites": false,
+    "metadataWrites": false,
+    "gitWrites": false,
+    "sharedLogWrites": false
+  },
+  "inputs": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "kind": "local",
+      "bytes": 3706,
+      "sha256": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737",
+      "lineCount": 68
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "kind": "local",
+      "bytes": 31813,
+      "sha256": "cfd450e1801450dbf0ab281f3b8c4fe66839a87ccc42b60e1fdf1539267d4e85",
+      "lineCount": 496
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "kind": "local",
+      "bytes": 31180,
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+      "lineCount": 470
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "kind": "local",
+      "bytes": 5816,
+      "sha256": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+      "lineCount": 96
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "kind": "local",
+      "bytes": 7047,
+      "sha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be",
+      "lineCount": 161
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "kind": "local",
+      "bytes": 15613,
+      "sha256": "86411622928c1551ddbc23b173bab61b4b251560930112406701a787ee3b7077",
+      "lineCount": 292
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "kind": "local",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30",
+      "lineCount": 76
+    },
+    {
+      "path": "docs/media-neta-session-lyrics-20261119.md",
+      "kind": "local",
+      "bytes": 6517,
+      "sha256": "436c2b80264ae24e39d79b6b6fc2d17b6f91e6fbb2c59f79ccf9ef6838383b13",
+      "lineCount": 47
+    },
+    {
+      "path": "patches/neta-upstream-contract-audit-20261119/root/UPSTREAM-SNAPSHOT.json",
+      "kind": "local",
+      "bytes": 234978,
+      "sha256": "4857226b39374321dd923d30a13102296e681694ffc11ce924720d3fefb68cea",
+      "lineCount": 4902
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/README.md",
+      "kind": "upstream",
+      "bytes": 11263,
+      "sha256": "68b70b1e8c742ce89256beeb5464b4e64535ca6f26023ce13cdaf20f21948d1e",
+      "lineCount": 132,
+      "upstreamPath": "README.md",
+      "gitBlobSha1": "df1a1f45f4a3f287f84bc348dcaf15d96a723360",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/playback/SessionLyrics.kt",
+      "kind": "upstream",
+      "bytes": 4245,
+      "sha256": "d1a3ee83a9a848da60bb31dc79a3b2934760221b939f3e833cb04129ccc46edb",
+      "lineCount": 89,
+      "upstreamPath": "app/src/main/java/io/neta/music/playback/SessionLyrics.kt",
+      "gitBlobSha1": "3c357aaba905c8d5b6de53a86649b506d9c1f07f",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/playback/PlaybackService.kt",
+      "kind": "upstream",
+      "bytes": 31019,
+      "sha256": "dbbf0bfa22237cdf5eb455e67212923d25f4fcde2f52a97aaae92910ee7a1ad2",
+      "lineCount": 613,
+      "upstreamPath": "app/src/main/java/io/neta/music/playback/PlaybackService.kt",
+      "gitBlobSha1": "af8f5b55c429ab91fc3e08d5a89e87394ec2a93d",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/data/Models.kt",
+      "kind": "upstream",
+      "bytes": 5624,
+      "sha256": "3b885352a47cc3459a313553dee333fa7ea5a8ed1365747c99dd1274fdf44a40",
+      "lineCount": 141,
+      "upstreamPath": "app/src/main/java/io/neta/music/data/Models.kt",
+      "gitBlobSha1": "6dacfc682f1824fd9fe8d1243f73940f1373a560",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/ui/MusicViewModel.kt",
+      "kind": "upstream",
+      "bytes": 334391,
+      "sha256": "cbf2c5a15194cdda56c7c35d921dfdf808685ae65b23f5ab3e20b175013b5ba3",
+      "lineCount": 6804,
+      "upstreamPath": "app/src/main/java/io/neta/music/ui/MusicViewModel.kt",
+      "gitBlobSha1": "144e21572f744fd6d5ead7e4c043322c25f8f93e",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/data/lyrics/LyricsFallback.kt",
+      "kind": "upstream",
+      "bytes": 5068,
+      "sha256": "028ec8da1dfc37d4021a8cf5dbc6d6c0f8906e3579eaca164e3f37b49eb79904",
+      "lineCount": 115,
+      "upstreamPath": "app/src/main/java/io/neta/music/data/lyrics/LyricsFallback.kt",
+      "gitBlobSha1": "dd174ccd8ac12a100ffef567ea68f699d1873aee",
+      "matchesSnapshot": true
+    },
+    {
+      "path": ".work/upstream-neta-music-20261119/source/app/src/main/java/io/neta/music/data/lyrics/OnlineLyricsSources.kt",
+      "kind": "upstream",
+      "bytes": 22959,
+      "sha256": "ced61019e9ffe4686334ed9f30335cbcba9beb68fe780c27317bf9f7465e6e99",
+      "lineCount": 432,
+      "upstreamPath": "app/src/main/java/io/neta/music/data/lyrics/OnlineLyricsSources.kt",
+      "gitBlobSha1": "ac4fcbcb98daab713a9ccc71e8ed3818263cdaf7",
+      "matchesSnapshot": true
+    }
+  ]
+}

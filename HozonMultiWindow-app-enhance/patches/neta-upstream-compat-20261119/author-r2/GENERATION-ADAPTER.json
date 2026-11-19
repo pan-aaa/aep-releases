@@ -1,0 +1,39 @@
+{
+  "template": {
+    "path": "scripts/regenerate_features.py",
+    "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260"
+  },
+  "adapter": {
+    "path": "patches/neta-upstream-compat-20261119/author-r2/regenerate_candidate.py",
+    "sha256": "42d6e529809e3f0b79e167ce9e9d91c35c75a788783a9ae6345d6835243622dd"
+  },
+  "bindings": [
+    {
+      "before": "sys.dont_write_bytecode = True",
+      "after": "sys.dont_write_bytecode = True\nsys.path.insert(0, 'E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\scripts')",
+      "occurrences": 1
+    },
+    {
+      "before": "src_root = ROOT / \"target/java\"",
+      "after": "src_root = Path('E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\patches\\\\neta-upstream-compat-20261119\\\\author-r2\\\\candidate\\\\target\\\\java')",
+      "occurrences": 1
+    },
+    {
+      "before": "tempfile.mkdtemp(prefix=\"feature-generation-\", dir=ROOT / \".work\")",
+      "after": "tempfile.mkdtemp(prefix=\"candidate-generation-\", dir=Path('E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\patches\\\\neta-upstream-compat-20261119\\\\author-r2'))",
+      "occurrences": 1
+    },
+    {
+      "before": "*class_files])",
+      "after": "*[p.relative_to(work) for p in class_files]])",
+      "occurrences": 2
+    }
+  ],
+  "guardCount": 31,
+  "guardsAstIdentical": true,
+  "runFunctionAstIdentical": true,
+  "installArgumentUsed": false,
+  "sourceSealSha256": "8abbb5b80c7f5a732a3da1a00e8737a0e0df5605ea050c4a99494a8df9151afb",
+  "productionWrites": false,
+  "expectedInstalled": false
+}

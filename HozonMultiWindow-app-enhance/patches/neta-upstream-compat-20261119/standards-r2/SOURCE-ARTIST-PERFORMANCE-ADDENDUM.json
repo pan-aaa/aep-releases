@@ -1,0 +1,30 @@
+{
+  "review": "neta-upstream-compat-r2-artist-performance-addendum-20261119",
+  "accepted": false,
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 0
+  },
+  "findings": [
+    {
+      "id": "S4",
+      "priority": 2,
+      "title": "Collaboration artist comparison repeatedly splits and normalizes inside nested loops",
+      "file": "patches/neta-upstream-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "start": 121,
+      "end": 123,
+      "reason": "String.split on the actual string is evaluated for every expected token and recompiles the separator pattern; each nonempty token pair computes normalized strings for both emptiness guards and recomputes both again in compatible. Bounded 512-character artists can have many separated tokens, so one source ar comparison can multiply regex work and StringBuilder/string allocations on the selected-session main thread.",
+      "minimumDirection": "Precompile the separator once; split each side once, normalize each token once, omit only empty normalized tokens, and compare already-normalized nonempty tokens by the same bidirectional containment. Preserve the existing whole-string compatibility/empty-identity short circuit and collaboration semantics."
+    }
+  ],
+  "withdrawsSourceAcceptanceForSha256": "b1989ad2014531c349f3a4cdd71e7161d6e09963fb1bc835c8ae687b08642630",
+  "sourceSealSha256": "8abbb5b80c7f5a732a3da1a00e8737a0e0df5605ea050c4a99494a8df9151afb",
+  "historicalSourceReceiptsRemainUnchanged": true,
+  "generatedReception": "ON_HOLD",
+  "nextReviewDirectory": "patches/neta-upstream-compat-20261119/standards-r3",
+  "analysisOnly": true,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "productionWrites": false
+}

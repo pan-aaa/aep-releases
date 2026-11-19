@@ -1,0 +1,35 @@
+{
+  "axis": "Spec",
+  "revision": "r2",
+  "verdict": "REJECT_SOURCE_R2_SUPERSEDED",
+  "accepted": false,
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 0
+  },
+  "findings": [
+    {
+      "id": "S-LYRICS-R2-01",
+      "priority": "P2",
+      "file": "patches/neta-upstream-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "start": 121,
+      "end": 123,
+      "title": "Repeated split and normalization in the main-thread artist-tag cross product",
+      "body": "The nested enhanced-for reevaluates actual.split(separator) for every expected token, so the fixed complex separator is repeatedly compiled and the same actual tokens are repeatedly allocated. Each token pair then normalizes both tokens for emptiness and again inside compatible. Original artist and tag values both allow 512 characters; two long collaboration lists sharing only their last token can make every duplicated ar tag traverse roughly 255 by 255 token pairs while still accepting. The full 65536-character body is scanned before LyricDocument line limits. Use one static precompiled separator, split each side once, normalize each token once, then compare only pre-normalized nonempty token strings. Preserve case/containment/separator semantics. This is a static responsiveness defect; no observed freeze or ANR is claimed."
+    }
+  ],
+  "inputPins": "SOURCE-INPUT-PINS.json",
+  "sourceSealSha256": "8abbb5b80c7f5a732a3da1a00e8737a0e0df5605ea050c4a99494a8df9151afb",
+  "sourceClosure": 49,
+  "changedSourceFiles": 2,
+  "r1FindingResolved": true,
+  "awaitingRevision": "author-r3",
+  "runtimeVerified": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "productionWrites": false,
+  "generationExecuted": false,
+  "packagingExecuted": false,
+  "deviceOperations": 0
+}

@@ -1,0 +1,449 @@
+{
+  "audit_date": "2026-11-19",
+  "declared_head": "596b4ec1a9f8df217f050b14a39d6e97d23219b5",
+  "head_basis": "provided by parent; no git mutation or git command used by this audit",
+  "scope": "read-only audit; output writes confined to patches/oem-coldstart-audit-20261119",
+  "original_apk": {
+    "path": "input/original.apk",
+    "bytes": 206714938,
+    "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+  },
+  "files": [
+    {
+      "path": ".tools/apktool/apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/APK-INPUTS.json",
+      "bytes": 656,
+      "sha256": "10f3999e8f87143def08aba3e8e3f8bd75643abdc307f8b53c5342e671f15461"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager$1.smali",
+      "bytes": 399,
+      "sha256": "9e57fae13a2b3c8870a62dae572175761e9bf0801c5ceef64da143bcbb064a97"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager$Holder.smali",
+      "bytes": 1336,
+      "sha256": "6d22a0e70b1ca98521264b5a8e37769300fe0e8512cc0c4055b0f2677d2881b0"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "bytes": 22067,
+      "sha256": "e268f15f47097c46ad2caaa938b4765b4da1cc31087262b727b0c2ec6eaefc2c"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "bytes": 12070,
+      "sha256": "5f2d08fd211d52bb3da5169a27f6d66b720a2eece596aac5e82fcae452f78837"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "bytes": 6121,
+      "sha256": "334c0964a586640149baf0d026052a2fff0acaf0e5cc708716b945c12e475f26"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "bytes": 6597,
+      "sha256": "0169a632db74d2407321a482e64246d7472fbf45e9c67b7303f3123d9973ef76"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "bytes": 4690,
+      "sha256": "9da2d4be6648b3325671731aabd6bc730914a309005cc6a5786d0c39aeacd6bc"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "bytes": 27611,
+      "sha256": "47bdcce66f3a417a4b78b2ddc51e54ad70497dc79b9bc3dfc383dbc681d727ee"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",
+      "bytes": 2282,
+      "sha256": "15bac4fd18303f19d0a5192d21e637b0acf279f77b357353d11d76c37af76192"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "bytes": 12678,
+      "sha256": "31898b7e4cbdeac8b6f3f4f86a48c5a9cd39d0f3cb4a1638a7c96afaa835f4ec"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.smali",
+      "bytes": 1408,
+      "sha256": "d3b2a585e5dd99f4460ae1411e7a084266ed8ed1b80081b88bfedac4b199f72d"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "bytes": 78998,
+      "sha256": "ca4896fdaa66751ab65bdb2730dad84ae8345dd06c5bd5587cd0ccea98a587c6"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$1.smali",
+      "bytes": 2230,
+      "sha256": "c1fda44dcad57ce706696b427c94c417dd4d9bfbdc6fa22af8a627729ac3bc8d"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "bytes": 5593,
+      "sha256": "e7e0a1f452bfb56c0b2c0deb30604a04c846476b07c8a641806d94f625720085"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "bytes": 3206,
+      "sha256": "cea0780fc6681d7a13ad8ebd15abd1468c14b1754218d59179169e01c33e5fe3"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "bytes": 1599,
+      "sha256": "5bdc07df75078f2e8f1b629d0fd759135efc58f22cb3f7c9ce425b4156c410cc"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$HelpHolder.smali",
+      "bytes": 1451,
+      "sha256": "49ce46c86d18e6ce66552d3f7a4c98f60317983521110b989366477e20a4d465"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect.smali",
+      "bytes": 569,
+      "sha256": "aad1ff878f273a21f0f631a6e51b7f5c53f5e58b4246c65bbd9914ea2107aa97"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original/classes3.dex/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "bytes": 51766,
+      "sha256": "7e0e7818d1f64557d4c4580373b4e208bf6548941882d80d4dd34d6f6709cbf9"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.smali",
+      "bytes": 8207,
+      "sha256": "9b20ead0fde80616866ef9b7d0c58b2fb069580977a15444ccfb81350a4211ec"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "bytes": 1697,
+      "sha256": "22e9e9c2f3699285d151b5fb063bbbb46e3d18ecb4baf85e46c26e105221cd89"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "bytes": 4420,
+      "sha256": "c9f59d029429bd4ea1f4b8ae7ff59f52c43c6ca5ea08c75ce6a212a89cc40cc6"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "bytes": 4892,
+      "sha256": "cbe472cff33e4d37e1b9036c5c46999be9520eea068f81967ca657583402cd3f"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "bytes": 23372,
+      "sha256": "0f2ac6c90c6f53acad0a2d88e6465b25ff2aa0affd3906a2a276af1bfb2a87dd"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/original-extra/classes3.dex/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "bytes": 165998,
+      "sha256": "a19061a4fbd5610862ad9ab87d013b46cc7dc603a79baf66bcc1cef806626fa5"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original-extra.receipt.json",
+      "bytes": 823,
+      "sha256": "2ef804332b398c882d4ae47d590c1044d043e65489f05d963f0ee7f4451d5ce3"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original-extra.stdout.txt",
+      "bytes": 1035,
+      "sha256": "b776a93629b7056a9be5697bab24291bde18a52c1679822ab52fa244d2b84a25"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original.receipt.json",
+      "bytes": 880,
+      "sha256": "9471e1ad121e38d712518663cbe4217ad9f9e3303a93b8a0f26e0593cf12760f"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/read-original.stdout.txt",
+      "bytes": 1574,
+      "sha256": "c9311ea3913a80188babc91cf132fc200383587568ef202d58074a8456fb5b46"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/bytecode/reader/ReadSelectedDex.class",
+      "bytes": 4583,
+      "sha256": "4ad5a34e2d63397e4cb93bb6c45b55c58e9b08f6e55653885d24df8a15491656"
+    },
+    {
+      "path": "patches/car1-neta-update-coldstart-followup-20261112/CROSS-APP-OEM.md",
+      "bytes": 6561,
+      "sha256": "683db3483b15916c218a021dd492b5b3ec5ad97b9dc5fc2a2b604f52eb329e05"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/REPORT.md",
+      "bytes": 9385,
+      "sha256": "03da9bcfafa4eac81f14e03979ab00fb8511ab064e81df85da66d8bfd0892780"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+      "bytes": 17698,
+      "sha256": "5d46c37bcae07a09534870b4bde40ca559f1f10ed627deb2aa4bb9d6b6dcfe8c"
+    },
+    {
+      "path": "patches/v225-follow-album-closure-chat-20261115/REPORT.md",
+      "bytes": 15401,
+      "sha256": "6c52edfa14c7ef800a7d7e52881f84be8e4931ed11a8b31b9a71078f87e630b1"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "bytes": 164724,
+      "sha256": "9381e28ac7e7cb6f5f4671ab9127f096591c53fbb8cf611bba9fef57267df981"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.smali",
+      "bytes": 8198,
+      "sha256": "d0d02e5c6ec75dc46b88a1bc50fe438748e1f45cf68bf0229bd6e22d8f1b7420"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "bytes": 2343,
+      "sha256": "fad3619bf99c65a0905cb1860f4a89f8d6e410981f5b9d6ee5f7c1b11c420512"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "bytes": 5138,
+      "sha256": "ca5a41f3dd1a94886589b64beaed3c1339e92a175874d371b5aef9cb41590806"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
+      "bytes": 6958,
+      "sha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
+      "bytes": 23656,
+      "sha256": "1229e49e20191a614c430c5469192e48e46f6b84c35dd083c4f55ece7308e821"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "bytes": 166768,
+      "sha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager$1.smali",
+      "bytes": 399,
+      "sha256": "9e57fae13a2b3c8870a62dae572175761e9bf0801c5ceef64da143bcbb064a97"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager$Holder.smali",
+      "bytes": 1330,
+      "sha256": "5464cee9b8d15da638a92b1b9f3d7bced37b7fa91e350b40931791e78dca2e2c"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "bytes": 23372,
+      "sha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "bytes": 11992,
+      "sha256": "d3869c5de3688280eecb2753ee3943f7f090878be027cd92fbf47c8e9c725673"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "bytes": 6106,
+      "sha256": "1fd43424e628b20721ee700667ffb64222e49b1ed3a71e9988a032f1f72491bc"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "bytes": 6582,
+      "sha256": "6c3b9d5d329b0fe83b7d0816b3fd176e9a9e0c7bb6d91f40bf8c81ff9c467a49"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "bytes": 4682,
+      "sha256": "5fa9e286c786e21252ac4edc858f26f61254f8c76003780e78394d604c455f54"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "bytes": 28732,
+      "sha256": "f60209992bf02207c77b121de7d162e5fb52782eae060d6f318005acf4ea4e7f"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",
+      "bytes": 2276,
+      "sha256": "ce53f7192df8fe5a3d33be4a8bff3aea98e4113c9a7c764fa1ec8112ffe3d4f9"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "bytes": 12632,
+      "sha256": "0407ff8ad32a06b1a0d86cca3e002542de9c18458f98904896ee53dee751d56c"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.smali",
+      "bytes": 1402,
+      "sha256": "0239801861190fd1a664322441dbc66422caf7da5b6cf6dfb0be68c7fa8a875e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "bytes": 85121,
+      "sha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$1.smali",
+      "bytes": 2224,
+      "sha256": "d0216a7f6f510f776b92ef6fbb58845055121b03b227fb4d12ac3ec20fd5ddce"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$2.smali",
+      "bytes": 6402,
+      "sha256": "ed3ab96359b75c11bc6ef08c3ad805c5502b6ecb76f4b7cfe05c7c49fe02f30e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$3.smali",
+      "bytes": 3989,
+      "sha256": "18649fb097f1bbff4e42e9cb198179bfa818c4fcf735ba512457780267bb6e0f"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$DelayRunnable.smali",
+      "bytes": 2289,
+      "sha256": "69fd3d2dd07b53c791c2cd1458504501f3e535cc750f2353c49e06af6244afd7"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$HelpHolder.smali",
+      "bytes": 1445,
+      "sha256": "fe625ce041cb0f3068d32f4a24b69e0b06e8635fcb191d9adef98b87b0e65b86"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$OnAudioSourceSelect.smali",
+      "bytes": 569,
+      "sha256": "aad1ff878f273a21f0f631a6e51b7f5c53f5e58b4246c65bbd9914ea2107aa97"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "bytes": 40366,
+      "sha256": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 31180,
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "bytes": 18955,
+      "sha256": "91942d40d9557ff94f32f6d50fe17d888eeb518aad6ff16b42f637ff540e85f4"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 27195,
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "bytes": 32326,
+      "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "bytes": 9533,
+      "sha256": "2b60c08b4c27e42996511653eba5c8c2b73920067121df8b2f1d690d2da2f149"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 19866,
+      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "bytes": 15790,
+      "sha256": "e742bb6f3413cb5adf7e229e8c8dbb9e5d42b6f8ba49d847d642dcf197242251"
+    }
+  ],
+  "reference_roots": {
+    "reference": "empty; reference/decoded absent",
+    "work/ref-decoded": "enhanced-payload.apk 2.11.1; rejected as stock provenance",
+    "work/dec2100": "unsigned-2100.apk and dex mismatch; rejected as stock provenance",
+    "work/dec-stock2100": "original.apk 2.10.0 and all three dex match original APK; no smali"
+  },
+  "original_dex": [
+    {
+      "member": "classes.dex",
+      "bytes": 6978400,
+      "sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27"
+    },
+    {
+      "member": "classes2.dex",
+      "bytes": 2016460,
+      "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c"
+    },
+    {
+      "member": "classes3.dex",
+      "bytes": 5138488,
+      "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592"
+    }
+  ],
+  "new_original_activity": {
+    "path": "patches/oem-coldstart-audit-20261119/bytecode/original-activity/classes2.dex/com/hozonauto/multiwindow/MainActivity.smali",
+    "bytes": 158284,
+    "sha256": "e69f3b0594b9359f5cb2ccce21f2442cd110462cd1662ec7494bacc4da9be1b4",
+    "provenance": "this audit read-original-activity.receipt.json; exact descriptor from original.apk classes2.dex"
+  },
+  "inspected_provenance_root_files": [
+    {
+      "path": ".work/ref-decoded/apktool.yml",
+      "bytes": 1674,
+      "sha256": "e066106b65ce0efb2bac010ae804cbbb522e6cb171398fb37dc8d56751148d3f"
+    },
+    {
+      "path": ".work/dec-stock2100/apktool.yml",
+      "bytes": 10408,
+      "sha256": "d339d98326772e9954d12af3933a7fc6f5567a30e754c60bc4211cd9d142be2b"
+    },
+    {
+      "path": ".work/dec-stock2100/classes.dex",
+      "bytes": 6978400,
+      "sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27"
+    },
+    {
+      "path": ".work/dec-stock2100/classes2.dex",
+      "bytes": 2016460,
+      "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c"
+    },
+    {
+      "path": ".work/dec-stock2100/classes3.dex",
+      "bytes": 5138488,
+      "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592"
+    },
+    {
+      "path": ".work/dec2100/apktool.yml",
+      "bytes": 1994,
+      "sha256": "3433a2ba0b400491111b478e63d5d46af50fd469d8178f08b56338dba08ccac9"
+    },
+    {
+      "path": ".work/dec2100/classes.dex",
+      "bytes": 6988040,
+      "sha256": "ebf7ce99410e2bb331c224a75ab798badcb524cf66f43fed7ed65ab45d26d9ab"
+    },
+    {
+      "path": ".work/dec2100/classes2.dex",
+      "bytes": 2025056,
+      "sha256": "596d8a7e66f21c8442b942d0babfe5802bebd91cbde8728a685b350082d3edaf"
+    },
+    {
+      "path": ".work/dec2100/classes3.dex",
+      "bytes": 5166372,
+      "sha256": "cddf4b969a53b5db80c2cee7e4f370cf8ac625d55f4b08801f68c007327838ec"
+    }
+  ]
+}

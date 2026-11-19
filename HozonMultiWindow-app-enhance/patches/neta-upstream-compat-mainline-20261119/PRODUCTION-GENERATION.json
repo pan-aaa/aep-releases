@@ -1,0 +1,29 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-upstream-compat-mainline-20261119\\regenerate_features_relative.py",
+    "--install"
+  ],
+  "exitCode": 0,
+  "productionGeneratorExecutions": 1,
+  "adapter": {
+    "path": "patches/neta-upstream-compat-mainline-20261119/regenerate_features_relative.py",
+    "sha256": "28430e6a7e0d87bbde272f3057014aef8c1f8ffb84b663de995093b92bd2b24c",
+    "bytes": 2335
+  },
+  "adapterTemplate": {
+    "path": "patches/neta-session-lyrics-mainline-20261119/regenerate_features_relative_r2.py",
+    "sha256": "ab108a2081cbc4f39d3b4181d447b71e74d66f17fdf2df3a505db93e09e6c907",
+    "bytes": 2335
+  },
+  "application": {
+    "path": "patches/neta-upstream-compat-mainline-20261119/APPLICATION.json",
+    "sha256": "a6d6d937a1174652f905ba5ed679bf176b37c6e0df0c4208aecda946f41a776a",
+    "bytes": 2945
+  },
+  "report": ".work/feature-generation-aa2jlx1e/report.json",
+  "sha256": "0d7c2e1b4eed5619d920b2c6cbef93f19d62ee12b724028c52e588de7d7123f2"
+}

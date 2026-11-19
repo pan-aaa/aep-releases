@@ -1,0 +1,21 @@
+# R3 integration driver Spec review
+
+Verdict: `ACCEPT_INTEGRATOR_STATIC_R3`, no P1/P2/P3 findings. Driver SHA256: `9b375d15097ffd509598c15da9102f4e3193226807fefb184469addb206b45ca`. The driver was read and parsed only, never executed by this reviewer. The initial final-receipt schema mismatch was reported and fixed before this acceptance. The pinned final driver now checks staticStatus=passed and authorStaticAccepted=true, and binds exact final VERIFICATION `740850a8...` and candidate generation `753cdcbb...` hashes plus the matching artifact row.
+
+## Apply and generation gates
+
+apply requires the fixed baseline HEAD, exact 14737-file baseline inventory, empty staging, and separate r3 SOURCE/GENERATED acceptances from both Standards and Spec with zero findings. Every referenced source/generated input pin is rechecked before mutation. The exact r3 source seal, 49-source/211-class isolated report, real SDK/host ABI, strict readback, existing generated hashes and five successful validation commands are checked. It backs up the release plan and two source files, writes only the two sealed source bodies, preserves three unrelated files, and verifies the complete inventory has exactly those two source changes.
+
+generate uses the accepted existing production relative-argument adapter at fixed SHA `ab108a20...`; its only textual change is attempt accounting 2 to 1. The unchanged original generator is itself pinned at `0e342581...`. The production --install call uses the complete reviewed source closure and records one invocation. It cannot silently retry over an existing receipt/output. This stage generates smali and performs no APK packaging or device action.
+
+## Inspect and validation gates
+
+inspect checks every production source equals the isolated source closure, every production class equals both the isolated generated hash and installed target body, and the exact same 211 owner set exists in the prior generation. All reports must pass with successful command exits, no stubs, no unresolved classes, and no static errors. The exact existing canonical AST nodes retain the current production normalization policy. Semantic changes are constrained to ExternalLyrics/NetaSessionLyrics families. The existing production validator is reused with only the execution receipt filename adaptation; its inner strict owner validator is fixed by SHA `b122ca2c...` and binds only the new generation path/hash. Actual SDK/host ABI and API28 assembled readback policy remain unchanged. The generation/validator templates and static dependencies are also pinned in GENERATED-INPUT-PINS so the initial apply gate locks them.
+
+## Finalize and release boundary
+
+finalize requires matching actual production generation/validation hashes, 211 selected classes, 11316 host definitions, 6270 SDK definitions, five zero-exit validation commands, empty ABI errors/unresolved members, empty mismatch file and exact assembled DEX hash. It separately requires future PRODUCTION-RECEPTION from both axes, accepted=true, zero P1/P2/P3/findings, matching generation hash, and pins covering the exact production generation, delta receipt, final driver, validator and four validation receipts. This review does not substitute for those future receptions.
+
+The release plan must be byte-identical to its backup and reviewed=false before finalization. The cumulative decoded set must equal the existing 252 allowed changes. Only actual raw generated delta rows may update after hashes/method delta/outside-method hashes; updated rows must equal that delta set. Only allowedChanges and featureGeneration keys may change. Full inventory changes are constrained to the two source files and exact generated delta bodies before the plan update. Existing version, allowed-change, feature-generation, and 14 historical protected host checks run before writing. The final receipt explicitly retains reviewed=false, releaseApproved=false, fullApkBuilt=false, runtimeVerified=false, incidentRootCauseConfirmed=false and zero device operations.
+
+The initial source/generation static reception therefore permits the root-owned bounded integration sequence. It provides no blanket approval of future output, release readiness, runtime behavior or incident cause.

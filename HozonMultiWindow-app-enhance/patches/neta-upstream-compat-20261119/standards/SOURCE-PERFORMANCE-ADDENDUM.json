@@ -1,0 +1,40 @@
+{
+  "review": "neta-upstream-compat-source-performance-addendum-20261119",
+  "accepted": false,
+  "supersedesAcceptanceForSourceSha256": "3e8d818447f2bd4afbc397022d5e32e3c32c5ed4a8f66b93524481b68680028c",
+  "sourceSealSha256": "c4de9d5dd07b396e5c07387b091ba045d1f3ff55bfc5c3a58b72841e6034440e",
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 0
+  },
+  "findings": [
+    {
+      "id": "S3",
+      "priority": 2,
+      "title": "Repeated LRC title headers repeatedly compile version patterns on the main thread",
+      "file": "patches/neta-upstream-compat-20261119/author/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "start": 95,
+      "end": 95,
+      "relatedLines": [
+        [
+          80,
+          106
+        ],
+        [
+          131,
+          138
+        ]
+      ],
+      "reason": "agrees scans the bounded 65536-character body before the timed parser checks its 1024-line limit. Every ti header calls versions(value), and a recognized version calls versions(value) again and versions(title); each versions call compiles seven English-token patterns. Repeated accepted title headers can therefore cause tens of thousands of regex compilations on the selected-session main-thread refresh path, including for a body subsequently rejected by the line-count check.",
+      "minimumDirection": "Compile the finite version-token patterns once, or use equivalent non-regex boundary scanning; compute expected-title version mask once per agrees call and each actual ti mask once. Preserve existing token boundaries, version masks, header acceptance, resource limits and empirical matching gates."
+    }
+  ],
+  "sourceReviewDisposition": "The earlier SOURCE-* files remain immutable evidence for the initial review; this addendum withdraws their source acceptance for the named candidate bytes pending bounded performance repair and a new source seal.",
+  "generatedReception": "ON_HOLD",
+  "analysisOnly": true,
+  "syntheticInputsExecuted": false,
+  "testsRun": false,
+  "productionWrites": false,
+  "currentCandidateSha256": "3e8d818447f2bd4afbc397022d5e32e3c32c5ed4a8f66b93524481b68680028c"
+}

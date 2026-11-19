@@ -1,0 +1,77 @@
+{
+  "audit": "neta-upstream-contract-standards-20261119",
+  "localHead": "596b4ec1a9f8df217f050b14a39d6e97d23219b5",
+  "upstreamCommit": "4b7c9d7aba59d4d3596b95babd1fc4b08e6f1d2f",
+  "verdict": "CHANGES_REQUESTED",
+  "counts": {
+    "P1": 0,
+    "P2": 2,
+    "P3": 0,
+    "policyDifferences": 2
+  },
+  "findings": [
+    {
+      "id": "S1",
+      "priority": 2,
+      "title": "Optional or blank original ARTIST rejects otherwise valid publication",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "start": 39,
+      "end": 43,
+      "classification": "upstream compatibility defect",
+      "upstreamEvidence": [
+        "README.md:58",
+        "app/src/main/java/io/neta/music/playback/SessionLyrics.kt:39-42,67,78,86-87",
+        "app/src/main/java/io/neta/music/data/Models.kt:43-46",
+        "app/src/main/java/io/neta/music/ui/MusicViewModel.kt:356-366"
+      ]
+    },
+    {
+      "id": "S2",
+      "priority": 2,
+      "title": "Explicit conflicting LRC identity headers are consumed",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "start": 24,
+      "end": 27,
+      "classification": "source-document identity safety defect",
+      "upstreamEvidence": [
+        "app/src/main/java/io/neta/music/playback/SessionLyrics.kt:48-64"
+      ],
+      "localDependencies": [
+        "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java:56-81",
+        "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java:211-220"
+      ]
+    }
+  ],
+  "policyDifferences": [
+    {
+      "id": "R1",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "lines": [
+        204,
+        242
+      ],
+      "currentBehavior": "initial loading can start empirical retrieval immediately",
+      "upstreamLanguage": "bounded loading wait guidance; max two seconds suggested",
+      "exactTwoSecondsMandatory": false,
+      "authorizedCandidatePolicy": "fixed 2000 ms from first same-base qualified loading; repeated extras do not extend; extras do not trigger retrieval"
+    },
+    {
+      "id": "R2",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "lines": [
+        219,
+        224
+      ],
+      "currentBehavior": "accepted source marker holds same-base media-only indefinitely after document withdrawal",
+      "upstreamLanguage": "fallback is optional",
+      "fallbackMandatory": false,
+      "authorizedCandidatePolicy": "allow existing-budget fallback with current qualified header and known original artist; unknown/invalid source identity cannot use raw notification artist"
+    }
+  ],
+  "candidateReviewed": false,
+  "runtimeValidated": false,
+  "prohibitedActionsPerformed": [],
+  "report": "REVIEW.md",
+  "inputPins": "INPUT-PINS.json",
+  "inputPinsSha256": "7ef7252949faca8e3ebc4b579782165b904d5a54895180fd7e2c4c60d81576da"
+}

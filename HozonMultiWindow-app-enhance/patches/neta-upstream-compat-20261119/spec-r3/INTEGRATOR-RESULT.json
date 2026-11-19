@@ -1,0 +1,19 @@
+{
+  "axis": "Spec",
+  "verdict": "ACCEPT_INTEGRATOR_STATIC_R3",
+  "accepted": true,
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "findings": [],
+  "inputPins": "INTEGRATOR-INPUT-PINS.json",
+  "driverSha256": "9b375d15097ffd509598c15da9102f4e3193226807fefb184469addb206b45ca",
+  "executed": false,
+  "candidateGenerationSha256": "753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231",
+  "authorVerificationSha256": "740850a8c6ff10a754e96c97741dd6ae76900e2459e1dea7cc9678a3c7415a4a",
+  "futureProductionReceptionRequired": true,
+  "productionWrites": false,
+  "runtimeVerified": false
+}

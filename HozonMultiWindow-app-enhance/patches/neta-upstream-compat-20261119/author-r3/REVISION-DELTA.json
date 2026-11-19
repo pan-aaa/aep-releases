@@ -1,0 +1,20 @@
+{
+  "revision": "r3",
+  "previousSourceSealSha256": "8abbb5b80c7f5a732a3da1a00e8737a0e0df5605ea050c4a99494a8df9151afb",
+  "previousVerificationSha256": "ab5ceca71c277ff1d727d11231a581f1133b0ad2868dd479ae72546b6b79e743",
+  "sourceSealSha256": "3f085b21777358d228f23c3a8844a02d4021f47e2716aac5f9f7c60ceadc9026",
+  "changedFromR2": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "beforeSha256": "b1989ad2014531c349f3a4cdd71e7161d6e09963fb1bc835c8ae687b08642630",
+      "afterSha256": "ee5d4708cf2060b86b7d61c164a40dfb4dde4efccab60d43b669d19befb7551f"
+    }
+  ],
+  "r2ToR3DiffSha256": "60e028dab7ba957b55a935187a2a4d48377c650ca01c806779852c73a4e6e85b",
+  "completeProductionDiffSha256": "8d969deb8f202f4388c1a0545fc98b0ac805bd721ca86c4a2af8182832126601",
+  "previousEvidencePreserved": true,
+  "acceptanceRulesChanged": false,
+  "versionMaskChanged": false,
+  "newClasses": 0,
+  "productionWrites": false
+}
