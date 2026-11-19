@@ -1,0 +1,11 @@
+--- production-preview-preimage/metadata/release-plan.json
++++ unapproved-preview/metadata/release-plan.json
+@@ -9,7 +9,7 @@
+   "target": "ep32-2.0.0",
+   "activationMode": "vin",
+   "productVersion": "V1.3.1",
+-  "enhancementRevision": "V2.0.25",
++  "enhancementRevision": "V2.0.26",
+   "loggingGeneration": {
+     "directory": ".work/logging-generation-r85lmcjf",
+     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"

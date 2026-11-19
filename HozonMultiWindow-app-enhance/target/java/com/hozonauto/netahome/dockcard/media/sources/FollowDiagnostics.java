@@ -141,6 +141,31 @@ final class FollowDiagnostics {
                     +" count="+delegateCount+" suppressed="+delegateSuppressed+" dropped="+DROPPED.get());
         } catch(Throwable ignored) { DROPPED.incrementAndGet(); }
     }
+    private static final long[] INTENT_COUNTS=new long[5*16], INTENT_LAST=new long[5*16],
+            INTENT_SELECTION=new long[5*16], INTENT_CONNECTION=new long[5*16];
+    private static final int[] INTENT_NEXT=new int[5*16];
+    private static long intentWindow,intentSuppressed;private static int intentWindowRows;
+    /** Selection/order projection evidence only. Uses the existing bounded queue and F10 writer. */
+    static synchronized void intent(int event,int result,int desired,int next,int order,int visible,int suspended) {
+        try {
+            if(event<1 || event>4 || result<0 || result>12 || order<0 || visible<0 || suspended<0)return;
+            int key=event*16+result;long n=INTENT_COUNTS[key];long count=n==Long.MAX_VALUE?n:n+1;INTENT_COUNTS[key]=count;
+            long now=SystemClock.elapsedRealtime();SelectionGuard.Stamp stamp=SelectionGuard.current();
+            if(INTENT_LAST[key]!=0 && now-INTENT_LAST[key]<5000L && INTENT_SELECTION[key]==stamp.selectionEpoch
+                    && INTENT_CONNECTION[key]==stamp.connectionEpoch && INTENT_NEXT[key]==next) {
+                if(intentSuppressed<Long.MAX_VALUE)intentSuppressed++;return;
+            }
+            if(intentWindow==0 || now-intentWindow>=10000L) {intentWindow=now;intentWindowRows=0;}
+            if(intentWindowRows>=24) {if(intentSuppressed<Long.MAX_VALUE)intentSuppressed++;return;}
+            INTENT_LAST[key]=now;INTENT_SELECTION[key]=stamp.selectionEpoch;INTENT_CONNECTION[key]=stamp.connectionEpoch;
+            INTENT_NEXT[key]=next;intentWindowRows++;
+            append("music_intent","v=1 pid="+android.os.Process.myPid()+" mono_ms="+now
+                    +" event="+event+" result="+result+" desired="+desired+" next="+next+" selected="+stamp.uiId
+                    +" selection="+stamp.selectionEpoch+" connection="+stamp.connectionEpoch+" card="+SourceRuntime.cardEpoch()
+                    +" order="+order+" visible="+visible+" suspended="+suspended
+                    +" count="+count+" suppressed="+intentSuppressed+" dropped="+DROPPED.get());
+        } catch(Throwable ignored) { }
+    }
     private static void append(final String tag,final String row) {
         try { QUEUE.execute(new Runnable(){@Override public void run(){
             try { RoadTestLog.ssLog(tag,row); }

@@ -1,0 +1,61 @@
+{
+  "kind": "Static AST/JSON and byte inventory only; no integration script imported or executed",
+  "pythonAstFiles": [
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/common.py",
+      "bytes": 6954,
+      "sha256": "469da3de05ed2b56a286be308713d73f21c5f8e899faf28c5adae39e41463c5f"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/apply_candidate.py",
+      "bytes": 2928,
+      "sha256": "eb6ab8a1caade799525a19b315b05b1aa53eab00f8c085af1fb40702312c202c"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/generate.py",
+      "bytes": 1326,
+      "sha256": "9ab48de992ae886758ba0fe75233c72ddce58fef3052624cb275f478fec55bb4"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/inspect_generated.py",
+      "bytes": 4799,
+      "sha256": "acc8178655f3a6a475b3863a95b59d92555a6b7f974980af5322a2da46930fd3"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/validate_production.py",
+      "bytes": 1491,
+      "sha256": "679b0ee186d7ce8c0f9497999c4366048962fed142d7c9b94ab09db38f3d249a"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/finalize_production.py",
+      "bytes": 6325,
+      "sha256": "6445a9b5b57adf8dfc5eb7a664af967bdff607c9b9e2bd15269fc1c325e4451b"
+    }
+  ],
+  "c02Seal": {
+    "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+    "bytes": 12064,
+    "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676"
+  },
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+    "scripts/f10_contract.py": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+    "scripts/export_selection_intent.py": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+  },
+  "sealFiles": 43,
+  "contract": {
+    "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+    "bytes": 7750,
+    "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf"
+  },
+  "draftContractUnchanged": true,
+  "draftPinsUnchanged": true,
+  "draftCommonRecoveredSha256": "ee238322c75722a450a29997dbdae99675d0fdc924cf016bb5e64190713e313f",
+  "productionWrites": false,
+  "generatorExecuted": false,
+  "validatorExecuted": false,
+  "unitTestsRun": false,
+  "runtimeVerified": false
+}

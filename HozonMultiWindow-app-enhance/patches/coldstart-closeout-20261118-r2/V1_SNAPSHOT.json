@@ -1,0 +1,40 @@
+{
+  "readOnly": true,
+  "files": [
+    {
+      "path": "patches/coldstart-closeout-20261118/before/SourceDirectory.java",
+      "bytes": 14246,
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/candidate/SourceDirectory.java",
+      "bytes": 14353,
+      "sha256": "bacbbe75da9b90f75a5adac3f8a1daec2ba159a3f4a6d9d6533acafb64909725"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/candidate.diff",
+      "bytes": 864,
+      "sha256": "bc9b5058b3e15589b0f60cd90bc4d6c5e8df10961a5aa025c4b6904206c902e0"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/INPUTS.json",
+      "bytes": 5762,
+      "sha256": "1fa8d5bee3988e12fc51551577cae39901ee208f2c79192b0d8fd3fbff1a0f75"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/inspect_candidate.py",
+      "bytes": 5778,
+      "sha256": "3ae2c800a0e70d26af45b4a6757189bd51607ac4089fee939ea92a16f50bb3b0"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/REPORT.md",
+      "bytes": 12865,
+      "sha256": "832ca6860f711f5853e58fc6691581437412fe4e5d615184f61476a47e7a07bb"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/VERIFY.json",
+      "bytes": 1438,
+      "sha256": "c68ce602da139232c9a8cfd47d25c5e4122ab3f227738c000ea33bce995c0d5c"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "coldstart-intent-standards-commit-scope-check-v1",
+  "date": "2026-11-19",
+  "axis": "standards",
+  "accepted": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "manifestSha256": "2363161f5bd3b3a393f16953bf03a67acf16c6eab2352505a22c32c5dfc9661d",
+  "manifestBytes": 183709,
+  "pathPlan": {
+    "fixedFiles": 285,
+    "selfPaths": 1,
+    "reservedPostReviewPaths": 2,
+    "totalPlannedPaths": 288,
+    "uniqueCanonicalProjectPaths": true
+  },
+  "r3ToR4": {
+    "addedPaths": [
+      "HozonMultiWindow-app-enhance/patches/coldstart-intent-reception-20261118/COMMIT-MANIFEST-R3.json",
+      "HozonMultiWindow-app-enhance/patches/coldstart-intent-review-20261118/spec/COMMIT-CHECK.json",
+      "HozonMultiWindow-app-enhance/patches/coldstart-intent-review-20261118/standards/COMMIT-CHECK.json"
+    ],
+    "removedPaths": [],
+    "changedExistingRows": 0,
+    "unchangedExistingRows": 282,
+    "reservedPostReviewPaths": [
+      "HozonMultiWindow-app-enhance/patches/coldstart-intent-review-20261118/standards/COMMIT-CHECK-R4.json",
+      "HozonMultiWindow-app-enhance/patches/coldstart-intent-review-20261118/spec/COMMIT-CHECK-R4.json"
+    ]
+  },
+  "currentPins": {
+    "manifestListedFilesHashed": 285,
+    "totalListedBytesHashed": 12988529,
+    "allSha256AndByteCountsMatched": true,
+    "allListedFilesUtf8Text": true,
+    "inputPinsBelowAreKeyInputsWithCompleteFileSetBoundByManifestSha256": true
+  },
+  "documentNormalization": {
+    "receiptSha256": "650c90eb94d1ecafd3a236c20d1737330535ea5739ffc7002927e78d572c105e",
+    "beforeBytes": 238874,
+    "afterBytes": 237999,
+    "removedCarriageReturns": 875,
+    "lineCount": 1018,
+    "lineTextEqual": true,
+    "onlyCrLfToLf": true,
+    "rawBackupMatchesPreviousManifestPin": true
+  },
+  "commitBoundary": {
+    "excludedLocalPayloadPaths": 642,
+    "exactOriginalValidationPayloadSetExcluded": true,
+    "allExcludedPayloadsStillPresentLocally": true,
+    "retainedValidationReceipts": [
+      "ACTUAL-HOST-INPUTS.json",
+      "READBACK-MISMATCHES.json",
+      "REPORT.json",
+      "SDK-ACTUAL-HOST-ABI.json"
+    ],
+    "onlyForcedIgnoredPath": "HozonMultiWindow-app-enhance/.work/feature-generation-ydzgy9sj/report.json",
+    "onlyOneWorkPath": true,
+    "productionPaths": 14,
+    "productionPathsEqualIntegrationChangedProductionInputs": true,
+    "unrelatedDirtyPathsExcluded": 3,
+    "noBinaryArtifactsSelected": true
+  },
+  "inputPins": [
+    {
+      "path": "patches/coldstart-intent-reception-20261118/COMMIT-MANIFEST.json",
+      "bytes": 262455,
+      "sha256": "bd25f244e4c764be0814804d804be6f97f25b359993b579a665574fa8c4f7a74"
+    },
+    {
+      "path": "patches/coldstart-intent-reception-20261118/COMMIT-MANIFEST-R2.json",
+      "bytes": 182151,
+      "sha256": "c87e5a8dd01324a0a0b964cae9ca9baad47eb05c511adcc1d0a0573f33b76845"
+    },
+    {
+      "path": "patches/coldstart-intent-reception-20261118/COMMIT-MANIFEST-R3.json",
+      "bytes": 183099,
+      "sha256": "014bb997b53d84d5aedd43e9541edc81bf5f1dafb775343e6a1302c91ae9f827"
+    },
+    {
+      "path": "patches/coldstart-intent-reception-20261118/COMMIT-MANIFEST-R4.json",
+      "bytes": 183709,
+      "sha256": "2363161f5bd3b3a393f16953bf03a67acf16c6eab2352505a22c32c5dfc9661d"
+    },
+    {
+      "path": "patches/coldstart-intent-reception-20261118/history/docs-as-appended/app-enhance-work-log.md",
+      "bytes": 238874,
+      "sha256": "fa9eb7d6b05af63694b8152226439098e879ea319feee2bd0390f479e2832f75"
+    },
+    {
+      "path": "docs/app-enhance-work-log.md",
+      "bytes": 237999,
+      "sha256": "ddb98cac2ba99450a55f1fb75c06debcdc1376261c7237353cd6d59420255de2"
+    },
+    {
+      "path": "patches/coldstart-intent-reception-20261118/DOCUMENT-NORMALIZATION.json",
+      "bytes": 635,
+      "sha256": "650c90eb94d1ecafd3a236c20d1737330535ea5739ffc7002927e78d572c105e"
+    },
+    {
+      "path": ".work/feature-generation-ydzgy9sj/report.json",
+      "bytes": 548359,
+      "sha256": "2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/INTEGRATION.json",
+      "bytes": 3265,
+      "sha256": "7e997bfe5e8eb78a0c34c79052f4b473ac686fac38aba02abefaa70cfbc7070c"
+    },
+    {
+      "path": "patches/coldstart-intent-review-20261118/standards/COMMIT-CHECK.json",
+      "bytes": 2555,
+      "sha256": "b2dca6021eda5493ee6e634d4b09b2726eded3188b08f9bf2bf8a19e8ed470f5"
+    },
+    {
+      "path": "patches/coldstart-intent-review-20261118/spec/COMMIT-CHECK.json",
+      "bytes": 7300,
+      "sha256": "728434b80fa071e0a517aedbb0c4ceb73fc2dc6f48a285bfd10b2c46e64c40dc"
+    }
+  ],
+  "scope": "Narrow static Standards acceptance of R4 paths and exact current bytes. R3/R4 delta, preserved historical checks, raw-to-LF equivalence, DOCUMENT-NORMALIZATION, all 285 listed current pins, the 642-path exclusion and the one generation-report force exception were checked. Existing source and payload reviews were not reopened.",
+  "remainingRootStep": "Root must stage only the 288 planned paths and compare staged raw Git blobs with current pins, including both final reserved review receipts. This acceptance does not approve runtime behavior or release.",
+  "gitUsed": false,
+  "productionTraversal": false,
+  "excludedPayloadsRehashed": false,
+  "candidateOrHelperExecuted": false,
+  "productionWrites": false,
+  "metadataWrites": false,
+  "releaseApproved": false,
+  "fullApkBuilt": false,
+  "runtimeVerified": false
+}

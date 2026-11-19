@@ -1,0 +1,65 @@
+--- patches/v225-release-freeze-20261115/freeze_inputs.py
++++ patches/v226-release-preparation-20261118/freeze_inputs.py
+@@ -1,4 +1,4 @@
+-"""Approve, freeze, or check the independently reviewed V225 inputs; no build entry."""
++"""Approve, freeze, or check the independently reviewed V226 inputs; no build entry."""
+ from pathlib import Path
+ from concurrent.futures import ThreadPoolExecutor
+ import argparse
+@@ -7,12 +7,12 @@
+ import re
+ import subprocess
+ import sys
+-from _v225_inputs import add_arguments, load
++from _v226_inputs import add_arguments, load
+ 
+ P = Path(__file__).absolute().parent
+ R = P.parents[1]
+ PY = Path('E:/WorkBuddy/resources/vendor/python/python.exe')
+-REVISION = 'V2.0.25'
++REVISION = 'V2.0.26'
+ ROOT_THREAD = '01a1de30-b0e5-7c60-a4f1-314b6aa48cb0'
+ BUILD_OWNER = '01a1b52c-b023-7ea1-a393-445e36c96569'
+ PREVIOUS = dict(path='out/multiwindow-05.33.33-20261106-185723972.json',
+@@ -172,9 +172,9 @@
+ 
+ 
+ def verify_business(evidence, final_inputs):
+-    add_evidence(evidence, I / 'V225-METADATA-BINDING.json', BUSINESS_BINDING_SHA)
+-    binding = read(I / 'V225-METADATA-BINDING.json')
+-    require(binding['scope'] == 'v225-metadata-candidate-inputs'
++    add_evidence(evidence, I / 'V226-METADATA-BINDING.json', BUSINESS_BINDING_SHA)
++    binding = read(I / 'V226-METADATA-BINDING.json')
++    require(binding['scope'] == 'v226-metadata-candidate-inputs'
+             and binding['sourceThreadId'] == ROOT_THREAD and binding['revision'] == REVISION
+             and binding['businessInputsFinalized'] is True and binding['productionReviewed'] is False,
+             'Wrong final business binding')
+@@ -209,7 +209,7 @@
+     for name, digest in manifest['files'].items():
+         add_evidence(evidence, located(name, C), digest)
+     add_evidence(evidence, C / 'MANIFEST.json')
+-    require((C / 'ROOT-BINDING.json').read_bytes() == (I / 'V225-METADATA-BINDING.json').read_bytes(),
++    require((C / 'ROOT-BINDING.json').read_bytes() == (I / 'V226-METADATA-BINDING.json').read_bytes(),
+             'Materialized binding differs')
+     materialized = read(C / 'RESULT.json')
+     require(materialized['rootParameters'] == CONFIGURATION['parameterBinding'],
+@@ -220,8 +220,8 @@
+             'Wrong materialized candidate')
+     require(materialized['previousRecord'] == PREVIOUS, 'Cumulative baseline changed')
+     adjacent = materialized['comparisonBaseline']
+-    require(adjacent['revision'] == 'V2.0.24'
+-            and adjacent['buildId'] == 'multiwindow-05.33.33-20261114-190655486', 'Adjacent baseline changed')
++    require(adjacent['revision'] == 'V2.0.25'
++            and adjacent['buildId'] == 'multiwindow-05.33.33-20261115-191709351', 'Adjacent baseline changed')
+     add_evidence(evidence, located(adjacent['record']), adjacent['recordSha256'])
+     add_evidence(evidence, located(adjacent['receipt']), adjacent['receiptSha256'])
+     return binding, materialized
+@@ -341,7 +341,7 @@
+ def validate(final_pins, approved):
+     evidence = {}
+     add_evidence(evidence, located(CONFIGURATION['parameterBinding']['path']), CONFIGURATION['parameterBinding']['sha256'])
+-    add_evidence(evidence, P / '_v225_inputs.py')
++    add_evidence(evidence, P / '_v226_inputs.py')
+     verify_candidate(evidence)
+     require(set(final_pins) == set(final_pin_paths()), 'Missing final root pins')
+     for key, path in final_pin_paths().items():

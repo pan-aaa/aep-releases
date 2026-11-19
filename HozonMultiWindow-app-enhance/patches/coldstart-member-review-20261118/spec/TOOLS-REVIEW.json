@@ -1,0 +1,130 @@
+{
+  "accepted": true,
+  "findings": [],
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "scope": "Current r2 static integration only; tools read and not executed by reviewer",
+  "inputPins": [
+    {
+      "path": "patches/coldstart-member-mainline-20261118/PLAN.md",
+      "sha256": "2f617e90ac599fb78d3afe6c2a41c4c7787ba4b758c09e065a6635104ef14dd1",
+      "bytes": 1815
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/apply_candidate.py",
+      "sha256": "6cef5749f2532bd522a26096e6004d713fd98297eacfc0e2934330f2041fcbdb",
+      "bytes": 3763
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/prepare_tools.py",
+      "sha256": "fe1ed0f5934c412ad455ce8f41729386dd3acc58ba5aa8723659e4b238c58e31",
+      "bytes": 3334
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/generate.py",
+      "sha256": "78de065c18cd0af9f013c2758bfdb11bafe59b227552ec797a1dd10421fdcbf9",
+      "bytes": 1696
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/inspect_generated.py",
+      "sha256": "a03bb2861abd6a91c936c902e156b607c4ed3e5242f452e138d6c33c431cd348",
+      "bytes": 4537
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/validate_production.py",
+      "sha256": "79c75bf8872ed3cfb48db7d48eca85240b28ed8be6a809fa19396d1e396bce29",
+      "bytes": 1762
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/finalize_production.py",
+      "sha256": "9da92f42c15d2251f1c1dbea40f2b86b0a843c88b8f5879cf50341c5ce63d2c5",
+      "bytes": 6977
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/TOOL-ADAPTATIONS.json",
+      "sha256": "4d565c09f6f64c1fad1f0c58d164fca22766f0948cc1e796426bb94fb8b3de07",
+      "bytes": 2307
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/generate.py",
+      "sha256": "78de065c18cd0af9f013c2758bfdb11bafe59b227552ec797a1dd10421fdcbf9",
+      "bytes": 1696
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/validate_production.py",
+      "sha256": "79c75bf8872ed3cfb48db7d48eca85240b28ed8be6a809fa19396d1e396bce29",
+      "bytes": 1762
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/inspect_generated.py",
+      "sha256": "5347041659063a5a457696f690161219a1187aea1d3437f1102f98f8fd2b9f64",
+      "bytes": 4473
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/finalize_production.py",
+      "sha256": "0ad9acf396f957124706aee09788f4c6268830d40f0b36245015a0471e76132e",
+      "bytes": 6874
+    },
+    {
+      "path": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+      "sha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+      "bytes": 8257
+    },
+    {
+      "path": "patches/selected-observation-lifecycle-candidate-20261112-r2/support/CandidateAssembler.java",
+      "sha256": "dd454265f5360ee578184bbf629cc16d1953473bcf1e7888c22d9eaaf3889a61",
+      "bytes": 1318
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/PRODUCTION-INPUTS-FINAL.json",
+      "sha256": "4a3e57db72c42cd31fd7b22055fcf153fff61390a8802980bc1d73c46e83c7f4",
+      "bytes": 2292453
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/PRESERVATION.json",
+      "sha256": "89e949fc2ccee5ecc0df15bd004dc241a9f41d2d9fce28181596bb9b7e2915ad",
+      "bytes": 1068
+    },
+    {
+      "path": "scripts/regenerate_features.py",
+      "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260",
+      "bytes": 14615
+    },
+    {
+      "path": "scripts/release_contract.py",
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    },
+    {
+      "path": "scripts/snapshot_log_methods.py",
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    {
+      "path": ".tools/app-enhance/scripts/aep_runtime.py",
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "bytes": 12172
+    },
+    {
+      "path": "metadata/local-tools.json",
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e",
+      "bytes": 516
+    },
+    {
+      "path": "metadata/feature-generation.json",
+      "sha256": "2717a53908e22f8950eee51bdc47a83ca64af986e85364f310d071e841497ca5",
+      "bytes": 31143
+    },
+    {
+      "path": ".work/feature-generation-2dmdukg6/report.json",
+      "sha256": "56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0",
+      "bytes": 547527
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "status": "both_generated_reviews_received",
+  "generationSha256": "2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0",
+  "contractSha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+  "reviews": [
+    {
+      "path": "patches/coldstart-intent-review-20261118/standards/GENERATED-RECEPTION.json",
+      "sha256": "09ea17184400b7cbd22ffba2a51a3b4a83b1faab54f446193ed96e4e51a94e54",
+      "bytes": 441287
+    },
+    {
+      "path": "patches/coldstart-intent-review-20261118/spec/GENERATED-RECEPTION.json",
+      "sha256": "aefb594c8c055d095afd59be058b513f58f853b5e75d9962326fe7dca12a8d50",
+      "bytes": 287813
+    }
+  ]
+}

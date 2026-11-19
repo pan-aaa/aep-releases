@@ -1,0 +1,120 @@
+{
+  "scope": "fresh local V223 evidence and current static gates only; no device/network/build/test/production/Git writes",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": ".work/car1-closeout-20261118T212154/BASELINE.json",
+      "bytes": 3566,
+      "sha256": "5a72cb68991991f9a5089958e420bcfa019e1153899488ec493dbf4e079ab8ef"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/FOLLOWUP-QUERIES.json",
+      "bytes": 1444,
+      "sha256": "1236315671beac9018f9fc87947d7f33d9b228def95ce508213de10df87853b5"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/summary.json",
+      "bytes": 15227,
+      "sha256": "63e7bed941f78a746efea5dd70f606ef46f7a9d627fc7b49d2afab6c6597c01f"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/search_diagnostics.csv",
+      "bytes": 1422,
+      "sha256": "02833407469022bd5a8ca5789eb46fe611f524f7a97fa1135a7cd60f99475df3"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/search_candidates.csv",
+      "bytes": 1857,
+      "sha256": "81acba18b0635323937f5da00bff3c6b28d3296a68025609169c83b806386918"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/music_follow.csv",
+      "bytes": 65648,
+      "sha256": "238387ce07874688a2b7621e572ea48453182d42d7e4b6105ee91894fc3789f2"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/music_follow_summary.json",
+      "bytes": 1402,
+      "sha256": "e394730e371c00bf082115a70d1688c17a592566ff0336686e446576c52d591a"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/selected_observation.csv",
+      "bytes": 68358,
+      "sha256": "e415eafe5032e3d21f1c7fd38164a932c59daa6ff12793ff054b2636acaca88c"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/selected_observation_summary.json",
+      "bytes": 1091,
+      "sha256": "cb7dd472f7a089a4465510dd0e1864412ae5dac522376cc6fe4af8c3c777afe6"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/music-export/timeline.csv",
+      "bytes": 896005,
+      "sha256": "3b12290472059a40a85bc0a84177b9e7607d569ce767c717ed1b38dcde37f4d3"
+    },
+    {
+      "path": ".work/car1-closeout-20261118T212154/health-export/lyric_health.csv",
+      "bytes": 445599,
+      "sha256": "fe4f0683c590c7c2b4971e84c4cdf210225eef43cdb498c5c740b1c5724c8932"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "bytes": 15613,
+      "sha256": "86411622928c1551ddbc23b173bab61b4b251560930112406701a787ee3b7077"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.java",
+      "bytes": 6586,
+      "sha256": "b1f5aa098c0991791bbe48c6a6d821288880ebabec568ffa4ebc6dc5b6e53419"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 27195,
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "bytes": 32326,
+      "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 65747,
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 11498,
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b"
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "bytes": 25643,
+      "sha256": "a65a24af11d5be353374a195c027419d72254bc9719bbff8703f295298e2346e"
+    }
+  ],
+  "observations": {
+    "events": 7467,
+    "searchRows": 6,
+    "ambiguousRequest": 10,
+    "titleMismatchRequest": 20,
+    "followerNullRows": 952,
+    "knownPlayingPrefix0": 304,
+    "knownPlayingPrefix1": 531,
+    "knownPlayingPrefix2": 117,
+    "followerNullRowsDuringNetaSelection4Connection18": 765,
+    "req10HealthRows": 4,
+    "req20HealthRows": 3,
+    "newBehaviorCandidateCreated": false
+  }
+}

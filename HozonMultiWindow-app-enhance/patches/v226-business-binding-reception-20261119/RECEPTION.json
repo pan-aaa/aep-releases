@@ -1,0 +1,45 @@
+{
+  "status": "business_binding_r2_tools_reviews_received",
+  "candidate": {
+    "path": "patches/v226-business-binding-tools-20261118-r2/finalize_business.py",
+    "sha256": "1df2bc7ddaa9c13a8e01dfda203de3fd23f2e989f87a78898a0a7c12e0e56966",
+    "bytes": 25956
+  },
+  "reviews": [
+    {
+      "axis": "standards",
+      "result": {
+        "path": "patches/v226-business-binding-tool-review-20261118-r2/standards/RESULT.json",
+        "sha256": "ea65f52330d08852f32265d79a6504ed3e938ccb315069216ce30a9ccc8f4a79",
+        "bytes": 29602
+      },
+      "inputPins": 138,
+      "report": {
+        "path": "patches/v226-business-binding-tool-review-20261118-r2/standards/REPORT.md",
+        "sha256": "607524681234c20eff9dd354f92a925a91eb8d7693c504917896b38371fa02af",
+        "bytes": 2477
+      }
+    },
+    {
+      "axis": "spec",
+      "result": {
+        "path": "patches/v226-business-binding-tool-review-20261118-r2/spec/RESULT.json",
+        "sha256": "a71a284792200c726fd1e32ade2147eb250476a6e2111da07213089472276b47",
+        "bytes": 11276
+      },
+      "inputPins": 45,
+      "report": {
+        "path": "patches/v226-business-binding-tool-review-20261118-r2/spec/REPORT.md",
+        "sha256": "74189edd20c54429fe5ff23ba07e5e77fc73a2715907fe76d3fbbbb0490fb846",
+        "bytes": 2264
+      }
+    }
+  ],
+  "toolExecuted": false,
+  "businessInputsFinalized": false,
+  "finalCombinationAccepted": false,
+  "releaseApproved": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false,
+  "deviceOperations": 0
+}

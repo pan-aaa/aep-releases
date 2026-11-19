@@ -1,0 +1,535 @@
+{
+  "scope": "fixed-c01-plus-c02-r2-integration-tools-specification-review",
+  "reviewAxis": "specification",
+  "reviewDate": "2026-11-18",
+  "reviewer": "coldstart_member_spec_review",
+  "accepted": true,
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "pythonToolFiles": 6,
+    "requiredAcceptanceInputs": 8,
+    "finalManifestFiles": 20,
+    "fixedInputPins": 10,
+    "C01ReceiptPins": 11
+  },
+  "findings": [],
+  "toolsManifest": {
+    "path": "patches/coldstart-intent-mainline-20261118/TOOL-FINAL-PINS-R2.json",
+    "sha256": "7c221b0b9d550d82dcf339db7f0f2015cab3d2082923c481e41e34601d5fdf7d",
+    "bytes": 4745
+  },
+  "contract": {
+    "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+    "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+    "bytes": 7750
+  },
+  "candidateSeal": {
+    "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+    "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676",
+    "bytes": 12064
+  },
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+    "scripts/f10_contract.py": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+    "scripts/export_selection_intent.py": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+  },
+  "integrationCounts": {
+    "oldInventory": 14733,
+    "finalInventory": 14734,
+    "sources": 48,
+    "generatedClasses": 209,
+    "cumulativeAllowedChanges": 250,
+    "historicalProtected": 14,
+    "unrelatedDirty": 3,
+    "actualHostDefinitions": 11314,
+    "sdkDefinitions": 6270
+  },
+  "verification": {
+    "method": "Independent static read/text/JSON/SHA-256 review only",
+    "all20FinalManifestPinsMatched": true,
+    "all10FixedPinsMatched": true,
+    "all11C01ReceiptPinsMatched": true,
+    "C02FinalR2Only": true,
+    "completeC02SealedTreeRequired": true,
+    "bothSourceAndEightInputToolReviewsRequired": true,
+    "exactAllClassFieldMethodContractRequired": true,
+    "originalHostSDKABIAndStrictReadbackDriverPreserved": true,
+    "completeFinal14734InventoryRequired": true,
+    "rootSummaryExactGenerationContractAndReceiptPinsRequired": true,
+    "summaryCommonIncrementIndependentlyRecomputed": true,
+    "summaryFinalizeIncrementIndependentlyRecomputed": true
+  },
+  "resolvedDraftIssues": [
+    "Root generated-review summary now exactly binds current generation, CONTRACT, and freshly computed standards/spec receipt path/SHA/bytes; finalize records the verified object directly."
+  ],
+  "runtimeVerified": false,
+  "generatedReceptionIssued": false,
+  "finalReleaseAccepted": false,
+  "execution": {
+    "gitQueried": false,
+    "candidateOrAuthorToolsExecuted": false,
+    "integrationToolsExecuted": false,
+    "generationRun": false,
+    "validationCommandsRun": false,
+    "testsRun": false,
+    "syntheticEventsRun": false,
+    "productionWritten": false,
+    "fullBuildStarted": false,
+    "deviceOperations": 0,
+    "networkUsed": false
+  },
+  "report": {
+    "path": "patches/coldstart-intent-review-20261118/spec/TOOLS-REVIEW.md",
+    "sha256": "53aed7a9f5011e4c102e3c6e7a80f2f14789bdb2510bd579c360e25ff3f4f88c",
+    "bytes": 3864
+  },
+  "inputPins": [
+    {
+      "path": ".work/feature-generation-2dmdukg6/report.json",
+      "sha256": "56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0",
+      "bytes": 547527
+    },
+    {
+      "path": "metadata/local-tools.json",
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e",
+      "bytes": 516
+    },
+    {
+      "path": "metadata/release-plan.json",
+      "sha256": "9bbe6aa3b6aa8ad17b5940c66d65364b4be12d638f2101232f6e16f26f0bf5c7",
+      "bytes": 158042
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/apply_candidate.py",
+      "sha256": "eb6ab8a1caade799525a19b315b05b1aa53eab00f8c085af1fb40702312c202c",
+      "bytes": 2928
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/C01-RECEIPT-PINS.json",
+      "sha256": "361676b0366acf4655f7639ad59807d6c9b30d0f6523b91c92672d3214edca8e",
+      "bytes": 2265
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/common.py",
+      "sha256": "924e4116c2104c7d67ddcafa008e39ee62208aaf63496ccc15477e2f70b608d6",
+      "bytes": 7121
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/CONTRACT-DRAFT.json",
+      "sha256": "da8230a86be66786e79e8b7ba69c88933b3e7e19d2ce504bf76f60698a351790",
+      "bytes": 6874
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+      "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+      "bytes": 7750
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/finalize_production.py",
+      "sha256": "59ca6e57a5459cbba8c97982425ee87d2c41250fbdffe2ef3bc8ffa1b3610f94",
+      "bytes": 6336
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/generate.py",
+      "sha256": "9ab48de992ae886758ba0fe75233c72ddce58fef3052624cb275f478fec55bb4",
+      "bytes": 1326
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/history/draft/common.py",
+      "sha256": "ee238322c75722a450a29997dbdae99675d0fdc924cf016bb5e64190713e313f",
+      "bytes": 6626
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/history/pre-review-summary-binding/common.py",
+      "sha256": "469da3de05ed2b56a286be308713d73f21c5f8e899faf28c5adae39e41463c5f",
+      "bytes": 6954
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/history/pre-review-summary-binding/finalize_production.py",
+      "sha256": "6445a9b5b57adf8dfc5eb7a664af967bdff607c9b9e2bd15269fc1c325e4451b",
+      "bytes": 6325
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/inspect_generated.py",
+      "sha256": "acc8178655f3a6a475b3863a95b59d92555a6b7f974980af5322a2da46930fd3",
+      "bytes": 4799
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/PLAN.md",
+      "sha256": "5bf12ee218a7a4b26ba6dbea8ef9b60c9f3b942aafa4e451dc4aba203db02a30",
+      "bytes": 3172
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/REVISION-R2.md",
+      "sha256": "1f024e02c5514f9759111a6428fa222a4eedf6b313aa0bd03924f07cfdb7ad78",
+      "bytes": 3430
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/REVISION-REVIEW-BINDING.md",
+      "sha256": "07621d429eeab3100f54c482e4cb1ed268b1d596463f81c7b6035ec7cbcac16a",
+      "bytes": 1707
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/STATIC-TOOL-CHECK-R2.json",
+      "sha256": "119ddcf843e2f469959e0cfd9a18c190ff2740657e1d3e7ce33535892ca61611",
+      "bytes": 2408
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/STATIC-TOOL-CHECK.json",
+      "sha256": "92676e1f027abd74b5ec433d259b2742d90f5a589503bcd472b9cf52e00d25ef",
+      "bytes": 2704
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/TOOL-ADAPTATIONS.md",
+      "sha256": "2859311055fbca718b23aef1aba33c4ab3ed64d8335ec157ad1640a823464c2d",
+      "bytes": 2924
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/TOOL-DRAFT-PINS.json",
+      "sha256": "31310d36120c7d570e9122b83fe1e0020a75416be0f7ded69703bb726b05e68a",
+      "bytes": 2174
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/TOOL-FINAL-PINS-R2.json",
+      "sha256": "7c221b0b9d550d82dcf339db7f0f2015cab3d2082923c481e41e34601d5fdf7d",
+      "bytes": 4745
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/TOOL-FINAL-PINS.json",
+      "sha256": "70c67b9041db68e1455200603c63a5059048a4e98caf9edc8603a9443243cb70",
+      "bytes": 3359
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/validate_production.py",
+      "sha256": "679b0ee186d7ce8c0f9497999c4366048962fed142d7c9b94ab09db38f3d249a",
+      "bytes": 1491
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/APPLICATION.json",
+      "sha256": "ac570d637ca69a3885b1d7baf44348ad9acb3fb08de540042fcd5bfce06124ba",
+      "bytes": 1237
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/apply_candidate.py",
+      "sha256": "6cef5749f2532bd522a26096e6004d713fd98297eacfc0e2934330f2041fcbdb",
+      "bytes": 3763
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/before/release-plan.json",
+      "sha256": "9bbe6aa3b6aa8ad17b5940c66d65364b4be12d638f2101232f6e16f26f0bf5c7",
+      "bytes": 158042
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/before/SourceDirectory.java",
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511",
+      "bytes": 14246
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/finalize_production.py",
+      "sha256": "9da92f42c15d2251f1c1dbea40f2b86b0a843c88b8f5879cf50341c5ce63d2c5",
+      "bytes": 6977
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/generate.py",
+      "sha256": "78de065c18cd0af9f013c2758bfdb11bafe59b227552ec797a1dd10421fdcbf9",
+      "bytes": 1696
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/inspect_generated.py",
+      "sha256": "a03bb2861abd6a91c936c902e156b607c4ed3e5242f452e138d6c33c431cd348",
+      "bytes": 4537
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/PLAN.md",
+      "sha256": "2f617e90ac599fb78d3afe6c2a41c4c7787ba4b758c09e065a6635104ef14dd1",
+      "bytes": 1815
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/prepare_tools.py",
+      "sha256": "fe1ed0f5934c412ad455ce8f41729386dd3acc58ba5aa8723659e4b238c58e31",
+      "bytes": 3334
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/TOOL-ADAPTATIONS.json",
+      "sha256": "4d565c09f6f64c1fad1f0c58d164fca22766f0948cc1e796426bb94fb8b3de07",
+      "bytes": 2307
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/validate_production.py",
+      "sha256": "79c75bf8872ed3cfb48db7d48eca85240b28ed8be6a809fa19396d1e396bce29",
+      "bytes": 1762
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/TOOLS-REVIEW.json",
+      "sha256": "7c27e28813cb1e440056decd4faf11471d4a385fb8b1d61a226986fce4c726a4",
+      "bytes": 4831
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/TOOLS-REVIEW.md",
+      "sha256": "00e3377472d328ff0893d9b750122c0239610b717459c88ba0559cbadc5f1c7c",
+      "bytes": 3444
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/scripts/f10_contract.py",
+      "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e",
+      "bytes": 8703
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b",
+      "bytes": 11498
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14",
+      "bytes": 14536
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+      "bytes": 65747
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate.diff",
+      "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69",
+      "bytes": 23901
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/scripts/export_selection_intent.py",
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+      "bytes": 3362
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/scripts/f10_contract.py",
+      "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+      "bytes": 8718
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+      "bytes": 13611
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+      "bytes": 19866
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+      "bytes": 66005
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/capture_r1_history.py",
+      "sha256": "0235970fb83c1fa362da581408ccefa42456e0575c9f644c458724b3f29d264c",
+      "bytes": 2569
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/DESIGN.md",
+      "sha256": "1d33e125dbbafe1738b08d63e14f151e503d89a00cf57d309d46944efa0c9bd3",
+      "bytes": 3206
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/export_selection_intent.py",
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+      "bytes": 3362
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/scripts/f10_contract.py",
+      "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e",
+      "bytes": 8703
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b",
+      "bytes": 11498
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14",
+      "bytes": 14536
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+      "bytes": 65747
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate.diff",
+      "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69",
+      "bytes": 23901
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/export_selection_intent.py",
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+      "bytes": 3362
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/f10_contract.py",
+      "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+      "bytes": 8718
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+      "bytes": 13611
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+      "bytes": 19866
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+      "bytes": 66005
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/DESIGN.md",
+      "sha256": "dade1d3ce4c74dc83e438d7e95fd7e1009d18482bba1d08e79a8d908878fc1f8",
+      "bytes": 2989
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/export_selection_intent.py",
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+      "bytes": 3362
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/INPUTS.json",
+      "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313",
+      "bytes": 7760
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/inspect_candidate.py",
+      "sha256": "fd7ee5252643cbe72e9275537e2985939328e3f05e36a6a6ab4e1be66e1dd2ca",
+      "bytes": 8542
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/prepare_candidate.py",
+      "sha256": "63c77e9face550c4bd5f3fdda125e9c88f19e3e3996921f8a67692b38d4707ad",
+      "bytes": 17738
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/REPORT.md",
+      "sha256": "d88bd315791cf41275b6bb65a2acd709b9d55d6f9a7df0ac8d666d72ade8f2fa",
+      "bytes": 16761
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/RESULT.json",
+      "sha256": "c6f822151209386308cd20514d091d9de7292e9143ce114cc960965f2411b617",
+      "bytes": 751
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/SCOPE.json",
+      "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b",
+      "bytes": 3073
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/SEAL.json",
+      "sha256": "233c5a31b31bd93beff5e798d6f4b625b8bcf1b2026cbd988a45b19d04c7ab19",
+      "bytes": 5253
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/VERIFY.json",
+      "sha256": "5b6c44cf10d21935302ebbb2061bc981bd41dde03d75ccd7bff24ba035e7cc4e",
+      "bytes": 11028
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/INPUTS.json",
+      "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313",
+      "bytes": 7760
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/inspect_candidate.py",
+      "sha256": "d080b3147e8e3c9a5fd4f5c45197e9be92950e3582b440af687f164b6f26410c",
+      "bytes": 11224
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/prepare_candidate.py",
+      "sha256": "284a6d9bb86d4e5d35783e9bad11cd20750e72c35acef3cde7da49eb11ee1acf",
+      "bytes": 17741
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1_HISTORY.json",
+      "sha256": "b50a8cb00348b6626e99414750925efc745039c73dae11529256eac166158146",
+      "bytes": 17232
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1_R2_TRANSITION.json",
+      "sha256": "09b2f2e24c9e21449957eea297cb85ca9cacc6e6a7a9a5b94931510c3d2016db",
+      "bytes": 26306
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1-AUDIT.md",
+      "sha256": "1ab54d73a1bd64ff2539defaec520c6c768418ece9f379b34204172e9057addf",
+      "bytes": 3097
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+      "sha256": "5d46c37bcae07a09534870b4bde40ca559f1f10ed627deb2aa4bb9d6b6dcfe8c",
+      "bytes": 17698
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/RESULT.json",
+      "sha256": "4884b6418215ab68816ac274032d46fb5bdc482cdb5333f0945cc1b93736ada8",
+      "bytes": 883
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/SCOPE.json",
+      "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b",
+      "bytes": 3073
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+      "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676",
+      "bytes": 12064
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/VERIFY.json",
+      "sha256": "418dd357ca2b2d4961eaa7fe8b87887ec05250faa92346edad8e85ca49927e66",
+      "bytes": 11239
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/PRODUCTION-INPUTS-FINAL.json",
+      "sha256": "4a3e57db72c42cd31fd7b22055fcf153fff61390a8802980bc1d73c46e83c7f4",
+      "bytes": 2292453
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/PRESERVATION.json",
+      "sha256": "89e949fc2ccee5ecc0df15bd004dc241a9f41d2d9fce28181596bb9b7e2915ad",
+      "bytes": 1068
+    },
+    {
+      "path": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+      "sha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+      "bytes": 8257
+    },
+    {
+      "path": "scripts/regenerate_features.py",
+      "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260",
+      "bytes": 14615
+    },
+    {
+      "path": "scripts/release_contract.py",
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    {
+      "path": "scripts/snapshot_log_methods.py",
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    }
+  ]
+}

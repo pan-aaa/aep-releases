@@ -1,0 +1,112 @@
+{
+  "scope": "v226-business-binding-tools-candidate-only",
+  "axis": "spec",
+  "acceptedForBusinessBindingTools": false,
+  "P1": 0,
+  "P2": 2,
+  "P3": 0,
+  "findings": [
+    {
+      "id": "CBB-SPEC-01",
+      "priority": "P2",
+      "title": "Final generated root summary is not bound to the current accepted generation",
+      "file": "patches/v226-business-binding-tools-20261118/finalize_business.py",
+      "start": 260,
+      "end": 263,
+      "description": "The aggregator checks only status and an optional generation field. The accepted integration tools actually require the exact summary {status,generationSha256,contractSha256,reviews}. A stale or mismatched current-schema summary can therefore be bound as final evidence even though it names another generation, contract or pair of receipts.",
+      "requiredChange": "Build the exact expected summary from the current generation execution SHA, current CONTRACT SHA, and the two fixed current generated receipt pins; require summary equality and equality with integration.generatedReviewReception."
+    },
+    {
+      "id": "CBB-SPEC-02",
+      "priority": "P2",
+      "title": "The aggregator requires a generatedReviewPins field that the actual integration tool never emits",
+      "file": "patches/v226-business-binding-tools-20261118/finalize_business.py",
+      "start": 275,
+      "end": 278,
+      "description": "The aggregator indexes integration['generatedReviewPins'], but the accepted finalize_production.py writes generatedReviewReception containing the verified complete summary and does not emit generatedReviewPins. A real successful integration receipt therefore makes this candidate fail with KeyError before writing the four outputs.",
+      "requiredChange": "Consume integration.generatedReviewReception and require the exact verified expected summary. Keep the accepted integration tool unchanged."
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "patches/v226-business-binding-tools-20261118/ROOT-USAGE.md",
+      "sha256": "6c54cb39ddb8dfa4f184aff326bef85d715fd86496ac0c9d7facd1aa55f1d048",
+      "bytes": 6085
+    },
+    {
+      "path": "patches/v226-business-binding-tools-20261118/DESIGN.md",
+      "sha256": "e082a36f0f3713c2ad96a007e692881759937cce99a41aefec1619d0ce3c6ae7",
+      "bytes": 6666
+    },
+    {
+      "path": "patches/v226-business-binding-tools-20261118/REQUEST.schema.json",
+      "sha256": "16cf1f05dbe1fa53cb6227f05ec5611049343df03163b66d296f8722588970cb",
+      "bytes": 3378
+    },
+    {
+      "path": "patches/v226-business-binding-tools-20261118/HISTORICAL-EVIDENCE.json",
+      "sha256": "ad8d6c4fbd866dc6ea753f7fb47a60eb9cfba2d9c62a0740243ed2811cbbc819",
+      "bytes": 23255
+    },
+    {
+      "path": "patches/v226-business-binding-tools-20261118/PROTECTED-PREPARATION.json",
+      "sha256": "489e4f023d85d4fc50262ac7f4e551d0aa78747874fcc20e730bc6b037c9ccd4",
+      "bytes": 8791
+    },
+    {
+      "path": "patches/v226-business-binding-tools-20261118/finalize_business.py",
+      "sha256": "b389562f81fcd5ff2864b3f88319de629427a60f331258b91c6c1ad068b588ce",
+      "bytes": 25912
+    },
+    {
+      "path": "patches/v226-release-preparation-20261118/_v226_inputs.py",
+      "sha256": "03d871d8e5e0000b9ca52c1b07543987160131435198aa470dea0eb49ab891ba",
+      "bytes": 10182
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+      "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+      "bytes": 7750
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/common.py",
+      "sha256": "924e4116c2104c7d67ddcafa008e39ee62208aaf63496ccc15477e2f70b608d6",
+      "bytes": 7121
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/finalize_production.py",
+      "sha256": "59ca6e57a5459cbba8c97982425ee87d2c41250fbdffe2ef3bc8ffa1b3610f94",
+      "bytes": 6336
+    },
+    {
+      "path": "scripts/release_contract.py",
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    {
+      "path": "scripts/reverify_release.py",
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5",
+      "bytes": 54671
+    }
+  ],
+  "reviewedCandidateSha256": "b389562f81fcd5ff2864b3f88319de629427a60f331258b91c6c1ad068b588ce",
+  "reviewMethod": "Read-only static source and format compatibility review; no candidate execution, imports, tests, full production inventory traversal, generation, device, Git or metadata operations.",
+  "checked": [
+    "All exact 16 final roles, fixed C02 r2 contract and sealed payload constraints",
+    "Source and tool review coverage; current generation and validation closure",
+    "Actual full inventory equality and exact cumulative/baseline delta checks in source",
+    "Metadata preimages and external prefix, original loader parameter shape and production snapshot coverage",
+    "Four exclusive new integration evidence outputs and unaccepted release/runtime boundaries",
+    "52-item historical documentary catalog and 45-item original preparation protection list inspected as manifests; no redundant historical full-tree hash or production inventory scan"
+  ],
+  "productionWritten": false,
+  "metadataApplied": false,
+  "gitUsed": false,
+  "candidateExecuted": false,
+  "wholeReleaseAccepted": false,
+  "productionReviewed": false,
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "fullApkBuilt": false,
+  "note": "Rejected original candidate is preserved. A future r2 requires its own narrow difference reception; this result cannot be used as tool acceptance or final generated/release reception."
+}

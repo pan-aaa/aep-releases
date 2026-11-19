@@ -1,0 +1,108 @@
+{
+  "acceptedForStaticIntegration": true,
+  "candidateSources": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+  },
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "scope": "Exact r2 source only; generated output and runtime not yet accepted",
+  "inputPins": [
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/candidate/SourceDirectory.java",
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14",
+      "bytes": 14536
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/before/SourceDirectory.java",
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511",
+      "bytes": 14246
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/candidate.diff",
+      "sha256": "30d2cad8f613c9e9377a7ffdaf26eba3abd26b430ccb9f6895d95a652d27c4f1",
+      "bytes": 2226
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/REPORT.md",
+      "sha256": "03da9bcfafa4eac81f14e03979ab00fb8511ab064e81df85da66d8bfd0892780",
+      "bytes": 9385
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/INPUTS.json",
+      "sha256": "748eaf8a1b161144fc35e90294a827c0d66eea7ade36831c0281f2b8fd3d1a2f",
+      "bytes": 7732
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/VERIFY.json",
+      "sha256": "55223014a62d0d653f9fa018b8e7cfe60c99ca4e86f2be1dc7327862179033a7",
+      "bytes": 2224
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511",
+      "bytes": 14246
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java",
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162",
+      "bytes": 7893
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72",
+      "bytes": 4078
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f",
+      "bytes": 6446
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+      "bytes": 65747
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "sha256": "b0ab06880c92c2242456efaa0e62131d0623c7dd568f499729ea3a07bbf9bb79",
+      "bytes": 8575
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592",
+      "bytes": 27195
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13",
+      "bytes": 32326
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java",
+      "sha256": "e742bb6f3413cb5adf7e229e8c8dbb9e5d42b6f8ba49d847d642dcf197242251",
+      "bytes": 15790
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+      "bytes": 30815
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa",
+      "bytes": 24662
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "sha256": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc",
+      "bytes": 40366
+    },
+    {
+      "path": "docs/music-external-membership.md",
+      "sha256": "b5c680ca7a9ff592c4907cae2a005b13d3dacedd4810fa3fde9a7787033159b5",
+      "bytes": 1189
+    }
+  ]
+}

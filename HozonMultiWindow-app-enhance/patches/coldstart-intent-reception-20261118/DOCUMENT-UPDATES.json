@@ -1,0 +1,19 @@
+{
+  "status": "appended_actual_static_results",
+  "files": [
+    {
+      "path": "docs/car1-media-closeout-20261118.md",
+      "beforeSha256": "b35fb319dad7bf70bf59d3d67fe114578f82a3a6792c6957ffd3313b78f49731",
+      "afterSha256": "732e46faf25d8318110b5d5b277d851edbee625986b06239a0f08ea2ce8258ea",
+      "bytes": 5457,
+      "prefixPreserved": true
+    },
+    {
+      "path": "docs/app-enhance-work-log.md",
+      "beforeSha256": "cb213203fedccf10e598656825ab9b94d0f88e167f1001d73baa64520253d85a",
+      "afterSha256": "fa9eb7d6b05af63694b8152226439098e879ea319feee2bd0390f479e2832f75",
+      "bytes": 238874,
+      "prefixPreserved": true
+    }
+  ]
+}

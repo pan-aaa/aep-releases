@@ -1,0 +1,51 @@
+{
+  "at": "2026-11-18T22:12:30+08:00",
+  "exitCode": 0,
+  "checks": {
+    "productionSourceEqualsCapturedBefore": true,
+    "approvedExactReplacements": 4,
+    "candidateEqualsApprovedByteReplacements": true,
+    "onlyMembersAndMembershipChanged": true,
+    "onlyOneCandidateJavaFile": true,
+    "originalNewlineStylePreserved": true,
+    "noUtf8BomIntroduced": true,
+    "declaredInputsRehashed": 23,
+    "inputPinsStableDuringInspection": true,
+    "rejectedV1FilesUnchanged": 7
+  },
+  "changedLines": [
+    "-            if(found==null) continue;",
+    "+            // A failed restore does not revoke the user's saved membership intent.",
+    "+            if(found==null) { retained.put(row); continue; }",
+    "+            if(!row.optString(\"signer\",\"\").equals(e.signerSha256)) { retained.put(row); continue; }",
+    "-                if(entry.packageName.equals(row.optString(\"package\"))) { if(join && !present) {next.put(row);present=true;} }",
+    "+                if(entry.packageName.equals(row.optString(\"package\"))) { if(join && !present && entry.signerSha256.equals(row.optString(\"signer\",\"\"))) {next.put(row);present=true;} }",
+    "-            if(join && !present && SourceAvailability.inspect(c,entry).installed) {",
+    "+            if(join && !present) {",
+    "+                if(!SourceAvailability.inspect(c,entry).installed) return;"
+  ],
+  "candidate": {
+    "path": "patches/coldstart-closeout-20261118-r2/candidate/SourceDirectory.java",
+    "bytes": 14536,
+    "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+  },
+  "diff": {
+    "path": "patches/coldstart-closeout-20261118-r2/candidate.diff",
+    "bytes": 2226,
+    "sha256": "30d2cad8f613c9e9377a7ffdaf26eba3abd26b430ccb9f6895d95a652d27c4f1"
+  },
+  "notExecuted": [
+    "Production Java",
+    "Java compiler",
+    "Feature generator",
+    "Smali assembler",
+    "APK/AEP build",
+    "Unit tests",
+    "Synthetic events",
+    "Device operations",
+    "Network",
+    "Git"
+  ],
+  "runtimeVerified": false,
+  "claimBoundary": "Static bytes and source control flow only. This is not proof of compilation, runtime repair or vehicle incident cause."
+}

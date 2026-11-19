@@ -1,0 +1,23 @@
+{
+  "status": "actual_combined_generation_reviews_received",
+  "rootSummary": {
+    "path": "patches/coldstart-intent-mainline-20261118/GENERATED-REVIEW-RECEPTION.json",
+    "sha256": "ad761495bd7581a1dc112d40f75815b22491dbb95ee589055080ab22c4c8b4fa",
+    "bytes": 666
+  },
+  "reviews": [
+    {
+      "path": "patches/coldstart-intent-review-20261118/standards/GENERATED-RECEPTION.json",
+      "sha256": "09ea17184400b7cbd22ffba2a51a3b4a83b1faab54f446193ed96e4e51a94e54",
+      "bytes": 441287
+    },
+    {
+      "path": "patches/coldstart-intent-review-20261118/spec/GENERATED-RECEPTION.json",
+      "sha256": "aefb594c8c055d095afd59be058b513f58f853b5e75d9962326fe7dca12a8d50",
+      "bytes": 287813
+    }
+  ],
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "fullApkBuilt": false
+}

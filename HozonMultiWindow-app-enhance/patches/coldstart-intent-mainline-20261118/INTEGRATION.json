@@ -1,0 +1,68 @@
+{
+  "status": "coldstart_intent_static_integration_verified",
+  "generation": {
+    "path": ".work/feature-generation-ydzgy9sj/report.json",
+    "sha256": "2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0"
+  },
+  "sourceFiles": 48,
+  "generatedClasses": 209,
+  "rawChangedClasses": 8,
+  "executableChangedClasses": 3,
+  "actualHostDefinitions": 11314,
+  "sdkDefinitions": 6270,
+  "strictReadbackEqual": true,
+  "assembledDexSha256": "67d5c4b38ec6bc4f5789ffd86a8a41029f850371248b75f8c3a2840439e0059e",
+  "productionInputs": 14734,
+  "changedProductionInputs": [
+    "metadata/release-plan.json",
+    "scripts/export_selection_intent.py",
+    "scripts/f10_contract.py",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java"
+  ],
+  "cumulativeAllowedChanges": 250,
+  "protectedHistoricalInputs": 14,
+  "historicalHostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "unrelatedFilesPreserved": 3,
+  "generatedReviewReception": {
+    "status": "both_generated_reviews_received",
+    "generationSha256": "2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0",
+    "contractSha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+    "reviews": [
+      {
+        "path": "patches/coldstart-intent-review-20261118/standards/GENERATED-RECEPTION.json",
+        "sha256": "09ea17184400b7cbd22ffba2a51a3b4a83b1faab54f446193ed96e4e51a94e54",
+        "bytes": 441287
+      },
+      {
+        "path": "patches/coldstart-intent-review-20261118/spec/GENERATED-RECEPTION.json",
+        "sha256": "aefb594c8c055d095afd59be058b513f58f853b5e75d9962326fe7dca12a8d50",
+        "bytes": 287813
+      }
+    ]
+  },
+  "reviewed": false,
+  "releaseApproved": false,
+  "newRevisionAssigned": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "unitTestsRun": false,
+  "simulatedRows": false,
+  "runtimeVerified": false,
+  "incidentRootCauseConfirmed": false
+}

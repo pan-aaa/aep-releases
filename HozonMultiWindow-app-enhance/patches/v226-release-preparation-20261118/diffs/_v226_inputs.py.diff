@@ -1,0 +1,83 @@
+--- patches/v225-release-freeze-20261115/_v225_inputs.py
++++ patches/v226-release-preparation-20261118/_v226_inputs.py
+@@ -1,4 +1,4 @@
+-"""Read explicit root-pinned V225 parameters; never capture, approve, freeze or build."""
++"""Read explicit root-pinned V226 parameters; never capture, approve, freeze or build."""
+ from pathlib import Path
+ import hashlib
+ import json
+@@ -12,9 +12,9 @@
+     sha256='edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f',
+     buildId='multiwindow-05.33.33-20261106-185723972')
+ BUILD_ENTRY_SHA = '915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49'
+-ADJACENT_RECEIPT = 'patches/v224-final-reception-root-20261114/FINAL-RECEPTION.json'
+-ADJACENT_RECEIPT_SHA = '4c3dddcf6f3ac04c9f9af7077f88523b795535892a5ef254245faf0a796e0ae3'
+-MATERIALIZED = 'patches/v225-release-preparation-20261115/materialized'
++ADJACENT_RECEIPT = 'patches/v225-final-reception-root-20261115/FINAL-RECEPTION.json'
++ADJACENT_RECEIPT_SHA = 'b83cc12d0d998ea45988f8172eeab452ba81532afb436be15efe72828e57d179'
++MATERIALIZED = 'patches/v226-release-preparation-20261118/materialized'
+ 
+ 
+ def require(ok, message):
+@@ -62,7 +62,7 @@
+ 
+ 
+ def add_arguments(parser):
+-    parser.add_argument('--root-parameters', required=True, help='Root finalized V225 parameter JSON; project-relative POSIX')
++    parser.add_argument('--root-parameters', required=True, help='Root finalized V226 parameter JSON; project-relative POSIX')
+     parser.add_argument('--expected-root-parameters-sha256', required=True, help='Actual SHA256 of root parameter JSON')
+ 
+ 
+@@ -73,19 +73,21 @@
+     parameter_row = dict(path=args.root_parameters, sha256=args.expected_root_parameters_sha256)
+     parameter_path = bound(parameter_row)
+     values = read(parameter_path)
++    require(type(values.get('expectedCumulativeWhitelist')) is int
++            and values['expectedCumulativeWhitelist'] > 0, 'Explicit final cumulative whitelist count required')
+     require(set(values) == {'scope', 'sourceThreadId', 'revision', 'businessBinding', 'metadataPreimages',
+             'integrationDirectory', 'reviewDirectory', 'materializedDirectory', 'reviewScope',
+-            'descriptionPrefix', 'requiredEvidence', 'delegateInputs'}, 'Unexpected root parameter fields')
+-    require(values['scope'] == 'v225-release-preparation-parameters' and values['sourceThreadId'] == ROOT_THREAD
+-            and values['revision'] == 'V2.0.25', 'Wrong V225 root parameter scope')
++            'descriptionPrefix', 'requiredEvidence', 'delegateInputs', 'expectedCumulativeWhitelist'}, 'Unexpected root parameter fields')
++    require(values['scope'] == 'v226-release-preparation-parameters' and values['sourceThreadId'] == ROOT_THREAD
++            and values['revision'] == 'V2.0.26', 'Wrong V226 root parameter scope')
+     for key in ('integrationDirectory', 'reviewDirectory', 'materializedDirectory'):
+         require(values[key].startswith('patches/'), 'Release directories must be project patches paths')
+         safe(values[key])
+     require(values['materializedDirectory'] == MATERIALIZED, 'Wrong materialized output directory')
+     require(len({values[key] for key in ('integrationDirectory', 'reviewDirectory', 'materializedDirectory')}) == 3,
+             'Release directories must be distinct')
+-    require(isinstance(values['reviewScope'], str) and 'v225' in values['reviewScope']
+-            and values['reviewScope'].endswith('independent-review'), 'Explicit V225 review scope required')
++    require(isinstance(values['reviewScope'], str) and 'v226' in values['reviewScope']
++            and values['reviewScope'].endswith('independent-review'), 'Explicit V226 review scope required')
+     require(isinstance(values['metadataPreimages'], dict)
+             and set(values['metadataPreimages']) == {'metadata/release-plan.json', 'metadata/aep.json'},
+             'Both exact metadata preimage digests required')
+@@ -93,17 +95,17 @@
+         require(isinstance(digest, str) and re.fullmatch('[0-9a-f]{64}', digest), 'Invalid metadata preimage SHA')
+     prefix_path = bound(values['descriptionPrefix'])
+     prefix = prefix_path.read_bytes().decode('utf-8')
+-    require(prefix.startswith('V1.3.1\n【增强修订】V2.0.25') and prefix.endswith('\n') and '\r' not in prefix,
+-            'Wrong actual V225 UTF-8/LF description prefix')
+-    require(values['descriptionPrefix']['path'] != 'patches/v225-release-preparation-20261115/AEP-PREFIX.txt',
++    require(prefix.startswith('V1.3.1\n【增强修订】V2.0.26') and prefix.endswith('\n') and '\r' not in prefix,
++            'Wrong actual V226 UTF-8/LF description prefix')
++    require(values['descriptionPrefix']['path'] != 'patches/v226-release-preparation-20261118/AEP-PREFIX.txt',
+             'Root prefix must be an external immutable input')
+     binding_path = bound(values['businessBinding'])
+-    require(binding_path == safe(values['integrationDirectory']) / 'V225-METADATA-BINDING.json',
+-            'Business binding must be root integration V225-METADATA-BINDING.json')
++    require(binding_path == safe(values['integrationDirectory']) / 'V226-METADATA-BINDING.json',
++            'Business binding must be root integration V226-METADATA-BINDING.json')
+     binding = read(binding_path)
+-    require(binding['scope'] == 'v225-metadata-candidate-inputs' and binding['sourceThreadId'] == ROOT_THREAD
+-            and binding['revision'] == 'V2.0.25' and binding['businessInputsFinalized'] is True
+-            and binding['productionReviewed'] is False, 'Not a finalized unapproved V225 business binding')
++    require(binding['scope'] == 'v226-metadata-candidate-inputs' and binding['sourceThreadId'] == ROOT_THREAD
++            and binding['revision'] == 'V2.0.26' and binding['businessInputsFinalized'] is True
++            and binding['productionReviewed'] is False, 'Not a finalized unapproved V226 business binding')
+     names = ('generation', 'validation', 'sourceSnapshot', 'actualHostInputs', 'abi', 'readbackMismatches')
+     files = {name: bound(binding[name]) for name in names}
+     require(files['validation'] == safe(values['integrationDirectory']) / 'validation-candidate/REPORT.json',

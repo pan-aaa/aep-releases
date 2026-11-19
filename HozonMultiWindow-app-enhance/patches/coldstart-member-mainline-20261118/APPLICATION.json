@@ -1,0 +1,33 @@
+{
+  "status": "reviewed_source_applied",
+  "source": {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+    "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+  },
+  "beforeGeneration": {
+    "path": ".work/feature-generation-2dmdukg6/report.json",
+    "sha256": "56672ce6f561c8aa673cfbf24d32763fb31df1610b9aa35e3940f1f868b1ccb0"
+  },
+  "reviews": [
+    {
+      "path": "patches/coldstart-member-review-20261118/standards/RESULT-R2.json",
+      "sha256": "e2c54a67ed98db7ba611df10764699dcf64f3f3ac9785f92968853a9bcc2bea4"
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/standards/TOOLS-REVIEW.json",
+      "sha256": "2569fd1508c29e97b3cfe45fc5e8d4a8e8e21a4cfa985371d33f2b406e7a1729"
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/RESULT-R2.json",
+      "sha256": "7d7f2b3f042f62df5d119cdbcc4a0cffb33a4c26565dab3a8f6d1b49be9b9075"
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/TOOLS-REVIEW.json",
+      "sha256": "7c27e28813cb1e440056decd4faf11471d4a385fb8b1d61a226986fce4c726a4"
+    }
+  ],
+  "reviewed": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

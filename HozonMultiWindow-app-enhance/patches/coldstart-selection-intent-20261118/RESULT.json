@@ -1,0 +1,20 @@
+{
+  "status": "isolated_candidate_ready_for_root_review",
+  "date": "2026-11-18",
+  "inputPins": 31,
+  "candidateFiles": 5,
+  "productionWrites": 0,
+  "C01MembersExact": true,
+  "C01ExternalMembershipExact": true,
+  "membershipIncrement": "Only OEM declaration preservation branch changed",
+  "newPreference": "selected_identity_v1",
+  "behaviorChoices": "DESIGN.md and REPORT.md require root review",
+  "verificationExitCode": 0,
+  "runtimeVerified": false,
+  "vehicle1ReportedVersion": "V223",
+  "diff": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate.diff",
+    "bytes": 23901,
+    "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69"
+  }
+}

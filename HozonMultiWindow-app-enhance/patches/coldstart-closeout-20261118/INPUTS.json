@@ -1,0 +1,143 @@
+{
+  "at": "2026-11-18T21:42:36+08:00",
+  "declaredByRoot": {
+    "branch": "main",
+    "commit": "0bcf341563d84ad79a576a89b377c23f198d4e15"
+  },
+  "gitQueried": false,
+  "inputKind": "Current local static files only; no vehicle raw logs or preferences read by this worker",
+  "inputs": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 14246,
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java",
+      "bytes": 7893,
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 65747,
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 27195,
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "bytes": 32326,
+      "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "bytes": 8575,
+      "sha256": "b0ab06880c92c2242456efaa0e62131d0623c7dd568f499729ea3a07bbf9bb79"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 24662,
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+      "bytes": 164724,
+      "sha256": "9381e28ac7e7cb6f5f4671ab9127f096591c53fbb8cf611bba9fef57267df981"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "bytes": 166768,
+      "sha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.smali",
+      "bytes": 2343,
+      "sha256": "fad3619bf99c65a0905cb1860f4a89f8d6e410981f5b9d6ee5f7c1b11c420512"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.smali",
+      "bytes": 5138,
+      "sha256": "ca5a41f3dd1a94886589b64beaed3c1339e92a175874d371b5aef9cb41590806"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "bytes": 40366,
+      "sha256": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc"
+    },
+    {
+      "path": "docs/media-v225-local-release.md",
+      "bytes": 3558,
+      "sha256": "4f69cf758afde61229da9ae62cd0d9f21327d9cfb35701b16b594e4d0132ccb8"
+    },
+    {
+      "path": "docs/media-static-recovery-20261118.md",
+      "bytes": 3838,
+      "sha256": "dd2f4daa78aaf08c3d165b73a72f840ca7b4824c7fbf800d88e8d17b798ce634"
+    },
+    {
+      "path": "docs/media-static-recovery-round2-20261118.md",
+      "bytes": 3645,
+      "sha256": "31fcf81b1ce66dc1747eb23a32c156d7f7292750a8291243448c4f496bf4b8ae"
+    },
+    {
+      "path": "docs/music-external-membership.md",
+      "bytes": 1189,
+      "sha256": "b5c680ca7a9ff592c4907cae2a005b13d3dacedd4810fa3fde9a7787033159b5"
+    },
+    {
+      "path": "docs/music-public-priority-policy.md",
+      "bytes": 1200,
+      "sha256": "2f033cc720bc344b7a342926ebe666f771dbbce85f341c885c3c4ae4c383a3c3"
+    }
+  ],
+  "payloads": [
+    {
+      "path": "patches/coldstart-closeout-20261118/before/SourceDirectory.java",
+      "bytes": 14246,
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/candidate/SourceDirectory.java",
+      "bytes": 14353,
+      "sha256": "bacbbe75da9b90f75a5adac3f8a1daec2ba159a3f4a6d9d6533acafb64909725"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/candidate.diff",
+      "bytes": 864,
+      "sha256": "bc9b5058b3e15589b0f60cd90bc4d6c5e8df10961a5aa025c4b6904206c902e0"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/REPORT.md",
+      "bytes": 12865,
+      "sha256": "832ca6860f711f5853e58fc6691581437412fe4e5d615184f61476a47e7a07bb"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118/inspect_candidate.py",
+      "bytes": 5778,
+      "sha256": "3ae2c800a0e70d26af45b4a6757189bd51607ac4089fee939ea92a16f50bb3b0"
+    }
+  ]
+}

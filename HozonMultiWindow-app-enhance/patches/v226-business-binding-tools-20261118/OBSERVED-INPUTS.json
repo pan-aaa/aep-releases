@@ -1,0 +1,391 @@
+{
+  "at": "2026-11-18T23:26:20+08:00",
+  "scope": "draft-authoring-file-reads-only",
+  "actualReadFiles": [
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+      "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+      "bytes": 7750
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/common.py",
+      "sha256": "924e4116c2104c7d67ddcafa008e39ee62208aaf63496ccc15477e2f70b608d6",
+      "bytes": 7121
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/finalize_production.py",
+      "sha256": "59ca6e57a5459cbba8c97982425ee87d2c41250fbdffe2ef3bc8ffa1b3610f94",
+      "bytes": 6336
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/inspect_generated.py",
+      "sha256": "acc8178655f3a6a475b3863a95b59d92555a6b7f974980af5322a2da46930fd3",
+      "bytes": 4799
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/C01-RECEIPT-PINS.json",
+      "sha256": "361676b0366acf4655f7639ad59807d6c9b30d0f6523b91c92672d3214edca8e",
+      "bytes": 2265
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+      "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676",
+      "bytes": 12064
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+      "sha256": "5d46c37bcae07a09534870b4bde40ca559f1f10ed627deb2aa4bb9d6b6dcfe8c",
+      "bytes": 17698
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/REVISION-R2.md",
+      "sha256": "1f024e02c5514f9759111a6428fa222a4eedf6b313aa0bd03924f07cfdb7ad78",
+      "bytes": 3430
+    },
+    {
+      "path": "patches/v226-release-preparation-20261118/_v226_inputs.py",
+      "sha256": "03d871d8e5e0000b9ca52c1b07543987160131435198aa470dea0eb49ab891ba",
+      "bytes": 10182
+    },
+    {
+      "path": "patches/v226-release-preparation-20261118/prepare_metadata_candidate.py",
+      "sha256": "5028d6ec33ec2175fba03fa782a6066403982e45d5b5351cfbdd6725eecab8e5",
+      "bytes": 14964
+    },
+    {
+      "path": "patches/v226-release-preparation-20261118/freeze_inputs.py",
+      "sha256": "63968eaf3b9a4b818c67b263f0fd74bf935b9c5e1c4960ab5d20f9ee58fb94b8",
+      "bytes": 28826
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/APPLICATION.json",
+      "sha256": "2179e4f3595038a0392aea0f2285630d86c6254a12aaaccdd27ec15dd497e8a3",
+      "bytes": 918
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/APPLICATION-CONTRACT.json",
+      "sha256": "1dd0e4d248f0a76a880da9577be7d68ae49dc6441468bd137ee91d1d1ad98090",
+      "bytes": 3685
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/REVIEW-RECEPTION.json",
+      "sha256": "bdeadc5f0cb4bd6a076a41e525a5e0ca6270408675fba715e6a72c7bf93e4da2",
+      "bytes": 7116
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/INTEGRATION.json",
+      "sha256": "8ccaed44469f753214bfcc262d067b26727b231e03d209e72a7e466b8acdc1b7",
+      "bytes": 4437
+    },
+    {
+      "path": "patches/pause-boundary-mainline-20261115/PRESERVATION.json",
+      "sha256": "89e949fc2ccee5ecc0df15bd004dc241a9f41d2d9fce28181596bb9b7e2915ad",
+      "bytes": 1068
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/APPLICATION.json",
+      "sha256": "2d10f036cbb8155091d98d666bc3867b8d25b39c748e06d4f97a5022ab7772ae",
+      "bytes": 1152
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/GENERATED-REVIEW-RECEPTION.json",
+      "sha256": "cf010f26a3b68fd864755d957588fb538d29c6d94a5f601d980e372a3b7481e3",
+      "bytes": 1396
+    },
+    {
+      "path": "patches/media-static-continuation-20261118/INTEGRATION.json",
+      "sha256": "89321f4510b71332b499b68f14c29f368cc0b55654a3ff4395c0afbec5d482b3",
+      "bytes": 1530
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/APPLICATION.json",
+      "sha256": "3b68d095d2aeab4811f161a50c9f0b27a2045e324978a1320930a79f362dc9ce",
+      "bytes": 1618
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/GENERATED-REVIEW-RECEPTION.json",
+      "sha256": "7df7e16906040df9c7135ce23811ca3fabe90bda172fb590c0601243d36c4421",
+      "bytes": 1582
+    },
+    {
+      "path": "patches/media-recovery-round2-20261118/INTEGRATION.json",
+      "sha256": "4028c0752a645d240652892357bc8c94631e4943e9bcbd2b714bfefc8657c0cc",
+      "bytes": 2652
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/APPLICATION.json",
+      "sha256": "ac570d637ca69a3885b1d7baf44348ad9acb3fb08de540042fcd5bfce06124ba",
+      "bytes": 1237
+    },
+    {
+      "path": "patches/v226-preparation-reception-20261118/RECEPTION.json",
+      "sha256": "54a8668571776a635bce0f7e178c9294a0940b7fd01bc27e9de7e35a01266a4c",
+      "bytes": 910
+    },
+    {
+      "path": "patches/v226-preparation-tool-review-20261118/standards/RESULT.json",
+      "sha256": "3c54c4d94578d8302782d82daad766227f8d0a0fd3a8964599ebc434eed3ffee",
+      "bytes": 12932
+    },
+    {
+      "path": "patches/v226-preparation-tool-review-20261118/spec/RESULT.json",
+      "sha256": "d05a2a2e2b24a311b05d90cee895c6234f9199cd6dcb4678c2300770ece28019",
+      "bytes": 16951
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/GENERATED-RECEPTION.json",
+      "sha256": "cb86d82996aa660c43ca3850eaeebbdfe8dc9e7c6203df551a02d0fb3cb803cd",
+      "bytes": 224516
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/RESULT.json",
+      "sha256": "ad71b6ae461f6ff2e5ff1321f2ad421fe1e78bae56f42c581a8d5c125666a16b",
+      "bytes": 15497
+    },
+    {
+      "path": "patches/closed-binding-spec-review-20261118/TOOLS-FINALIZATION-REVIEW.json",
+      "sha256": "62e2f8cc94544fd5bfc09152b1f6a94fbf934a54d4ec4720e92584ee91bda0bf",
+      "bytes": 5245
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/GENERATED-RECEPTION.json",
+      "sha256": "e8c2966174e640fe0713b6d091583db4a940c955a1253560d0893734f922bdb6",
+      "bytes": 64693
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/RESULT.json",
+      "sha256": "6c66bb6879e6d74d5665f11512981beb07a79957d9b36cb2ae01198412f7ecf1",
+      "bytes": 15853
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/TOOLS-FINALIZATION-REVIEW.json",
+      "sha256": "82627fa1e866fbaed9ce2608730018b6f0ccd26343294208c1a45eba51bdcc09",
+      "bytes": 3139
+    },
+    {
+      "path": "patches/closed-binding-standards-review-20261118/TOOLS-IMPORT-REVIEW.json",
+      "sha256": "f26dd7bc350a7023a82c34ac752c58056b757977ec7ed29c642069dd264c83d6",
+      "bytes": 2062
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/RESULT-R2.json",
+      "sha256": "7d7f2b3f042f62df5d119cdbcc4a0cffb33a4c26565dab3a8f6d1b49be9b9075",
+      "bytes": 4402
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/spec/TOOLS-REVIEW.json",
+      "sha256": "7c27e28813cb1e440056decd4faf11471d4a385fb8b1d61a226986fce4c726a4",
+      "bytes": 4831
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/standards/RESULT-R2.json",
+      "sha256": "e2c54a67ed98db7ba611df10764699dcf64f3f3ac9785f92968853a9bcc2bea4",
+      "bytes": 8499
+    },
+    {
+      "path": "patches/coldstart-member-review-20261118/standards/TOOLS-REVIEW.json",
+      "sha256": "2569fd1508c29e97b3cfe45fc5e8d4a8e8e21a4cfa985371d33f2b406e7a1729",
+      "bytes": 5831
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/GENERATED-RECEPTION.json",
+      "sha256": "ada517987f456ab14a92ed11bb4842ad6c41c65fabfd8300c6d9a13a49ac105a",
+      "bytes": 421948
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/RESULT.json",
+      "sha256": "17b225c4f9d55d691d7c920d170949d159032441109237a68f0c86593ad9a82d",
+      "bytes": 6055
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/TOOLS-REGISTER-REVIEW.json",
+      "sha256": "5be70db99b6841371539e9da48f7ee8edcdc89ac9c279b41f8cf882564df0e00",
+      "bytes": 3569
+    },
+    {
+      "path": "patches/media-recovery-round2-spec-20261118/TOOLS-REVIEW.json",
+      "sha256": "8c04f9e7b77816d9b7eb2df8bab40b458ecb387bee367f5f5d152c94f1a24423",
+      "bytes": 7677
+    },
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/GENERATED-RECEPTION.json",
+      "sha256": "b44db98cd54588008493da9300d7bd3c16a2033343e9c1f211daa9e4170fb8b0",
+      "bytes": 181646
+    },
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/RESULT.json",
+      "sha256": "749bf0e77b49f1362d011b02f9dc1ae801f10a635e3ed0bff4beff0b2fdb76ed",
+      "bytes": 6897
+    },
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/TOOLS-REGISTER-REVIEW.json",
+      "sha256": "f8d7242f77f0b163561683b1dbfe0055d42ef417918cdf48db1bc32516549e5e",
+      "bytes": 3077
+    },
+    {
+      "path": "patches/media-recovery-round2-standards-20261118/TOOLS-REVIEW.json",
+      "sha256": "c3196188b2f50ac2c30a16733228066a7b3cc7d3c6f9d34ced76d79b86ca7aa3",
+      "bytes": 7882
+    },
+    {
+      "path": "patches/pause-boundary-spec-review-20261115/RESULT.json",
+      "sha256": "2b5a32f4940c909d7b5ab12800e37fc70c9c905dff83e7afbaf1722311719d2b",
+      "bytes": 5356
+    },
+    {
+      "path": "patches/pause-boundary-standards-review-20261115/GENERATED-REVIEW.json",
+      "sha256": "7dd8763111d3bf33496978b713aa03c7ac137317e3d9a4e6432998ed4445f43d",
+      "bytes": 6450
+    },
+    {
+      "path": "patches/pause-boundary-standards-review-20261115/RESULT.json",
+      "sha256": "3e09744e42c3e92555542f5d6f44d171bdbc1dc7f4e830e8c9509a32d0130d02",
+      "bytes": 5408
+    },
+    {
+      "path": "scripts/build_release.py",
+      "sha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+      "bytes": 12161
+    },
+    {
+      "path": "scripts/release_contract.py",
+      "sha256": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+      "bytes": 17003
+    },
+    {
+      "path": "scripts/reverify_release.py",
+      "sha256": "c78a6621d5aca8cb0c38d5b96bf9f70aa617c477493f345f691bedf4b7feb0c5",
+      "bytes": 54671
+    },
+    {
+      "path": "scripts/verify_release.py",
+      "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "bytes": 19703
+    },
+    {
+      "path": "scripts/snapshot_log_methods.py",
+      "sha256": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c",
+      "bytes": 11184
+    },
+    {
+      "path": "scripts/export_delegate.py",
+      "sha256": "1dc107d36b6199fb51969584a90c355fd12ee8919a5c289daa9c1dae41fef1d2",
+      "bytes": 3213
+    },
+    {
+      "path": "scripts/pause_boundary_export.py",
+      "sha256": "a1fc52dacc9445a612ae69c10270a1a1d1c71f6f2a16c72978cf81117aad26cc",
+      "bytes": 7580
+    },
+    {
+      "path": "scripts/offline_music_export.py",
+      "sha256": "a65a24af11d5be353374a195c027419d72254bc9719bbff8703f295298e2346e",
+      "bytes": 25643
+    },
+    {
+      "path": "docs/music-pause-boundary-schema.md",
+      "sha256": "0f8ebc57e821ad9c05f39ae7b4a5756ccd1872875fbe1e3458011c8723448fba",
+      "bytes": 3835
+    },
+    {
+      "path": "docs/music-delegate-schema.md",
+      "sha256": "b8ffc001aae2d22f71ac49cedd207578801c85659af4ab446ce686ac3a6cf696",
+      "bytes": 2374
+    },
+    {
+      "path": "docs/music-album-tie-schema.md",
+      "sha256": "484a588b3790f934a05fba94a7694b413202977ca1e3b61903b792281a61542c",
+      "bytes": 3348
+    },
+    {
+      "path": "docs/media-static-closure-20261116.md",
+      "sha256": "7bbb3c3040e1b71e013d86531b9176b4a40c39ddad8725864f1ed675231aedca",
+      "bytes": 3858
+    },
+    {
+      "path": "docs/media-static-recovery-20261118.md",
+      "sha256": "dd2f4daa78aaf08c3d165b73a72f840ca7b4824c7fbf800d88e8d17b798ce634",
+      "bytes": 3838
+    },
+    {
+      "path": "docs/media-static-recovery-round2-20261118.md",
+      "sha256": "31fcf81b1ce66dc1747eb23a32c156d7f7292750a8291243448c4f496bf4b8ae",
+      "bytes": 3645
+    },
+    {
+      "path": "docs/release-comparison-policy.md",
+      "sha256": "54f19b82c64269d58bf35aac14314f60d2a4202c64a287738d6277697b4910a1",
+      "bytes": 736
+    }
+  ],
+  "futureFinalRoles": {
+    "application": {
+      "path": "patches/coldstart-intent-mainline-20261118/APPLICATION.json",
+      "existsAtInspection": false
+    },
+    "generationExecution": {
+      "path": "patches/coldstart-intent-mainline-20261118/PRODUCTION-GENERATION-EXECUTION.json",
+      "existsAtInspection": false
+    },
+    "generatedDeltas": {
+      "path": "patches/coldstart-intent-mainline-20261118/GENERATED-DELTAS.json",
+      "existsAtInspection": false
+    },
+    "validation": {
+      "path": "patches/coldstart-intent-mainline-20261118/validation-candidate/REPORT.json",
+      "existsAtInspection": false
+    },
+    "actualHostInputs": {
+      "path": "patches/coldstart-intent-mainline-20261118/validation-candidate/ACTUAL-HOST-INPUTS.json",
+      "existsAtInspection": false
+    },
+    "abi": {
+      "path": "patches/coldstart-intent-mainline-20261118/validation-candidate/SDK-ACTUAL-HOST-ABI.json",
+      "existsAtInspection": false
+    },
+    "readbackMismatches": {
+      "path": "patches/coldstart-intent-mainline-20261118/validation-candidate/READBACK-MISMATCHES.json",
+      "existsAtInspection": false
+    },
+    "integration": {
+      "path": "patches/coldstart-intent-mainline-20261118/INTEGRATION.json",
+      "existsAtInspection": false
+    },
+    "productionInputs": {
+      "path": "patches/coldstart-intent-mainline-20261118/PRODUCTION-INPUTS-FINAL.json",
+      "existsAtInspection": false
+    },
+    "generatedReception": {
+      "path": "patches/coldstart-intent-mainline-20261118/GENERATED-REVIEW-RECEPTION.json",
+      "existsAtInspection": false
+    },
+    "sourceStandards": {
+      "path": "patches/coldstart-intent-review-20261118/standards/RESULT.json",
+      "existsAtInspection": false
+    },
+    "toolsStandards": {
+      "path": "patches/coldstart-intent-review-20261118/standards/TOOLS-REVIEW.json",
+      "existsAtInspection": false
+    },
+    "generatedStandards": {
+      "path": "patches/coldstart-intent-review-20261118/standards/GENERATED-RECEPTION.json",
+      "existsAtInspection": false
+    },
+    "sourceSpec": {
+      "path": "patches/coldstart-intent-review-20261118/spec/RESULT.json",
+      "existsAtInspection": false
+    },
+    "toolsSpec": {
+      "path": "patches/coldstart-intent-review-20261118/spec/TOOLS-REVIEW.json",
+      "existsAtInspection": false
+    },
+    "generatedSpec": {
+      "path": "patches/coldstart-intent-review-20261118/spec/GENERATED-RECEPTION.json",
+      "existsAtInspection": false
+    }
+  },
+  "protectedPreparationFiles": 45,
+  "candidateExecuted": false,
+  "productionWritten": false,
+  "gitUsed": false
+}

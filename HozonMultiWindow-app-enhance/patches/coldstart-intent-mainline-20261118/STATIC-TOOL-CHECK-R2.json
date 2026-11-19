@@ -1,0 +1,61 @@
+{
+  "kind": "Static AST/JSON and byte inventory only; no integration code imported or executed",
+  "pythonAstFiles": [
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/common.py",
+      "bytes": 7121,
+      "sha256": "924e4116c2104c7d67ddcafa008e39ee62208aaf63496ccc15477e2f70b608d6"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/apply_candidate.py",
+      "bytes": 2928,
+      "sha256": "eb6ab8a1caade799525a19b315b05b1aa53eab00f8c085af1fb40702312c202c"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/generate.py",
+      "bytes": 1326,
+      "sha256": "9ab48de992ae886758ba0fe75233c72ddce58fef3052624cb275f478fec55bb4"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/inspect_generated.py",
+      "bytes": 4799,
+      "sha256": "acc8178655f3a6a475b3863a95b59d92555a6b7f974980af5322a2da46930fd3"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/validate_production.py",
+      "bytes": 1491,
+      "sha256": "679b0ee186d7ce8c0f9497999c4366048962fed142d7c9b94ab09db38f3d249a"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/finalize_production.py",
+      "bytes": 6336,
+      "sha256": "59ca6e57a5459cbba8c97982425ee87d2c41250fbdffe2ef3bc8ffa1b3610f94"
+    }
+  ],
+  "contract": {
+    "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+    "bytes": 7750,
+    "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf"
+  },
+  "c02Seal": {
+    "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+    "bytes": 12064,
+    "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676"
+  },
+  "preservedDraftPins": {
+    "path": "patches/coldstart-intent-mainline-20261118/TOOL-DRAFT-PINS.json",
+    "bytes": 2174,
+    "sha256": "31310d36120c7d570e9122b83fe1e0020a75416be0f7ded69703bb726b05e68a"
+  },
+  "preservedFirstFinalPins": {
+    "path": "patches/coldstart-intent-mainline-20261118/TOOL-FINAL-PINS.json",
+    "bytes": 3359,
+    "sha256": "70c67b9041db68e1455200603c63a5059048a4e98caf9edc8603a9443243cb70"
+  },
+  "rootSummaryBinding": "Exact object equality for status, generationSha256, contractSha256 and ordered two actual receipt pins; finalize uses verified return",
+  "productionWrites": false,
+  "generatorExecuted": false,
+  "validatorExecuted": false,
+  "unitTestsRun": false,
+  "runtimeVerified": false
+}

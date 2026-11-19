@@ -1,0 +1,49 @@
+{
+  "scope": "business-binding-tools-review-draft-file-list",
+  "files": {
+    "DESIGN.md": {
+      "bytes": 6666,
+      "sha256": "e082a36f0f3713c2ad96a007e692881759937cce99a41aefec1619d0ce3c6ae7"
+    },
+    "finalize_business.py": {
+      "bytes": 25912,
+      "sha256": "b389562f81fcd5ff2864b3f88319de629427a60f331258b91c6c1ad068b588ce"
+    },
+    "HISTORICAL-EVIDENCE.json": {
+      "bytes": 23255,
+      "sha256": "ad8d6c4fbd866dc6ea753f7fb47a60eb9cfba2d9c62a0740243ed2811cbbc819"
+    },
+    "OBSERVED-INPUTS.json": {
+      "bytes": 14733,
+      "sha256": "705f58aa0afc0ceb39d3006364375fafb2816a7a9647c32a84c486f7bb81466e"
+    },
+    "PREFIX-CHANGES.md": {
+      "bytes": 2224,
+      "sha256": "86103cd10a6b7340a263bcb26a6f072c7169cb7633ea7b8f667b19f6b4325a89"
+    },
+    "PROTECTED-PREPARATION.json": {
+      "bytes": 8791,
+      "sha256": "489e4f023d85d4fc50262ac7f4e551d0aa78747874fcc20e730bc6b037c9ccd4"
+    },
+    "REPORT.md": {
+      "bytes": 7256,
+      "sha256": "92ec6d8b5bfc8ae061dff17b77f7452d0cfaee6cd3fdd389afde91e47015639e"
+    },
+    "REQUEST.schema.json": {
+      "bytes": 3378,
+      "sha256": "16cf1f05dbe1fa53cb6227f05ec5611049343df03163b66d296f8722588970cb"
+    },
+    "ROOT-USAGE.md": {
+      "bytes": 6085,
+      "sha256": "6c54cb39ddb8dfa4f184aff326bef85d715fd86496ac0c9d7facd1aa55f1d048"
+    },
+    "STATIC-INSPECTION.json": {
+      "bytes": 1101,
+      "sha256": "a887e9b83855eb4dee95a66d31114767768ca8955f834210023837051238b8c7"
+    }
+  },
+  "candidateExecuted": false,
+  "finalBusinessBindingCreated": false,
+  "productionWritten": false,
+  "receivedPreparationChanged": false
+}

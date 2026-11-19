@@ -1001,3 +1001,18 @@ finalize_production session95453/finale46f8c实际exit0：14733生产输入仅�
 真实host/API28验证实际exit0：11314宿主、6270SDK，ABI errors/unresolved空，五命令0、209类严格回读一致且生产在验证期间未变；DEX342d276a9800729bf22204ee9d7ff929552bb0d11c13c4a8787d392867879787。两轴独立接收实际生成、闭包、bridge和回读，root接收器逐项复核pin并exit0。finalizer实际exit0：14733生产输入仅3Java+10smali+release-plan变，累计250项允许变化、14历史保护及原覆盖合同通过，三无关dirty摘要保持。release-plan仅生成绑定/对应累计摘要变化，原LF及reviewed=false保持，版本及发行批准不变。
 
 无ADB、设备/播放操作、网络访问、单元测试、合成车辆日志事件、完整APK/AEP或推送。静态修补及集成验证完成，不能认定两车现场根因或实车通过；真实歌词/滚动/吒友控制及冷启动跨源、专辑/SR验收继续开放，按用户后续复发日志/事件区间收证。结果docs/media-static-recovery-round2-20261118.md，本轮完整证据patches/media-recovery-round2-20261118及双轴审查目录。
+
+
+## 2026-11-19 冷启动成员与选源意图组合修补完成静态集成
+
+用户要求继续修复并及时并行安排；root继续唯一生产/Git写入，复用三名子代理分别完成独立两轴接收与发行准备窄修。原发行准备会话及规格审查曾遇服务429/连接中断，保留失败状态并由既有工作者接续，没有因此重复生产生成。按app-enhance/SOP、双轴审查与完成前验证执行，禁止单测及合成事件保持。
+
+C01 r2已应用状态之上，C02 r2固定五文件经两轴源码/工具零发现后，apply_candidate.py实际exit0；仅覆盖四份精确前像并新增export_selection_intent.py，不重跑C01。修正暂不可见成员被永久删除、被动fallback持久覆盖选源与完整顺序、其他OEM成员操作删除隐藏声明等路径。外部选择绑定保存key/签名，RESTORED不升级EXPLICIT；真实添加/选择/移除、原严格身份/权限/成员/token/租约/唯一性门保持，无新播放操作或轮询。music_intent有界数字诊断沿既有F10出口，真实新样本0。
+
+原生产生成器仅一次exit0：.work/feature-generation-ydzgy9sj/report.json SHA2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0，48源209类；inspect实际exit0，8raw类变化中3规定执行类精确变化，无类增删，其余执行字段方法保持。真实宿主/SDK/API28验证实际exit0：11314host、6270SDK、原五命令全部0，ABI errors与unresolved空，209类严格回读一致且生产未变；DEX67d5c4b38ec6bc4f5789ffd86a8a41029f850371248b75f8c3a2840439e0059e。
+
+实际生成Standards/Spec分别重核1728/1152输入并接收，P1/P2/P3均0。root receive_generated.py重核两轴实际pins并exit0，精确绑定generation/contract/两份接收。finalize_production.py实际exit0，最终完整14734生产输入，本轮仅14输入变化（3Java/2Python/8smali/1metadata），累计250允许路径、14历史保护及三原dirty保持。release-plan只更新生成绑定和对应累计摘要，LF及reviewed=false保持；版本仍V2.0.25，未批准发行。
+
+V226准备工具只作准备范围接收。业务聚合v1被两轴拒绝：root摘要绑定不完整且误读不存在generatedReviewPins。原件与拒绝保留，独占r2仅修为当前完整精确summary及integration.generatedReviewReception；两轴零发现，root接收器实际重核138/45输入exit0。未执行最终业务聚合/材料化/metadata应用/批准/冻结/完整构建。发行prefix仅独占草稿，未把仍开放事项写成已修复。
+
+车1新鲜只读证据属于11月18日V223/吒友0.0.10；设备消失后未重试、未拉到新播放器APK。本轮本地定点枚举仅见旧样本和0.0.9，不能替代0.0.10分析。歌名歌手不符、候选歧义、多个PLAYING/STATE_MISSING及自然冷启动/切源、暂停/滚动/吒友控制/SR真实验收仍开放，不作现场根因或运行通过声明。没有新APK/AEP、设备操作、播放控制、网络取词、单元测试、合成日志、推送或发布。结果docs/media-coldstart-intent-20261119.md；实际集成patches/coldstart-intent-mainline-20261118/INTEGRATION.json。

@@ -21,7 +21,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 678
+    .line 680
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,7 +30,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;)V
     .registers 2
 
-    .line 678
+    .line 680
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink;-><init>()V
 
     return-void
@@ -41,7 +41,7 @@
 .method public changed(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;Ljava/lang/String;)V
     .registers 5
 
-    .line 680
+    .line 682
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
 
     move-result p1
@@ -50,7 +50,7 @@
 
     return-void
 
-    .line 681
+    .line 683
     :cond_7
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1900()Landroid/media/MediaMetadata;
 
@@ -69,6 +69,6 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2200()V
 
-    .line 682
+    .line 684
     return-void
 .end method

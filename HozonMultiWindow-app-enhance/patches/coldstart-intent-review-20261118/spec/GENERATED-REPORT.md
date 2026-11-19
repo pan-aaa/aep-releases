@@ -1,0 +1,15 @@
+# C01+C02 r2 实际生成：规格接收
+
+结论：接收本次实际组合生成证据，accepted=true，P1/P2/P3=0/0/0。只覆盖生成闭包与实际静态验证，不赋予整版、metadata、构建或车辆行为接收。
+
+新报告为 .work/feature-generation-ydzgy9sj/report.json，SHA-256 2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0。实际一次生成exit0、九条生成命令均0，installed/inputsUnchanged为true、stubInDex为false，48源/209类，API28。源集与旧报告相同，仅合同三份Java变化；候选五文件均匹配已接收r2，生成器和配置保持。
+
+独立读取报告列出的旧生成、当前生产和新生成载荷，重新比较全部209类的类骨架、完整字段块及每个方法。实际8类原始差异与DELTA逐项相等；只有SourceDirectory、SourceRuntime、FollowDiagnostics的执行变化，字段/方法增删改精确满足受审CONTRACT；其余类仅允许调试/标签/字段顺序及原严格const/4、const/16数值拼写归一化。无类增删。实际generation DEX与验证DEX均独立解析为同一209类集合。
+
+实际验证五条原命令均exit0；汇编和两次读取日志各报告209类。11314宿主定义、实际SDK JAR的6270个class定义、空ABI错误和空未解析继承成员、空READBACK-MISMATCHES、strictDebugOnlyReadbackEqual及actualTargetUnchanged均满足。独立比较全部209份严格readback与当前生产类，全部一致。验证DEX实际SHA为67d5c4b38ec6bc4f5789ffd86a8a41029f850371248b75f8c3a2840439e0059e。固定原验证driver只替换generation路径/SHA，适配字节摘要与真实receipt相等，API28 assembler与reader源码相符。
+
+生成报告中79条外部祖先待解析提示属于生成阶段的有限定义集；真实host+SDK验证将其消解为零未解析成员。该结论不扩大为ART、完整数据流、反射/JNI或设备行为证明。
+
+root receive_generated.py已完成静态短审，未见可操作问题。其使用当前受审合同、实际application/execution和两轴实际generated接收，核对必需inputPins后排他写精确{status,generationSha256,contractSha256,reviews}汇总，再由common.generated_reviews复核；未在此执行。
+
+只读检查的1151份输入与独立检查记录共1152 pins见GENERATED-RECEPTION.json，交付前全部重新读取校验。GENERATED-STATIC-CHECK.json记录独立计数。未重复完整生产库存或11314宿主文件扫描；宿主map核对格式/数量及全部选中209类项，原实际验证报告已记录全宿主读取和末次不变检查。未执行仓库代码、候选、测试、生成、Git、设备或完整build；仅写本spec独占证据文件。

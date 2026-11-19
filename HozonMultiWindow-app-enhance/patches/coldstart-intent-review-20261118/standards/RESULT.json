@@ -1,0 +1,414 @@
+{
+  "schema": "coldstart-intent-standards-static-review-v1",
+  "date": "2026-11-18",
+  "axis": "standards",
+  "acceptedForStaticIntegration": true,
+  "candidateDirectory": "patches/coldstart-selection-intent-20261118-r2",
+  "candidateSealSha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676",
+  "contractSha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf",
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+    "scripts/f10_contract.py": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+    "scripts/export_selection_intent.py": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+  },
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "inputPins": [
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/SKILL.md",
+      "bytes": 6686,
+      "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/smali.md",
+      "bytes": 7112,
+      "sha256": "0159e12a17cc8e3eb07f2357310e309b1a8b9052cb269d7033661a5185263f23"
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/sop.md",
+      "bytes": 6176,
+      "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+    },
+    {
+      "path": "E:/muwindown/specs/enhancement-roadmap/tickets/selected-source-observation-20261112.md",
+      "bytes": 5946,
+      "sha256": "5581574d44554216d6bd23860073628d90c13ee24d49a86f8f788408422eedcc"
+    },
+    {
+      "path": "docs/music-external-membership.md",
+      "bytes": 1189,
+      "sha256": "b5c680ca7a9ff592c4907cae2a005b13d3dacedd4810fa3fde9a7787033159b5"
+    },
+    {
+      "path": "docs/music-public-priority-policy.md",
+      "bytes": 1200,
+      "sha256": "2f033cc720bc344b7a342926ebe666f771dbbce85f341c885c3c4ae4c383a3c3"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/INPUTS.json",
+      "bytes": 7732,
+      "sha256": "748eaf8a1b161144fc35e90294a827c0d66eea7ade36831c0281f2b8fd3d1a2f"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/REPORT.md",
+      "bytes": 9385,
+      "sha256": "03da9bcfafa4eac81f14e03979ab00fb8511ab064e81df85da66d8bfd0892780"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/VERIFY.json",
+      "bytes": 2224,
+      "sha256": "55223014a62d0d653f9fa018b8e7cfe60c99ca4e86f2be1dc7327862179033a7"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/before/SourceDirectory.java",
+      "bytes": 14246,
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/candidate.diff",
+      "bytes": 2226,
+      "sha256": "30d2cad8f613c9e9377a7ffdaf26eba3abd26b430ccb9f6895d95a652d27c4f1"
+    },
+    {
+      "path": "patches/coldstart-closeout-20261118-r2/candidate/SourceDirectory.java",
+      "bytes": 14536,
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+    },
+    {
+      "path": "patches/coldstart-intent-mainline-20261118/CONTRACT.json",
+      "bytes": 7750,
+      "sha256": "52c80ad389ce7b53d6507703680a83f20357eebe64aa8bf80dbd23352db5ddcf"
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/APPLICATION.json",
+      "bytes": 1237,
+      "sha256": "ac570d637ca69a3885b1d7baf44348ad9acb3fb08de540042fcd5bfce06124ba"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/DESIGN.md",
+      "bytes": 3206,
+      "sha256": "1d33e125dbbafe1738b08d63e14f151e503d89a00cf57d309d46944efa0c9bd3"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/INPUTS.json",
+      "bytes": 7760,
+      "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1-AUDIT.md",
+      "bytes": 3097,
+      "sha256": "1ab54d73a1bd64ff2539defaec520c6c768418ece9f379b34204172e9057addf"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1_HISTORY.json",
+      "bytes": 17232,
+      "sha256": "b50a8cb00348b6626e99414750925efc745039c73dae11529256eac166158146"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/R1_R2_TRANSITION.json",
+      "bytes": 26306,
+      "sha256": "09b2f2e24c9e21449957eea297cb85ca9cacc6e6a7a9a5b94931510c3d2016db"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+      "bytes": 17698,
+      "sha256": "5d46c37bcae07a09534870b4bde40ca559f1f10ed627deb2aa4bb9d6b6dcfe8c"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/RESULT.json",
+      "bytes": 883,
+      "sha256": "4884b6418215ab68816ac274032d46fb5bdc482cdb5333f0945cc1b93736ada8"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/SCOPE.json",
+      "bytes": 3073,
+      "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/SEAL.json",
+      "bytes": 12064,
+      "sha256": "d5a6348b81a64d69662dc9039a903eb27a44ada1e206e56ce3faf71d47dcf676"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/VERIFY.json",
+      "bytes": 11239,
+      "sha256": "418dd357ca2b2d4961eaa7fe8b87887ec05250faa92346edad8e85ca49927e66"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/scripts/f10_contract.py",
+      "bytes": 8703,
+      "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 11498,
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 14536,
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 65747,
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate.diff",
+      "bytes": 23901,
+      "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/scripts/export_selection_intent.py",
+      "bytes": 3362,
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/scripts/f10_contract.py",
+      "bytes": 8718,
+      "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 13611,
+      "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 19866,
+      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/capture_r1_history.py",
+      "bytes": 2569,
+      "sha256": "0235970fb83c1fa362da581408ccefa42456e0575c9f644c458724b3f29d264c"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/export_selection_intent.py",
+      "bytes": 3362,
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/DESIGN.md",
+      "bytes": 2989,
+      "sha256": "dade1d3ce4c74dc83e438d7e95fd7e1009d18482bba1d08e79a8d908878fc1f8"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/INPUTS.json",
+      "bytes": 7760,
+      "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/REPORT.md",
+      "bytes": 16761,
+      "sha256": "d88bd315791cf41275b6bb65a2acd709b9d55d6f9a7df0ac8d666d72ade8f2fa"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/RESULT.json",
+      "bytes": 751,
+      "sha256": "c6f822151209386308cd20514d091d9de7292e9143ce114cc960965f2411b617"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/SCOPE.json",
+      "bytes": 3073,
+      "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/SEAL.json",
+      "bytes": 5253,
+      "sha256": "233c5a31b31bd93beff5e798d6f4b625b8bcf1b2026cbd988a45b19d04c7ab19"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/VERIFY.json",
+      "bytes": 11028,
+      "sha256": "5b6c44cf10d21935302ebbb2061bc981bd41dde03d75ccd7bff24ba035e7cc4e"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/scripts/f10_contract.py",
+      "bytes": 8703,
+      "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 11498,
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 14536,
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 65747,
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate.diff",
+      "bytes": 23901,
+      "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/export_selection_intent.py",
+      "bytes": 3362,
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/f10_contract.py",
+      "bytes": 8718,
+      "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 13611,
+      "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 19866,
+      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/export_selection_intent.py",
+      "bytes": 3362,
+      "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/inspect_candidate.py",
+      "bytes": 8542,
+      "sha256": "fd7ee5252643cbe72e9275537e2985939328e3f05e36a6a6ab4e1be66e1dd2ca"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/history/r1-current/prepare_candidate.py",
+      "bytes": 17738,
+      "sha256": "63c77e9face550c4bd5f3fdda125e9c88f19e3e3996921f8a67692b38d4707ad"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/inspect_candidate.py",
+      "bytes": 11224,
+      "sha256": "d080b3147e8e3c9a5fd4f5c45197e9be92950e3582b440af687f164b6f26410c"
+    },
+    {
+      "path": "patches/coldstart-selection-intent-20261118-r2/prepare_candidate.py",
+      "bytes": 17741,
+      "sha256": "284a6d9bb86d4e5d35783e9bad11cd20750e72c35acef3cde7da49eb11ee1acf"
+    },
+    {
+      "path": "scripts/export_delegate.py",
+      "bytes": 3213,
+      "sha256": "1dc107d36b6199fb51969584a90c355fd12ee8919a5c289daa9c1dae41fef1d2"
+    },
+    {
+      "path": "scripts/f10_contract.py",
+      "bytes": 8703,
+      "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "bytes": 166768,
+      "sha256": "11625b4c31427d6968b9c1ef11a32bb025fc6d6ad57242de2705755126c972d1"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "bytes": 23372,
+      "sha256": "8d2ac9f83003ee5d05d2993f62f11cb101ed28de702f8132c88512438b82b19d"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "bytes": 40366,
+      "sha256": "767eb599727a41708262da63acb615e7867902b4d875495f805413f0a3144dcc"
+    },
+    {
+      "path": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 11498,
+      "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 27195,
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "bytes": 32326,
+      "sha256": "85183b4a9911059756f9ded357221f95d2f95496b50ea02c56a5db6cfdd63b13"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "bytes": 10358,
+      "sha256": "2fe9b36fd6a5fb56eb2a5dce12bfb3a2caeab5952e3e7a3f318cf3d6cc1026f8"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 14536,
+      "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java",
+      "bytes": 7893,
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "bytes": 8575,
+      "sha256": "b0ab06880c92c2242456efaa0e62131d0623c7dd568f499729ea3a07bbf9bb79"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 65747,
+      "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+    }
+  ],
+  "reviewMethod": "Independent source and diff inspection, own read-only hashing, byte comparisons, lexical method comparison, and Python AST parsing; candidate and helper code were not executed.",
+  "acceptanceScope": "Exact five sealed r2 candidate files for static integration over the pinned C01 production preimage.",
+  "r1ProvenanceLimit": "Original first r1 seal/verification/result bytes and timestamps were overwritten and are not recovered. r1 is historical context only; acceptance is independently bound to r2.",
+  "generatedEvidenceReviewed": false,
+  "validatorExecuted": false,
+  "runtimeVerified": false,
+  "releaseAcceptance": false,
+  "pendingEvidence": [
+    "actual generation report and generated deltas",
+    "actual unchanged host/SDK/ABI/readback validator outputs",
+    "separate GENERATED-RECEPTION.json review"
+  ]
+}

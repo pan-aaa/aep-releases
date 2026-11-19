@@ -1,0 +1,30 @@
+--- a/finalize_business.py
++++ b/finalize_business.py
+@@ -258,9 +258,11 @@
+         covered(received, {generation_path, files['generatedDeltas'], files['validation'], files['abi'],
+                            files['actualHostInputs'], files['readbackMismatches']}, evidence)
+     summary = values['generatedReception']
+-    require(summary['status'] == 'both_generated_reviews_received', 'Root generated reception missing')
+-    if 'generation' in summary:
+-        require(summary['generation'] == generation_row, 'Root generated reception names another generation')
++    expected_summary = dict(status='both_generated_reviews_received', generationSha256=execution['sha256'],
++        contractSha256=sha(contract_path), reviews=[
++            dict(path=relative(files['generated' + axis]), sha256=sha(files['generated' + axis]),
++                 bytes=files['generated' + axis].stat().st_size) for axis in ('Standards', 'Spec')])
++    require(summary == expected_summary, 'Root generated reception differs from the exact current summary')
+     integration, validation = values['integration'], values['validation']
+     require(integration['status'] == 'coldstart_intent_static_integration_verified'
+             and integration['generation'] == generation_row and integration['reviewed'] is False
+@@ -272,10 +274,8 @@
+                            ('protectedHistoricalInputs', 'historicalProtected'), ('actualHostDefinitions', 'actualHostDefinitions'),
+                            ('sdkDefinitions', 'sdkDefinitions')]:
+         require(integration[key] == counts[count_key], 'Integration/contract count differs: ' + key)
+-    require({row['path']: row['sha256'] for row in integration['generatedReviewPins']}
+-            == {request['finalInputs']['generated' + axis]['path']:
+-                request['finalInputs']['generated' + axis]['sha256'] for axis in ('Standards', 'Spec')},
+-            'Integration did not bind the same two generated receptions')
++    require(integration['generatedReviewReception'] == expected_summary,
++            'Integration did not bind the exact current generated review summary')
+     require(validation['status'] == 'passed' and validation['sourceGenerationSha256'] == generation_row['sha256']
+             and validation['selectedClasses'] == validation['generatedClasses'] == counts['generatedClasses']
+             and validation['actualTargetDefinitions'] == counts['actualHostDefinitions']

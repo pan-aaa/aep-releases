@@ -1,0 +1,60 @@
+{
+  "readOnly": true,
+  "files": [
+    {
+      "path": "patches/coldstart-member-mainline-20261118/APPLICATION.json",
+      "sha256": "ac570d637ca69a3885b1d7baf44348ad9acb3fb08de540042fcd5bfce06124ba",
+      "bytes": 1237
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/apply_candidate.py",
+      "sha256": "6cef5749f2532bd522a26096e6004d713fd98297eacfc0e2934330f2041fcbdb",
+      "bytes": 3763
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/before/release-plan.json",
+      "sha256": "9bbe6aa3b6aa8ad17b5940c66d65364b4be12d638f2101232f6e16f26f0bf5c7",
+      "bytes": 158042
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/before/SourceDirectory.java",
+      "sha256": "55aee1a4c3a33806f8818915997fe8e0d000da47312c8a454e50903055bb2511",
+      "bytes": 14246
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/finalize_production.py",
+      "sha256": "9da92f42c15d2251f1c1dbea40f2b86b0a843c88b8f5879cf50341c5ce63d2c5",
+      "bytes": 6977
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/generate.py",
+      "sha256": "78de065c18cd0af9f013c2758bfdb11bafe59b227552ec797a1dd10421fdcbf9",
+      "bytes": 1696
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/inspect_generated.py",
+      "sha256": "a03bb2861abd6a91c936c902e156b607c4ed3e5242f452e138d6c33c431cd348",
+      "bytes": 4537
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/PLAN.md",
+      "sha256": "2f617e90ac599fb78d3afe6c2a41c4c7787ba4b758c09e065a6635104ef14dd1",
+      "bytes": 1815
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/prepare_tools.py",
+      "sha256": "fe1ed0f5934c412ad455ce8f41729386dd3acc58ba5aa8723659e4b238c58e31",
+      "bytes": 3334
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/TOOL-ADAPTATIONS.json",
+      "sha256": "4d565c09f6f64c1fad1f0c58d164fca22766f0948cc1e796426bb94fb8b3de07",
+      "bytes": 2307
+    },
+    {
+      "path": "patches/coldstart-member-mainline-20261118/validate_production.py",
+      "sha256": "79c75bf8872ed3cfb48db7d48eca85240b28ed8be6a809fa19396d1e396bce29",
+      "bytes": 1762
+    }
+  ]
+}

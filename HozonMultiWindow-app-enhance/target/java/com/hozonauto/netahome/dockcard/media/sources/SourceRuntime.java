@@ -358,8 +358,9 @@ public final class SourceRuntime {
         if(!directoryCurrent(directory,captured)) return;
         if(observation!=null) observation.membership(keys);
         SourceCatalog.Entry current=SourceCatalog.byUi(SelectionGuard.current().uiId);
-        if(fallback==null) { if(!SelectionGuard.emptySelected()) restoreSelection(0); return; }
-        if(current==null && SelectionGuard.emptySelected() || current!=null && !keys.contains(current.key)) restoreSelection(fallback.uiId);
+        int fallbackId=current!=null && keys.contains(current.key)?current.uiId:fallback==null?0:fallback.uiId;
+        int nextId=SourceDirectory.restoredId(directory,fallbackId);
+        restoreSelection(nextId);
     }
     /** Exact initialization callback seam, captured before any queued runnable. Never invokes user selection. */
     public static void restoreCardSelection(Object directory,Object captured) {
@@ -389,7 +390,7 @@ public final class SourceRuntime {
         if (entry != null && entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
         if (entry != null && !entry.external() && card != null) card.prepareOem();
         invalidateLyrics(previous, entry);
-        Object h = helper.get(); if (h != null) SourceDirectory.persist(h, nextId);
+        Object h = helper.get(); if (h != null) SourceDirectory.persist(h, nextId, SelectedObservationOwner.EXPLICIT);
         if (entry == null) return;
         // Remove cache for the target; the next OEM/media snapshot must supply its own metadata.
         try {
@@ -565,7 +566,7 @@ public final class SourceRuntime {
         clear("等待新音源的实际媒体信息");
         // Reorder only the existing bean before saving. This also works before the adapter is ready.
         rows.remove(selectedBean); rows.add(0, selectedBean);
-        SourceDirectory.persist(h, entry.uiId); SourceDirectory.refreshView(h);
+        SourceDirectory.persist(h, entry.uiId, SelectedObservationOwner.AUTOMATIC); SourceDirectory.refreshView(h);
         if (!entry.external()) {
             Object manager = manager();
             SourceDirectory.set(manager, "mCurrentMode", Integer.valueOf(entry.uiId));
@@ -627,20 +628,21 @@ public final class SourceRuntime {
     }
     /** Passive selection commit. Rebinding the same key keeps origin and immutable identity anchors. */
     public static void restoreSelection(int nextId) {
-        SelectionGuard.main(); if(!helperLeaseCurrent(cardLease)) return;
+        SelectionGuard.main(); if(!helperLeaseCurrent(cardLease)) {FollowDiagnostics.intent(4,12,nextId,nextId,0,0,0);return;}
         SourceCatalog.Entry entry=SourceCatalog.byUi(nextId);
         if(entry==null && nextId!=0) return;
         SourceCatalog.Entry previous=SourceCatalog.byUi(SelectionGuard.current().uiId);
         if(SelectionGuard.current().uiId==nextId) {
             if(observation!=null) observation.selected(entry,SelectedObservationOwner.RESTORED);
-            return;
+            FollowDiagnostics.intent(4,10,nextId,nextId,0,0,0);return;
         }
         closeBrowser(); cancelSeek(); followedBinding=false; followedToken=null;
         explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
         SelectionGuard.select(entry);
         if(observation!=null) observation.selected(entry,SelectedObservationOwner.RESTORED);
         invalidateLyrics(previous,entry); clear(entry==null?"请选择音源":"等待选中应用的媒体会话");
-        Object directory=helper.get(); if(directory!=null) SourceDirectory.persist(directory,nextId);
+        // A passive bind changes only the live projection; durable intent belongs to real selection commits.
+        FollowDiagnostics.intent(4,11,nextId,nextId,0,0,0);
         if(entry!=null && !entry.external() && card!=null) card.prepareOem();
     }
     static SelectionGuard.Stamp selectedRecoveryStamp(PlaybackSourceFollower caller) {
@@ -695,7 +697,7 @@ public final class SourceRuntime {
     public static boolean selectExternal(Object owner, int previous, int next) {
         if(!holderLeaseCurrent(owner) || holder.get()!=owner) { continuity(45,10); return true; }
         if (next == 0) {
-            if (!SelectionGuard.emptySelected()) beforeSelect(0);
+            beforeSelect(0); // A real empty-choice callback also supersedes a suspended saved intent.
             render(); return true;
         }
         SourceCatalog.Entry entry = SourceCatalog.byUi(next);

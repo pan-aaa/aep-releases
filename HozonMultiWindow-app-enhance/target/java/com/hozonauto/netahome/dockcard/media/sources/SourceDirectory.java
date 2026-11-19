@@ -17,7 +17,7 @@ import org.json.JSONObject;
 /** Actual host list determines membership; explicit OEM choices survive later host default restoration. */
 public final class SourceDirectory {
     private static final String STORE="music_sources_v1", ORDER="ordered_keys", SELECTED="selected_key", MEMBERS="managed_apps_v2";
-    private static final String OEM_MEMBERS="oem_members_v3";
+    private static final String OEM_MEMBERS="oem_members_v3", SELECTED_IDENTITY="selected_identity_v1";
     private SourceDirectory() { }
     static Object field(Object value,String name) throws ReflectiveOperationException {
         Field f=value.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(value);
@@ -52,9 +52,11 @@ public final class SourceDirectory {
         for(int i=0;i<rows.length();i++) {
             JSONObject row=rows.optJSONObject(i); if(row==null) continue;
             String pkg=row.optString("package",""); SourceDiscovery.Found found=SourceDiscovery.restore(c,pkg);
-            if(found==null) continue;
+            // A failed restore does not revoke the user's saved membership intent.
+            if(found==null) { retained.put(row); continue; }
             SourceCatalog.Entry e=SourceCatalog.byPackage(pkg);
             if(e==null) e=SourceCatalog.register(pkg,found.label,row.optString("service",""),row.optString("signer",""));
+            if(!row.optString("signer","").equals(e.signerSha256)) { retained.put(row); continue; }
             if(e.external() && result.add(e.key)) retained.put(row);
         }
         if(retained.length()!=rows.length()) preferences(c).edit().putString(MEMBERS,retained.toString()).apply();
@@ -82,7 +84,10 @@ public final class SourceDirectory {
             if(!join && entry.key.equals(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);
             if(!entry.external()) {
                 LinkedHashSet<String> nativeKeys=new LinkedHashSet<String>();
-                for(String key:current) { SourceCatalog.Entry value=SourceCatalog.byKey(key);if(value!=null&&!value.external())nativeKeys.add(key); }
+                if(preferences(c).contains(OEM_MEMBERS)) {
+                    JSONArray savedNative=array(preferences(c).getString(OEM_MEMBERS,"[]"));
+                    for(int i=0;i<savedNative.length();i++)nativeKeys.add(savedNative.optString(i));
+                } else for(String key:current) { SourceCatalog.Entry value=SourceCatalog.byKey(key);if(value!=null&&!value.external())nativeKeys.add(key); }
                 if(join)nativeKeys.add(entry.key);else nativeKeys.remove(entry.key);
                 JSONArray nativeRows=new JSONArray();for(String key:nativeKeys)nativeRows.put(key);
                 preferences(c).edit().putString(OEM_MEMBERS,nativeRows.toString()).apply();
@@ -91,10 +96,11 @@ public final class SourceDirectory {
             JSONArray rows=array(preferences(c).getString(MEMBERS,"[]")), next=new JSONArray();
             boolean present=false;
             for(int i=0;i<rows.length();i++) { JSONObject row=rows.optJSONObject(i); if(row==null) continue;
-                if(entry.packageName.equals(row.optString("package"))) { if(join && !present) {next.put(row);present=true;} }
+                if(entry.packageName.equals(row.optString("package"))) { if(join && !present && entry.signerSha256.equals(row.optString("signer",""))) {next.put(row);present=true;} }
                 else next.put(row);
             }
-            if(join && !present && SourceAvailability.inspect(c,entry).installed) {
+            if(join && !present) {
+                if(!SourceAvailability.inspect(c,entry).installed) return;
                 JSONObject row=new JSONObject(); row.put("package",entry.packageName); row.put("service",entry.browserClass); row.put("signer",entry.signerSha256); next.put(row);
             }
             preferences(c).edit().putString(MEMBERS,next.toString()).apply(); merge(helper); refreshView(helper);
@@ -106,6 +112,7 @@ public final class SourceDirectory {
         if(!SourceRuntime.directoryCurrent(helper,lease)) return;
         try {
             Context c=(Context)field(helper,"mContext"); if(c==null) return;
+            pinSelectionIdentity(c);
             boolean netease=netease(helper); LinkedHashSet<String> joined=members(c), keys=new LinkedHashSet<String>();
             LinkedHashSet<String> nativeKeys=new LinkedHashSet<String>();
             if(preferences(c).contains(OEM_MEMBERS)) {
@@ -119,8 +126,8 @@ public final class SourceDirectory {
                 preferences(c).edit().putString(OEM_MEMBERS,initial.toString()).apply();
             }
             int neteaseBefore=OfflineMusicDiagnostics.neteaseSource8(helper);
-            JSONArray saved=array(preferences(c).getString(ORDER,"[]"));
-            for(int i=0;i<saved.length();i++) add(keys,c,SourceCatalog.byKey(saved.optString(i)),netease,joined,nativeKeys);
+            LinkedHashSet<String> intent=orderedIntent(c);
+            for(String key:intent) add(keys,c,SourceCatalog.byKey(key),netease,joined,nativeKeys);
             java.util.LinkedHashMap<String,String> names=new java.util.LinkedHashMap<String,String>();
             List<?> legacy=(List<?>)field(helper,"iconList");
             if(legacy!=null)for(Object bean:legacy)if(bean!=null) {
@@ -136,7 +143,8 @@ public final class SourceDirectory {
             ArrayList<Object> beans=new ArrayList<Object>();
             for(String key:keys) {SourceCatalog.Entry e=SourceCatalog.byKey(key);beans.add(ctor.newInstance(e.uiId,names.containsKey(key)?names.get(key):e.label));}
             if(!keys.contains(SelectionGuard.current().key)) StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.DIRECTORY);
-            set(helper,"iconList",beans); save(c,keys);
+            set(helper,"iconList",beans); save(c,intent);
+            FollowDiagnostics.intent(1,0,0,SelectionGuard.current().uiId,intent.size(),keys.size(),suspended(intent,keys));
             SourceRuntime.directoryChanged(helper,lease,keys.isEmpty()?null:SourceCatalog.byKey(keys.iterator().next()),keys);
             OfflineMusicDiagnostics.neteaseDirectory(netease,neteaseBefore,keys.contains("oem:netease"));
         } catch(ReflectiveOperationException error) {throw new IllegalStateException("Source directory ABI mismatch",error);}
@@ -145,12 +153,68 @@ public final class SourceDirectory {
         if(available(c,e,netease) && (e.external()?joined.contains(e.key):nativeKeys.contains(e.key))) keys.add(e.key);
     }
     private static void save(Context c,Iterable<String> keys) {JSONArray rows=new JSONArray();for(String key:keys)rows.put(key);preferences(c).edit().putString(ORDER,rows.toString()).apply();}
-    static void persist(Object helper,int selectedId) {
+    /** Saved declarations retain invisible members; this set never grants runtime membership. */
+    private static LinkedHashSet<String> declared(Context c) {
+        LinkedHashSet<String> keys=new LinkedHashSet<String>();
+        JSONArray nativeRows=array(preferences(c).getString(OEM_MEMBERS,"[]"));
+        for(int i=0;i<nativeRows.length();i++) {
+            SourceCatalog.Entry e=SourceCatalog.byKey(nativeRows.optString(i));
+            if(e!=null && !e.external()) keys.add(e.key);
+        }
+        JSONArray rows=array(preferences(c).getString(MEMBERS,"[]"));
+        for(int i=0;i<rows.length();i++) {
+            JSONObject row=rows.optJSONObject(i); if(row==null) continue;
+            String pkg=row.optString("package",""); if(!pkg.isEmpty()) keys.add("app:"+pkg);
+        }
+        return keys;
+    }
+    private static LinkedHashSet<String> orderedIntent(Context c) {
+        LinkedHashSet<String> allowed=declared(c), keys=new LinkedHashSet<String>();
+        JSONArray rows=array(preferences(c).getString(ORDER,"[]"));
+        for(int i=0;i<rows.length();i++) {String key=rows.optString(i);if(allowed.contains(key))keys.add(key);}
+        keys.addAll(allowed); return keys;
+    }
+    private static int suspended(Iterable<String> intent,java.util.Set<String> visible) {
+        int count=0;for(String key:intent)if(!visible.contains(key))count++;return count;
+    }
+    /** Migrate from saved membership only, never from discovery or the currently installed signer. */
+    private static void pinSelectionIdentity(Context c) {
+        SharedPreferences p=preferences(c);String key=p.getString(SELECTED,"");
+        if(!key.startsWith("app:") || p.contains(SELECTED_IDENTITY))return;
+        String signer=null;JSONArray rows=array(p.getString(MEMBERS,"[]"));
+        for(int i=0;i<rows.length();i++) {
+            JSONObject row=rows.optJSONObject(i);if(row==null || !key.equals("app:"+row.optString("package","")))continue;
+            String value=row.optString("signer","");
+            if(signer!=null && !signer.equals(value)) {signer="";break;} signer=value;
+        }
+        p.edit().putString(SELECTED_IDENTITY,new JSONArray().put(key).put(signer==null?"":signer).toString()).apply();
+    }
+    private static boolean selectionIdentity(Context c,SourceCatalog.Entry entry) {
+        if(!entry.external())return true;
+        JSONArray identity=array(preferences(c).getString(SELECTED_IDENTITY,"[]"));
+        return entry.key.equals(identity.optString(0)) && !entry.signerSha256.isEmpty()
+                && entry.signerSha256.equals(identity.optString(1));
+    }
+    /** Only an actual explicit selection or an already qualified automatic follow may replace saved intent. */
+    static void persist(Object helper,int selectedId,int origin) {
+        SelectionGuard.main();
+        if(origin!=SelectedObservationOwner.EXPLICIT && origin!=SelectedObservationOwner.AUTOMATIC)
+            throw new IllegalArgumentException("Selection persistence requires a committed origin");
         try {
-            Context c=(Context)field(helper,"mContext"); LinkedHashSet<String> keys=new LinkedHashSet<String>();
-            for(Object bean:(List<?>)field(helper,"iconList")) {SourceCatalog.Entry e=SourceCatalog.byUi((Integer)invoke(bean,"getMediaSource",new Class<?>[0]));if(e!=null)keys.add(e.key);}
-            save(c,keys);SourceCatalog.Entry selected=SourceCatalog.byUi(selectedId);
-            preferences(c).edit().putString(SELECTED,selected==null?"":selected.key).apply();
+            Context c=(Context)field(helper,"mContext");LinkedHashSet<String> intent=orderedIntent(c), visible=actual(helper);
+            SourceCatalog.Entry selected=SourceCatalog.byUi(selectedId);
+            if(selectedId!=0 && (selected==null || !visible.contains(selected.key) || !intent.contains(selected.key))
+                    || selectedId==0 && origin!=SelectedObservationOwner.EXPLICIT) {
+                FollowDiagnostics.intent(3,9,selectedId,selectedId,intent.size(),visible.size(),suspended(intent,visible));return;
+            }
+            LinkedHashSet<String> ordered=new LinkedHashSet<String>();
+            if(selected!=null)ordered.add(selected.key);ordered.addAll(intent);
+            JSONArray rows=new JSONArray();for(String key:ordered)rows.put(key);
+            JSONArray identity=new JSONArray();if(selected!=null && selected.external())identity.put(selected.key).put(selected.signerSha256);
+            preferences(c).edit().putString(ORDER,rows.toString()).putString(SELECTED,selected==null?"":selected.key)
+                    .putString(SELECTED_IDENTITY,identity.toString()).apply();
+            FollowDiagnostics.intent(3,origin==SelectedObservationOwner.EXPLICIT?7:8,selectedId,selectedId,
+                    ordered.size(),visible.size(),suspended(ordered,visible));
         }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
     }
     public static boolean bindIcon(ImageView image,int uiId) {
@@ -162,13 +226,32 @@ public final class SourceDirectory {
     /** Compact host supports zero or one actual member without inventing rows. */
     public static List<?> compact(Object value) { List<?> rows=(List<?>)value;return rows.subList(0,Math.min(2,rows.size())); }
     public static String externalName(int id){SourceCatalog.Entry e=SourceCatalog.byUi(id);return e!=null&&e.external()?e.label:null;}
+    private static int resolved(Object helper,Context c,String key,int result,int next) throws ReflectiveOperationException {
+        LinkedHashSet<String> intent=orderedIntent(c), visible=actual(helper);
+        SourceCatalog.Entry desired=SourceCatalog.byKey(key);
+        FollowDiagnostics.intent(2,result,desired==null?0:desired.uiId,next,intent.size(),visible.size(),suspended(intent,visible));
+        return next;
+    }
     public static int restoredId(Object helper,int fallback) {
         try{
-            Context c=(Context)field(helper,"mContext");SourceCatalog.Entry saved=SourceCatalog.byKey(preferences(c).getString(SELECTED,""));
-            if(saved!=null&&joined(helper,saved)&&available(c,saved,netease(helper)))return saved.uiId;
+            Context c=(Context)field(helper,"mContext");SharedPreferences p=preferences(c);pinSelectionIdentity(c);
+            String key=p.getString(SELECTED,"");
+            if(p.contains(SELECTED)) {
+                if(key.isEmpty())return resolved(helper,c,key,2,0);
+                if(!declared(c).contains(key)) {
+                    p.edit().putString(SELECTED,"").putString(SELECTED_IDENTITY,"[]").apply();
+                    return resolved(helper,c,key,6,0);
+                }
+                SourceCatalog.Entry saved=SourceCatalog.byKey(key);
+                if(saved==null)return resolved(helper,c,key,4,0);
+                if(!selectionIdentity(c,saved))return resolved(helper,c,key,5,0);
+                if(joined(helper,saved)&&available(c,saved,netease(helper)))return resolved(helper,c,key,3,saved.uiId);
+                return resolved(helper,c,key,4,0);
+            }
             SourceCatalog.Entry e=SourceCatalog.byUi(fallback);
-            if(e!=null&&joined(helper,e)&&available(c,e,netease(helper)))return fallback;
-            List<?> beans=(List<?>)field(helper,"iconList");return beans.isEmpty()?0:(Integer)invoke(beans.get(0),"getMediaSource",new Class<?>[0]);
+            if(e!=null&&joined(helper,e)&&available(c,e,netease(helper)))return resolved(helper,c,"",1,fallback);
+            List<?> beans=(List<?>)field(helper,"iconList");
+            return resolved(helper,c,"",1,beans.isEmpty()?0:(Integer)invoke(beans.get(0),"getMediaSource",new Class<?>[0]));
         }catch(ReflectiveOperationException error){throw new IllegalStateException(error);}
     }
     public static void refreshView(Object helper) {

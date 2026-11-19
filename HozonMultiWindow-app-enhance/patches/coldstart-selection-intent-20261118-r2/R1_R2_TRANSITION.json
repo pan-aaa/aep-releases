@@ -1,0 +1,454 @@
+{
+  "at": "2026-11-18T23:01:48+08:00",
+  "comparison": "Available current r1 snapshot versus final r2 payload; not a reconstruction of the first r1 seal",
+  "firstR1SealRecoverable": false,
+  "r2Seal": "Created once only after this transition manifest",
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "r1AtCapture": {
+        "path": "DESIGN.md",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/DESIGN.md",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/DESIGN.md",
+        "bytes": 2989,
+        "sha256": "dade1d3ce4c74dc83e438d7e95fd7e1009d18482bba1d08e79a8d908878fc1f8",
+        "lastWriteTimeNs": 1795013259124211400,
+        "creationTimeNs": 1795012311599316100,
+        "accessTimeNsBeforeRead": 1795013589618644600,
+        "lastWriteTimeUtc": "2026-11-18T22:47:39.124211+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/DESIGN.md",
+        "bytes": 3206,
+        "sha256": "1d33e125dbbafe1738b08d63e14f151e503d89a00cf57d309d46944efa0c9bd3"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "INPUTS.json",
+      "r1AtCapture": {
+        "path": "INPUTS.json",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/INPUTS.json",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/INPUTS.json",
+        "bytes": 7760,
+        "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313",
+        "lastWriteTimeNs": 1795012526617467600,
+        "creationTimeNs": 1795012314953430900,
+        "accessTimeNsBeforeRead": 1795013589622967000,
+        "lastWriteTimeUtc": "2026-11-18T22:35:26.617468+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/INPUTS.json",
+        "bytes": 7760,
+        "sha256": "e5ee30a80d9790adda14bd04d3aa7f5e7ba4b7e7f07d68cf424d2762be8c7313"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "R1-AUDIT.md",
+      "r1AtCapture": null,
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/R1-AUDIT.md",
+        "bytes": 3097,
+        "sha256": "1ab54d73a1bd64ff2539defaec520c6c768418ece9f379b34204172e9057addf"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "R1_HISTORY.json",
+      "r1AtCapture": null,
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/R1_HISTORY.json",
+        "bytes": 17232,
+        "sha256": "b50a8cb00348b6626e99414750925efc745039c73dae11529256eac166158146"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "REPORT.md",
+      "r1AtCapture": {
+        "path": "REPORT.md",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/REPORT.md",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/REPORT.md",
+        "bytes": 16761,
+        "sha256": "d88bd315791cf41275b6bb65a2acd709b9d55d6f9a7df0ac8d666d72ade8f2fa",
+        "lastWriteTimeNs": 1795013521552509800,
+        "creationTimeNs": 1795013090576120200,
+        "accessTimeNsBeforeRead": 1795013589625514800,
+        "lastWriteTimeUtc": "2026-11-18T22:52:01.552510+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/REPORT.md",
+        "bytes": 17698,
+        "sha256": "5d46c37bcae07a09534870b4bde40ca559f1f10ed627deb2aa4bb9d6b6dcfe8c"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "RESULT.json",
+      "r1AtCapture": {
+        "path": "RESULT.json",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/RESULT.json",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/RESULT.json",
+        "bytes": 751,
+        "sha256": "c6f822151209386308cd20514d091d9de7292e9143ce114cc960965f2411b617",
+        "lastWriteTimeNs": 1795013529718700400,
+        "creationTimeNs": 1795012831550013700,
+        "accessTimeNsBeforeRead": 1795013589627550800,
+        "lastWriteTimeUtc": "2026-11-18T22:52:09.718700+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/RESULT.json",
+        "bytes": 883,
+        "sha256": "4884b6418215ab68816ac274032d46fb5bdc482cdb5333f0945cc1b93736ada8"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "SCOPE.json",
+      "r1AtCapture": {
+        "path": "SCOPE.json",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/SCOPE.json",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/SCOPE.json",
+        "bytes": 3073,
+        "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b",
+        "lastWriteTimeNs": 1795013529769747400,
+        "creationTimeNs": 1795013529769235900,
+        "accessTimeNsBeforeRead": 1795013589628543500,
+        "lastWriteTimeUtc": "2026-11-18T22:52:09.769747+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/SCOPE.json",
+        "bytes": 3073,
+        "sha256": "899164c9df2b176a7ec5430dfc114947dee561ff5643024a3e55ec0e8ebf815b"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "SEAL.json",
+      "r1AtCapture": {
+        "path": "SEAL.json",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/SEAL.json",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/SEAL.json",
+        "bytes": 5253,
+        "sha256": "233c5a31b31bd93beff5e798d6f4b625b8bcf1b2026cbd988a45b19d04c7ab19",
+        "lastWriteTimeNs": 1795013531189867800,
+        "creationTimeNs": 1795012831713566600,
+        "accessTimeNsBeforeRead": 1795013589632769800,
+        "lastWriteTimeUtc": "2026-11-18T22:52:11.189868+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": null,
+      "sameBytes": false
+    },
+    {
+      "path": "VERIFY.json",
+      "r1AtCapture": {
+        "path": "VERIFY.json",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/VERIFY.json",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/VERIFY.json",
+        "bytes": 11028,
+        "sha256": "5b6c44cf10d21935302ebbb2061bc981bd41dde03d75ccd7bff24ba035e7cc4e",
+        "lastWriteTimeNs": 1795013529458666400,
+        "creationTimeNs": 1795012831542404800,
+        "accessTimeNsBeforeRead": 1795013589631766500,
+        "lastWriteTimeUtc": "2026-11-18T22:52:09.458666+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/VERIFY.json",
+        "bytes": 11239,
+        "sha256": "418dd357ca2b2d4961eaa7fe8b87887ec05250faa92346edad8e85ca49927e66"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "before/scripts/f10_contract.py",
+      "r1AtCapture": {
+        "path": "before/scripts/f10_contract.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/before/scripts/f10_contract.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/scripts/f10_contract.py",
+        "bytes": 8703,
+        "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e",
+        "lastWriteTimeNs": 1795012314939097700,
+        "creationTimeNs": 1795012314939097700,
+        "accessTimeNsBeforeRead": 1795013589565426700,
+        "lastWriteTimeUtc": "2026-11-18T22:31:54.939098+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/before/scripts/f10_contract.py",
+        "bytes": 8703,
+        "sha256": "b99e57bdb023471d9b54e5d6f7f13bffb6d4f88d84fd18926998e336d7cc359e"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "r1AtCapture": {
+        "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "bytes": 11498,
+        "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b",
+        "lastWriteTimeNs": 1795012314930477700,
+        "creationTimeNs": 1795012314930477700,
+        "accessTimeNsBeforeRead": 1795013589574150300,
+        "lastWriteTimeUtc": "2026-11-18T22:31:54.930478+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "bytes": 11498,
+        "sha256": "e71ac3e0846eefada8068f99d960307a4730b8b1f15ad612839254d57eb7b87b"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "r1AtCapture": {
+        "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "bytes": 14536,
+        "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14",
+        "lastWriteTimeNs": 1795012314875337600,
+        "creationTimeNs": 1795012314875337600,
+        "accessTimeNsBeforeRead": 1795013589584263000,
+        "lastWriteTimeUtc": "2026-11-18T22:31:54.875338+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "bytes": 14536,
+        "sha256": "cf6cfb2bae53e21933bd1adf74be2579036016b5e820c79ae4869c20dcec5a14"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "r1AtCapture": {
+        "path": "before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "bytes": 65747,
+        "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534",
+        "lastWriteTimeNs": 1795012314903749300,
+        "creationTimeNs": 1795012314903749300,
+        "accessTimeNsBeforeRead": 1795013589586295300,
+        "lastWriteTimeUtc": "2026-11-18T22:31:54.903749+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/before/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "bytes": 65747,
+        "sha256": "167cb8059a304daffe2f45e189acf073c16a15bcc39c1a09f9646fd090fa3534"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate.diff",
+      "r1AtCapture": {
+        "path": "candidate.diff",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate.diff",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate.diff",
+        "bytes": 23901,
+        "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69",
+        "lastWriteTimeNs": 1795013336348255800,
+        "creationTimeNs": 1795012314949336900,
+        "accessTimeNsBeforeRead": 1795013589617639300,
+        "lastWriteTimeUtc": "2026-11-18T22:48:56.348256+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate.diff",
+        "bytes": 23901,
+        "sha256": "5e2ed3b66aea0aa5289b08460b20b634495050d096cf0510deb3e039e0862c69"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate/scripts/export_selection_intent.py",
+      "r1AtCapture": {
+        "path": "candidate/scripts/export_selection_intent.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate/scripts/export_selection_intent.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/export_selection_intent.py",
+        "bytes": 3362,
+        "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+        "lastWriteTimeNs": 1795012358459410000,
+        "creationTimeNs": 1795012361641578100,
+        "accessTimeNsBeforeRead": 1795013589590386600,
+        "lastWriteTimeUtc": "2026-11-18T22:32:38.459410+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate/scripts/export_selection_intent.py",
+        "bytes": 3362,
+        "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate/scripts/f10_contract.py",
+      "r1AtCapture": {
+        "path": "candidate/scripts/f10_contract.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate/scripts/f10_contract.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/scripts/f10_contract.py",
+        "bytes": 8718,
+        "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290",
+        "lastWriteTimeNs": 1795013336190681200,
+        "creationTimeNs": 1795012314943325300,
+        "accessTimeNsBeforeRead": 1795013589596966300,
+        "lastWriteTimeUtc": "2026-11-18T22:48:56.190681+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate/scripts/f10_contract.py",
+        "bytes": 8718,
+        "sha256": "9de8a8ad2ff4e0160c85ddb69d343c86113178f15b369809192d8ad21ef00290"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "r1AtCapture": {
+        "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "bytes": 13611,
+        "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+        "lastWriteTimeNs": 1795013336093056600,
+        "creationTimeNs": 1795012314933563600,
+        "accessTimeNsBeforeRead": 1795013589604702000,
+        "lastWriteTimeUtc": "2026-11-18T22:48:56.093057+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+        "bytes": 13611,
+        "sha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "r1AtCapture": {
+        "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "bytes": 19866,
+        "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+        "lastWriteTimeNs": 1795013335954429000,
+        "creationTimeNs": 1795012314895164400,
+        "accessTimeNsBeforeRead": 1795013589606693600,
+        "lastWriteTimeUtc": "2026-11-18T22:48:55.954429+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+        "bytes": 19866,
+        "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "r1AtCapture": {
+        "path": "candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "bytes": 66005,
+        "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+        "lastWriteTimeNs": 1795013336021681000,
+        "creationTimeNs": 1795012314908011200,
+        "accessTimeNsBeforeRead": 1795013589613526200,
+        "lastWriteTimeUtc": "2026-11-18T22:48:56.021681+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+        "bytes": 66005,
+        "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "capture_r1_history.py",
+      "r1AtCapture": null,
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/capture_r1_history.py",
+        "bytes": 2569,
+        "sha256": "0235970fb83c1fa362da581408ccefa42456e0575c9f644c458724b3f29d264c"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "export_selection_intent.py",
+      "r1AtCapture": {
+        "path": "export_selection_intent.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/export_selection_intent.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/export_selection_intent.py",
+        "bytes": 3362,
+        "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768",
+        "lastWriteTimeNs": 1795012358459410000,
+        "creationTimeNs": 1795012358458407700,
+        "accessTimeNsBeforeRead": 1795013589621550000,
+        "lastWriteTimeUtc": "2026-11-18T22:32:38.459410+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/export_selection_intent.py",
+        "bytes": 3362,
+        "sha256": "ad3a830288e61c68ab58fc190f3caaddf35fa4cbfaca8e38c9ef0685eaec6768"
+      },
+      "sameBytes": true
+    },
+    {
+      "path": "inspect_candidate.py",
+      "r1AtCapture": {
+        "path": "inspect_candidate.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/inspect_candidate.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/inspect_candidate.py",
+        "bytes": 8542,
+        "sha256": "fd7ee5252643cbe72e9275537e2985939328e3f05e36a6a6ab4e1be66e1dd2ca",
+        "lastWriteTimeNs": 1795013521540845700,
+        "creationTimeNs": 1795012704981922000,
+        "accessTimeNsBeforeRead": 1795013589623984500,
+        "lastWriteTimeUtc": "2026-11-18T22:52:01.540846+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/inspect_candidate.py",
+        "bytes": 11224,
+        "sha256": "d080b3147e8e3c9a5fd4f5c45197e9be92950e3582b440af687f164b6f26410c"
+      },
+      "sameBytes": false
+    },
+    {
+      "path": "prepare_candidate.py",
+      "r1AtCapture": {
+        "path": "prepare_candidate.py",
+        "source": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118/prepare_candidate.py",
+        "snapshot": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/history/r1-current/prepare_candidate.py",
+        "bytes": 17738,
+        "sha256": "63c77e9face550c4bd5f3fdda125e9c88f19e3e3996921f8a67692b38d4707ad",
+        "lastWriteTimeNs": 1795013325370625600,
+        "creationTimeNs": 1795012227320093400,
+        "accessTimeNsBeforeRead": 1795013589623984500,
+        "lastWriteTimeUtc": "2026-11-18T22:48:45.370625+08:00",
+        "timeNote": "ISO field carries local UTC offset; ns are exact filesystem values. Access time sampled before reads."
+      },
+      "r2Current": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/coldstart-selection-intent-20261118-r2/prepare_candidate.py",
+        "bytes": 17741,
+        "sha256": "284a6d9bb86d4e5d35783e9bad11cd20750e72c35acef3cde7da49eb11ee1acf"
+      },
+      "sameBytes": false
+    }
+  ]
+}

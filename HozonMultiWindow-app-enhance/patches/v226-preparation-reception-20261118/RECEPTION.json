@@ -1,0 +1,24 @@
+{
+  "status": "preparation_only_reviews_received",
+  "reviews": {
+    "standards": {
+      "result": "patches/v226-preparation-tool-review-20261118/standards/RESULT.json",
+      "resultSha256": "3c54c4d94578d8302782d82daad766227f8d0a0fd3a8964599ebc434eed3ffee",
+      "reportSha256": "cb074640fb74cfe501e69355fc8590f5410e59a2c9dc1fdcd3a973bbee1d5990",
+      "verifiedInputs": 60
+    },
+    "spec": {
+      "result": "patches/v226-preparation-tool-review-20261118/spec/RESULT.json",
+      "resultSha256": "d05a2a2e2b24a311b05d90cee895c6234f9199cd6dcb4678c2300770ece28019",
+      "reportSha256": "13cd1fd0a6c278a007626d12ac8e915356c7f4a3a96ad66810d713011dc65cc9",
+      "verifiedInputs": 71
+    }
+  },
+  "productionWritten": false,
+  "candidateExecuted": false,
+  "finalCombinationAccepted": false,
+  "releaseApproved": false,
+  "freezeExecuted": false,
+  "fullBuildStarted": false,
+  "runtimeVerified": false
+}

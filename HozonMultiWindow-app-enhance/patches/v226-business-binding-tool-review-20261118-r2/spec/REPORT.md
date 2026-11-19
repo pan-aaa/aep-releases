@@ -1,0 +1,13 @@
+# V226 业务绑定工具 r2：规格窄差分接收
+
+结论：acceptedForBusinessBindingTools=true，axis=spec，P1/P2/P3=0/0/0，findings=[]。仅接收r2聚合工具规格；不表示真实最终输入已绑定、metadata已应用、整版或运行已接收。
+
+候选SHA-256为1df2bc7ddaa9c13a8e01dfda203de3fd23f2e989f87a78898a0a7c12e0e56966。独立以原版逐字应用INPUTS.json的两块替换，结果与r2源码完全相等；重新生成的unified diff与candidate.diff逐字相等，SHA为24bdb1efe9d88ca71759ca930d8038c27b049599252fdbb4d7a2e03a8e5cf4dd。AST解析成功；未执行或导入候选及作者检查器。
+
+原CBB-SPEC-01已关闭：expected_summary绑定当前execution SHA、实际CONTRACT SHA，以及按standards/spec顺序实算的两份真实接收path/SHA/bytes；root汇总必须完整相等，不再接受旧可选generation字段回退。原CBB-SPEC-02已关闭：消费真实integration.generatedReviewReception并要求其等于同一完整expected_summary，移除了真实生产者不存在的generatedReviewPins字段。与当前common.generated_reviews、finalize_production及root receive_generated.py的生产格式一致。
+
+除上述两块外，候选代码逐字保持原版。请求schema、历史证据清单、原准备保护清单和PREFIX-CHANGES四份活动资源逐字保持；r2使用说明准确记录新CLI路径与原观察的历史边界。23份manifest载荷逐项校验；11份原版及11份history/v1-current副本摘要与字节对应保持。原版拒收RESULT/REPORT保持，不能作为r2接收替代。
+
+本窄审继承原规格审查中16角色、generation/validation/source/tool覆盖、库存及metadata前像、原loader和四份排他输出的已核范围；仅修复上述两处问题。未重复完整生产库存、45份准备文件或52份无关历史文档的扫描/重哈希。所有本轮实际读取的固定输入及摘要见RESULT.json，交付前重新逐项读取验证。
+
+仅写本审查独占目录。未写生产、metadata、候选、原准备或旧报告；未运行Git、测试、生成、设备、完整build或网络。后续真实root请求及四输出接收、metadata、整版独审、审批、冻结、构建和自然装车证据仍不在本结果中获得批准。
