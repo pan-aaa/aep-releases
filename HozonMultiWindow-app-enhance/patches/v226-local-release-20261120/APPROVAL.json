@@ -1,0 +1,22 @@
+{
+  "revision": "V2.0.26",
+  "scope": "one-local-vehicle-test-build",
+  "approved": true,
+  "productionOnlyAdditionalChange": "metadata/release-plan.json reviewed literal false to true",
+  "reviewInputsSha256": "205f198d2a6af0463fef9d67ee958a6cff8c693ccf69045dae3dea5ba8bc7256",
+  "releasePlanBeforeSha256": "5e7e6a09ac5bfbf5064b6a1e6b123e3b0b2785387dbe7d0cce58fd08ece85623",
+  "releasePlanAfterSha256": "c868798893330dfb9ade4198409c4846fe53a0af971083e8c5e00ec28b3bf2db",
+  "reviews": {
+    "spec": {
+      "path": "patches/v226-release-spec-20261120/SPEC-REVIEW.json",
+      "sha256": "656910186a7b6969dbd2d26cb0588893af6bb5b22c4441ad9faafb1b8122040e"
+    },
+    "standards": {
+      "path": "patches/v226-release-standards-20261120/STANDARDS-REVIEW.json",
+      "sha256": "86c7655ed74dd1c8467ab23a75dfb2c33ca805b7624b2d2820aa5eb69f45bfb6"
+    }
+  },
+  "builder": "scripts/build_release.py",
+  "runtimeVerified": false,
+  "published": false
+}

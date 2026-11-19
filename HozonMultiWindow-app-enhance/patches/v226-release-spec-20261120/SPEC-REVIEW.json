@@ -1,0 +1,99 @@
+{
+  "axis": "Spec",
+  "revision": "V2.0.26",
+  "verdict": "ACCEPT_LOCAL_VEHICLE_TEST_BUILD",
+  "accepted": true,
+  "canEnterLocalBuild": true,
+  "sourceCommit": "f19a37665a8f05a31930e355de61b36fcd0d0a94",
+  "previousActualLocalBuildSourceCommit": "4e07e165b8df83040c6775d7a014c8c78cc36ed2",
+  "diffCommand": "git -c core.longpaths=true diff 4e07e165b8df83040c6775d7a014c8c78cc36ed2...f19a37665a8f05a31930e355de61b36fcd0d0a94 -- HozonMultiWindow-app-enhance/target HozonMultiWindow-app-enhance/scripts HozonMultiWindow-app-enhance/metadata",
+  "reviewedSnapshot": {
+    "path": "patches/v226-local-release-20261120/REVIEW-INPUTS.json",
+    "sha256": "205f198d2a6af0463fef9d67ee958a6cff8c693ccf69045dae3dea5ba8bc7256",
+    "reviewed": false,
+    "runtimeVerified": false
+  },
+  "independentInputVerification": {
+    "path": "patches/v226-release-spec-20261120/INDEPENDENT-INPUT-VERIFICATION.json",
+    "sha256": "51423b59b3318365585a8fe9ca30c60795d0bffa74e6c4865f0a23ff3ddccc61",
+    "commandExitCode": 0,
+    "productionInputs": 14748,
+    "evidenceEntries": 38,
+    "uniquePins": 14779,
+    "allHashesMatch": true,
+    "inventoryStable": true,
+    "preservedUnrelatedFiles": 3
+  },
+  "inspectionScript": {
+    "path": "patches/v226-release-spec-20261120/inspect_review_inputs.py",
+    "sha256": "21462ff7a93e155deb5eb37992e0bd5f04274709b70ed206aef442aca4568f7e"
+  },
+  "snapshotScript": {
+    "path": "patches/v226-local-release-20261120/snapshot_inputs.py",
+    "sha256": "48b303724a10c143057d62e53b96f92b7280c13966ee3379a37bf9e1b6ec881e",
+    "readOnlyCaptureAndCheck": true,
+    "approvesRelease": false,
+    "buildsRelease": false
+  },
+  "metadata": {
+    "metadata/aep.json": {
+      "sha256": "196e5688125fc7818889c6b07bfd4c24ec5690138246a1d0050919b2ffc721a2",
+      "onlyChangedField": "description",
+      "vehicleTestLabelExplicit": true,
+      "noNewRuntimeAcceptanceClaim": true
+    },
+    "metadata/release-plan.json": {
+      "sha256": "5e7e6a09ac5bfbf5064b6a1e6b123e3b0b2785387dbe7d0cce58fd08ece85623",
+      "onlyChangedField": "enhancementRevision",
+      "reviewed": false,
+      "allowedChanges": 264,
+      "sources": 50,
+      "generatedClasses": 221
+    }
+  },
+  "findings": [],
+  "counts": {"P1": 0, "P2": 0, "P3": 0},
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "preservedGates": [
+    "package/user/UID/signer/install identity",
+    "existing permissions and actual directory membership",
+    "unique actual token and public session evidence",
+    "selection and connection epochs",
+    "current desktop/card/root/helper lease",
+    "playback clock and state",
+    "strict empirical title/artist/duration/candidate matching",
+    "command confirmation and existing request budgets"
+  ],
+  "approvedNextStep": {
+    "owner": "root",
+    "purpose": "one local V2.0.26 vehicle-test APK/AEP build",
+    "onlyAdditionalProductionChange": "metadata/release-plan.json reviewed literal false to true",
+    "allOtherInputsMustMatchReviewedSnapshot": true,
+    "captureNewFreezeRequired": true,
+    "builderMustRemainUnchanged": true,
+    "finalArtifactVerificationRequired": true,
+    "adjacentComparisonBaseline": "actual V225 APK and record",
+    "runtimeAcceptanceIncluded": false
+  },
+  "openRuntimeItems": [
+    "historical song-title/artist mismatch causality",
+    "nonunique candidate or multiple PLAYING sessions",
+    "NetEase active/null state",
+    "about-five-second lyric clearing during continuously visible pause",
+    "natural cold start, source switching, actual rendering, lifecycle and long-term stability of new code"
+  ],
+  "operations": {
+    "productionWrites": false,
+    "metadataWrites": false,
+    "gitWrites": false,
+    "deviceOperations": 0,
+    "unitTestsRun": false,
+    "syntheticMediaEvents": false,
+    "generationExecuted": false,
+    "fullBuildExecuted": false
+  },
+  "runtimeVerified": false,
+  "boundary": "Static specification reception of the fixed combined production candidate and local vehicle-test packaging inputs; no claim that a historical field incident is cured or that the new package has passed vehicle acceptance."
+}

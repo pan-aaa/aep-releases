@@ -1,0 +1,20 @@
+{
+  "revision": "V2.0.26",
+  "baseCommit": "f19a37665a8f05a31930e355de61b36fcd0d0a94",
+  "previousActualLocalBuild": "multiwindow-05.33.33-20261115-191709351",
+  "status": "prepared-not-approved",
+  "metadataChanges": {
+    "metadata/aep.json": {
+      "beforeSha256": "82130eb7390864fd89e366e065a73583c18253fae365bf8305e40450b0b8e201",
+      "afterSha256": "196e5688125fc7818889c6b07bfd4c24ec5690138246a1d0050919b2ffc721a2"
+    },
+    "metadata/release-plan.json": {
+      "beforeSha256": "5a864379283fde89d5f33a1dbba95cb2fda2b67785ec357e26a3dff22ff411f5",
+      "afterSha256": "5e7e6a09ac5bfbf5064b6a1e6b123e3b0b2785387dbe7d0cce58fd08ece85623"
+    }
+  },
+  "onlyPlanFieldChanged": "enhancementRevision",
+  "onlyAepFieldChanged": "description",
+  "builderUnchanged": true,
+  "runtimeVerified": false
+}
