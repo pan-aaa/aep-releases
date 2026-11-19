@@ -57,6 +57,8 @@
     .end annotation
 .end field
 
+.field selectionRestored:Z
+
 
 # direct methods
 .method constructor <init>(Ljava/lang/Object;Landroid/view/View;)V

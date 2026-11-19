@@ -1,0 +1,25 @@
+{
+  "previousSourceSeal": {
+    "path": "patches/oem-coldstart-compat-20261119/author/SOURCE-SEAL.json",
+    "sha256": "67e4aedc51982ad4936c1a7a254f1d3ec5f0039e07178d9ee9d8cfbb0c68f4f0",
+    "bytes": 17396
+  },
+  "changedSource": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
+    "sha256": "324a13ac88b2d5662e0cf7b0f8699ed10536a401e73e5945f06da43709ec7279",
+    "bytes": 15626
+  },
+  "beforeSha256": "e8487ecf1dfe0a556116f03c650b837fd2830315069ec7018435169bd83b0da0",
+  "changedSourceFiles": 1,
+  "hostFilesUnchanged": true,
+  "otherSourceFilesUnchanged": true,
+  "diff": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r2/R1-TO-R2.diff",
+    "sha256": "a742593b38425335968dca15a305889abd2238d1affcff8061ea6bf1949d6235",
+    "bytes": 1009
+  },
+  "productionWrites": false,
+  "generationStartedForR1": false,
+  "unitTestsRun": false,
+  "syntheticEvents": false
+}

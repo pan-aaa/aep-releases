@@ -1,0 +1,13 @@
+# C03 r2 generated Spec review
+
+Verdict: REJECT_GENERATED_STATIC. The prior SOURCE-RESULT.json acceptance remains unchanged, but the actual r2 API28 strict readback fails for MediaStatusManager. S-C03-R2-G01 is P2; no other priority finding is added.
+
+The reviewer independently hashed the existing generation report `6d516a8b38827be52bdb68e6dae539a43a93aa6f09c7c296815848cf01ac0a97`, its fixed tools, 50 source inputs, 221 class inputs and 221 generated smali files. The report has nine commands with exit code zero, inputsUnchanged=true, stubInDex=false and installed=false. The selected actual validation union contains those 221 classes plus exactly three candidate host classes. All 224 selected smali inputs equal their fixed generated/host sources.
+
+All five recorded validation commands exited zero, and the actual SDK/host ABI report has zero errors or unresolved inherited members. The existing validation report nevertheless says failed with Strict readback differs. Pure extraction of the exact four production comparator AST nodes independently reproduces one mismatching class and five mismatching methods. All 221 generated classes and the other two host classes compare equal. The mismatching Manager retains equal owner, outside-method structure, fields and all other methods. Its five added methods use one terminal branch label where the actual locals readback retains separate conditional/goto aliases. The existing comparator remains unchanged; this representation must be revised and independently validated in a new sealed candidate.
+
+The r2 finalizer tool drift discovered during input rechecking was resolved before this receipt: its original path again equals the exact Spec-pinned hash `1478447a506136db8d18ee2a6639abc062ed9d1df909a81ed278d7a2c084efd1`. The author retained the earlier Standards-pinned version, Spec-pinned version and later import fix in a separate history directory with an explicit restoration receipt. No independent review record was rewritten. The complete original 217 source-review pins now compare equal again.
+
+GENERATED-INPUT-PINS.json fixes 1473 current path/hash/byte records, including every compared generated/selected/readback file, retained reports, tools and logs. Because this revision already fails strict readback, the reviewer did not exhaustively rehash the 11316-member actual-host manifest and makes no successful current-host inventory claim.
+
+Only reviewer-owned static hashing and pure comparison code was executed. No generator, validator, application, test, synthetic event, package, network or device operation was run. Production and metadata were not written; no runtime acceptance is claimed.

@@ -38,6 +38,9 @@
 .method public onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V
     .locals 1
 
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->disconnected(Ljava/lang/Object;)V
+
     .line 353
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
 
@@ -119,6 +122,9 @@
 
 .method public onServiceDisconnected(Landroid/content/ComponentName;)V
     .locals 2
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->disconnected(Ljava/lang/Object;)V
 
     .line 368
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$3;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;

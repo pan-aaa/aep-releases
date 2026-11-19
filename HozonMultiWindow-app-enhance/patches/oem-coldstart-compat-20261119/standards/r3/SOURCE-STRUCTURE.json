@@ -1,0 +1,97 @@
+{
+  "verified": {
+    "candidateJava": 50,
+    "candidateHosts": 3,
+    "exactProductionChanges": 5,
+    "fullCandidateDiffReconstructed": true,
+    "r2ToR3DiffReconstructed": true,
+    "r2ToR3ChangedJava": 0,
+    "r2ToR3ChangedHosts": 1,
+    "r2ToR3UnchangedOtherHosts": 2,
+    "r2ToR3ChangedMethods": 5,
+    "all50JavaByteEqualAcceptedR2": true,
+    "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+    "terminalLabelsAdjacentToSameReturn": true,
+    "noFieldsOrOutsideMethodChange": true,
+    "configurationChangedValues": 4,
+    "configurationAllOtherBytesRetained": true,
+    "reflectionDeclarationsIndependentlyMatched": true,
+    "frozenAuthorTools": 9,
+    "generatedArtifactsAccepted": false,
+    "productionWrites": false,
+    "testsRun": false,
+    "applicationExecuted": false
+  },
+  "changedMethods": [
+    {
+      "signature": "recoverConnectedSource(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;)V",
+      "instructions": 28,
+      "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+      "adjacentTerminalAliasAdded": 1
+    },
+    {
+      "signature": "syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 55,
+      "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+      "adjacentTerminalAliasAdded": 1
+    },
+    {
+      "signature": "syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+      "adjacentTerminalAliasAdded": 1
+    },
+    {
+      "signature": "syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+      "adjacentTerminalAliasAdded": 1
+    },
+    {
+      "signature": "syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+      "adjacentTerminalAliasAdded": 1
+    }
+  ],
+  "exactProductionChanges": [
+    {
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
+      "baselineSha256": null,
+      "candidatePath": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
+      "candidateSha256": "324a13ac88b2d5662e0cf7b0f8699ed10536a401e73e5945f06da43709ec7279"
+    },
+    {
+      "productionPath": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "baselineSha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786",
+      "candidatePath": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "candidateSha256": "4e44d0545905dea54fb83acdfbbe7a6a4ce8943d13fca7046a0340adf6985a9d"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "baselineSha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893",
+      "candidatePath": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "candidateSha256": "4fd2a140f77fc6fd64614e9724e8094053e993468e2df4ca0093686092fb064e"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "baselineSha256": "6c3b9d5d329b0fe83b7d0816b3fd176e9a9e0c7bb6d91f40bf8c81ff9c467a49",
+      "candidatePath": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "candidateSha256": "fa0e06061907a5ea4c313b57f263748fa508d905b425db7dfeac5bb53af2336a"
+    },
+    {
+      "productionPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "baselineSha256": "5fa9e286c786e21252ac4edc858f26f61254f8c76003780e78394d604c455f54",
+      "candidatePath": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "candidateSha256": "cb8b832e869d6080cc14bba18bf7a0e145788dec3d3a98b8ca776733db2bdbaf"
+    }
+  ],
+  "historicalR2NonSourceToolPinDrift": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/finalize_verification.py",
+      "historicalSha256": "8607170698f301693fb0f15f58c1aee8e99900b19e50e8bbe202ab3b1ae1df7e",
+      "currentSha256": "1478447a506136db8d18ee2a6639abc062ed9d1df909a81ed278d7a2c084efd1",
+      "sourceOrHost": false
+    }
+  ]
+}

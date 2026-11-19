@@ -1,0 +1,62 @@
+{
+  "template": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r3/validate_candidate.py",
+    "sha256": "6a1c0404013d0a69ab5d9a84bbc45b2b65693c4fe70f1719437d70dcd7ab8862"
+  },
+  "adapter": {
+    "path": "patches/oem-coldstart-compat-mainline-20261120/validate_production.py",
+    "sha256": "9065fb35ae1b161b2ae47f29352316eade7d181611b01eab6205f71fd22b8372"
+  },
+  "bindings": [
+    [
+      "P=Path(__file__).resolve().parent;R=P.parents[2];C=R",
+      "P=Path(__file__).resolve().parent;R=P.parent.parent;C=R"
+    ],
+    [
+      "gp=R/'patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/report.json'",
+      "gp=R/'.work/feature-generation-pyuo0b52/report.json'"
+    ],
+    [
+      "assert sha(gp)=='ff0bda0cc90ef3095fa4de9d61c07fd5a73055757b44506f49879207325b34a0'",
+      "assert sha(gp)=='233fc12845ff9fa4611fbd8953fc7dd092a6f67c20ed06e5b64966835a800dd0'"
+    ],
+    [
+      "generation['installed'] is False",
+      "generation['installed'] is True"
+    ],
+    [
+      "candidateNotInstalled=True",
+      "candidateNotInstalled=False"
+    ],
+    [
+      "sourceBinding='C03 isolated post-lyrics-r3 source plus three modified actual host classes; production read-only'",
+      "sourceBinding='C03 formal production generated closure and three installed modified host classes; validation read-only'"
+    ],
+    [
+      "candidateSeal=json.loads((P/'SOURCE-SEAL.json').read_bytes())",
+      "candidateSeal=json.loads((A/'SOURCE-SEAL.json').read_bytes())"
+    ],
+    [
+      "assert sha(P/'SOURCE-SEAL.json')==",
+      "assert sha(A/'SOURCE-SEAL.json')=="
+    ],
+    [
+      "path=R/row['path'];assert sha(path)==row['sha256']",
+      "path=R/row['path'].split('/candidate/',1)[1];assert sha(path)==row['sha256']"
+    ]
+  ],
+  "runFunctionAstIdentical": true,
+  "assertionCountRetained": true,
+  "sourceGeneration": {
+    "path": ".work/feature-generation-pyuo0b52/report.json",
+    "sha256": "233fc12845ff9fa4611fbd8953fc7dd092a6f67c20ed06e5b64966835a800dd0",
+    "installed": true
+  },
+  "modifiedHostInputs": "Actual installed production three host classes, hash-equal to the sealed candidate.",
+  "actualSdkAndHost": true,
+  "strictOriginalCanonicalComparison": true,
+  "hostLocalsReadbackRetained": true,
+  "productionWrites": false,
+  "unitTestsRun": false,
+  "syntheticEvents": false
+}

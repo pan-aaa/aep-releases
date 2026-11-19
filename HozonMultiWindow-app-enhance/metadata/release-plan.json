@@ -15,8 +15,8 @@
     "reportSha256": "419acfa76b1f9c4d3919621d83d77f7fb8975a274484ca91a1c4a92aefb23dcf"
   },
   "featureGeneration": {
-    "report": ".work/feature-generation-aa2jlx1e/report.json",
-    "sha256": "0d7c2e1b4eed5619d920b2c6cbef93f19d62ee12b724028c52e588de7d7123f2"
+    "report": ".work/feature-generation-pyuo0b52/report.json",
+    "sha256": "233fc12845ff9fa4611fbd8953fc7dd092a6f67c20ed06e5b64966835a800dd0"
   },
   "allowedChanges": [
     {
@@ -1652,108 +1652,453 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
       "beforeSha256": "622a7bf97d8c6c047eab8105688338fb67714f3fcc23cd1819eff834443ee176",
-      "afterSha256": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893",
+      "afterSha256": "4fd2a140f77fc6fd64614e9724e8094053e993468e2df4ca0093686092fb064e",
       "beforeFile": "patches/mainline-lyrics-20261108/before/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
       "methods": [
         {
+          "signature": "<init>()V",
+          "beforeSha256": "f57ede0a26c512f778852dbe6a61aeb9794dd4495b12ff284d065956aa6fc77b",
+          "afterSha256": "aac8afb35f0280a514b97e4b9042adbaf11a4049cc82c5317988a098f32fed2d"
+        },
+        {
+          "signature": "<init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$1;)V",
+          "beforeSha256": "da05167a9c9a2b971caf0b4744f348db5bd1c5d5af6dff0d238b26ece70e6914",
+          "afterSha256": "b6076418e1ed01c0463f3592234a05d56c9b68035d6730faa01fb696a53df1e8"
+        },
+        {
+          "signature": "access$1000(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "e9410467c88efef40eb77d0823aafc495cbb22eafef4c8bab6632da201d04686",
+          "afterSha256": "f4751ee61cc1650374970b97fe328aa8ea71c6c08783d10d5f6a099ff93aac95"
+        },
+        {
+          "signature": "access$1100(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "e7a629ba4171a9b0d8bed56b6544350591639ecf092314e5c980f02f902ffe79",
+          "afterSha256": "5b9cccf5b1ca6969f7f4aed2aa673d0d5e624fda68b4064ce4c57d9c8657b183"
+        },
+        {
+          "signature": "access$1102(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "34c3414b316cfba04eb8f70a4e041e63d97b0083dbd234d79b88deb81d56b102",
+          "afterSha256": "5bf4f8e1758dc9c5f7a339bbac434ad33477392ec41167d1ed8266076cd41bbf"
+        },
+        {
+          "signature": "access$1200(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "44262a833ba731db011bf8dfdc3a99cf855603cec9d979d0e70f2d1001af4038",
+          "afterSha256": "f6a2deff3a8f4d62bb611dd285641cd62c1e2114fd56878adfa9ccadd9b1f6b8"
+        },
+        {
+          "signature": "access$1300(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "84822af1fc0ca2d23144d2351fc6308aa5adabfa5bbd40cebc96f16a33129f3d",
+          "afterSha256": "28542d59433d2141b9601e19eb2affa95a1be60c1aaa23491830cccfc7479cdb"
+        },
+        {
+          "signature": "access$1302(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "8f8867cd4af2265fb24cf48a417d1c7c615e95fc454282a9dd63cb3e8440cb61",
+          "afterSha256": "7babdd47fa7e47834cdf65ac01e6669638a25bc7ce18a1c1ed01a0ccee9ce0cb"
+        },
+        {
+          "signature": "access$1400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Lof/mediaserver/hz/IAudioSourceInfoInterface;",
+          "beforeSha256": "47fc7fc43a9b5aedbb4b3c1a04cbce2aeea4e2ab3300237fe0a398657721679a",
+          "afterSha256": "3a3767c417d197c8863f96d5de2948e2a01c37b080fc551c2276eee35aee04a5"
+        },
+        {
+          "signature": "access$1402(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Lof/mediaserver/hz/IAudioSourceInfoInterface;)Lof/mediaserver/hz/IAudioSourceInfoInterface;",
+          "beforeSha256": "d973bbe0b26bacf06d06a64e96e3eb4df371898838f1ddeeb53c7ff8d07a8754",
+          "afterSha256": "d17c3c8df5b16633fbd77ac44fcdacb04694892179b658ea7d4d8fca10cd765e"
+        },
+        {
+          "signature": "access$1500(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;",
+          "beforeSha256": "0035864904e92c228238fa846528be79dbb4e42f70bc8e06e1ae60a255941a98",
+          "afterSha256": "bb5b0eebcba2b1df8030d7310d49cd1a4fd4c9a2a2cdaf7c59e31f9cfc93cb26"
+        },
+        {
+          "signature": "access$1602(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Lof/mediaserver/hz/MediaServicelInterface;)Lof/mediaserver/hz/MediaServicelInterface;",
+          "beforeSha256": "3647145455a6e106e63bb3eb94962910ac61c2a32ca362881c0564a970746c23",
+          "afterSha256": "309bc7f3821787afb02fc131582fc6656291f74a441beebe08b26756bc3a8218"
+        },
+        {
+          "signature": "access$1700(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;",
+          "beforeSha256": "8020405847db05b4c5aaea2f0e6905e14d6f10f2735b5e9667582b06c2aef4e4",
+          "afterSha256": "fa2342b309e62179688ad9f229aeab5fa866170281bcd541d13fcdaafa777b47"
+        },
+        {
+          "signature": "access$1702(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;)Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;",
+          "beforeSha256": "e8afbc5d2df1eac120de75700325dafcda8b3da1f06e5d570b290aba766ebb62",
+          "afterSha256": "687cff53e6a0ac26cb96c95aefa8187bec751b11b676103a0d202440d2fd0400"
+        },
+        {
+          "signature": "access$1800(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDCallbackInterface;",
+          "beforeSha256": "a1371608fb624ffaab289db40ae00c1cb896b982b18ae5e3c6e5126d0e190644",
+          "afterSha256": "583377a9516cf784e05dacad984589c54cdb7fd6182472bba14ea5881e21265f"
+        },
+        {
+          "signature": "access$1900(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Landroid/os/IBinder$DeathRecipient;",
+          "beforeSha256": "1f946a7f2115ebaa91d6cdce65fe56e7332a993f671b66219087f91c17fab179",
+          "afterSha256": "6feda07adc27dad44e8dd4fdc0ebf2b4477564365ff6d0f2bca16950368bd19a"
+        },
+        {
+          "signature": "access$2000(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "2f6ca27602008149883307c1c28cc525d93974b375d0a1b5be1142eb2164fc28",
+          "afterSha256": "6ebdd93c966a0b52208cef1bb379f84401a744015bf3730588901c267505e700"
+        },
+        {
+          "signature": "access$2100(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Ljava/lang/Runnable;",
+          "beforeSha256": "2dd12d62814684a9c56a9e9825ed8f19520e6db5f6753c735d420c227f73cad5",
+          "afterSha256": "598eefd21da693c0099bddb241426518f164ebc622ec2f7fa2cc7bd129b00e08"
+        },
+        {
+          "signature": "access$2200(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "af048e8ea2c4c3e034c6955ca7e2535a8f3c7fc4439691892abdb67406d9582b",
+          "afterSha256": "826b04278afdf05df8c7371fcde3c9c16d3def4860ef235e779088e5eab576bf"
+        },
+        {
+          "signature": "access$2202(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "3d51984a9b841dd4dbb39d85a8f4e87a6d5e9679630e13c2d5ea39f0e0ea1d7c",
+          "afterSha256": "025560f8d57da8cb45577cfb24ee57bb2fc332b86d0bfce42c15ae16a287c9b8"
+        },
+        {
+          "signature": "access$2300(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Ljava/lang/Runnable;)V",
+          "beforeSha256": "c9a0782ea3c49d4faa5393a603882525d98378620a858976fae51482984fa85b",
+          "afterSha256": "6cd31f7aaea69ae13fe3b93ce7335a1fcac27d7ad83cf88d40fc2f274cab81bc"
+        },
+        {
+          "signature": "access$2400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;IZ)V",
+          "beforeSha256": "33e4eb239c5d41bc6cfc62c0cd8edb68ae5fc60da00c1560e226137ab84c20b2",
+          "afterSha256": "899256d7d2b647174d0c7e22665a448e71a84c6463c2d0f96ccdb512e3f9e329"
+        },
+        {
+          "signature": "access$2500(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "ec53b1bd0ce03908227bc8285d2fbf71894af504b015555c4048f845da4400aa",
+          "afterSha256": "e8682acae475c17154953a354b760561a4b8407c4f96b94f083111966d41abb8"
+        },
+        {
+          "signature": "access$2502(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "024fce62e66fccb7558adac0f1c14820c9552cf4be2d631a0c07cbd327cb9188",
+          "afterSha256": "93fbb6f861e1786dc4405c98dda68f1fc1dfe01a440bc0bc601f1b7f6794bf4c"
+        },
+        {
+          "signature": "access$2600(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "1577c3df8f60ee6c11ef93fa9c80fe422adf7cd0ce6f68f1b84a8acd029dcc59",
+          "afterSha256": "4ec57ef3f4a635070558744fc716a041b8c9ed125e3210578de5e3e06d1f994e"
+        },
+        {
+          "signature": "access$2602(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "fc09157d209cb8a1fe5a7425ea3d3cbe185fa3e01cdd41ab3ce822bd7732f638",
+          "afterSha256": "a52a7fcd3f9e5a884b593f0dcf1be4aa08828f277db34a61e783e0049cebdf6d"
+        },
+        {
+          "signature": "access$2700(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)I",
+          "beforeSha256": "3c26d2b476a8ec3f80713f8b2f5b91d4761efc251e894014f39f549937755740",
+          "afterSha256": "d2c2596f1efd7e3fc12ab91496945af1d610092a1e08fa7fcb77eb07ce91a2b5"
+        },
+        {
+          "signature": "access$2702(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;I)I",
+          "beforeSha256": "736c7134f13a726e68a5c94a70869faebf9bd7f14d689094667841fb6e9237e1",
+          "afterSha256": "7d822d6b96972854fca041ed84f951e5ff82915c0ae3dcc343f78d555e201330"
+        },
+        {
+          "signature": "access$300(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Z",
+          "beforeSha256": "2d33c6b27152cbdaa93e394fdea8d06725e73203a9b4b3a7d93da8a58fd3e808",
+          "afterSha256": "73774959127a5f47c61f84d4bc8678099dd2c79e4ac463e8e43d07cde0ab5979"
+        },
+        {
+          "signature": "access$302(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Z)Z",
+          "beforeSha256": "fe7f406288500d3ad620d01eecf0c39d6a4b1ce31dae151be45acf34fe3bf045",
+          "afterSha256": "2b8d216f400d39f5829682f7b012460c78d872dc141d945f671c778a012569d9"
+        },
+        {
+          "signature": "access$400(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "c2b2713f0af43b72c163c240dc32d617d78fa8c70d05683c658b26b0ff317d73",
+          "afterSha256": "5cd9df82f4778fafc4b1851f8c159addbfc086be454635bf30ca6fdeaed0ac08"
+        },
+        {
+          "signature": "access$500(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Z",
+          "beforeSha256": "482f3751b83398ccc1ca24d1554e1f3d86bc309e8f009f56ee274bfa9e2bf232",
+          "afterSha256": "f152a6da9459ec0c440dae54f3dc66bf41f48a927d69ad4d59cf9a556655b92d"
+        },
+        {
+          "signature": "access$502(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Z)Z",
+          "beforeSha256": "8ff42f73f55dbca27792e4e2b0566810c9d893bb15cd27bf4b2f02f247da4a49",
+          "afterSha256": "a1fae02133ddfec36c376ea30df0461153f666b705f4eb9979f92ad7328f513d"
+        },
+        {
+          "signature": "access$600(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "944d00a917c74fc6ef181a468c8930aa09ef4d602bff427d503c4e013bce0188",
+          "afterSha256": "3fffe6c9c08d71290ecf3bfc9af55146a38da39b67c92282f29fb7bd2e67a5b7"
+        },
+        {
+          "signature": "access$700(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Z",
+          "beforeSha256": "c772592f9fddc597f082fe58906c7b9ef99066663338d85357e72c5948574b15",
+          "afterSha256": "a6f69d36527af0b2e06f4490028d3192b9e259cb3b45fcb54c9a00400346852d"
+        },
+        {
+          "signature": "access$702(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Z)Z",
+          "beforeSha256": "0537aff4b31f1e34e3bdef5789c146f524a61a3cab9b91e20010702dd61cbdac",
+          "afterSha256": "1298f8f4f3b91d63c018cbb021046a0b007d61b58e32b15de765412495cc8a54"
+        },
+        {
+          "signature": "access$800(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "9d33f6eec42ab859efff2e5b615bc9f46320786fca6d53ba6991869475016f9e",
+          "afterSha256": "8828520ae5fb1b4c270dbf43d8568acabe9b3df5b50bf7b157c482f2d46b3c00"
+        },
+        {
+          "signature": "access$900(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)Z",
+          "beforeSha256": "6a66947a992f6227544128e66c8da0f50d62de36f44483b968339e7d3116b436",
+          "afterSha256": "7250ce9bd3fa4ce4f3defb50bfd598bf7610bad8409911ba21469bdf4dd4c881"
+        },
+        {
+          "signature": "access$902(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;Z)Z",
+          "beforeSha256": "9e5a26ac7396213f15ad49f01c036c4168829257075f78dcad7c1888e7d296eb",
+          "afterSha256": "91bd308e11de851df3d1a68fce6148183dbe81bf107219b2dfef3917b2b88dbc"
+        },
+        {
+          "signature": "bindAndRegister(Landroid/content/Context;)V",
+          "beforeSha256": "99d013b9de6c41c3240c0a076e4e86a029d3ec19de8685466422d583467ede92",
+          "afterSha256": "468a2c2a2f53bfe3fc5372e18f88013fa35bb26c7b74159d7f3b03958b282aab"
+        },
+        {
+          "signature": "bindAudioServer()V",
+          "beforeSha256": "947e0555457cd321e8e202ceda5da5402ad57da4e032ca42ccd5c91fd7fa3b4f",
+          "afterSha256": "914182bff94fe06ffdf714987e33acef842f4ff6710f66a9c6e5e6cc4f911223"
+        },
+        {
+          "signature": "bindMediaServer()V",
+          "beforeSha256": "5dc4f2f70ccc75b71204c922d1fd1dee760dee3bb66a0d861c35c607e87b3ca3",
+          "afterSha256": "061cc50101f4919d082cb04d01acbf926735a67393c294689ac3ec2d20301fb5"
+        },
+        {
           "signature": "controlChangeFavState(I)V",
           "beforeSha256": "556c80d5edbbaf5f0447c4740faa4eb295269a42ccfe0d0067259a26bf460eff",
-          "afterSha256": "7100c77042c25ccfaa82226f0e5fab3d95507b8c6d6edb4cfb2e81507a4e8476"
+          "afterSha256": "9356d02b4ddfe327d89af9c264e002ef6465f08776ec30ef18244bfa811ad44d"
         },
         {
           "signature": "controlChangeRepeatMode(I)V",
           "beforeSha256": "7e3768f2f70d4ffffbc9a515f86f1934ea48d2e00efaffae41b6866a541d4fa7",
-          "afterSha256": "5429368625eae6659e48e9fd4be6d5371c2ba8e9621a0f4cbc575665631316dd"
+          "afterSha256": "a1169719a7a67aa5273b7124ccb7875095216e9d3a4bc4ca27f844286e72723b"
         },
         {
           "signature": "controlMediaNext(I)V",
           "beforeSha256": "345999ba6883d3e74889d4655d0b565959fbc77042a309ace3aeda05bce8ee34",
-          "afterSha256": "09bd7f60191ae143ae334774ea4abc1c400b66b08caf815cb8e650f9caac0631"
+          "afterSha256": "80d0398d6b28abdeb29c5dc48b7a0c8ba6989d94bdf3ec5bc34368b57a58aea3"
         },
         {
           "signature": "controlMediaPause(I)V",
           "beforeSha256": "cda35c3ddff479ed6aa1ee036d664b7ff6c4bc5a82a30fdb351d61fc43337535",
-          "afterSha256": "dfaef2c3f774cb52cb4f37c3009d11a76bd3987d94409f16db7b68fc018feb2f"
+          "afterSha256": "700cff479cc8ce4aa27106789b99d620874e17e782d5d22d65a0e95997840922"
         },
         {
           "signature": "controlMediaPlay(I)V",
           "beforeSha256": "3857893ed11ed314b3c94c76f23b3e442674bf190c701566b0823b821d2a29c6",
-          "afterSha256": "772e35c9500fb1018c290830aeaf9ec53f73396b5f86aebf23fdbddacd0c01c1"
+          "afterSha256": "db117cbbde86b22cc50b123be27d651fb7ba60f1b8c6214a0c61471a0376717e"
         },
         {
           "signature": "controlMediaPosition(II)V",
           "beforeSha256": "41580014d6677b9857304ddcd6b85554a2c6d82a771fe5f8a1758a78fa5b6c77",
-          "afterSha256": "a1c1b8b01a6bdce147f059b2f49a89be5975148fbe74ee522b38da8396f496d5"
+          "afterSha256": "70504090c5ce6452a42760fa11f5e692bf4a5418380f71a59b2586a68203b5e0"
         },
         {
           "signature": "controlMediaPrev(I)V",
           "beforeSha256": "8abc6b776fdb9b0b397ee8020b94ed4cba0c33efbc4ccc1aa47987f1d0cbe8d0",
-          "afterSha256": "0818865afd02895ad990f45abedca73392cc519f65249872f9d1152d6ba9a404"
+          "afterSha256": "22407a9e4bfe792c627a07c6eb6e3cb716cd6a76a966a605a6f19be39073db12"
+        },
+        {
+          "signature": "getBtConnectState()I",
+          "beforeSha256": "863f08f0a6df1234c0eca89832accd7410a4d8b0b8736cc29342adf9fce7b816",
+          "afterSha256": "4cdb470b006ec5602705cfedd89ba9ea453dc90702a0b6f8751f6db00bba5d33"
+        },
+        {
+          "signature": "getCurrentRadioSource()Ljava/lang/String;",
+          "beforeSha256": "bb4d76382e7d5d26a682681ee34166edc5330258e3a2e94de7911c18191bb8ab",
+          "afterSha256": "87d97755e25259f5ed2e8e43a816f0bc2e7b48897ffd6ee677c1ff0268e35a2e"
+        },
+        {
+          "signature": "getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+          "beforeSha256": "b6200a2321e79646d3c6a6237d22f9096fea5df56c12f4c0da31387124cce769",
+          "afterSha256": "6ed5d1e602f75527a8b340873bb86dd980f920e6b012a8b1677c46dc38ce72b1"
+        },
+        {
+          "signature": "getNetEaseRepeatMode()I",
+          "beforeSha256": "026eb11a6294761f8f350baa80ccddbf955e63ab1169086ae8fccb052901fea2",
+          "afterSha256": "0f87a40f35bb9f60c80edcc265d362fedf8cf5d9fd1e9e136c52ae20ff226662"
+        },
+        {
+          "signature": "getQQRepeatMode()I",
+          "beforeSha256": "68e3a39bae7dcd2d353cfa569252307f478b2f8406559ac6efcd4d96854f78cf",
+          "afterSha256": "68be928f66abfdb29f15018802f2f7787201a79e2f1bdd66dcdccc49aa3b7872"
+        },
+        {
+          "signature": "getUsbConnectState()I",
+          "beforeSha256": "a8b9327761c5376096ec673594398c741765fa55bcc6290d05a3be282da5c0c1",
+          "afterSha256": "412626a4027cfcdf6f8e93c5e366e768fb0dcc0b343721187247c0c382df37e2"
+        },
+        {
+          "signature": "getUsbRepeatMode()I",
+          "beforeSha256": "926c31fc8abb9570a18d20473c99a3ec61836655f0769d8b1e636511b2c22b51",
+          "afterSha256": "57405e7064b17124ec17a8937358639abfb20a7fab269dffa507a1d8949e62b2"
         },
         {
           "signature": "lambda$controlChangeFavState$16$MediaStatusManager(IZ)V",
           "beforeSha256": "6af78f400f82ee4b67be963967e45ce2ccea18651ff4953421c7536bcde2b1a7",
-          "afterSha256": "f62f07703b8ee17c8670426244b53541e12e81ea237ff48ff484b1b8c787534d"
+          "afterSha256": "e7c105469a916fa49b0195563f8f34a667960615f84d0a7c4782cc0005e308d6"
         },
         {
           "signature": "lambda$controlChangeRepeatMode$15$MediaStatusManager(II)V",
           "beforeSha256": "cc14379cb1562ec49ae5770bbb1b72091d5e364687d43633f92b403c5ec326cd",
-          "afterSha256": "f99a9dc955a651504abde41fe460236e6acf591bbf9fc5b44be8086533947c77"
+          "afterSha256": "54e051011839cb42e1e18340ef48df16d23099400773849f82e290fbfc746d6e"
         },
         {
           "signature": "lambda$controlMediaNext$13$MediaStatusManager(I)V",
           "beforeSha256": "d0462abc66884a7ebee72ceff5bbe092a4d83437a68af76e5d42e236c90819ba",
-          "afterSha256": "68ea43ce0a4dc0844e8e76934103b359383754bd010c6ddde438a5615575963c"
+          "afterSha256": "291541388246544f966894a9ac6cfb67eda875cc4cac63153312ab8349d82dce"
         },
         {
           "signature": "lambda$controlMediaPause$11$MediaStatusManager(I)V",
           "beforeSha256": "f583c15d0ed3bcd3567a2ddf33a00e1cef0554b3476f4fb80cdc3a1dd6d9767b",
-          "afterSha256": "7fb93fb64d5af06a8b557472873dd5e632cb1199f05f0863d54c8214b672f614"
+          "afterSha256": "5e7ae8a0d9eea3e3ecb9759236795608064b5d396df14ca68ede93e9c5df3f1c"
         },
         {
           "signature": "lambda$controlMediaPlay$10$MediaStatusManager(I)V",
           "beforeSha256": "3dd93ea3b16654b4102d068f92fe9c9ea3e9b75a409ed616617d185beea354de",
-          "afterSha256": "8bdee010fe8545f1ff8ac3dc520d8c5173036d9eb5bb26a729581fedd2932212"
+          "afterSha256": "6ada5dc6421857c3f3a583c9c276f4246e9e31d200ed4feb08814e08719df069"
         },
         {
           "signature": "lambda$controlMediaPosition$14$MediaStatusManager(II)V",
           "beforeSha256": "7922b7d2960df7fb38afc5861a336969714683a9ef4a38283cc8b6065d93b6dd",
-          "afterSha256": "ba53ab4f92bb032904e23a53e447035776cec1d1f843c647f903312dbcd21156"
+          "afterSha256": "f5740e01780e91a9a298ea5f252ca80da61570f6a0b2a63f2a22634aa9f570cd"
         },
         {
           "signature": "lambda$controlMediaPrev$12$MediaStatusManager(I)V",
           "beforeSha256": "b4e5cfa394d56cb88e87703d24ef0bde3995ecb84632a3efc6281d53213fb941",
-          "afterSha256": "0f349b69fed2737af0c59a36381f05d784e83dc24250c1409cb059970c4187b5"
+          "afterSha256": "56c53bdf34594da10bb04628a6ae72c9dd482cb20eee6d26068177531c121579"
+        },
+        {
+          "signature": "lambda$mediaInfoChanged$6(ZI)V",
+          "beforeSha256": "26a8a3440307c3a14095b9e03ee3d3b4595f822f4714f19a690f4c7a33aff470",
+          "afterSha256": "f3cb908a819e95db28301f314f9f74067249356055764aa3108f489dc8d66beb"
+        },
+        {
+          "signature": "lambda$new$7()V",
+          "beforeSha256": "04f658b8718eda09c07c3dfd44b6789186d16d041edc41ab1a2fa611134cb9a5",
+          "afterSha256": "c577220dc7e378396e319c93cd86d1d7141689ade6ec12f65c1c09c144c2f402"
+        },
+        {
+          "signature": "lambda$null$0()V",
+          "beforeSha256": "dd38361bade4506bdb648aea3824ca94f4a54323a31365076af4c4604b7e87f4",
+          "afterSha256": "78d0ce9d47f57eb3d56b73f509bf2921f2e9f1ead262ffd8a1508d5c8eead5a3"
+        },
+        {
+          "signature": "lambda$null$1()V",
+          "beforeSha256": "a5cf3f133d7d79c53fe443ae9483707972a5f59fbccb524c79ed44e6afe378da",
+          "afterSha256": "a26a52a415202c2b19c3874c9e0f81b54f608f99c8b59e5413950b2e9de821cc"
         },
         {
           "signature": "lambda$onMediaServiceConnected$2$MediaStatusManager()V",
           "beforeSha256": "afa78583372d8317392752dab5b6615655b37987f16e389b00fcf3e24e6f128f",
-          "afterSha256": "174698c4ce79add7755c77e22a9b01ac28327eddde1eb191c37126069542241b"
+          "afterSha256": "0ffa09effba68a4c211387fad25eb6f49f1d434127298779dc4da5d5c5281b04"
         },
         {
           "signature": "lambda$openMusicApp$9$MediaStatusManager(II)V",
           "beforeSha256": "5f2eae6fd208e3a7988da30001d6d81e25ca77fac2e1df4e6275803b3a36ac1b",
-          "afterSha256": "4219b2258bda7ecb5122ee835216283c12a85a3614fdb2416e0ba7071c91514a"
+          "afterSha256": "fcd99fcdb5fc49e5e5167a7b84c41df80e7b142727c34beb376a078ed405e6b8"
+        },
+        {
+          "signature": "lambda$syncNetEaseRepeatMode$5(I)V",
+          "beforeSha256": "19a9c91d5bb39a6ac21a21c1eacee4ab649fc7adf978e632c6137c5522913d4b",
+          "afterSha256": "aed6223c3cc2aef5abdfd34b718f84d63259be11552846de5ae462a78f2ea853"
+        },
+        {
+          "signature": "lambda$syncQQRepeatMode$4(I)V",
+          "beforeSha256": "dd7d2a91b4a1afa1d66964e37ed476e4a34ec90fc6848df411e1305bb04ba1c9",
+          "afterSha256": "1d62527b0de1acce9744a021ceac2d4d0056644e37fdaec20c4f3b47cbb301bc"
+        },
+        {
+          "signature": "lambda$syncUsbRepeatMode$3(I)V",
+          "beforeSha256": "cc0f9603abdac84ae6c2acbed79f35aae934deb625dedc19329e6fca29f9947a",
+          "afterSha256": "6c1fd8436646a9e4fdea2478a34823036377a869f4546920482c4c82b9eea1ca"
         },
         {
           "signature": "lambda$updateCurCard$8$MediaStatusManager(I)V",
           "beforeSha256": "e0e703108d94596f518a3a9271343810a2f53a13e70066492d1a2a36fb94c54c",
-          "afterSha256": "0b4402626f26abf676e52b120d3fd90186ec99391d3f271951f6118faca5e38f"
+          "afterSha256": "2cdc8dabdd4016314242b2b4977752e7d5dccbcfbe88fab948368739e4d5bd16"
         },
         {
           "signature": "mediaInfoChanged(IZ)V",
           "beforeSha256": "d6d62bcb03b0aceb0a2cc42c8ea819ec33e3a060de7592016d5c6f64b0276080",
-          "afterSha256": "bc9a91c5bd8829bbf127ae566ae4743d224a6a90bc665e213d6ad4bd890ffed8"
+          "afterSha256": "e25e77c862706b2f3b87a123f383d948352f47acf6b005fe53049ec4951b949c"
+        },
+        {
+          "signature": "onMediaServiceConnected()V",
+          "beforeSha256": "3a06886114074d8266bdd85c942503db7afb4e089299270164c19e64a040cf0d",
+          "afterSha256": "844563247c2a714b36b3c7bac0d747e7b256a61d0edec7692399a06a78635064"
         },
         {
           "signature": "openMusicApp(II)V",
           "beforeSha256": "f6361a26d310678e44c74ed057c30affb5f7b148b13f1813392d574104355558",
-          "afterSha256": "260c38acafa0b1db9dce7058d8f10cebd072da2b566d2cb69bd63bf1bd8d9d75"
+          "afterSha256": "c3cecfba5ffa6abc96076672660541b8e815116ea915510f4d55a20ecd1a4e64"
+        },
+        {
+          "signature": "recoverConnectedSource(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;)V",
+          "beforeSha256": null,
+          "afterSha256": "5939e75435cc94f943203038920120f8c7d9446683ae467598a4aa51eddef8b4"
+        },
+        {
+          "signature": "registerBroadcastReceiver()V",
+          "beforeSha256": "d5bf3a48fda371b4d2fa68e316b9fa2641291c47e75ded11d5e0af4b2de8097d",
+          "afterSha256": "93a3da722f1433994f1d0412a2d0c5ff61f9788e7b19f1f44f21878c14c8e182"
+        },
+        {
+          "signature": "runOnThread(Ljava/lang/Runnable;)V",
+          "beforeSha256": "3369e2315b4654f8a3defe70f7a5951e79ddf290508786ebe4d146f7fe8d5eeb",
+          "afterSha256": "d796eb1f7a8634717b84bdcaa3f781a934bedd0f04f715f005f37ed38a00086c"
+        },
+        {
+          "signature": "syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+          "beforeSha256": null,
+          "afterSha256": "6443d3be069fc5669abc9e4a6efa1066f346d1df1cbe1f15696640f2476906d7"
+        },
+        {
+          "signature": "syncNetEaseRepeatMode()V",
+          "beforeSha256": "2ea1d8b9d5cc3cf1874113a1c44c321a06a6b738e3e2928085d1eb7a8280c8f3",
+          "afterSha256": "4a7872d2d85a6f9e86cbb1a435053ed5b37460bfcf242eef79235f1035b1e47c"
+        },
+        {
+          "signature": "syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+          "beforeSha256": null,
+          "afterSha256": "68bbaa99132737b7263ba13cc3473e059aa473d052b193b7baf95ef0015dbca2"
+        },
+        {
+          "signature": "syncQQRepeatMode()V",
+          "beforeSha256": "82950e0275dd1fed8c3df0a92541fa2170a81bca950a4e752d29829936a368f6",
+          "afterSha256": "01ebacfe1d6ae64b04ccd6135d56e720bd6f6ec5858f363ecb80641af72f0975"
+        },
+        {
+          "signature": "syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+          "beforeSha256": null,
+          "afterSha256": "a2ada0cc65788b06ad8b54e32c085914218429d6e0d7934e0f8ce0a14d47303d"
+        },
+        {
+          "signature": "syncUsbRepeatMode()V",
+          "beforeSha256": "a855b56b9328c06850532eff64c014b26afc7768e7c1ea454a2b6d59cf177e94",
+          "afterSha256": "faedfacdb9e46ccece862decfa0e2df3a847df5944f695fe304009955024ef04"
+        },
+        {
+          "signature": "syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+          "beforeSha256": null,
+          "afterSha256": "b7ae70b62f17a4e38e05acf352b097b6efb0252bb59dc2af6c386bfe430c0583"
+        },
+        {
+          "signature": "unBindAudioServer()V",
+          "beforeSha256": "025d57127097c57be997e8fb8bd210944985cc3b7348153706995ccf3c8c71d1",
+          "afterSha256": "748bb393a90c4de031e857da8bc2ddbb9522a9fd15ed6a4b7d50ea901ff80f42"
+        },
+        {
+          "signature": "unBindMediaServer()V",
+          "beforeSha256": "faf45f960cf79732d873682022926f618858e09fd2ca8bb5ed86a7164b3d7a90",
+          "afterSha256": "0853789eb8b261b7fbfedb24417c4afb06b7c70b36ab172dbe7d8436966638cf"
         },
         {
           "signature": "updateCurCard(I)V",
           "beforeSha256": "4bee9c967eb2f69382b32c26f853e072e9345a0137af9c4e6236c3e1f334c064",
-          "afterSha256": "ce3ef943fe45ac8d49f0eca0b544e0ee350e92c7c105b5047e4cb94f323b4c86"
+          "afterSha256": "c3924c931cd69c9c0f010e0b6a0e3216a811cc73d26d9e4848a1e1120bbca208"
         }
       ],
       "outsideMethodsBeforeSha256": "f62d49c5c97904f3a925eec0a70f9df97348c1e4c2a8ef29dbb90818fc12acf6",
@@ -2332,32 +2677,32 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
       "beforeSha256": null,
-      "afterSha256": "a37b346105b91a400307d7ab5d2f2975e0745659ba5cd27370cb6cd5824bc15c"
+      "afterSha256": "a928f0eb1788475401e8ded2bcc371f978da078aad5f1fc81a94423d4fc2911f"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
       "beforeSha256": null,
-      "afterSha256": "a0efac7184e841ba5d7f91df8fbf8db688f7bd07bbf9dd72c921ce81962b0190"
+      "afterSha256": "b29ac69cdf2fe5731504bf298b5a90dd05ba3041d54d7f3d809154fefc7f172d"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
       "beforeSha256": null,
-      "afterSha256": "9081bef6e0e4026fec5703ea39cde9d4c587c6434d94e00ffc33b33e86aeb7d3"
+      "afterSha256": "7ed269760eb0591ebee2fca9f6348d173574036f6f275c2cec62ee946136dd5a"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
       "beforeSha256": null,
-      "afterSha256": "4150c44c863f54a673a46f74b423ae7ece549118badabc8715689fd40ad081af"
+      "afterSha256": "bdcd8eb4dd6c41fb1f1be254efc36daa6cb65079a8c21581a2cebb62834f3029"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
       "beforeSha256": null,
-      "afterSha256": "9580389131b334030f2bc2ceb15821ca5c081115977023f0c5a6d12f8121b0ef"
+      "afterSha256": "f13d81e86ca1e1b3abeed18ff6672c5cfcb4dbb7fdc91c4a4ccd0ecd2c39e0fe"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease.smali",
       "beforeSha256": null,
-      "afterSha256": "ca34f903307cdfb559ea18fcb47b8736c969601ad4c24c4be21d90bcb2e8e260"
+      "afterSha256": "c2a3e248642a2bb132c216a440e8ea96150d9b72531493050966a5fa26031f56"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease.smali",
@@ -2372,22 +2717,22 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
       "beforeSha256": null,
-      "afterSha256": "665814752efc6aa3f56487d0fb2db3efc9a8c4c6170175265e2c00079aeaf151"
+      "afterSha256": "90e8ec731c123ccc765af4a593a21ab413e6abc3ebd279fea49fc538c78acebb"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
       "beforeSha256": null,
-      "afterSha256": "b1ea282c02a9ad7d206f6fda288c915c3baf270d5cee0bd5a3875e29fc3d1191"
+      "afterSha256": "b24fef99246ea8496412d5989b9b26d7244f57afcfda22c558e1fb6af218d4d0"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
       "beforeSha256": null,
-      "afterSha256": "3ae700ebeb8fdbbcdb9edee1d2076815f91873097e6b809fb1962fdfbb7cfb15"
+      "afterSha256": "c91e117851db0ed7c4634985ad8870afe1c893426fa533a0b0c5fae5bbdabf91"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
       "beforeSha256": null,
-      "afterSha256": "aaf8e1992266ce4e3a308a8fbbd55bd19150c2a78279db1d25d4cf6c85d1e1a0"
+      "afterSha256": "a6e8ea062d221681f47dfbb6ea33cca73115f12bc70cbd39199554eee1814757"
     },
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$1.smali",
@@ -2988,6 +3333,101 @@
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
       "beforeSha256": null,
       "afterSha256": "2ae6b0a22dcb6063b08c1583da612f850fee63df6b59ff520f55be5c5f75989d"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "beforeSha256": "6c3b9d5d329b0fe83b7d0816b3fd176e9a9e0c7bb6d91f40bf8c81ff9c467a49",
+      "afterSha256": "fa0e06061907a5ea4c313b57f263748fa508d905b425db7dfeac5bb53af2336a",
+      "beforeFile": "patches/oem-coldstart-compat-mainline-20261120/before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "methods": [
+        {
+          "signature": "<init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "225ddc1bd3ed0110b74d137fd95feacb643d408ea3914600ca86b7dee0b89c3d",
+          "afterSha256": "3db65c1071aa4264ae0536ace8d5c8acdd900196b3f94f38061db7658d9cb340"
+        },
+        {
+          "signature": "onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V",
+          "beforeSha256": "0261390a585739cd832f0d924b57cfc1a41d2ad31697d498f80b66922252c04f",
+          "afterSha256": "b22a2f35e6d9595728ec12cbd259b30e51b1b5957b80afde2d53980d1d5cf989"
+        },
+        {
+          "signature": "onServiceDisconnected(Landroid/content/ComponentName;)V",
+          "beforeSha256": "8538e31e02b89bfbd3dce1e5b56c66393e51c0d46735a6ba4a438d4fecf794e9",
+          "afterSha256": "91c1a950b839e126c5f1e837cc9cfa1ee69ddb338be91490af7a6e968cbb38b1"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "c0bfbe8694f39ecfb4fb634b64e95f8a6105998e296f043c7bb7267c24a900cc",
+      "outsideMethodsAfterSha256": "c0bfbe8694f39ecfb4fb634b64e95f8a6105998e296f043c7bb7267c24a900cc"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "beforeSha256": "5fa9e286c786e21252ac4edc858f26f61254f8c76003780e78394d604c455f54",
+      "afterSha256": "cb8b832e869d6080cc14bba18bf7a0e145788dec3d3a98b8ca776733db2bdbaf",
+      "beforeFile": "patches/oem-coldstart-compat-mainline-20261120/before/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "methods": [
+        {
+          "signature": "<init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V",
+          "beforeSha256": "d79e269c744a3fea03d4da7caaef00689bd514290f22559f1b9b7cde9d470bd5",
+          "afterSha256": "f821362bbf011eb9664d5f4a61613aa0554f418aa9f94e8765d2945e11d74816"
+        },
+        {
+          "signature": "binderDied()V",
+          "beforeSha256": "30c021eda7039ad242f94dabc8685194d9cc023eb7a9e4aa9d5636c2631dadf8",
+          "afterSha256": "5930bf9f3e63f017c9abbd796bb187876adee645cf24d2c86dc4098d460ed1a3"
+        }
+      ],
+      "outsideMethodsBeforeSha256": "365c689767749dee4507fd5ecf6c026abfa57f9d4811fbfcf93139ef79b1f26a",
+      "outsideMethodsAfterSha256": "365c689767749dee4507fd5ecf6c026abfa57f9d4811fbfcf93139ef79b1f26a"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$1.smali",
+      "beforeSha256": null,
+      "afterSha256": "8ae831de756d29e544de647282b8dabe1938bdb598bcc030e69692083b42c0e9"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connected.smali",
+      "beforeSha256": null,
+      "afterSha256": "4bb6261d09963f7f4199cef771b379609fe583375ae5dbfb69b34e3605d381b8"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connection.smali",
+      "beforeSha256": null,
+      "afterSha256": "6e79e92a4476d15a4e75a40a4109f982372cf6d21f3e5c2360ee7f8c2d4b104a"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Delivery.smali",
+      "beforeSha256": null,
+      "afterSha256": "a254b28cc9f4a56bdb0ce4575a6a5522b348b75d54061ef1735b7e8c5738e48d"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan.smali",
+      "beforeSha256": null,
+      "afterSha256": "5f6dcf847508b69a8a3dfc6ec31c4d528cf4abe51ae678a54ea1600494ddc213"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalState.smali",
+      "beforeSha256": null,
+      "afterSha256": "d715bb4d8ed5266b246a6b6317fe2f221c385a172b0d1977e8f32a0c9223a20a"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Origin.smali",
+      "beforeSha256": null,
+      "afterSha256": "c23c21883ce933659ad70d8b898c236a5053ad95b61c7384434bbc9591d213a1"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan.smali",
+      "beforeSha256": null,
+      "afterSha256": "818ad075d67c17161dfd6fe14cb06257eb2753f46ab89d05dd04c51bd86cda54"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Refresh.smali",
+      "beforeSha256": null,
+      "afterSha256": "afb129f63f675f498b64ce8f3f71956f3ad4cc5d8e679949657346f56dcca607"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.smali",
+      "beforeSha256": null,
+      "afterSha256": "81213b3b2f0b725cda7d754da7e1dbf8cb2ac3b111c9517a90b8b3115506ff32"
     }
   ],
   "allowedArchiveChanges": [

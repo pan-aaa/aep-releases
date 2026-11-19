@@ -790,13 +790,8 @@
 .method private onMediaServiceConnected()V
     .locals 1
 
-    .line 392
-    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$QGnL2w0vM0dCEq7SkpLQ6SXgH4g;
-
-    invoke-direct {v0, p0}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$QGnL2w0vM0dCEq7SkpLQ6SXgH4g;-><init>(Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;)V
-
-    invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
-
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->connected(Ljava/lang/Object;Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -1236,6 +1231,8 @@
 
 .method private unBindMediaServer()V
     .locals 3
+
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->disconnected(Ljava/lang/Object;)V
 
     .line 311
     new-instance v0, Ljava/lang/StringBuilder;
@@ -2121,181 +2118,9 @@
 .end method
 
 .method public synthetic lambda$onMediaServiceConnected$2$MediaStatusManager()V
-    .locals 6
+    .locals 0
 
-    const-string v0, "MediaStatusManager"
-
-    .line 394
-    :try_start_0
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getInstance()Lcom/hozonauto/netahome/dockcard/media/MediaManager;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/MediaManager;->getCurrentMode()I
-
-    move-result v1
-
-    iput v1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
-
-    .line 395
-    new-instance v1, Ljava/lang/StringBuilder;
-
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "onMediaServiceConnected mCurrentPlaySource="
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
-
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/utils/LogUtils;->d(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 396
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
-
-    iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
-
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
-    move-result v4
-    if-eqz v4, :sources_skip_reconnect_select
-    invoke-interface {v1, v2}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->setMediaSource(I)V
-    :sources_skip_reconnect_select
-
-    const/4 v1, 0x0
-
-    .line 398
-    iput v1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mBtConnectState:I
-
-    .line 399
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
-
-    const/4 v3, 0x1
-
-    invoke-interface {v2, v3, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaSourceState(II)I
-
-    move-result v2
-
-    const/16 v4, 0x14
-
-    if-eq v2, v4, :cond_0
-
-    .line 401
-    iput v3, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mBtConnectState:I
-
-    .line 403
-    :cond_0
-    sget-object v3, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$gEaox2g3GXvbOy0Uq1FOsHJUxFY;->INSTANCE:Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$gEaox2g3GXvbOy0Uq1FOsHJUxFY;
-
-    invoke-static {v3}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
-
-    .line 405
-    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
-
-    const/4 v4, 0x2
-
-    invoke-interface {v3, v4, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaSourceState(II)I
-
-    move-result v3
-
-    const/4 v4, -0x1
-
-    if-eq v3, v4, :cond_1
-
-    .line 407
-    iput v3, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mUsbConnectState:I
-
-    .line 408
-    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$fuqRp6TwVdyBQgfJKIJwAWmZo1o;->INSTANCE:Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$fuqRp6TwVdyBQgfJKIJwAWmZo1o;
-
-    invoke-static {v4}, Lcom/hozonauto/commonbase/utils/ThreadUtils;->runOnMainThread(Ljava/lang/Runnable;)V
-
-    .line 410
-    :cond_1
-    new-instance v4, Ljava/lang/StringBuilder;
-
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v5, "onMediaServiceConnected btState="
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v2, ", usbState="
-
-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v0, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->i(Ljava/lang/String;Ljava/lang/String;)V
-
-    const/16 v2, 0xe
-
-    if-ne v3, v2, :cond_2
-
-    .line 413
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncUsbRepeatMode()V
-
-    .line 416
-    :cond_2
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncQQRepeatMode()V
-
-    .line 417
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncNetEaseRepeatMode()V
-
-    .line 419
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIMediaSourceCommonCMDAidlInterface:Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
-
-    iget v3, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mCurrentPlaySource:I
-
-    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oem(I)Z
-    move-result v4
-    if-eqz v4, :sources_skip_reconnect_info
-    invoke-interface {v2, v1, v3}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaInfo(II)Lof/mediaserver/hz/HzMediaInfo;
-
-    move-result-object v1
-
-    .line 420
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIAudioSourceCallback:Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;
-
-    invoke-interface {v2, v1}, Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;->onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
-    :sources_skip_reconnect_info
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    move-exception v1
-
-    .line 422
-    new-instance v2, Ljava/lang/StringBuilder;
-
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v3, "onMediaServiceConnectedException"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v0, v1}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
-
-    :goto_0
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->readOnlyRefresh(Ljava/lang/Object;)V
     return-void
 .end method
 
@@ -2463,5 +2288,272 @@
     move-result-object v0
     invoke-direct {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->runOnThread(Ljava/lang/Runnable;)V
 
+    return-void
+.end method
+
+
+.method public recoverConnectedSource(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;)V
+    .locals 6
+
+    :try_start_recovery
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->current(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :recovery_done
+
+    iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;->commonControl:Ljava/lang/Object;
+    check-cast v0, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    iget v1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;->source:I
+    iget-boolean v2, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;->allowReselect:Z
+    if-eqz v2, :snapshot_only
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->current(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :recovery_done
+
+    invoke-interface {v0, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->setMediaSource(I)V
+    :snapshot_only
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->current(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :recovery_done
+
+    const/4 v2, 0x0
+    invoke-interface {v0, v2, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaInfo(II)Lof/mediaserver/hz/HzMediaInfo;
+    move-result-object v2
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->current(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :recovery_done
+
+    invoke-static {p1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->deliver(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;Ljava/lang/Object;)V
+    :try_end_recovery
+    .catch Ljava/lang/Exception; {:try_start_recovery .. :try_end_recovery} :recovery_failed
+    goto :recovery_done_goto
+
+    :recovery_failed
+    move-exception v0
+    const-string v1, "MediaStatusManager"
+    const-string v2, "recoverConnectedSourceException"
+    invoke-static {v1, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
+    :recovery_done
+    :recovery_done_goto
+    return-void
+.end method
+
+
+.method public syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    .locals 6
+
+    :try_start_global
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;->commonControl:Ljava/lang/Object;
+    check-cast v0, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    const/4 v1, 0x0
+    const/4 v2, 0x1
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    invoke-interface {v0, v2, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaSourceState(II)I
+    move-result v3
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    const/4 v4, 0x0
+    const/16 v2, 0x14
+    if-eq v3, v2, :global_bt_ready
+    const/4 v4, 0x1
+    :global_bt_ready
+    const/4 v2, 0x1
+    sget-object v3, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$gEaox2g3GXvbOy0Uq1FOsHJUxFY;->INSTANCE:Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$gEaox2g3GXvbOy0Uq1FOsHJUxFY;
+    invoke-static {p1, v2, v4, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->state(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;IILjava/lang/Runnable;)V
+
+    const/4 v2, 0x2
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    invoke-interface {v0, v2, v1}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getMediaSourceState(II)I
+    move-result v3
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    const/4 v4, -0x1
+    if-eq v3, v4, :global_usb_complete
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$fuqRp6TwVdyBQgfJKIJwAWmZo1o;->INSTANCE:Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$fuqRp6TwVdyBQgfJKIJwAWmZo1o;
+    invoke-static {p1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->state(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;IILjava/lang/Runnable;)V
+    :global_usb_complete
+    const/16 v4, 0xe
+    if-ne v3, v4, :global_repeat_others
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    :global_repeat_others
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :global_done
+
+    invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    :try_end_global
+    .catch Ljava/lang/Exception; {:try_start_global .. :try_end_global} :global_failed
+    goto :global_done_goto
+
+    :global_failed
+    move-exception v0
+    const-string v1, "MediaStatusManager"
+    const-string v2, "syncConnectedStateException"
+    invoke-static {v1, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
+    :global_done
+    :global_done_goto
+    return-void
+.end method
+
+
+.method private syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    .locals 6
+
+    :try_start_repeat
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;->commonControl:Ljava/lang/Object;
+    check-cast v0, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    const/4 v1, 0x0
+    const/16 v2, 0x2
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    invoke-interface {v0, v1, v2}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getRepeatMode(II)I
+    move-result v3
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    const/4 v1, 0x1
+    if-eq v3, v1, :repeat_ready
+    const/4 v1, 0x3
+    if-eq v3, v1, :repeat_ready
+    const/4 v3, 0x2
+    :repeat_ready
+    new-instance v4, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$6gFyBJDIq6vaJ27umLUK3zg2yBg;
+    invoke-direct {v4, v3}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$6gFyBJDIq6vaJ27umLUK3zg2yBg;-><init>(I)V
+    const/4 v2, 0x3
+    invoke-static {p1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->state(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;IILjava/lang/Runnable;)V
+    :try_end_repeat
+    .catch Ljava/lang/Exception; {:try_start_repeat .. :try_end_repeat} :repeat_failed
+    goto :repeat_done_goto
+
+    :repeat_failed
+    move-exception v0
+    const-string v1, "MediaStatusManager"
+    const-string v2, "syncUsbRepeatModeConnectionException"
+    invoke-static {v1, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
+    :repeat_done
+    :repeat_done_goto
+    return-void
+.end method
+
+
+.method private syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    .locals 6
+
+    :try_start_repeat
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;->commonControl:Ljava/lang/Object;
+    check-cast v0, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    const/4 v1, 0x0
+    const/16 v2, 0x5
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    invoke-interface {v0, v1, v2}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getRepeatMode(II)I
+    move-result v3
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    const/4 v1, 0x1
+    if-eq v3, v1, :repeat_ready
+    const/4 v1, 0x3
+    if-eq v3, v1, :repeat_ready
+    const/4 v3, 0x2
+    :repeat_ready
+    new-instance v4, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$7_38kNEl6jBbPhHPJ9rqEz-wwFY;
+    invoke-direct {v4, v3}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$7_38kNEl6jBbPhHPJ9rqEz-wwFY;-><init>(I)V
+    const/4 v2, 0x4
+    invoke-static {p1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->state(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;IILjava/lang/Runnable;)V
+    :try_end_repeat
+    .catch Ljava/lang/Exception; {:try_start_repeat .. :try_end_repeat} :repeat_failed
+    goto :repeat_done_goto
+
+    :repeat_failed
+    move-exception v0
+    const-string v1, "MediaStatusManager"
+    const-string v2, "syncQQRepeatModeConnectionException"
+    invoke-static {v1, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
+    :repeat_done
+    :repeat_done_goto
+    return-void
+.end method
+
+
+.method private syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V
+    .locals 6
+
+    :try_start_repeat
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    iget-object v0, p1, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;->commonControl:Ljava/lang/Object;
+    check-cast v0, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;
+    const/4 v1, 0x0
+    const/16 v2, 0x8
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    invoke-interface {v0, v1, v2}, Lof/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface;->getRepeatMode(II)I
+    move-result v3
+    invoke-static {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->currentGlobal(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;Ljava/lang/Object;)Z
+    move-result v5
+    if-eqz v5, :repeat_done
+
+    const/4 v1, 0x1
+    if-eq v3, v1, :repeat_ready
+    const/4 v1, 0x3
+    if-eq v3, v1, :repeat_ready
+    const/4 v3, 0x2
+    :repeat_ready
+    new-instance v4, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$mU2Qa4A_TXd0Ny_3CpyBlpRe8P0;
+    invoke-direct {v4, v3}, Lcom/hozonauto/netahome/dockcard/media/-$$Lambda$MediaStatusManager$mU2Qa4A_TXd0Ny_3CpyBlpRe8P0;-><init>(I)V
+    const/4 v2, 0x5
+    invoke-static {p1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->state(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;IILjava/lang/Runnable;)V
+    :try_end_repeat
+    .catch Ljava/lang/Exception; {:try_start_repeat .. :try_end_repeat} :repeat_failed
+    goto :repeat_done_goto
+
+    :repeat_failed
+    move-exception v0
+    const-string v1, "MediaStatusManager"
+    const-string v2, "syncNetEaseRepeatModeConnectionException"
+    invoke-static {v1, v2}, Lcom/hozonauto/commonbase/utils/LogUtils;->e(Ljava/lang/String;Ljava/lang/String;)V
+    :repeat_done
+    :repeat_done_goto
     return-void
 .end method

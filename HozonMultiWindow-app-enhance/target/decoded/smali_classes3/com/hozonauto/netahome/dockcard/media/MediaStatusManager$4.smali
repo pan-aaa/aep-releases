@@ -38,6 +38,9 @@
 .method public binderDied()V
     .locals 4
 
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->disconnected(Ljava/lang/Object;)V
+
     .line 379
     new-instance v0, Ljava/lang/StringBuilder;
 

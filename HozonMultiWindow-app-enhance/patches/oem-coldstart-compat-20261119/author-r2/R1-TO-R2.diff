@@ -1,0 +1,17 @@
+--- patches/oem-coldstart-compat-20261119/author/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java
++++ patches/oem-coldstart-compat-20261119/author-r2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java
+@@ -129,7 +129,13 @@
+             captured.fresh = false;
+         if (!captured.globalStarted) {
+             captured.globalStarted = true;
+-            try { queue(captured.manager.get(), new GlobalPlan(captured)); }
++            try {
++                if (!liveConnection(captured)) return;
++                Object owner = captured.manager.get();
++                // Preserve the original BT failure default before the first read-only query.
++                SourceDirectory.set(owner, "mBtConnectState", Integer.valueOf(0));
++                queue(owner, new GlobalPlan(captured));
++            }
+             catch (ReflectiveOperationException | RuntimeException unavailable) { }
+         }
+         capture();

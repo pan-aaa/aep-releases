@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\oem-coldstart-compat-20261119\author-r3\candidate-generation-z4zartfm\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\patches\oem-coldstart-compat-20261119\author-r3\candidate-generation-z4zartfm\java-home -XX:-UsePerfData

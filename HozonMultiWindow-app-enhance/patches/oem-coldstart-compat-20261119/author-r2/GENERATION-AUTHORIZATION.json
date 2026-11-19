@@ -1,0 +1,16 @@
+{
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "configurationBindingSha256": "d35abc17878dbebd4c434852b7aab405fedd58ce674194bb7369b4feaf82f652",
+  "authorizationOwner": "/root",
+  "authorizationDate": "2026-11-20",
+  "authorization": "Root explicitly authorized sealed r2 isolated generation and actual host ABI/API28 readback in parallel with independent source review. Validation is reversible local work and does not imply source acceptance or integration authorization.",
+  "sourceReviewAcceptedAtGenerationStart": false,
+  "previousRevisionGenerated": false,
+  "productionWritesAuthorized": false,
+  "metadataWritesAuthorized": false,
+  "gitWritesAuthorized": false,
+  "unitTestsAuthorized": false,
+  "syntheticEventsAuthorized": false,
+  "fullApkAuthorized": false,
+  "deviceOperationsAuthorized": false
+}

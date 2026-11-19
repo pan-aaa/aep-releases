@@ -1,0 +1,28 @@
+{
+  "reason": "Author changed the unexecuted finalizer while independent reviewers captured different tool snapshots. The last change added the same support import path used by the actual validator after a diagnostic import failed. Business source/host bytes and actual generation/validation drivers did not change.",
+  "sourceAndHostSealUnchanged": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "versions": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/history/finalizer-drift-20261120/post-review-import-fix.py",
+      "sha256": "db687d5226b01b62139988d0a945e38a1c3e1dd2c47d801706a06a374ac8dac3",
+      "bytes": 10223
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/history/finalizer-drift-20261120/spec-pinned.py",
+      "sha256": "1478447a506136db8d18ee2a6639abc062ed9d1df909a81ed278d7a2c084efd1",
+      "bytes": 10145
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/history/finalizer-drift-20261120/standards-pinned.py",
+      "sha256": "8607170698f301693fb0f15f58c1aee8e99900b19e50e8bbe202ab3b1ae1df7e",
+      "bytes": 9815
+    }
+  ],
+  "restoredPath": "patches/oem-coldstart-compat-20261119/author-r2/finalize_verification.py",
+  "restoredSha256": "1478447a506136db8d18ee2a6639abc062ed9d1df909a81ed278d7a2c084efd1",
+  "restoration": "Restored exact latest Spec-pinned bytes. Standards had pinned the earlier original version; both distinct snapshots are preserved and no claim is made that both pin sets match one path.",
+  "finalizerExecuted": false,
+  "reviewPinsModified": false,
+  "productionWrites": false,
+  "subsequentRevision": "author-r3 uses its own complete tool closure and records this drift history."
+}

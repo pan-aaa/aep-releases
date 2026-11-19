@@ -1,0 +1,1 @@
+package android.car.hardware; public class CarPropertyValue<T> { public int getPropertyId(){return 0;} public int getAreaId(){return 0;} public int getStatus(){return 0;} public long getTimestamp(){return 0;} public T getValue(){return null;} }

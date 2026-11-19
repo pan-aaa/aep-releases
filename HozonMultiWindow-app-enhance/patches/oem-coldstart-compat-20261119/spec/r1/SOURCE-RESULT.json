@@ -1,0 +1,44 @@
+{
+  "axis": "Spec",
+  "revision": "r1",
+  "verdict": "REJECT_SOURCE_STATIC",
+  "accepted": false,
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 1
+  },
+  "P1": 0,
+  "P2": 1,
+  "P3": 1,
+  "findings": [
+    {
+      "id": "S-C03-R1-01",
+      "priority": 2,
+      "title": "Preserve BT state zero before the initial connection query",
+      "path": "patches/oem-coldstart-compat-20261119/author/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "method": "syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "body": "The original worker resets mBtConnectState to zero before getMediaSourceState(1,0). The candidate writes only on success, retaining stale nonzero state on query failure. controlMediaPlay(1) blocks only at zero, and holder rendering also consumes this field. Preserve the zero under the current connection on main before the first GlobalPlan query."
+    },
+    {
+      "id": "S-C03-CONFIG-01",
+      "priority": 3,
+      "title": "Initial configuration receipt omits CRLF normalization",
+      "path": "patches/oem-coldstart-compat-20261119/author/CONFIGURATION-BINDING.json",
+      "body": "The initial candidate normalizes 523 CRLF pairs to LF in addition to its four intended hash bindings. Its allOtherBytesRetained claim is false. Retain this evidence and receive a separate exact-byte configuration revision."
+    }
+  ],
+  "inputPins": "SOURCE-INPUT-PINS.json",
+  "sourceSealSha256": "67e4aedc51982ad4936c1a7a254f1d3ec5f0039e07178d9ee9d8cfbb0c68f4f0",
+  "configurationBindingSha256": "c96482b587b8ed8836fd2144e1a65c653a173dee00cbeb1f19d470f4f99c1400",
+  "sourceClosure": 50,
+  "hostClasses": 3,
+  "productionWrites": false,
+  "generationExecuted": false,
+  "validatorExecuted": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

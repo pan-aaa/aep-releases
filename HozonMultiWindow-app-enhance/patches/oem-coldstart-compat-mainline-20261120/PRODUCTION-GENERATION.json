@@ -1,0 +1,29 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\oem-coldstart-compat-mainline-20261120\\regenerate_features_relative.py",
+    "--install"
+  ],
+  "exitCode": 0,
+  "productionGeneratorExecutions": 1,
+  "adapter": {
+    "path": "patches/oem-coldstart-compat-mainline-20261120/regenerate_features_relative.py",
+    "sha256": "28430e6a7e0d87bbde272f3057014aef8c1f8ffb84b663de995093b92bd2b24c",
+    "bytes": 2335
+  },
+  "adapterTemplate": {
+    "path": "patches/neta-upstream-compat-mainline-20261119/regenerate_features_relative.py",
+    "sha256": "28430e6a7e0d87bbde272f3057014aef8c1f8ffb84b663de995093b92bd2b24c",
+    "bytes": 2335
+  },
+  "application": {
+    "path": "patches/oem-coldstart-compat-mainline-20261120/APPLICATION.json",
+    "sha256": "303a8fb339585d5d12bcee52c393f9d248980c082185cd66218936c62d08f130",
+    "bytes": 4382
+  },
+  "report": ".work/feature-generation-pyuo0b52/report.json",
+  "sha256": "233fc12845ff9fa4611fbd8953fc7dd092a6f67c20ed06e5b64966835a800dd0"
+}

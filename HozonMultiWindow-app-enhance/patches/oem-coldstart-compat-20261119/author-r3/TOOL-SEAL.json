@@ -1,0 +1,60 @@
+{
+  "sourceSealSha256": "76e59a9059be1e77dfefb9ab23b28745cdaea41c453a72396b31125c6ab29d6d",
+  "tools": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/prepare_revision.py",
+      "sha256": "bb492720b1cd57434836629f778e4270d544dee351714c9abe7e38ba35dc8303",
+      "bytes": 5748
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/prepare_configuration.py",
+      "sha256": "43c587d2a8128da390cbc6620cd78d0b3a67ac99278634b7bab622953f9d051f",
+      "bytes": 4301
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/prepare_generation.py",
+      "sha256": "924fdbd9c53b8d1fd5e8c5b0200258c41ff54d1796c4a09b257e1b184a8aa02e",
+      "bytes": 2267
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/prepare_validation.py",
+      "sha256": "9393c334f2de5feb79e540002fea4c6b4c6add0c7d22f445e473acbfb09f06c4",
+      "bytes": 3684
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/seal_candidate.py",
+      "sha256": "dec9d659e2600bbe2d5b5e2fb200538c8fa9f7e06d506548634d50e94d2ce4e5",
+      "bytes": 2387
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/verify_reflection.py",
+      "sha256": "66d3cfcaedd83e8e253cc666ab280d4b8085a37225b93b503d6a7b86365f8049",
+      "bytes": 2876
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/finalize_verification.py",
+      "sha256": "639821ccf26cbdc97375e61a84eea1d7acf7a35683d27f94d85641453a7335bd",
+      "bytes": 10979
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/seal_tools.py",
+      "sha256": "0ca983561337735433e48423f845798ca74f19e151fa3db0c75e7be153521989",
+      "bytes": 2353
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r3/regenerate_candidate.py",
+      "sha256": "8a17f71930c637e6db87343c3129e6e9059425d85f0620f39376bc2f38b98f15",
+      "bytes": 14949
+    }
+  ],
+  "allPythonSourcesParsed": true,
+  "frozenBeforeSourceReview": true,
+  "toolsWillNotBeEditedAfterSeal": true,
+  "generatedValidatorPolicy": "Created later at a new path by the frozen prepare_validation.py after the actual generation report exists; reviewed at generated acceptance.",
+  "toolHistory": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r3/TOOL-HISTORY.json",
+    "sha256": "98d9cdd0dfbc9f38d6a25f0ce523569d75c5bf9ff58beabebeae1f73694898a3",
+    "bytes": 1731
+  },
+  "productionWrites": false
+}

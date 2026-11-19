@@ -36,7 +36,7 @@ public final class SourceRuntime {
         final WeakReference<Object> holder;
         final WeakReference<View> root;
         final ArrayList<ObserverRegistration> observers = new ArrayList<ObserverRegistration>(2);
-        boolean constructing=true, restoringObservers, helperReady;
+        boolean constructing=true, restoringObservers, helperReady, selectionRestored;
         long observerEpoch=1;
         CardLease(Object owner,View view) {
             holder=new WeakReference<Object>(owner); root=new WeakReference<View>(view);
@@ -173,6 +173,27 @@ public final class SourceRuntime {
     static boolean directoryCurrent(Object directory,Object captured) {
         return helper.get()==directory && helperLeaseCurrent(captured);
     }
+    /** Main-thread connection capture/final-delivery boundary, including this card's real restore seam. */
+    static CardLease recoveryCardLease(SelectionGuard.Stamp stamp) {
+        SelectionGuard.main(); CardLease lease=cardLease;
+        return SelectionGuard.accepts(stamp) && cardLeaseCurrent(lease,true)
+                && !lease.constructing && lease.helperReady && lease.selectionRestored
+                && card!=null && holder.get()==lease.holder.get() && helper.get()!=null
+                && helperLeaseCurrent(lease) ? lease : null;
+    }
+    static boolean globalConnectionLeaseCurrent(CardLease lease) {
+        SelectionGuard.main();
+        return cardLeaseCurrent(lease,true) && !lease.constructing && lease.helperReady
+                && card!=null && holder.get()==lease.holder.get() && helper.get()!=null && helperLeaseCurrent(lease);
+    }
+    static boolean recoveryOemMember(SelectionGuard.Stamp stamp,CardLease lease) {
+        SelectionGuard.main();
+        if(recoveryCardLease(stamp)!=lease || lease==null) return false;
+        SourceCatalog.Entry entry=SourceCatalog.byUi(stamp.uiId); Object directory=helper.get();
+        if(entry==null || entry.external()) return false;
+        try { return SourceDirectory.joined(directory,entry) && SourceDirectory.available(context,entry,SourceDirectory.netease(directory)); }
+        catch(ReflectiveOperationException | RuntimeException unavailable) { return false; }
+    }
     public static void sourceItemBound(View view,Object captured) {
         if(!(captured instanceof CardLease) || !cardLeaseCurrent((CardLease)captured,false)) return;
         if(SOURCE_VIEWS.size()>=128 && !SOURCE_VIEWS.containsKey(view)) return;
@@ -229,6 +250,7 @@ public final class SourceRuntime {
         finally { lease.restoringObservers=false; }
     }
     private static void releaseCard(boolean handoff) {
+        OemConnectionRecovery.cardReleased();
         StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);
         View root=boundRoot.get();
         SelectedObservationOwner.Seed seed=browser==null?null:browser.continuationSeed();
@@ -332,6 +354,7 @@ public final class SourceRuntime {
             }
             @Override public void onViewDetachedFromWindow(View view) {
                 if(!cardLeaseCurrent(lease,false) || lease.root.get()!=view) return;
+                OemConnectionRecovery.cardReleased(); lease.selectionRestored=false;
                 StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);
                 SelectedObservationOwner.Seed seed=browser==null?null:browser.continuationSeed();
                 if(observation!=null) observation.detached(seed);
@@ -351,6 +374,7 @@ public final class SourceRuntime {
             restoreObservers(lease); refreshDirectory(); startFollower();
             if(pendingInitialization.get()==lease) { pendingInitialization.clear(); restoreCardSelection(helper.get(),lease); }
             if(observation!=null) observation.cardWaiting(); render();
+            OemConnectionRecovery.ready();
         } catch(ReflectiveOperationException error) { throw new IllegalStateException(error); }
     }
     static void directoryChanged(Object directory,Object captured,SourceCatalog.Entry fallback,Set<String> keys) {
@@ -370,6 +394,7 @@ public final class SourceRuntime {
             pendingInitialization=new WeakReference<Object>(captured); return;
         }
         if(observation!=null) observation.cardWaiting(); render();
+        OemConnectionRecovery.ready();
     }
     private static void refreshDirectory() {
         Object h = helper.get(); if (h == null) return;
@@ -384,7 +409,7 @@ public final class SourceRuntime {
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
         if (nextId != 0 && previous != null && previous.external() && browser != null) browser.command(PAUSE, 0);
         closeBrowser(); cancelSeek();
-        try { SelectionGuard.select(entry); grantExplicitRecovery(entry); if(observation!=null) observation.selected(entry,SelectedObservationOwner.EXPLICIT); }
+        try { SelectionGuard.select(entry); cardLease.selectionRestored=true; OemConnectionRecovery.selected(SelectedObservationOwner.EXPLICIT); grantExplicitRecovery(entry); if(observation!=null) observation.selected(entry,SelectedObservationOwner.EXPLICIT); }
         finally { clear(entry==null?"请选择音源":"媒体信息未连接"); } // Clear even when an integration Invalidator rejects its ABI.
         com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(18, 1, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
         if (entry != null && entry.external()) com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.record(24, 0, com.hozonauto.netahome.dockcard.media.OfflineMusicDiagnostics.current());
@@ -560,6 +585,7 @@ public final class SourceRuntime {
         explicitRecoverySelection = -1L;
         explicitRecoveryUid = -1; explicitRecoveryUpdated = -1L;
         SelectionGuard.select(entry); followedBinding = true;
+        cardLease.selectionRestored=true; OemConnectionRecovery.selected(SelectedObservationOwner.AUTOMATIC);
         if(observation!=null) observation.selected(entry,SelectedObservationOwner.AUTOMATIC);
         com.hozonauto.netahome.dockcard.media.McLyricEngine.onNativeIngress();
         invalidateLyrics(previous, entry);
@@ -633,17 +659,35 @@ public final class SourceRuntime {
         if(entry==null && nextId!=0) return;
         SourceCatalog.Entry previous=SourceCatalog.byUi(SelectionGuard.current().uiId);
         if(SelectionGuard.current().uiId==nextId) {
+            restoredConnectionSelection(entry);
             if(observation!=null) observation.selected(entry,SelectedObservationOwner.RESTORED);
             FollowDiagnostics.intent(4,10,nextId,nextId,0,0,0);return;
         }
         closeBrowser(); cancelSeek(); followedBinding=false; followedToken=null;
         explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
         SelectionGuard.select(entry);
+        restoredConnectionSelection(entry);
         if(observation!=null) observation.selected(entry,SelectedObservationOwner.RESTORED);
         invalidateLyrics(previous,entry); clear(entry==null?"请选择音源":"等待选中应用的媒体会话");
         // A passive bind changes only the live projection; durable intent belongs to real selection commits.
         FollowDiagnostics.intent(4,11,nextId,nextId,0,0,0);
         if(entry!=null && !entry.external() && card!=null) card.prepareOem();
+    }
+    private static void restoredConnectionSelection(SourceCatalog.Entry entry) {
+        cardLease.selectionRestored=projectRestoredOem(entry);
+        if(!cardLease.selectionRestored) OemConnectionRecovery.cardReleased();
+        OemConnectionRecovery.selected(SelectedObservationOwner.RESTORED);
+    }
+    /** Direct live OEM projection only; never calls the host's persistence or transport setters. */
+    private static boolean projectRestoredOem(SourceCatalog.Entry entry) {
+        if(entry==null || entry.external()) return true;
+        Object directory=helper.get();
+        try {
+            if(directory==null || !SourceDirectory.joined(directory,entry)
+                    || !SourceDirectory.available(context,entry,SourceDirectory.netease(directory))) return false;
+            SourceDirectory.set(manager(),"mCurrentMode",Integer.valueOf(entry.uiId));
+            return true;
+        } catch(ReflectiveOperationException | RuntimeException unavailable) { return false; }
     }
     static SelectionGuard.Stamp selectedRecoveryStamp(PlaybackSourceFollower caller) {
         SelectionGuard.main(); SelectionGuard.Stamp selected = SelectionGuard.current();

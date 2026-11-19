@@ -1,0 +1,74 @@
+{
+  "revision": "author-r2 source binding; exact configuration-r2 bytes reused",
+  "productionConfiguration": {
+    "path": "metadata/feature-generation.json",
+    "sha256": "2717a53908e22f8950eee51bdc47a83ca64af986e85364f310d071e841497ca5"
+  },
+  "candidateConfiguration": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r2/candidate/metadata/feature-generation.json",
+    "sha256": "3d1e5909d71cbdfb51290b0c6344aa26c7bd21f7ccf354b28dd784f489961dc3"
+  },
+  "changes": [
+    {
+      "jsonPath": "preservedHostClasses[38].sha256",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "before": "6c3b9d5d329b0fe83b7d0816b3fd176e9a9e0c7bb6d91f40bf8c81ff9c467a49",
+      "after": "fa0e06061907a5ea4c313b57f263748fa508d905b425db7dfeac5bb53af2336a"
+    },
+    {
+      "jsonPath": "preservedHostClasses[39].sha256",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "before": "5fa9e286c786e21252ac4edc858f26f61254f8c76003780e78394d604c455f54",
+      "after": "cb8b832e869d6080cc14bba18bf7a0e145788dec3d3a98b8ca776733db2bdbaf"
+    },
+    {
+      "jsonPath": "preservedHostClasses[44].sha256",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "before": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893",
+      "after": "7dce2a8778484a270ccd6896701bb4e11255dd3704cd15717d180433e28e1635"
+    },
+    {
+      "jsonPath": "compileOnlyStubs[6].hostSha256",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "before": "8ab5ba77e9f82cd45c3eb1afec3fe13d7b42b8fe7b0f5a36328293a184da4893",
+      "after": "7dce2a8778484a270ccd6896701bb4e11255dd3704cd15717d180433e28e1635"
+    }
+  ],
+  "changedValues": 4,
+  "allOtherBytesRetained": true,
+  "replacementReversalByteEqual": true,
+  "productionBytes": 31143,
+  "candidateBytes": 31143,
+  "productionCrlfCount": 523,
+  "candidateCrlfCount": 523,
+  "compileOnlyStubBytesChanged": false,
+  "methodOrFieldListsChanged": false,
+  "generatorGuardsChanged": false,
+  "isolatedGeneration": "Uses the unchanged production configuration and actual old host stub/preserved contracts. Candidate host classes are separately selected in the actual SDK/host ABI union and strict API28 locals readback. Root must apply these exact four hash bindings with the three host files before formal generation.",
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "diffSha256": "f9dba07c0f1994f8782ecf1d8743d6a130299c3ab1198c2f21e4d68c5364c1af",
+  "productionWrites": false,
+  "supersedes": "Earlier configuration candidate preserves four JSON value changes but converts CRLF to LF. Its allOtherBytesRetained claim is invalid. All earlier artifacts remain untouched.",
+  "preservedEarlierArtifacts": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author/candidate/metadata/feature-generation.json",
+      "sha256": "ce99ea139b5bfd3e5d1e1a580d2c2752d2a134c463d00ee507c936049b96de14"
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author/CONFIGURATION-BINDING.json",
+      "sha256": "c96482b587b8ed8836fd2144e1a65c653a173dee00cbeb1f19d470f4f99c1400"
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author/CONFIGURATION.diff",
+      "sha256": "472371f543d145d90f091a684f2a976665ab46985e1759d41051afe8ae389ca7"
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author/prepare_configuration.py",
+      "sha256": "36e2dbb5159003eca8942324bfcf26d5730d32328ff7fcf2e7651c10470e3f79"
+    }
+  ],
+  "previousCorrectBinding": {
+    "path": "patches/oem-coldstart-compat-20261119/author/configuration-r2/CONFIGURATION-BINDING.json",
+    "sha256": "a348c45f231431fde7c083d9029d11e6deaf9c5f9ff9cd9dd77845dc83da5252"
+  }
+}

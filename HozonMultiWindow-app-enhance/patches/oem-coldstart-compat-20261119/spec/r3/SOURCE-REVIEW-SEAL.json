@@ -1,0 +1,28 @@
+{
+  "axis": "Spec",
+  "revision": "r3",
+  "verdict": "ACCEPT_SOURCE_STATIC",
+  "inputs": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-INSPECTION.py",
+      "sha256": "c59752b512d2a7be650c147bf9fe509a9f56f568f419b2a2603defcff2ec10ac",
+      "bytes": 13327
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-INPUT-PINS.json",
+      "sha256": "0342369e6e2bbb1acd9f274175e083cdec3c51e901f998f6952bc4a6ed99561f",
+      "bytes": 72124
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-RESULT.json",
+      "sha256": "83d23755d4ce7bd895ba0051d1670aa7f316845b4d9173fe81f76e2ce16e9600",
+      "bytes": 2091
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-REVIEW.md",
+      "sha256": "c3c0c8f7c1da1cb5dccd66a81c53d5528ab6bb2db031b350d952737ce721c018",
+      "bytes": 2552
+    }
+  ],
+  "productionWrites": false
+}

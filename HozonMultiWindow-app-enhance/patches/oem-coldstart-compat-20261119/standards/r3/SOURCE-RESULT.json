@@ -1,0 +1,40 @@
+{
+  "accepted": true,
+  "findings": [],
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "sourceSealSha256": "76e59a9059be1e77dfefb9ab23b28745cdaea41c453a72396b31125c6ab29d6d",
+  "inputPinsFile": "patches/oem-coldstart-compat-20261119/standards/r3/SOURCE-INPUT-PINS.json",
+  "inputPinsSha256": "b61f191f2d568b60596c96257451ae3b7c8075ac7e8972fffa9ecd1d791f4062",
+  "inputPinsCount": 388,
+  "inputPinsArrayKey": "inputs",
+  "verified": {
+    "candidateJava": 50,
+    "candidateHosts": 3,
+    "exactProductionChanges": 5,
+    "fullCandidateDiffReconstructed": true,
+    "r2ToR3DiffReconstructed": true,
+    "r2ToR3ChangedJava": 0,
+    "r2ToR3ChangedHosts": 1,
+    "r2ToR3UnchangedOtherHosts": 2,
+    "r2ToR3ChangedMethods": 5,
+    "all50JavaByteEqualAcceptedR2": true,
+    "exactInstructionRegisterDirectiveAndResolvedTargetsEqual": true,
+    "terminalLabelsAdjacentToSameReturn": true,
+    "noFieldsOrOutsideMethodChange": true,
+    "configurationChangedValues": 4,
+    "configurationAllOtherBytesRetained": true,
+    "reflectionDeclarationsIndependentlyMatched": true,
+    "frozenAuthorTools": 9,
+    "generatedArtifactsAccepted": false,
+    "productionWrites": false,
+    "testsRun": false,
+    "applicationExecuted": false
+  },
+  "runtimeVerified": false,
+  "generatedAcceptance": "PENDING_ACTUAL_R3_STRICT_READBACK",
+  "boundary": "Accepted r2 source behavior plus independently reconstructed r3 terminal-label representation only. Read-only source reception does not certify generated ABI, assembled encoding, ART or device behavior."
+}

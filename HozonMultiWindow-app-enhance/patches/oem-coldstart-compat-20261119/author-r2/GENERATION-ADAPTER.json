@@ -1,0 +1,39 @@
+{
+  "template": {
+    "path": "scripts/regenerate_features.py",
+    "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260"
+  },
+  "adapter": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r2/regenerate_candidate.py",
+    "sha256": "dfed7af06eff8ab93b68056a1b15d8559e7c99158e7a5029f251d4b60032dbc9"
+  },
+  "bindings": [
+    {
+      "before": "sys.dont_write_bytecode = True",
+      "after": "sys.dont_write_bytecode = True\nsys.path.insert(0, 'E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\scripts')",
+      "occurrences": 1
+    },
+    {
+      "before": "src_root = ROOT / \"target/java\"",
+      "after": "src_root = Path('E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\patches\\\\oem-coldstart-compat-20261119\\\\author-r2\\\\candidate\\\\target\\\\java')",
+      "occurrences": 1
+    },
+    {
+      "before": "tempfile.mkdtemp(prefix=\"feature-generation-\", dir=ROOT / \".work\")",
+      "after": "tempfile.mkdtemp(prefix=\"candidate-generation-\", dir=Path('E:\\\\muwindown\\\\HozonMultiWindow-app-enhance\\\\patches\\\\oem-coldstart-compat-20261119\\\\author-r2'))",
+      "occurrences": 1
+    },
+    {
+      "before": "*class_files])",
+      "after": "*[p.relative_to(work) for p in class_files]])",
+      "occurrences": 2
+    }
+  ],
+  "guardCount": 31,
+  "guardsAstIdentical": true,
+  "runFunctionAstIdentical": true,
+  "installArgumentUsed": false,
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "productionWrites": false,
+  "expectedInstalled": false
+}

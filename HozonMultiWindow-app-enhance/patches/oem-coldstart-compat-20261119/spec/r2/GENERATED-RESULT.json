@@ -1,0 +1,72 @@
+{
+  "axis": "Spec",
+  "revision": "r2",
+  "verdict": "REJECT_GENERATED_STATIC",
+  "accepted": false,
+  "findings": [
+    {
+      "id": "S-C03-R2-G01",
+      "priority": 2,
+      "title": "Strict host readback differs in five new methods",
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/validation/READBACK-MISMATCHES.json",
+      "body": "The unchanged strict comparator rejects MediaStatusManager: five added methods share a terminal branch label in the candidate, while the actual API28 locals readback contains distinct conditional/goto aliases at the same terminal position. All 221 generated and the other two host classes compare equal. Preserve this failed revision and supply a separately sealed host representation that passes the existing comparator."
+    }
+  ],
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 0
+  },
+  "P1": 0,
+  "P2": 1,
+  "P3": 0,
+  "inputPins": "GENERATED-INPUT-PINS.json",
+  "inputPinsFile": "patches/oem-coldstart-compat-20261119/spec/r2/GENERATED-INPUT-PINS.json",
+  "inputPinsSha256": "d370c0b827ddca0ec42dd9f0fdf44d28633f63e9a95d8eb7bcdb5599f6ce8493",
+  "inputPinsCount": 1473,
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "sourceStaticAccepted": true,
+  "generation": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r2/candidate-generation-z0wtaw0i/report.json",
+    "sha256": "6d516a8b38827be52bdb68e6dae539a43a93aa6f09c7c296815848cf01ac0a97",
+    "sources": 50,
+    "generatedClasses": 221,
+    "commands": 9,
+    "allExitZero": true,
+    "installed": false
+  },
+  "validation": {
+    "commands": 5,
+    "allExitZero": true,
+    "selectedClasses": 224,
+    "generatedClasses": 221,
+    "hostClasses": 3,
+    "actualHostDefinitions": 11316,
+    "sdkDefinitions": 6270,
+    "abiErrors": 0,
+    "unresolvedInheritedMembers": 0,
+    "strictReadbackEqual": false,
+    "mismatchClasses": [
+      "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;"
+    ],
+    "changedMethods": {
+      "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;": [
+        "recoverConnectedSource(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;)V",
+        "syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+        "syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+        "syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+        "syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V"
+      ]
+    }
+  },
+  "comparatorUnchanged": true,
+  "actualHostManifestExhaustivelyRehashed": false,
+  "generationExecuted": false,
+  "validatorExecuted": false,
+  "productionWrites": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false
+}

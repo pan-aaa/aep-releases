@@ -1,0 +1,59 @@
+{
+  "axis": "Spec",
+  "revision": "r2",
+  "verdict": "ACCEPT_SOURCE_STATIC",
+  "accepted": true,
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "inputPins": "SOURCE-INPUT-PINS.json",
+  "inputPinsFile": "patches/oem-coldstart-compat-20261119/spec/r2/SOURCE-INPUT-PINS.json",
+  "inputPinsSha256": "88617069831da7c1ce5c8df634a962e056cddfbad6a7d785ffbe239ce466eef7",
+  "inputPinsCount": 217,
+  "inputCount": 217,
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "configurationBindingSha256": "d35abc17878dbebd4c434852b7aab405fedd58ce674194bb7369b4feaf82f652",
+  "sourceClosure": 50,
+  "hostClasses": 3,
+  "changedImplementationFilesFromR1": 1,
+  "allOther49SourceAnd3HostBytesIdentical": true,
+  "actualProductionDiffMatched": true,
+  "btDefault": {
+    "mainThread": true,
+    "exactLiveConnectionBeforeReset": true,
+    "value": 0,
+    "beforeGlobalPlanQueue": true,
+    "extraUiEvent": false
+  },
+  "configuration": {
+    "changedHashValues": 4,
+    "bytes": 31143,
+    "crlfCount": 523,
+    "allOtherBytesRetained": true,
+    "boundToR2Source": true
+  },
+  "generationDriver": {
+    "guards": 31,
+    "guardsAstIdentical": true,
+    "runFunctionAstIdentical": true
+  },
+  "resolvedPriorFindings": [
+    "S-C03-R1-01",
+    "S-C03-CONFIG-01"
+  ],
+  "productionWrites": false,
+  "generationExecuted": false,
+  "validatorExecuted": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "remainingGate": "Independent reception of existing isolated generation/actual SDK-host union/API28 strict locals outputs and formal production integration."
+}

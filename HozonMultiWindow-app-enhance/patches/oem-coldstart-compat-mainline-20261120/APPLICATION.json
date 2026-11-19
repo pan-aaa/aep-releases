@@ -1,0 +1,94 @@
+{
+  "status": "reviewed_c03_sources_hosts_configuration_applied",
+  "applied": {
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java": "324a13ac88b2d5662e0cf7b0f8699ed10536a401e73e5945f06da43709ec7279",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java": "4e44d0545905dea54fb83acdfbbe7a6a4ce8943d13fca7046a0340adf6985a9d",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali": "4fd2a140f77fc6fd64614e9724e8094053e993468e2df4ca0093686092fb064e",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali": "fa0e06061907a5ea4c313b57f263748fa508d905b425db7dfeac5bb53af2336a",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali": "cb8b832e869d6080cc14bba18bf7a0e145788dec3d3a98b8ca776733db2bdbaf",
+    "metadata/feature-generation.json": "c323940c2989592a32dcb4e1aa780afa5632a21c509925b207f28337a2ec7ecc"
+  },
+  "reviews": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/SOURCE-RESULT.json",
+      "sha256": "ebb8a467f381f3b6856b5f006e05e067b8e8159208ab144b00b441089cd4c9ec",
+      "bytes": 1550
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/SOURCE-INPUT-PINS.json",
+      "sha256": "b61f191f2d568b60596c96257451ae3b7c8075ac7e8972fffa9ecd1d791f4062",
+      "bytes": 96031
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-RESULT.json",
+      "sha256": "83d23755d4ce7bd895ba0051d1670aa7f316845b4d9173fe81f76e2ce16e9600",
+      "bytes": 2091
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/SOURCE-INPUT-PINS.json",
+      "sha256": "0342369e6e2bbb1acd9f274175e083cdec3c51e901f998f6952bc4a6ed99561f",
+      "bytes": 72124
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/GENERATED-RESULT.json",
+      "sha256": "e540249e3f7c89e7ca21daf9ad64ff266024b25769ff4a6aed17181a78d7f39f",
+      "bytes": 10569
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/GENERATED-INPUT-PINS.json",
+      "sha256": "c62dcf236fb026a3ddcb75b66f8774f58c84ed36977a44652bdea273c89f1e95",
+      "bytes": 509182
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/GENERATED-RESULT.json",
+      "sha256": "18fc4964903aef18c58b7b85389de457c0a8c7acbdb1b0f970cdd5f26302aaa5",
+      "bytes": 2086
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/GENERATED-INPUT-PINS.json",
+      "sha256": "ff93a4237871f1947e883d2278e5d43fe6953cceff17741515f1d1ad8817c76c",
+      "bytes": 2877474
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/TOOLS-RESULT.json",
+      "sha256": "473f589254d5540a7ffe527fd5e46010f6986ec14575ffb5dc26af78692291d0",
+      "bytes": 2336
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/standards/r3/TOOLS-INPUT-PINS.json",
+      "sha256": "2886b6b63a3ff36e48e98ae150646823fb4d4784c2674c954188083f75eb4f00",
+      "bytes": 8284
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/TOOLS-RESULT.json",
+      "sha256": "e5cc77b411973a82c6dac1046a9c900d983fdb8e7565c6fa0d0ea4da26231513",
+      "bytes": 1721
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r3/TOOLS-INPUT-PINS.json",
+      "sha256": "ebf2456de20c01206f5efba05c3c781d4be6317d704c576c0839579c069cdb09",
+      "bytes": 76315
+    }
+  ],
+  "candidateManifest": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r3/SOURCE-SEAL.json",
+    "sha256": "76e59a9059be1e77dfefb9ab23b28745cdaea41c453a72396b31125c6ab29d6d",
+    "bytes": 17570
+  },
+  "candidateVerification": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r3/VERIFICATION.json",
+    "sha256": "548675367f3f7ea66697154317c151d9c2ebfe977e1be880f72d6c3fbfb12593",
+    "bytes": 77011
+  },
+  "candidateGeneration": {
+    "path": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/report.json",
+    "sha256": "ff0bda0cc90ef3095fa4de9d61c07fd5a73055757b44506f49879207325b34a0",
+    "bytes": 558439
+  },
+  "baseline": {
+    "path": "patches/oem-coldstart-compat-mainline-20261120/BASELINE.json",
+    "sha256": "fdc71d322d90f9a9cc8ab9f72ee12aa3ab177033b647a95098a9a9b1e64096e4",
+    "bytes": 480
+  },
+  "runtimeVerified": false
+}

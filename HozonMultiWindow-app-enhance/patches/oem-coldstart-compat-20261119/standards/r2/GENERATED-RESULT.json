@@ -1,0 +1,93 @@
+{
+  "accepted": false,
+  "counts": {
+    "P1": 0,
+    "P2": 1,
+    "P3": 0
+  },
+  "findings": [
+    {
+      "priority": "P2",
+      "title": "Strict API28 readback gate fails for the modified MediaStatusManager",
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "body": "The unchanged strict comparator independently reports one class mismatch across five new methods. Each difference is a terminal if/goto label alias at the same instruction, with identical opcode, register, directive and resolved control-flow target sequence. This is a static acceptance blocker; source acceptance remains valid. A separately sealed revision must pass the existing comparator."
+    }
+  ],
+  "sourceSealSha256": "58c7ae9d996578b23a0b1e55716093da0bcc0adb058a16c14b252da2453f9c96",
+  "generationSha256": "6d516a8b38827be52bdb68e6dae539a43a93aa6f09c7c296815848cf01ac0a97",
+  "inputPinsFile": "patches/oem-coldstart-compat-20261119/standards/r2/GENERATED-INPUT-PINS.json",
+  "inputPinsSha256": "98784c7500c565c96d1f8476ff9780a8e7d11d6bc375aec203b2640057970989",
+  "inputPinsCount": 750,
+  "inputPinsArrayKey": "inputs",
+  "verified": {
+    "candidateJava": 50,
+    "generatedClasses": 221,
+    "modifiedHosts": 3,
+    "strictComparisonsIndependentlyRepeated": 224,
+    "strictMismatchedClasses": 1,
+    "mismatchedNewHostMethods": 5,
+    "generatorCommands": 9,
+    "validationCommands": 5,
+    "allCommandExitsZero": true,
+    "abiErrors": 0,
+    "unresolvedInheritedMembers": 0,
+    "exactInstructionRegisterDirectiveAndControlFlowTargetsRetained": true,
+    "sourceTextAcceptanceRetained": true,
+    "priorSourceReceiptAllPinsCurrent": false,
+    "changedNonSourcePreparationTools": 1,
+    "comparatorUnchanged": true
+  },
+  "methodDiagnostics": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "signature": "recoverConnectedSource(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;)V",
+      "instructions": 28,
+      "instructionRegisterDirectiveAndTargetSequenceEqual": true,
+      "extraSameInstructionAlias": 1
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "signature": "syncConnectedState(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 55,
+      "instructionRegisterDirectiveAndTargetSequenceEqual": true,
+      "extraSameInstructionAlias": 1
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "signature": "syncUsbRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "instructionRegisterDirectiveAndTargetSequenceEqual": true,
+      "extraSameInstructionAlias": 1
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "signature": "syncQQRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "instructionRegisterDirectiveAndTargetSequenceEqual": true,
+      "extraSameInstructionAlias": 1
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+      "signature": "syncNetEaseRepeatMode(Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;)V",
+      "instructions": 30,
+      "instructionRegisterDirectiveAndTargetSequenceEqual": true,
+      "extraSameInstructionAlias": 1
+    }
+  ],
+  "priorSourceInputPinDrifts": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/author-r2/finalize_verification.py",
+      "beforeSha256": "8607170698f301693fb0f15f58c1aee8e99900b19e50e8bbe202ab3b1ae1df7e",
+      "afterSha256": "db687d5226b01b62139988d0a945e38a1c3e1dd2c47d801706a06a374ac8dac3",
+      "beforeBytes": 9815,
+      "afterBytes": 10223
+    }
+  ],
+  "runtimeVerified": false,
+  "testsRun": false,
+  "syntheticEvents": false,
+  "buildOrGenerationRunByReviewer": false,
+  "productionWritesByReviewer": false,
+  "deviceOperationsByReviewer": 0,
+  "boundary": "Read-only reception of actual artifacts and pure parsing only. Diagnostic instruction-target equality does not replace or relax strict acceptance."
+}

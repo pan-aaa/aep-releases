@@ -1,0 +1,12 @@
+{
+  "head": "2eb23e0aa1793c684a035aeeeb38e3f3a490fc73",
+  "inputCount": 14737,
+  "carriedInventory": {
+    "path": "patches/neta-upstream-compat-mainline-20261119/PRODUCTION-INPUTS-FINAL.json",
+    "bytes": 2293043,
+    "sha256": "1b139d446836c4efd0f0bb3aa0b9124b0113575aeb4e97dd6b482875f3947443"
+  },
+  "verification": "Root just ran verify_commit.py post at this HEAD; apply must freshly rehash the complete inventory.",
+  "releaseApproved": false,
+  "runtimeVerified": false
+}

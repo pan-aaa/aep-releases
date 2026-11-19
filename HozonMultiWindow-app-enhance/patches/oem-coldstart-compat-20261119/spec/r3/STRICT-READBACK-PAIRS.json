@@ -1,0 +1,1346 @@
+[
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavCollector.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavCollector.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavLogStore$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$MatchFailure.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore$Budget.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument$Row;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDocument$Row.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricDocument.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricDocument.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricFrame$Budget.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricFrame$Budget.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricFrame;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricFrame.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricFrame.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricHealth$State.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricHealth$State.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHealth;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricHealth.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricHealth.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost$Rebind;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricHost;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricHost.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/LyricProtocol;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/LyricProtocol.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$5;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$5.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$6;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$6.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$NativeMetadataPause.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback-locals/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback-locals/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback-locals/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/NativeLyricAdapter;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard$TrackIdentity.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OemCoverGuard.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$AlbumState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$CandidateState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FailureObservation.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$SearchState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Writer.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard$InvalidationListener;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$InvalidationListener.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$InvalidationListener.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard$Owner;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Owner.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Owner.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard$Selection;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Selection.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqSelectionGuard$Selection.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqSelectionGuard;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$5;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$5.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$5.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$6$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$6;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$6.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$DiagnosticListener;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$DiagnosticListener.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$DiagnosticListener.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Endpoint.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Listener.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$Rejected;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Rejected.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$Rejected.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding$SelectionGuard.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/QqServiceBinding;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/QqServiceBinding.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/SmallLyricView.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$5.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$5.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/NetaControls.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/NetaControls.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connected;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connected.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connected.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connection;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connection.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Connection.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Delivery;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Delivery.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Delivery.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalPlan.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalState;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalState.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$GlobalState.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Origin;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Origin.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Origin.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Plan.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Refresh;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Refresh.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery$Refresh.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Request.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Result.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Access;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Access.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Access.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Candidate;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Candidate.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Candidate.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Event;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Event.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics$Event.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Descriptor.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Identity.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Proof.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Scan.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Invalidator.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceBar;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceBar.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCard.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDiscovery;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Record;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Record.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Record.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Registration;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Registration.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner$Registration.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+    "equal": true
+  },
+  {
+    "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;",
+    "source": "patches/oem-coldstart-compat-20261119/author-r3/candidate-generation-z4zartfm/smali/classes/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+    "readback": "patches/oem-coldstart-compat-20261119/author-r3/validation/readback/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+    "equal": true
+  }
+]

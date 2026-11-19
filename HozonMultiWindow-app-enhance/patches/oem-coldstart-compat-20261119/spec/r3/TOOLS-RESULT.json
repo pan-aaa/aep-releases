@@ -1,0 +1,52 @@
+{
+  "axis": "Spec",
+  "revision": "r3",
+  "verdict": "ACCEPT_FORMAL_TOOLS_STATIC",
+  "accepted": true,
+  "findings": [],
+  "counts": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "inputPins": "TOOLS-INPUT-PINS.json",
+  "inputPinsFile": "patches/oem-coldstart-compat-20261119/spec/r3/TOOLS-INPUT-PINS.json",
+  "inputPinsSha256": "ebf2456de20c01206f5efba05c3c781d4be6317d704c576c0839579c069cdb09",
+  "inputPinsCount": 333,
+  "formalTools": {
+    "integrate.py": "11980606d85a84a53ff0f1c4ebdeb2fe69224eb7472d79f31fcdb028dad8b383",
+    "prepare_validation.py": "2884e39a8a73dd29a9bc810e43be6938ca7d39b48f0e28ebaacbbbab70618ab1",
+    "prepare_commit.py": "0cf944d4b72f33b9069876831df47d2fa50f49d60576ebe175df93f9dead4f26",
+    "verify_commit.py": "acc23b86e6d9a098322819b17bcd2c106ea0a5461f0645e40bbd90a859111391"
+  },
+  "sourceSealSha256": "76e59a9059be1e77dfefb9ab23b28745cdaea41c453a72396b31125c6ab29d6d",
+  "applicationFiles": 6,
+  "configurationHashBindings": 4,
+  "modifiedHostClasses": 3,
+  "reviewAxes": 2,
+  "sourceGeneratedAndToolsReviewPinsRequiredBeforeApply": true,
+  "productionReceptionRequiredBeforeFinalize": true,
+  "strictCanonicalRecomputed": true,
+  "semanticGeneratedFamilies": [
+    "SourceRuntime",
+    "OemConnectionRecovery"
+  ],
+  "preservedUnrelatedFiles": 3,
+  "historicalProtected": 14,
+  "metadataAllowedFields": [
+    "allowedChanges",
+    "featureGeneration"
+  ],
+  "reviewed": false,
+  "releaseApproved": false,
+  "runtimeVerified": false,
+  "productionWrites": false,
+  "rootToolsExecuted": false,
+  "generatorExecuted": false,
+  "validatorExecuted": false,
+  "testsRun": false,
+  "deviceOperations": 0
+}

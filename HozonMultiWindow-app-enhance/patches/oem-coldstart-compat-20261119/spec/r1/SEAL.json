@@ -1,0 +1,22 @@
+{
+  "axis": "Spec",
+  "revision": "r1",
+  "status": "source-static-rejected",
+  "files": [
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r1/SOURCE-REVIEW.md",
+      "sha256": "9396a7df2131a0a46f7c2b2bb154d8bb7a9155a5aa121ca4e070a24924d33588",
+      "bytes": 3318
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r1/SOURCE-RESULT.json",
+      "sha256": "1867bf0bd15b39c267460b5d03a1897bebba02963bf4efbcb30ac3860bbf4d40",
+      "bytes": 1954
+    },
+    {
+      "path": "patches/oem-coldstart-compat-20261119/spec/r1/SOURCE-INPUT-PINS.json",
+      "sha256": "6d131abdf73410739399934d0e851649b0b38ab5d82be5ffd7a5e973198a7eff",
+      "bytes": 29998
+    }
+  ]
+}
