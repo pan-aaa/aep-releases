@@ -1,0 +1,51 @@
+{
+  "status": "reviewed_session_lyrics_source_deltas_applied",
+  "candidateManifest": {
+    "path": "patches/neta-source-static-20261119/CANDIDATE.json",
+    "sha256": "0ce48b58cc4e9c99f016cea5583b87b78382f1974240fb004b24e324b7213558"
+  },
+  "sources": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": "cfd450e1801450dbf0ab281f3b8c4fe66839a87ccc42b60e1fdf1539267d4e85",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737"
+  },
+  "changes": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": {
+      "sha256": "cfd450e1801450dbf0ab281f3b8c4fe66839a87ccc42b60e1fdf1539267d4e85",
+      "deltaHunks": 24,
+      "new": false
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": {
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+      "deltaHunks": 4,
+      "new": false
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": {
+      "sha256": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+      "deltaHunks": 2,
+      "new": false
+    },
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": {
+      "sha256": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737",
+      "deltaHunks": 1,
+      "new": true
+    }
+  },
+  "reviews": [
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/standards/RESULT.json",
+      "sha256": "1f934ed15ca1086810068d1ad8a74ea3a0d3a67bfa2c17f5464541624ebf333e"
+    },
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/spec/RESULT.json",
+      "sha256": "f53ff7d54014262bb85969af777c893f26ca1acf32a05d731b62bb36248e97da"
+    }
+  ],
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullApkBuilt": false,
+  "runtimeVerified": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

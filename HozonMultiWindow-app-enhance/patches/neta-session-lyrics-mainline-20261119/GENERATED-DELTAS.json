@@ -1,0 +1,328 @@
+{
+  "status": "every_production_class_matches_fixed_candidate",
+  "productionGeneration": {
+    "path": ".work/feature-generation-e2si7wfg/report.json",
+    "sha256": "929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de"
+  },
+  "candidateGeneration": {
+    "path": ".work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json",
+    "sha256": "d429cf896137ab711a8be88350a274bd44b84a3f27652e7cac5da89d8d71b839"
+  },
+  "previousGeneration": {
+    "path": ".work/feature-generation-ydzgy9sj/report.json",
+    "sha256": "2485219f80df0e4e657a4284f676870a5a50b3536c2acacdd108dae5f9adcbb0"
+  },
+  "canonicalSource": {
+    "path": "scripts/verify_release.py",
+    "sha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073"
+  },
+  "sources": 49,
+  "generatedClasses": 211,
+  "addedClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+    "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;"
+  ],
+  "removedClasses": [],
+  "rawChangedClasses": 14,
+  "semanticChangedClasses": 11,
+  "classes": [
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+      "beforeSha256": "0f4f0be1ffd4e122dcd584729947920a27df4dba5ffb93d5734adac8d6ef2421",
+      "afterSha256": "30fe00764457689d4d0baef6da4b1777bf6c3fe6d2416f445aaf11ad84af6f29",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "clearInspection()V",
+        "clearMetadataMemo()V",
+        "clearProjection()V",
+        "metadata(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;",
+        "projection(Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)V",
+        "refresh(Z)V",
+        "retireRequest()V",
+        "track(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;)Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "cancel()V",
+        "close()V",
+        "refresh()V"
+      ],
+      "fieldsAdded": [
+        "inspected:Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+        "inspectedDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+        "inspectedSong:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+        "projectedMetadata:Landroid/media/MediaMetadata;",
+        "projectedRaw:Landroid/media/MediaMetadata;",
+        "projection:Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+        "sourceBase:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;"
+      ],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+      "beforeSha256": "e902d33d1562097878e570b9b24aef8644a628b5837d6b4589ad9c420d8e2b99",
+      "afterSha256": "4bec44784a4721e73802883ca4126bfcfc7c6b8df7e578fc52ec86f4a6e1ec30",
+      "semanticChanged": false,
+      "new": false,
+      "methodsAdded": [],
+      "methodsRemoved": [],
+      "methodsChanged": [],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+      "beforeSha256": "063dcef23993069053a097a64c3dd05a3d1c92127c5b2bd4131e02f4ea7611bb",
+      "afterSha256": "e2bf5b24f99730c49b16ef04a509493c90d2b4be3675529bc1b5993c9dc5995a",
+      "semanticChanged": false,
+      "new": false,
+      "methodsAdded": [],
+      "methodsRemoved": [],
+      "methodsChanged": [],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+      "beforeSha256": "fb86c3705258aa04f7ba6532234fcc17caafce0cb7c20a83b1dbcd12c6e7540f",
+      "afterSha256": "16792ae22de8afa906c0b5b56d261cac45837754d7eb1612a28cdbb924c52253",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)V",
+        "accept(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;)V"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "<init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V",
+        "close()V"
+      ],
+      "fieldsAdded": [
+        "sessionInput:Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;"
+      ],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+      "beforeSha256": "81ab4cfbfba9f17f567b460da1619e1ac90716538cf4b4b31d576566e792b75a",
+      "afterSha256": "20b934e966c6da931a9fa76c0ce6906a59a6c5cd89c45240693868fcb3790e40",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "<init>(Landroid/media/MediaMetadata;Ljava/lang/String;)V",
+        "sameBase(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;)Z"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "<init>(Landroid/media/MediaMetadata;)V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+      "beforeSha256": "2f0596256bfc58dc4a3940b0c6ccc0a38cf264b6850092fc089589505954873f",
+      "afterSha256": "b09d9370f62d4cfea43f2a6f1ffaf721006881dae3a9cd30e1924fe023da5476",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "extrasChanged(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/session/MediaController;)V",
+        "metadata(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/session/MediaController;Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;",
+        "observe(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/session/MediaController;Z)V"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "frameDrawn(JLcom/hozonauto/netahome/dockcard/media/LyricFrame;)V",
+        "observe(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/session/MediaController;)V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+      "beforeSha256": null,
+      "afterSha256": "91bff4631e679ca6531360536ec68ccf1492b16a13df6134ef0aef2b8e7c78c2",
+      "semanticChanged": true,
+      "new": true,
+      "methodsAdded": [
+        "<init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
+        "document()Lcom/hozonauto/netahome/dockcard/media/LyricDocument;",
+        "same(Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)Z",
+        "sameHeader(Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)Z"
+      ],
+      "fieldsAdded": [
+        "artist:Ljava/lang/String;",
+        "id:Ljava/lang/String;",
+        "lrc:Ljava/lang/String;",
+        "state:Ljava/lang/String;"
+      ]
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+      "beforeSha256": null,
+      "afterSha256": "ff6b65d33647eb4821cc4a3335026efdec334a3e161a6b74fa5f70f3a41e4770",
+      "semanticChanged": true,
+      "new": true,
+      "methodsAdded": [
+        "<init>()V",
+        "bounded(Ljava/lang/String;)Z",
+        "fence(Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+        "read(Ljava/lang/String;Landroid/media/MediaMetadata;Landroid/os/Bundle;)Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+        "restoreArtist(Landroid/media/MediaMetadata;Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;)Landroid/media/MediaMetadata;"
+      ],
+      "fieldsAdded": [
+        "LYRIC:Ljava/lang/String;",
+        "PACKAGE:Ljava/lang/String;",
+        "PREFIX:Ljava/lang/String;"
+      ]
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+      "beforeSha256": "fcc3823a8e311aa4e0efd1b2a8bce33a93c52a905463054bb5f52537759e3f6b",
+      "afterSha256": "ba24c224cf952d5500415f95016baa9b0ffabf1a2df3a01a9654ebfc486f6d5c",
+      "semanticChanged": false,
+      "new": false,
+      "methodsAdded": [],
+      "methodsRemoved": [],
+      "methodsChanged": [],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+      "beforeSha256": "942b64b38bc9bb8e222c52a3f1f0068bc469fd2cf7a6e650b05067051f334d9f",
+      "afterSha256": "0121cb71857a1cd39520115f7201a7fde5db8b0cc831aa4b650f8a04f53b22b4",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "onExtrasChanged(Landroid/os/Bundle;)V"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "onSessionDestroyed()V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$3;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+      "beforeSha256": "e4a27eda19f9be6d3cc30b449dc7b452407bb3e323597352e7aa43762a456398",
+      "afterSha256": "8304a1f0b565d2f6c4c012f0b78c5bc1fb1b42198ee9980ca79ccc4c1c2df005",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "onActiveSessionsChanged(Ljava/util/List;)V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$4;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+      "beforeSha256": "02c039b69c63ddfb808ad9f8f88c1d2dbc6d5a3b5381b1399448d19aa3c08319",
+      "afterSha256": "8f43f89cba49df6f78c62ca36221626df89469e7061d064060de938fa2777e2e",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "onConnected()V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+      "beforeSha256": "2f66bfdcd555226408f7048064cc024a96ff1395d62c280039517d744d6e170c",
+      "afterSha256": "932b247523178a810f815d83f591b1882dec828e4910b29bf718e6b1fa8cce74",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)V",
+        "access$1302(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z",
+        "access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+        "access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Ljava/util/List;)Landroid/media/session/MediaController;",
+        "access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V",
+        "access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;",
+        "access$1800(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+        "access$1900(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;",
+        "publish(Z)V"
+      ],
+      "methodsRemoved": [
+        "access$1202(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z",
+        "access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;",
+        "access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Ljava/util/List;)Landroid/media/session/MediaController;",
+        "access$1500(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/MediaController;)V",
+        "access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/media/browse/MediaBrowser;",
+        "access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;",
+        "access$1800(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Landroid/content/Context;"
+      ],
+      "methodsChanged": [
+        "publish()V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    },
+    {
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+      "beforeSha256": "61db8f46040a9d534d050f96edd6a5608c9f71daff026d6472fcd071157ee800",
+      "afterSha256": "72ff0cbc1a882cbcbc31d0bae057c5dac85b96af14009cab03d457b81e44fbc5",
+      "semanticChanged": true,
+      "new": false,
+      "methodsAdded": [
+        "lyricStatus(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V",
+        "sessionLyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V"
+      ],
+      "methodsRemoved": [],
+      "methodsChanged": [
+        "lyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V"
+      ],
+      "fieldsAdded": [],
+      "fieldsRemoved": [],
+      "fieldsChanged": [],
+      "otherClassRowsChanged": false
+    }
+  ],
+  "runtimeVerified": false,
+  "fullApkBuilt": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

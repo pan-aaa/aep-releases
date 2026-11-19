@@ -1,0 +1,152 @@
+{
+  "schema": "neta-session-lyrics-standards-design-review-v1",
+  "date": "2026-11-19",
+  "axis": "standards",
+  "status": "implementable_subject_to_required_candidate_guards",
+  "implementable": true,
+  "acceptedDesignBasis": "Root-confirmed revised Identity/document split, same-base source hold, passive extras refresh and current raw-metadata projection memo. Initial author draft was read as historical context and is not accepted as the final revised document.",
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "candidateReviewed": false,
+  "candidateAccepted": false,
+  "requiredBoundaryScenarios": 18,
+  "strictSourceProtocolAccepted": false,
+  "sourceAtomicSnapshotProven": false,
+  "unobservedAbaSolved": false,
+  "upstreamSequenceSynthesized": false,
+  "report": {
+    "path": "patches/neta-session-lyrics-design-review-20261119/standards/DESIGN-PRESSURE-REVIEW.md",
+    "bytes": 8105,
+    "sha256": "2a352ef3abc9ca3b910f1ebb924e2d873184465cac21fef6ae008797b0171591"
+  },
+  "inputPins": [
+    {
+      "path": "docs/music-source-support.md",
+      "bytes": 5821,
+      "sha256": "635fcee229d26f2377f9e53585cc697a4ed7ff0cda6a92cfc7aae5726208129b"
+    },
+    {
+      "path": "../specs/enhancement-roadmap/spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "path": "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "bytes": 16398,
+      "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 24662,
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 7047,
+      "sha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "bytes": 20598,
+      "sha256": "f1ae60beed9ff2433d151bd2ae8225a0d16470916fd009b0e0a0e799c58b57ac"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "bytes": 15613,
+      "sha256": "86411622928c1551ddbc23b173bab61b4b251560930112406701a787ee3b7077"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/EXTRACTION.json",
+      "bytes": 8604,
+      "sha256": "1058973b3adc854f2c9247d81ff8610f858ba52b0d5265d26e68cbb97959d85f"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/API-FACTS.md",
+      "bytes": 11866,
+      "sha256": "30fe343bcee4217d1327bf57c1ee576985925f495ab44df1b58fda64940df78d"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE-DESIGN.md",
+      "bytes": 7951,
+      "sha256": "1e2cf7709b91d549421f982d503a424d3d663aabc94069ad52dbcac80d093c5d"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali_classes2/lj8.smali",
+      "bytes": 9095,
+      "sha256": "cfd3e8b6a02a20e223d492d931cbfab27639660dd7577c71b455dedd64b4e9fc"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali_classes2/mj8.smali",
+      "bytes": 5052,
+      "sha256": "7505feeb9c573766c16d3b4c50cb684d3acd6a8a0c128449654ef271e3938383"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali_classes2/kj8.smali",
+      "bytes": 14470,
+      "sha256": "1be03bba8951a578bd33badef251b95ce5153c9fca5c9b46060bf4d41f511e1d"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali_classes2/oy0.smali",
+      "bytes": 76998,
+      "sha256": "b6283823c1aa5880834ffd77209fa9ac8f273594a7402a0ed97d5c29ad8746b3"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali/sw5.smali",
+      "bytes": 62325,
+      "sha256": "b80d2f0c687255cc2adec70b2a179391f1c0f86086246ede942dbee51bff04ea"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali/ex5.smali",
+      "bytes": 985781,
+      "sha256": "9181c4c1b57380b6479b8d5688dffce9104f36806fbb0817210a42fbe97ee745"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali/eb2.smali",
+      "bytes": 60134,
+      "sha256": "8351e086dee8e92cc2188ab60221653835cc0fbdf7642bbfbfbf57e3a034bb2b"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/decoded/smali/io/neta/music/playback/PlaybackService.smali",
+      "bytes": 61891,
+      "sha256": "0fc06407a7916cb6655b42f3d4a783780ad4edff53b8a08ff60ca0328ab9b912"
+    }
+  ],
+  "scope": "Narrow read-only Standards design pressure review of current Java contracts and exact source APK smali facts. Required prospective guards are detailed in the report; no implementation acceptance is implied.",
+  "productionWrites": false,
+  "metadataWrites": false,
+  "gitUsed": false,
+  "candidateExecuted": false,
+  "unitTestsRun": false,
+  "syntheticEventsUsed": false,
+  "deviceOperations": 0,
+  "networkUsed": false,
+  "releaseApproved": false,
+  "runtimeVerified": false
+}

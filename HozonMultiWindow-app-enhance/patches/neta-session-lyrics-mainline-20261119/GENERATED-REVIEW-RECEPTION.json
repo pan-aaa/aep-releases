@@ -1,0 +1,20 @@
+{
+  "status": "both_generated_reviews_received",
+  "generationSha256": "929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de",
+  "reviews": [
+    {
+      "axis": "standards",
+      "path": "patches/neta-session-lyrics-review-20261119/standards/GENERATED-RECEPTION.json",
+      "sha256": "ce6043a54bd4509e9966c1f03f703cff773f90de2894eaebc0e9bd66ea1d859b",
+      "pins": 49
+    },
+    {
+      "axis": "spec",
+      "path": "patches/neta-session-lyrics-review-20261119/spec/GENERATED-RECEPTION.json",
+      "sha256": "672d77159943e5e4982e3cf38d727a2a90be08ac45bdc0350910b7080458c5a2",
+      "pins": 54
+    }
+  ],
+  "runtimeVerified": false,
+  "releaseApproved": false
+}

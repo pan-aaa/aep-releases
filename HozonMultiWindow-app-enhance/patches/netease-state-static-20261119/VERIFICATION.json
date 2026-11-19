@@ -1,0 +1,20 @@
+{
+  "verifiedAt": "2026-11-19T20:08:00.279239+08:00",
+  "command": "E:/WorkBuddy/resources/vendor/python/python.exe .work/netease-state-static-20261119/verify_report.py",
+  "scope": "pin_integrity_embedded_dex_identity_excerpt_completeness_and_claim_levels_only",
+  "uniqueInputPinsVerified": 148,
+  "pinMismatches": 0,
+  "embeddedDexPairsVerified": 6,
+  "excerptRequiredPatternsVerified": 24,
+  "sourceDexClasses": 26102,
+  "desktopDexClasses": 11303,
+  "handlerCountVerified": 31,
+  "candidateWritten": false,
+  "runtimeCauseProven": false,
+  "runtimeRepairAccepted": false,
+  "testsRun": false,
+  "fullBuildRun": false,
+  "deviceUse": false,
+  "networkUse": false,
+  "exitCode": 0
+}

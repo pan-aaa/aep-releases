@@ -1,0 +1,241 @@
+{
+  "schema": "neta-session-lyrics-spec-review-v1",
+  "round": "round2",
+  "reviewer": "coldstart_member_spec_review",
+  "axis": "Spec",
+  "scope": "fixed_r2_sources_and_pre_generation_tools",
+  "acceptedForStaticIntegration": true,
+  "candidateManifestSha256": "0ce48b58cc4e9c99f016cea5583b87b78382f1974240fb004b24e324b7213558",
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": "cfd450e1801450dbf0ab281f3b8c4fe66839a87ccc42b60e1fdf1539267d4e85",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737"
+  },
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "closedFindings": [
+    "SPEC-R1-01",
+    "SPEC-R1-02",
+    "SPEC-R1-03"
+  ],
+  "retainedRejection": "patches/neta-session-lyrics-review-20261119/spec/round1/RESULT.json",
+  "inputPins": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/BASELINE.json",
+      "bytes": 13038,
+      "sha256": "44d935baa808a90a3d558bf75807656e584215fcc02d9e41f644060fd5c6e60d",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/BASELINE.json"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/API-FACTS.md",
+      "bytes": 11993,
+      "sha256": "273460bccb6352892bbaa959fa93d4724b767ceabaa457e908b2e3332dc657b5",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/API-FACTS.md"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/CANDIDATE-DESIGN.md",
+      "bytes": 8922,
+      "sha256": "bc28c31a1438db1a83c45bf9f2e43df48f0e024e0db9890ea021bdcc8d5f640f",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/CANDIDATE-DESIGN.md"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/EXTRACTION.json",
+      "bytes": 8604,
+      "sha256": "1058973b3adc854f2c9247d81ff8610f858ba52b0d5265d26e68cbb97959d85f",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/EXTRACTION.json"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 31813,
+      "sha256": "cfd450e1801450dbf0ab281f3b8c4fe66839a87ccc42b60e1fdf1539267d4e85",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "bytes": 3706,
+      "sha256": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 31180,
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5816,
+      "sha256": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 24662,
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/baseline/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5459,
+      "sha256": "d9fb8c1cd766bcbb9b061723b5a0304ad43055505e1ba7f01908bf15349e954e",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/CANDIDATE.json",
+      "bytes": 3741,
+      "sha256": "0ce48b58cc4e9c99f016cea5583b87b78382f1974240fb004b24e324b7213558"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.diff",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/CANDIDATE.diff",
+      "bytes": 26621,
+      "sha256": "ec91b99849d0551d7cb71e4a19017cf58be644d6a54e09fc2cd7d7234bda49ca"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/revisions/r2/SOURCE-SEAL.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/revisions/r2/SOURCE-SEAL.json",
+      "bytes": 2558,
+      "sha256": "fc6d029d1d02e8dc9a24d27f24af0064f2ebfb1e345b2edbb3a0e2021bc87bfc"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/GENERATION-ADAPTER-r2.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/GENERATION-ADAPTER-r2.json",
+      "bytes": 11530,
+      "sha256": "86066054b3da4f2913ea3761c3de11824b3b200ff0095e6744a51d30a4796682"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/VALIDATION-ADAPTER-r2.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/VALIDATION-ADAPTER-r2.json",
+      "bytes": 2757,
+      "sha256": "7660e22934e5d94b2857b4e79595c5c4be1436aea66801f4d80d12c5e87a19f2"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CLASS-CLOSURE-r2.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/CLASS-CLOSURE-r2.json",
+      "bytes": 669756,
+      "sha256": "6432ab6fdeca0266b02e71fb8855e687096075b158d940310c6e61780d00961f"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/regenerate_candidate_r2.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/regenerate_candidate_r2.py",
+      "bytes": 14932,
+      "sha256": "3f74e1bc0636ca5649da98ca5b492c31ee61f8c05249dd440b5d47d585a61c89"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/validate_candidate_r2.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-source-static-20261119/validate_candidate_r2.py",
+      "bytes": 8404,
+      "sha256": "56bbac29728364eddaef4c5d2c9e864cc18caef243bc7800b437f0341ef71793"
+    },
+    {
+      "path": "scripts/regenerate_features.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/scripts/regenerate_features.py",
+      "bytes": 14615,
+      "sha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260"
+    },
+    {
+      "path": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/strict-app-owner-mainline-20261112/validate_production.py",
+      "bytes": 8257,
+      "sha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60"
+    },
+    {
+      "path": ".work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/.work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json",
+      "bytes": 532926,
+      "sha256": "d429cf896137ab711a8be88350a274bd44b84a3f27652e7cac5da89d8d71b839"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/prepare_integration.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-session-lyrics-mainline-20261119/prepare_integration.py",
+      "bytes": 3807,
+      "sha256": "92ca0715772de9baf2e2c6693af4be70b1f6a48c0b3f11f7db050fc85e541223"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/apply_candidate.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-session-lyrics-mainline-20261119/apply_candidate.py",
+      "bytes": 6048,
+      "sha256": "12f2f0b18c522530ad08dbb0ac55cddf52b29ed358856cabd223617be81608c4"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/generate.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-session-lyrics-mainline-20261119/generate.py",
+      "bytes": 3707,
+      "sha256": "3f7aa86ac5b4b0abd79e3ab903e521bdfb361af5b5786bf8b02fab2bf646eb89"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/validate_production.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-session-lyrics-mainline-20261119/validate_production.py",
+      "bytes": 2024,
+      "sha256": "540b27a6b1b3fe7d60b75c28b3318bfdffae0a16086d2a74fed637d104d86a3b"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/PLAN.md",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/patches/neta-session-lyrics-mainline-20261119/PLAN.md",
+      "bytes": 3158,
+      "sha256": "def04bab73a32139f39166552b54f49e6534c9589011cbc4ad571e2b67639d7e"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 7047,
+      "sha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round2/review-inputs/final/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/spec/verify_round2.py",
+      "bytes": 5320,
+      "sha256": "c5e5641fec4ce104d29cbd50fa264b2a445c98e6903db8937f78c5abe4107599"
+    },
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/spec/round2/INDEPENDENT-VERIFICATION.json",
+      "bytes": 5941,
+      "sha256": "2b8cd491ea84d2c6b9c9ee102d25e5e2e0dd8fb13192e458c8e52b4ee6a93b00"
+    }
+  ],
+  "sourceReviewComplete": true,
+  "isolatedCompilationAndClosureComplete": true,
+  "productionGeneratedReceptionComplete": false,
+  "runtimeAccepted": false,
+  "installed": false,
+  "productionWrites": false,
+  "gitUsed": false,
+  "networkOperations": 0,
+  "deviceOperations": 0,
+  "unitTestsRun": false,
+  "syntheticEventsRun": false,
+  "fullApkBuilt": false,
+  "report": "patches/neta-session-lyrics-review-20261119/spec/REPORT.md",
+  "independentVerification": {
+    "path": "patches/neta-session-lyrics-review-20261119/spec/round2/INDEPENDENT-VERIFICATION.json",
+    "bytes": 5941,
+    "sha256": "2b8cd491ea84d2c6b9c9ee102d25e5e2e0dd8fb13192e458c8e52b4ee6a93b00"
+  }
+}

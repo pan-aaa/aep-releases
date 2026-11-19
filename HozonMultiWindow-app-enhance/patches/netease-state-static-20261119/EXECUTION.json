@@ -1,0 +1,49 @@
+{
+  "scope": "offline_analysis_only",
+  "sourceDisassembly": {
+    "tool": "RuntimeDex compiled with javac -encoding UTF-8 against pinned apktool dexlib/baksmali",
+    "dexCount": 3,
+    "classCounts": [
+      9317,
+      8375,
+      8410
+    ],
+    "exitCodes": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sourceDexReferenceScan": {
+    "tool": "DexQuery",
+    "classes": 26102,
+    "methods": 173470,
+    "instructions": 2206463,
+    "primaryMatches": 506,
+    "exitCode": 0
+  },
+  "actualDesktopTargetedRead": {
+    "tool": "SelectDex plus DexQuery",
+    "dexCount": 3,
+    "classes": 11303,
+    "methods": 73415,
+    "instructions": 934970,
+    "primaryMatches": 131,
+    "exitCode": 0
+  },
+  "manifest": {
+    "tool": "aapt dump xmltree",
+    "exitCode": 0
+  },
+  "recoveredToolErrors": [
+    "Initial RuntimeDex javac default GBK encoding failure fixed using UTF-8.",
+    "Initial DexQuery dexlib API mismatch fixed using getStaticFields/getInstanceFields/getDirectMethods/getVirtualMethods and reference.toString().",
+    "One report-path read and one desktop smali path read used wrong local locations; corrected before evidence use.",
+    "First handler diagnostic attempted register parsing for abstract method; corrected to skip it. Diagnostic alias union is explicitly not treated as sound control-flow proof."
+  ],
+  "prohibitedActionsPerformed": [],
+  "buildRun": false,
+  "unitTestsRun": false,
+  "syntheticEventsRun": false,
+  "deviceOrNetworkUse": false
+}

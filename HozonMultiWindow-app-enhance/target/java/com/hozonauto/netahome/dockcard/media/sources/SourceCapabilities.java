@@ -59,8 +59,14 @@ public final class SourceCapabilities {
         SourcePicker.refreshStatus();
     }
     public static synchronized void lyrics(SelectionGuard.Stamp stamp, String reason) {
+        lyricStatus(stamp, "经验匹配：" + reason);
+    }
+    /** Explicit origin: a current selected session document, never an atomic playback event claim. */
+    public static synchronized void sessionLyrics(SelectionGuard.Stamp stamp, String reason) {
+        lyricStatus(stamp, "音源歌词：" + reason);
+    }
+    private static void lyricStatus(SelectionGuard.Stamp stamp, String next) {
         Facts value = facts(stamp);
-        String next = "经验匹配：" + reason;
         if (value != null && !next.equals(value.lyrics)) {
             if(value.lyricGeneration<Long.MAX_VALUE) value.lyricGeneration++;
             value.lyrics = next; SourceRuntime.refreshExternalStatus();

@@ -28,12 +28,28 @@
 
 # direct methods
 .method constructor <init>(Landroid/media/MediaMetadata;)V
+    .registers 3
+
+    .line 88
+    const-string v0, "android.media.metadata.ARTIST"
+
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0, p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;-><init>(Landroid/media/MediaMetadata;Ljava/lang/String;)V
+
+    .line 89
+    return-void
+.end method
+
+.method constructor <init>(Landroid/media/MediaMetadata;Ljava/lang/String;)V
     .registers 4
 
-    .line 65
+    .line 90
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 66
+    .line 91
     const-string v0, "android.media.metadata.MEDIA_ID"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
@@ -42,7 +58,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->id:Ljava/lang/String;
 
-    .line 67
+    .line 92
     const-string v0, "android.media.metadata.TITLE"
 
     invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
@@ -51,34 +67,28 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->title:Ljava/lang/String;
 
-    .line 68
-    const-string v0, "android.media.metadata.ARTIST"
+    .line 93
+    iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->artist:Ljava/lang/String;
 
-    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
+    .line 94
+    const-string p2, "android.media.metadata.ALBUM"
 
-    move-result-object v0
+    invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
 
-    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->artist:Ljava/lang/String;
+    move-result-object p2
 
-    .line 69
-    const-string v0, "android.media.metadata.ALBUM"
+    iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->album:Ljava/lang/String;
 
-    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$000(Landroid/media/MediaMetadata;Ljava/lang/String;)Ljava/lang/String;
+    .line 95
+    const-string p2, "android.media.metadata.DURATION"
 
-    move-result-object v0
+    invoke-virtual {p1, p2}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
 
-    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->album:Ljava/lang/String;
+    move-result-wide p1
 
-    .line 70
-    const-string v0, "android.media.metadata.DURATION"
+    iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->duration:J
 
-    invoke-virtual {p1, v0}, Landroid/media/MediaMetadata;->getLong(Ljava/lang/String;)J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->duration:J
-
-    .line 71
+    .line 96
     return-void
 .end method
 
@@ -87,7 +97,7 @@
 .method same(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;)Z
     .registers 6
 
-    .line 73
+    .line 98
     if-eqz p1, :cond_34
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->id:Ljava/lang/String;
@@ -124,7 +134,7 @@
 
     iget-object v1, p1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->album:Ljava/lang/String;
 
-    .line 74
+    .line 99
     invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v0
@@ -146,7 +156,64 @@
     :cond_34
     const/4 p1, 0x0
 
-    .line 73
+    .line 98
     :goto_35
+    return p1
+.end method
+
+.method sameBase(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;)Z
+    .registers 6
+
+    .line 102
+    if-eqz p1, :cond_2a
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->id:Ljava/lang/String;
+
+    iget-object v1, p1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->id:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2a
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->title:Ljava/lang/String;
+
+    iget-object v1, p1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->title:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2a
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->album:Ljava/lang/String;
+
+    iget-object v1, p1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->album:Ljava/lang/String;
+
+    .line 103
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2a
+
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->duration:J
+
+    iget-wide v2, p1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;->duration:J
+
+    cmp-long p1, v0, v2
+
+    if-nez p1, :cond_2a
+
+    const/4 p1, 0x1
+
+    goto :goto_2b
+
+    :cond_2a
+    const/4 p1, 0x0
+
+    .line 102
+    :goto_2b
     return p1
 .end method

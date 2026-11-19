@@ -1,0 +1,92 @@
+{
+  "reason": "Retained first production attempt failed at D8 CreateProcess WinError206; no smali installed",
+  "originalInputsUnchanged": true,
+  "changes": {
+    "generate": {
+      "originalSha256": "3f7aa86ac5b4b0abd79e3ab903e521bdfb361af5b5786bf8b02fab2bf646eb89",
+      "revisedSha256": "a31a5dbf05f1d869596214a08c4d0a5f6a9c8fd2e48c9511bda90616be5a1c13",
+      "replacements": [
+        {
+          "before": "PRODUCTION-GENERATION-EXECUTION.json",
+          "after": "PRODUCTION-GENERATION-R2-EXECUTION.json"
+        },
+        {
+          "before": "\"\"\"Run the original feature generator once after source-delta application.\"\"\"",
+          "after": "\"\"\"Run reviewed argv spelling adapter after retained original failure; one install.\"\"\""
+        },
+        {
+          "before": "assert sha(generator) == old['generatorScripts']['scripts/regenerate_features.py']",
+          "after": "assert sha(generator) == old['generatorScripts']['scripts/regenerate_features.py']\nfailed = read(P / 'PRODUCTION-GENERATION-EXECUTION.json')\nassert failed['exitCode'] == 2 and failed['productionGeneratorExecutions'] == 1\nfailed_report = R / '.work/feature-generation-j12mij_7/report.json'\nassert sha(failed_report) == '75ad325ab7ae5da1a30ad29c5ec015fcf2b6dc03371d1c6151814c37c9a172cb'\nassert read(failed_report)['installed'] is False and read(failed_report)['status'] == 'failed'\nadapter = P / 'regenerate_features_relative_r2.py'\nassert sha(adapter) == 'ab108a2081cbc4f39d3b4181d447b71e74d66f17fdf2df3a505db93e09e6c907'"
+        },
+        {
+          "before": "production-generation.stdout.txt",
+          "after": "production-generation-r2.stdout.txt"
+        },
+        {
+          "before": "production-generation.stderr.txt",
+          "after": "production-generation-r2.stderr.txt"
+        },
+        {
+          "before": "str(generator), '--install'",
+          "after": "str(adapter), '--install'"
+        },
+        {
+          "before": "generatorSha256=sha(generator), applicationSha256=sha(P / 'APPLICATION.json'),",
+          "after": "generatorSha256=sha(generator), adapterSha256=sha(adapter), totalProductionGeneratorAttempts=2,\n               previousAttempt=dict(path='patches/neta-session-lyrics-mainline-20261119/PRODUCTION-GENERATION-EXECUTION.json',\n                                    sha256=sha(P / 'PRODUCTION-GENERATION-EXECUTION.json')),\n               failedAttemptInstalled=False, successfulInstallCount=1 if result.returncode == 0 else 0,\n               applicationSha256=sha(P / 'APPLICATION.json'),"
+        }
+      ]
+    },
+    "validate_production": {
+      "originalSha256": "540b27a6b1b3fe7d60b75c28b3318bfdffae0a16086d2a74fed637d104d86a3b",
+      "revisedSha256": "5b7bdd68c6ac11ac3b739488144782af1b9b4a5248740956d046cc3c7c34aeb6",
+      "replacements": [
+        {
+          "before": "PRODUCTION-GENERATION-EXECUTION.json",
+          "after": "PRODUCTION-GENERATION-R2-EXECUTION.json"
+        }
+      ]
+    },
+    "inspect_generated": {
+      "originalSha256": "ea85c53239e318314147bd0561418de1791230daef3d91fde8d4119c700dcd78",
+      "revisedSha256": "8650d0ef889260bc685b2edac4620107bc17fc8388c9b62a79b8e5bf01e8455b",
+      "replacements": [
+        {
+          "before": "PRODUCTION-GENERATION-EXECUTION.json",
+          "after": "PRODUCTION-GENERATION-R2-EXECUTION.json"
+        }
+      ]
+    },
+    "finalize_production": {
+      "originalSha256": "9d77c0c69ffd524ed5aa93054e8245b2fe1a75938b2ddf2b35cfb777cfe71718",
+      "revisedSha256": "ce7bd5435d8214652b8ef9ca7bb0e76d8afd82702bb0f354bdafa09e5b2e806a",
+      "replacements": [
+        {
+          "before": "PRODUCTION-GENERATION-EXECUTION.json",
+          "after": "PRODUCTION-GENERATION-R2-EXECUTION.json"
+        },
+        {
+          "before": "P / 'validate_production.py'",
+          "after": "P / 'validate_production_r2.py'"
+        },
+        {
+          "before": "P / 'inspect_generated.py'",
+          "after": "P / 'inspect_generated_r2.py'"
+        }
+      ]
+    },
+    "prepare_commit": {
+      "originalSha256": "0b8b193e9eba9b116680d3bffb5bb750036578aba2f70fc30447aab80c990a56",
+      "revisedSha256": "e199b34807a518ce17df1f2546c1396475d08bf641dcc2e869f0fce4cdeef110",
+      "replacements": [
+        {
+          "before": "PRODUCTION-GENERATION-EXECUTION.json",
+          "after": "PRODUCTION-GENERATION-R2-EXECUTION.json"
+        },
+        {
+          "before": "files.add(R / '.work/neta-source-static-20261119/candidate-generation-r1-m55ahi90/report.json')",
+          "after": "files.add(R / '.work/neta-source-static-20261119/candidate-generation-r1-m55ahi90/report.json')\nfiles.add(R / '.work/feature-generation-j12mij_7/report.json')\nfiles.update((R / '.work/feature-generation-j12mij_7/logs').glob('*.txt'))"
+        }
+      ]
+    }
+  }
+}

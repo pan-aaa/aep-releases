@@ -1,0 +1,57 @@
+"""Run the original feature generator once after source-delta application."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+P = Path(__file__).resolve().parent
+R = P.parent.parent
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+assert Path.cwd().resolve() == R and sys.dont_write_bytecode and not sys.flags.optimize
+assert Path(sys.executable).resolve() == Path(read(R / 'metadata/local-tools.json')['python']).resolve()
+application = read(P / 'APPLICATION.json')
+assert application['status'] == 'reviewed_session_lyrics_source_deltas_applied'
+assert all(sha(R / path) == digest for path, digest in application['sources'].items())
+assert all(sha(R / row['path']) == row['sha256'] for row in application['reviews'])
+assert sha(R / application['candidateManifest']['path']) == application['candidateManifest']['sha256']
+baseline = read(P / 'BASELINE.json')
+assert sha(R / 'metadata/release-plan.json') == baseline['releasePlanSha256']
+old = read(R / baseline['previousGeneration']['report'])
+assert sha(R / baseline['previousGeneration']['report']) == baseline['previousGeneration']['sha256']
+generator = R / 'scripts/regenerate_features.py'
+assert sha(generator) == old['generatorScripts']['scripts/regenerate_features.py']
+assert not (P / 'PRODUCTION-GENERATION-EXECUTION.json').exists()
+for name in ['production-generation.stdout.txt', 'production-generation.stderr.txt']:
+    assert not (P / name).exists(), 'Keep failed generator evidence; do not rerun this entry'
+command = [sys.executable, '-X', 'utf8', '-B', str(generator), '--install']
+env = os.environ.copy()
+env['PYTHONDONTWRITEBYTECODE'] = '1'
+result = subprocess.run(command, cwd=R, env=env, capture_output=True,
+                        creationflags=subprocess.CREATE_NO_WINDOW)
+(P / 'production-generation.stdout.txt').write_bytes(result.stdout)
+(P / 'production-generation.stderr.txt').write_bytes(result.stderr)
+receipt = dict(command=command, exitCode=result.returncode, productionGeneratorExecutions=1,
+               generatorSha256=sha(generator), applicationSha256=sha(P / 'APPLICATION.json'),
+               stdoutSha256=sha(P / 'production-generation.stdout.txt'),
+               stderrSha256=sha(P / 'production-generation.stderr.txt'))
+if result.returncode == 0:
+    last = json.loads(result.stdout.decode('utf-8').splitlines()[-1])
+    assert last['status'] == 'passed' and last['installed'] is True
+    assert sha(R / last['report']) == last['sha256']
+    receipt.update(report=last['report'], sha256=last['sha256'])
+with (P / 'PRODUCTION-GENERATION-EXECUTION.json').open('x', encoding='utf-8', newline='\n') as stream:
+    json.dump(receipt, stream, ensure_ascii=False, indent=2)
+    stream.write('\n')
+assert result.returncode == 0, 'Inspect retained production-generation logs'
+print(json.dumps(receipt, ensure_ascii=False))

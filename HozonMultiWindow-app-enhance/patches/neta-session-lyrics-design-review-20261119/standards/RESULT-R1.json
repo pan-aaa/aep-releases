@@ -1,0 +1,169 @@
+{
+  "schema": "neta-session-lyrics-standards-candidate-review-v1",
+  "date": "2026-11-19",
+  "axis": "standards",
+  "revision": "r1",
+  "acceptedForStaticIntegration": false,
+  "candidateManifestSha256": "d0f01da3c36f9f0f46423da3152a44500e7d69eeb10c46db08fa9ef09d1d87a8",
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": "405eff0ad156fcc35828d74843b0d23bce4090c28c1073c50802bb5961b95988",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737"
+  },
+  "P1": 0,
+  "P2": 2,
+  "P3": 0,
+  "findings": [
+    {
+      "priority": 2,
+      "title": "Contain identity-read failures inside the new metadata projection accessor",
+      "file": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "start": 57,
+      "end": 59,
+      "dependency": "Binding.valid -> SourceAvailability.identityRejection -> inspect; named catches do not contain other RuntimeException",
+      "effect": "A failure during the additional post-refresh identity read aborts Browser publish before connected/sink.changed.",
+      "requiredChange": "Catch RuntimeException around only the new projection entry qualification; clear projection/memo and return raw; preserve Browser valid gates."
+    },
+    {
+      "priority": 2,
+      "title": "Restrict projection-only artist changes to a qualified Identity path",
+      "file": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "start": 181,
+      "end": 189,
+      "trigger": "Never-qualified Neta extras; empty IDs and identical title/album/duration with distinct artists are permitted by the empirical metadata path.",
+      "effect": "The new song keeps old retries and artist-only change cannot confirm next/previous; await can persist until another base/replay change.",
+      "requiredChange": "Apply this exception only to current/previous qualified same-base Identity projection or the accepted-source base marker; preserve original changed behavior without Identity."
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.json",
+      "bytes": 3720,
+      "sha256": "d0f01da3c36f9f0f46423da3152a44500e7d69eeb10c46db08fa9ef09d1d87a8"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 31322,
+      "sha256": "405eff0ad156fcc35828d74843b0d23bce4090c28c1073c50802bb5961b95988"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 24662,
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 31180,
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5816,
+      "sha256": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5459,
+      "sha256": "d9fb8c1cd766bcbb9b061723b5a0304ad43055505e1ba7f01908bf15349e954e"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "bytes": 3706,
+      "sha256": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/BASELINE.json",
+      "bytes": 13038,
+      "sha256": "44d935baa808a90a3d558bf75807656e584215fcc02d9e41f644060fd5c6e60d"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE-DESIGN.md",
+      "bytes": 8357,
+      "sha256": "df67d9a479ccc5b5488a537321c0b3af5411357bf57f2cb67821774eb6f373fc"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/API-FACTS.md",
+      "bytes": 11993,
+      "sha256": "273460bccb6352892bbaa959fa93d4724b767ceabaa457e908b2e3332dc657b5"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.diff",
+      "bytes": 26120,
+      "sha256": "b26663e8ee6608d975a00b7f79b5cd9ec8e912c89372bc1a9b3aa9b13512fc9c"
+    },
+    {
+      "path": "patches/neta-session-lyrics-design-review-20261119/standards/DESIGN-PRESSURE-REVIEW.md",
+      "bytes": 8105,
+      "sha256": "2a352ef3abc9ca3b910f1ebb924e2d873184465cac21fef6ae008797b0171591"
+    },
+    {
+      "path": "patches/neta-session-lyrics-design-review-20261119/standards/DESIGN-ADDENDUM.json",
+      "bytes": 3966,
+      "sha256": "6307237524c1efb7711bd1bcf0e073ae9d0aec7c3d1582c3f0cc6a5224f088bf"
+    },
+    {
+      "path": "docs/music-source-support.md",
+      "bytes": 5821,
+      "sha256": "635fcee229d26f2377f9e53585cc697a4ed7ff0cda6a92cfc7aae5726208129b"
+    },
+    {
+      "path": "../specs/enhancement-roadmap/spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "path": "../specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "bytes": 16398,
+      "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3450,
+      "sha256": "6b15bbbd34bb470e39db9d5e1d7f22abbe0204bd61c2dd13bad32ffb043f3ea6"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 7047,
+      "sha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    }
+  ],
+  "report": {
+    "path": "patches/neta-session-lyrics-design-review-20261119/standards/CANDIDATE-R1-REVIEW.md",
+    "bytes": 5508,
+    "sha256": "9cd248a3340b8bf9d4e50a7611a01a4856c5df207b53bd96b53ef2a0b63d84b7"
+  },
+  "diffReconstructedByteEqual": true,
+  "productionMatchesPreimages": true,
+  "newProductionHelperAbsent": true,
+  "candidateExecuted": false,
+  "unitTestsRun": false,
+  "syntheticEventsUsed": false,
+  "networkUsed": false,
+  "deviceOperations": 0,
+  "gitUsed": false,
+  "productionWrites": false,
+  "metadataWrites": false,
+  "runtimeVerified": false,
+  "releaseApproved": false
+}

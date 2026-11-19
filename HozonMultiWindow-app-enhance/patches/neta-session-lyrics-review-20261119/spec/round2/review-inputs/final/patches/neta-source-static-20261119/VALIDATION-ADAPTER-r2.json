@@ -1,0 +1,54 @@
+{
+  "template": {
+    "path": "patches/strict-app-owner-mainline-20261112/validate_production.py",
+    "sha256": "b122ca2c551d30a6da35022bed962beff722b4d1c1fe938b5d9288ba35257c60",
+    "unchanged": true
+  },
+  "adapter": {
+    "path": "patches/neta-source-static-20261119/validate_candidate_r2.py",
+    "sha256": "56bbac29728364eddaef4c5d2c9e864cc18caef243bc7800b437f0341ef71793"
+  },
+  "bindings": [
+    {
+      "before": "revision=1;W=P/'validation-candidate'\nwhile W.exists():revision+=1;W=P/('validation-candidate-r'+str(revision))",
+      "after": "W=R/'.work/neta-source-static-20261119/validation-r2'\nassert not W.exists(),'Do not overwrite prior candidate evidence'"
+    },
+    {
+      "before": "gp=R/'.work/feature-generation-7ou7p3ud/report.json'",
+      "after": "gp=R/'.work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json'"
+    },
+    {
+      "before": "assert sha(gp)=='5a2e080fb0981c21d522a8dd4616cb8f6dff9ce8270d4d265416274b6afe39fd'",
+      "after": "assert sha(gp)=='d429cf896137ab711a8be88350a274bd44b84a3f27652e7cac5da89d8d71b839'"
+    },
+    {
+      "before": "assert generation['status']=='passed' and generation['installed']",
+      "after": "assert generation['status']=='passed' and generation['installed'] is False"
+    },
+    {
+      "before": "report=dict(status='running',",
+      "after": "report=dict(candidateNotInstalled=True,sourceBinding='isolated r2 source closure; production host read-only',status='running',"
+    }
+  ],
+  "sourceGeneration": {
+    "path": ".work/neta-source-static-20261119/candidate-generation-r2-2e3yexgs/report.json",
+    "sha256": "d429cf896137ab711a8be88350a274bd44b84a3f27652e7cac5da89d8d71b839",
+    "installed": false
+  },
+  "installedAssertion": "Candidate-only assertion explicitly requires installed is False; original production template and its installed=True assertion remain untouched. Root will use original production assertion after real integration/generation.",
+  "sourcePathAssertion": "Original all(sha(R/row[path])==row[sha256]) retained exactly, with report paths bound to immutable isolated 49-source r2 closure. Driver precheck requires every source under that candidate root.",
+  "retainedChecks": [
+    "fixed Python and tool hashes",
+    "all source/configuration hashes",
+    "actual production host definitions and unchanged final hashes",
+    "actual SDK full member ABI and inherited resolution",
+    "parameter-word checks",
+    "exact original strict literal normalizer",
+    "selected union API28 assembly",
+    "register/locals readback and exact canonical comparison"
+  ],
+  "productionWrites": false,
+  "fullApkBuilt": false,
+  "unitTestsRun": false,
+  "runtimeVerified": false
+}

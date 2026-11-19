@@ -1,0 +1,829 @@
+{
+  "schemaVersion": 2,
+  "scope": "offline_read_only_static_investigation",
+  "generatedAt": "2026-11-19T20:07:53.964414+08:00",
+  "inputs": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/com.netease.cloudmusic.iot.apk",
+      "bytes": 74347825,
+      "sha256": "c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/SOURCE-APKS.json",
+      "bytes": 4401,
+      "sha256": "7ed53ef6bc476b2f8099e6d64a6f50460adfebbfb364ad4e6f95037e2e74432e"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/QUERIES.json",
+      "bytes": 2664,
+      "sha256": "f4096dceb8ae92d5457da1f43ad8ac60ea4c571ce42b0cf2b0a4ebbc4968ee29"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/LIVE-SNAPSHOT.json",
+      "bytes": 1663,
+      "sha256": "3491bb89a45485c3171ea30b94111a8da22eb36a66c535293b128cd5cb33dbc3"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/media-session.txt",
+      "bytes": 8596,
+      "sha256": "d8ddf55062fd1a886a2246015065cb86897c0629b54ece718876ef210e55c894"
+    }
+  ],
+  "extractedDexes": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/classes.dex",
+      "bytes": 8757472,
+      "sha256": "628abc0096af1e5011929ed4c44cc9fe055f7f53158edc8fdef3a255127eee0e"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/classes2.dex",
+      "bytes": 9401704,
+      "sha256": "7c8bdd6479e5eee0026fab47fd51342355bbb549188eab57f13e6c4b28686c5b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/classes3.dex",
+      "bytes": 9677532,
+      "sha256": "0ed3aeec2c86d78ea22d0d3c3e52a30989625abc8a822b9778330bae192f1cff"
+    }
+  ],
+  "actualDesktopApk": {
+    "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261113-034027526.apk",
+    "bytes": 207398918,
+    "sha256": "9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481",
+    "role": "actual_mounted_V223_apk_by_matching_live_remote_hash"
+  },
+  "runtimeIdentityEvidence": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/desktop-sha256.txt",
+      "bytes": 122,
+      "sha256": "13bf1e57de963d605890ae04e3397144624e3732734a124288243a99bcc1ac5a"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/desktop-path.txt",
+      "bytes": 64,
+      "sha256": "9bb1c85f07eb0a0ff0ddfd3aa2508261dce57eeb38a64f89985aa3de16aad003"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-source-readonly-20261119T185639/device-date.txt",
+      "bytes": 26,
+      "sha256": "a1bc9b22e5dd9a4950b659cfa201754f7a0c716ec5833c8492c45e8eaff87bd5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261113-034027526.aep.json",
+      "bytes": 1228,
+      "sha256": "b6412a50aebb5fa186519ae6442a148363b413049fe4d8ebd5440ac48b1e3934"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/car1-closeout-20261118T212154/BASELINE.json",
+      "bytes": 3566,
+      "sha256": "5a72cb68991991f9a5089958e420bcfa019e1153899488ec493dbf4e079ab8ef"
+    }
+  ],
+  "desktopDexes": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-dex/classes.dex",
+      "bytes": 6988652,
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-dex/classes2.dex",
+      "bytes": 2043004,
+      "sha256": "ba592c6c81fe219898da20862359dd42e1b9bb481dc577af44598404a52d1b5d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-dex/classes3.dex",
+      "bytes": 5511016,
+      "sha256": "bdfd1ccb2eb00a5968384ae7b4dd7d9699cfbf6b49a5b41055742d13febc23de"
+    }
+  ],
+  "inspectedSmali": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "bytes": 12070,
+      "sha256": "5f2d08fd211d52bb3da5169a27f6d66b720a2eece596aac5e82fcae452f78837"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "bytes": 28726,
+      "sha256": "b6631a57f26765c8afb6d90f0c4e2f297ecf7187a92a9bd1a42158f88ee35b9d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "bytes": 85305,
+      "sha256": "52dc8d47d35a448a894b733ccf88d483395cc237291b13ece5e49ecea73ae4f8"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+      "bytes": 112203,
+      "sha256": "0834940e83b70ed83f20459dd5623c1276f3d96a007c8ad93419bfaeef577c74"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "bytes": 287676,
+      "sha256": "029496f8efd58eb8fd621ede0268a8eca26047343411b4da372b8c4e0e7b9c1d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali1/android/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21.smali",
+      "bytes": 39964,
+      "sha256": "97b227c0320bf806a124d52fccb2ca695718d1c487ffdf7570ae8567c05fc9b4"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali1/android/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi29.smali",
+      "bytes": 2304,
+      "sha256": "b119d5d1d8b3247546f87d0a544883651d3e5d9fa436296b6dec8b728e00cacc"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali1/android/support/v4/media/session/MediaSessionCompat.smali",
+      "bytes": 56616,
+      "sha256": "ec7c7198359d8bb6716629d2a2fdf5847607063f33c97420f3f47ecadcc46508"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/iot/app/startup/MediaSessionInitTask.smali",
+      "bytes": 3119,
+      "sha256": "7ec4af35efc97ac97eac920ad20c13ab696099afa0b8258cf2658d576933e120"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/player/AudioAgent$c.smali",
+      "bytes": 2418,
+      "sha256": "de4eaa0dfa164c909b8c0eeb20b674a1e8639fd6b0f12db4a8b5a9c6d335eb1b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/player/AudioAgent.smali",
+      "bytes": 271343,
+      "sha256": "260295207d012f0420330b25fee2ebc42093047776b214fed3d286813fe0a64d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/service/AutomotiveService.smali",
+      "bytes": 29795,
+      "sha256": "a6707064cf811aa9d91939d59a736e3c61447dffdc986190d989e41403f4ceaa"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/service/PlayService.smali",
+      "bytes": 29699,
+      "sha256": "5779d5010b72c1ea35dc070633ce6334717819c32b387a644e2ed8d541c2a9b5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/mi/c.smali",
+      "bytes": 2833,
+      "sha256": "dd5dbc4941e3726be7e30d05edb1875fee479f2dd795204e562eb9e9abffabe9"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/ti/h$a.smali",
+      "bytes": 2102,
+      "sha256": "32edcdb6284ff0ea18563dcead930889f4d2bada9fbdd1cc28233215c733d5da"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/ti/h.smali",
+      "bytes": 37675,
+      "sha256": "03b593d91fc5d4426c22a20c01ef5c5f60911e004180ae7d644e7d9dfda919c9"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/ti/k.smali",
+      "bytes": 52336,
+      "sha256": "15ac115c0bdd8aac2a5da545a6523fbd8aeb16a44d6d2998754bc26b949e58ef"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g$a.smali",
+      "bytes": 2873,
+      "sha256": "abdf34d6dc1884bfeee6eb9b456793cc7d1c62aff3f1c99796550a87b72b966b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g$b.smali",
+      "bytes": 34251,
+      "sha256": "53c473edc84320dab91ba412c5f9ec1603178ecad6d008e64dc1470716d55f4a"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g$f.smali",
+      "bytes": 16599,
+      "sha256": "5f389293564feb3ee2bf694aeba769a930e8aa3b6c2fa918d69f9f211ccc410e"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g.smali",
+      "bytes": 176016,
+      "sha256": "636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/w9/m.smali",
+      "bytes": 75651,
+      "sha256": "69d0059d25f43fce4534ce61e5c45d33900da01b857c438d813cce251e20d4cd"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/d0.smali",
+      "bytes": 1730,
+      "sha256": "9cc6a9da81787466d01cd17a5258881298403fb2d92091f7b9b8c5d4e64a8000"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/j0.smali",
+      "bytes": 175131,
+      "sha256": "94ccddaed6e6e1651af5c812a4e21431521bdc00bd231edb16bb4c0b1311bb4e"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/xc/g.smali",
+      "bytes": 37908,
+      "sha256": "c6d37a9e7b14430735265eaa05a1f48e82ae05a8eecfd346d1881b849b74360d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/a.smali",
+      "bytes": 2820,
+      "sha256": "a4746f4288454976481bbc989a10f3c1a5f4e55d705067c7d92e026b087987ac"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/c0.smali",
+      "bytes": 25027,
+      "sha256": "1bd361e0f7d2088542e131616af6f86622027c8226dab51d668d072c6e3e2c11"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/d.smali",
+      "bytes": 17377,
+      "sha256": "95ae572e2acf6609bd312ecf9841e4febcf33120a85d6747aa8a6c1af179d661"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/d0.smali",
+      "bytes": 5071,
+      "sha256": "34f6525240042fb36fcaa2c2f034b24ff52a8c6fa0869dec9e748a2f03deebd4"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/e.smali",
+      "bytes": 2938,
+      "sha256": "3e48a8e6dcf33cd60252f261b0a8cb308f977091aebe3b14a45a44d26349d3a8"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/e0.smali",
+      "bytes": 2525,
+      "sha256": "1d80581230885893e7a3e5134490cb8a020d161bf5152d5d881a796dd8907fe6"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/f0.smali",
+      "bytes": 5067,
+      "sha256": "c79a2a8fddda4e54ad8ea27bb4ecca1e31a276ad01ea803d988d044cce60e090"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/g0.smali",
+      "bytes": 3692,
+      "sha256": "3343c063306d5355b3a380a01f692c5cdfec41fbca23808e8f26ca75a131d696"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/h.smali",
+      "bytes": 11786,
+      "sha256": "daf0fad245b7c39314bde8a0bb173eff78549d5244098c8d1e2a7c0bf451967d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/h0.smali",
+      "bytes": 10461,
+      "sha256": "349dc4d96193474651b49bba63e4aba74b8954d4dd11e3c23ad916d4ad7e4b42"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/i.smali",
+      "bytes": 6656,
+      "sha256": "ef6245871c2507fba72e25d3819dab344801f163b342dd27864f719b0b0db23e"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/k0.smali",
+      "bytes": 35560,
+      "sha256": "0b7bd8173b2ad1e35ab0b9fa390a8c44c43e88ba63c3670bfd17e555c7f9d695"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/l.smali",
+      "bytes": 20536,
+      "sha256": "5a13c969cbb18a39131008fee943bc58de1c6c2fcf95970d82971f717ab019d5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/l0.smali",
+      "bytes": 6179,
+      "sha256": "c6f099e0a448d655d3731ded459591411adc6c3427effd3a1012e121ed4a7b91"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/m.smali",
+      "bytes": 5153,
+      "sha256": "643852ae216caf82f121dad0b3e7a18d9260149df7466d9459d56f55ab25e764"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/m0.smali",
+      "bytes": 4123,
+      "sha256": "388b523eff80a6bc3645fef17dadd291952865bfc6a6d70d220345255a7d3bdc"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/n.smali",
+      "bytes": 6169,
+      "sha256": "ca7f8be0689852b418ae718473e8529a7cf128a0747d582369c18da9da2b17da"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/n0.smali",
+      "bytes": 4120,
+      "sha256": "efa16fd7427b6217f386a13791d431ce337fdc3b96c9b87146c1cd72acb44b38"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/o.smali",
+      "bytes": 6170,
+      "sha256": "0ec71c8f3d23fcd9390e16916eb773fe7d6f87ef2053056f19c5e6f805d241bf"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/o0.smali",
+      "bytes": 4121,
+      "sha256": "5acff094773769032477e1bfd3b76f0f08f1609b2caf40ce270797176c08d50c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/p.smali",
+      "bytes": 25799,
+      "sha256": "3edf1279bcfdb6a7412abbbfd9d8b3df363836e9b894ee8beeb65491bc1833e5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/p0.smali",
+      "bytes": 4246,
+      "sha256": "c0a81b0e2d4a99e6effed8819127a1fdf4995a8f9ff557ab97f1527af3ab8d2c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/q.smali",
+      "bytes": 5062,
+      "sha256": "e01523ce428ebbf5860356b52c5ce5716871df03350527eb9f8e096970c2596c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/q0.smali",
+      "bytes": 2525,
+      "sha256": "2844dc34a6d1f0b5de1fc1a7a049a0a37805f44688cde707c33a0055df8e41a2"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/r.smali",
+      "bytes": 2524,
+      "sha256": "49cfb1018366aca372571c53571ae9fe3eabbf13cf1b1efb462776f7a2ec8c44"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/r0.smali",
+      "bytes": 2529,
+      "sha256": "caeb28e4f04bfd8e9e30d3ff8e46395e22d98655ad591a1afb4b23bb04d1b8f1"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/s0.smali",
+      "bytes": 9264,
+      "sha256": "993ce6269db361e3bd1ce6c723782b38d6f04dc58836576eb0cb3371e2479a7b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/t0.smali",
+      "bytes": 2466,
+      "sha256": "fcb9cc2caa96ef52c60d3d621d526eaa661a9ebd77eeb5536218fc8bd09bd9a6"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/u.smali",
+      "bytes": 19128,
+      "sha256": "7b8ec3e8971d185ba7e244d2180df20f49927fc82da6e71843c7c76213a00fe5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/u0.smali",
+      "bytes": 3057,
+      "sha256": "cfe5e464b38ef85cfa19e6c5305e58db1499ffb1e0b5572f70e501a996043954"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/x.smali",
+      "bytes": 17393,
+      "sha256": "0844d6ab4c92a615bb505ab13bbd420ae59f99320a5a4fc30ff3c1aba1e1418b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/y.smali",
+      "bytes": 7524,
+      "sha256": "855cb2d1387373566f0f5b455f4a3edc1b9fe60974a53b5dcc09031c553e573c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/yc/z.smali",
+      "bytes": 5067,
+      "sha256": "99d624f02cf6ebcc4c2a13d40b277d7fb2c954006cfc8454427c6554c9719310"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali3/kotlin/jvm/internal/Intrinsics.smali",
+      "bytes": 31914,
+      "sha256": "949d2cd59c7c08c9b221a8e185f1c5de0ad959ff6b0d749b2b5d2fb48f28f2a7"
+    }
+  ],
+  "selectedDesktopSmaliProvenance": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "bytes": 23478,
+      "sha256": "33f46aca35c265672ecb65feb90085590f3ba08f3262a8dc0a94fa3861587fba",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "bytes": 12070,
+      "sha256": "5f2d08fd211d52bb3da5169a27f6d66b720a2eece596aac5e82fcae452f78837",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "bytes": 6121,
+      "sha256": "334c0964a586640149baf0d026052a2fff0acaf0e5cc708716b945c12e475f26",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "bytes": 6597,
+      "sha256": "0169a632db74d2407321a482e64246d7472fbf45e9c67b7303f3123d9973ef76",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "bytes": 4690,
+      "sha256": "9da2d4be6648b3325671731aabd6bc730914a309005cc6a5786d0c39aeacd6bc",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "bytes": 28726,
+      "sha256": "b6631a57f26765c8afb6d90f0c4e2f297ecf7187a92a9bd1a42158f88ee35b9d",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.smali",
+      "bytes": 2282,
+      "sha256": "15bac4fd18303f19d0a5192d21e637b0acf279f77b357353d11d76c37af76192",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "bytes": 12678,
+      "sha256": "31898b7e4cbdeac8b6f3f4f86a48c5a9cd39d0f3cb4a1638a7c96afaa835f4ec",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.smali",
+      "bytes": 1408,
+      "sha256": "d3b2a585e5dd99f4460ae1411e7a084266ed8ed1b80081b88bfedac4b199f72d",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "bytes": 85305,
+      "sha256": "52dc8d47d35a448a894b733ccf88d483395cc237291b13ece5e49ecea73ae4f8",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$NeteaseState.smali",
+      "bytes": 8410,
+      "sha256": "98a0d516e318c54a030eb80d466e1a769f4ca896e4afdb27ddeb7b24217f356f",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+      "bytes": 4598,
+      "sha256": "fcc3823a8e311aa4e0efd1b2a8bce33a93c52a905463054bb5f52537759e3f6b",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+      "bytes": 5469,
+      "sha256": "f4cad472e0454e745246dda274f8b5d023a9db5b2fa0c29b867e1c267c9725a0",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+      "bytes": 6722,
+      "sha256": "6d5ea5865f24b65afef679331513a58b7f9ab2cce8b6ad8b2bd22feebc3c71de",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+      "bytes": 9484,
+      "sha256": "402ea36b5df1642adae6a3fc081e8091bf54db65de241b47930be7a6e42582fb",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.smali",
+      "bytes": 658,
+      "sha256": "15ca71ec81e03ea5194943256f4a8f5244bedd4bad27282196f8dd14f8a6812e",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+      "bytes": 114354,
+      "sha256": "b301effecd7407684d85e3b010effa0e9445f4de99e1bf9a22542424bafdc627",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$1.smali",
+      "bytes": 1864,
+      "sha256": "d79b98bd755fade4973fc65ba0bb3d14ee7c913d089e54b4b00825a370ace44f",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample.smali",
+      "bytes": 9783,
+      "sha256": "c8cc1e4a6eee87d74762150b0c1ff22238d9da6fd5321b9bd68077d4a23231a3",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1.smali",
+      "bytes": 9067,
+      "sha256": "4d4cd14d850b0ea9666190fc07215f18539b798611c8c962d2c0e595b73f14dc",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch.smali",
+      "bytes": 10247,
+      "sha256": "b56ea37d31d07693f8b5c08727b9c22b64cedf3be1df0b5e45e68f7d809bad83",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.smali",
+      "bytes": 112203,
+      "sha256": "0834940e83b70ed83f20459dd5623c1276f3d96a007c8ad93419bfaeef577c74",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1.smali",
+      "bytes": 843,
+      "sha256": "ffc9bae48093c14503b9e31d43587e67989ce9577a89439857047eeba9718c99",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$2.smali",
+      "bytes": 7664,
+      "sha256": "3372f1b10d3ca03697424135bb580ce34db9a35c156959c4317ce1960e75b988",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3.smali",
+      "bytes": 2308,
+      "sha256": "d42b147c86efd658d99788f365643af9c966209d052a6095ea155b805305aa57",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$4.smali",
+      "bytes": 2644,
+      "sha256": "b99247c1ee5597582c17527f3f8ca98b655d68dd467af544d425e2937e03becb",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$5.smali",
+      "bytes": 3584,
+      "sha256": "0973406838c3f68a16d73d61e3dc459ae19dfe4428d39fdce9c9ad8e738c7077",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease.smali",
+      "bytes": 3533,
+      "sha256": "ca34f903307cdfb559ea18fcb47b8736c969601ad4c24c4be21d90bcb2e8e260",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverLease.smali",
+      "bytes": 1223,
+      "sha256": "32418fe02f18a6c2691923e1d92f17c81c41e695e3fa923faa9a1e5d09f1271b",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration.smali",
+      "bytes": 1868,
+      "sha256": "25f7127a24702cec844919d158d3ce391a9f857ecab03c2f640032422a9daf04",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice.smali",
+      "bytes": 4054,
+      "sha256": "d97e3e59f9e118ba7d27bb29be714be89e465210ed3633fd6c40cce5cab89009",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$PackageReceiver.smali",
+      "bytes": 6272,
+      "sha256": "e5464a854a8c8c9b13eb5c7d057e70ed18b2d5f81fe32c02e6ef4294fe9d02fe",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink.smali",
+      "bytes": 2434,
+      "sha256": "40fd10a56b387b2ab70da7d80809275ff79e945f160c7e6e9aba33bc3cd72220",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "bytes": 287676,
+      "sha256": "029496f8efd58eb8fd621ede0268a8eca26047343411b4da372b8c4e0e7b9c1d",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/of/mediaserver/hz/aidl/IMediaSourceCommonCMDAidlInterface.smali",
+      "bytes": 11393,
+      "sha256": "68a3a67cb45faadd8df81d7b1b33e60c7db47eee3036ef070e996458efb09ab5",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/of/mediaserver/hz/HzMediaInfo.smali",
+      "bytes": 18500,
+      "sha256": "0fed8db56b1697400f2374a1b8280e4fc9176d10bbafb6e00a5a85832816109e",
+      "role": "selected_from_actual_mounted_apk"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-smali3/of/mediaserver/hz/IAudioSourceInfoInterface.smali",
+      "bytes": 1853,
+      "sha256": "8cc6b7dfb2aed59e1a97dadb4b2e5116c454097e924abb528205a3dc611bff6d",
+      "role": "selected_from_actual_mounted_apk"
+    }
+  ],
+  "contextualLaterProductionSource": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/target/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 27195,
+      "sha256": "af7b84f6001a540997e7983ae8fca7b4844c1c748115f41f4bf2c381c3b1a592",
+      "role": "later_static_source_not_V223_runtime_evidence"
+    }
+  ],
+  "toolPins": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.tools/apktool/apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.tools/app-enhance/scripts/RuntimeDex.java",
+      "bytes": 1503,
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/local-tools.json",
+      "bytes": 516,
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    },
+    {
+      "path": "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt.exe",
+      "bytes": 2033816,
+      "sha256": "1dd5ddd47b124514a2f3921edfdd6c9888bcbdb0a15fc0a6e425983b1d41addf"
+    },
+    {
+      "path": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe",
+      "bytes": 50208,
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    {
+      "path": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/javac.exe",
+      "bytes": 24136,
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    },
+    {
+      "path": "E:/WorkBuddy/resources/vendor/python/python.exe",
+      "bytes": 91648,
+      "sha256": "ec8139feb5012b12a531196f257fddf53668f0109918d5d44ffa195cf352fdd6"
+    }
+  ],
+  "skillPins": [
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/SKILL.md",
+      "bytes": 6686,
+      "sha256": "7711bee5b4c983ef7bb45c7537ba8836d8c856d696e5a8e8ecc5ad453082955e"
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/sop.md",
+      "bytes": 6176,
+      "sha256": "088d4d9cfe37d4f83248569332ef0ea9a4ec58b0baa5b297ba1c00c758d1f28d"
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/app-enhance/references/smali.md",
+      "bytes": 7112,
+      "sha256": "0159e12a17cc8e3eb07f2357310e309b1a8b9052cb269d7033661a5185263f23"
+    },
+    {
+      "path": "C:/Users/W/.agents/skills/systematic-debugging/SKILL.md",
+      "bytes": 9174,
+      "sha256": "1ed68c50a15f94d93902822f55f619e20ecea0214cc73d343610b329f63b6df8"
+    },
+    {
+      "path": "C:/Users/W/.codex/plugins/cache/openai-api-curated/superpowers/d420d130/skills/verification-before-completion/SKILL.md",
+      "bytes": 3646,
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3"
+    }
+  ],
+  "analysisArtifactPins": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/command-dispatch-methods.txt",
+      "bytes": 14431,
+      "sha256": "a53ea9b6ba7e15c5c93dfe9ed717431f0f6db9967e2fae5f6b6a194cefefdbb5"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/compact_flows.py",
+      "bytes": 366,
+      "sha256": "87677bac3d0b87813dedcac910f4127eb372f7b697a652f14340fd251e8a15df"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/compat-api21.txt",
+      "bytes": 2931,
+      "sha256": "bf28cb3b9084409abef9a947e2102298fec953b475522e8ce823e101d66da8d9"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/compat-methods.txt",
+      "bytes": 11730,
+      "sha256": "2ecbb9b7473e61b4e1ccbde33771236738eb081466e261bc0e212b508706dabd"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-follow-read.txt",
+      "bytes": 25973,
+      "sha256": "5a9ea6b705d55fd42fa4668e935de1bcd3bc15a54cf1cac1d6d6bc63b994eaf9"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-netease-references.tsv",
+      "bytes": 31880,
+      "sha256": "55908db295f61401d37347162c043e7c8dabfffba5917435f9ff633b3e500c98"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-oem-methods.txt",
+      "bytes": 11393,
+      "sha256": "1003ee7a633eb290476311c71030c1b9bd09339cea4ca6f14a5ba3c00462b36c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/desktop-oem-runtime.txt",
+      "bytes": 18389,
+      "sha256": "d5a8adb2acd4b70b74fa6912046b8f3d68b31bce3256f1b991f2ca582217150c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/DexQuery.java",
+      "bytes": 2362,
+      "sha256": "2291d93f391e831b6afd17631ac2a81c05ae2563daa6b39dff86c3e79477b6ef"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/exit-dynamic-references.tsv",
+      "bytes": 15998,
+      "sha256": "709b65105269e84a12384bec29fac71c495468db93acf0343b285389b40bd346"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/exit-methods.txt",
+      "bytes": 7624,
+      "sha256": "07a9ed65ac2ae255478312f92bee1442d4197a0355e494dca410a5d228ebaf30"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/finalize_report.py",
+      "bytes": 29125,
+      "sha256": "6f8d9f29f4531c4df1d05f507126ad6fd8d0c2597bde4142546c07c7b68e10e1"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/inspect_flows.py",
+      "bytes": 1701,
+      "sha256": "061a8eac16e5b3a795a10413dd842c71ed03614a15c9c0ee2ee1f73bc1375e98"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/lifecycle-references.tsv",
+      "bytes": 43631,
+      "sha256": "8df726db8ecc48f10ad4d3ca91d61192d6d53996666cfdb9cfe065efb5230649"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/manifest-tree.txt",
+      "bytes": 44765,
+      "sha256": "42e540bdf4b401ccb9022098e1b2d4d425ed92c6c37ab6ae692137705762c1a1"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/media-references.tsv",
+      "bytes": 110469,
+      "sha256": "b08a7ffbf490751822d518d69d742807762837dd176abefd43bbdecbe4ce7338"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/owner-publish-methods.txt",
+      "bytes": 36835,
+      "sha256": "ca397adbc2a9151aa10e44d029a2a6b3dc8eee3cfd91213d74069e74de6dbb1c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/owner-reflection-references.tsv",
+      "bytes": 1721047,
+      "sha256": "7c3fe8991075c834ab6f9fbdc15ceb934cec803f8e0daa5f183a4534376358c6"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/prepare.py",
+      "bytes": 1651,
+      "sha256": "65e4fc28ca950d4bdb2449d88c1ebe9bf5e31562931788a66cba6cae2274305c"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/READ-PINS.ndjson",
+      "bytes": 15099,
+      "sha256": "959f2ce306535ab24c4417f0ee290744b699242c6a5f81901f6c40eb3728d419"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/read_methods.py",
+      "bytes": 1057,
+      "sha256": "c424bcc85d686aa2103d5ba2430200e44451bee282d98d75b5f12a8816dce772"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/SelectDex.java",
+      "bytes": 1000,
+      "sha256": "304ab5eae25f7723152e953e6dfc0c3fbdab1855da156bad493c08878c25e4b3"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/session-callback-methods.txt",
+      "bytes": 11972,
+      "sha256": "e073c62d5e17f09053fb8931efe5a260fd011153c515e48367a50cdf460d15e6"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/session-parameter-flow.txt",
+      "bytes": 43458,
+      "sha256": "1be0955d5f07c60ee12f62a8f42a4f76af7da39196a54a19734c10383452931b"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/startup-y.txt",
+      "bytes": 20288,
+      "sha256": "b5f3b000402b88932b24b8ec98950acc8c768425097be514d3756e6e890a090d"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/verify_report.py",
+      "bytes": 5419,
+      "sha256": "2a68dd35c59648b0788f109e6d47057fd10b0b69074a039d02010016479bee26"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/ZIP-INVENTORY.json",
+      "bytes": 33558,
+      "sha256": "485cfdb8b0c183adef3b6bdec9294587c57b52380db68632a94eaaae2ea8be6c"
+    }
+  ]
+}

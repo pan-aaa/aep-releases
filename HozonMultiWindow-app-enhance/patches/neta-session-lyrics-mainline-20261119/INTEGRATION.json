@@ -1,0 +1,68 @@
+{
+  "status": "neta_session_lyrics_static_integration_verified",
+  "sources": 49,
+  "generatedClasses": 211,
+  "generation": {
+    "path": ".work/feature-generation-e2si7wfg/report.json",
+    "sha256": "929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de"
+  },
+  "rawChangedClasses": 14,
+  "semanticChangedClasses": 11,
+  "addedClasses": [
+    "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input;",
+    "Lcom/hozonauto/netahome/dockcard/media/NetaSessionLyrics;"
+  ],
+  "actualHostDefinitions": 11316,
+  "sdkDefinitions": 6270,
+  "strictReadbackEqual": true,
+  "assembledDexSha256": "ae9d55a6c6ff6ce514577ac70f5fb8c0130019810da4de653869b235b04dafc5",
+  "generatedReviews": [
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/standards/GENERATED-RECEPTION.json",
+      "sha256": "ce6043a54bd4509e9966c1f03f703cff773f90de2894eaebc0e9bd66ea1d859b"
+    },
+    {
+      "path": "patches/neta-session-lyrics-review-20261119/spec/GENERATED-RECEPTION.json",
+      "sha256": "672d77159943e5e4982e3cf38d727a2a90be08ac45bdc0350910b7080458c5a2"
+    }
+  ],
+  "productionInputs": 14737,
+  "changedProductionInputs": [
+    "metadata/release-plan.json",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/ExternalLyrics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics$Input.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.smali",
+    "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.smali",
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java"
+  ],
+  "cumulativeAllowedChanges": 252,
+  "historicalProtected": 14,
+  "historicalHostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "unrelatedFilesPreserved": 3,
+  "reviewed": false,
+  "releaseApproved": false,
+  "fullApkBuilt": false,
+  "runtimeVerified": false,
+  "incidentRootCauseConfirmed": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0
+}

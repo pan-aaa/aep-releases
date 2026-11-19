@@ -1,0 +1,1 @@
+Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\.work\feature-generation-e2si7wfg\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\.work\feature-generation-e2si7wfg\java-home -XX:-UsePerfData

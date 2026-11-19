@@ -1,0 +1,628 @@
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/iot/app/startup/MediaSessionInitTask.smali SHA256 7ec4af35efc97ac97eac920ad20c13ab696099afa0b8258cf2658d576933e120 LINE 47
+.method public includeProcess()Ljava/util/List;
+48: .registers 4
+59: const/4 v0, 0x1
+62: new-array v1, v0, [Ljava/lang/Integer;
+66: const/4 v2, 0x0
+69: invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+74: move-result-object v0
+77: aput-object v0, v1, v2
+81: invoke-static {v1}, Lkotlin/collections/CollectionsKt;->arrayListOf([Ljava/lang/Object;)Ljava/util/ArrayList;
+86: move-result-object v0
+89: return-object v0
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/iot/app/startup/MediaSessionInitTask.smali SHA256 7ec4af35efc97ac97eac920ad20c13ab696099afa0b8258cf2658d576933e120 LINE 92
+.method public init()V
+93: .registers 4
+96: const-string v0, "MediaSessionInitTask init"
+100: invoke-static {p0, v0}, Ltc/d;->a(Lcom/netease/cloudmusic/core/startup/StartupTask;Ljava/lang/String;)V
+105: sget-object v0, Lvc/g;->a:Lvc/g;
+109: invoke-static {}, Lcom/netease/cloudmusic/common/ApplicationWrapper;->getInstance()Lcom/netease/cloudmusic/common/ApplicationWrapper;
+114: move-result-object v1
+117: const-string v2, "getInstance()"
+121: invoke-static {v1, v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullExpressionValue(Ljava/lang/Object;Ljava/lang/String;)V
+126: invoke-virtual {v0, v1}, Lvc/g;->C(Landroid/content/Context;)V
+131: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g.smali SHA256 636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961 LINE 3424
+.method private final W(Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;Ljava/lang/Boolean;)V
+3425: .registers 20
+3428: move-object/from16 v1, p2
+3432: new-instance v0, Landroid/support/v4/media/session/PlaybackStateCompat$Builder;
+3436: invoke-direct {v0}, Landroid/support/v4/media/session/PlaybackStateCompat$Builder;-><init>()V
+3441: sget-object v2, Lti/h;->a:Lti/h;
+3445: invoke-virtual {v2}, Lti/h;->j()I
+3450: move-result v3
+3453: int-to-long v3, v3
+3456: sput-object p1, Lvc/g;->i:Lcom/netease/cloudmusic/player/PlayState;
+3460: sget-object v5, Lvc/g$a;->$EnumSwitchMapping$0:[I
+3464: invoke-virtual/range {p1 .. p1}, Ljava/lang/Enum;->ordinal()I
+3469: move-result v6
+3472: aget v5, v5, v6
+3476: const/4 v7, 0x6
+3479: const/4 v8, 0x5
+3482: const/4 v9, 0x4
+3485: const/4 v10, 0x3
+3488: const/4 v11, 0x2
+3491: const/4 v12, 0x1
+3494: const/4 v13, 0x0
+3497: const/4 v14, 0x0
+3500: if-eq v5, v12, :cond_3d
+3504: if-eq v5, v11, :cond_38
+3508: if-eq v5, v10, :cond_34
+3512: if-eq v5, v9, :cond_30
+3516: if-eq v5, v8, :cond_2d
+3520: move-object v5, v14
+3523: const/4 v15, 0x0
+3526: goto :goto_3f
+3529: :cond_2d
+3530: move-object v5, v14
+3533: const/4 v15, 0x1
+3536: goto :goto_3f
+3539: :cond_30
+3540: const-string v5, "onPause"
+3544: const/4 v15, 0x2
+3547: goto :goto_3f
+3550: :cond_34
+3551: const-string v5, "onPlay"
+3555: const/4 v15, 0x3
+3558: goto :goto_3f
+3561: :cond_38
+3562: const-string v5, "onPrepared"
+3566: const/16 v15, 0x8
+3570: goto :goto_3f
+3573: :cond_3d
+3574: move-object v5, v14
+3577: const/4 v15, 0x6
+3580: :goto_3f
+3581: invoke-virtual {v2}, Lti/h;->h()Lti/k;
+3586: move-result-object v2
+3589: invoke-virtual {v2}, Lti/k;->g()F
+3594: move-result v2
+3597: invoke-virtual {v0, v15, v3, v4, v2}, Landroid/support/v4/media/session/PlaybackStateCompat$Builder;->setState(IJF)Landroid/support/v4/media/session/PlaybackStateCompat$Builder;
+3602: invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat$Builder;->build()Landroid/support/v4/media/session/PlaybackStateCompat;
+3607: move-result-object v0
+3610: :try_start_4e
+3611: sget-object v2, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+3615: if-nez v2, :cond_58
+3619: const-string v2, "mediaSession"
+3623: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+3628: goto :goto_59
+3631: :cond_58
+3632: move-object v14, v2
+3635: :goto_59
+3636: invoke-virtual {v14, v0}, Landroid/support/v4/media/session/MediaSessionCompat;->setPlaybackState(Landroid/support/v4/media/session/PlaybackStateCompat;)V
+3637: :try_end_5c
+3638: .catch Ljava/lang/IllegalStateException; {:try_start_4e .. :try_end_5c} :catch_7b
+3639: .catchall {:try_start_4e .. :try_end_5c} :catchall_5d
+3644: goto :goto_98
+3647: :catchall_5d
+3648: move-exception v0
+3651: sget-object v2, Lve/i;->a:Lve/i;
+3655: sget-object v14, Lvc/g;->b:Ljava/lang/String;
+3659: invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+3664: move-result-object v0
+3667: new-instance v15, Ljava/lang/StringBuilder;
+3671: invoke-direct {v15}, Ljava/lang/StringBuilder;-><init>()V
+3676: const-string v6, "updateMediaPlayState setPlaybackState Throwable: "
+3680: invoke-virtual {v15, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3685: invoke-virtual {v15, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3690: invoke-virtual {v15}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+3695: move-result-object v0
+3698: invoke-virtual {v2, v14, v0}, Lve/i;->a(Ljava/lang/String;Ljava/lang/String;)V
+3703: goto :goto_98
+3706: :catch_7b
+3707: move-exception v0
+3710: sget-object v2, Lve/i;->a:Lve/i;
+3714: sget-object v6, Lvc/g;->b:Ljava/lang/String;
+3718: invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+3723: move-result-object v0
+3726: new-instance v14, Ljava/lang/StringBuilder;
+3730: invoke-direct {v14}, Ljava/lang/StringBuilder;-><init>()V
+3735: const-string v15, "updateMediaPlayState setPlaybackState IllegalStateException error: "
+3739: invoke-virtual {v14, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3744: invoke-virtual {v14, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+3749: invoke-virtual {v14}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+3754: move-result-object v0
+3757: invoke-virtual {v2, v6, v0}, Lve/i;->a(Ljava/lang/String;Ljava/lang/String;)V
+3762: :goto_98
+3763: if-nez v1, :cond_9b
+3767: return-void
+3770: :cond_9b
+3771: sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+3775: move-object/from16 v2, p3
+3779: invoke-static {v2, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+3784: move-result v0
+3787: if-eqz v0, :cond_a6
+3791: return-void
+3794: :cond_a6
+3795: if-eqz v5, :cond_14a
+3799: sget-object v0, Lcom/netease/cloudmusic/utils/s0;->a:Lcom/netease/cloudmusic/utils/s0;
+3803: invoke-virtual {v0}, Lcom/netease/cloudmusic/utils/s0;->c()Lcom/netease/appservice/service/IIotServer;
+3808: move-result-object v0
+3811: if-eqz v0, :cond_14a
+3815: const/16 v2, 0xa
+3819: new-array v2, v2, [Lkotlin/Pair;
+3823: const-string v6, "musicInfoId"
+3827: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+3832: move-result-object v14
+3835: invoke-static {v6, v14}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3840: move-result-object v6
+3843: aput-object v6, v2, v13
+3847: invoke-static/range {p2 .. p2}, Lcom/netease/iot/base/ext/ConvertMusicInfoExtKt;->a(Lcom/netease/cloudmusic/player/IAudioInfo;)Z
+3852: move-result v6
+3855: invoke-static {v6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+3860: move-result-object v6
+3863: const-string v13, "isVoice"
+3867: invoke-static {v13, v6}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3872: move-result-object v6
+3875: aput-object v6, v2, v12
+3879: const-string v6, "name"
+3883: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioName()Ljava/lang/String;
+3888: move-result-object v12
+3891: invoke-static {v6, v12}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3896: move-result-object v6
+3899: aput-object v6, v2, v11
+3903: const-string v6, "albumUrl"
+3907: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioCover()Ljava/lang/String;
+3912: move-result-object v11
+3915: invoke-static {v6, v11}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3920: move-result-object v6
+3923: aput-object v6, v2, v10
+3927: sget-object v6, Lvc/g;->a:Lvc/g;
+3931: invoke-virtual {v6, v1}, Lvc/g;->s(Lcom/netease/cloudmusic/player/IAudioInfo;)Ljava/lang/String;
+3936: move-result-object v10
+3939: const-string v11, "author"
+3943: invoke-static {v11, v10}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3948: move-result-object v10
+3951: aput-object v10, v2, v9
+3955: const-string v9, "position"
+3959: invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+3964: move-result-object v3
+3967: invoke-static {v9, v3}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+3972: move-result-object v3
+3975: aput-object v3, v2, v8
+3979: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioDuration()J
+3984: move-result-wide v3
+3987: invoke-static {v3, v4}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+3992: move-result-object v3
+3995: const-string v4, "duration"
+3999: invoke-static {v4, v3}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+4004: move-result-object v3
+4007: aput-object v3, v2, v7
+4011: const-string v3, "album"
+4015: invoke-virtual {v6, v1}, Lvc/g;->r(Lcom/netease/cloudmusic/player/IAudioInfo;)Ljava/lang/String;
+4020: move-result-object v1
+4023: invoke-static {v3, v1}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+4028: move-result-object v1
+4031: const/4 v3, 0x7
+4034: aput-object v1, v2, v3
+4038: sget-object v1, Lti/h;->a:Lti/h;
+4042: invoke-virtual {v1}, Lti/h;->h()Lti/k;
+4047: move-result-object v1
+4050: invoke-virtual {v1}, Lti/k;->g()F
+4055: move-result v1
+4058: invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+4063: move-result-object v1
+4066: const-string v3, "speed"
+4070: invoke-static {v3, v1}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+4075: move-result-object v1
+4078: const/16 v3, 0x8
+4082: aput-object v1, v2, v3
+4086: const-string v1, "mode"
+4090: sget-object v3, Lvc/g;->k:Ljava/lang/Integer;
+4094: invoke-static {v1, v3}, Lkotlin/TuplesKt;->to(Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+4099: move-result-object v1
+4102: const/16 v3, 0x9
+4106: aput-object v1, v2, v3
+4110: invoke-static {v2}, Lkotlin/collections/MapsKt;->mapOf([Lkotlin/Pair;)Ljava/util/Map;
+4115: move-result-object v1
+4118: invoke-interface {v0, v5, v1}, Lcom/netease/appservice/service/IIotServer;->sendDirective(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/Object;
+4123: :cond_14a
+4124: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g.smali SHA256 636aa8b8125a18d3ac0ec5fc257dd1176f3fb2beed1e66c9bda7a175e1c3a961 LINE 4592
+.method public final C(Landroid/content/Context;)V
+4593: .registers 8
+4596: const-string v0, "context"
+4600: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+4605: new-instance v0, Landroid/support/v4/media/session/MediaSessionCompat;
+4609: const-string v1, "SessionTag"
+4613: invoke-direct {v0, p1, v1}, Landroid/support/v4/media/session/MediaSessionCompat;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+4618: sput-object v0, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4622: const/4 v1, 0x3
+4625: invoke-virtual {v0, v1}, Landroid/support/v4/media/session/MediaSessionCompat;->setFlags(I)V
+4630: invoke-static {}, Luc/b;->e()Lcom/netease/cloudmusic/iot/common/config/meta/IotCarConfigAbilityInfo;
+4635: move-result-object v0
+4638: invoke-virtual {v0}, Lcom/netease/cloudmusic/iot/common/config/meta/IotCarConfigAbilityInfo;->getHandleMediaButtonEvent()Z
+4643: move-result v0
+4646: if-eqz v0, :cond_21
+4650: sget-object v0, Lcom/netease/cloudmusic/iot/mediacenter/MediaButtonEventReceiver;->f:Lcom/netease/cloudmusic/iot/mediacenter/MediaButtonEventReceiver$a;
+4654: invoke-virtual {v0}, Lcom/netease/cloudmusic/iot/mediacenter/MediaButtonEventReceiver$a;->a()V
+4659: :cond_21
+4660: sget-object v0, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4664: const/4 v1, 0x0
+4667: const-string v2, "mediaSession"
+4671: if-nez v0, :cond_2c
+4675: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+4680: move-object v0, v1
+4683: :cond_2c
+4684: const/4 v3, 0x1
+4687: invoke-virtual {v0, v3}, Landroid/support/v4/media/session/MediaSessionCompat;->setRatingType(I)V
+4692: sget-object v0, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4696: if-nez v0, :cond_38
+4700: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+4705: move-object v0, v1
+4708: :cond_38
+4709: const/16 v4, 0x2731
+4713: invoke-direct {p0, p1, v4}, Lvc/g;->A(Landroid/content/Context;I)Landroid/app/PendingIntent;
+4718: move-result-object p1
+4721: invoke-virtual {v0, p1}, Landroid/support/v4/media/session/MediaSessionCompat;->setSessionActivity(Landroid/app/PendingIntent;)V
+4726: sget-object p1, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4730: if-nez p1, :cond_49
+4734: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+4739: move-object p1, v1
+4742: :cond_49
+4743: sget-object v0, Lvc/g;->p:Lvc/g$b;
+4747: invoke-virtual {p1, v0}, Landroid/support/v4/media/session/MediaSessionCompat;->setCallback(Landroid/support/v4/media/session/MediaSessionCompat$Callback;)V
+4752: sget-object p1, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4756: if-nez p1, :cond_56
+4760: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+4765: move-object p1, v1
+4768: :cond_56
+4769: new-instance v0, Landroid/os/Bundle;
+4773: invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+4778: const-string v4, "key_netease_initialized"
+4782: invoke-static {}, Lp6/i;->a()Z
+4787: move-result v5
+4790: invoke-virtual {v0, v4, v5}, Landroid/os/Bundle;->putBoolean(Ljava/lang/String;Z)V
+4795: invoke-virtual {p1, v0}, Landroid/support/v4/media/session/MediaSessionCompat;->setExtras(Landroid/os/Bundle;)V
+4800: sget-object p1, Lvc/g;->c:Landroid/support/v4/media/session/MediaSessionCompat;
+4804: if-nez p1, :cond_6f
+4808: invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V
+4813: goto :goto_70
+4816: :cond_6f
+4817: move-object v1, p1
+4820: :goto_70
+4821: invoke-virtual {v1, v3}, Landroid/support/v4/media/session/MediaSessionCompat;->setActive(Z)V
+4826: sget-object p1, Lti/h;->a:Lti/h;
+4830: sget-object v0, Lvc/g;->q:Lvc/g$f;
+4834: invoke-virtual {p1, v0}, Lti/h;->c(Lcom/netease/cloudmusic/player/StateObserver;)V
+4839: sget-object p1, Lvc/j;->a:Lvc/j;
+4843: sget-object v0, Lvc/g;->r:Lvc/g$e;
+4847: invoke-virtual {p1, v0}, Lvc/j;->w(Lvc/k;)V
+4852: :try_start_81
+4853: sget-object p1, Lcom/netease/cloudmusic/service/AutomotiveService;->Companion:Lcom/netease/cloudmusic/service/AutomotiveService$Companion;
+4857: invoke-virtual {p1}, Lcom/netease/cloudmusic/service/AutomotiveService$Companion;->onMediaSessionCreate()V
+4858: :try_end_86
+4859: .catchall {:try_start_81 .. :try_end_86} :catchall_87
+4864: goto :goto_a4
+4867: :catchall_87
+4868: move-exception p1
+4871: sget-object v0, Lve/i;->a:Lve/i;
+4875: sget-object v1, Lvc/g;->b:Ljava/lang/String;
+4879: invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+4884: move-result-object p1
+4887: new-instance v2, Ljava/lang/StringBuilder;
+4891: invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+4896: const-string v3, "Failed to notify AutomotiveService: "
+4900: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+4905: invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+4910: invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+4915: move-result-object p1
+4918: invoke-virtual {v0, v1, p1}, Lve/i;->a(Ljava/lang/String;Ljava/lang/String;)V
+4923: :goto_a4
+4924: invoke-direct {p0}, Lvc/g;->H()V
+4929: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/ti/h.smali SHA256 03b593d91fc5d4426c22a20c01ef5c5f60911e004180ae7d644e7d9dfda919c9 LINE 476
+.method public c(Lcom/netease/cloudmusic/player/StateObserver;)V
+477: .registers 3
+480: const-string v0, "observer"
+484: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+489: invoke-virtual {p0}, Lti/h;->h()Lti/k;
+494: move-result-object v0
+497: invoke-virtual {v0, p1}, Lti/k;->b(Lcom/netease/cloudmusic/player/StateObserver;)V
+502: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/ti/k.smali SHA256 15ac115c0bdd8aac2a5da545a6523fbd8aeb16a44d6d2998754bc26b949e58ef LINE 967
+.method public final b(Lcom/netease/cloudmusic/player/StateObserver;)V
+968: .registers 3
+971: const-string v0, "observer"
+975: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+980: sget-object v0, Lcom/netease/cloudmusic/player/AudioAgent;->INSTANCE:Lcom/netease/cloudmusic/player/AudioAgent;
+984: invoke-virtual {v0, p1}, Lcom/netease/cloudmusic/player/AudioAgent;->addStateObserver(Lcom/netease/cloudmusic/player/StateObserver;)V
+989: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/player/AudioAgent.smali SHA256 260295207d012f0420330b25fee2ebc42093047776b214fed3d286813fe0a64d LINE 1506
+.method private final getAudioService()Lwi/u;
+1507: .registers 2
+1510: sget-object v0, Lcom/netease/cloudmusic/player/AudioAgent;->audioService$delegate:Lkotlin/Lazy;
+1514: invoke-interface {v0}, Lkotlin/Lazy;->getValue()Ljava/lang/Object;
+1519: move-result-object v0
+1522: check-cast v0, Lwi/u;
+1526: return-object v0
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/player/AudioAgent.smali SHA256 260295207d012f0420330b25fee2ebc42093047776b214fed3d286813fe0a64d LINE 3792
+.method public final addStateObserver(Lcom/netease/cloudmusic/player/StateObserver;)V
+3793: .registers 3
+3796: const-string v0, "observer"
+3800: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+3805: invoke-direct {p0}, Lcom/netease/cloudmusic/player/AudioAgent;->getAudioService()Lwi/u;
+3810: move-result-object v0
+3813: invoke-interface {v0, p1}, Lwi/u;->E(Lcom/netease/cloudmusic/player/StateObserver;)V
+3818: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/com/netease/cloudmusic/player/AudioAgent$c.smali SHA256 de4eaa0dfa164c909b8c0eeb20b674a1e8639fd6b0f12db4a8b5a9c6d335eb1b LINE 88
+.method public final b()Lwi/j0;
+89: .registers 2
+92: new-instance v0, Lwi/j0;
+96: invoke-direct {v0}, Lwi/j0;-><init>()V
+101: return-object v0
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/j0.smali SHA256 94ccddaed6e6e1651af5c812a4e21431521bdc00bd231edb16bb4c0b1311bb4e LINE 583
+.method public static final a0(Lcom/netease/cloudmusic/player/StateObserver;Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+584: .registers 4
+587: const-string v0, "$it"
+591: invoke-static {p0, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+596: const-string v0, "$playState"
+600: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+605: invoke-interface {p0, p1}, Lcom/netease/cloudmusic/player/StateObserver;->onPlayStateChanged(Lcom/netease/cloudmusic/player/PlayState;)V
+610: invoke-interface {p0, p1, p2}, Lcom/netease/cloudmusic/player/StateObserver;->onPlayStateChangedWithAudioInfo(Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+615: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/j0.smali SHA256 94ccddaed6e6e1651af5c812a4e21431521bdc00bd231edb16bb4c0b1311bb4e LINE 1485
+.method public E(Lcom/netease/cloudmusic/player/StateObserver;)V
+1486: .registers 3
+1489: const-string v0, "observer"
+1493: invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+1498: iget-object v0, p0, Lwi/j0;->f:Ljava/util/List;
+1502: invoke-interface {v0, p1}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+1507: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/j0.smali SHA256 94ccddaed6e6e1651af5c812a4e21431521bdc00bd231edb16bb4c0b1311bb4e LINE 2660
+.method public final V(Lcom/netease/cloudmusic/player/PlayState;)V
+2661: .registers 8
+2664: invoke-virtual {p0}, Lwi/j0;->O()Ljava/lang/String;
+2669: move-result-object v0
+2672: const-string v1, "notifyPlayStateChanged curAudioInfo = "
+2676: invoke-static {v1}, Lwi/x0;->a(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2681: move-result-object v1
+2684: iget-object v2, p0, Lwi/j0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+2688: const/4 v3, 0x0
+2691: if-eqz v2, :cond_14
+2695: invoke-interface {v2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+2700: move-result-object v2
+2703: goto :goto_15
+2706: :cond_14
+2707: move-object v2, v3
+2710: :goto_15
+2711: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2716: const/16 v2, 0x5b
+2720: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+2725: iget-object v2, p0, Lwi/j0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+2729: if-eqz v2, :cond_26
+2733: invoke-interface {v2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioName()Ljava/lang/String;
+2738: move-result-object v2
+2741: goto :goto_27
+2744: :cond_26
+2745: move-object v2, v3
+2748: :goto_27
+2749: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2754: const-string v2, "], br= "
+2758: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2763: iget-object v2, p0, Lwi/j0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+2767: if-eqz v2, :cond_3c
+2771: invoke-interface {v2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioBitrate()J
+2776: move-result-wide v4
+2779: invoke-static {v4, v5}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+2784: move-result-object v2
+2787: goto :goto_3d
+2790: :cond_3c
+2791: move-object v2, v3
+2794: :goto_3d
+2795: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+2800: const-string v2, ", id.HashCode="
+2804: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2809: iget-object v2, p0, Lwi/j0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+2813: if-eqz v2, :cond_58
+2817: invoke-interface {v2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+2822: move-result-object v2
+2825: if-eqz v2, :cond_58
+2829: invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
+2834: move-result v2
+2837: invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+2842: move-result-object v2
+2845: goto :goto_5a
+2848: :cond_58
+2849: const-string v2, ""
+2853: :goto_5a
+2854: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+2859: const-string v2, " playState = "
+2863: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+2868: invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+2873: invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+2878: move-result-object v1
+2881: const/4 v2, 0x4
+2884: invoke-static {v0, v1, v3, v2, v3}, Lcom/netease/cloudmusic/player/utils/PlayerLogUtils;->i$default(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
+2889: iget-object v0, p0, Lwi/j0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+2893: if-eqz v0, :cond_75
+2897: invoke-interface {v0}, Lcom/netease/cloudmusic/player/IAudioInfo;->snapshot()Lcom/netease/cloudmusic/player/IAudioInfo;
+2902: move-result-object v3
+2905: :cond_75
+2906: invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+2911: move-result-object v0
+2914: invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+2919: move-result-object v1
+2922: if-ne v0, v1, :cond_98
+2926: iget-object v0, p0, Lwi/j0;->f:Ljava/util/List;
+2930: invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+2935: move-result-object v0
+2938: :goto_85
+2939: invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+2944: move-result v1
+2947: if-eqz v1, :cond_b5
+2951: invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+2956: move-result-object v1
+2959: check-cast v1, Lcom/netease/cloudmusic/player/StateObserver;
+2963: invoke-interface {v1, p1}, Lcom/netease/cloudmusic/player/StateObserver;->onPlayStateChanged(Lcom/netease/cloudmusic/player/PlayState;)V
+2968: invoke-interface {v1, p1, v3}, Lcom/netease/cloudmusic/player/StateObserver;->onPlayStateChangedWithAudioInfo(Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+2973: goto :goto_85
+2976: :cond_98
+2977: iget-object v0, p0, Lwi/j0;->f:Ljava/util/List;
+2981: invoke-interface {v0}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+2986: move-result-object v0
+2989: :goto_9e
+2990: invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+2995: move-result v1
+2998: if-eqz v1, :cond_b5
+3002: invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+3007: move-result-object v1
+3010: check-cast v1, Lcom/netease/cloudmusic/player/StateObserver;
+3014: iget-object v2, p0, Lwi/j0;->k:Landroid/os/Handler;
+3018: new-instance v4, Lwi/d0;
+3022: invoke-direct {v4, v1, p1, v3}, Lwi/d0;-><init>(Lcom/netease/cloudmusic/player/StateObserver;Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+3027: invoke-virtual {v2, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+3032: goto :goto_9e
+3035: :cond_b5
+3036: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/wi/d0.smali SHA256 9cc6a9da81787466d01cd17a5258881298403fb2d92091f7b9b8c5d4e64a8000 LINE 44
+.method public final run()V
+45: .registers 4
+48: iget-object v0, p0, Lwi/d0;->a:Lcom/netease/cloudmusic/player/StateObserver;
+52: iget-object v1, p0, Lwi/d0;->b:Lcom/netease/cloudmusic/player/PlayState;
+56: iget-object v2, p0, Lwi/d0;->c:Lcom/netease/cloudmusic/player/IAudioInfo;
+60: invoke-static {v0, v1, v2}, Lwi/j0;->a0(Lcom/netease/cloudmusic/player/StateObserver;Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+65: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g$f.smali SHA256 5f389293564feb3ee2bf694aeba769a930e8aa3b6c2fa918d69f9f211ccc410e LINE 155
+.method public synthetic onPlayStateChanged(Lcom/netease/cloudmusic/player/PlayState;)V
+156: .registers 2
+159: invoke-static {p0, p1}, Lmi/c;->i(Lcom/netease/cloudmusic/player/StateObserver;Lcom/netease/cloudmusic/player/PlayState;)V
+164: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/vc/g$f.smali SHA256 5f389293564feb3ee2bf694aeba769a930e8aa3b6c2fa918d69f9f211ccc410e LINE 167
+.method public onPlayStateChangedWithAudioInfo(Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;)V
+168: .registers 24
+171: move-object/from16 v6, p1
+175: move-object/from16 v7, p2
+179: const-string v0, "playState"
+183: invoke-static {v6, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+188: sget-object v0, Lve/i;->a:Lve/i;
+192: invoke-static {}, Lvc/g;->f()Ljava/lang/String;
+197: move-result-object v1
+200: const/4 v8, 0x0
+203: if-eqz v7, :cond_17
+207: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+212: move-result-object v2
+215: goto :goto_18
+218: :cond_17
+219: move-object v2, v8
+222: :goto_18
+223: if-eqz v7, :cond_1f
+227: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioName()Ljava/lang/String;
+232: move-result-object v3
+235: goto :goto_20
+238: :cond_1f
+239: move-object v3, v8
+242: :goto_20
+243: sget-object v9, Lvc/g;->a:Lvc/g;
+247: invoke-virtual {v9}, Lvc/g;->w()Lcom/netease/cloudmusic/player/IAudioInfo;
+252: move-result-object v4
+255: if-eqz v4, :cond_2d
+259: invoke-interface {v4}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+264: move-result-object v4
+267: goto :goto_2e
+270: :cond_2d
+271: move-object v4, v8
+274: :goto_2e
+275: new-instance v5, Ljava/lang/StringBuilder;
+279: invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+284: const-string v10, "[updateMediaPlayState] playState="
+288: invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+293: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+298: const-string v10, ",audioId="
+302: invoke-virtual {v5, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+307: invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+312: const-string v2, ", audioName="
+316: invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+321: invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+326: const-string v2, ", curAudioId="
+330: invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+335: invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+340: invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+345: move-result-object v2
+348: invoke-virtual {v0, v1, v2}, Lve/i;->a(Ljava/lang/String;Ljava/lang/String;)V
+353: invoke-static/range {p1 .. p1}, Lvc/g;->j(Lcom/netease/cloudmusic/player/PlayState;)V
+358: if-eqz v7, :cond_b0
+362: const/4 v3, 0x0
+365: const/4 v4, 0x4
+368: const/4 v5, 0x0
+371: move-object v0, v9
+374: move-object/from16 v1, p1
+378: move-object/from16 v2, p2
+382: invoke-static/range {v0 .. v5}, Lvc/g;->X(Lvc/g;Lcom/netease/cloudmusic/player/PlayState;Lcom/netease/cloudmusic/player/IAudioInfo;Ljava/lang/Boolean;ILjava/lang/Object;)V
+387: sget-object v0, Lcom/netease/cloudmusic/player/PlayState;->PLAY:Lcom/netease/cloudmusic/player/PlayState;
+391: if-ne v6, v0, :cond_b0
+395: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+400: move-result-object v0
+403: invoke-virtual {v9}, Lvc/g;->w()Lcom/netease/cloudmusic/player/IAudioInfo;
+408: move-result-object v1
+411: if-eqz v1, :cond_7c
+415: invoke-interface {v1}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+420: move-result-object v8
+423: :cond_7c
+424: invoke-static {v0, v8}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+429: move-result v0
+432: if-eqz v0, :cond_a8
+436: invoke-virtual {v9}, Lvc/g;->D()Ljava/lang/Boolean;
+441: move-result-object v16
+444: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioId()Ljava/lang/String;
+449: move-result-object v10
+452: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioName()Ljava/lang/String;
+457: move-result-object v11
+460: invoke-virtual {v9, v7}, Lvc/g;->s(Lcom/netease/cloudmusic/player/IAudioInfo;)Ljava/lang/String;
+465: move-result-object v12
+468: invoke-virtual {v9, v7}, Lvc/g;->r(Lcom/netease/cloudmusic/player/IAudioInfo;)Ljava/lang/String;
+473: move-result-object v13
+476: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioDuration()J
+481: move-result-wide v14
+484: invoke-interface/range {p2 .. p2}, Lcom/netease/cloudmusic/player/IAudioInfo;->getAudioCover()Ljava/lang/String;
+489: move-result-object v17
+492: const/16 v18, 0x0
+496: const/16 v19, 0x0
+500: const/16 v20, 0x1
+504: invoke-static/range {v9 .. v20}, Lvc/g;->l(Lvc/g;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;ZZ)V
+509: goto :goto_b0
+512: :cond_a8
+513: invoke-virtual {v9, v7}, Lvc/g;->K(Lcom/netease/cloudmusic/player/IAudioInfo;)V
+518: sget-object v0, Lvc/j;->a:Lvc/j;
+522: invoke-virtual {v0, v7}, Lvc/j;->x(Lcom/netease/cloudmusic/player/IAudioInfo;)V
+527: :cond_b0
+528: :goto_b0
+529: return-void
+.end method
+
+FILE E:/muwindown/HozonMultiWindow-app-enhance/.work/netease-state-static-20261119/smali2/mi/c.smali SHA256 dd5dbc4941e3726be7e30d05edb1875fee479f2dd795204e562eb9e9abffabe9 LINE 72
+.method public static i(Lcom/netease/cloudmusic/player/StateObserver;Lcom/netease/cloudmusic/player/PlayState;)V
+73: .registers 2
+79: const-string p0, "playState"
+83: invoke-static {p1, p0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+88: return-void
+.end method
+

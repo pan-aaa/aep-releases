@@ -384,7 +384,7 @@
 
     monitor-enter v0
 
-    .line 79
+    .line 85
     :try_start_3
     invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
 
@@ -400,14 +400,14 @@
 
     return-object p0
 
-    .line 80
+    .line 86
     :cond_d
     :try_start_d
     invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;->inspect(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;
 
     move-result-object v1
 
-    .line 81
+    .line 87
     sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->FACTS:Ljava/util/LinkedHashMap;
 
     iget-object v3, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->key:Ljava/lang/String;
@@ -418,14 +418,14 @@
 
     check-cast v2, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;
 
-    .line 82
+    .line 88
     iget v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;->uid:I
 
     invoke-static {p0, p1, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceAvailability;->identityRejection(Landroid/content/Context;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;I)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 83
+    .line 89
     if-nez p0, :cond_25
 
     const/4 p1, 0x1
@@ -435,7 +435,7 @@
     :cond_25
     const/4 p1, 0x0
 
-    .line 84
+    .line 90
     :goto_26
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -469,7 +469,7 @@
 
     move-result-object v1
 
-    .line 85
+    .line 91
     if-nez p1, :cond_47
 
     :goto_46
@@ -498,7 +498,7 @@
 
     move-result-object p0
 
-    .line 86
+    .line 92
     if-eqz p1, :cond_61
 
     if-nez v2, :cond_5e
@@ -525,7 +525,7 @@
 
     move-result-object p0
 
-    .line 87
+    .line 93
     if-eqz p1, :cond_75
 
     if-nez v2, :cond_72
@@ -546,7 +546,7 @@
 
     move-result-object p0
 
-    .line 88
+    .line 94
     if-eqz p1, :cond_86
 
     if-eqz v2, :cond_86
@@ -573,12 +573,12 @@
     :try_end_90
     .catchall {:try_start_d .. :try_end_90} :catchall_92
 
-    .line 84
+    .line 90
     monitor-exit v0
 
     return-object p0
 
-    .line 78
+    .line 84
     :catchall_92
     move-exception p0
 
@@ -597,13 +597,13 @@
 
     monitor-enter v0
 
-    .line 71
+    .line 77
     :try_start_3
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->facts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;
 
     move-result-object p0
 
-    .line 72
+    .line 78
     const/4 v1, 0x3
 
     if-nez p0, :cond_10
@@ -644,7 +644,7 @@
 
     return-object p0
 
-    .line 70
+    .line 76
     :catchall_24
     move-exception p0
 
@@ -781,13 +781,13 @@
 
     monitor-enter v0
 
-    .line 75
+    .line 81
     :try_start_3
     invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->facts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;
 
     move-result-object p0
 
-    .line 76
+    .line 82
     if-nez p0, :cond_c
 
     const-string p0, "\u7b49\u5f85\u64ad\u653e\u5668\u8fde\u63a5"
@@ -804,7 +804,7 @@
 
     return-object p0
 
-    .line 74
+    .line 80
     :catchall_10
     move-exception p0
 
@@ -816,8 +816,55 @@
     throw p0
 .end method
 
+.method private static lyricStatus(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+    .registers 6
+
+    .line 69
+    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->facts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;
+
+    move-result-object p0
+
+    .line 70
+    if-eqz p0, :cond_25
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyrics:Ljava/lang/String;
+
+    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_25
+
+    .line 71
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
+
+    const-wide v2, 0x7fffffffffffffffL
+
+    cmp-long v0, v0, v2
+
+    if-gez v0, :cond_20
+
+    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
+
+    const-wide/16 v2, 0x1
+
+    add-long/2addr v0, v2
+
+    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
+
+    .line 72
+    :cond_20
+    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyrics:Ljava/lang/String;
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshExternalStatus()V
+
+    .line 74
+    :cond_25
+    return-void
+.end method
+
 .method public static declared-synchronized lyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
-    .registers 7
+    .registers 5
 
     const-class v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;
 
@@ -825,11 +872,6 @@
 
     .line 62
     :try_start_3
-    invoke-static {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->facts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;
-
-    move-result-object p0
-
-    .line 63
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -848,56 +890,71 @@
 
     move-result-object p1
 
-    .line 64
-    if-eqz p0, :cond_3b
+    invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->lyricStatus(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+    :try_end_19
+    .catchall {:try_start_3 .. :try_end_19} :catchall_1b
 
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyrics:Ljava/lang/String;
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v1
-
-    if-nez v1, :cond_3b
-
-    .line 65
-    iget-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
-
-    const-wide v3, 0x7fffffffffffffffL
-
-    cmp-long v1, v1, v3
-
-    if-gez v1, :cond_36
-
-    iget-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
-
-    const-wide/16 v3, 0x1
-
-    add-long/2addr v1, v3
-
-    iput-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyricGeneration:J
-
-    .line 66
-    :cond_36
-    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities$Facts;->lyrics:Ljava/lang/String;
-
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->refreshExternalStatus()V
-    :try_end_3b
-    .catchall {:try_start_3 .. :try_end_3b} :catchall_3d
-
-    .line 68
-    :cond_3b
+    .line 63
     monitor-exit v0
 
     return-void
 
     .line 61
-    :catchall_3d
+    :catchall_1b
     move-exception p0
 
-    :try_start_3e
+    :try_start_1c
     monitor-exit v0
-    :try_end_3f
-    .catchall {:try_start_3e .. :try_end_3f} :catchall_3d
+    :try_end_1d
+    .catchall {:try_start_1c .. :try_end_1d} :catchall_1b
+
+    throw p0
+.end method
+
+.method public static declared-synchronized sessionLyrics(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+    .registers 5
+
+    const-class v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;
+
+    monitor-enter v0
+
+    .line 66
+    :try_start_3
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "\u97f3\u6e90\u6b4c\u8bcd\uff1a"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;->lyricStatus(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+    :try_end_19
+    .catchall {:try_start_3 .. :try_end_19} :catchall_1b
+
+    .line 67
+    monitor-exit v0
+
+    return-void
+
+    .line 65
+    :catchall_1b
+    move-exception p0
+
+    :try_start_1c
+    monitor-exit v0
+    :try_end_1d
+    .catchall {:try_start_1c .. :try_end_1d} :catchall_1b
 
     throw p0
 .end method

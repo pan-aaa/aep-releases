@@ -1016,3 +1016,26 @@ C01 r2已应用状态之上，C02 r2固定五文件经两轴源码/工具零发�
 V226准备工具只作准备范围接收。业务聚合v1被两轴拒绝：root摘要绑定不完整且误读不存在generatedReviewPins。原件与拒绝保留，独占r2仅修为当前完整精确summary及integration.generatedReviewReception；两轴零发现，root接收器实际重核138/45输入exit0。未执行最终业务聚合/材料化/metadata应用/批准/冻结/完整构建。发行prefix仅独占草稿，未把仍开放事项写成已修复。
 
 车1新鲜只读证据属于11月18日V223/吒友0.0.10；设备消失后未重试、未拉到新播放器APK。本轮本地定点枚举仅见旧样本和0.0.9，不能替代0.0.10分析。歌名歌手不符、候选歧义、多个PLAYING/STATE_MISSING及自然冷启动/切源、暂停/滚动/吒友控制/SR真实验收仍开放，不作现场根因或运行通过声明。没有新APK/AEP、设备操作、播放控制、网络取词、单元测试、合成日志、推送或发布。结果docs/media-coldstart-intent-20261119.md；实际集成patches/coldstart-intent-mainline-20261118/INTEGRATION.json。
+
+
+## 2026-11-19 吒友原歌手与会话歌词正式静态集成
+
+用户继续要求修复并并行推进，root继续唯一生产/metadata/Git/共享日志写者，复用作者及Standards/Spec三名子代理。先只读取得车1实际源端APK与新日志：吒友0.0.13/code13 SHA f6692ab437fca1bc3123d7d31bb1d68966d0db6cc42560d2b98745869820c034，网易6.2.81/code6002081 SHA c8c533e19f4e3f0481bb19feaf1ce71f2f86a08ce715a49213955d3d9f394121。19:05车1实际挂载仍为V223 SHA9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481。原始设备材料留ignored .work，本轮正式集成阶段没有再次设备/播放操作。
+
+沿吒友实际smali证实歌词兼容开关把歌词行写入metadata.ARTIST，原Song.c歌手和整篇LRC另走MediaSession extras。四源最小适配分开原歌手身份头与文档门：actualLong1/三合法state/完整同ID/有界String/双头与metadata观测围栏；LRC额外ready和既有parser门。Browser保留raw对账，仅输出ARTIST副本且同raw/当前合格publication复用；源文档优先、退役旧Request/frame，撤销后同base保持媒体信息、恢复新本地代次；extras仅被动现场重读，显式音源歌词状态。权限/签名/成员/token/lease/播放/命令确认门保持。源V1没有revision/seq/发送时钟，不能证明原子性或未观察ABA；未把它接入严格逐事件协议。
+
+r1被两轴拒绝后修正普通无Identity路径投影语义回归及新增metadata资格读取RuntimeException外逸，旧拒绝保留。r2四源两轴source/tool P1/P2/P3均0，root复核124+33 pins；作者隔离49源211类、11314原host/6270SDK、API28严格回读通过，installedfalse。root实核63作者artifacts，正式apply exit0，只应用四Java精确前像/新增helper。
+
+原生产生成首尝试generate.py session22661 exit1，其子生成器exit2，.work/feature-generation-j12mij_7/report.json SHA75ad325ab7ae5da1a30ad29c5ec015fcf2b6dc03371d1c6151814c37c9a172cb，installedfalse。六实际命令含javap全0，D8 CreateProcess WinError206。root最初口头误称javap失败，随即据命令日志更正为D8；实测argv32814>32767，同类相对原work路径16778。新独占r2 adapter仅更改javap/D8类路径写法并记录执行自身pin，31原assert/require AST与run完整保持；原generator和所有过审工具/首失败证据不改。两轴TOOLS-R2-CHECK接受；root在Spec及自身等价复核后启动，Standards并行完成接收，无发现。
+
+正式generate_r2 session95269 exit0，明确总2attempt/仅1次成功安装生成类。报告.work/feature-generation-e2si7wfg/report.json SHA929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de，9命令0，49源211类逐字节同隔离r2。inspect_generated_r2 session62816 exit0：14raw/11canonical，2helper新增/0删除，197raw不变；三个Browser旧回调仅synthetic accessor重编号。validate_production_r2 session95118 exit0：11316实际宿主/6270SDK，ABI errors/unresolved空，五命令0，211类API28严格回读一致、生产未变；DEXae9d55a6c6ff6ce514577ac70f5fb8c0130019810da4de653869b235b04dafc5。生产REPORT SHA91cba4e89194f0091fad0a3d80c23a20a71c3e0e45da91570c25e0984044a75d。
+
+两轴实际GENERATED-RECEPTION acceptedtrue且P1/P2/P3均0，Standards ce6043a54bd4509e9966c1f03f703cff773f90de2894eaebc0e9bd66ea1d859b、Spec672d77159943e5e4982e3cf38d727a2a90be08ac45bdc0350910b7080458c5a2；root fresh核103 pins及必需工具/实际报告覆盖后接收。finalize_production_r2 session8554 exit0：14737完整生产输入，本轮仅4Java+14smali+1metadata，252累计允许项/14历史保护/三原无关dirty保持。release-plan只allowedChanges/featureGeneration变化，LF和reviewedfalse保持，版本仍V2.0.25，未批准发行。
+
+网易148固定输入/6对DEX/31参数流与暂停真实窗口调查等共207项由root核后接收。网易源端创建active不补初态、observer无回放、null audioInfo跳过真实发布等静态路径已证，但19:05现场具体因果candidate_not_proven，无安全桌面候选，null/竞争门不放宽。暂停18:20首次隐藏对应sleep/window/root_hidden，同doc12同position在24分56.666秒后重新DRAW，支持该外部窗口保文档，未证明五秒清词或验收OEM/新候选。两故障继续开放，不以调查完成记修复。
+
+本轮未新完整APK/AEP、安装、导入、重启、播放控制、单元测试、合成事件或发布。现车仍V223，新代码运行验收未完成；其他歌名歌手拒绝、候选不唯一、自然冷启动/跨源、暂停/滚动/吒友控件/专辑/SR仍开放或待验，出包条件未满足。已制定12项吒友真实验收矩阵，全部待执行。结果docs/media-neta-session-lyrics-20261119.md；完整静态集成patches/neta-session-lyrics-mainline-20261119/INTEGRATION.json。root继续准备精确文本清单提交，保留全部原失败/拒绝和无关修改。
+
+提交清单准备首次prepare_commit_r2在验证文本编码时exit1，未写manifest或暂存：真实javac中文弃用提示使用CP936。root保留原日志字节和失败工具，新独占r3只对4份明确path+SHA绑定的原javac诊断接受CP936并标记textEncoding，同时补入实际成功生成命令日志；其余文本仍UTF8，所有NUL/私钥/无关项围栏保持，生产无变化。
+
+提交清单prepare_commit_r3再次exit1，未写manifest或暂存：原私钥子串扫描命中prepare_commit.py源码中用于扫描的字节常量，并非检出实际PEM。保留r3，独占r4只改为逐行strip后精确匹配实际PEM头；NUL拒绝、4份固定CP936日志及其他全部范围/编码门保持。工具摘要与差异记COMMIT-PEM-LINE-ADAPTATION.json。用户文档同时移除正式生成与两轴工具接收之间的不准确先后断言。

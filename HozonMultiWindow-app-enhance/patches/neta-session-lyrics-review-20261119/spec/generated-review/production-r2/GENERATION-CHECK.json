@@ -1,0 +1,17 @@
+{
+  "generationAcceptedPendingActualValidation": true,
+  "generationSha256": "929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de",
+  "sources": 49,
+  "classes": 211,
+  "allInstalledClassHashesEqualFixedCandidate": true,
+  "adapterFieldsVerified": true,
+  "totalProductionGeneratorAttempts": 2,
+  "successfulInstallCount": 1,
+  "commandsPassed": 9,
+  "findings": [],
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "runtimeVerified": false,
+  "productionWritesByReviewer": false
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "patches/neta-session-lyrics-mainline-20261119/inspect_generated.py",
+    "snapshot": "patches/neta-session-lyrics-review-20261119/spec/generated-review/inspect_generated.py",
+    "bytes": 6729,
+    "sha256": "ea85c53239e318314147bd0561418de1791230daef3d91fde8d4119c700dcd78"
+  },
+  {
+    "path": "patches/neta-session-lyrics-mainline-20261119/finalize_production.py",
+    "snapshot": "patches/neta-session-lyrics-review-20261119/spec/generated-review/finalize_production.py",
+    "bytes": 9124,
+    "sha256": "9d77c0c69ffd524ed5aa93054e8245b2fe1a75938b2ddf2b35cfb777cfe71718"
+  }
+]

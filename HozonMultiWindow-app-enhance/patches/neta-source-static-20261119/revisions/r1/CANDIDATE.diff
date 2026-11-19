@@ -1,0 +1,418 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java
+@@ -20,7 +20,7 @@
+ import java.util.concurrent.ThreadPoolExecutor;
+ import java.util.concurrent.TimeUnit;
+ 
+-/** Selected real-session metadata search. Empirical recording match, never native lyric identity. */
++/** Selected session documents and metadata search; neither is an atomic playback event protocol. */
+ public final class ExternalLyrics {
+     private static final Handler MAIN = new Handler(Looper.getMainLooper());
+     private static final ThreadPoolExecutor WORK = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
+@@ -36,12 +36,27 @@
+ 
+     /** Only BrowserSession calls this after package/user/UID/signer and actual token validation. */
+     public static void observe(Context context, SelectionGuard.Stamp stamp, MediaController controller) {
++        observe(context, stamp, controller, true);
++    }
++    /** An extras callback is a passive wakeup, never a search or retry trigger. Its payload is ignored. */
++    public static void extrasChanged(Context context, SelectionGuard.Stamp stamp, MediaController controller) {
++        observe(context, stamp, controller, false);
++    }
++    private static void observe(Context context, SelectionGuard.Stamp stamp, MediaController controller, boolean search) {
+         LyricProtocol.requireLocalMain();
+         if (!SelectionGuard.accepts(stamp) || !stamp.external() || controller == null) return;
+         if (current == null || current.closed || current.stamp != stamp || !current.token.equals(controller.getSessionToken())) {
+             stop(); current = new Binding(context.getApplicationContext(), stamp, controller);
+         }
+-        current.refresh();
++        current.refresh(search);
++    }
++    /** Current publication only. The caller retains its raw metadata for delegate reconciliation. */
++    public static MediaMetadata metadata(SelectionGuard.Stamp stamp, MediaController controller, MediaMetadata raw) {
++        LyricProtocol.requireLocalMain();
++        Binding value = current;
++        if (value == null || value.closed || value.stamp != stamp || controller == null
++                || !value.token.equals(controller.getSessionToken()) || !value.valid()) return raw;
++        return value.metadata(raw);
+     }
+     public static void close(SelectionGuard.Stamp stamp) {
+         LyricProtocol.requireLocalMain(); if (current != null && current.stamp == stamp) stop();
+@@ -63,14 +78,21 @@
+         final String id, title, artist, album;
+         final long duration;
+         Song(MediaMetadata metadata) {
++            this(metadata, text(metadata, MediaMetadata.METADATA_KEY_ARTIST));
++        }
++        Song(MediaMetadata metadata, String originalArtist) {
+             id = text(metadata, MediaMetadata.METADATA_KEY_MEDIA_ID);
+             title = text(metadata, MediaMetadata.METADATA_KEY_TITLE);
+-            artist = text(metadata, MediaMetadata.METADATA_KEY_ARTIST);
++            artist = originalArtist;
+             album = text(metadata, MediaMetadata.METADATA_KEY_ALBUM);
+             duration = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+         }
+         boolean same(Song other) {
+             return other != null && id.equals(other.id) && title.equals(other.title) && artist.equals(other.artist)
++                    && album.equals(other.album) && duration == other.duration;
++        }
++        boolean sameBase(Song other) {
++            return other != null && id.equals(other.id) && title.equals(other.title)
+                     && album.equals(other.album) && duration == other.duration;
+         }
+     }
+@@ -91,6 +113,10 @@
+         Song song, awaitSong;
+         PlaybackState playback;
+         Request request;
++        NetaSessionLyrics.Input projection, inspected;
++        LyricDocument inspectedDocument;
++        Song inspectedSong, sourceBase;
++        MediaMetadata projectedRaw, projectedMetadata;
+         long awaitUpdate;
+         int retriesForSong; // Retry budget survives pause/invalid-state cancellation; changes only for a new song/replay.
+         boolean closed, refreshing;
+@@ -104,62 +130,114 @@
+                     && entry.packageName.equals(controller.getPackageName()) && token.equals(controller.getSessionToken())
+                     && SourceAvailability.identityRejection(context, entry, uid) == null;
+         }
+-        void refresh() {
++        void refresh() { refresh(true); }
++        MediaMetadata metadata(MediaMetadata raw) {
++            if (raw == null || projection == null || song == null) { clearMetadataMemo(); return raw; }
++            try {
++                if (!new Song(raw, projection.artist).same(song) || !projection.id.equals(song.id)) {
++                    clearMetadataMemo(); return raw;
++                }
++                if (projectedRaw == raw) return projectedMetadata;
++                projectedRaw = raw;
++                projectedMetadata = NetaSessionLyrics.restoreArtist(raw, projection);
++                return projectedMetadata;
++            } catch (RuntimeException malformed) { clearProjection(); return raw; }
++        }
++        void clearMetadataMemo() { projectedRaw = null; projectedMetadata = null; }
++        void clearProjection() { projection = null; clearMetadataMemo(); }
++        void projection(NetaSessionLyrics.Input value) {
++            if (projection == null || !projection.same(value)) clearMetadataMemo();
++            projection = value;
++        }
++        void refresh(boolean search) {
+             if (refreshing) return;
+             MAIN.removeCallbacks(this);
+             refreshing = true;
+             try {
+                 if (!valid()) { OfflineMusicDiagnostics.record(22, 10, trace); close(); return; }
+-                // Two metadata reads fence an observed change; this is not a source-atomic transaction.
++                // Header/metadata reads fence observed changes; they are not a source-atomic transaction.
+                 MediaMetadata first = controller.getMetadata();
++                boolean neta = NetaSessionLyrics.PACKAGE.equals(entry.packageName);
++                NetaSessionLyrics.Input before = null, afterExtras = null;
++                if (neta) try { before = NetaSessionLyrics.read(entry.packageName, first, controller.getExtras()); }
++                catch (RuntimeException unavailable) { before = null; }
+                 PlaybackState state = controller.getPlaybackState();
+                 MediaMetadata second = controller.getMetadata();
+-                Song candidate = first == null ? null : new Song(first);
+-                Song after = second == null ? null : new Song(second);
++                if (neta) try { afterExtras = NetaSessionLyrics.read(entry.packageName, second, controller.getExtras()); }
++                catch (RuntimeException unavailable) { afterExtras = null; }
++                NetaSessionLyrics.Input source = NetaSessionLyrics.fence(before, afterExtras);
++                Song candidate = first == null ? null : source == null ? new Song(first) : new Song(first, source.artist);
++                Song after = second == null ? null : source == null ? new Song(second) : new Song(second, source.artist);
+                 if (candidate == null || !candidate.same(after)) {
+                     OfflineMusicDiagnostics.record(29, candidate == null ? 18 : 17, trace);
+-                    cancel(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
++                    cancel(); clearProjection(); song = null; playback = null; SourceCapabilities.lyrics(stamp, "没有稳定的曲目信息");
+                 } else {
++                    if (source == null) { clearProjection(); clearInspection(); } else projection(source);
+                     long now = SystemClock.elapsedRealtime();
+                     boolean changed = !candidate.same(song);
+                     boolean replay = state != null && playback != null
+                             && state.getLastPositionUpdateTime() > playback.getLastPositionUpdateTime()
+                             && state.getPosition() + 1000L < position(playback, state.getLastPositionUpdateTime(), candidate.duration);
+-                    if (changed || replay) { OfflineMusicDiagnostics.record(29, 17, trace); cancel(); retriesForSong = 0; }
++                    boolean projectionOnly = neta && changed && candidate.sameBase(song);
++                    if (sourceBase != null && (!candidate.sameBase(sourceBase) || replay)) sourceBase = null;
++                    if (changed || replay) {
++                        OfflineMusicDiagnostics.record(29, 17, trace); cancel();
++                        if (!projectionOnly || replay) retriesForSong = 0;
++                    }
+                     song = candidate; playback = state;
+                     if (awaitUpdate != 0 && state != null && state.getLastPositionUpdateTime() >= awaitUpdate
+-                            && (awaitSong == null || changed || replay)) { awaitUpdate = 0; awaitSong = null; }
++                            && (awaitSong == null || changed && !projectionOnly || replay)) { awaitUpdate = 0; awaitSong = null; }
+                     if (!validState(state, now, candidate.duration) || awaitUpdate != 0) {
+                         OfflineMusicDiagnostics.record(30, 19, trace);
+                         cancel(); SourceCapabilities.lyrics(stamp, "等待真实播放状态／进度");
+-                    } else if (request != null && request.retryAt > 0
+-                            && now >= request.retryAt && retriesForSong < 2
+-                            && state.getState() == PlaybackState.STATE_PLAYING) {
+-                        Request previous = request;
+-                        LyricProtocol.Track retryTrack = previous.track;
+-                        request = null; previous.close(); retriesForSong++;
+-                        request = new Request(this, retryTrack);
+-                        request.start();
+-                    } else if (request == null) {
+-                        long epoch = ++generations;
+-                        // id is a local request key if the player has no media ID; it is not an upstream identity claim.
+-                        LyricProtocol.Track track = new LyricProtocol.Track(stamp.uiId,
+-                                candidate.id.isEmpty() ? "session-metadata-" + epoch : candidate.id,
+-                                candidate.title, candidate.artist, candidate.album, candidate.duration, epoch);
+-                        if (!HistoricalLyricsClient.eligible(track)) {
+-                            OfflineMusicDiagnostics.record(29, 18, trace);
+-                            SourceCapabilities.lyrics(stamp, "缺少曲名／歌手／时长，显示媒体信息");
++                    } else {
++                        if (source != null) {
++                            if (inspected == null || !inspected.same(source) || !candidate.same(inspectedSong)) {
++                                inspected = source; inspectedSong = candidate; inspectedDocument = source.document();
++                            }
++                            source = inspected;
++                            projection(source);
++                        }
++                        LyricDocument sourceDocument = source == null ? null : inspectedDocument;
++                        if (sourceDocument != null) {
++                            if (request == null || request.sessionInput != source) {
++                                retireRequest();
++                                LyricProtocol.Track track = track(candidate);
++                                request = new Request(this, track, source);
++                                request.accept(sourceDocument);
++                            }
++                            // A bounded marker only: never retains the original artist or lyrics after invalidation.
++                            sourceBase = new Song(first, "");
+                         } else {
+-                            request = new Request(this, track);
+-                            OfflineMusicDiagnostics.record(29, 1, request.trace);
+-                            OfflineMusicDiagnostics.record(30, 1, request.trace);
+-                            request.start();
++                            if (request != null && request.sessionInput != null) retireRequest();
++                            if (sourceBase != null && candidate.sameBase(sourceBase)) {
++                                SourceCapabilities.sessionLyrics(stamp, "暂不可用，显示媒体信息");
++                            } else if (search && request != null && request.retryAt > 0
++                                    && now >= request.retryAt && retriesForSong < 2
++                                    && state.getState() == PlaybackState.STATE_PLAYING) {
++                                Request previous = request;
++                                LyricProtocol.Track retryTrack = previous.track;
++                                request = null; previous.close(); retriesForSong++;
++                                request = new Request(this, retryTrack);
++                                request.start();
++                            } else if (search && request == null) {
++                                LyricProtocol.Track track = track(candidate);
++                                if (!HistoricalLyricsClient.eligible(track)) {
++                                    OfflineMusicDiagnostics.record(29, 18, trace);
++                                    SourceCapabilities.lyrics(stamp, "缺少曲名／歌手／时长，显示媒体信息");
++                                } else {
++                                    request = new Request(this, track);
++                                    OfflineMusicDiagnostics.record(29, 1, request.trace);
++                                    OfflineMusicDiagnostics.record(30, 1, request.trace);
++                                    request.start();
++                                }
++                            }
+                         }
+                     }
+                 }
+             } catch (RuntimeException unavailable) {
+                 OfflineMusicDiagnostics.record(29, 15, trace);
+-                cancel(); playback = null; SourceCapabilities.lyrics(stamp, "会话信息不可读取，显示媒体信息");
++                cancel(); clearProjection(); playback = null; SourceCapabilities.lyrics(stamp, "会话信息不可读取，显示媒体信息");
+             } finally {
+                 refreshing = false;
+             }
+@@ -167,8 +245,16 @@
+             McLyricEngine.refreshExternal();
+         }
+         @Override public void run() { refresh(); }
+-        void cancel() { if (request != null) { Request old = request; request = null; old.close(); } }
+-        void close() { closed = true; MAIN.removeCallbacks(this); cancel(); playback = null; song = null; }
++        LyricProtocol.Track track(Song candidate) {
++            long epoch = ++generations;
++            // A missing ID remains only a local search key, never an upstream identity claim.
++            return new LyricProtocol.Track(stamp.uiId, candidate.id.isEmpty() ? "session-metadata-" + epoch : candidate.id,
++                    candidate.title, candidate.artist, candidate.album, candidate.duration, epoch);
++        }
++        void retireRequest() { if (request != null) { Request old = request; request = null; old.close(); } }
++        void clearInspection() { inspected = null; inspectedSong = null; inspectedDocument = null; }
++        void cancel() { retireRequest(); clearInspection(); }
++        void close() { closed = true; MAIN.removeCallbacks(this); cancel(); clearProjection(); playback = null; song = null; sourceBase = null; }
+     }
+     private static boolean validState(PlaybackState state, long now, long duration) {
+         if (state == null || duration <= 0 || duration > Integer.MAX_VALUE || state.getPosition() < 0
+@@ -190,6 +276,7 @@
+     private static final class Request {
+         final Binding binding;
+         final LyricProtocol.Track track;
++        NetaSessionLyrics.Input sessionInput;
+         final HistoricalLyricsClient.Cancel cancellation = new HistoricalLyricsClient.Cancel();
+         final OfflineMusicDiagnostics.Trace trace;
+         final long deadline = SystemClock.elapsedRealtime() + HistoricalLyricsClient.DEADLINE_MS;
+@@ -202,10 +289,23 @@
+         long retryAt; // Zero means no automatic retry (permanent failure or exhausted budget).
+         int healthStatus=1; // 1 inflight, 2 failed and held, 3 document, 4 closed. Diagnostics only.
+         Request(Binding captured, LyricProtocol.Track identity) {
+-            binding = captured; track = identity; trace = OfflineMusicDiagnostics.request(track);
++            this(captured, identity, null);
++        }
++        Request(Binding captured, LyricProtocol.Track identity, NetaSessionLyrics.Input source) {
++            binding = captured; track = identity; sessionInput = source;
++            trace = source == null ? OfflineMusicDiagnostics.request(track) : OfflineMusicDiagnostics.track(track);
+             McLyricEngine.healthChanged();
+         }
+         boolean live() { return !closed && binding.valid() && binding.request == this; }
++        void accept(LyricDocument source) {
++            document = source;
++            frame = new LyricFrame(document, this, track, binding.stamp, trace);
++            frame.event(LyricFrame.DOCUMENT, LyricFrame.ACCEPTED, LyricFrame.NONE, 0, -1, false);
++            healthStatus = 3;
++            SourceCapabilities.sessionLyrics(binding.stamp, "等待卡内显示");
++            OfflineMusicDiagnostics.record(8, 1, trace);
++            McLyricEngine.refreshExternal();
++        }
+         void start() {
+             SourceCapabilities.lyrics(binding.stamp, "检索中（经验匹配）");
+             OfflineMusicDiagnostics.record(5, 0, trace);
+@@ -271,7 +371,7 @@
+         synchronized void close() {
+             if(frame!=null) frame.retire(0);
+             healthStatus=4;
+-            closed = true; document = null; cancellation.cancel();
++            closed = true; document = null; sessionInput = null; cancellation.cancel();
+             if (task != null) task.cancel(true); if (delivery != null) MAIN.removeCallbacks(delivery);
+             WORK.purge(); OfflineMusicDiagnostics.record(23, 16, trace);
+         }
+@@ -377,7 +477,9 @@
+         Binding value = current; Request request = value == null ? null : value.request;
+         if (value != null && SelectionGuard.accepts(value.stamp) && request != null && !request.closed
+                 && request.document != null && request.frame==frame && request.presented && request.track.generation == epoch && !request.displayed) {
+-            request.displayed = true; SourceCapabilities.lyrics(value.stamp, "卡内已显示（经验匹配）");
++            request.displayed = true;
++            if (request.sessionInput != null) SourceCapabilities.sessionLyrics(value.stamp, "卡内已显示");
++            else SourceCapabilities.lyrics(value.stamp, "卡内已显示（经验匹配）");
+             OfflineMusicDiagnostics.record(17, 1, request.trace);
+         }
+     }
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
+@@ -8,6 +8,7 @@
+ import android.media.session.MediaSession;
+ import android.media.session.MediaSessionManager;
+ import android.media.session.PlaybackState;
++import android.os.Bundle;
+ import android.os.Handler;
+ import android.os.Looper;
+ import com.hozonauto.netahome.dockcard.media.ExternalLyrics;
+@@ -53,6 +54,9 @@
+         }
+         @Override public void onPlaybackStateChanged(PlaybackState value) {
+             if (valid()) { state = value; recoverNetaControls(); log(26, value == null ? 11 : 1); publish(); }
++        }
++        @Override public void onExtrasChanged(Bundle ignored) {
++            if (valid()) publish(false);
+         }
+         @Override public void onSessionDestroyed() { destroyedToken=true; fail("播放会话已关闭，可打开应用后重试"); }
+     };
+@@ -390,11 +394,14 @@
+         }
+         return true;
+     }
+-    private void publish() {
++    private void publish() { publish(true); }
++    private void publish(boolean search) {
+         if (!valid() || controller == null) return;
+-        SourceCapabilities.connected(stamp, route(), metadata, state);
+-        ExternalLyrics.observe(context, stamp, controller);
+-        sink.changed(stamp, metadata, state, route());
++        if (search) ExternalLyrics.observe(context, stamp, controller);
++        else ExternalLyrics.extrasChanged(context, stamp, controller);
++        MediaMetadata output = ExternalLyrics.metadata(stamp, controller, metadata);
++        SourceCapabilities.connected(stamp, route(), output, state);
++        sink.changed(stamp, output, state, route());
+     }
+     private void fail(String reason) {
+         if (closed) { log(22, 10); return; }
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java
+@@ -59,8 +59,14 @@
+         SourcePicker.refreshStatus();
+     }
+     public static synchronized void lyrics(SelectionGuard.Stamp stamp, String reason) {
++        lyricStatus(stamp, "经验匹配：" + reason);
++    }
++    /** Explicit origin: a current selected session document, never an atomic playback event claim. */
++    public static synchronized void sessionLyrics(SelectionGuard.Stamp stamp, String reason) {
++        lyricStatus(stamp, "音源歌词：" + reason);
++    }
++    private static void lyricStatus(SelectionGuard.Stamp stamp, String next) {
+         Facts value = facts(stamp);
+-        String next = "经验匹配：" + reason;
+         if (value != null && !next.equals(value.lyrics)) {
+             if(value.lyricGeneration<Long.MAX_VALUE) value.lyricGeneration++;
+             value.lyrics = next; SourceRuntime.refreshExternalStatus();
+--- a/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java
+@@ -0,0 +1,68 @@
++package com.hozonauto.netahome.dockcard.media;
++
++import android.media.MediaMetadata;
++import android.os.Bundle;
++
++/** The selected Neta session's recording document header, not a playback event protocol. */
++final class NetaSessionLyrics {
++    static final String PACKAGE = "io.neta.music";
++    private static final String PREFIX = "io.neta.music.lyrics.";
++    private static final String LYRIC = "android.media.metadata.LYRIC";
++    private NetaSessionLyrics() { }
++
++    static final class Input {
++        final String id, state, artist, lrc;
++        Input(String mediaId, String status, String originalArtist, String lyrics) {
++            id = mediaId; state = status; artist = originalArtist; lrc = lyrics;
++        }
++        boolean sameHeader(Input other) {
++            return other != null && id.equals(other.id) && state.equals(other.state) && artist.equals(other.artist);
++        }
++        boolean same(Input other) {
++            return sameHeader(other) && (lrc == null ? other.lrc == null : lrc.equals(other.lrc));
++        }
++        LyricDocument document() {
++            if (!"ready".equals(state) || lrc == null) return null;
++            try { return LyricDocument.parse(lrc); }
++            catch (RuntimeException malformed) { return null; }
++        }
++    }
++
++    /** Wrong lyric type/size rejects the document only; header failure rejects the identity. */
++    static Input read(String packageName, MediaMetadata metadata, Bundle extras) {
++        if (!PACKAGE.equals(packageName) || metadata == null || extras == null) return null;
++        try {
++            Bundle raw = new Bundle(extras);
++            Object version = raw.get(PREFIX + "VERSION");
++            Object mediaId = raw.get(PREFIX + "MEDIA_ID"), state = raw.get(PREFIX + "STATE");
++            Object artist = raw.get(PREFIX + "ARTIST");
++            if (!(version instanceof Long) || ((Long) version).longValue() != 1L
++                    || !(mediaId instanceof String) || !(state instanceof String) || !(artist instanceof String)) return null;
++            String id = (String) mediaId, status = (String) state, original = (String) artist;
++            if (!bounded(id) || id.indexOf(':') <= 0 || id.indexOf(':') == id.length() - 1
++                    || !bounded(original) || !("ready".equals(status) || "loading".equals(status) || "unavailable".equals(status))) return null;
++            CharSequence actual = metadata.getText(MediaMetadata.METADATA_KEY_MEDIA_ID);
++            if (actual == null || actual.length() > 512 || !id.contentEquals(actual)) return null;
++            Object lyric = raw.get(LYRIC);
++            String lrc = lyric instanceof String && ((String) lyric).length() <= LyricDocument.MAX_CHARS ? (String) lyric : null;
++            return new Input(id, status, original, lrc);
++        } catch (RuntimeException malformed) { return null; }
++    }
++
++    static Input fence(Input first, Input second) {
++        if (first == null || !first.sameHeader(second)) return null;
++        return first.same(second) ? first : new Input(first.id, first.state, first.artist, null);
++    }
++
++    static MediaMetadata restoreArtist(MediaMetadata raw, Input identity) {
++        CharSequence artist = raw.getText(MediaMetadata.METADATA_KEY_ARTIST);
++        if (artist != null && identity.artist.contentEquals(artist)) return raw;
++        return new MediaMetadata.Builder(raw).putString(MediaMetadata.METADATA_KEY_ARTIST, identity.artist).build();
++    }
++
++    private static boolean bounded(String value) {
++        if (value.length() == 0 || value.length() > 512 || !value.equals(value.trim())) return false;
++        for (int i = 0; i < value.length(); i++) if (Character.isISOControl(value.charAt(i))) return false;
++        return true;
++    }
++}

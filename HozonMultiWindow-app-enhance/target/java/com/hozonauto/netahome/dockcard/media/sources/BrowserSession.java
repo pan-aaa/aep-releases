@@ -8,6 +8,7 @@ import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import com.hozonauto.netahome.dockcard.media.ExternalLyrics;
@@ -53,6 +54,9 @@ final class BrowserSession {
         }
         @Override public void onPlaybackStateChanged(PlaybackState value) {
             if (valid()) { state = value; recoverNetaControls(); log(26, value == null ? 11 : 1); publish(); }
+        }
+        @Override public void onExtrasChanged(Bundle ignored) {
+            if (valid()) publish(false);
         }
         @Override public void onSessionDestroyed() { destroyedToken=true; fail("播放会话已关闭，可打开应用后重试"); }
     };
@@ -390,11 +394,14 @@ final class BrowserSession {
         }
         return true;
     }
-    private void publish() {
+    private void publish() { publish(true); }
+    private void publish(boolean search) {
         if (!valid() || controller == null) return;
-        SourceCapabilities.connected(stamp, route(), metadata, state);
-        ExternalLyrics.observe(context, stamp, controller);
-        sink.changed(stamp, metadata, state, route());
+        if (search) ExternalLyrics.observe(context, stamp, controller);
+        else ExternalLyrics.extrasChanged(context, stamp, controller);
+        MediaMetadata output = ExternalLyrics.metadata(stamp, controller, metadata);
+        SourceCapabilities.connected(stamp, route(), output, state);
+        sink.changed(stamp, output, state, route());
     }
     private void fail(String reason) {
         if (closed) { log(22, 10); return; }

@@ -1,0 +1,42 @@
+{
+  "schema": "neta-session-lyrics-standards-commit-preparation-tool-review-v1",
+  "date": "2026-11-19",
+  "axis": "standards",
+  "accepted": true,
+  "scope": "Static read-only review of the commit-manifest preparation tool only. The tool has not been executed by this reviewer; no concrete manifest or staging is accepted here.",
+  "P1": 0,
+  "P2": 0,
+  "P3": 0,
+  "findings": [],
+  "prepareCommitToolAccepted": true,
+  "manifestReviewed": false,
+  "stagingApproved": false,
+  "commitApproved": false,
+  "inputPins": [
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/prepare_commit.py",
+      "bytes": 4866,
+      "sha256": "0b8b193e9eba9b116680d3bffb5bb750036578aba2f70fc30447aab80c990a56"
+    }
+  ],
+  "checks": [
+    "Fixed repository root/HEAD, exact Python, no optimize/bytecode and empty staged preconditions.",
+    "Requires verified static INTEGRATION and 14737 final inventory; rehashes every changed production input and all three preserved unrelated files.",
+    "Collects text-only suffixes within six explicit task evidence scopes and explicitly named production/doc/report/log paths.",
+    "Excludes validation bulk and bytecode caches from recursive evidence collection; selected validation reports/logs are then explicitly named.",
+    "All files must remain within the workspace, use approved text suffixes, decode UTF-8 and contain no NUL or private-key header.",
+    "Explicitly rejects preserved unrelated files and .local/out/input/reference directories.",
+    "Writes only exclusive new COMMIT-MANIFEST.json and COMMIT-PATHS.z evidence files; Git calls are read-only.",
+    "Actual path list, artifact contents and final staging still require root review after preparation."
+  ],
+  "candidateExecuted": false,
+  "toolExecuted": false,
+  "gitUsed": false,
+  "productionWrites": false,
+  "metadataWrites": false,
+  "unitTestsRun": false,
+  "deviceOperations": 0,
+  "networkUsed": false,
+  "runtimeVerified": false,
+  "releaseApproved": false
+}

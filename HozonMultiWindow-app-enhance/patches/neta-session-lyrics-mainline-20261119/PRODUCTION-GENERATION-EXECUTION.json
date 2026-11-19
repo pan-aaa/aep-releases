@@ -1,0 +1,16 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\regenerate_features.py",
+    "--install"
+  ],
+  "exitCode": 2,
+  "productionGeneratorExecutions": 1,
+  "generatorSha256": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260",
+  "applicationSha256": "4a9b392ee0d3061fabb94338bb446a3acc6cc6e8475ee86327dc39d01a2ba52f",
+  "stdoutSha256": "a3e904f22ad2ddb69f80a60192a785e992c8ff587cbd5ac5f264e0a5bd76bb53",
+  "stderrSha256": "6c41bc688f2e58df9f45d0e74a73c8d4831b20cc1187a0917494e346b7162de9"
+}

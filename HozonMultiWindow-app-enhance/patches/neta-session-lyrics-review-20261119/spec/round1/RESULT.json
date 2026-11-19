@@ -1,0 +1,175 @@
+{
+  "schema": "neta-session-lyrics-spec-review-v1",
+  "round": "round1",
+  "reviewer": "coldstart_member_spec_review",
+  "axis": "Spec",
+  "acceptedForStaticIntegration": false,
+  "candidateManifestSha256": "d0f01da3c36f9f0f46423da3152a44500e7d69eeb10c46db08fa9ef09d1d87a8",
+  "candidateFiles": {
+    "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java": "405eff0ad156fcc35828d74843b0d23bce4090c28c1073c50802bb5961b95988",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+    "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+    "target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737"
+  },
+  "P1": 0,
+  "P2": 2,
+  "P3": 1,
+  "findings": [
+    {
+      "id": "SPEC-R1-01",
+      "priority": "P2",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 181,
+      "endLine": 189,
+      "title": "Restrict artist-only suppression to validated projection lineage",
+      "status": "open_in_round1",
+      "detail": "The package-wide sameBase exception changes awaitCommand and retry semantics even when neither current nor prior Identity or sourceBase exists."
+    },
+    {
+      "id": "SPEC-R1-02",
+      "priority": "P2",
+      "file": "target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "line": 57,
+      "endLine": 59,
+      "title": "Contain optional metadata projection validation failure",
+      "status": "open_in_round1_already_reported_in_parallel",
+      "detail": "A RuntimeException from the added token or Binding.valid gate escapes before raw publication; preserve checks and fail this optional seam to raw."
+    },
+    {
+      "id": "SPEC-R1-03",
+      "priority": "P3",
+      "file": "patches/neta-session-lyrics-mainline-20261119/PLAN.md",
+      "line": 9,
+      "title": "Update approved candidate source count from three to four",
+      "status": "open_in_captured_plan_root_owned",
+      "detail": "The explicit SourceCapabilities seam is approved as the fourth source; candidate count in plan is stale."
+    }
+  ],
+  "inputPins": [
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/BASELINE.json",
+      "bytes": 13038,
+      "sha256": "44d935baa808a90a3d558bf75807656e584215fcc02d9e41f644060fd5c6e60d",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/BASELINE.json"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/API-FACTS.md",
+      "bytes": 11993,
+      "sha256": "273460bccb6352892bbaa959fa93d4724b767ceabaa457e908b2e3332dc657b5",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/API-FACTS.md"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/CANDIDATE-DESIGN.md",
+      "bytes": 8357,
+      "sha256": "df67d9a479ccc5b5488a537321c0b3af5411357bf57f2cb67821774eb6f373fc",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/CANDIDATE-DESIGN.md"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/EXTRACTION.json",
+      "bytes": 8604,
+      "sha256": "1058973b3adc854f2c9247d81ff8610f858ba52b0d5265d26e68cbb97959d85f",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/EXTRACTION.json"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 31322,
+      "sha256": "405eff0ad156fcc35828d74843b0d23bce4090c28c1073c50802bb5961b95988",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/candidate/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "bytes": 3706,
+      "sha256": "5ca67979596dea58aa5b15714a743c60e06a862ee7cb7ec7aaec5fcbd2fff737",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/candidate/target/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 31180,
+      "sha256": "275d1523c36cc13c9a3baeafb3b56d5b7930289ea8abb3cc409e982a28bafa84",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5816,
+      "sha256": "228f38a7154b2834f39c4c91afd6884a587a74d98a7a2260256c1e5635b7eb9e",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/candidate/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 24662,
+      "sha256": "928291e24bd39323e4aee3858a943b5306e9973ebfa654b281872ef0ff95ccaa",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/baseline/target/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 30815,
+      "sha256": "8359ee5580c4269346b5994edbb3738b61ba7923a0ebf7f735110690b7145c09",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java"
+    },
+    {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-source-static-20261119/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5459,
+      "sha256": "d9fb8c1cd766bcbb9b061723b5a0304ad43055505e1ba7f01908bf15349e954e",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/baseline/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.json",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/CANDIDATE.json",
+      "bytes": 3720,
+      "sha256": "d0f01da3c36f9f0f46423da3152a44500e7d69eeb10c46db08fa9ef09d1d87a8"
+    },
+    {
+      "path": "patches/neta-source-static-20261119/CANDIDATE.diff",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/CANDIDATE.diff",
+      "bytes": 26120,
+      "sha256": "b26663e8ee6608d975a00b7f79b5cd9ec8e912c89372bc1a9b3aa9b13512fc9c"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/prepare_integration.py",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/patches/neta-session-lyrics-mainline-20261119/prepare_integration.py",
+      "bytes": 3807,
+      "sha256": "92ca0715772de9baf2e2c6693af4be70b1f6a48c0b3f11f7db050fc85e541223"
+    },
+    {
+      "path": "patches/neta-session-lyrics-mainline-20261119/PLAN.md",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/patches/neta-session-lyrics-mainline-20261119/PLAN.md",
+      "bytes": 2657,
+      "sha256": "80506410821edb77d75ed6a5ca68ed8efa09ef078e1b9afe7b5765dcb4dca236"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/target/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 7047,
+      "sha256": "b84c436b0d5b1c855225a1599c98e3dbe1382ab51a9d4254bd76e56cc37543be"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/target/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 66005,
+      "sha256": "8a363387c9e1d5bba7caba935e3b42d501315e56f544698d6ce155d64681b786"
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "snapshot": "patches/neta-session-lyrics-review-20261119/spec/round1/review-inputs/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    }
+  ],
+  "sourceReviewComplete": true,
+  "toolEvidenceComplete": false,
+  "runtimeAccepted": false,
+  "productionWrites": false,
+  "gitUsed": false,
+  "networkOperations": 0,
+  "deviceOperations": 0,
+  "unitTestsRun": false,
+  "syntheticEventsRun": false,
+  "fullApkBuilt": false,
+  "report": "patches/neta-session-lyrics-review-20261119/spec/round1/REPORT.md"
+}
