@@ -1,0 +1,55 @@
+{
+  "baseCommit": "58bd7f223115c80d0d3d60b2c86810afac954878",
+  "files": {
+    "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md": {
+      "bytes": 253571,
+      "sha256": "df8fedf1acc7918b4f473ac4ec7e2742ffb04c10c585b0c97ca97651a872971a",
+      "gitBlobSha1": "ae1663f2e5ab86267b553e9365e113abc0a9541b"
+    },
+    "HozonMultiWindow-app-enhance/docs/media-coldstart-intent-20261119.md": {
+      "bytes": 5546,
+      "sha256": "bb323073cc51256aa4539ee565727d6ac0b2d8b95946cd0dc8c8ec2ba5f1df37",
+      "gitBlobSha1": "d3a3fce5bb15534a85ba5b8818721fee4b0522a4"
+    },
+    "HozonMultiWindow-app-enhance/docs/media-neta-session-lyrics-20261119.md": {
+      "bytes": 6772,
+      "sha256": "641895ef104c5accbb51a2f4c37215be370375e88c242a0a84f3f42ead812dcf",
+      "gitBlobSha1": "04223b59f811976b6aea34a4ea5fc98ee8dd298d"
+    },
+    "HozonMultiWindow-app-enhance/docs/media-oem-neta-compat-20261119.md": {
+      "bytes": 7876,
+      "sha256": "6bf5f53de6bbc5ebd87747af38ccc6d7a4f15e2978b065d76b915ad61daec927",
+      "gitBlobSha1": "341ba6bb30ae8b02d9b4b5b9899a55be6247c3c0"
+    },
+    "HozonMultiWindow-app-enhance/docs/media-v226-local-release.md": {
+      "bytes": 3485,
+      "sha256": "6cdaa38d5bf153ef6cac4c94077042160bfc6b67b9d6ee4b19ac4c18e634cb41",
+      "gitBlobSha1": "235f4aaec32d35c10cbe85b58e3574edf96909a3"
+    },
+    "HozonMultiWindow-app-enhance/patches/v226-local-release-20261120/ADJACENT-COMPARISON.json": {
+      "bytes": 19642,
+      "sha256": "0202b59a408eb352ae3919507a7bec3d7e02b82b779ae07e7ef899c716053332",
+      "gitBlobSha1": "719012bb5e62f3166582ae3de498a5421b98f3b1"
+    },
+    "HozonMultiWindow-app-enhance/patches/v226-local-release-20261120/COMMIT-RESULT.json": {
+      "bytes": 296,
+      "sha256": "ff1d87bb6a9000935514020c0bcb89fbfcef75aed5dfb3aba1b02a84cb3d11c9",
+      "gitBlobSha1": "89ed921a5a7fbef362879480e5fbb23782c02929"
+    },
+    "HozonMultiWindow-app-enhance/patches/v226-local-release-20261120/DELIVERY-COMMIT-PATHS.z": {
+      "bytes": 867,
+      "sha256": "19bf81a8fef972118ce3b666d2ea628bfceb5a584319db248e106d23f63e9f1a",
+      "gitBlobSha1": "06cb6e83ded13b898952bb5888f82b1e76e5e06b"
+    },
+    "HozonMultiWindow-app-enhance/patches/v226-local-release-20261120/FINAL-RECEPTION.json": {
+      "bytes": 4768,
+      "sha256": "71612c80e06a66df4061aa9a2e116bc1aa9b918bc36b5c2eca66eb4349add6a8",
+      "gitBlobSha1": "02194ae81e39d6d54026d55c65c945a64dd3e929"
+    },
+    "HozonMultiWindow-app-enhance/patches/v226-local-release-20261120/POST-BUILD-FREEZE-CHECK.json": {
+      "bytes": 659,
+      "sha256": "a80a43b503f0df4c3f32b595d73354fc044fad3bc2af0a181485dddfacf71811",
+      "gitBlobSha1": "51527a7c1ccbd830cbf57e13e8868f017eedb130"
+    }
+  }
+}

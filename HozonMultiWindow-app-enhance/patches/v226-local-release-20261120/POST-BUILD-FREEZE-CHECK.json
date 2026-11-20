@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-11-20T08:23:45.780+08:00",
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "patches\\v226-local-release-20261120\\snapshot_inputs.py",
+    "check",
+    "patches\\v226-local-release-20261120\\FREEZE.json"
+  ],
+  "observedExitCode": 0,
+  "status": "passed",
+  "freezeSha256": "b5384e189a343aedc8da3dfc635b0b2af0fc8bae21fdfd8548da8d7244be77f3",
+  "inputs": 14748,
+  "evidence": 38,
+  "reviewed": true,
+  "allowedChanges": 264,
+  "sources": 50,
+  "generatedClasses": 221,
+  "runtimeVerified": false,
+  "evidenceSource": "actual completed exec session 54755"
+}

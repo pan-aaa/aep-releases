@@ -1073,3 +1073,8 @@ root正式工具修补并审查了support导入、carriedInventory完整SHA/byte
 正式PRODUCTION-RECEPTION双轴acceptedtrue/P1P2P3=0，Standards fdb074e4e2bbbefd1efd9c90f1478f546c22d22673a3a762d4753d565ae5ee8e（1852pins），Spec024a9e810c1cf923fd6d5dae2d5df4b055756723b31a2a2b28e1d7ef3d3b7576（16756pins）。root finalize session37047 exit0：14748完整输入，264累计允许项/14历史保护/三dirty保持；本轮26应用及生成输入+release-plan。MSM原累计前像保持，新增$3/$4叠加保存可信上一发行前像并逐方法/类外摘要绑定。metadata只allowedChanges与featureGeneration变化，reviewed=false，未批准发行。结果patches/oem-coldstart-compat-mainline-20261120/INTEGRATION.json及docs/media-oem-neta-compat-20261119.md。
 
 本轮没有单测、合成媒体事件、新完整APK/AEP、安装、重启、播放控制、推送或发布。当前车端仍无新代码自然冷启动/跨源/歌词运行验收；V223历史现场不验收本次修改。网易active/null/多PLAYING、历史title/artist不符及候选不唯一仍待同次原字段，暂停五秒清词仍无对应现场证明，不能用静态C03修补宣称全部出包条件达成。
+
+
+## 2026-11-20 V226 本地实车测试包交付
+
+用户授权出包并自行上车实测。整版两轴P1/P2/P3均0，root按仅reviewed false→true批准，冻结提交58bd7f223115c80d0d3d60b2c86810afac954878。唯一完整入口运行一次，构建/最终发行验证/构建后冻结复核均退出0；实际四成品和全部摘要见 docs/media-v226-local-release.md 与 patches/v226-local-release-20261120/FINAL-RECEPTION.json。相邻V225仅classes3.dex和签名变化，原厂资源/Manifest/SO、作者、兼容、VIN模式及三无关修改保持。本次未安装、导入、重启、控制播放、发布、运行单测或合成媒体事件，runtimeVerified=false。自然冷启动、跨源、歌名歌手/吒友歌词、暂停35秒与滚动由用户上车验收，候选不唯一、网易空状态等现场问题继续开放。
