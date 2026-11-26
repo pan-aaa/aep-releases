@@ -10,6 +10,8 @@
 
 制品按实际底包目标及原APK摘要、包型、增强身份分别保留最近2个成功buildId，失败不占名额；必要基线和活动消费者列为例外，超过窗口不自动等于可删。激活码不随制品两版策略清理。历史四版测量/接收回执不回写；现行两版策略见根docs/工作区规则.md。构建/验包原门禁不减。B1B2自动归集与暂存生命周期已按固定14项安装接收：原scope支持受限staging-build-id槽及recover/release，原build支持独立collect-accepted；只在实际final/resume成功并外部接收SHA固定后归集四件。台账与CURRENT成对提交/恢复，完整原生链接与数值格式保持；16项针对修复合同和52项安装检查通过，不代表重新构建三包。使用根docs/出包归集与暂存.md，接收见.work/workspace-governance/B1-B2-MAINLINE-RECEPTION.json。
 
+V233/V232退出两成功窗口的4个APK/AEP已在SSH源码备份后精确清理；原发行小JSON、source/freeze、活动car1诊断、接收及V232失败/复验和归档证据仍保留。旧本地二进制原路径直接重放已退休，日后须按assetId及原SHA受审恢复；不能因此清研究源或基线。结果见 `.work/e-disk-space-audit-20261124/R1-RESULT.json`。
+
 接收与结果：`.work/workspace-governance/CENTER-MAINLINE-RECEPTION.json`、`.work/offline-license-tool/CENTER-FINALIZE-RESULT.json`；旧路径仅历史证明，当前位置以中心配置为准。
 
 ## 当前三包维护入口（2026-11-26）
