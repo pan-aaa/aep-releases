@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/multiwindow/collection/NavCollector;->ensureWriter()V
+    value = Lcom/hozonauto/multiwindow/collection/NavCollector;->initialize(Landroid/content/Context;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 73
+    .line 74
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,25 +30,36 @@
 
 # virtual methods
 .method public run()V
-    .registers 2
+    .registers 3
 
-    .line 75
-    :try_start_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$000()V
-    :try_end_3
-    .catchall {:try_start_0 .. :try_end_3} :catchall_4
+    .line 74
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$000()Ljava/lang/Object;
 
-    .line 76
-    goto :goto_a
+    move-result-object v0
 
-    :catchall_4
-    move-exception v0
+    monitor-enter v0
 
-    const-string v0, "\u91c7\u96c6\u7ebf\u7a0b\u505c\u6b62"
+    const/4 v1, 0x1
 
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$100(Ljava/lang/String;)V
+    :try_start_6
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$102(Z)Z
 
-    .line 77
-    :goto_a
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->access$000()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->notifyAll()V
+
+    monitor-exit v0
+
     return-void
+
+    :catchall_12
+    move-exception v1
+
+    monitor-exit v0
+    :try_end_14
+    .catchall {:try_start_6 .. :try_end_14} :catchall_12
+
+    throw v1
 .end method

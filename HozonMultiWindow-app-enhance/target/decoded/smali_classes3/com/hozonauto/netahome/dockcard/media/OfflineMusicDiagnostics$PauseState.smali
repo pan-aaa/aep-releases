@@ -24,7 +24,7 @@
 .method constructor <init>(II)V
     .registers 3
 
-    .line 260
+    .line 263
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState;->phase:I
@@ -39,7 +39,7 @@
 .method fields()Ljava/lang/String;
     .registers 3
 
-    .line 261
+    .line 264
     iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState;->phase:I
 
     iget v1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$PauseState;->cause:I

@@ -1,0 +1,1 @@
+package android.car.hardware.property; public class CarPropertyManager { public native android.car.hardware.CarPropertyConfig<?> getCarPropertyConfig(int id); public native String getReadPermission(int id); public native android.car.hardware.CarPropertyValue<?> getProperty(int id,int area); }

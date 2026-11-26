@@ -25,26 +25,18 @@
 
 
 # direct methods
-.method private constructor <init>()V
+.method constructor <init>()V
     .locals 1
 
-    .line 50
+    .line 563
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 52
+    .line 565
     const-string v0, "unknown"
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;->source:Ljava/lang/String;
 
-    return-void
-.end method
-
-.method synthetic constructor <init>(Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;)V
-    .locals 0
-
-    .line 50
-    invoke-direct {p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;-><init>()V
-
+    .line 563
     return-void
 .end method
 
@@ -53,7 +45,7 @@
 .method snapshot(Ljava/lang/String;Z)Ljava/lang/String;
     .locals 4
 
-    .line 57
+    .line 570
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -112,10 +104,10 @@
 
     move-result-object v0
 
-    .line 59
+    .line 572
     if-eqz p2, :cond_60
 
-    .line 60
+    .line 573
     new-instance p2, Ljava/lang/StringBuilder;
 
     invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
@@ -170,6 +162,6 @@
 
     move-result-object p1
 
-    .line 57
+    .line 570
     return-object p1
 .end method

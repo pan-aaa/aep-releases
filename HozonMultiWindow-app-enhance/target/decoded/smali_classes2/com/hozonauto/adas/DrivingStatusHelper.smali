@@ -746,6 +746,9 @@
 
     invoke-virtual {p0, p1, v0}, Lcom/hozonauto/adas/DrivingStatusHelper;->callBackState(II)V
 
+    const/4 v1, 0x0
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfStateNotify(I)V
+
     .line 150
     invoke-virtual {p0}, Lcom/hozonauto/adas/DrivingStatusHelper;->notifyCarLogoStatus()V
 
@@ -860,6 +863,9 @@
     invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeState(Ljava/lang/String;I)V
 
     invoke-virtual {p0, p1, v0}, Lcom/hozonauto/adas/DrivingStatusHelper;->callBackState(II)V
+
+    const/4 v1, 0x1
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfStateNotify(I)V
 
     .line 125
     invoke-virtual {p0}, Lcom/hozonauto/adas/DrivingStatusHelper;->notifyCarLogoStatus()V

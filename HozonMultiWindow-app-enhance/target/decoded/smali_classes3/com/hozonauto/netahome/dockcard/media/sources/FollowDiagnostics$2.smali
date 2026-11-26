@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->append(Ljava/lang/String;Ljava/lang/String;)V
+    value = Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->chainTask(IJLjava/lang/Runnable;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -18,24 +18,28 @@
 
 
 # instance fields
-.field final synthetic val$row:Ljava/lang/String;
+.field final synthetic val$kind:I
 
-.field final synthetic val$tag:Ljava/lang/String;
+.field final synthetic val$seq:J
+
+.field final synthetic val$task:Ljava/lang/Runnable;
 
 
 # direct methods
-.method constructor <init>(Ljava/lang/String;Ljava/lang/String;)V
-    .registers 3
+.method constructor <init>(Ljava/lang/Runnable;IJ)V
+    .registers 5
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "()V"
         }
     .end annotation
 
-    .line 170
-    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$tag:Ljava/lang/String;
+    .line 173
+    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$task:Ljava/lang/Runnable;
 
-    iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$row:Ljava/lang/String;
+    iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$kind:I
+
+    iput-wide p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$seq:J
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -45,22 +49,19 @@
 
 # virtual methods
 .method public run()V
-    .registers 3
+    .registers 5
 
-    .line 171
+    .line 174
     :try_start_0
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$tag:Ljava/lang/String;
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$task:Ljava/lang/Runnable;
 
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$row:Ljava/lang/String;
+    invoke-interface {v0}, Ljava/lang/Runnable;->run()V
+    :try_end_5
+    .catchall {:try_start_0 .. :try_end_5} :catchall_6
 
-    invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_7
-    .catchall {:try_start_0 .. :try_end_7} :catchall_8
+    goto :goto_16
 
-    .line 172
-    goto :goto_10
-
-    :catchall_8
+    :catchall_6
     move-exception v0
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->access$000()Ljava/util/concurrent/atomic/AtomicLong;
@@ -69,7 +70,15 @@
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
 
-    .line 173
-    :goto_10
+    iget v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$kind:I
+
+    iget-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;->val$seq:J
+
+    const/4 v3, 0x2
+
+    invoke-static {v0, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->loss(IJI)V
+
+    .line 175
+    :goto_16
     return-void
 .end method

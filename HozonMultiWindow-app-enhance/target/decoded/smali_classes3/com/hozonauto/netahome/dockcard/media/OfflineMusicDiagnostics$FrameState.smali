@@ -22,7 +22,7 @@
 .method constructor <init>([J)V
     .registers 2
 
-    .line 278
+    .line 281
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     invoke-virtual {p1}, [J->clone()Ljava/lang/Object;
@@ -41,7 +41,7 @@
 .method fields()Ljava/lang/String;
     .registers 2
 
-    .line 279
+    .line 282
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$FrameState;->values:[J
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->fields([J)Ljava/lang/String;

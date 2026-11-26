@@ -40,7 +40,7 @@
         }
     .end annotation
 
-    .line 317
+    .line 320
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;->val$captured:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     iput-wide p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;->val$wall:J
@@ -63,7 +63,7 @@
 .method public run()V
     .registers 6
 
-    .line 319
+    .line 322
     const-string v0, "lyric_health"
 
     :try_start_2
@@ -71,7 +71,7 @@
 
     move-result-object v1
 
-    .line 320
+    .line 323
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -228,7 +228,7 @@
 
     move-result-object v2
 
-    .line 323
+    .line 326
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1100()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v3
@@ -455,7 +455,7 @@
 
     move-result-object v1
 
-    .line 331
+    .line 334
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$1200()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v2
@@ -472,15 +472,15 @@
 
     move-result-object v1
 
-    .line 332
+    .line 335
     invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->write(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 333
+    .line 336
     invoke-static {v0, v1}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_193
     .catchall {:try_start_2 .. :try_end_193} :catchall_194
 
-    .line 334
+    .line 337
     goto :goto_19f
 
     :catchall_194
@@ -494,7 +494,7 @@
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;->workerFailure()V
 
-    .line 335
+    .line 338
     :goto_19f
     return-void
 .end method

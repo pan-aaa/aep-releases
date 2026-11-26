@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "modules": {
+    "common": [
+      "src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "src/common/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java"
+    ],
+    "music": [
+      "src/music/java/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricFrame.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricHealth.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/NetaSessionLyrics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/NeteaseLyricCodec.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/OemCoverGuard.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/PauseBoundaryDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/QqSelectionGuard.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/QqServiceBinding.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/SearchCandidateDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java"
+    ],
+    "sr": [
+      "src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "src/sr/java/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java",
+      "src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "src/sr/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java"
+    ],
+    "collection": [
+      "src/collection/java/com/hozonauto/multiwindow/collection/NavCollectionButton.java",
+      "src/collection/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+      "src/collection/java/com/hozonauto/multiwindow/collection/NavLogStore.java",
+      "src/collection/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+      "src/collection/java/com/hozonauto/multiwindow/collection/SteeringProbe.java"
+    ]
+  }
+}

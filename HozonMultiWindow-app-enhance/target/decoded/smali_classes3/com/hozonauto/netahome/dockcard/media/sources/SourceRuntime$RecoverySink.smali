@@ -21,7 +21,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 724
+    .line 1074
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,7 +30,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$1;)V
     .registers 2
 
-    .line 724
+    .line 1074
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$RecoverySink;-><init>()V
 
     return-void
@@ -38,37 +38,55 @@
 
 
 # virtual methods
-.method public changed(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;Ljava/lang/String;)V
-    .registers 5
+.method public changed(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Landroid/media/MediaMetadata;Landroid/media/session/PlaybackState;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;)V
+    .registers 9
 
-    .line 726
+    .line 1077
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
 
-    move-result p1
+    move-result v0
 
-    if-nez p1, :cond_7
-
-    return-void
-
-    .line 727
-    :cond_7
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1900()Landroid/media/MediaMetadata;
+    .line 1078
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics;->trace(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
     move-result-object p1
 
-    if-eq p1, p2, :cond_10
+    .line 1079
+    xor-int/lit8 v1, v0, 0x1
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()V
+    const/4 v2, 0x2
 
-    :cond_10
-    invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1902(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;
+    invoke-static {p1, p5, p3, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2900(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;Landroid/media/session/PlaybackState;II)V
 
-    invoke-static {p3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2002(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
+    .line 1080
+    if-nez v0, :cond_11
 
-    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2102(Ljava/lang/String;)Ljava/lang/String;
+    return-void
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2200()V
+    .line 1081
+    :cond_11
+    invoke-static {p5}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$3002(Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;)Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;
 
-    .line 728
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$3102(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    .line 1082
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2600()Landroid/media/MediaMetadata;
+
+    move-result-object p1
+
+    if-eq p1, p2, :cond_20
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2300()V
+
+    :cond_20
+    invoke-static {p2}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2602(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;
+
+    invoke-static {p3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2702(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
+
+    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$3202(Ljava/lang/String;)Ljava/lang/String;
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$3300()V
+
+    .line 1083
     return-void
 .end method

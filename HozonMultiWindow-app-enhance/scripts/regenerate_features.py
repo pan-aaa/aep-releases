@@ -15,19 +15,43 @@ import tempfile
 import zipfile
 
 sys.dont_write_bytecode = True
-from regenerate_logging import TOOL_HASHES, DEX_SYSTEM_ANNOTATIONS, dex_types, smali
+from regenerate_logging import (TOOL_HASHES, DEX_SYSTEM_ANNOTATIONS, dex_types, smali,
+                                execution_protection, verify_execution_protection)
 from release_contract import ROOT, require, sha, located, read_json
 from smali_static_checks import definition, check
+from source_layout import java_sources, java_relative, layout_record, profile_record
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install", action="store_true")
+    parser.add_argument("--profile", help="Finite full/sr/music selection; never approves a profile")
     parser.add_argument("--config", default="metadata/feature-generation.json")
-    args = parser.parse_args()
+    parser.add_argument("--profile-transaction", type=Path)
+    parser.add_argument("--profile-transaction-sha256")
+    parser.add_argument("--profile-journal-root", type=Path)
+    from isolation_entry import entry_preflight, entry_authority_arguments
+    isolation_expected, remaining=entry_authority_arguments(sys.argv[1:])
+    args=parser.parse_args(remaining)
+    from scope_source import profile_selection
+    if args.profile_transaction:
+        profile_selection(ROOT,args.profile,transaction_path=args.profile_transaction)
+    else:
+        profile_selection(ROOT,args.profile,plan_path="metadata/release-plan.json",config_path=args.config)
+    input_isolation=entry_preflight(ROOT,"generation",**isolation_expected)
     require(not sys.flags.optimize, "Do not run with -O")
     tools = read_json(ROOT / "metadata/local-tools.json")
     require(Path(sys.executable).resolve() == Path(tools["python"]).resolve(), "Use the fixed Python")
+    profile_args=(args.profile_transaction,args.profile_transaction_sha256,args.profile_journal_root)
+    if any(profile_args):
+        require(all(profile_args) and input_isolation is not None and not args.install,
+                "Profile transaction requires complete external binding, required isolation and no compile/install flag")
+        from profile_transaction import install as install_profile
+        outcome=install_profile(ROOT,args.profile_transaction,args.profile_transaction_sha256,args.profile_journal_root)
+        print(json.dumps({"status":"profile-installed-awaiting-new-generation-freeze","transaction":outcome,
+                          "reviewed":False,"compiled":False,"releaseApproved":False,
+                          "next":"Refresh transformed input manifest/receipt and independently bind new generation authority; old gate must reject changed input."},ensure_ascii=False),flush=True)
+        return 0
     cfg_path = located(args.config)
     cfg = read_json(cfg_path)
     require(cfg["schemaVersion"] == 1 and cfg["dexPartition"] == "smali_classes3" and cfg["minApi"] == 28,
@@ -40,22 +64,27 @@ def main():
                       "apktool": located(tools["apktoolJar"])})
     for key, path in toolpaths.items():
         require(sha(path) == TOOL_HASHES[key], "Unapproved tool hash: " + str(path))
-    src_root = ROOT / "target/java"
-    excluded = {"com/hozonauto/multiwindow/roadtest/RoadTestLog.java", "com/hozonauto/multiwindow/roadtest/SrLogStore.java"}
-    sources = sorted(p for p in src_root.rglob("*.java") if p.relative_to(src_root).as_posix() not in excluded)
+    sources = java_sources("feature", feature_profile=cfg.get("featureProfile"))
     require(sources, "No feature Java sources")
     prefixes = cfg["packagePrefixes"]
     require(prefixes and all(p.startswith("com/hozonauto/") and p.endswith("/") for p in prefixes), "Invalid package scope")
-    require(all(any(p.relative_to(src_root).as_posix().startswith(prefix) for prefix in prefixes) for p in sources),
+    require(all(any(java_relative(p).as_posix().startswith(prefix) for prefix in prefixes) for p in sources),
             "Java outside reviewed feature package scope")
     watched = {cfg_path: sha(cfg_path), ROOT / "metadata/local-tools.json": sha(ROOT / "metadata/local-tools.json")}
+    execution = execution_protection(input_isolation)
+    source_layout = layout_record()
+    profile_selection = profile_record(ROOT, cfg.get("featureProfile"), sources=sources)
+    for key in ("registry", "sourceInventory", "resolver", "sourceLayoutResolver"):
+        binding = profile_selection[key]
+        watched[located(binding["path"])] = binding["sha256"]
+    watched[located(source_layout["path"])] = source_layout["sha256"]
     for path in sources:
         watched[path] = sha(path)
     # Generated features may share a package with OEM hosts. Preserve only the
     # exact reviewed host inventory; a generated class family is never a host.
     preserved_hosts = cfg.get("preservedHostClasses", [])
     preserved_paths, preserved_owners = set(), set()
-    source_owners = {"L" + p.relative_to(src_root).as_posix()[:-5] for p in sources}
+    source_owners = {"L" + java_relative(p).as_posix()[:-5] for p in sources}
     for item in preserved_hosts:
         path = located(item["path"])
         require(path.is_relative_to(ROOT / "target/decoded" / cfg["dexPartition"]), "Preserved host in wrong partition")
@@ -78,19 +107,49 @@ def main():
                 "PYTHONDONTWRITEBYTECODE": "1"})
     report = {"schema": "feature-generation-report-v1", "status": "failed", "work": work.relative_to(ROOT).as_posix(),
               "configuration": {"path": args.config, "sha256": sha(cfg_path)},
+              "inputIsolation": input_isolation,
+              "executionProtection": execution,
+              "sourceLayout": source_layout,
+              "featureProfileSelection": profile_selection,
               "tools": {key: {"path": str(path), "sha256": sha(path)} for key, path in toolpaths.items()},
               "generatorScripts": {"scripts/" + name: sha(ROOT / "scripts" / name) for name in
-                                   ("regenerate_features.py", "regenerate_logging.py", "smali_static_checks.py", "release_contract.py", "snapshot_log_methods.py")},
+                                   ("regenerate_features.py", "regenerate_logging.py", "smali_static_checks.py", "release_contract.py", "snapshot_log_methods.py", "source_layout.py", "feature_profiles.py", "scope_source.py")},
               "sources": [{"path": p.relative_to(ROOT).as_posix(), "sha256": sha(p)} for p in sources],
               "compileOnlyStubs": [], "hostContracts": [], "commands": [], "generated": [], "inputsUnchanged": False,
               "stubInDex": None, "installed": False, "preservedHostClasses": preserved_hosts,
               "boundary": "Static compilation/closure only; reflection contracts require host review and device behavior remains unverified."}
     def run(label, command):
         command = [str(x) for x in command]
-        result = subprocess.run(command, cwd=work, env=env, capture_output=True)
+        launch = command
+        argfile = None
+        if len(subprocess.list2cmdline(command).encode("utf-16-le")) // 2 > 24000:
+            # javap's tool parser does not expand @files; use this JDK's same Main via java.
+            if Path(command[0]) == toolpaths["javap"]:
+                expanded = [str(toolpaths["java"]), "-m", "jdk.jdeps/com.sun.tools.javap.Main", *command[1:]]
+            else:
+                require(Path(command[0]) in (toolpaths["java"], toolpaths["javac"]), "Unsupported long command")
+                expanded = command
+            require(all(all(32 <= ord(c) < 127 for c in arg) for arg in expanded[1:]),
+                    "Argument-file encoding requires the reviewed printable ASCII paths")
+            argfile = work / "logs" / (label + ".args")
+            # One quoted argument per line; no shell or Windows command-line quoting inside the file.
+            payload = "\n".join('"' + arg.replace("\\", "\\\\").replace('"', '\\"') + '"'
+                                for arg in expanded[1:]) + "\n"
+            with argfile.open("x", encoding="ascii", newline="\n") as stream:
+                stream.write(payload)
+            launch = [expanded[0], "@" + str(argfile)]
+        entry = {"label": label, "argv": command, "launchArgv": launch,
+                 "argfile": {"path": argfile.relative_to(ROOT).as_posix(), "sha256": sha(argfile)} if argfile else None,
+                 "exitCode": None}
+        report["commands"].append(entry)
+        try:
+            result = subprocess.run(launch, cwd=work, env=env, capture_output=True)
+        except OSError as error:
+            entry["launchError"] = str(error)
+            raise
         (work / "logs" / (label + ".stdout.txt")).write_bytes(result.stdout)
         (work / "logs" / (label + ".stderr.txt")).write_bytes(result.stderr)
-        report["commands"].append({"label": label, "argv": command, "exitCode": result.returncode})
+        entry["exitCode"] = result.returncode
         require(result.returncode == 0, label + " failed; inspect " + str(work / "logs"))
         return result.stdout.decode("utf-8", errors="replace")
     javac = [toolpaths["javac"], "-encoding", "UTF-8", "--release", "8", "-proc:none", "-sourcepath", work / "empty-sourcepath"]
@@ -109,6 +168,13 @@ def main():
             require(parsed["owner"] == contract["class"], "Stub host owner mismatch")
             require(all(m in parsed["methods"] for m in contract["methods"]) and all(f in parsed["fields"] for f in contract["fields"]), "Stub ABI missing in host")
             contracts[parsed["owner"]] = parsed
+            # Candidate-only nested host contract closure.
+            host_prefix = parsed["owner"][:-1] + "$"
+            for nested_host in sorted(host.parent.glob(host.stem + "$*.smali")):
+                nested = definition(nested_host.read_bytes())
+                if nested["owner"].startswith(host_prefix):
+                    contracts[nested["owner"]] = nested
+                    watched[nested_host] = sha(nested_host)
             for p in (stub, host):
                 watched[p] = sha(p)
             report["compileOnlyStubs"].append({"path": contract["path"], "sha256": contract["sha256"]})
@@ -121,7 +187,7 @@ def main():
             run("compile-stubs", [*javac, "-cp", toolpaths["android"], "-d", work / "stub-classes", *stub_sources])
         copied_sources = []
         for path in sources:
-            copied = work / "src" / path.relative_to(src_root)
+            copied = work / "src" / java_relative(path)
             copied.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, copied)
             copied_sources.append(copied)
@@ -172,6 +238,7 @@ def main():
             destination = "target/decoded/" + cfg["dexPartition"] + "/" + owner[1:-1] + ".smali"
             report["generated"].append({"class": owner, "path": destination, "generatedPath": path.relative_to(ROOT).as_posix(), "sha256": sha(path)})
         require(all(sha(path) == expected for path, expected in watched.items()), "Inputs changed during generation")
+        verify_execution_protection(execution)
         report["inputsUnchanged"] = True
         if args.install:
             destination_root = ROOT / "target/decoded" / cfg["dexPartition"]

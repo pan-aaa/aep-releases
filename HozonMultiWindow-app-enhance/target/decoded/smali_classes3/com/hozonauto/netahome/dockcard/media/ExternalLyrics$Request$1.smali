@@ -34,7 +34,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;)V
     .registers 2
 
-    .line 327
+    .line 352
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 327
+    .line 352
     invoke-virtual {p0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->call()Ljava/lang/Void;
 
     move-result-object v0
@@ -63,10 +63,10 @@
 .method public call()Ljava/lang/Void;
     .registers 11
 
-    .line 329
+    .line 354
     nop
 
-    .line 330
+    .line 355
     const/4 v1, 0x0
 
     :try_start_2
@@ -93,7 +93,7 @@
     .catch Ljava/io/IOException; {:try_start_2 .. :try_end_17} :catch_1f
     .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_17} :catch_1d
 
-    .line 331
+    .line 356
     const/4 v2, 0x0
 
     move-object v6, v0
@@ -135,22 +135,22 @@
 
     move v9, v3
 
-    .line 332
+    .line 357
     :goto_30
     nop
 
-    .line 333
+    .line 358
     nop
 
-    .line 334
+    .line 359
     nop
 
-    .line 335
+    .line 360
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
     monitor-enter v2
 
-    .line 336
+    .line 361
     :try_start_36
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
@@ -162,7 +162,7 @@
 
     return-object v1
 
-    .line 337
+    .line 362
     :cond_3e
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
 
@@ -177,7 +177,7 @@
 
     iput-object v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;->delivery:Ljava/lang/Runnable;
 
-    .line 365
+    .line 391
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;->access$200()Landroid/os/Handler;
 
     move-result-object v0
@@ -188,13 +188,13 @@
 
     invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 366
+    .line 392
     monitor-exit v2
 
-    .line 367
+    .line 393
     return-object v1
 
-    .line 366
+    .line 392
     :catchall_55
     move-exception v0
 

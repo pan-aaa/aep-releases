@@ -230,6 +230,10 @@
 
     .line 189
     :pswitch_1
+    const/16 v0, 8
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->enterOemCallback(Ljava/lang/Object;I)Ljava/lang/Object;
+    move-result-object p4
+    :oem_display_8_start
     invoke-virtual {p2, v2}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
 
     .line 191
@@ -239,6 +243,16 @@
 
     .line 192
     invoke-interface {p0, p1}, Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;->onMediaSourceChanged(I)V
+
+    :oem_display_8_end
+    .catchall {:oem_display_8_start .. :oem_display_8_end} :oem_display_8_catch
+    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->exitOemCallback(Ljava/lang/Object;)V
+    goto :oem_display_8_done
+    :oem_display_8_catch
+    move-exception p1
+    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->exitOemCallback(Ljava/lang/Object;)V
+    throw p1
+    :oem_display_8_done
 
     .line 193
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V
@@ -386,6 +400,10 @@
 
     .line 111
     :pswitch_8
+    const/16 v0, 1
+    invoke-static {p0, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->enterOemCallback(Ljava/lang/Object;I)Ljava/lang/Object;
+    move-result-object p4
+    :oem_display_1_start
     invoke-virtual {p2, v2}, Landroid/os/Parcel;->enforceInterface(Ljava/lang/String;)V
 
     .line 113
@@ -412,6 +430,16 @@
     .line 119
     :goto_0
     invoke-interface {p0, p1}, Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;->onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V
+
+    :oem_display_1_end
+    .catchall {:oem_display_1_start .. :oem_display_1_end} :oem_display_1_catch
+    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->exitOemCallback(Ljava/lang/Object;)V
+    goto :oem_display_1_done
+    :oem_display_1_catch
+    move-exception p1
+    invoke-static {p4}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->exitOemCallback(Ljava/lang/Object;)V
+    throw p1
+    :oem_display_1_done
 
     .line 120
     invoke-virtual {p3}, Landroid/os/Parcel;->writeNoException()V

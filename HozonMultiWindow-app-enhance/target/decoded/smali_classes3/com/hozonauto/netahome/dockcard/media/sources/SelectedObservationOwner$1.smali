@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)V
     .registers 2
 
-    .line 48
+    .line 50
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
         }
     .end annotation
 
-    .line 49
+    .line 51
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     const-wide/16 v0, 0x96

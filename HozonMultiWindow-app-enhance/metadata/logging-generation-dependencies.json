@@ -1,29 +1,35 @@
 {
   "schema": "logging-generation-dependencies-v1",
   "current_generation": {
-    "version": "V2.0.10",
+    "version": "V2.0.31",
     "productVersion": "V1.3.1",
-    "report": ".work/logging-generation-r85lmcjf/report.json",
-    "change": "Add background music diagnostic counter snapshot and successful volume-creation counter; preserve existing F10/F1 storage policy.",
-    "review": "First generation semantic delta is ssLog plus ssDiagnosticCounters; five-class second generation matches installed bytes. Other logger behavior unchanged.",
-    "runtimeVerified": false
+    "report": ".work/logging-generation-_10env_0/report.json",
+    "reportSha256": "fa6c54e96bc41cc2954be0c93be5b2f015e0fb5d958a95019520176eac8065c4",
+    "phase": "formal second generation reproduced installed five bytes",
+    "change": "resource_health base 30s; PSS normal 60s, slow/failed 120s; F10 3 x 10000000B; diagnostic observation only",
+    "review": "Previous V230 current_generation and all older history retained. Final collection excludes final fields, cost fields, StringBuilder.toString, encoding and write. No D1 semantics approved here.",
+    "runtimeVerified": false,
+    "firstIntegrationReport": {
+      "path": ".work/logging-generation-1anq5dik/report.json",
+      "sha256": "eee88c4c12b9a93b2d492d6d5cbedbf6b56f67850ebd9b045b6ae8347217f044"
+    }
   },
   "scope": "六个宿主的受控恢复与generated_classes列举的全部生成日志类的Java来源、生成步骤依赖清单；不构成独立APK构建工程。",
-  "source_of_truth": "作者日志实现以target/java中现有两份Java为权威；宿主以patches/logging-hosts的完整当前源码为缺失恢复材料，不是原厂baseline。",
+  "source_of_truth": "作者日志实现以src/common/java中两份Java为权威；宿主历史恢复材料仍为patches/logging-hosts，不是原厂baseline。",
   "sources": [
     {
-      "path": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
-      "size_bytes": 19102,
+      "path": "src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "1faed6d073fb81e5d5fb55e2f30bcdcbc304fcc9e76b884dcf39dc6b2b6ae66b",
+      "size_bytes": 54511,
       "generated_classes": [
         "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
         "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;",
         "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;"
       ],
-      "compiler_only_note": "javac --release 8实际产生RoadTestLog$1.class作为私有构造器访问标记；StateObservation的合成构造器描述符及RoadTestLog对该构造器的调用引用该类，D8保留其定义，当前decoded必须包含RoadTestLog$1.smali。D8输入必须递归收集本次两个源生成的全部class（含合成标记），禁止硬编码为四类或仅传顶层类；按generated_classes和generated_smali核对完整集合，集合变化必须停下审查。"
+      "compiler_only_note": "RoadTestLog$1 is the anonymous single writer. StateObservation has an explicit package constructor. Enumerate all fresh javac/D8 classes and require the exact five-class manifest; no compile-only stubs in DEX."
     },
     {
-      "path": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "path": "src/common/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
       "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170",
       "size_bytes": 7626,
       "generated_classes": [
@@ -35,27 +41,27 @@
   "generated_smali": [
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
-      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "39de030e6de4d892514156592c10707296f4580cc408696423adceed2b8dcde3"
+      "java": "src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "3bfb606e178ddfba6f69cb25f616e08b6d2724b9f25e8506c243a9d9fcde7f9e"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
-      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "d29cfcf0545307eab81bd122f5bfb44f414465e601fce5b02f8ebf0a9f38a170"
+      "java": "src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
-      "java": "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
-      "sha256": "15b0b4802ef841cecf76f010c176a1e85bf91200a1673c70dfc96ea3b0ffda6e"
+      "java": "src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "sha256": "91444ed98a61fe073eb84b2c1cf5f00d81bcda760afdb30b091b5371a568da7f"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
-      "java": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "java": "src/common/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
       "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
     },
     {
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-      "java": "target/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "java": "src/common/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
       "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
     }
   ],
@@ -134,7 +140,7 @@
     },
     {
       "step": 3,
-      "action": "用javac -encoding UTF-8 --release 8 -cp <android.jar><平台路径分隔符>W/stub-classes -sourcepath W/empty-sourcepath -d W/classes <两份target/java绝对路径>。Windows classpath分隔符为分号，参数整体引用；禁止将Java源码写回target。"
+      "action": "用javac -encoding UTF-8 --release 8 -cp <android.jar><平台路径分隔符>W/stub-classes -sourcepath W/empty-sourcepath -d W/classes <两份src/common/java绝对路径>。Windows classpath分隔符为分号，参数整体引用；禁止将Java源码写回target。"
     },
     {
       "step": 4,
@@ -157,7 +163,7 @@
     "this_change": "本轮已用获准JDK17/SDK和官方apktool API28在全新.work/logging-generation-q2b34gvc完成Java编译/D8/反汇编；report.json记录11条命令均退出0、五类集合无增删、生成期间输入未变化、ABI桩未入DEX。新日志内部类/receiver成员/外部类、DEX类型及六宿主到日志成员无未解析项；全五类已显式集成，清单SHA已更新。仅为静态生成与汇编证据，不代表ART验证、设备运行或APK构建成功；runtimeVerified=false。",
     "not_a_dependency_closure": "全部生成类来源映射完整不代表宿主/OEM依赖闭包完整。EnvironmentData$2等异步类、其他OEM类/模型/资源/JNI、Android系统环境、完整decoded、签名及发行构建链仍需独立材料和授权。",
     "prohibited_reads": "本轮未读取APK/input/reference/旧镜像；工具JAR仅作为摘要校验、javap、API28反汇编/汇编的既有工具依赖。",
-    "version_control": "两份Java已位于.gitignore放行的target/java路径；本轮开始时为Git未跟踪文件。必须随本次脚本、原方法快照、六份宿主源码及清单一起审查纳管；本轮不执行git add/commit。"
+    "version_control": "两份Java现位于src/common/java；历史target/java定位见迁移映射。必须随本次脚本、原方法快照、六份宿主源码及清单一起审查纳管；本轮不执行git add/commit。"
   },
   "previous_generation_before_v210": {
     "version": "V2.0.3",
@@ -167,5 +173,21 @@
     "review": "本轮独立重生成d3_e6za7：11条生成命令全部exit0，全部五类与当前target逐字节一致，sources/generated_smali摘要重新核对一致，无需覆盖同内容文件；精确五类、ABI桩不入DEX、闭包无缺项；F10只修改存储轮转及新增四个私有文件辅助方法，既有非存储方法执行内容不变；StateObservation仅行号变化；F1仅AGE字段与内联常量由7天更新3天，其余不变；两合成类字节不变。六宿主、47方法及快照/manifest摘要不变，不做伪刷新。",
     "historical_notes": "其他generation_steps/verification_boundary所述q2b34gvc为历史；本次规则、报告及sources/generated_smali摘要以本条为准。",
     "runtimeVerified": false
+  },
+  "previous_generation_before_v231": {
+    "version": "V2.0.30",
+    "productVersion": "V1.3.1",
+    "report": ".work/logging-generation-ifuptjjm/report.json",
+    "change": "Bounded non-waiting async F10 transport plus numeric performance diagnostics; file protection/rotation unchanged.",
+    "review": "RoadTestLog$1 now owns background writes; StateObservation has an explicit package constructor. Five-class closure retained. Fresh second generation must reproduce installed bytes.",
+    "runtimeVerified": false
+  },
+  "sourceLayoutMigration": {
+    "date": "2026-11-24",
+    "sourceLayout": "metadata/source-layout.json",
+    "current_generationRecordStatus": "historical-installed-generation-not-rebound",
+    "currentSourceGeneration": "pending-new-generation-and-review",
+    "sourceBytesChanged": false,
+    "generatedSmaliChanged": false
   }
 }

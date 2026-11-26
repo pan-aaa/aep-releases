@@ -13,6 +13,9 @@ SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:x
 STAGES='native_received native_accepted native_rejected provider_started provider_ineligible request_started request_failed request_matched document_accepted document_rejected host_present host_no_document host_geometry host_hidden external_route cache_hit sample_rejected view_draw selection availability browser_connect browser_close callback_drop clear capability metadata playback package_change session_compat external_metadata external_playback netease_flag_init netease_flag_change netease_helper netease_directory search_diagnostic manual_veto_retired selected_recovery native_pause_receipt pause_document_retire pause_display_invalidated desktop_owner_created desktop_owner_closed selected_observation selected_observation_invalidated card_observation_handoff search_candidates strict_owner_begin strict_owner_rejected strict_owner_issued strict_owner_retired strict_owner_boundary'.split()
 REASONS='observed ok timeout permission identity signer service refused suspended destroyed stale unavailable disabled launch lyrics_unavailable failed cancelled metadata_changed metadata_missing playback_missing candidate_mismatch candidate_ambiguous network queue_busy session_ambiguous session_missing geometry_width geometry_height geometry_disc search_empty title_mismatch candidate_invalid artist_mismatch duration_mismatch flag_missing flag_zero flag_one flag_other helper_enabled helper_disabled source8_present source8_flag_filtered source8_missing'.split()
 STAGES+=FRAME_STAGES
+REASONS+='lyric_uncollected lyric_format lyric_business lyric_rate_limit lyric_plain'.split()
+FETCH_REASONS={'request_failed':{'lyric_uncollected','lyric_format','lyric_business','lyric_rate_limit'},
+               'request_matched':{'lyric_plain'}}
 AVAIL_FIELDS='android_user availability_seq flag_read_seq flag_value helper_before helper_after source8_before source8_after'.split()
 AVAIL_ENUMS=set('flag_value helper_before helper_after source8_before source8_after'.split())
 
@@ -246,7 +249,8 @@ def main():
      expected_package=row.get('source','').removeprefix('app:') if row.get('source','').startswith('app:') else 'none'
      expected_fields=FIELDS[:-1] if row.get('v')=='1' else FIELDS
      valid_source=row.get('source') in SOURCES or (row.get('v')=='2' and row.get('source','').startswith('app:') and len(expected_package)<=255 and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+',expected_package))
-     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in (STAGES[:31]+STAGES[36:41] if row.get('v')=='2' else STAGES[:31]) or row.get('reason') not in REASONS[:34] or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
+     valid_reason=row.get('reason') in REASONS[:34] or (row.get('v')=='2' and row.get('reason') in FETCH_REASONS.get(row.get('stage'),set()))
+     if set(row)!=set(expected_fields) or len(parts)!=len(expected_fields) or row.get('v') not in ['1','2'] or not valid_source or row.get('package')!=expected_package or row.get('stage') not in (STAGES[:31]+STAGES[36:41] if row.get('v')=='2' else STAGES[:31]) or not valid_reason or not re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row.get('process','')) or any(not re.fullmatch(r'[0-9]{1,22}',row.get(f,'')) for f in numeric if f in expected_fields):
       rejected+=1;continue
      row.setdefault('source_overflow','0')
      rows.append(row)
@@ -263,7 +267,7 @@ def main():
   if r['stage'] not in g['observed_stages']:g['observed_stages'].append(r['stage'])
   g['last_stage']=r['stage'];g['last_wall_ms']=r['wall_ms'];g['last_mono_ms']=r['mono_ms']
   if r['reason']=='ok' or r['stage'] in ['native_accepted','request_matched','document_accepted','host_present','view_draw','cache_hit']:g['last_success_stage']=r['stage']
-  if r['reason'] not in ['ok','observed']:g['last_failure_reason']=r['reason']
+  if r['reason'] not in ['ok','observed','lyric_plain']:g['last_failure_reason']=r['reason']
   if r['stage'] in ['native_rejected','provider_ineligible','request_failed','document_rejected','sample_rejected','callback_drop','host_geometry']:
    g['last_failure_stage']=r['stage']
    if r['reason']=='observed':g['last_failure_reason']='unspecified'

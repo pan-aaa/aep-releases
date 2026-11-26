@@ -34,10 +34,10 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/collection/NavSnapshot;Ljava/lang/String;)V
     .registers 5
 
-    .line 49
+    .line 52
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 50
+    .line 53
     iput-object p2, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->record:Ljava/lang/String;
 
     iget-wide v0, p1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
@@ -54,7 +54,7 @@
 
     iput-boolean p2, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->valid:Z
 
-    .line 51
+    .line 54
     iget-wide v0, p1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->sequence:J
 
     iput-wide v0, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->sequence:J
@@ -63,22 +63,22 @@
 
     iput-boolean p2, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->healthOnly:Z
 
-    .line 52
+    .line 55
     iget-wide p1, p1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->gateEpoch:J
 
     iput-wide p1, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->gateEpoch:J
 
-    .line 53
+    .line 56
     return-void
 .end method
 
 .method constructor <init>(Ljava/lang/String;JJ)V
     .registers 6
 
-    .line 54
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 55
+    .line 58
     iput-object p1, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->record:Ljava/lang/String;
 
     iput-wide p2, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->generation:J
@@ -97,11 +97,11 @@
 
     iput-boolean p1, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->healthOnly:Z
 
-    .line 56
+    .line 59
     const-wide/16 p1, -0x1
 
     iput-wide p1, p0, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->gateEpoch:J
 
-    .line 57
+    .line 60
     return-void
 .end method

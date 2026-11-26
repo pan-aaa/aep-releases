@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
     .registers 2
 
-    .line 51
+    .line 67
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-direct {p0}, Landroid/media/session/MediaController$Callback;-><init>()V
@@ -35,7 +35,7 @@
 .method public onExtrasChanged(Landroid/os/Bundle;)V
     .registers 3
 
-    .line 59
+    .line 78
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z
@@ -48,9 +48,9 @@
 
     const/4 v0, 0x0
 
-    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)V
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)V
 
-    .line 60
+    .line 79
     :cond_e
     return-void
 .end method
@@ -58,7 +58,7 @@
 .method public onMetadataChanged(Landroid/media/MediaMetadata;)V
     .registers 4
 
-    .line 53
+    .line 69
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z
@@ -95,65 +95,123 @@
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1000(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
 
-    .line 54
+    .line 70
     :cond_24
     return-void
 .end method
 
 .method public onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V
-    .registers 4
+    .registers 13
 
-    .line 56
+    .line 72
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_24
+    .line 73
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics;->next()J
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+    move-result-wide v2
 
-    invoke-static {v0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1102(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
+    .line 74
+    iget-object v7, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
+    const-wide/16 v4, 0x0
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+    const/4 v6, 0x1
 
-    if-nez p1, :cond_19
+    invoke-static/range {v1 .. v6}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;JJI)Lcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;
 
-    const/16 p1, 0xb
+    move-result-object v1
 
-    goto :goto_1a
+    if-eqz v0, :cond_19
+
+    const/4 v4, 0x0
+
+    goto :goto_1f
 
     :cond_19
-    const/4 p1, 0x1
+    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
-    :goto_1a
+    invoke-static {v4}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1200(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)I
+
+    move-result v4
+
+    :goto_1f
+    const/4 v8, 0x0
+
+    move-wide v9, v2
+
+    move-object v3, v1
+
+    move-object v1, v7
+
+    move v7, v4
+
+    move-wide v4, v9
+
+    const/4 v2, 0x1
+
+    move-object v6, p1
+
+    invoke-static/range {v1 .. v8}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;ILcom/hozonauto/netahome/dockcard/media/PlaybackFollowDiagnostics$Link;JLandroid/media/session/PlaybackState;II)V
+
+    .line 75
+    move-wide v2, v4
+
+    if-eqz v0, :cond_52
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+
+    invoke-static {p1, v6}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1402(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+
+    invoke-static {p1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;J)J
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+
+    const/4 v0, 0x1
+
+    invoke-static {p1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1602(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;I)I
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
+
+    if-nez v6, :cond_48
+
+    const/16 v0, 0xb
+
+    :cond_48
     const/16 v1, 0x1a
 
-    invoke-static {v0, v1, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;II)V
+    invoke-static {p1, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$300(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;II)V
 
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1000(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;)V
 
-    .line 57
-    :cond_24
+    .line 76
+    :cond_52
     return-void
 .end method
 
 .method public onSessionDestroyed()V
     .registers 3
 
-    .line 61
+    .line 80
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 
     const/4 v1, 0x1
 
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1302(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z
+    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->access$1802(Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Z)Z
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
 

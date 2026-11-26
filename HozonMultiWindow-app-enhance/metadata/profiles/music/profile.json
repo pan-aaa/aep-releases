@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profileId": "music-enhancement",
+  "slot": "music",
+  "scopeSource": "metadata/isolation/production.scope-source.json",
+  "config": "metadata/profiles/music/feature-generation.json",
+  "plan": "metadata/profiles/music/release-plan.json",
+  "aep": "metadata/profiles/music/aep.json",
+  "changes": "metadata/profiles/music/change-source.json",
+  "identityPending": false,
+  "activeConfig": "metadata/feature-generation.json",
+  "activePlan": "metadata/release-plan.json",
+  "outputNamePrefix": "music-enhancement-",
+  "boundary": "Technical selection only; original authority/reviewed/producer/final verifier remain mandatory."
+}

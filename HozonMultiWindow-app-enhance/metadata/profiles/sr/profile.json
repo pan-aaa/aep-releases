@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profileId": "sr-sample",
+  "slot": "sr",
+  "scopeSource": "metadata/isolation/production.scope-source.json",
+  "config": "metadata/profiles/sr/feature-generation.json",
+  "plan": "metadata/profiles/sr/release-plan.json",
+  "aep": "metadata/profiles/sr/aep.json",
+  "changes": "metadata/profiles/sr/change-source.json",
+  "identityPending": false,
+  "activeConfig": "metadata/feature-generation.json",
+  "activePlan": "metadata/release-plan.json",
+  "outputNamePrefix": "sr-sample-",
+  "boundary": "Technical selection only; original authority/reviewed/producer/final verifier remain mandatory."
+}

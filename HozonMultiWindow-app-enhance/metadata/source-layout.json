@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Maintenance source organization only; no sale profile, feature exclusion or entitlement is selected.",
+  "modules": [
+    {"id": "common", "javaRoot": "src/common/java", "generation": "logging"},
+    {"id": "music", "javaRoot": "src/music/java", "generation": "feature"},
+    {"id": "sr", "javaRoot": "src/sr/java", "generation": "feature"},
+    {"id": "collection", "javaRoot": "src/collection/java", "generation": "feature"}
+  ]
+}

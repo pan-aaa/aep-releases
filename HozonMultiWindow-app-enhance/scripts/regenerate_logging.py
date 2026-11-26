@@ -16,11 +16,13 @@ import zipfile
 
 sys.dont_write_bytecode = True
 from snapshot_log_methods import parse_methods
+from source_layout import java_sources, java_relative, layout_record
+from feature_profiles import load_contract
 
 PROJECT = Path(__file__).resolve().parent.parent
 PACKAGE = "com/hozonauto/multiwindow/roadtest/"
 PREFIX = "L" + PACKAGE
-SOURCE_PATHS = {f"target/java/{PACKAGE}{name}.java" for name in ("RoadTestLog", "SrLogStore")}
+SOURCE_PATHS = {f"src/common/java/{PACKAGE}{name}.java" for name in ("RoadTestLog", "SrLogStore")}
 OLD_NAMES = ("RoadTestLog", "RoadTestLog$1", "RoadTestLog$StateObservation", "SrLogStore", "SrLogStore$1")
 OLD_PATHS = {f"target/decoded/smali_classes2/{PACKAGE}{name}.smali" for name in OLD_NAMES}
 LOCAL_TOOLS = json.loads((PROJECT / "metadata/local-tools.json").read_text(encoding="utf-8"))
@@ -50,6 +52,20 @@ def require(condition, message):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def execution_protection(gate):
+    """Concurrency evidence, separate from reproducible ROOT-local generator inputs."""
+    return {"schemaVersion": 1, "protected": dict(gate["protected"]) if gate else {},
+            "verifiedUnchanged": False}
+
+
+def verify_execution_protection(record):
+    require(record["schemaVersion"] == 1, "Unknown execution protection schema")
+    for path, expected in record["protected"].items():
+        require(sha(plain(Path(path)).read_bytes()) == expected,
+                f"生成期间隔离保护输入变化：{path}")
+    record["verifiedUnchanged"] = True
 
 
 def plain(path):
@@ -124,11 +140,17 @@ def closure(collection, abi, platform):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", help="Finite full/sr/music selection; logger scope remains common")
     parser.add_argument("--jdk-home", type=Path, required=True, help="获准 Microsoft JDK17 完整路径")
     parser.add_argument("--android-jar", type=Path, required=True, help="获准 android-36.1/android.jar")
     parser.add_argument("--d8-jar", type=Path, required=True, help="获准 build-tools/36.1.0/lib/d8.jar")
     parser.add_argument("--apktool-jar", type=Path, required=True, help="工程官方 apktool 2.12.1 JAR")
-    args = parser.parse_args()
+    from isolation_entry import entry_preflight, entry_authority_arguments
+    isolation_expected, remaining=entry_authority_arguments(sys.argv[1:])
+    args=parser.parse_args(remaining)
+    from scope_source import profile_selection
+    profile_selection(PROJECT,args.profile,plan_path="metadata/release-plan.json",config_path="metadata/feature-generation.json")
+    input_isolation=entry_preflight(PROJECT,"generation",**isolation_expected)
     require(sys.version_info >= (3, 11), "需要 Python 3.11+")
     require(Path(sys.executable).resolve() == Path(LOCAL_TOOLS["python"]).resolve(), "必须使用固定 Python 实际路径")
     for actual, approved in ((args.jdk_home, JDK), (args.android_jar, ANDROID),
@@ -148,6 +170,7 @@ def main():
         tool_records[name] = {"path": str(path), "sha256": digest}
 
     watched = {}
+    execution = execution_protection(input_isolation)
 
     def read(path, expected=None, size=None):
         plain(path)
@@ -158,9 +181,20 @@ def main():
         return data
 
     manifest_path = PROJECT / "metadata/logging-generation-dependencies.json"
+    read(PROJECT / "metadata/local-tools.json")
     manifest = json.loads(read(manifest_path))
     require(manifest["schema"] == "logging-generation-dependencies-v1", "不支持的清单")
     require({item["path"] for item in manifest["sources"]} == SOURCE_PATHS, "Java输入范围变化")
+    require({p.relative_to(PROJECT).as_posix() for p in java_sources("logging")} == SOURCE_PATHS,
+            "维护目录与日志清单范围不同")
+    source_layout = layout_record()
+    profile_contract = load_contract(PROJECT)["bindings"]
+    for binding in profile_contract.values():
+        read(PROJECT / binding["path"], binding["sha256"])
+    read(PROJECT / "metadata/feature-generation.json")
+    read(PROJECT / source_layout["path"], source_layout["sha256"])
+    generator_scripts = {"scripts/" + name: sha(read(PROJECT / "scripts" / name))
+                         for name in ("regenerate_logging.py", "snapshot_log_methods.py", "source_layout.py", "feature_profiles.py", "scope_source.py")}
     require({item["path"] for item in manifest["generated_smali"]} == OLD_PATHS, "现有生成类读取范围变化")
     require(manifest["host_source_manifest"] == "patches/logging-hosts/manifest.json", "宿主清单路径变化")
     hosts = json.loads(read(PROJECT / manifest["host_source_manifest"]))
@@ -197,7 +231,9 @@ def main():
     print(f"隔离输出：{work}", flush=True)
     for name in ("stub-src", "stub-classes", "src", "classes", "empty-sourcepath", "dex", "driver", "smali", "logs", "tmp"):
         (work / name).mkdir()
-    report = {"schema": "logging-generation-report-v1", "work": str(work), "tools": tool_records,
+    report = {"inputIsolation": input_isolation, "executionProtection": execution,
+              "schema": "logging-generation-report-v1", "work": str(work), "tools": tool_records,
+              "sourceLayout": source_layout, "profileContract": profile_contract, "generatorScripts": generator_scripts,
               "script_sha256": sha(Path(__file__).read_bytes()), "python": sys.version,
               "inputs": [{"path": str(path), "sha256": sha(data)} for path, data in watched.items()],
               "commands": [], "driver_patch": None, "status": "生成中"}
@@ -243,7 +279,7 @@ def main():
         run("compile-stub", [*javac, "-sourcepath", work / "empty-sourcepath", "-d", work / "stub-classes", stub])
         sources = []
         for path, data in source_data.items():
-            copied = work / "src" / Path(path).relative_to("target/java")
+            copied = work / "src" / java_relative(PROJECT / path)
             write(copied, data)
             sources.append(copied)
         run("compile-loggers", [*javac, "-cp", os.pathsep.join(map(str, [ANDROID, work / "stub-classes"])),
@@ -351,6 +387,7 @@ def main():
                 "新生成日志类引用闭包存在未解析项")
         for path, before in watched.items():
             require(path.read_bytes() == before, f"生成期间真实输入变化：{path}")
+        verify_execution_protection(execution)
         report["inputs_unchanged"] = True
         report["status"] = "生成完成，类集合差异需人工审查；未集成、安装或出包"
     except Exception as error:

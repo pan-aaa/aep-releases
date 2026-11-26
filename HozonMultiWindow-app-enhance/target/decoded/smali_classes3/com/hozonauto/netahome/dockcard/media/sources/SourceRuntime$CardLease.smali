@@ -15,7 +15,7 @@
 
 
 # instance fields
-.field constructing:Z
+.field volatile constructing:Z
 
 .field final desktopEpoch:J
 
@@ -57,17 +57,17 @@
     .end annotation
 .end field
 
-.field selectionRestored:Z
+.field volatile selectionRestored:Z
 
 
 # direct methods
 .method constructor <init>(Ljava/lang/Object;Landroid/view/View;)V
     .registers 5
 
-    .line 41
+    .line 44
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 38
+    .line 40
     new-instance v0, Ljava/util/ArrayList;
 
     const/4 v1, 0x2
@@ -76,17 +76,17 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->observers:Ljava/util/ArrayList;
 
-    .line 39
+    .line 41
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->constructing:Z
 
-    .line 40
+    .line 43
     const-wide/16 v0, 0x1
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->observerEpoch:J
 
-    .line 42
+    .line 45
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -99,7 +99,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->root:Ljava/lang/ref/WeakReference;
 
-    .line 43
+    .line 46
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     move-result-object p1
@@ -114,6 +114,6 @@
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->epoch:J
 
-    .line 44
+    .line 47
     return-void
 .end method

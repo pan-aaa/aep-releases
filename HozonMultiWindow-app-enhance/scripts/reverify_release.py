@@ -17,7 +17,7 @@ BASE_FREEZE_SHA = 'ddf129fd33ddf1939b5dd58f2825bd4281c82de9e8b2d7ed2b06ff5a4253a
 
 def inventory():
     values = {'target/decoded/' + p: s for p, s in current_inputs().items()}
-    for root, glob in [('target/java', '*.java'), ('scripts', '*.py'), ('metadata', '*.json')]:
+    for root, glob in [('src', '*.java'), ('scripts', '*.py'), ('metadata', '*.json')]:
         for path in sorted((ROOT / root).rglob(glob)):
             values[path.relative_to(ROOT).as_posix()] = sha(path)
     return dict(sorted(values.items()))

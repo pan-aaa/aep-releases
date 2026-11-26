@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "technical-draft-not-installed",
+  "legacyAbsentProfile": "full",
+  "profiles": {
+    "full": {
+      "profileId": "full",
+      "loggingModules": [
+        "common"
+      ],
+      "featureModules": [
+        "music",
+        "sr",
+        "collection"
+      ],
+      "excludedFeatureModules": [],
+      "maintenanceFeatureSources": 54,
+      "extraSourcePolicy": "exact-reviewed-inventory-only",
+      "hostPolicy": "V234-equivalence",
+      "identityPolicy": "preserve-accepted-V234",
+      "releaseReady": false,
+      "blockers": [
+        "new-generation-freeze-and-independent-full-equivalence"
+      ],
+      "retainedSourceExceptions": [],
+      "selectedMaintainedFeatureSources": 54,
+      "loggingSourceCount": 2,
+      "retainedSourceGeneration": "feature"
+    },
+    "sr-sample": {
+      "profileId": "sr-sample",
+      "loggingModules": [
+        "common"
+      ],
+      "featureModules": [
+        "sr"
+      ],
+      "excludedFeatureModules": [
+        "music",
+        "collection"
+      ],
+      "maintenanceFeatureSources": 4,
+      "extraSourcePolicy": "exact-reviewed-inventory-only",
+      "hostPolicy": "reuse-reviewed-sr-transaction",
+      "identityPolicy": "existing-approved-sr-binding",
+      "releaseReady": false,
+      "blockers": [
+        "existing-SR-run-read-only-do-not-rebuild",
+        "registry-consumer-not-installed"
+      ],
+      "retainedSourceExceptions": [],
+      "selectedMaintainedFeatureSources": 4,
+      "loggingSourceCount": 2,
+      "retainedSourceGeneration": "feature"
+    },
+    "music-enhancement": {
+      "profileId": "music-enhancement",
+      "loggingModules": [
+        "common"
+      ],
+      "featureModules": [
+        "music"
+      ],
+      "excludedFeatureModules": [
+        "sr",
+        "collection"
+      ],
+      "maintenanceFeatureSources": 45,
+      "extraSourcePolicy": "exact-reviewed-inventory-only",
+      "hostPolicy": "music-line-owned-seams",
+      "identityPolicy": "approved-stable-music-identity-binding",
+      "releaseReady": false,
+      "blockers": [
+        "music-line-exact-host-resource-evidence",
+        "new-generation-freeze-and-independent-music-verification"
+      ],
+      "retainedSourceExceptions": [
+        "src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+        "src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+        "src/sr/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java"
+      ],
+      "selectedMaintainedFeatureSources": 48,
+      "loggingSourceCount": 2,
+      "retainedSourceGeneration": "feature"
+    }
+  },
+  "sourceInventory": {
+    "path": "metadata/profile-source-inventory.json",
+    "sha256": "8d45dca0e168a55cf0e7fb32056ec60a8f89a52cb8ff4940f27fd10193e8e323"
+  }
+}

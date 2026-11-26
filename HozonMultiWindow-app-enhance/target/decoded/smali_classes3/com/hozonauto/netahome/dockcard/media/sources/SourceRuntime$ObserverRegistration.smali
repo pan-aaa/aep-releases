@@ -24,7 +24,7 @@
 .method constructor <init>(Landroid/content/ContentResolver;Landroid/database/ContentObserver;)V
     .registers 3
 
-    .line 48
+    .line 51
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration;->resolver:Landroid/content/ContentResolver;
@@ -39,7 +39,7 @@
 .method close()V
     .registers 3
 
-    .line 49
+    .line 52
     :try_start_0
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$ObserverRegistration;->resolver:Landroid/content/ContentResolver;
 

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "profileId": "full",
+  "slot": "full",
+  "scopeSource": "metadata/isolation/production.scope-source.json",
+  "config": "metadata/profiles/full/feature-generation.json",
+  "plan": "metadata/profiles/full/release-plan.json",
+  "aep": "metadata/profiles/full/aep.json",
+  "changes": "metadata/profiles/full/change-source.json",
+  "identityPending": false,
+  "activeConfig": "metadata/feature-generation.json",
+  "activePlan": "metadata/release-plan.json",
+  "outputNamePrefix": "full-",
+  "boundary": "Technical selection only; original authority/reviewed/producer/final verifier remain mandatory."
+}

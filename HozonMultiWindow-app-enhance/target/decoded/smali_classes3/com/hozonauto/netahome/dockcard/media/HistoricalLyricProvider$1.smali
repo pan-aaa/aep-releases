@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;)V
     .registers 2
 
-    .line 35
+    .line 36
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1;->this$0:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public newThread(Ljava/lang/Runnable;)Ljava/lang/Thread;
     .registers 4
 
-    .line 37
+    .line 38
     new-instance v0, Ljava/lang/Thread;
 
     const-string v1, "HistoricalLyrics"

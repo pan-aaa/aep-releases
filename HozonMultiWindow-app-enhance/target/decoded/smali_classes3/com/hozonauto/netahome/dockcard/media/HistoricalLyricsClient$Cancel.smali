@@ -24,7 +24,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 23
+    .line 32
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -37,7 +37,7 @@
 
     monitor-enter p0
 
-    .line 27
+    .line 36
     :try_start_1
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->cancelled:Z
     :try_end_3
@@ -51,7 +51,7 @@
 
     return p1
 
-    .line 28
+    .line 37
     :cond_8
     :try_start_8
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->connection:Ljava/net/HttpURLConnection;
@@ -64,7 +64,7 @@
 
     return p1
 
-    .line 26
+    .line 35
     :catchall_d
     move-exception p1
 
@@ -79,7 +79,7 @@
 .method cancel()V
     .registers 3
 
-    .line 35
+    .line 44
     monitor-enter p0
 
     const/4 v0, 0x1
@@ -97,10 +97,10 @@
     :try_end_a
     .catchall {:try_start_2 .. :try_end_a} :catchall_12
 
-    .line 36
+    .line 45
     if-eqz v0, :cond_11
 
-    .line 37
+    .line 46
     :try_start_c
     invoke-virtual {v0}, Ljava/net/HttpURLConnection;->disconnect()V
     :try_end_f
@@ -111,12 +111,12 @@
     :catch_10
     move-exception v0
 
-    .line 39
+    .line 48
     :cond_11
     :goto_11
     return-void
 
-    .line 35
+    .line 44
     :catchall_12
     move-exception v0
 
@@ -136,7 +136,7 @@
         }
     .end annotation
 
-    .line 41
+    .line 50
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->cancelled:Z
 
     if-nez v0, :cond_1f
@@ -151,7 +151,7 @@
 
     if-nez v0, :cond_1f
 
-    .line 42
+    .line 51
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
@@ -160,10 +160,10 @@
 
     if-gez p1, :cond_17
 
-    .line 43
+    .line 52
     return-void
 
-    .line 42
+    .line 51
     :cond_17
     new-instance p1, Ljava/io/IOException;
 
@@ -173,7 +173,7 @@
 
     throw p1
 
-    .line 41
+    .line 50
     :cond_1f
     new-instance p1, Ljava/io/IOException;
 
@@ -189,7 +189,7 @@
 
     monitor-enter p0
 
-    .line 31
+    .line 40
     :try_start_1
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;->connection:Ljava/net/HttpURLConnection;
 
@@ -201,13 +201,13 @@
     :try_end_8
     .catchall {:try_start_1 .. :try_end_8} :catchall_a
 
-    .line 32
+    .line 41
     :cond_8
     monitor-exit p0
 
     return-void
 
-    .line 30
+    .line 39
     :catchall_a
     move-exception p1
 

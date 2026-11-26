@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 58
+    .line 69
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -30,15 +30,16 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 7
 
-    .line 61
+    .line 72
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$000()Ljava/lang/Object;
 
     move-result-object v0
 
     monitor-enter v0
 
+    .line 73
     :try_start_5
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$300()Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;
 
@@ -52,24 +53,77 @@
 
     invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$402(Z)Z
 
+    .line 74
+    if-eqz v1, :cond_42
+
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->display:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;
+
+    if-eqz v2, :cond_42
+
+    iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->nativeOrder:J
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$500()[J
+
+    move-result-object v4
+
+    iget v5, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    aget-wide v4, v4, v5
+
+    cmp-long v2, v2, v4
+
+    if-nez v2, :cond_42
+
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->revision:Ljava/lang/Object;
+
+    .line 75
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$600()[Ljava/lang/Object;
+
+    move-result-object v3
+
+    iget v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    aget-object v3, v3, v4
+
+    if-ne v2, v3, :cond_42
+
+    .line 78
+    new-instance v2, Ljava/lang/Object;
+
+    invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+
+    iput-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->revision:Ljava/lang/Object;
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$600()[Ljava/lang/Object;
+
+    move-result-object v2
+
+    iget v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->id:I
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;->revision:Ljava/lang/Object;
+
+    aput-object v4, v2, v3
+
+    .line 80
+    :cond_42
     monitor-exit v0
-    :try_end_12
-    .catchall {:try_start_5 .. :try_end_12} :catchall_16
+    :try_end_43
+    .catchall {:try_start_5 .. :try_end_43} :catchall_47
 
-    .line 62
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$500(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
+    .line 81
+    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot;->access$700(Lcom/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot$Packet;)V
 
-    .line 63
+    .line 82
     return-void
 
-    .line 61
-    :catchall_16
+    .line 80
+    :catchall_47
     move-exception v1
 
-    :try_start_17
+    :try_start_48
     monitor-exit v0
-    :try_end_18
-    .catchall {:try_start_17 .. :try_end_18} :catchall_16
+    :try_end_49
+    .catchall {:try_start_48 .. :try_end_49} :catchall_47
 
     throw v1
 .end method

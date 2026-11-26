@@ -1,0 +1,27 @@
+{
+  "offlineAepLabel": {
+    "application": "多窗口桌面 SR 增强（内部样包）",
+    "model": "哪吒 L（EP32）",
+    "productVersion": "V1.3.1"
+  },
+  "schemaVersion": 2,
+  "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+  "name": "多窗口桌面 SR 增强（内部样包）",
+  "package": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "description": "V1.3.1\n【增强修订】V2.0.34-sr-sample.1\n内部 SR 增强样包：SR 色带、设置及 ADAS 常显和命名。\n保留原厂桌面、音乐及 Unity。未实车验收。",
+  "compatibility": {
+    "allOf": [
+      {
+        "property": "ro.hozon.car.assembly.version",
+        "equals": "05.33.33"
+      },
+      {
+        "property": "ro.hozon.car.code",
+        "equals": "5"
+      }
+    ],
+    "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+    "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+  }
+}

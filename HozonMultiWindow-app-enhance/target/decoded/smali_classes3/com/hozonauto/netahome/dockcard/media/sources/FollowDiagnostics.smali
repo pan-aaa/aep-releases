@@ -227,14 +227,14 @@
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->allowCoreThreadTimeOut(Z)V
 
-    .line 120
+    .line 122
     const/4 v0, -0x1
 
     sput v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastResult:I
 
     sput v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastConfirmation:I
 
-    .line 121
+    .line 123
     const-wide/16 v0, -0x1
 
     sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastSelection:J
@@ -243,7 +243,7 @@
 
     sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastCard:J
 
-    .line 144
+    .line 146
     const/16 v0, 0x50
 
     new-array v1, v0, [J
@@ -254,7 +254,7 @@
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_LAST:[J
 
-    .line 145
+    .line 147
     new-array v1, v0, [J
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_SELECTION:[J
@@ -263,7 +263,7 @@
 
     sput-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_CONNECTION:[J
 
-    .line 146
+    .line 148
     new-array v0, v0, [I
 
     sput-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_NEXT:[I
@@ -292,19 +292,19 @@
 .method private static append(Ljava/lang/String;Ljava/lang/String;)V
     .registers 4
 
-    .line 170
+    .line 184
     :try_start_0
     sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
 
-    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;
+    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;
 
-    invoke-direct {v1, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$3;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
     :try_end_a
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_a} :catch_b
 
-    .line 173
+    .line 187
     goto :goto_11
 
     :catch_b
@@ -314,8 +314,119 @@
 
     invoke-virtual {p0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
 
-    .line 174
+    .line 188
     :goto_11
+    return-void
+.end method
+
+.method static chainTask(IJLjava/lang/Runnable;)V
+    .registers 6
+
+    .line 173
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->QUEUE:Ljava/util/concurrent/ThreadPoolExecutor;
+
+    new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;
+
+    invoke-direct {v1, p3, p0, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics$2;-><init>(Ljava/lang/Runnable;IJ)V
+
+    invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
+    :try_end_a
+    .catchall {:try_start_0 .. :try_end_a} :catchall_b
+
+    .line 175
+    goto :goto_15
+
+    :catchall_b
+    move-exception p3
+
+    sget-object p3, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p3}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    const/4 p3, 0x1
+
+    invoke-static {p0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->loss(IJI)V
+
+    .line 176
+    :goto_15
+    return-void
+.end method
+
+.method static chainWrite(IJLjava/lang/String;Ljava/lang/String;)V
+    .registers 7
+
+    .line 178
+    :try_start_0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p4
+
+    const-string v0, " queue_drop="
+
+    invoke-virtual {p4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p4
+
+    sget-object v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v0
+
+    invoke-virtual {p4, v0, v1}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p4
+
+    invoke-virtual {p4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p4
+
+    .line 179
+    invoke-virtual {p4}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/16 v1, 0x400
+
+    if-le v0, v1, :cond_2f
+
+    sget-object p3, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p3}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    const/4 p3, 0x3
+
+    invoke-static {p0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->loss(IJI)V
+
+    return-void
+
+    .line 180
+    :cond_2f
+    invoke-static {p3, p4}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_32
+    .catchall {:try_start_0 .. :try_end_32} :catchall_33
+
+    .line 181
+    goto :goto_3d
+
+    :catchall_33
+    move-exception p3
+
+    sget-object p3, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {p3}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
+
+    const/4 p3, 0x4
+
+    invoke-static {p0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->loss(IJI)V
+
+    .line 182
+    :goto_3d
     return-void
 .end method
 
@@ -342,7 +453,7 @@
 
     monitor-enter v11
 
-    .line 126
+    .line 128
     if-ltz v0, :cond_195
 
     const/16 v12, 0x9
@@ -389,7 +500,7 @@
 
     goto/16 :goto_196
 
-    .line 129
+    .line 131
     :cond_3d
     :try_start_3d
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -402,7 +513,7 @@
 
     move-result-wide v12
 
-    .line 130
+    .line 132
     sget-wide v18, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateCount:J
 
     const-wide v20, 0x7fffffffffffffffL
@@ -419,7 +530,7 @@
 
     sput-wide v18, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateCount:J
 
-    .line 131
+    .line 133
     :cond_5a
     sget v14, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastResult:I
 
@@ -466,7 +577,7 @@
     :cond_7c
     const/4 v10, 0x0
 
-    .line 133
+    .line 135
     :goto_7d
     if-eqz v10, :cond_9d
 
@@ -505,7 +616,7 @@
 
     return-void
 
-    .line 134
+    .line 136
     :cond_9d
     :try_start_9d
     sput v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastResult:I
@@ -516,7 +627,7 @@
 
     sput-wide v10, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastSelection:J
 
-    .line 135
+    .line 137
     iget-wide v10, v15, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
 
     sput-wide v10, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastConnection:J
@@ -525,7 +636,7 @@
 
     sput-wide v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateLastAt:J
 
-    .line 136
+    .line 138
     sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateSequence:J
 
     cmp-long v10, v10, v20
@@ -538,7 +649,7 @@
 
     sput-wide v10, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->delegateSequence:J
 
-    .line 137
+    .line 139
     :cond_b9
     const-string v10, "music_delegate"
 
@@ -726,7 +837,7 @@
 
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 141
+    .line 143
     invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
     move-result-wide v1
@@ -739,7 +850,7 @@
 
     move-result-object v0
 
-    .line 137
+    .line 139
     move-object/from16 v1, v16
 
     invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->append(Ljava/lang/String;Ljava/lang/String;)V
@@ -748,7 +859,7 @@
 
     goto :goto_18f
 
-    .line 142
+    .line 144
     :catchall_186
     move-exception v0
 
@@ -770,12 +881,12 @@
     :goto_18f
     nop
 
-    .line 143
+    .line 145
     monitor-exit v14
 
     return-void
 
-    .line 125
+    .line 127
     :catchall_192
     move-exception v0
 
@@ -786,11 +897,11 @@
 
     throw v0
 
-    .line 126
+    .line 128
     :cond_195
     move-object v14, v11
 
-    .line 128
+    .line 130
     :goto_196
     monitor-exit v14
 
@@ -1530,7 +1641,7 @@
 
     monitor-enter v6
 
-    .line 151
+    .line 153
     const/4 v7, 0x1
 
     if-lt v0, v7, :cond_19e
@@ -1553,7 +1664,7 @@
 
     goto/16 :goto_19e
 
-    .line 152
+    .line 154
     :cond_23
     mul-int/lit8 v8, v0, 0x10
 
@@ -1582,7 +1693,7 @@
 
     aput-wide v9, v13, v8
 
-    .line 153
+    .line 155
     move v13, v7
 
     move/from16 v16, v8
@@ -1597,7 +1708,7 @@
 
     move-result-object v11
 
-    .line 154
+    .line 156
     sget-object v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_LAST:[J
 
     aget-wide v19, v12, v16
@@ -1654,7 +1765,7 @@
 
     if-ne v12, v2, :cond_91
 
-    .line 156
+    .line 158
     sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->intentSuppressed:J
 
     cmp-long v0, v0, v17
@@ -1674,7 +1785,7 @@
 
     return-void
 
-    .line 154
+    .line 156
     :cond_8c
     move v15, v12
 
@@ -1685,7 +1796,7 @@
 
     move v15, v13
 
-    .line 158
+    .line 160
     :cond_91
     :goto_91
     :try_start_91
@@ -1712,7 +1823,7 @@
 
     sput v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->intentWindowRows:I
 
-    .line 159
+    .line 161
     :cond_a6
     sget v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->intentWindowRows:I
 
@@ -1739,7 +1850,7 @@
 
     return-void
 
-    .line 160
+    .line 162
     :cond_ba
     :try_start_ba
     sget-object v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_LAST:[J
@@ -1758,7 +1869,7 @@
 
     aput-wide v13, v12, v16
 
-    .line 161
+    .line 163
     sget-object v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->INTENT_NEXT:[I
 
     aput v2, v12, v16
@@ -1769,7 +1880,7 @@
 
     sput v12, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->intentWindowRows:I
 
-    .line 162
+    .line 164
     const-string v12, "music_intent"
 
     new-instance v13, Ljava/lang/StringBuilder;
@@ -1884,7 +1995,7 @@
 
     move-result-object v0
 
-    .line 164
+    .line 166
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->cardEpoch()J
 
     move-result-wide v1
@@ -1953,7 +2064,7 @@
 
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 166
+    .line 168
     invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
     move-result-wide v1
@@ -1966,26 +2077,26 @@
 
     move-result-object v0
 
-    .line 162
+    .line 164
     invoke-static {v12, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->append(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_199
     .catchall {:try_start_ba .. :try_end_199} :catchall_19a
 
     goto :goto_19b
 
-    .line 167
+    .line 169
     :catchall_19a
     move-exception v0
 
     :goto_19b
     nop
 
-    .line 168
+    .line 170
     monitor-exit v6
 
     return-void
 
-    .line 151
+    .line 153
     :cond_19e
     :goto_19e
     monitor-exit v6
@@ -2224,334 +2335,358 @@
 .end method
 
 .method static declared-synchronized route(IJJIIILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;JJJJIIIIIIIIIII)V
-    .registers 50
+    .registers 49
 
     move/from16 v0, p0
 
-    move/from16 v1, p5
+    move/from16 v5, p5
 
-    move/from16 v2, p6
+    move/from16 v6, p6
 
-    move-object/from16 v3, p8
+    const-class v17, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;
 
-    const-class v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;
-
-    monitor-enter v4
+    monitor-enter v17
 
     .line 93
-    const/4 v5, 0x1
+    const/4 v1, 0x1
 
-    if-lt v0, v5, :cond_251
+    if-lt v0, v1, :cond_268
 
-    const/4 v6, 0x3
+    const/4 v2, 0x3
 
-    if-gt v0, v6, :cond_251
+    if-gt v0, v2, :cond_268
 
-    if-lt v1, v5, :cond_251
+    if-lt v5, v1, :cond_268
 
-    const/16 v6, 0xd
+    const/16 v2, 0xd
 
-    if-gt v1, v6, :cond_251
+    if-gt v5, v2, :cond_268
 
-    if-ltz v2, :cond_251
+    if-ltz v6, :cond_268
 
-    const/16 v6, 0x80
+    const/16 v2, 0x80
 
-    if-lt v2, v6, :cond_1f
+    if-lt v6, v2, :cond_1d
 
-    goto/16 :goto_251
+    goto/16 :goto_268
 
     .line 94
-    :cond_1f
-    mul-int/lit16 v6, v1, 0x80
+    :cond_1d
+    :try_start_1d
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    add-int/2addr v6, v2
+    move-result-object v8
 
     .line 95
-    :try_start_22
-    sget-object v7, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_COUNTS:[J
-
-    aget-wide v7, v7, v6
-
-    const-wide v9, 0x7fffffffffffffffL
-
-    cmp-long v11, v7, v9
-
-    const-wide/16 v12, 0x1
-
-    if-nez v11, :cond_32
-
-    goto :goto_33
-
-    :cond_32
-    add-long/2addr v7, v12
-
-    :goto_33
-    sget-object v11, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_COUNTS:[J
-
-    aput-wide v7, v11, v6
-
-    .line 96
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    move-result-wide v14
+    move-result-wide v15
+
+    move-wide/from16 v3, p3
+
+    move/from16 v7, p7
+
+    move-wide/from16 v9, p11
+
+    move-wide/from16 v11, p13
+
+    move/from16 v13, p21
+
+    move/from16 v14, p22
+
+    move/from16 v18, v1
+
+    move-wide/from16 v1, p1
+
+    invoke-static/range {v0 .. v16}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->route(IJJIIILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;JJIIJ)V
+
+    .line 96
+    mul-int/lit16 v1, v5, 0x80
+
+    add-int/2addr v1, v6
 
     .line 97
-    sget-object v11, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
+    sget-object v2, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_COUNTS:[J
 
-    aget-wide v16, v11, v6
+    aget-wide v2, v2, v1
 
-    const-wide/16 v18, 0x0
+    const-wide v7, 0x7fffffffffffffffL
 
-    cmp-long v11, v16, v18
+    cmp-long v4, v2, v7
 
-    if-eqz v11, :cond_5e
+    const-wide/16 v9, 0x1
 
-    sget-object v11, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
+    if-nez v4, :cond_4b
 
-    aget-wide v16, v11, v6
+    goto :goto_4c
 
-    sub-long v16, v14, v16
+    :cond_4b
+    add-long/2addr v2, v9
 
-    const-wide/16 v20, 0x1388
+    :goto_4c
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_COUNTS:[J
 
-    cmp-long v11, v16, v20
-
-    if-gez v11, :cond_5e
+    aput-wide v2, v4, v1
 
     .line 98
-    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
-    cmp-long v0, v0, v9
+    move-result-wide v11
 
-    if-gez v0, :cond_5c
+    .line 99
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
 
-    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
+    aget-wide v13, v4, v1
 
-    add-long/2addr v0, v12
+    const-wide/16 v15, 0x0
 
-    sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
-    :try_end_5c
-    .catchall {:try_start_22 .. :try_end_5c} :catchall_24d
+    cmp-long v4, v13, v15
 
-    :cond_5c
-    monitor-exit v4
+    if-eqz v4, :cond_77
 
-    return-void
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
+
+    aget-wide v13, v4, v1
+
+    sub-long v13, v11, v13
+
+    const-wide/16 v19, 0x1388
+
+    cmp-long v4, v13, v19
+
+    if-gez v4, :cond_77
 
     .line 100
-    :cond_5e
-    :try_start_5e
-    sget-wide v16, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
+    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
 
-    cmp-long v11, v16, v18
+    cmp-long v0, v0, v7
 
-    const/16 v16, 0x0
-
-    if-eqz v11, :cond_70
-
-    sget-wide v17, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
-
-    sub-long v17, v14, v17
-
-    const-wide/16 v19, 0x2710
-
-    cmp-long v11, v17, v19
-
-    if-ltz v11, :cond_74
-
-    :cond_70
-    sput-wide v14, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
-
-    sput v16, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
-
-    .line 101
-    :cond_74
-    sget v11, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
-
-    move/from16 v17, v5
-
-    const/16 v5, 0x18
-
-    if-lt v11, v5, :cond_89
+    if-gez v0, :cond_75
 
     sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
 
-    cmp-long v0, v0, v9
-
-    if-gez v0, :cond_87
-
-    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
-
-    add-long/2addr v0, v12
+    add-long/2addr v0, v9
 
     sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
-    :try_end_87
-    .catchall {:try_start_5e .. :try_end_87} :catchall_24d
+    :try_end_75
+    .catchall {:try_start_1d .. :try_end_75} :catchall_264
 
-    :cond_87
-    monitor-exit v4
+    :cond_75
+    monitor-exit v17
 
     return-void
 
     .line 102
-    :cond_89
-    :try_start_89
-    sget-object v5, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
+    :cond_77
+    :try_start_77
+    sget-wide v13, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
 
-    aput-wide v14, v5, v6
+    cmp-long v4, v13, v15
 
-    sget v5, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
+    const/4 v13, 0x0
 
-    add-int/lit8 v5, v5, 0x1
+    if-eqz v4, :cond_88
 
-    sput v5, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
+    sget-wide v14, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
+
+    sub-long v14, v11, v14
+
+    const-wide/16 v19, 0x2710
+
+    cmp-long v4, v14, v19
+
+    if-ltz v4, :cond_8c
+
+    :cond_88
+    sput-wide v11, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindow:J
+
+    sput v13, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
 
     .line 103
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    :cond_8c
+    sget v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
 
-    move-result-object v5
+    const/16 v14, 0x18
+
+    if-lt v4, v14, :cond_9f
+
+    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
+
+    cmp-long v0, v0, v7
+
+    if-gez v0, :cond_9d
+
+    sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
+
+    add-long/2addr v0, v9
+
+    sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
+    :try_end_9d
+    .catchall {:try_start_77 .. :try_end_9d} :catchall_264
+
+    :cond_9d
+    monitor-exit v17
+
+    return-void
 
     .line 104
-    new-instance v6, Ljava/lang/StringBuilder;
+    :cond_9f
+    :try_start_9f
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->ROUTE_LAST:[J
 
-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+    aput-wide v11, v4, v1
 
-    const-string v11, "v=1 pid="
+    sget v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
 
-    invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    add-int/lit8 v1, v1, 0x1
 
-    move-result-object v6
+    sput v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeWindowRows:I
+
+    .line 105
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    move-result-object v1
+
+    .line 106
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v14, "v=1 pid="
+
+    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
 
     invoke-static {}, Landroid/os/Process;->myPid()I
 
-    move-result v11
+    move-result v14
 
-    invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
-    const-string v11, " mono_ms="
+    const-string v14, " mono_ms="
 
-    invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
-    invoke-virtual {v6, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
     const-string v11, " observed_ms="
 
-    invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
-    move-wide/from16 v14, p15
+    move-wide/from16 v11, p15
 
-    invoke-virtual {v6, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
     const-string v11, " flow="
 
-    invoke-virtual {v6, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v6
+    move-result-object v4
 
-    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v6, " seq="
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    move-wide/from16 v14, p1
+    const-string v4, " seq="
 
-    invoke-virtual {v0, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v6, " parent="
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    move-wide/from16 v14, p3
+    move-wide/from16 v11, p1
 
-    invoke-virtual {v0, v14, v15}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v6, " event="
-
-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    const-string v4, " parent="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, " reason="
+    move-wide/from16 v11, p3
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, " source="
+    const-string v4, " event="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    move/from16 v1, p7
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, " selected="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    iget v1, v5, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->uiId:I
+    const-string v4, " reason="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, " selection="
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    iget-wide v1, v5, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    const-string v1, " connection="
+    const-string v4, " source="
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    iget-wide v1, v5, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+    move/from16 v4, p7
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, " selected="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->uiId:I
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, " selection="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-wide v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
+
+    invoke-virtual {v0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v4, " connection="
+
+    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-wide v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+
+    invoke-virtual {v0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2561,39 +2696,41 @@
 
     move-result-object v0
 
-    .line 107
-    const-wide/16 v1, -0x1
+    .line 109
+    const-wide/16 v4, -0x1
 
-    if-nez v3, :cond_132
+    move-object/from16 v1, p8
 
-    move-wide v5, v1
+    if-nez v1, :cond_14a
 
-    goto :goto_134
+    move-wide v11, v4
 
-    :cond_132
-    iget-wide v5, v3, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
+    goto :goto_14c
 
-    :goto_134
-    invoke-virtual {v0, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    :cond_14a
+    iget-wide v11, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
 
-    move-result-object v0
-
-    const-string v5, " captured_connection="
-
-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :goto_14c
+    invoke-virtual {v0, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
-    .line 108
-    if-nez v3, :cond_141
+    const-string v6, " captured_connection="
 
-    goto :goto_143
+    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    :cond_141
-    iget-wide v1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+    move-result-object v0
 
-    :goto_143
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    .line 110
+    if-nez v1, :cond_159
+
+    goto :goto_15b
+
+    :cond_159
+    iget-wide v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+
+    :goto_15b
+    invoke-virtual {v0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2603,9 +2740,9 @@
 
     move-result-object v0
 
-    move-wide/from16 v1, p11
+    move-wide/from16 v4, p11
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2615,9 +2752,9 @@
 
     move-result-object v0
 
-    move-wide/from16 v1, p9
+    move-wide/from16 v4, p9
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2627,9 +2764,9 @@
 
     move-result-object v0
 
-    move-wide/from16 v1, p13
+    move-wide/from16 v11, p13
 
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2699,9 +2836,9 @@
 
     move-result-object v0
 
-    move/from16 v1, p22
+    move/from16 v14, p22
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v14}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2771,26 +2908,26 @@
 
     move-result-object v0
 
-    .line 113
+    .line 115
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
     move-result-object v1
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
 
-    move-result-object v2
+    move-result-object v4
 
-    if-ne v1, v2, :cond_202
+    if-ne v1, v4, :cond_21a
 
-    move/from16 v5, v17
+    move/from16 v1, v18
 
-    goto :goto_204
+    goto :goto_21b
 
-    :cond_202
-    move/from16 v5, v16
+    :cond_21a
+    move v1, v13
 
-    :goto_204
-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    :goto_21b
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2800,7 +2937,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v0, v7, v8}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -2824,7 +2961,7 @@
 
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->DROPPED:Ljava/util/concurrent/atomic/AtomicLong;
 
-    .line 114
+    .line 116
     invoke-virtual {v1}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
     move-result-wide v1
@@ -2837,61 +2974,61 @@
 
     move-result-object v0
 
-    .line 115
+    .line 117
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
 
     const/16 v2, 0x400
 
-    if-le v1, v2, :cond_247
+    if-le v1, v2, :cond_25e
 
     sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
 
-    cmp-long v0, v0, v9
+    cmp-long v0, v0, v7
 
-    if-gez v0, :cond_245
+    if-gez v0, :cond_25c
 
     sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
 
-    add-long/2addr v0, v12
+    add-long/2addr v0, v9
 
     sput-wide v0, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->routeSuppressed:J
-    :try_end_245
-    .catchall {:try_start_89 .. :try_end_245} :catchall_24d
+    :try_end_25c
+    .catchall {:try_start_9f .. :try_end_25c} :catchall_264
 
-    :cond_245
-    monitor-exit v4
+    :cond_25c
+    monitor-exit v17
 
     return-void
 
-    .line 116
-    :cond_247
-    :try_start_247
+    .line 118
+    :cond_25e
+    :try_start_25e
     const-string v1, "music_route"
 
     invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->append(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_24c
-    .catchall {:try_start_247 .. :try_end_24c} :catchall_24d
+    :try_end_263
+    .catchall {:try_start_25e .. :try_end_263} :catchall_264
 
-    goto :goto_24e
+    goto :goto_265
 
-    .line 117
-    :catchall_24d
+    .line 119
+    :catchall_264
     move-exception v0
 
-    :goto_24e
+    :goto_265
     nop
 
-    .line 118
-    monitor-exit v4
+    .line 120
+    monitor-exit v17
 
     return-void
 
     .line 93
-    :cond_251
-    :goto_251
-    monitor-exit v4
+    :cond_268
+    :goto_268
+    monitor-exit v17
 
     return-void
 .end method

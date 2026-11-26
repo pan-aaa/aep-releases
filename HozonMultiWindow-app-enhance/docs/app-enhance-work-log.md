@@ -1,4 +1,38 @@
+## 2026-11-26 三包本地流程验证接收与维护数据收尾
+
+音乐包同成品验包10:17返回0，完整包12:15返回0，均只构建一次且builtAgain=false；独审与主线接收已落。完整3DEX共11,364类、258功能类、305允许输入变化，308canonical比较通过；音乐3DEX共11,340类、238功能类、26精确排除及21公共F10类通过。原签名、16K对齐、运行库/native及AEP检查通过，runtimeVerified仍false，保留54/88外部继承提示及平台/信封边界。SR沿用此前已接收实包与统一流程验证，不重复构建。
+
+音乐/SR模板缺失历史类外字段与旧摘要已定位为数据缺口；唯一writer12:21精确安装三文件，22字段、6pins、scope新增nav脚本provider及2模板SHA随动，原historical SR5/music6与全部有效绑定、false/pending拒绝检查通过。未合入暂停启动跟随修复，不改src/decoded/工具算法/身份/密钥。音乐、完整四件已分别登记台账，无新发码。详见docs/three-profile-local-validation.md；清理实际结果随后追加。
+
+## 2026-11-26 音乐包本地完整验证接收，全量验证继续
+
+音乐构建 `multiwindow-music-enhancement-05.33.33-20261126-091503145` 仅构建一次，底层六阶段完成后按75交接，同成品原resume于10:17:11返回0，未重建。主线接收与独立窄审均通过：三个DEX共11,340类、238功能类、257项canonical比对、40项允许decoded差异、26排除类无引用、21公共F10类保留，原签名、9个native库、运行库注入与AEP自检和独立结构检查通过。54条外部祖先成员解析提示、AEP信封未解密及runtimeVerified=false保留。音乐增强ID与历史full不同，因此identityAndCompatibilityUnchanged=false；作者、签名、兼容和VIN模式另有保持证据。未合启动跟随修复，未设备、发码或远端发布。接收：`E:/muwindown/.work/profile-validation-20261126/control/music/MAINLINE-FINAL-RECEPTION.json`。
+
+实际发行输入修订仅补音乐历史六宿主缺少的12个outside字段和刷新3项已审实际摘要；工具与源字节未改。维护music/SR模板的数据补齐与scope行刷新须待当前消费者结束再由唯一writer统一完成。full原prepare零裁剪，14,689个decoded声明与V234基线逐键完全相同；独审发现计划声明的nav_collection_report脚本未进入scope，当前安排44,692字节精确补充及显式阶段重绑，不删绑定、不重装配、不把声明缺项称为已发生构建失败。full真实生成与最终验包仍待后续实际结果。
+
+## 2026-11-26 真实音乐与全功能包验证启动
+
+用户明确授权继续实际验证。唯一执行会话按 music→full 串行使用原 prepare/materialize/日志生成/功能生成/完整构建/同成品独立验包入口；本轮不重出 SR，不合入暂停的启动跟随修复，不操作设备、不发码、不远端发布。独立审查已通过音乐 prepare 的精确声明、18 覆盖文件、41 功能变化、F10 保留与采集排除范围；主线批准一次原隔离装配，当前尚未签生成或发行批准。实际记录在 E:/muwindown/.work/profile-validation-20261126/control/music。runtimeVerified=false；完成事实以后续各原报告与主线接收为准。
+
+## 2026-11-26 音乐独立包稳定身份配置
+
+用户继续确定三包后，主线将音乐稳定增强ID固定为 `com.hozonauto.multiwindow.music-enhancement`，full和SR沿用原ID、作者及签名，Android包名与兼容条件不变。原唯一writer按精确12项维护修订安装，主线核对实际后像接收；40项实际安装合同检查和5原CLI帮助检查通过。发行检查AST除身份常量外不变，音乐名称/说明已去除完整包采集历史。受影响scope及工具引用同步，三个profile仍reviewed=false、releaseReady=false、runtimeVerified=false；错误/缺失音乐ID及待生成报告仍拒绝。首次安装核查把profile_name的(key,slot)误当字符串比较，12项实际全部回滚；修正核查脚本、重核原前像后按同一批准清单安装成功，失败回执保留，未改变生产门禁。凭证见 `.work/four-profile-closure-20261125/MAINLINE-MUSIC-IDENTITY-RECEPTION.json`（工作区根下）。
+
+激活按作者公钥、增强ID、VIN分别校验，跨包码不通用，同包普通更新复用有效码。台账仅更新包型身份和验证副本已清理说明，所有产物及授权/激活值保持；本轮未生成、构建、发码或操作设备，未合暂停的音乐启动跟随修复。三包同Android包名的车端替换/回退/凭据保存仍未验证，不承诺叠加或自动迁移。
+
 # APK 增强工作记录
+
+## 2026-11-26 三包维护入口实际接收
+
+按用户继续整理和有限包型选择的授权，主线审查一次统一安装清单，唯一功能整理会话于00:59:13完成367项维护接入（10修改、357新增、20,489,656字节）。INSTALL SHA256为5f10c8260c3d6095eee5bc49e76592bf6c9404b59cceb158896ec265e29fc962；主线逐项核对实际安装后摘要一致。原共享构建锁持有到8项必要检查结束后释放，56份维护Java及生产decoded/out/.local、已可用SR成品没有由安装改写。可查询凭证为 E:/muwindown/.work/four-profile-closure-20261125/MAINLINE-MAINTENANCE-RECEPTION.json；实际前像、回退与安装记录在 workspace-sr-first-validation-20261125/control/production-install。
+
+正式维护选择为full（完整增强＋采集）、sr（规范键sr-sample、无采集）、music（规范键music-enhancement、无增强SR/采集但保留原车行为与F1/F10）。没有独立collection第四包。共用原scope/日志/功能生成/完整构建/最终验包入口，外部control准备只写草案；按精确宿主前后态装配，不将音乐或SR后态覆盖进full维护target。实际源选择full54、SR4、music48，日志2另计；SR/music装配后另加固定Timing辅助源为5/49。两个现有身份与授权不变，音乐身份尚未批准，ready=True明确拒绝；所有新计划reviewed=false、待新真实生成报告，不复用旧审核/authority。
+
+有限检查为32项真实文件/拒绝例、6CLI，实际安装后源选择/三profile/5原入口help/367after核对均过；日志producer/consumer精确5项溯源含scope_source一致。曾发现目录创建次序、overlay顶层白名单、日志列表接线问题，同批修正并留最小失败原因。主线审查脚本最初把集合推导当字面量解析而报错，修正只读AST提取后通过，不是工程生成/构建失败。未运行本批新JVM/生成/构建，不将有限检查当成三包APK证明；音乐41候选与OEM语义接缝已接收，后续实际交付仍需独立身份决定和按包新生成/验包，runtimeVerified=false。
+
+本次SR流程验证构建 multiwindow-sr-sample-05.33.33-20261125-222052792 已按主线接收回执补入本地《产物与授权台账》的产物一行及四附件摘要；三包指南同步，原授权及激活码值核对不变，没有重新发码。该验证包不是升级，不替换已可用SR，不占永久回退名额。临时输入、producer、提取及重复成品在执行者解除实际消费者、保留小报告后交原清理会话精确收尾；不能按旧freeze引用永久保留载荷。
+
+本轮精确收尾已实际完成：outputs/sr-sample-first及旧integration两assemblies全部删除，共95,177文件、逻辑3,445,755,510字节；E可用空间17,939,005,440→21,591,891,968字节，净增3,652,886,528字节（卷差与逻辑量分别记录）。19件必要证据33,617,649字节保留在run/control/retained；1490保护文件size/mtime不变、原SR/维护decoded/凭据/音乐暂停材料锚点存在，原共享锁释放。回执 E:/muwindown/.work/e-disk-space-audit-20261124/THREE-ROOTS-CLOSURE-RESULT.json。台账该验证构建更新为二进制已清、两份记录保留，其他产物与全部授权码值不变。旧验证receipt的绝对路径仅为历史证明，不承诺临时根清理后原实例可续跑。
 
 ## 2026-11-13 最终媒体组合与V223发行准备
 
@@ -1078,3 +1112,271 @@ root正式工具修补并审查了support导入、carriedInventory完整SHA/byte
 ## 2026-11-20 V226 本地实车测试包交付
 
 用户授权出包并自行上车实测。整版两轴P1/P2/P3均0，root按仅reviewed false→true批准，冻结提交58bd7f223115c80d0d3d60b2c86810afac954878。唯一完整入口运行一次，构建/最终发行验证/构建后冻结复核均退出0；实际四成品和全部摘要见 docs/media-v226-local-release.md 与 patches/v226-local-release-20261120/FINAL-RECEPTION.json。相邻V225仅classes3.dex和签名变化，原厂资源/Manifest/SO、作者、兼容、VIN模式及三无关修改保持。本次未安装、导入、重启、控制播放、发布、运行单测或合成媒体事件，runtimeVerified=false。自然冷启动、跨源、歌名歌手/吒友歌词、暂停35秒与滚动由用户上车验收，候选不唯一、网易空状态等现场问题继续开放。
+
+## 2026-11-20 车2 11:51:45 网易无歌词现场原因定位
+
+用户提供车2网络ADB地址及11:51:45左右网易无歌词时间，授权连接查询。按app-enhance设备验证和系统化调试只读采集，保存11:45起系统日志、F10、两槽歌词健康/事件、媒体会话及有限包/时间/窗口/音频状态；原始内容仅留ignored `.work/car2-netease-incident-20261120-115704/`。本次实际挂载APK SHA03f8ee3e85e8d4e976519a73529e80eb1cd0712e6e43fe16bd5b268c41e04e2d匹配V226，网易更新版本6.2.81/code6002081；不是沿用此前车1的V223版本结论。
+
+root独占设备及共享记录，两个并行子代理分别还原时间线和核查静态门禁。根因闭环：11:49:15.952和11:50:16.610同flow52请求53/54均在匹配后未取得可用LRC；11:51:20已有真实不同曲目的原厂元信息，flow55–57却均request0。11:51:41.732/46.750无文档夹住报告时间；11:51:51 health为OEM/ready/playing/新鲜样本/backoff/cache miss/document none。HistoricalLyricProvider实例级failures/retryAfter跨Run保留，cache miss后在分配request之前被旧retryAfter拦截。第二次失败mono250384847到11:52:17.637请求64开始mono250505882相隔121035ms，符合120秒退避加每秒轮询；随后实际matched/accepted并有歌词提交/绘制记录。三份相关源码与V226冻结输入SHA一致。
+
+较晚12:00网易active/null快照发生于11:55两次停止和新进程重建后，不倒推为这次11:51:45的原因；11:55 sleep/root_hidden同样晚于现场。两次lyrics_unavailable已过候选匹配，但原响应未保留，不能细分无歌词/未收录/无效LRC等。事件预算抑制和双lane镜像限制保留。具体证据、匿名曲目与修复边界见docs/media-car2-netease-no-lyrics-20261120.md。本次完成查询和定位，未修改实现、重出包或把此项记成已修复；需要按稳定曲目键隔离失败退避并另行验收。没有安装、导入、重启、播放控制、清日志、单元测试、合成事件、提交或推送；三处原无关修改继续保全。
+
+## 2026-11-20 A 失败细类与 3 秒重试复查
+
+用户追问A是否重试、3秒冷却弊端及根源。沿用app-enhance与系统化调试；root独占设备与共享记录，复用静态子代理核查分类和重试边界。历史A确有11:50:16.274自动重试，距11:49:15.952失败60348ms；OEM普通失败路径没有总次数预算，Run及真实样本仍有效时依60/120/240/300秒继续，不套用ExternalLyrics最多两次瞬态重试。
+
+root从既有真实元信息提取A，电脑12:35:29与车2原网络12:40:06–07分别只读查询生产客户端既用music.163.com端点，未携带账号凭据、未送第三方、未控制播放或写设备文件。两网络搜索与取词均HTTP200/业务200，当前唯一合格候选相同且时长差285ms；lrc.lyric逐字相同，410字符、Python口径41行、标准时间戳0。klyric/tlyric空，无其他时间轴字段，nolyric/uncollected未出现。使用V226原LyricDocument.java经JDK17编译，对精确保留换行的真实410字符输入执行parse，实际exit0且acceptedfalse/timedfalse/rows0；早期Windows换行转换副本不是服务原文，不据其451字符计数下结论。
+
+已实证当前兼容缺口：有纯文本但被同步解析契约拒绝，Client将invalid_lrc合并为lyrics_unavailable；Engine提交及Host也依赖时间轴，不能只放宽一次parse。历史53/54原始响应和候选ID未保留，仍不能绝对倒推当时同一细类。正式调查补入根治范围：纯文本独立有界静态结果/缓存，有时间轴继续同步；错误分类细化；内容退避按稳定曲目键隔离，服务整体保护单列；瞬态错误可首次3秒有限重试再渐退。无限3秒快速失败约20次尝试/40HTTP每分钟为估算而非实测/网易限额，对当前无时间轴不能产生同步歌词。
+
+原始元信息、响应、歌词仅留ignored .work/car2-netease-incident-20261120-115704/a-failure-followup；独立报告agent-static/a-failure-followup.md，正式结果docs/media-car2-netease-no-lyrics-20261120.md。当前仅调查与归档，没有生产代码/metadata变更、新包、安装、导入、重启、播放控制、单元测试、合成事件、提交或推送；尚未把纯文本兼容和跨曲退避记为修复完成。
+
+## 2026-11-20 歌词普通渐退、纯文本与双接口补取完成静态接入
+
+用户批准修复，并指定OEM普通失败3/5/8/10/15秒、15秒封顶，成功或真实切歌清次数；随后追加不同播放器接口和多接口尝试，不因单路拒绝宣判整曲失败。沿用app-enhance、系统化排查、并行独立审查及完成前验证；用户已批准的设计不重复询问。root独占生产、metadata和共享docs，复用候选作者与Spec/Standards子代理。工作根E:/muwindown/HozonMultiWindow-app-enhance，HEAD a408675059e501f1da202edaec21b0cd45ce7ce0，V226原冻结声明14748项，三无关dirty按BASELINE摘要保全。原件、reference和旧发行包不作本轮修改目标。
+
+实现按稳定曲目key隔离普通失败，同歌Run重建保留次数、cache/network成功清零；服务等待独立。保持OEM native push、吒友完整session LRC和其他外部会话各自身份及优先级，经验补取只搜索/严格匹配一次，同一catalog ID执行扩展GET→必要时匿名WeAPI，最多两次取词。单路未收录/普通HTTP/业务/格式异常不记整次request_failed；每路优先timed LRC及真实YRC行起点，plain留到备用路线无timed才成功。共用原总截止、取消、内容上界和单worker，不增加timer、不用账号/伪装IP/第三方。429/503/有效Retry-After终止接口链并保留全局服务等待；有效长等待安全饱和，不再24h截断；已取得文字可显示且服务门仍保留。
+
+原strict parser及native window语义保留，新parseHistorical接受有界纯文本，拒损坏/未支持时间轴和XML/HTML。Engine/External历史路径显式接入plain，静态标题“文字歌词·暂无法同步”、有界预览及省略提示，不进入clock/滚动/同步frameDrawn；已提交plain沿原真实暂停/身份门保留，其他撤销/释放保持。ExternalLyrics原15/60秒最多两次瞬态重试预算本轮未改为OEM序列。新reason43–47按准确stage放行，健康导出共享REASONS按Java顺序追加，旧v1/v2仍用REASONS[:34]而非泛放宽。
+
+实际一手复核：官方吒友固定commit4b7c9d7aba59d4d3596b95babd1fc4b08e6f1d2f已读，真实网易APK另一原生接口鉴权未验证，未盲搬。14:20:23对真实A已严格匹配ID匿名查询两路线，HTTP200/业务200，均410字符文字、0同步LRC/YRC；原文仅ignored .work/lyric-multi-route-real-20261120-wiyxqczf，REPORT SHA8af1962833306e946064051b22eeb895319a73010e53eef616f14d0537bca54a。不能推定全库/全部网易原生接口无同步歌词，更不能倒推历史53/54的原始响应。真实A新parser离线实际exit0：strict=null，historical plain=true/timed=false、37行、index=-1；未输出正文。
+
+最终r3清单MANIFEST-r3.json SHA8ec0481ee1262c2dbec08ec9ae51ea4cef262fbca11bbc4658b8560f640353f3，candidate diff75772892e615c41d8f3f21155b2367ec01bc5119048f165af66408c5263a2148；53Java+1exporter overlay，实际变化9Java+1exporter（含1新helper）。r1三项Spec缺口（plain暂停、XML误认、Retry-After截断）和r2健康共享reason遗漏均修正；最终Spec报告63ef5d2c…d305、Standards0b416b51…509c，未决0。r3全部Java与已验r2摘要相同，仅Python公共枚举一行修正。
+
+隔离生成report .work/feature-generation-67jjertn/report.json SHA6228f3963fa7dd29354abf5c69495f0549c77d80fdbe0e0d7c064937bee7b9cc：51非logger源、224生成类、installed=false/stubInDex=false。实际宿主11326定义+SDK6270 ABI errors/unresolved均0，三命令全0、API28完整224类严格DEX回读相等，DEX0f7ea5c1dfc01b808a44bc28ef3ef80f59a2ffb705ad579a900a5b4b2189c9fa；validation-r2/REPORT SHAcd2ec52083808b04248c4e9bf785597d2cf945782215257d9ee1c23031147b2b。实际JDK17.0.18.8及原pin工具、E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B，全部断言/严格normalizer保留。
+
+旧真实三份音乐日志用r3重放4333事件/236搜索，20输出与原版同输入逐字节相同；两槽1480health行拒绝0，公共reason43..47/+1编码静态对齐。历史输入无新增reason行，不合成新事件。早期临时核对一次AssertionError和一次缺netacontrol导入依赖都保留执行失败，未产生通过收据；补齐原生产依赖路径后完整核对实际exit0，未修改生产判定。最终ignored export-r3-compatibility.json SHA95534b9ca3345a64d86287263255e8a793ebec87ce31c298b9e23d1d5da2b4d4。
+
+root receive_sources.py实际exit0，接收10源码且保存43生成前像，SOURCE-RECEPTION SHAf4668d8b6a8ec51464d93a269fb5614fbaa5e03904010de36067995b9fcbbe66。原Windows等价relative argv适配生成一次正式--install，session64899实际exit0，.work/feature-generation-jvnjhokc/report.json SHAf8c934fc94b7edf032e034a9cb3c1ead61cbcf4a0d4355ed62770a6881489a82，9命令全0、installed=true、224类与已验候选字节完全相同。bind_generation session47332实际exit0：当前14655 decoded完整扫描，相对继承V226声明仅43生成变化/3新；非decoded为9既有源/exporter、release-plan及新增helper。267累计允许项、14历史保护、5既有host覆盖合同通过，原累计可信beforeFile保持，三dirty仍同摘要。
+
+终态收据继承源码接收时metadataUnchanged=true易造成误解，root保存完整原文和bind脚本至history/receipt-metadata-clarification，精确改3个收据字段及脚本两行输出字段：源码接收时metadata未变，最终仅release-plan变。RECEIPT-METADATA-CORRECTION SHA5e5e0b97c1268a127ffa0f4fad193c313ec81a1501984feca94d4f1f7726d389，未改断言/生产、未重复全树扫描。最终INTEGRATION-RECEPTION SHAa313bb17d482f25fcfc92734498fcce598b2378b5652036770bd4d2a887031b7；PRODUCTION-SCOPE SHA99c771df520f1dc3db4a2814551a61a280e3cad6196e875fe6781337c14e6516。release-plan SHA0cc0fc634503a1de7b10481489269b2f3ff903bd5926a299ee54504be9c063b8，仅allowedChanges/featureGeneration/reviewed三键变化，reviewed=false，版本和发行描述不升级。
+
+最终生产接收已由Spec/Standards独立定向核对源、224生成类和累计前像，未决问题0；不重复root完整decoded扫描。review-production-spec.md SHAa92c7b7e59b1c7a6cfcd77094706bab79973f58bdff2fae5ecd14a5d37e6931c，review-production-standards.md SHAd9d854b2c8a818fca1d7f2718b5e6fefbb3052edbc95bb03f7148f430c0f4fa6；两轴实际核267累计项及41个既有smali可信前像，明确区分静态和设备证据。共享调查docs/media-car2-netease-no-lyrics-20261120.md和实施计划已同步。当前状态为integrated_static_verified_not_released：未构建新APK/AEP、未安装/导入/重启/控制播放、未运行单元测试或合成媒体事件、未提交/推送/发布。新包的渐退、A→B、晚到取消、多接口收益、文字布局/暂停及各源原生输出待真实运行验收，不能称两车全部故障已根治。
+
+## 2026-11-20 V2.0.27 本地实车测试包已交付
+
+用户明确授权“出包吧”。沿 app-enhance SOP 执行既有唯一完整入口，没有新增出包流程。发行 `multiwindow-05.33.33-20261120-155941598`，产品 V1.3.1、增强 V2.0.27、哪吒 L/EP32、系统05.33.33。HEAD `a408675059e501f1da202edaec21b0cd45ce7ce0` 上的未提交工作区输入逐项冻结，不称新冻结提交；无 Git 提交/推送。V226 历史描述完整保留，Spec/Standards 发行增量审查 findings=[]，批准仅将 reviewed false 改 true，批准计划SHA0100c35675db158b42b19eef576b4a5d7b07adb154bca492832c2027f5e7a0a4。
+
+冻结14752输入/49证据、51非logger源/224类/267累计允许项，capture session41460 exit0、precheck73051 exit0，FREEZE SHA51c73c1aa9be63a3eaf1982bb65380a0c93bb96d4c0e1e2bc4e817f1c166634a。唯一入口 scripts/build_release.py 本轮运行一次，session76797最终exit0，entry-result build/finalVerification/exit均0，16:30:36.980+08:00终态。审计 .work/release-20261120T155834790；实际工具Python3.13.14、Microsoft JDK17.0.18+8、Android build-tools36.1.0、apktool2.12.1，完整路径/命令保存在tool-versions.json及invocation.json。输入复核session94765 exit0，历史out、宿主、原件和三处无关dirty保持。
+
+最终签名APK重提取11330类（5503/772/5055）、功能类224、static errors0、9原厂SO不变；六构建检查apktool/signature/zipalign16K/finalApkRuntime/aepCreateSelfCheck/aepStructure通过。AEP create header/payload/apkSignature true、envelope false；独立structure exit0，header/loaderSchema true，payload/envelope/apkSignature按该范围为false。未执行full信封解密。final-verification SHA5743ee275d51abd40c39cab683e91645ac5aa419aca6ac0fe7f17bf7af080db8。
+
+与V226上一实际本地包比对3111条ZIP中3107内容不变，仅classes3.dex及三签名记录变化，0增删；Manifest/资源/assets/SO相同。ADJACENT-COMPARISON SHA7dc11c25e7e29d8da306d2eb9eee0ada5399a2641a1ed0fbe3df7da29b1c805c。首次临时读取父进程尚未生成的build-result失败，待真实文件出现后比对exit0，未重复构建或削弱检查。交付检查一次把FREEZE输入map误作list切片而退出，之后按map计数完成核对；只读失误未修改生产或成品。
+
+APK out/multiwindow-05.33.33-20261120-155941598.apk：207448070字节，SHAab2d51a10a2e031d05754b2435bd8b29f8d52c1dff582698e4cf383df7856f96。AEP out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1120-1559.aep：207473119字节，SHA790ae81f3782fa8f7f1ea6e86de40dd887470328d6eba0872d1dc2b0a190c933。构建记录2179320字节/SHA303aacf295ef065e001f7d3846bd41ba1e260194abf91bbb76112145b0e24717；AEP结果1228字节/SHAa5456f7c99dc392646ad6999e34c2f354d8c3087944a0d5f9b627eff524505f0。最终接收patches/v227-local-release-20261120/FINAL-RECEPTION.json SHAd8cdd8c5eb854469d39eee20349073ce741a3f3b3691aadd28a56c11d77ce298；交付docs/media-v227-local-release.md，实车步骤docs/media-v227-vehicle-acceptance.md。
+
+本包包含OEM 3/5/8/10/15秒渐退与跨曲隔离、源端优先和同候选双接口补取、有效纯文本缓存/静态预览；保留实际服务等待、身份、候选唯一性及取消。冷启动和吒友适配沿用V226。没有安装/导入/ADB/重启/播放控制、单元测试、合成事件或发布，installed/published/vehicleTested/runtimeVerified均false。既有偶发元信息/多音源/空会话/冷启动及新歌词策略现场效果按新包实车验收，不以出包根治结案。
+
+
+## 2026-11-20 两车新现场与车2暂停凭据完成静态集成
+
+用户授权两车只读日志排查，纠正车1新窗口为18:24启动后曾跟随、切歌后卡片播放状态失同步、18:29点击恢复。沿app-enhance、系统化调试、双轴审查及完成前核对；root唯一生产/metadata/Git/共享日志写者，复用两位独审。车端仍为V227，原始日志仅ignored目录；未截图、清日志、播放控制、改设置、安装、导入或重启。
+
+车2根因闭环：17:01:50真实source8 OEM通知false/newState0，旧McLyricEngine对全部源要求newState2，漏建暂停凭据，5005ms后5秒新鲜度门撤词。原厂仅5/6/9/10用新状态枚举，其余含8用isPlaying。唯一Java按原厂分组，冻结并复核newState；r2拒绝已知正时长position>=duration终点，保留真实Packet/成功回放、源/曲目/时长/位置/ingress/selection/host/attached及5秒门，无新增保留到期时间。Java SHA e5da0da6db9c591bcad14e42004dd8b0e1af44991017ccda71b64c5dd04921a7。
+
+r2候选两轴无P1/P2；真实SDK/Javac/D8、11329宿主+6270SDK核对，ABI errors/unresolved空；224类API28汇编及严格DEX回读相同，三验证命令0。validation-r2 REPORT SHA159b6151d9fcab52117934d919c3a549d0a58cd5c7bf3b35a80c12b5f78245ce，DEX cf342f2690d9045fa818ae08910525cf201304cb0bfd9b0ad508166d4ab95150。源码接收session72379 exit0，先完整核14752冻结输入及53Java和三dirty，保存准备收据、原子reviewed=false，再接收唯一Java。formal session9986 exit0，物理E .work/feature-generation-7omtr2ay/report.json SHAc9f469436488a3fafd1c8f83a1d1186197666f881da06d983035264c9513ad6d，九命令0，installed=true表示本地生成安装，224类与已验候选同字节。
+
+bind session19030 exit0：14655完整decoded、仅6生成类变化；267累计允许项/14历史保护/5host overlay合同通过，三dirty摘要保持。最终INTEGRATION-RECEPTION SHAc29546a62562eb895a2e2e9d281a91fee8efbad637934f86f100083903284c96，release-plan SHAb88cc3c160eee1fb01a4df5be099ef73db9e3b475f33c205ce71fba072a75b91，仅允许摘要/生成绑定/撤销批准变化，reviewed=false，版本描述未升级。root定向验证session51574 exit0；两轴最终生产接收无新增P1/P2，Spec SHA33655c222eb4413160124c3d55219b57018b7138b5e293aeedff23821c1ec3d3，Standards SHA04eeaf7542cea34b02c955f892ecf6617ca01f08875b04b745c17ea025610a8f。
+
+车1新证据12个只读采集全0，原始位置C:/Users/W/.codex/workspaces/media-dualcar-20261120-1756/evidence-1824/car1。18:24:18–21已绑定，18:24:37首次切歌拒绝具体state未保存；18:24:40网易uid10028 null进入全局扫描撤自动route，18:24:45已有playing1仍被未知门拒绝。18:26 session destroyed/包变更较晚。18:29:18真实handleClick→open使RESTORED变EXPLICIT并重连恢复；handoff/session_missing也可指proof失格。不得套17:30未绑定结论或绕未知/多PLAYING/身份/token/lease门，车1未修复。用户明确要求后创建独立调查修复会话01a1f8ae-7822-7070-a1a7-ccacc6d9c622，只写其独占候选，不并发生产。
+
+E盘独立清理会话01a1f87b-0248-7af2-a9a2-9269b83c2edb继续；首批释放2484145800字节，后续副本去重，本轮读取空闲5397106688字节。工程未搬迁，正式生成仍物理E；已有C原始日志/候选junction目标保留，release_contract拒绝junction规则未放宽。结果docs/media-dualcar-field-20261120.md，证据patches/media-dualcar-field-20261120-1756。未运行单元测试、合成事件、新APK/AEP、提交、推送或发布；车2仅静态接入完成，尚未上车，车1仍调查开放，不宣称两车已修复。
+
+
+## 2026-11-20 V2.0.28 本地实车测试包接收完成
+
+用户授权“能出包吗？”。V228发行双轴findings=[]，reviewed批准、14752输入/51证据冻结前检0，唯一scripts/build_release.py实际一次（外层session18851）。buildId multiwindow-05.33.33-20261120-213349608，build阶段0；首次final/entry1，原audit .work/release-20261120T210009846保留。Java RuntimeDex读取classes2.dex时native direct分配2043008B OOM，独立PowerShell亦OutOfMemory；只读测得WindowsavailableCommit约424MB。用户关闭应用后约2.35GB。经恢复及接收器双轴审查0项，仅在.work/reverify-v228-memory-20261120T225638427870续验同四成品，driver SHA4da8c6090455b2b22b695046be8da3d19e1deab1bd7786b64cb452e0dab077f7，session10751 actual0；前冻/原完整verify/后冻0/0/0，原verify/Java512m参数不变，未重build/签名，旧失败audit完整文件摘要与out保持。原0/1/1没有改写成功，恢复单独final0/entry0。
+
+最终三DEX11330类（5503/772/5055），224功能类、静态errors=[]；9原厂SO、运行库、签名、16KB对齐通过。AEPcreate payload/apkSignature true/envelope false；独立structure0、header/schema true、payload/envelope/apkSignature false；未full信封解密。final-verification SHA6e61d466dadbc46c6d8a76b388180974e1ce10dc3c5f7c5091b518d21dffbd7a。root receive_artifacts.py actual0，紧邻V227 ZIP 3111条/3107不变，只有classes3.dex+3签名、无增删，decoded精确6车2生成类变化。最终接收SHAfae85695c4194ebfab314ccdb29a1d10d53a05127e61986d2a386395580f179d；四成品摘要见docs/media-v228-local-release.md。APK957a5f366b02e4d352d9dbd6dc36c598161aa0189d59397e69e3146d0d9eb850/207448070B；AEPd761346c3e5db99516df3da909022dda875615229f4466f5a48595345743deea/207474193B。
+
+本包只含车2source8等分源真实暂停凭据修补，已知结束位置不建暂停凭据；未改保留到期规则，35秒仅验收观察。车1卡片失跟随尚未修复。用户在续验期间从独立车1会话授权交接诊断候选，要求当前任务完成后再集成合包；V228冻结/出包输入未受其影响，待此接收后按精确diff融合。HEAD仍a408675059e501f1da202edaec21b0cd45ce7ce0，无新提交/推送/部署/设备控制/单元测试/合成事件，runtimeVerified=false。
+
+
+## 2026-11-21 V2.0.29 车1诊断合包完成交付
+
+用户授权“交接给主线，让他完成手里现在的任务后进行合包。”，V228接收完成后继续处理。车1候选d封存1468项及V22814752冻结输入核对通过，仅精确融合7Java（含新helper）与独立playback_follow_export.py。候选/集成工具/最终发行均双轴findings=[]。接收工具补齐候选diff/CHANGES及八项after漂移绑定；首次git apply因repo根为E:/muwindown而在工程子目录跳过全部路径，after断言拦住，八源仍before，reviewed仅撤销已精确恢复，原失败与前像归档source-apply-attempt1；修正git_root及--directory后重审并精确接收0。未多跑完整builder。
+
+正式generation .work/feature-generation-xpsm4hwh/report.json SHAeec1234d0b186bade72cedd192e189da1eda9ad83bbf3b5edae94e0ab82b7354，九命令0，52非logger源/229类与候选同字节。实际宿主11334/SDK6270 ABI及API28汇编/严格DEX回读三命令0，无差异；formal validation SHA f86998bb5f57fb885d242e9de004f70fd1217662a1be669c4bb65f3468f811f1。bind0，14660decoded/43变更/272累计合同/14历史保护/5overlay，INTEGRATION SHA81d2b633ee9dfc4071e3a35356b1342d0055cf2ca58d4f06f7bf919557287cf9。车2McLyricEngine SHAe5da0da6db9c591bcad14e42004dd8b0e1af44991017ccda71b64c5dd04921a7保持。
+
+V229仅增加发行说明和enhancementRevision，V228历史描述完整保留；产品V1.3.1、作者/增强身份/VIN/车型系统兼容保持。reviewed批准后plan SHA901aad50c9ae2c4dad04f2952ce651b807a4f2dccd612ff48d4dc1c785d6e145。冻结14759输入/76证据，SHA b9e8880a8355c9301dabb44b9ca8a5f2ca9dea387b99d7cb37357fe6440ad690。完整入口scripts/build_release.py本轮实际一次，外层session75610；multiwindow-05.33.33-20261121-002804813，审计.work/release-20261121T002645410。build/final/entry0，前后冻结0，接收0；旧会话进程已结束，保留终态文件确认，无重建或重签。工程与构建仍物理E盘。
+
+最终APK11335类（5503/772/5060）、229功能类、静态errors=[]；9原厂SO、运行库、签名、16KB对齐通过。AEP create载荷/签名通过，独立structure头部/schema通过；未full信封解密。final-verification SHA7ff66e115742ad7157fb79e6e3d968a2c984cabf151de81d04adf3ef491ed730。紧邻V228共3111ZIP/3107内容不变，仅classes3.dex及三签名，0增删，decoded精确43项；比较SHAab8eef4ebfd33b47a0e30ea2d4d3554c3c955de14cd3d0ccdf8d5c699570ccc6。FINAL-RECEPTION SHA59986b3a142ec8b98b681be39919e89484264990902353923072897a6cf021fd，交付前四成品与全部接收evidence摘要/大小重新核对通过。
+
+APK207464454B/SHA9932cb1219f720f6c11938b6e936cf8f0cec0a5b7fda8699b101da0f3db92066；AEP207491532B/SHA0fa06b1a53a55e7a90241d969a33182d4393265babdd993d94332ed06d091352，文件out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-0028.aep。构建记录2180172B/SHA26daba7ad9bdb6a1872448b0f5fb44b60c666f6943f33d65991006d1ec96d2d2；AEP结果1228B/SHA451998b8320addd7237856210b602134f2d8a1dfdf031f7aa4cac22f6a706818。交付docs/media-v229-local-release.md，验收docs/media-v229-vehicle-acceptance.md。
+
+本包车1仅v11真实播放跟随链路诊断，不称根因定位/修复，卡片调用返回不证明绘制，日志预算/队列/I/O可能缺行。车2暂停修补保留，实际效果仍待实车。HEAD仍a408675059e501f1da202edaec21b0cd45ce7ce0；无新提交、推送、安装、导入、重启、播放控制、单元测试、合成事件或发布，runtimeVerified=false。
+
+
+## 2026-11-21 V2.0.30 日志锁阻塞修补本地包接收
+
+用户授权“按你的建议推进吧”，按已批准设计修改源码、生成和本地打包；不安装/导入、ADB、重启/播放/车机控制，不新增或运行单元测试、不提交/推送/发布。复用V229静态审计和人工拷回完整trace的既有最小解析，不重复大规模扫描。2026-11-21 12:30:24附近ADAS 834.466ms、主线程623.541ms的RoadTestLog类锁等待是已证实阻塞贡献，未将它等同全部SR/Unity卡顿根因。
+
+RoadTestLog业务入口改为tryLock有界入队，128项/字符串保守预算1MiB/每进程256项每秒；单一后台RoadLogWriter独占路径检查、跨进程tryLock、原两卷10MB轮转和追加。原结构化信封保留，perf_health约5秒一次累计指标，含丢失/失败/截断、后台写阶段、SR callback/prepared/worker完整finally/桥返回、NNP/Pilot状态通知边界。细指标默认开，仅Java接口预留，无新增用户开关。异步不保证落盘，桥返回不证明Unity消费或上屏。
+
+独审/root/perf_review发现并修复P2嵌套worker上下文，改固定4层owner栈并在完整finally恢复；另修复接收器只重算未绑定旧验包摘要的P2，四成品现逐项与build/final路径、大小和SHA绑定。最终REVIEW findings=[]、approvedForLocalBuild=true。日志最终复现.work/logging-generation-yuw2dbfn，5类逐字节一致，闭包为空；功能.work/feature-generation-dxj2s91q/report.json SHA17880964805d9819521b82274eeb28c6035fb6ebd9babf3791b071e943d34c74，52源/229类、九命令0，无stub入DEX/未解析/静态错误。生成适配保留原断言。初次功能生成因两个宿主冻结摘要过旧被拦，刷新精确宿主绑定后成功，原失败日志保留。
+
+集成精确8项decoded差异（logger3、NavCollector2、宿主3），累计273项允许修改，旧Nov6基线、beforeFile及14历史保护保持。112条原像中13条有持久前像，99条仍与生产同摘要/大小，清理前经独审确认。唯一完整scripts/build_release.py本轮一次，外层session76918退出0；构建multiwindow-05.33.33-20261121-150920717，审计.work/release-20261121T150843075，build/final/entry均0。冻结14759输入，前后内容一致，FREEZE SHAab1663ef91481f854caf906c036b97ba20977d2936448569fe135c9adbe7d512。最终11335类、229功能类/5日志类、静态引用、签名、16KiB对齐、运行库/原厂SO、AEP创建自检与独立structure通过，未做full信封解密。最终核验SHAe1c93fd3dc59b6c3a22f8158daeb2ee02ed85e8509765cf2fd905d1fdf09f552。
+
+与紧邻V229 APK共3111项无增删，3106项内容不变，仅classes2.dex、classes3.dex及三签名改变；decoded精确8项，Manifest/资源/assets/native内容不变。正式接收patches/performance-v230-20261121/FINAL-RECEPTION.json SHA7919eb7e2086083828136c2daae6784e3597ec4d619ababf72f3c43c71397be5。APK207480838B/SHA998cbcfb511d38f2986598f82a3c25b3e4e978e8d9fa01c253a312a4cf2bc1b8；AEP207508776B/SHA7f66ae3c98c1aea653608b81d033cff909193d1249da77aa6cde082f100f691f，out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-1509.aep。作者/增强身份/VIN模式/兼容条件连续，产品仍V1.3.1。
+
+交付docs/performance-v230-local-release.md，复验docs/performance-v230-vehicle-acceptance.md。两文诊断语义经独审，无实质事实问题；现场需原始两卷日志和准确异常时间线，必要时补同一时段线程/I/O/GC/帧trace与丢失统计。P99目标、慢盘/多进程/生命周期、开销与卡顿改善均未实测，runtimeVerified=false、deviceOperations=0、unitTestsRun=false、published=false。收尾留存清理另记实际回执，不以计划冒充已删。
+
+16:09:44滚动留存主体清理实际完成，session97918退出0；精确69目标/51,307文件/逻辑12,382,455,220B，34保护文件SHA不变。V227–V230四成功批16正式件保留；额外保留活动Nov6基线四件、24明确pins、活动日志/功能生成证据、源码/前像和当前trace及分析，历史小JSON仅作来源。RETENTION-RESULT SHA8d1b2bdf0de1b6e53f467148b23706323b642844bf8c3abcfec5b662fc1de5dc；PLAN SHA4939738a4100ce06add37f4a60c6fc4bdcc65c7486a7c12d38ca9a95cf664586；HARDLINKS SHA635f7a3a792a5a1a6bf53ed51cc14ff248396ffe288a213eb8192dfecbb3ed5b。196大文件/二进制NTFS身份核对，40件多链接；E可用17,653,293,056→21,652,418,560B，净增3,999,125,504B约4.00GB，仅观察值，不将逻辑量等同物理回收。
+
+末尾补充删除一次性.work/perf-log-fix-20261121/cleanup.ps1命令被自动审批拒绝，原因仅“blocked by policy”，未执行、未绕过；该小型脚本SHA1555f30a4b3b5b9bf278fd43f8f8ab534639ac617e0af3df967246e05282b3c9及stdout/stderr作为剩余项保留。主体69项目标已删且验证通过。用户追问已说明：新版目录仅有限应用诊断，异常后记时间/拷目录先分析，不必为已有应用日志重现或跑命令；有系统证据缺口才提前采trace并复现，无法事后恢复未采系统细节。原车机trace路径/data/misc/perfetto-traces/car2-sr-20261121-122606.perfetto-trace已由上一会话命令核实；ZIP仅该trace不含应用日志。
+
+## 2026-11-22 V2.0.31 诊断增强包本地验收
+
+主线仅调度、审查和验收；资源与D1由独立会话实现、统一集成。最终集成独审通过，主线重算33份固定材料无差异，最终283项清单和238功能类正式生成绑定接受。用户要求后续任务新开独立会话，故旧集成和独审结束后，新开“正式构建与验包”01a1fec8-e86c-7240-855a-c73adbb824e0为唯一出包执行者。仅reviewed false→true，plan由7e3aff08491678f57284e1924bdfd46b381e590c2ca6ec7a23b845333f9dc6ca变f3cb7ba02e75991deb7995192aa236d672698f2fcbea0dc24b6e958929ca6890；主线已实核唯一字节替换。作者、VIN模式、稳定增强ID、兼容条件及Nov6 previousRecord保持。
+
+唯一原完整入口scripts/build_release.py，构建multiwindow-05.33.33-20261121-235850021，审计.work/release-20261121T235747345。11月21日23:58开始，11月22日00:44:17总入口结束；build/final/entry均0，无重建、重签或放宽断言。最终全部三个DEX共11344类、238功能类、5日志类，静态errors=[]；9原厂SO、运行库、签名、16KiB、身份兼容和历史保护通过。输入与protectedHashes经原入口前后及最终验证核对不变。AEP创建自检与独立structure通过，未full信封解密、未实车。最终验证SHA eb7aae4413efc7c623bec0ad4cf00e61e6b8654cc12657795727836e0cf555fc。
+
+APK out/multiwindow-05.33.33-20261121-235850021.apk，207497222B，SHA a2a277039c596ae554d10ea5d03f46ba781f124b71c22e5912efbe113f3dab60；AEP out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-2358.aep，207526486B，SHA ef9b9ded6dcdc03f2ff111ae0920710ceb171de665203fc62db6b8eb6bc38e08。主线独立重算两件摘要吻合；record SHA02a25b70db39582c026b52da0240341a48f8e3146e234ba40ed65607b294f9f7、AEP结果SHA9c8a969ef7ebbac6a595c4b7535684db9d173271f419ca5d83adc48e48b653b5由同次最终报告绑定。主线独立逐项比较相邻V230签名APK：3111 ZIP条目无增删，仅classes2.dex、classes3.dex及三签名条目改变，资源、Manifest、assets及native等其余载荷SHA相同。
+
+本包仅增加D1同一次切源的关联观察与低频CPU/内存诊断。原厂数字源ID与新增应用包身份不是同一体系，不能据此声称新增应用没有ID；现有现场证据尚不能确定18:08:50/18:09:15等故障的首个断点。D1不改选源、pending、身份门或提交策略；C1另立。资源复用原RoadLogWriter，基本样本30秒、PSS正常60秒，慢/失败后120秒再恢复60秒，无新线程或强制GC但有采样成本。F10由两卷增至三卷，各10000000B，原目录和旧固定名保护保持，不承诺目录总量或留存分钟数。自动切源、卡顿和泄漏未称修复；下一次自然使用日志与采样/队列成本、SR/ADAS/封面/桌面表现仍待实车。
+
+主线接收记录E:/muwindown/.work/mainline-20261121-media/V231-MAINLINE-RECEPTION.json。出包会话还有一条主线追加的可省略只读进程监控待平台审批，已要求跳过并告知用户可取消；它未阻止后台原完整入口成功。未伪称该会话已结束或已收到作者最终交接。用户确认界面完全访问且已批前次申请，实际工具仍曾触发沙箱门禁；未修改ACL或绕过权限。未运行单测、合成事件、设备/安装/导入/重启/播放控制、提交、推送或发布；本次构建中间证据保留，未把计划清理写成已执行。
+
+
+## 2026-11-22 V2.0.32 单属性转角诊断：发行准备完成，待主线批准
+
+本会话为唯一生产融合及构建执行者，用户授权车1单属性转角诊断本地测试包。先保存隔离检查点 E:/muwindown/.work/sr-steering-formal-release-20261122/；14898份前像、14669个decoded输入和82个out文件摘要固定。原dirty、作者/增强身份、VIN模式、产品V1.3.1、车型/OEM和V2.0.31回退产物保持。未合入六卷、灯/双闪、色带或媒体修补，未清理历史。
+
+接收完整MERGE.patch SHA cf1189b51fe11b8c75af9e84b3c68a77a8c7ce1d1f1482cef3a87f10dec87c1a；SUMMARY SHA 29a04fb8748d6d435c656187be56a1e9963e34bd371e68b508789a0d1d3cc4fd及限频复审SHA 1917827cee5208f37ea728504f85c58de980cecbcfd15d59d53991a63236b44b逐项核对。原生产前像与164项候选基线吻合，只应用完整9文件补丁，没有连续应用窄补丁或安装候选DEX。先精确撤销旧reviewed，再正式重生成。
+
+正式生成 .work/feature-generation-gl0h4glc/report.json，SHA 2d95a072ba55c31ed8be0fac03ff279f83fcbb63543c8e3e7a0c21ad06c5d5b4；54源、245类、九命令0，installed=true、inputsUnchanged=true、stubInDex=false、闭包及静态错误为空。生成器字节及全部断言保持，Windows只缩短同cwd下绝对文件参数，真实argv/退出码/起止时间见GENERATION.json；245个安装smali逐字节与已审候选一致。
+
+相对V2.0.31实际decoded差异10项；累计允许291项，可信Nov6 previousRecord、历史beforeFile/保护与资源允许项保持。新增宿主前像按Nov6实际SHA固定。现plan SHA b390ba1e262329b0fc7d65d7b4be8b27a9886f973023df2113c9b9dd501b1f23，reviewed=false；元数据仅新增V2.0.32诊断说明，前版说明完整保留。check_changes/check_historical_hosts/check_feature_generation/verify_versions及实际完整宿主静态检查通过，INPUT-FREEZE.json与APPROVAL-READY.md供主线核查。
+
+本条是发行准备记录，不是出包成功。项目要求协调者审核新计划，因此暂停等待主线放行；旧V2.0.31批准不继承。完整scripts/build_release.py尚未运行，没有本轮新APK/AEP、签名、最终全部DEX或独立AEP structure结果。未运行单测、合成车辆数据、安装、连车、导入、发布、提交或外发消息。真实属性值、单位/方向/时钟语义、启停/重连/旧Binder时序、单在途及读写成本仍待实车。
+
+
+## 2026-11-22 V2.0.32 单属性转角诊断：本地验包与接收完成
+
+唯一正式入口一次，18:43:02启动，buildId multiwindow-05.33.33-20261122-184348825。构建/签名/AEP生成退出0，初次final/entry/outer均1：Java在历史基线classes.dex解析时native malloc 32744B失败，原audit .work/release-20261122T184302772及崩溃证据保留。没有重构建或重签，也没有将初次失败改写为成功。
+
+主线审核放行同成品恢复驱动SHA 85d439e0f9fcc321949e5f3787a9b522278e252c17e51f74e7d4e06525004bc3及接收器SHA 4ebafcb51145702bf028b7fda5aef2fda755ca16d626e9539f59e8c6f9061e1a。首次资源门禁不达，未调用恢复；用户关闭闲置应用后，22:24只读实测提交2.14GiB通过，调用一次恢复驱动。22:37:51新建.work/reverify-v232-memory-20261122T223751774034，前冻0、完整验包0、后冻0、恢复入口0，23:24:38完成；原27778文件失败审计树与同四成品保持。原验包器、断言与Java512m选项未改。
+
+最终签名APK三DEX共11351类（5503/772/5076）、245功能类、5日志类、静态错误0；运行库、入口、签名、16KiB对齐、9个原厂SO、身份与兼容检查通过。AEP生成自检载荷/签名通过；独立structure头部/schema通过，按该模式不核验载荷/信封/签名；未执行full信封解密。与相邻V231对照：3111 ZIP条目，3106相同，仅classes2.dex/classes3.dex及三签名条目改变，无增删/其他载荷变化；decoded精确10项。15203冻结项、14781原保护摘要、82历史out及V231回退保持，累计291允许项。
+
+APK out/multiwindow-05.33.33-20261122-184348825.apk，207513606B，SHA 3e6cc86d1a861521639dae0edfb86ed7dd28d872438d5ac0eec80ea9b4a19a3d；AEP out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1122-1843.aep，207543562B，SHA 90d8aacc8c7af29078f7820279fb21021baab17c50fad5c791bf5591fdbc5ed7。产品V1.3.1/增强V2.0.32、Pan作者资料、稳定增强ID/VIN模式及车型/OEM不变。两份同批JSON摘要及实际命令/阶段时间见隔离检查点FINAL-RECEPTION.json与BUILD-HANDOFF.md。正式接收23:32:30通过，FINAL-RECEPTION SHA 3c7850e1b41c7e8e3569108f249af1087eb7b3714714947e5c6f5dd1f8ddde32。构建及内置检查779.781秒，完整续验器2092.202秒，恢复含前后保护2807.041秒；初始前检及正式接收另计，不把等待审核/资源时间计为构建。
+
+仅HZ_STEERING_ANGLE_STATUS单属性诊断；未融合六卷、灯/双闪、色带或媒体候选。属性单位/方向/零点/源时钟、权限/配置、启停/重连/旧Binder时序、单在途和writer成本待实车。未连车、安装、导入、发布、提交、运行单测、合成车辆数据或清理历史；runtimeVerified=false。工作日志本条在冻结和正式接收完成后追加，前像留存，不回改原封印。
+
+
+## 2026-11-23 V2.0.33 正式合包准备（待主线审核）
+
+本批唯一生产 writer 按主线授权严格核验并应用媒体补丁 500464b3c22b31aa70edb324e8c10fedca91b031069052ca76c5adca14c23bef 与生成器补丁 26ab58f5b6faf7d60bb6d26d0e90b05802b16314bf2be710e5c86affbd213752；37项绑定检查通过，298份前像封存于 ../.work/car1-media-v233-formal-release-20261123/before。两Java、两宿主及生成器候选逐字节匹配，宿主原行尾保留；配置仅改既有manager两处宿主摘要，生成范围、81宿主库存、桩源码与ABI保持。
+
+共享构建锁/资源门通过，一次正式固定Python regenerate_features.py --config metadata/feature-generation.json --install，真实exit=0；report=.work/feature-generation-l9abqkud/report.json，SHA=8b12e7b10de2704f1d98f84924e394ff07732eac4fa0d6fc27b91f5dd3b41689。54 Java/252生成类，9命令全部exit0；逻辑/实际argv及@file摘要保存。252生成/安装/已接收compile4对应smali逐字节一致，未复制隔离DEX。生成静态1702方法、集成静态2152方法，0错误；88条外部继承成员提示无新增，非ART/设备证明。
+
+相邻V232输入逐文件匹配封前像；本批29项媒体smali差异（27生成类与2宿主，其中7新增生成类），仅manager两方法与Stub onTransact方法变更，方法外骨架不变。累计previousRecord继续20261106-185723972，白名单291→299项，原历史宿主前像和2资源ZIP许可保持；新增Stub累计前像已核实与基线记录一致。86件历史out的SHA/大小/mtime全部不变。产品V1.3.1、增强V2.0.33、EP32/VIN，metadata仅description追加当前说明并完整保留历史。
+
+辅助集成预检首次exit1（宿主摘要双引用）与计划预检首次exit1（辅助脚本硬编码方法描述符不符）均在相应写入前停止；真实原因与修正已落盘，无生成/编译重跑、无放宽门禁。检查点exit0、集成exit0、计划准备exit0、预构建核验exit0。
+
+新计划reviewed=false，SHA=d171d39430e6c44d71e668c91b08d7a80389a9a491739b79caf6278616dbae72；主线批准后仅false→true的预期SHA=0c1c85582ff152e785657bf26e19c65e2eecf2f30832323a38d3bdcc81986e8a。APPROVAL-READY.md与FREEZE.json在独占目录；本阶段未执行完整build_release、设备、安装、发布、提交、单测、合成车数或历史清理。运行中跟随与实车效果分开记录，启动/唤醒不宣称已修，远端首入前乱序边界保留。
+
+
+## 2026-11-23 V2.0.33 本地正式成品接收
+
+主线对精确计划放行后，837冻结文件/14683 decoded/86历史out复核通过；新鲜资源提交17,467,109,376B、物理4,746,207,232B、磁盘14,470,385,664B、零Java且共享锁可用。仅reviewed false→true，实际SHA=0c1c85582ff152e785657bf26e19c65e2eecf2f30832323a38d3bdcc81986e8a。
+
+原唯一 scripts/build_release.py --plan metadata/release-plan.json 调用一次；build-id=multiwindow-05.33.33-20261123-134035261，audit=.work/release-20261123T134002771。buildExitCode=0，finalVerificationExitCode=0，原入口exit=0。保留完整日志及各阶段退出码，JVM进程参数采样保存在独占目录java-process-observations.ndjson；短命进程可能先退出造成空参数，原工具版本/阶段日志为补充。没有重建、重签、跳门或替代完整入口。
+
+最终签名APK全DEX、静态、原厂SO、资源精确许可、签名/证书/运行库/16KiB对齐、作者/兼容/VIN连续及AEP create自检/独立structure均通过。新增相邻V232全DEX同工具提取及同规范化比较通过：7新增类、16原类执行/结构差异均在29项媒体授权内，其他非媒体内容不变；非DEX非签名ZIP差异0，全部29目标类与最终APK一致。启动/唤醒及车辆显示结果不由本地成品证明。
+
+- multiwindow-05.33.33-20261123-134035261.apk: SHA256 02fe76d867dcbebc131c587ce30f74c599c1f6e9450c34273ef016ffb5fb5e43，207529990 B
+- 多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1123-1340.aep: SHA256 f56b4a2833a075f1bd7a6cb970d954fbf0753c60ea073ed0ce3f8473386d85ab，207560647 B
+- multiwindow-05.33.33-20261123-134035261.json: SHA256 c82e00b93d0d5eca3de8f208ce44debc5cae6b036e24ea4a65a6b37d53d2dfab，2184067 B
+- multiwindow-05.33.33-20261123-134035261.aep.json: SHA256 523695d850113cd9c80894af21efc6a06ec7e64741b02a9733c8b8c5bdd528a3，1228 B
+
+最终冻结回读除已批准reviewed标记外837文件及14683 decoded全部一致，86历史out SHA/大小/mtime不变，V232四件回退保留。详见 ../.work/car1-media-v233-formal-release-20261123/DELIVERY-SEAL.json、FINAL-RECEPTION.json、LOCAL-DELIVERY.md。无设备/安装/发布/提交/历史清理/单测/合成车数。车辆矩阵继续按APPROVAL-READY.md驻车另验，当前runtimeVerified=false。
+
+
+## 2026-11-24 V2.0.34 三属性订阅与六卷本地正式接收
+
+产品 V1.3.1；增强 V2.0.34；哪吒 L EP32；目标系统 05.33.33；沿用作者、增强身份与 VIN 模式。buildId：multiwindow-05.33.33-20261124-172914321。
+
+原完整入口 scripts/build_release.py --plan metadata/release-plan.json 已通过；六阶段及原最终验包、总入口全部 exit0。独立验包已通过，主线接收凭证见 E:/muwindown/.work/v234-new-mainline-closure-20261124/FINAL-RECEPTION.json。
+
+三属性只读主动订阅：turn 0x2140087d（1左、2右）、hazard 0x21400590（1开、其他有效整数关）、angle 0x2160087b（正左负右）。专用 Car/manager/event Looper、旧回调隔离；记录 raw/status/area/type/source timestamp/receipt time。无 SR 时仍排空属性队列。队列64、每批最多16、UTF-8单记录最多16384字节、普通发射间隔至少1000ms；有界队列与磁盘失败可能丢失，不承诺无损。
+
+nav-collection 每卷200,000,000字节、最多六卷，正常成熟状态五封口一活动卷；普通append不全卷扫描，恢复限定open/change/failure，保留锁、归属、重启恢复与低空间暂停/恢复策略。记录不填充凑满。
+
+独审重新从最终 APK 和 V233 提取全部三个 DEX；最终11,364类，258生成类一致，303类静态检查错误0，88条外部继承提示。相邻V233输入精确11新增/9修改/5删除；最终规范化比较为8修改，另一个NavCollector$Pending仅调试行号改变、类/方法/字段一致。五删除均为已批准旧内部类；其余类、非DEX非签名ZIP载荷和native不变。媒体切源、SR色带、Unity车模、F10/F1未在本次扩展行为。14,807冻结项及90历史out大小/mtime/SHA均核对通过。
+
+原17:11批因独审发现SR health被错误标记为property diagnostic而取消，原回执不改写。observeGate已精确恢复schema1/kind health，源码独审后重新生成并冻结；本次17:28修订完整入口一次成功。五个更早失败批、取消批与诊断材料继续保留。
+
+| 文件 | 字节 | SHA-256 |
+|---|---:|---|
+| multiwindow-05.33.33-20261124-172914321.apk | 207546374 | `62c7538fa168efb2d9b82c1a242b102cced98ae65aa6e6abcee058df93fa7102` |
+| 多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1124-1729.aep | 207577193 | `cae2ab38f760a5964d90b1c88e4d6ececa927e09515ad83a7a495525a8a32900` |
+| multiwindow-05.33.33-20261124-172914321.json | 2185043 | `07432b93a5aa4985ddb199bb2f30545f5ff0ea7044123aba53874dadc8027217` |
+| multiwindow-05.33.33-20261124-172914321.aep.json | 1228 | `4b63a5465c98afd50a54d4333dc8ade452d019ca803f0a62814dd1e8df5db990` |
+
+AEP create自检通过；独立structure仅确认header/schema，不构成full信封/载荷独立验证。最终APK签名、运行库、入口与16KiB对齐已独立检查。
+
+runtimeVerified=false。未连车、安装、导入、发布、提交或推送，未运行单元测试或合成车辆数据。真实信号权限/时钟/单位、重连与生命周期、SR/Unity显示、写入开销、慢盘、多进程争用、断电恢复与六卷容量仍需实车验收；离线通过不代表这些场景已经运行。
+
+四版本地回退窗口为V234/V233/V232/V231；因用户要求先远端归档并下载恢复核验，本轮全部94件out额外保护。历史方案见 E:/muwindown/.work/e-disk-space-audit-20261124/HISTORY-CONSOLIDATION-PLAN.md，13条早期版本映射待核。临时收尾实际结果另见主线CLEANUP-CLOSURE.json。
+
+
+收尾实际完成：40个精确临时目标、74605.0文件，逻辑2064963528.0字节；E卷可用6389383168→8613064704字节，观察净增2223681536字节。94件out及15102行冻结/生成/证据摘要前后不变，全部目标缺席。回执 E:/muwindown/.work/v234-new-mainline-closure-20261124/CLEANUP-CLOSURE.json。保留原失败/取消、原诊断、当前生成smali/report/维护driver及小型验收证据；历史out待远端归档恢复核验后再决策。本次未上传、设备操作或Git提交。
+
+## 2026-11-24 车1启动恢复显示：独立论证通过，隔离实施开始
+
+用户明确授权方案论证成立后安排实施。实际设备诊断已把恢复吒友选择、全局扫描遇无关网易null及多个PLAYING、未建立观察绑定和等待卡片关联；V234挂载APK摘要与本地正式成品一致。本修订处理已选源被动显示错误复用全局唯一音源裁决的接缝，不将网易本次null的未知上游分支伪称已证。
+
+规格与代码两路独审确认独立RESTORED_DISPLAY方向成立，首次PLAYING或PAUSED、metadata未知降级，当前目标包唯一token/身份/成员/代次/lease及150ms双读仍严格。真实按钮只获同步单次命令许可，seek须传递宿主真实fromUser；Neta写出口最终消费，StrictApp/Qq长期owner不由显示授予。首次可见前OEM围栏与旧全局扫描代次复核纳入同一实施合同，旧F1–F6及全局切源继续按原合同。
+
+唯一隔离实现者已开始编辑 E:/muwindown/.work/car1-restore-implementation-20261124/candidate，固定合同与逐项验收矩阵在 ../.work/car1-restore-plan-review-20261124。此条记录时尚未集成生产、正式生成或出包；runtimeVerified=false。实际候选需两路复核、原工具生成/静态闭包，再由唯一writer集成与完整发行；不新增单元测试/合成车辆数据，不进行设备写入、导入、播放或Git提交。
+
+## 2026-11-24 音乐恢复修复按用户要求暂停
+
+用户要求先完成功能拆分/源码组织，音乐修复保存进度后暂停。实施与两路复核已停止；v1固定7项候选和独审结论保留，v2为48文件/8项差异的未完成修订，尚无最终patch/manifest或独审通过。音乐任务未合生产、未生成/构建/设备操作，runtimeVerified=false。
+
+完整暂停进度见 E:/muwindown/.work/car1-restore-mainline-20261124/PAUSED-PROGRESS.md，逐件v2摘要见实施目录PAUSED-CHECKPOINT.json。功能拆分会话已接收当前唯一source-layout writer归属；后续音乐须按迁移后的新路径/摘要重绑，不能直接应用旧补丁或沿用旧发行批准。
+# 2026-11-24 功能源码目录整理
+
+用户授权实际整理，主线确认音乐实现与复核暂停，本会话独占 production source-layout writer。基线为已接收 V234 维护源；未合音乐候选、未修改功能行为。本次将56份Java按公共2/音乐45/SR4/采集5迁至src各模块，保留源码字节及package；修改原生成/发行/验包路径读取，保留原工具与校验入口。当前计划reviewed=false，旧报告/冻结原样留作历史证据；不构建、不生成、不发码、不设备、不提交。
+
+迁移前像、逐文件旧新路径/SHA-256、只读核对结果与回退工具统一位于 E:/muwindown/.work/feature-package-planning-20261124/organization/migration；当前入口及恢复说明见 docs/source-layout.md。目录整理与静态通过不构成完整构建或实车通过。音乐恢复须按新路径重新绑定，保护car1-restore-mainline-20261124与父规划目录。
+
+## 2026-11-25 SR 增强内部样包本地接收
+
+V2.0.34-sr-sample.1 / 产品 V1.3.1，目标 05.33.33 EP32，构建 `multiwindow-sr-sample-05.33.33-20261125-090920637`。唯一隔离完整构建、签名、最终验包和冻结复检均通过。构建前独审查出应删除的类被误纳入正向文件比较；隔离修订保留了单独的删除集合、DEX 归属和前像检查，重新冻结并经复核后才放行。
+
+独立核对三份 DEX 共 11,130 类，215 个音乐增强类和 21 个研究采集类全部缺席且未见残留类型引用。保留 SR 色带与设置、ADAS 常显与命名、原厂音乐、Unity、F1/F10。内部增强 ID 为 `com.hozonauto.multiwindow.sr-sample`，Android 包名、作者、APK 签名和 VIN 模式沿用原配置。独审验证 AEP 头作者签名，未独立解密信封。
+
+四件原始产物、大小和 SHA-256 已登记 Excel。主线接收及附件完整路径见 `E:/muwindown/.work/sr-sample-20261125/MAINLINE-RECEPTION.json`，清理见同目录 `CLEANUP-RESULT.json`。回收 36,343 个构建临时文件，逻辑 1,443,792,754 字节，E 卷可用空间净增 1,527,488,512 字节；四件成品再次校验一致。生产输入及原有成品未被构建改写，生产四版回退窗口不变。未发码、未装车、未远端归档或发布；实车导入、换包和回退仍待验，`runtimeVerified=false`。
+
+2026-11-25，用户随后授权为两辆车签发当前 SR 内部样包的码。签发前复核接收 AEP 的 SHA-256；使用工程固定发码工具与样包原作者密钥，独立读取两个码文件验签，确认作者指纹、增强 ID、授权编号与各自车辆匹配。编号 `sr25-01`（ME）和 `sr25-02`（HH）；实际码和车辆身份保存在不继承通用访问权限的本地受限目录，车端尚未激活核验。旧完整包授权不变。
+
+
+## 2026-11-25 SR 样包授权登记 sr25-03
+用户确认目标为 SR 内部样包，备注为 qq远大志向。沿用已接收样包的作者和增强 ID，原发码工具签发并独立 verify 通过；原台账第9行及激活码原文 N9 保存后比对一致，实车激活待确认。前序完整包尝试失败、未交付且无台账记录；本次按用户纠正目标完成。未写完整 VIN、激活码或私钥到工作日志。
+
+
+
+## 2026-11-25 功能拆分维护入口与首轮真实验证
+
+- 主线接收 revision2 的工程差异用于单一 SR 后态隔离验证。候选仍在 E:/muwindown/.work/workspace-producer-closure-20261125；未覆盖生产及原 SR 样包，尚不能称多包发行闭环已通过。
+- 集中复核外部调用方信任锚、host/ABI 精确范围、稳定生成输入与执行保护分离、生成输出继承至同成品续验，以及原 SR build/verify 的保留检查。47 条实际前像/候选绑定及 Python AST 核对通过。接收见 workspace-sr-first-validation-20261125/control/mainline-revision2-engineering-review.json。
+- 实际 gen0 清单/根角色/精确 copy/read 范围经主线审核；批准一个输出根 outputs/sr-sample-first，14581 个复制目的、288 个只读引用。原 materialize 正在运行，生成、构建及设备状态尚未验证。
+- 发现发行前基线路径缺口：previousRecord 和 262 个 beforeFile 仅声明外部 read，但原 located 读取 ROOT 内文件。选择精确约 7.20 MB baseline/plan overlay，在同根后续阶段补齐；不放宽路径检查、不复制 out 历史树。此项已审输入，仍待实际阶段应用与验证。
+- 新增工程 README.md 为日常维护导航：56 Java 在 src 四模块；宿主/资源及生成 smali 在 target/decoded；区分维护工具、成品、历史 patches 和 .work。该文档不改变功能实现或身份。
+- 清理会话本批已删除三个旧 aep-build 内九处 decoded/create/verify 临时子目录，52067 文件、逻辑 1867368831 字节；实际 E free 15446720512→17418559488。当前生成、源码、SR、音乐暂停材料及新验证根保持保护。清理回执为 e-disk-space-audit-20261124/NINE-STAGING-RESULT.json；已暂停下一批大 IO。
+
+runtimeVerified=false。实际装配/生成/构建/同成品验包结果完成后再追加，不能用本条代替发行接收。
+
+## 2026-11-26 SR 同成品维护流程验证接收
+
+本轮仅验证整理后的工具与隔离、生成、审核、构建、同成品续验链路，不替代此前可用 SR 包。实际装配一次；日志生成 11 命令退出 0，5 类保持；功能生成 9 命令退出 0，5 源生成并安装 24 类，81 个保留宿主保持。补齐根内 263 个基线文件后，原五项发行合同检查通过，新真实报告及精确输入审核后才批准唯一完整构建。
+
+构建 multiwindow-sr-sample-05.33.33-20261125-222052792 的六阶段通过，原入口返回 75 等待独立验包审核。主线批准同一成品续验；原 verify_release 于 2026-11-26 00:08:38 返回 0，原 build resume 于 00:09:41 返回 0，builtAgain=false。三个最终 DEX 共 11130 类、24 个功能类、264 项精确允许输入差异匹配，236 个排除类及其类型引用未出现，静态错误 0；9 个原厂库、签名、16KB 对齐、运行库指定入口、AEP 生成自检及独立结构检查通过。AEP 未作 full 信封解密，原注册组件/所有进程及真实运行不由这些检查证明。
+
+最终报告 identityAndCompatibilityUnchanged=false 对应已批准 SR 身份 com.hozonauto.multiwindow.sr-sample 与 V234 完整包对照身份不同；作者、签名、兼容条件及 VIN 模式保持，本轮未生成新身份或激活码。主线实际核对最终报告与续验回执、差异解释及四附件记录后接收，凭证 E:/muwindown/.work/workspace-sr-first-validation-20261125/MAINLINE-RECEPTION.json。runtimeVerified=false；未设备操作、发布或 Git 提交。
+
+用户最终收口三包：full=音乐增强+SR增强+现有采集，SR 当前不含采集，music 排除增强 SR 与采集但保留三份被动 F10 诊断。独立 collection 第四包取消，源码模块保留。音乐 41 项精确事务候选已由主线对当前目标重放复核；三包共用选源及发行消费者仍在整合，尚未安装生产，不以本轮 SR 验包代替音乐/完整包最终验收。现有可用 SR 成品保留；本轮输入副本、构建/提取载荷在统一维护接入与真实消费者解除后交清理会话精确释放，保留小型接收、命令及追溯记录。
+
+2026-11-26本轮收尾完成：20项临时载荷、134,308文件已清理，逻辑4,517,056,288字节；两次卷空间净增测量合计4,804,767,744字节（同期卷变化不等于物理分配证明），最后实测可用20,562,530,304字节。两包各out四件原路径、26份27,150,050字节报告、control/handoffs及生产/原SR/暂停音乐资料保留，899项最终保护文件size/mtime不变。两个输出根仅余out，不再是第二份维护工程。

@@ -1700,7 +1700,9 @@
 
     const-string v1, "SR"
 
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfBridgeBegin()V
     invoke-virtual {p1, v1, v0}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfBridgeEnd()V
 
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->sendReturned()V
 

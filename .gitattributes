@@ -1,4 +1,8 @@
 # 源码快照和生成依赖使用原始字节摘要，禁止 Git 自动换行转换
+HozonMultiWindow-app-enhance/src/** -text whitespace=cr-at-eol
+HozonMultiWindow-app-enhance/scripts/** -text whitespace=cr-at-eol
+HozonMultiWindow-app-enhance/compile-only/** -text whitespace=cr-at-eol
+HozonMultiWindow-app-enhance/.tools/app-enhance/scripts/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/target/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/patches/** -text whitespace=cr-at-eol
 HozonMultiWindow-app-enhance/metadata/** -text whitespace=cr-at-eol

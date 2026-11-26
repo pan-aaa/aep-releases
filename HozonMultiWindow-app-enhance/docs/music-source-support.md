@@ -22,3 +22,5 @@
 2026-11-09 09:35后续：用户确认驻车并授权后，V212已导入车1；唯一导入终态成功，挂载APK摘要与最终签名APK一致，桌面PID22944→24756。新进程F10片段含11条music_diag（通用7、网易可用性4），导出0拒绝。当前网易选中；flag_one/helper_enabled/source8_present均有观察。汽水availability为ok，尚未观察其桌面连接/匹配/绘制。风火轮availability为disabled，dumpsys用户0 installed=true、suspended=false、enabled=3，与系统用户停用一致；lastDisabledCaller shell:1000不等于定位历史操作者或写入时间，不能据此归因本包。未自动启用风火轮或切换播放。酷狗仍未观察到安装包。上述为有界时点证据，不代表主题像素、第三方歌词或长期稳定性通过。部署收据：specs/enhancement-roadmap/evidence/car1-v212-deployment-20261109.json。此前只读/待安装文字是部署前历史快照。
 
 依据：target/java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java、SourceDiscovery.java、BrowserSession.java、SourceCapabilities.java，及上级包内 ExternalLyrics.java、SmallLyricView.java、LyricHost.java；同次包验收见 specs/enhancement-roadmap/evidence/media-v212-release.json。后续新增软件优先复用通用接缝；只有实际合同需要时再加专项适配，不能仅加一个名称就宣称歌词支持。
+
+2026-11-09最新交付补记：电脑端V214已最终接收、尚未装车；车1V213已导入。V213包含实际列表音源管理、Media3发现、小卡进度隐藏/状态归位，V214增首句等待文字与OEM失败细分；不代表严格供词完成。用户首句下一行预览三源v2候选仍在复审，未进V214。实际汽水/风火轮经验搜词和显示有用户自然反馈及日志，存在曲名/歌手/歧义拒绝，并非全部音源不可连接；故不能沿用上表早晨未观察快照覆盖同日后续事实。见地图当前推进点与V214交付说明。

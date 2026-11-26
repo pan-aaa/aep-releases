@@ -49,7 +49,10 @@
 
 # virtual methods
 .method public getData(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
-    .locals 4
+    .locals 11
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfCallback()J
+    move-result-wide v4
 
     .line 136
     invoke-static {}, Lcom/hozonauto/sr/util/SrUnityHelper;->getInstance()Lcom/hozonauto/sr/util/SrUnityHelper;
@@ -70,6 +73,7 @@
 
     if-nez v0, :cond_0
 
+    invoke-static {v4, v5}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfCallbackEnd(J)V
     return-void
 
     .line 139
@@ -82,11 +86,16 @@
 
     invoke-direct {v1, p1}, Lcom/hozonauto/sr/util/-$$Lambda$SrUnityHelper$2$t51go0dknp6KE2Qf4VUzDxllK5o;-><init>(Lap_datatype_package/datatypes/ics/IDT_ADAS_Dataproperties_Struct;)V
 
-    invoke-static {v1, p1, v2, v3}, Lcom/hozonauto/multiwindow/collection/NavCollector;->wrap(Ljava/lang/Runnable;Ljava/lang/Object;J)Ljava/lang/Runnable;
+    move-object v6, p1
+    move-wide v7, v2
+    move-wide v9, v4
+    move-object v5, v1
+    invoke-static/range {v5 .. v10}, Lcom/hozonauto/multiwindow/collection/NavCollector;->wrap(Ljava/lang/Runnable;Ljava/lang/Object;JJ)Ljava/lang/Runnable;
 
     move-result-object v1
 
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
 
+    invoke-static {v9, v10}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssPerfCallbackEnd(J)V
     return-void
 .end method

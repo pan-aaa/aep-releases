@@ -1,0 +1,27 @@
+{
+  "offlineAepLabel": {
+    "application": "多窗口桌面音乐增强",
+    "model": "哪吒 L（EP32）",
+    "productVersion": "V1.3.1"
+  },
+  "schemaVersion": 2,
+  "name": "多窗口桌面音乐增强",
+  "package": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "description": "V1.3.1\n【增强修订】V2.0.34（音乐增强独立包）\n【音乐功能】音乐卡片、增强音源选择与切换、歌词显示及已有音乐兼容处理。\n【公共功能】保留原车音乐、Unity车模及F1/F10既有行为和公共诊断日志。\n【功能范围】不含增强SR色带、ADAS增强显示与设置，也不含导航及车辆属性采集模块。\n【激活】需使用本音乐增强包对应的VIN激活码。\n【使用边界】不包含本次暂停中的启动/唤醒及播放跟随修复。音乐功能与车型适用效果仍待实车验证。",
+  "compatibility": {
+    "allOf": [
+      {
+        "property": "ro.hozon.car.assembly.version",
+        "equals": "05.33.33"
+      },
+      {
+        "property": "ro.hozon.car.code",
+        "equals": "5"
+      }
+    ],
+    "stockPackageVersionName": "3.10.25.1411.534eb14.P",
+    "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+  },
+  "enhancementId": "com.hozonauto.multiwindow.music-enhancement"
+}

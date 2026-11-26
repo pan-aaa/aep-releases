@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "full": "metadata/profiles/full/profile.json",
+    "sr": "metadata/profiles/sr/profile.json",
+    "music": "metadata/profiles/music/profile.json"
+  },
+  "releaseApproved": false
+}

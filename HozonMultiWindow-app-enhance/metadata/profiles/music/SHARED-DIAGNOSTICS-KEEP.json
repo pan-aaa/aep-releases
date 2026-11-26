@@ -1,0 +1,126 @@
+{
+  "sharedDiagnosticSources": [
+    {
+      "path": "src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "sha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7"
+    },
+    {
+      "path": "src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "sha256": "5e5eeed5d88f6d644ccf8803d6e96a21d789df50a69129a05f49f6fc309dcb8d"
+    },
+    {
+      "path": "src/sr/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+    }
+  ],
+  "generatedClasses": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;",
+      "sha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;",
+      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;",
+      "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;",
+      "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;",
+      "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;",
+      "sha256": "b7d4ad1e29a61d7b6341897a896ff926f95f95403ba5ced8faf3842ca530c77b"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;",
+      "sha256": "da265358e8f537cac5af2927e4136c6d5f07d13c2461eb984f512fe0c0c68146"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;",
+      "sha256": "f256956f076b6f039428fd6ee04d4618774c07b3d153b5dbdd2eb6c57d46d04d"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;",
+      "sha256": "cc7807c746eb3b5d4fae8e10cf473184c6507497f51cd36a3ebf517003ed1851"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;",
+      "sha256": "321a3b48dfbb7c898dcd06ffadfe1daa071356df52f515fee22137509e8a2e60"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$1.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$1;",
+      "sha256": "95e665ba0ad3596bfa7d039cdbd3ef51746d8d199a7c2cc8a50538525e8fdc36"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Envelope.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Envelope;",
+      "sha256": "97c100ee1f7aeaaf07dada2e51e141d4fbdc30f5c65628806a4a5522be6e3f3e"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Request.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Request;",
+      "sha256": "d9c4297ddfd153b949c549329eac58406c366f5f8108f24e739358270a577842"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Scope.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Scope;",
+      "sha256": "711018459bf1406054c10658f861bb321960aadcf1a78a8f13aa6f123b96e59f"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$Search.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$Search;",
+      "sha256": "8bbffa70433d9382fba0373a16423296a603309328e22a9e47a1ac788331c995"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics$State.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics$State;",
+      "sha256": "cf7416a7764ac3b4bf4592d788ef1aedd70af5ceee6f99c84ac6c9309a5eddc4"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrRoutingDiagnostics.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrRoutingDiagnostics;",
+      "sha256": "5fddfa5acb8810d949986b7a841b95c578ace44ed650c56372a8e47698d7a758"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$1.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$1;",
+      "sha256": "af6b079d31221f5aa1f65cc16c8349847a3067d23c43e7392f5730ad5679676c"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Data;",
+      "sha256": "1cae484fe4ed6e754d3c94be849dbe59baa6283a734bcdf4e12a75a7edb6ac2b"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics$Window;",
+      "sha256": "e60ce30cef4b94416932a6f216ff79175d9da32b99c8f6931e09c93a215aadba"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.smali",
+      "owner": "Lcom/hozonauto/sr/util/SrSurfacePositionDiagnostics;",
+      "sha256": "d9603361408955e66ee6f63b49b5175706a391754778a24e88f405d7b06fdc56"
+    }
+  ],
+  "generation": "original feature generator only; exact three source exceptions; common2 logging unchanged",
+  "sourcesApprovedBy": "mainline user delegation 2026-11-25",
+  "runtimeVerified": false
+}

@@ -254,6 +254,8 @@
     .line 49
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;->mIAudioSourceInfoInterface:Lof/mediaserver/hz/IAudioSourceInfoInterface;
 
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oemAudioConnectionChanged()V
+
     return-object p1
 .end method
 
@@ -1151,6 +1153,8 @@
 
 .method private unBindAudioServer()V
     .locals 3
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->oemAudioConnectionChanged()V
 
     .line 293
     new-instance v0, Ljava/lang/StringBuilder;

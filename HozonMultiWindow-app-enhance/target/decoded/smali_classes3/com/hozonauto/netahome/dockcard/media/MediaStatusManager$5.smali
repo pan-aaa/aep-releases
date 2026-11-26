@@ -325,6 +325,17 @@
 
     move-result v10
 
+    # D1_BEGIN metadata_playing
+    :d1_metadata_playing_start
+    invoke-static {v2, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->observeOemPlaying(IZ)V
+    :d1_metadata_playing_end
+    .catch Ljava/lang/Throwable; {:d1_metadata_playing_start .. :d1_metadata_playing_end} :d1_metadata_playing_catch
+    goto :d1_metadata_playing_done
+    :d1_metadata_playing_catch
+    move-exception v25
+    :d1_metadata_playing_done
+    # D1_END metadata_playing
+
     .line 522
     invoke-virtual/range {p1 .. p1}, Lof/mediaserver/hz/HzMediaInfo;->getNewPlayState()I
 
