@@ -13,6 +13,8 @@ from sr_read_only_inputs import resolve_inputs
 from reference_inputs import resolve_inputs as resolve_reviewed_inputs
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plan',default='metadata/release-plan.json')
+parser.add_argument('--collect-accepted',type=Path,help='Post-acceptance four-file collection only; no build or verification')
+parser.add_argument('--collection-acceptance-sha256')
 parser.add_argument("--profile", help="Finite full/sr/music selection; prepare with the original scope_source first")
 parser.add_argument('--producer-contract',type=Path)
 parser.add_argument('--producer-contract-sha256')
@@ -22,10 +24,22 @@ parser.add_argument('--handoff-audit', type=Path)
 parser.add_argument('--verify-existing-audit', help='原构建成功但最终核验失败的审计目录；不重新构建')
 parser.add_argument('--verification-freeze', help='经审查的仅核验修复冻结收据')
 from isolation_entry import entry_preflight, entry_authority_arguments, forwarded_arguments
-isolation_expected,remaining=entry_authority_arguments(sys.argv[1:])
+if any(x.split('=',1)[0] in ('--collect-accepted','--collection-acceptance-sha256') for x in sys.argv[1:]):
+ isolation_expected,remaining={"mode":"collection-only","authority_path":None,"authority_sha":None},sys.argv[1:]
+else:
+ isolation_expected,remaining=entry_authority_arguments(sys.argv[1:])
 cli=parser.parse_args(remaining)
 from scope_source import profile_selection, profile_name
 if cli.profile is not None: profile_name(cli.profile)
+if cli.collect_accepted or cli.collection_acceptance_sha256:
+ if not (cli.collect_accepted and cli.collection_acceptance_sha256): parser.error("Collection needs external accepted record and fixed SHA")
+ if cli.profile is not None or cli.producer_contract or cli.producer_contract_sha256 or cli.resume_isolation_handoff or cli.handoff_request_sha256 or cli.handoff_audit or cli.verify_existing_audit or cli.verification_freeze or '--plan' in remaining or any(x.startswith('--plan=') for x in remaining): parser.error("Collection conflicts with build/verify/profile/plan arguments")
+ if isolation_expected["mode"]!="collection-only": parser.error("Collection uses its external acceptance, never a release/verification authority")
+ from package_lifecycle import collect_accepted
+ print(json.dumps(collect_accepted(ROOT,cli.collect_accepted,cli.collection_acceptance_sha256),ensure_ascii=False,indent=2))
+ sys.exit(0)
+from package_lifecycle import guard_managed_writer
+managed_writer_guard=guard_managed_writer(ROOT)
 if cli.resume_isolation_handoff:
  if cli.profile is not None: parser.error("Resume uses its fixed handoff profile; do not override with --profile")
  from verification_handoff import resume_verification
@@ -164,6 +178,8 @@ now=datetime.now().astimezone()
 build_prefix={'full':'multiwindow-05.33.33-','sr-sample':'multiwindow-sr-sample-05.33.33-','music-enhancement':'multiwindow-music-05.33.33-'}[profile_id]
 build_id=build_prefix+now.strftime('%Y%m%d-%H%M%S%f')[:-3]
 if producer_contract: build_id=producer_contract['buildId']
+from package_lifecycle import bind_build
+bind_build(ROOT,build_id)
 command=[config['python'],'-X','utf8','-B',str(toolroot/'scripts/build_aep.py')]+baseline['command'][2:]
 replacements={'--build-id':build_id,'--build-time':now.strftime('%Y-%m-%d %H:%M:%S'),'--target':history['target'],'--apktool-jar':str(ROOT/config['apktoolJar']),'--java':env['AEP_JAVA'],'--javac':env['AEP_JAVAC'],'--apksigner':str(bt/'apksigner.bat'),'--aapt':str(bt/'aapt.exe'),'--zipalign':str(bt/'zipalign.exe'),'--output-dir':str(ROOT/'out'),'--work-dir':str(ROOT/'.work')}
 assert history['target']=='ep32-2.0.0'

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "maintenanceRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "stagingRoot": "E:/muwindown/.work/package-staging",
+  "ledgerLocationFile": "E:\\muwindown\\发码中心\\台账位置.json",
+  "ledgerWorkRoot": "E:\\muwindown\\.work\\package-operations-workbook-20261125",
+  "registerScript": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\register-profile-validation.mjs",
+  "registerScriptSha256": "0a52cd0924b594514aacb917ff2ddd2f312be2d14cbf41c61a182d2b20f720ce",
+  "node": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+  "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "supportedTargets": [
+    {
+      "target": "ep32-2.0.0",
+      "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    }
+  ],
+  "successRetentionWindow": 2,
+  "boundary": "Current target only; original profile/review/isolation/producer/final gates unchanged. No automatic approval or payload deletion.",
+  "ledgerTools": [
+    {
+      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\register-profile-validation.mjs",
+      "sha256": "0a52cd0924b594514aacb917ff2ddd2f312be2d14cbf41c61a182d2b20f720ce"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\profile-collection-ledger.mjs",
+      "sha256": "c903221e5c975ce3be58f7e4181b828311c66282da3f75d35609153168e8dc51"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\profile_collection_links.py",
+      "sha256": "cd32666664342399ccfe67623473941c4281577561079fc72a9a517507514735"
+    }
+  ]
+}

@@ -1415,3 +1415,11 @@ Gitee维护快照0fd8b9e78626bca6637faaeeb55e38a4e80c2e9a已推送；M1导航提
 
 
 发码中心最终收尾：30个范围文件（含1正式账、4正式TXT）已通过原SSH CLI提交推送b53fa7c3d8f83562673731c3b12e4f43e75a273a，远端HEAD一致，Git内正式数据blob逐字节匹配本地。中心.gitattributes仅禁止正式TXT/XLSX行尾归一化；内部回执、恢复前像、日志和密钥未入库，不传GitHub。原清理会话随后精确删除4旧TXT＋1语义替代回执共3330B，实际卷净增4096B；所有父目录、2待关联旧码、sole新账/4新码/4新回执/密钥和索引保持，锁已释放。接收与清理结果见workspace-governance/CENTER-GIT-PUSH-RESULT.json及e-disk-space-audit-20261124/L1-RESULT.json。未新签发授权。
+
+## 2026-11-26 自动归集与暂存接入
+
+B1+B2固定14目标已完成独审和实际安装：原scope新增受限暂存槽/恢复/解除，原build新增接收后四件归集分支，唯一台账位置共用发码中心配置。默认prepare/build/verify原门禁与生成入口保持，CURRENT按实际底包目标及stock SHA、包型、增强ID记录；两成功版本仅dry-run建议，不自动删除基线。
+
+独审发现的检查点恢复与原生链接/格式保真两项P1，已用旧版反例复现、最小修订及16项有界回归关闭；原35项证据沿用。安装attempt1在postcheck错误假设所有provider均需四phase处停止并完整回滚14项；只改安装核查为逐值比较批准phase并复用原profile encoded，再以同68832fb4清单fresh guard安装。attempt2的14after和52实际小检查通过、原共享锁释放，未创建真实slot、未读写正式账码、未生成/JVM/build或实际collect。首次结果保留，最终接收见 .work/workspace-governance/B1-B2-MAINLINE-RECEPTION.json。
+
+旧版一次OEM解包exit0，真实decoded16音乐宿主前像已重绑，仍为候选，不代表旧AEP可发。V233/V232退出两版窗口的4个APK/AEP已按原4of4恢复和现有消费者证据解除本地二进制留存，待本批源码推送后由原清理会话执行；四小JSON及活动案例源/冻结/诊断/接收记录保留，历史二进制原路径重放需受审恢复。

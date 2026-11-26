@@ -209,11 +209,31 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
 if __name__ == '__main__':
     import argparse, json
     parser=argparse.ArgumentParser(description='Original scope preparation only; no build or approval')
-    parser.add_argument('command',choices=['prepare'])
-    parser.add_argument('--profile',required=True)
-    parser.add_argument('--control',required=True,type=Path)
-    parser.add_argument('--destination',required=True,type=Path)
-    parser.add_argument('--reference-root',required=True,type=Path)
+    parser.add_argument('command',choices=['prepare','recover-staging','release-staging','retention-dry-run'])
+    parser.add_argument('--profile')
+    parser.add_argument('--control',type=Path)
+    parser.add_argument('--destination',type=Path)
+    parser.add_argument('--reference-root',type=Path)
+    parser.add_argument('--staging-build-id')
+    parser.add_argument('--cleanup-receipt',type=Path)
+    parser.add_argument('--cleanup-receipt-sha256')
     args=parser.parse_args()
-    print(json.dumps(prepare_profile(Path(__file__).resolve().parent.parent,args.profile,args.control,
-                                    args.destination,args.reference_root),ensure_ascii=False,indent=2))
+    root=Path(__file__).resolve().parent.parent
+    if args.command=='retention-dry-run':
+        if any((args.profile,args.staging_build_id,args.control,args.destination,args.reference_root,args.cleanup_receipt,args.cleanup_receipt_sha256)): parser.error("Retention dry run takes no source/build overrides")
+        from package_lifecycle import retention_dry_run
+        print(json.dumps(retention_dry_run(root),ensure_ascii=False,indent=2));raise SystemExit(0)
+    if args.profile is None: parser.error("Explicit profile required")
+    if args.staging_build_id:
+        if args.control or args.destination: parser.error("Managed staging conflicts with manual control/destination")
+        from package_lifecycle import prepare_staging,recover_staging,release_staging
+        if args.command=='release-staging':
+            if not args.cleanup_receipt or not args.cleanup_receipt_sha256: parser.error("Release needs independent cleanup receipt and SHA")
+            result=release_staging(root,args.profile,args.staging_build_id,args.cleanup_receipt,args.cleanup_receipt_sha256)
+        else:
+            if not args.reference_root or args.cleanup_receipt or args.cleanup_receipt_sha256: parser.error("Explicit reference root required; cleanup arguments conflict")
+            result=(prepare_staging(root,args.profile,args.staging_build_id,args.reference_root,prepare_profile) if args.command=='prepare' else recover_staging(root,args.profile,args.staging_build_id,args.reference_root))
+    else:
+        if args.command!='prepare' or not args.control or not args.destination or not args.reference_root or args.cleanup_receipt or args.cleanup_receipt_sha256: parser.error("Manual prepare requires exact control/destination/reference root")
+        result=prepare_profile(root,args.profile,args.control,args.destination,args.reference_root)
+    print(json.dumps(result,ensure_ascii=False,indent=2))

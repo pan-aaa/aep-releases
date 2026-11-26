@@ -2863,7 +2863,7 @@
     },
     {
       "path": "scripts/build_release.py",
-      "sha256": "b54a5e7f72c95a10305d67b2f27315d860b3b5397042efcc62ccbb7b47f1942a"
+      "sha256": "f32c763d70f5b62c610968d27353079d2499d7ab3e195169ef8b4a40725af044"
     },
     {
       "path": "scripts/feature_profiles.py",
@@ -2907,7 +2907,7 @@
     },
     {
       "path": "scripts/scope_source.py",
-      "sha256": "95dae0f363c5f8cd6ae09cb079ef7018fd41e85ba823937752be528896b7f809"
+      "sha256": "ba57ccc32a680967bdfca40d398dd08dc693230bc8b46c3cdd17d912712b3374"
     },
     {
       "path": "scripts/smali_static_checks.py",
@@ -2940,6 +2940,14 @@
     {
       "path": "src/sr/java/com/hozonauto/sr/util/SrWorkerTiming.java",
       "sha256": "fcd565f7bba590b921c9ed1499491eb02efd826525102b70458e569c680b2859"
+    },
+    {
+      "path": "scripts/package_lifecycle.py",
+      "sha256": "4d9e22e7a97f5ef49a6b3ca59aee9c0908627297ceed166ba064b08c5820c0eb"
+    },
+    {
+      "path": "metadata/package-lifecycle.json",
+      "sha256": "8232b1e3175352c93e783530adc6a9c4b28b35ec66dbbe9a8590b1f427bb9410"
     }
   ],
   "allowedArchiveChanges": [

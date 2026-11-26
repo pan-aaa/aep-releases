@@ -166802,7 +166802,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "0a67e1f67e10756c77630c31fb049c07a94cf318017c84a674f88a76b656e678"
+      "sha256": "17480967f0af11db227bde2f47c08f53bb1c70fa38ac5d1d12308eec52144f8c"
     },
     {
       "action": "copy",
@@ -166850,7 +166850,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "b54a5e7f72c95a10305d67b2f27315d860b3b5397042efcc62ccbb7b47f1942a"
+      "sha256": "f32c763d70f5b62c610968d27353079d2499d7ab3e195169ef8b4a40725af044"
     },
     {
       "action": "copy",
@@ -167661,7 +167661,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "95dae0f363c5f8cd6ae09cb079ef7018fd41e85ba823937752be528896b7f809"
+      "sha256": "ba57ccc32a680967bdfca40d398dd08dc693230bc8b46c3cdd17d912712b3374"
     },
     {
       "action": "copy",
@@ -172318,7 +172318,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "9363280912853cec1ee046e0b25c4d6e8b043d7fa79f18114030535ba6735738"
+      "sha256": "29b9a34d6de1279f367535b3b4279022d5f068ce153a9bd4048a102a989d1aab"
     },
     {
       "action": "copy",
@@ -172402,7 +172402,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "6d6baf9b24761b3634bbd8a0e8f2706b27681861aa114f8c48f4c966ec299e9e"
+      "sha256": "0510f68e9980f819b2a4d260de2b6b88bd0a9fc8e48436f97a82de61e06c92a9"
     },
     {
       "action": "copy",
@@ -172500,7 +172500,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "d6bf064fed088b7585274f121429a404ccd80df524c4479c167a05de96ba5ed1"
+      "sha256": "a1c3a9acd7b716df2f47aa90d8168ef3125ea8d057b5371a8718ad0524080969"
     },
     {
       "action": "copy",
@@ -172599,6 +172599,34 @@
       "role": "tool",
       "root": "project",
       "sha256": "4624975b08f78a0639e8797d44ddbe17dca5aaf9729bb286bdc409cf9162f5d9"
+    },
+    {
+      "root": "project",
+      "path": "scripts/package_lifecycle.py",
+      "sha256": "4d9e22e7a97f5ef49a6b3ca59aee9c0908627297ceed166ba064b08c5820c0eb",
+      "role": "tool",
+      "action": "copy",
+      "destination": "scripts/package_lifecycle.py",
+      "phases": [
+        "generation",
+        "assembly",
+        "release",
+        "verification"
+      ]
+    },
+    {
+      "root": "project",
+      "path": "metadata/package-lifecycle.json",
+      "sha256": "8232b1e3175352c93e783530adc6a9c4b28b35ec66dbbe9a8590b1f427bb9410",
+      "role": "configuration",
+      "action": "copy",
+      "destination": "metadata/package-lifecycle.json",
+      "phases": [
+        "generation",
+        "assembly",
+        "release",
+        "verification"
+      ]
     }
   ],
   "rootSlots": [
