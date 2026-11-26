@@ -13,6 +13,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import queue
+import threading
 from types import SimpleNamespace
 from datetime import datetime, timezone, timedelta
 from ledger_xml import Ledger
@@ -26,6 +28,33 @@ from settings import defaults
 _DEFAULTS = defaults()
 DEFAULT_ROOT = _DEFAULTS['root']
 DEFAULT_LEDGER = _DEFAULTS['ledger']
+
+GUI_MODE = False
+
+def gui_diagnostic(stage, error):
+    # Fixed local diagnostics only: never serialize exception text or business data.
+    if stage not in ('preview', 'issue', 'callback'): stage = 'unknown'
+    path = Path(__file__).resolve().parent/'launcher.log'
+    try:
+        if path.exists() and path.stat().st_size > 262144:
+            shutil.copyfile(path, path.with_name(path.name+'.previous')); path.write_bytes(b'')
+        entry = dict(at=now(), event='gui-error', stage=stage, errorType=type(error).__name__)
+        with path.open('a', encoding='utf8') as stream: stream.write(json.dumps(entry)+'\n')
+        return True
+    except OSError: return False
+
+class HiddenChildren:
+    """Process transport only; original protocol/crypto implementation is unchanged."""
+    def __init__(self, original): self.original = original
+    def __getattr__(self, name): return getattr(self.original, name)
+    def run(self, *args, **kwargs):
+        kwargs['creationflags'] = kwargs.get('creationflags', 0) | subprocess.CREATE_NO_WINDOW
+        return self.original.run(*args, **kwargs)
+
+def local_run(*args, **kwargs):
+    if os.name == 'nt' and GUI_MODE:
+        kwargs['creationflags'] = kwargs.get('creationflags', 0) | subprocess.CREATE_NO_WINDOW
+    return subprocess.run(*args, **kwargs)
 
 def digest(data): return hashlib.sha256(data).hexdigest()
 def now(): return datetime.now(timezone(timedelta(hours=8))).strftime('%Y-%m-%d %H:%M:%S')
@@ -51,10 +80,10 @@ def commit_workbook(staged, target):
 def restrict(path):
     path.mkdir(parents=True, exist_ok=True)
     if os.name == 'nt':
-        result = subprocess.run(['whoami','/user','/fo','csv','/nh'], capture_output=True, check=True)
+        result = local_run(['whoami','/user','/fo','csv','/nh'], capture_output=True, check=True)
         sid = re.search(rb'S-1-5-[0-9-]+', result.stdout)
         if not sid: raise ValueError('无法读取当前 Windows 用户 SID。')
-        result = subprocess.run(['icacls',str(path),'/inheritance:r','/grant:r','*'+sid.group().decode()+':(OI)(CI)F','*S-1-5-18:(OI)(CI)F'], capture_output=True)
+        result = local_run(['icacls',str(path),'/inheritance:r','/grant:r','*'+sid.group().decode()+':(OI)(CI)F','*S-1-5-18:(OI)(CI)F'], capture_output=True)
         if result.returncode: raise ValueError('受限目录 ACL 设置失败，请修复访问权限后重试。')
     else: path.chmod(0o700)
 
@@ -124,9 +153,13 @@ class Backend:
 
     @contextlib.contextmanager
     def session(self):
-        with tempfile.TemporaryDirectory(prefix='crypto-',dir=self.private) as d:
-            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                yield self.protocol.Crypto(d)
+        original = self.protocol.subprocess
+        if os.name == 'nt' and GUI_MODE: self.protocol.subprocess = HiddenChildren(original)
+        try:
+            with tempfile.TemporaryDirectory(prefix='crypto-',dir=self.private) as d:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    yield self.protocol.Crypto(d)
+        finally: self.protocol.subprocess = original
 
     def inspect(self, path):
         with self.session() as crypto:
@@ -166,12 +199,17 @@ class Service:
         self.store.initialize(restrict)
         self.backend=backend or Backend(self.root,self.store.transaction)
 
+    def phase(self, text):
+        callback = getattr(self, 'progress', None)
+        if callback: callback(text)
+
     def pending_text(self):
         index=self.store.records/'待关联.json'
         count=len(load(index).get('items',[])) if index.exists() else 0
         return str(count)+'项待关联，仍在原位置' if count else '无待关联旧码'
 
     def catalog(self, profiles=None):
+        self.phase('读取台账中的已接收制品…')
         book=Ledger(self.ledger.read_bytes()); releases=book.rows('产物'); assets=book.rows('附件摘要')
         items={}
         for profile,(label,eid) in PROFILES.items():
@@ -190,8 +228,10 @@ class Service:
             if not options: raise ValueError('没有找到已接收的 '+label+' AEP，请完成归集并登记原生文件链接。')
             build,row,path=max(options,key=lambda x:x[0])
             # Never infer identity from filenames/version; compare bytes, signed header, metadata and ledger.
+            self.phase('核对 '+label+' 制品摘要…')
             if path.stat().st_size!=int(row['E']) or self.backend.protocol.sha256(path)!=row['F']:
                 raise ValueError(label+' AEP 与正式台账摘要不一致。')
+            self.phase('核验 '+label+' AEP 身份及作者资料…')
             h,fingerprint=self.backend.inspect(path)
             if h.get('enhancementId')!=eid or h.get('activationMode')!='vin' or h.get('package')!=metadata['package'] or h.get('releaseId')!=build:
                 raise ValueError(label+' AEP 身份/发行与维护资料或台账不一致。')
@@ -199,6 +239,7 @@ class Service:
         return items
 
     def preview(self, vin, profiles, alias='', note=''):
+        self.phase('检查输入及台账占用…')
         vin=self.backend.normalize(vin)
         if not profiles or any(p not in PROFILES for p in profiles): raise ValueError('请至少选择一个包型。')
         for text in (alias,note):
@@ -224,6 +265,7 @@ class Service:
 
     def execute(self, preview):
         """Only called after explicit GUI/terminal confirmation. One durable transaction per scope."""
+        self.phase('获取发码锁并检查台账占用…')
         results=[]
         with file_guard(self.ledger.with_suffix('.offline-license.lock')), workbook_guard(self.ledger):
             # Re-read catalog after confirmation/locking; detect concurrent artifact changes.
@@ -231,6 +273,7 @@ class Service:
             if any(current[i['profile']]!=i for i in preview['items']):
                 raise ValueError('制品在预览后发生变化，请重新预览确认。')
             for item in preview['items']:
+                self.phase('处理 '+item['label']+' 授权…')
                 results.append(self._one(item,preview))
         return results
 
@@ -250,6 +293,7 @@ class Service:
             raise ValueError('有上一笔事务尚待恢复，请先处理 .事务/active.json 关联的原身份。')
         if active.exists() and load(active).get('kind')!='issue':
             raise ValueError('存储迁移尚待恢复，请先继续原迁移。')
+        self.phase('查找已有授权及恢复记录…')
         found=self._find(book,item,vin)
         if active.exists() and not journal.exists():
             raise ValueError('活动事务的回执缺失，请恢复原回执，不能新建授权。')
@@ -281,6 +325,7 @@ class Service:
         unique={str(p):p for p in sources}; sources=list(unique.values())
         payload=None; original=None
         for source in sources:
+            self.phase('核验已有激活码，准备复用…')
             p=self.backend.verify(Path(item['aep']),vin,source); raw=code_bytes(source)
             if (p.get('enhancementId'),p.get('authorKeyFingerprint'))!=(item['enhancementId'],item['author']):
                 raise ValueError('已有激活码身份冲突。')
@@ -312,8 +357,10 @@ class Service:
                 book.free_row()
                 if shutil.disk_usage(self.ledger.parent).free < len(before)*4+2*1024*1024:
                     raise ValueError('台账所在磁盘空间不足，请释放空间后重试。')
+                self.phase('调用原协议签发激活码…')
                 self.backend.issue(item,vin,pending,receipt['licenseId'],receipt['issuedAt'])
         verification=codefile if codefile.exists() else pending
+        self.phase('调用原 verify 核验交付码…')
         payload=self.backend.verify(Path(item['aep']),vin,verification)
         if payload['licenseId']!=receipt['licenseId']: raise ValueError('码与持久事务授权编号不同。')
         if not codefile.exists(): publish(pending,codefile)
@@ -331,13 +378,16 @@ class Service:
             values=[payload['licenseId'],request['alias'],item['label'],item['enhancementId'],item['buildId'],'已签发',serial,'待确认','','',str(journal),'',request['note'],codefile.read_text('ascii').strip()]
             candidate=book.append(n,values)
         if candidate!=before:
+            self.phase('准备台账提交及恢复前像…')
             if not (recovery/'ledger-before.xlsx').exists(): atomic(recovery/'ledger-before.xlsx',before)
             staged=recovery/'ledger-next.xlsx'; atomic(staged,candidate)
             receipt.update(state='ledger-prepared',beforeSha256=digest(before),afterSha256=digest(candidate),ledgerRow=n)
             save(journal,receipt)
             if self.ledger.read_bytes()!=before: raise ValueError('台账被其他程序修改；已保留码和恢复资料，请重试。')
+            self.phase('提交正式台账，请勿强制退出…')
             commit_workbook(staged,self.ledger)
             if self.ledger.read_bytes()!=candidate: raise ValueError('台账提交后校验失败，保留恢复资料。')
+        self.phase('保存受限回执并确认登记结果…')
         receipt.update(state='committed',alias=request['alias'],note=request['note'],lastVerifiedAt=now(),codeFile=str(codefile),ledger=str(self.ledger),ledgerRow=n)
         save(journal,receipt)
         # Only a known prior delivery in this new store may be retired after durable commit.
@@ -390,68 +440,134 @@ def safe_error(error):
 def gui(service, smoke=False):
     import tkinter as tk
     from tkinter import ttk,messagebox
-    window=tk.Tk(); window.title('离线激活码工具'); window.geometry('850x720')
+    window=tk.Tk(); window.title('离线激活码工具'); window.geometry('850x760')
     frame=ttk.Frame(window,padding=14); frame.pack(fill='both',expand=True)
-    inputs=[]
+    inputs=[]; form=[]
     for label in ('VIN（必填）','使用人/车辆代号（可选）','备注（可选）'):
-        ttk.Label(frame,text=label).pack(anchor='w'); field=ttk.Entry(frame); field.pack(fill='x',pady=3); inputs.append(field)
+        ttk.Label(frame,text=label).pack(anchor='w'); field=ttk.Entry(frame); field.pack(fill='x',pady=3); inputs.append(field); form.append(field)
     choices={}
     for key,(label,_) in PROFILES.items():
-        var=tk.BooleanVar(); choices[key]=var; ttk.Checkbutton(frame,text=label,variable=var).pack(anchor='w')
+        var=tk.BooleanVar(); choices[key]=var
+        check=ttk.Checkbutton(frame,text=label,variable=var); check.pack(anchor='w'); form.append(check)
     ttk.Label(frame,text='先预览，再确认。普通更新自动核验并复用已有有效授权。').pack(anchor='w',pady=7)
+    status=tk.StringVar(value='就绪：填写信息并选择包型。')
+    ttk.Label(frame,textvariable=status).pack(anchor='w')
+    progress=ttk.Progressbar(frame,mode='indeterminate'); progress.pack(fill='x',pady=4)
     output=tk.Text(frame,wrap='word',height=24); output.pack(fill='both',expand=True)
-    state={'preview':None,'results':[]}
+    state={'preview':None,'results':[],'busy':False,'closing':False}
+    events=queue.Queue()
+    def callback_error(kind,error,traceback):
+        gui_diagnostic('callback',error)
+        messagebox.showerror('界面操作失败',safe_error(error),parent=window)
+    window.report_callback_exception=callback_error
     if service:
         pending=ttk.Frame(frame); pending.pack(fill='x')
         ttk.Label(pending,text=service.pending_text()).pack(side='left')
         def open_pending():
             index=service.store.records/'待关联.json'
             if index.exists(): os.startfile(str(index))
-        ttk.Button(pending,text='打开待关联清单',command=open_pending).pack(side='left',padx=6)
+        pending_button=ttk.Button(pending,text='打开待关联清单',command=open_pending)
+        pending_button.pack(side='left',padx=6); form.append(pending_button)
     def show(text): output.delete('1.0','end'); output.insert('1.0',text)
+    def set_busy(busy):
+        state['busy']=busy
+        for control in form: control.configure(state='disabled' if busy else 'normal')
+        confirm.configure(state='normal' if not busy and state['preview'] else 'disabled')
+        if busy: progress.start(12)
+        else: progress.stop(); progress.configure(value=0)
+    def start(kind, work):
+        if state['busy']: return
+        state['preview']=None; set_busy(True)
+        status.set('准备预览…' if kind=='preview' else '准备签发／复用与登记…')
+        def worker():
+            # This thread sends data only. All Tk calls stay in poll() on the main thread.
+            service.progress=lambda text:events.put(('phase',text))
+            try: result=work(); completion=('done',(kind,result))
+            except Exception as error: completion=('error',(kind,error))
+            finally: service.progress=None
+            events.put(completion)
+        # Non-daemon: a normal window close must not abandon a commit halfway through.
+        try: threading.Thread(target=worker,name='offline-license-operation',daemon=False).start()
+        except Exception as error: events.put(('error',(kind,error)))
     def preview():
-        try:
-            p=service.preview(inputs[0].get(),[k for k,v in choices.items() if v.get()],inputs[1].get(),inputs[2].get())
-            state['preview']=p; state['results']=[]; show(preview_text(p)); confirm.config(state='normal')
-        except Exception as e: state['preview']=None; confirm.config(state='disabled'); messagebox.showerror('尚未发码',safe_error(e))
+        if state['busy']: return
+        snapshot=(inputs[0].get(),[k for k,v in choices.items() if v.get()],inputs[1].get(),inputs[2].get())
+        state['results']=[]
+        start('preview',lambda:service.preview(*snapshot))
     def issue():
+        if state['busy']: return
         p=state['preview']
         if not p: return
-        current_alias=inputs[1].get().strip()
-        current_profiles=[k for k,v in choices.items() if v.get()]
-        if (service.backend.normalize(inputs[0].get())!=p['vin'] or current_alias!=p['alias']
-                or inputs[2].get().strip()!=p['note'] or current_profiles!=[i['profile'] for i in p['items']]):
-            changed(); messagebox.showinfo('请重新预览','输入在预览后发生变化，请先重新预览。'); return
-        if not messagebox.askyesno('明确确认发码',preview_text(p)+'\n\n确认签发/复用这些包并登记正式台账？'): return
-        confirm.config(state='disabled'); window.update_idletasks()
         try:
-            result=service.execute(p); state['results']=result
-            show('\n\n'.join(r['label']+'\n'+r['ledgerStatus']+'\n激活码：\n'+r['code']+'\n文件：'+r['file']+'\n受限回执：'+r['receipt'] for r in result))
-            messagebox.showinfo('完成','原 verify 与正式台账提交均已成功。车端激活状态仍待确认。')
-        except Exception as e: messagebox.showerror('未全部完成',safe_error(e)+'\n多包可能已有部分完成；重试会核验复用，避免重复登记。')
-        finally: state['preview']=None
+            same=(service.backend.normalize(inputs[0].get())==p['vin'] and inputs[1].get().strip()==p['alias']
+                and inputs[2].get().strip()==p['note'] and [k for k,v in choices.items() if v.get()]==[i['profile'] for i in p['items']])
+        except Exception as error:
+            changed(); messagebox.showerror('请重新预览',safe_error(error),parent=window); return
+        if not same:
+            changed(); messagebox.showinfo('请重新预览','输入在预览后发生变化，请先重新预览。',parent=window); return
+        if not messagebox.askyesno('明确确认发码',preview_text(p)+'\n\n确认签发/复用这些包并登记正式台账？',parent=window): return
+        start('issue',lambda:service.execute(p))
+    def poll():
+        try:
+            while True:
+                event,value=events.get_nowait()
+                if event=='phase':
+                    status.set(('完成后关闭；' if state['closing'] else '')+value); continue
+                kind,value=value
+                if event=='done' and kind=='preview':
+                    state['preview']=value; show(preview_text(value));status.set('预览完成；核对后确认。')
+                elif event=='done':
+                    state['results']=value
+                    show('\n\n'.join(r['label']+'\n'+r['ledgerStatus']+'\n激活码：\n'+r['code']+'\n文件：'+r['file']+'\n受限回执：'+r['receipt'] for r in value))
+                    status.set('核验、台账与回执均已完成。')
+                else:
+                    state['preview']=None;status.set('本次未全部完成；请按提示处理后重试。')
+                set_busy(False)
+                if event=='error':
+                    logged=gui_diagnostic(kind,value)
+                    detail=safe_error(value)
+                    if not logged: detail+='\n诊断日志无法写入，请检查程序目录的权限或空间。'
+                    if kind=='issue': detail+='\n多包可能已有部分完成；重试会核验复用。请保留码文件和恢复资料。'
+                    messagebox.showerror('尚未发码' if kind=='preview' else '未全部完成',detail,parent=window)
+                elif kind=='issue':
+                    messagebox.showinfo('完成','原 verify 与正式台账提交均已成功。车端激活状态仍待确认。',parent=window)
+                if state['closing']: window.destroy(); return
+        except queue.Empty: pass
+        window.after(40,poll)
     actions=ttk.Frame(frame); actions.pack(fill='x',pady=9)
-    ttk.Button(actions,text='预览',command=preview).pack(side='left')
+    preview_button=ttk.Button(actions,text='预览',command=preview); preview_button.pack(side='left'); form.append(preview_button)
     confirm=ttk.Button(actions,text='确认生成/复用并登记',command=issue,state='disabled'); confirm.pack(side='left',padx=6)
     def copy():
         if state['results']: window.clipboard_clear(); window.clipboard_append('\n\n'.join(r['label']+'\n'+r['code'] for r in state['results']))
-    ttk.Button(actions,text='复制全部结果',command=copy).pack(side='left')
+    copy_button=ttk.Button(actions,text='复制全部结果',command=copy);copy_button.pack(side='left');form.append(copy_button)
     def open_result(folder=False):
         if state['results']:
             for r in state['results']: os.startfile(str(Path(r['file']).parent) if folder else r['file'])
-    ttk.Button(actions,text='打开码文件',command=open_result).pack(side='left',padx=6)
-    ttk.Button(actions,text='打开所在目录',command=lambda:open_result(True)).pack(side='left')
-    def changed(*_): state['preview']=None; confirm.config(state='disabled')
+    for label,command in (('打开码文件',open_result),('打开所在目录',lambda:open_result(True))):
+        button=ttk.Button(actions,text=label,command=command);button.pack(side='left',padx=6);form.append(button)
+    def changed(*_):
+        if not state['busy']: state['preview']=None;confirm.configure(state='disabled')
+    def close():
+        if not state['busy']: window.destroy(); return
+        if not state['closing'] and messagebox.askyesno('正在处理',
+                '当前操作不能中途取消。是否等待本次完成或报错后自动关闭？\n请勿通过任务管理器强制结束；异常中断后须按原身份重试恢复。',parent=window):
+            state['closing']=True;status.set('已请求完成后关闭；当前操作继续，恢复资料保留原规则。')
     for field in inputs: field.bind('<KeyRelease>',changed)
     for v in choices.values(): v.trace_add('write',changed)
+    window.protocol('WM_DELETE_WINDOW',close)
+    window.after(40,poll)
     if smoke: window.after(300,window.destroy)
     window.mainloop()
 
+
 def main():
+    global GUI_MODE
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--terminal',action='store_true')
     parser.add_argument('--check',action='store_true'); parser.add_argument('--gui-smoke',action='store_true')
     parser.add_argument('--root',type=Path,default=DEFAULT_ROOT); parser.add_argument('--ledger',type=Path,default=DEFAULT_LEDGER)
+    parser.add_argument('--windowless',action='store_true',help='GUI only; never fall back to a hidden terminal')
     args=parser.parse_args()
+    GUI_MODE=not args.terminal and not args.check
     try:
         if args.gui_smoke:
             gui(None,True); return 0
@@ -465,9 +581,12 @@ def main():
         if args.terminal: terminal(service)
         else:
             try: gui(service,args.gui_smoke)
-            except ImportError: terminal(service)
+            except ImportError:
+                if args.windowless: raise
+                GUI_MODE=False; terminal(service)
             except Exception as error:
-                if type(error).__name__=='TclError': terminal(service)
+                if type(error).__name__=='TclError' and not args.windowless:
+                    GUI_MODE=False; terminal(service)
                 else: raise
     except Exception as e:
         message=safe_error(e)
@@ -478,7 +597,8 @@ def main():
                 window=tk.Tk(); window.withdraw()
                 messagebox.showerror('请先关闭台账后重试',message); window.destroy()
             except Exception: pass
-        print(message); return 1
+        if sys.stdout is not None: print(message)
+        return 1
     return 0
 
 if __name__=='__main__': sys.exit(main())

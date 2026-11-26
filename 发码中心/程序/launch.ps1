@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$Check, [switch]$GuiSmoke, [switch]$NoPause)
+param([switch]$Check, [switch]$GuiSmoke, [switch]$NoPause, [switch]$Windowless)
 $ErrorActionPreference = 'Stop'
 $toolDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $centerDir = Split-Path -Parent $toolDir
@@ -66,6 +66,7 @@ try {
     }
     if (-not $chosen -and $valid.Count -gt 0) { $chosen = $valid[0]; $terminal = $true }
     if (-not $chosen) { throw [InvalidOperationException]::new('No usable Python') }
+    if ($Windowless -and ($terminal -or $Check)) { throw [InvalidOperationException]::new('Windowless GUI requires Tk; use CMD diagnostics') }
     Write-Diagnostic 'python-selected' $chosen
     Write-Host "Python: $chosen"
     Write-Host "日志目录：$logDir"
@@ -73,11 +74,17 @@ try {
     if ($Check) { $mode = ' --check' }
     elseif ($GuiSmoke) { $mode = ' --gui-smoke' }
     elseif ($terminal) { $mode = ' --terminal'; Write-Host '使用终端交互。' }
+    if ($Windowless) {
+        $mode += ' --windowless'
+        $pythonw = Join-Path (Split-Path -Parent $chosen) 'pythonw.exe'
+        if (Test-Path -LiteralPath $pythonw -PathType Leaf) { $chosen = $pythonw }
+    }
     $process = [Diagnostics.Process]::new()
     try {
         $process.StartInfo.FileName = $chosen
         $process.StartInfo.Arguments = '-B "' + (Join-Path $toolDir 'app.py') + '"' + $mode
         $process.StartInfo.UseShellExecute = $false
+        $process.StartInfo.CreateNoWindow = [bool]$Windowless
         $process.StartInfo.EnvironmentVariables['PYTHONIOENCODING'] = 'utf-8'
         # Keep terminal output on screen; never copy VIN/code output into a log.
         $process.Start() | Out-Null; $process.WaitForExit(); $code = $process.ExitCode
@@ -85,13 +92,13 @@ try {
     Write-Diagnostic 'application-exit' ([string]$code)
     if ($code -ne 0) {
         Write-Host '工具未成功完成。请查看上面的提示和日志目录；关闭台账或修复依赖后重试。'
-        if (-not $NoPause) { Read-Host '按回车关闭' | Out-Null }
+        if (-not $NoPause -and -not $Windowless) { Read-Host '按回车关闭' | Out-Null }
     }
     exit $code
 } catch {
     Write-Diagnostic 'launcher-failed' ($_.Exception.GetType().Name + ':' + $_.Exception.HResult)
     Write-Host '启动失败。请检查本机 Python 3.11+ 与工程路径；工具不会联网安装。'
     Write-Host "诊断日志：$logFile"
-    if (-not $NoPause) { Read-Host '按回车关闭' | Out-Null }
+    if (-not $NoPause -and -not $Windowless) { Read-Host '按回车关闭' | Out-Null }
     exit 1
 }
