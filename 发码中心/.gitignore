@@ -1,0 +1,12 @@
+/激活码/.记录/
+/激活码/.事务/
+/程序/*.log
+/程序/*.log.previous
+**/__pycache__/
+*.pyc
+*.lock
+~$*
+*.next
+*.staged*
+*.before*
+*.已迁移.json

@@ -1380,3 +1380,35 @@ runtimeVerified=false。实际装配/生成/构建/同成品验包结果完成�
 用户最终收口三包：full=音乐增强+SR增强+现有采集，SR 当前不含采集，music 排除增强 SR 与采集但保留三份被动 F10 诊断。独立 collection 第四包取消，源码模块保留。音乐 41 项精确事务候选已由主线对当前目标重放复核；三包共用选源及发行消费者仍在整合，尚未安装生产，不以本轮 SR 验包代替音乐/完整包最终验收。现有可用 SR 成品保留；本轮输入副本、构建/提取载荷在统一维护接入与真实消费者解除后交清理会话精确释放，保留小型接收、命令及追溯记录。
 
 2026-11-26本轮收尾完成：20项临时载荷、134,308文件已清理，逻辑4,517,056,288字节；两次卷空间净增测量合计4,804,767,744字节（同期卷变化不等于物理分配证明），最后实测可用20,562,530,304字节。两包各out四件原路径、26份27,150,050字节报告、control/handoffs及生产/原SR/暂停音乐资料保留，899项最终保护文件size/mtime不变。两个输出根仅余out，不再是第二份维护工程。
+
+
+## 离线激活码工具（2026-11-26）
+入口 scripts/offline_license/启动离线发码.cmd，说明见同目录使用说明.md。只复用原 .tools/app-enhance/scripts/aep_license.py issue/verify、原作者凭据与稳定三ID。启动首先检查正式台账占用，提醒关闭后重试；预览和确认复查。VIN必填，可多选包型；同作者/增强ID/VIN更新核验复用，备注不改变绑定。只登记已签发/待确认，不等于车端激活。唯一正式台账原位不迁移；原生XML窄改空行，K列关联受限回执。完整VIN留受限回执、不写台账；原码、回执、全账前像不进Git/归档。每身份只留自身code/receipt；共享transaction唯一前像，提交与回执成功后释放，失败阻止他身份覆盖并待恢复。17项有限合同、启动占用前置、三真实AEP签名头/原作者密钥一致性、原SR两已有码verify通过；未新签发VIN授权、未实际首次issue到正式账全链、未上车。安装与证据精确清单 E:/muwindown/.work/offline-license-tool/INSTALL.json。
+
+已安装五维护文件并经主线接收；installed --check 实际退出0、耗时6.94秒，三包中央AEP摘要/签名头/作者身份匹配，台账前后不变。接收见 E:/muwindown/.work/offline-license-tool/MAINLINE-RECEPTION.json；没有新真实VIN签发。
+
+
+## 2026-11-26 三包验证、远端备份与中央成品收尾
+
+音乐 multiwindow-music-enhancement-05.33.33-20261126-091503145 和完整 multiwindow-full-05.33.33-20261126-110456882 均由原唯一入口各构建一次，底层退出0、交接返回75，经独立审核后对同四件成品resume验包，最终退出0且builtAgain=false。音乐49源/238生成类/26精确删除、完整54源/258生成类和现有采集保持；最终3DEX与精确宿主/类对比通过。音乐/完整最终独审和主线接收保留在 profile-validation-20261126/control，两包及本轮SR流程runtimeVerified=false；音乐启动跟随修复未合入。
+
+音乐/SR维护模板22个历史类外字段、6个实际pin及唯一nav_collection_report provider于12:21完成三文件安装，独立有限复核通过；此前各阶段缺项和外部核查脚本失败均保留原回执，不写成生成或构建失败。
+
+Gitee维护快照0fd8b9e78626bca6637faaeeb55e38a4e80c2e9a已推送；M1导航提交32ceb8e38da77756474409bdc543c8790fb1d945随后推送。GitHub三独立draft按包型/增强ID/buildId区分，12附件上传元数据与逐asset下载整SHA恢复均通过，统一索引在 e-disk-space-audit-20261124/latest-three-archive-20261126。未公开发布或上传台账/VIN/码/凭据。
+
+当前正式成品统一在维护根 out/music、out/full、out/sr，每包四件，文件名与内容不变。原台账唯一保留原位，12个附件原生文件链接全部指向中央路径，授权/激活、公式、格式、其他远端字段保持。M1四旧源与M23八旧源均已精确清理；M23于15:10清8件逻辑833669947字节、卷净增833683456字节。父根、原SR源/Timing与额外旧full基线继续保留。历史输入/验包路径保持事实，以M1/M23-PATH-MAP查询现位置。
+
+工作区职责调查仍在进行：1313条原测量登记另增1条活动工具根；435未解消费者集合包含原337及新增98项用途已明但消费者未解除分类，不代表98新目录。V215/V216重放合同本轮不退休、不删除；暂停原始诊断、.local及凭据继续保护，不按日期整删。
+
+
+### 2026-11-26 离线工具真实双击启动修复
+
+用户报告报错即退出后，已从实际启动器复现：Windows PowerShell5的Stop将首个无Tk解释器探测stderr升级为NativeCommandError，未继续系统Python；此前直接Python/Tk检查未覆盖CMD启动链。只修launch.ps1、启动离线发码.cmd和使用说明，以独立进程探测退出码隔离stderr，失败等待按键并保留退出码。正式安装后，从真实用户CMD入口经PS5到系统Python的GUI smoke返回0；同入口注入无效PS参数，按键前仍存活、回车后返回1。无Tk终端兜底亦经候选完整启动链通过。app/ledger业务代码及正式账未变，未新签发授权。启动诊断在当前用户LocalAppData/HozonOfflineLicense/logs/launcher.log，限固定事件、退出码与runtime路径，不记录业务输出/VIN/码/私钥。绑定回执 E:/muwindown/.work/offline-license-tool/LAUNCHER-FIX-INSTALL-RESULT.json。
+
+
+2026-11-26日志位置调整：按用户要求，现行启动日志固定在 scripts/offline_license/launcher.log，同目录 launcher.log.previous 为有限轮转副本；不再写LocalAppData。原启动日志精确迁移且旧单文件释放，旧父目录保留，历史故障回执中的原路径仅代表当时事实。真实installed CMD启动检查退出0，新位置写入/旧位置未重建；工具目录.gitignore仅忽略这两个运行文件，日志不进入源码提交。app/ledger/CMD业务字节和正式台账保持，无新签发。证据 .work/offline-license-tool/LOG-LOCATION-RESULT.json。
+
+
+## 2026-11-26 发码中心浅路径整合接收
+
+原26控制及登记位置接口已安装；初次迁移因Windows路径斜杠写法raw比较守卫停止，未写业务数据。随后仅迁移脚本四路径resolve比较修复，原精确计划单次成功迁移4关联码/唯一台账；后续只读ACL runner模块与编码错误已单独保留并完成补核，未再apply。主线独立复核台账精确重构、4码/回执、原生关系、ACL与2待关联原位；finalize只释放唯一工具恢复前像，三包installed readiness通过，正式账前后不变。当前入口 E:/muwindown/发码中心/启动发码.cmd，正式账同目录台账.xlsx，码按三包型浅层存放，程序同目录日志。原6TXT/1回执暂留待备份后精确清理，2unknown不得删；用户此前已有一笔实际工具完成回执，本次未新发码。Gitee范围已按用户私有仓授权纳程序/正式台账/TXT，远端完成以随后SSH推送回执为准，不上传内部恢复资料或密钥。B1B2两处恢复/保真审查问题正修订，旧版仅局部适配候选，不称全治理完成或旧AEP可发。

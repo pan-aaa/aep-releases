@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "maintenanceRoot": "../HozonMultiWindow-app-enhance",
+  "ledgerLocationFile": "台账位置.json",
+  "storageRoot": "激活码"
+}

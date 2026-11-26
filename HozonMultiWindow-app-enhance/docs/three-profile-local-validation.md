@@ -16,8 +16,8 @@
 
 维护数据收尾仅修改音乐/SR模板的22个历史类外摘要、6个过期候选绑定，并为统一scope补齐采集报告脚本精确provider及两模板摘要。三文件于12:21安装，原历史宿主合同SR5/music6、全部有效pin、选源及拒绝未审核/待生成计划的门禁通过。无功能源码、宿主、工具算法、作者密钥、APK签名或身份变更。
 
-接收查询：`E:/muwindown/.work/profile-validation-20261126/control/{music,full}/MAINLINE-FINAL-RECEPTION.json`；维护数据安装见同run的 `control/maintenance-data/INSTALL-RESULT.json`。两包四件成品均已登记本地产物与授权台账，原激活记录保留。实际成品目录为 `E:/muwindown/HozonMultiWindow-app-enhance/out/music` 与 `E:/muwindown/.work/profile-validation-20261126/outputs/full-20261126/out`；隔离工程的其他临时子项可清理，out不会随之删除。验证载荷按实际消费者解除表收尾，报告移至control保留后可查询；旧报告路径不代表已清理实例可继续运行。
+接收查询：`E:/muwindown/.work/profile-validation-20261126/control/{music,full}/MAINLINE-FINAL-RECEPTION.json`；维护数据安装见同run的 `control/maintenance-data/INSTALL-RESULT.json`。两包四件成品均已登记本地产物与授权台账，原激活记录保留。当前三包成品统一放在维护工程的 `out/music`、`out/full`、`out/sr`（完整路径前缀为 `E:/muwindown/HozonMultiWindow-app-enhance/`），每包四附件；归集只变存放路径，不改文件名、内容或原验收结论。验证载荷按实际消费者解除表收尾，报告移至control保留后可查询；旧报告路径不代表已清理实例可继续运行。
 
 2026-11-26本轮收尾完成：20项临时载荷、134,308文件已清理，逻辑4,517,056,288字节；两次卷空间净增测量合计4,804,767,744字节（同期卷变化不等于物理分配证明），最后实测可用20,562,530,304字节。两包各out四件原路径、26份27,150,050字节报告、control/handoffs及生产/原SR/暂停音乐资料保留，899项最终保护文件size/mtime不变。两个输出根仅余out，不再是第二份维护工程。
 
-音乐四附件已完成中央归集，文件名和原接收摘要不变；路径映射见 E:/muwindown/.work/workspace-governance/M1-MUSIC-PATH-MAP.json。旧路径属于验收时实例，历史回执保持原样。源四件在主线验收和精确清理批准前仍原位保留；full/SR未随本批移动。
+音乐四附件的归集与旧源精确清理已接收，映射见 `E:/muwindown/.work/workspace-governance/M1-MUSIC-PATH-MAP.json`。完整/SR八附件已逐件复制并回读校验，映射见同目录 `M23-PATH-MAP.json`；台账附件原生链接指向中央成品。完整/SR旧源八件已于2026-11-26 15:10精确清理，父目录与SR额外旧full基线JSON保留；八件逻辑833,669,947字节，卷可用空间净增833,683,456字节，见 e-disk-space-audit-20261124/M23-DELETE-RESULT.json。历史验收回执不回写，旧路径不代表另一套维护工程。
