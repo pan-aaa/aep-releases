@@ -33,6 +33,63 @@ final class BrowserSession {
     private PlaybackState state;
     private MediaSessionManager sessions;
     private boolean closed, publicRoute, listening, observedRoute;
+    private boolean restoredDisplay, publicationDeferred;
+    private RestoredTrack restoredTrack;
+    private boolean restoredTrackRead;
+    private long restoredTrackEpoch, sinkTrackEpoch=-1;
+    /** Bounded raw-track identity: no bitmap, lyric projection or Binder metadata object identity. */
+    private static final class RestoredTrack {
+        final String id,title,artist,album;
+        final long duration;
+        RestoredTrack(MediaMetadata value) {
+            id=delegateText(value,MediaMetadata.METADATA_KEY_MEDIA_ID);
+            title=delegateText(value,MediaMetadata.METADATA_KEY_TITLE);
+            artist=delegateText(value,MediaMetadata.METADATA_KEY_ARTIST);
+            album=delegateText(value,MediaMetadata.METADATA_KEY_ALBUM);
+            duration=value.getLong(MediaMetadata.METADATA_KEY_DURATION);
+        }
+        private static boolean equal(String a,String b) { return a==null?b==null:a.equals(b); }
+        boolean same(RestoredTrack other) {
+            return other!=null && duration==other.duration && equal(id,other.id) && equal(title,other.title)
+                    && equal(artist,other.artist) && equal(album,other.album);
+        }
+    }
+    private void observeDisplayTrack(MediaMetadata actual) {
+        RestoredTrack next=actual==null?null:new RestoredTrack(actual);
+        if(!restoredTrackRead || (restoredTrack==null?next!=null:!restoredTrack.same(next))) {
+            restoredTrack=next; restoredTrackRead=true; restoredTrackEpoch++;
+        }
+    }
+    long currentDisplayTrackEpoch() {
+        try {
+            if(!displayCurrent()) return -1L;
+            observeDisplayTrack(controller.getMetadata());
+            return restoredTrackEpoch;
+        } catch(RuntimeException unavailable) { fail("曲目信息不可读取"); return -1L; }
+    }
+    boolean restoredTrackChangedForSink() {
+        long actual=currentDisplayTrackEpoch();
+        boolean changed=actual<0 || actual!=sinkTrackEpoch;
+        sinkTrackEpoch=actual; return changed;
+    }
+    boolean restoredDisplay() { return restoredDisplay; }
+    SelectedObservationOwner.Proof displayProof() { return restoredDisplay?continuation:null; }
+    boolean displayCurrent() {
+        return restoredDisplay && valid() && controller!=null && continuation!=null
+                && continuation.issuer.valid(continuation,controller);
+    }
+    int liveToggleCommand() {
+        try {
+            if(!displayCurrent()) return 0;
+            PlaybackState actual=controller.getPlaybackState();
+            return SelectedObservationOwner.displayState(actual)?(actual.getState()==PlaybackState.STATE_PLAYING?SourceRuntime.PAUSE:SourceRuntime.PLAY):0;
+        } catch(RuntimeException unavailable) { fail("播放状态不可读取"); return 0; }
+    }
+    void activateRestoredDisplay() {
+        SelectionGuard.main();
+        if(!restoredDisplay || !publicationDeferred || !displayCurrent()) return;
+        publicationDeferred=false; publish();
+    }
     private String browserFailure;
     private SelectedObservationOwner.Proof continuation;
     private boolean destroyedToken;
@@ -152,7 +209,7 @@ final class BrowserSession {
     long expectedUpdated() { return expectedUpdated; }
     long expectedInstalled() { return expectedInstalled; }
     boolean recoverableSelection() {
-        return closed && publicRoute && !observedRoute && SelectionGuard.accepts(stamp)
+        return closed && publicRoute && !observedRoute && !restoredDisplay && SelectionGuard.accepts(stamp)
                 && expectedUid >= 0 && expectedUpdated >= 0 && packageUpdated() == expectedUpdated
                 && expectedInstalled >= 0 && packageInstalled() == expectedInstalled
                 && SourceAvailability.identityRejection(context, entry, expectedUid) == null;
@@ -175,7 +232,9 @@ final class BrowserSession {
     /** Passive UI acceptance. Proof is re-read before/after registration and on every publication. */
     void connectContinuedObserved(SelectedObservationOwner.Proof proof) {
         SelectionGuard.main(); continuation=proof; publicRoute=true;
-        observedRoute=proof!=null && !proof.explicitPublic; browserFailure="已选音源观察交还";
+        restoredDisplay=proof!=null && proof.scope==SelectedObservationOwner.RESTORED_DISPLAY;
+        publicationDeferred=restoredDisplay;
+        observedRoute=proof!=null && !proof.explicitPublic && !restoredDisplay; browserFailure="已选音源观察交还";
         SourceCapabilities.begin(stamp);
         if(proof==null || !proof.issuer.valid(proof,proof.controller) || !SelectionGuard.accepts(stamp)
                 || expectedUid!=proof.uid || expectedUpdated!=proof.updated || expectedInstalled!=proof.installed) { fail("观察交还凭据已失效"); return; }
@@ -200,7 +259,7 @@ final class BrowserSession {
             if(values==null || values.size()>64) return null;
             MediaController only=unique(values);
             if(only==null || !only.getSessionToken().equals(controller.getSessionToken())) return null;
-            return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,expectedInstalled,publicRoute && !observedRoute);
+            return new SelectedObservationOwner.Seed(controller,stamp,expectedUid,expectedUpdated,expectedInstalled,publicRoute && !observedRoute && !restoredDisplay);
         } catch(RuntimeException unavailable) { return null; }
     }
     // Delegate outcomes: unchanged, refreshed, connecting, unknown, missing, replaced, ambiguous,
@@ -271,6 +330,7 @@ final class BrowserSession {
     int reconcileDelegated(SelectedObservationOwner owner,SourceRuntime.CardLease lease) {
         SelectionGuard.main();
         if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
+        if(restoredDisplay && !displayCurrent()) return delegateReset(9);
         if(controller==null) return delegateReset(2);
         try {
             if(context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")!=PackageManager.PERMISSION_GRANTED)
@@ -300,7 +360,8 @@ final class BrowserSession {
             if(!controller.getSessionToken().equals(only.getSessionToken())) return delegateConfirm(5,selected,lease);
             delegateReset(0);
             MediaMetadata first=only.getMetadata(); PlaybackState nextState=only.getPlaybackState(); MediaMetadata next=only.getMetadata();
-            if(first==null || next==null || nextState==null || !delegateSameMetadata(first,next)) return delegateReset(3);
+            if(restoredDisplay && !SelectedObservationOwner.displayState(nextState)) { fail("选中音源尚未就绪"); return delegateReset(3); }
+            if((!restoredDisplay && (first==null || next==null)) || nextState==null || !delegateSameMetadata(first,next)) return delegateReset(3);
             boolean metadataChanged=!delegateSameMetadata(metadata,next),playbackChanged=!delegateSamePlayback(state,nextState);
             if(!delegateIdentity()) return delegateReset(7);
             if(!SourceRuntime.delegateCurrent(owner,this,stamp,lease)) return delegateReset(9);
@@ -322,7 +383,7 @@ final class BrowserSession {
         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
     }
     private void attach(MediaController next) {
-        strictAttempt=SourceRuntime.beginStrictAppRoute(this);
+        strictAttempt=restoredDisplay?0:SourceRuntime.beginStrictAppRoute(this);
         if (netaControls != null) { netaControls.close(); netaControls = null; }
         if (controller != null) controller.unregisterCallback(callback);
         controller = next; controller.registerCallback(callback, main);
@@ -349,6 +410,7 @@ final class BrowserSession {
     }
     boolean strictMembershipSensitive() { return continuation!=null; }
     void publishStrictOwner() {
+        if(restoredDisplay) { StrictAppSelectionOwner.revokeRoute(this); return; }
         if(valid() && controller!=null) SourceRuntime.commitStrictAppRoute(strictAttempt,this,context,entry,stamp,controller,expectedUid,expectedUpdated);
         else StrictAppSelectionOwner.rejected(StrictAppSelectionOwner.RUNTIME_ROUTE,strictAttempt,this,stamp,null);
     }
@@ -425,7 +487,15 @@ final class BrowserSession {
         PlaybackFollowDiagnostics.Link entered=diagnosticLink(diagnosticInput,publication,diagnosticSource);
         int gate=!accepted?diagnosticValidReason:controller==null?7:0;
         follow(PlaybackFollowDiagnostics.PUBLICATION_ENTER,entered,0,state,gate,search?1:0);
-        if (!accepted || controller == null) return;
+        if (!accepted || controller == null || publicationDeferred) return;
+        if(restoredDisplay) {
+            try {
+                // Track identity is taken from raw metadata before any lyric projection.
+                state=controller.getPlaybackState(); metadata=controller.getMetadata();
+                if(!SelectedObservationOwner.displayState(state) || !valid()) { fail("选中音源尚未就绪"); return; }
+                observeDisplayTrack(metadata);
+            } catch(RuntimeException unavailable) { fail("曲目信息不可读取"); return; }
+        }
         boolean returned=false,invoked=false;
         PlaybackState delivered=state;
         PlaybackFollowDiagnostics.Link deliveredLink=entered;
@@ -455,9 +525,10 @@ final class BrowserSession {
         SelectionGuard.main();
         if(!closed) SourceRuntime.browserRouteFailed(this,continuation,stamp,false);
     }
-    boolean command(int command, long position) {
+    boolean command(int command, long position) { return command(command,position,null); }
+    boolean command(int command, long position,SourceRuntime.UiControlProof proof) {
         SelectionGuard.main();
-        if (!valid() || controller == null) return false;
+        if (!valid() || controller == null || restoredDisplay && !SourceRuntime.uiControlCurrent(proof,this,command,position)) return false;
         try {
             if (publicRoute && !uniqueToken(controller.getSessionToken())) { fail("系统播放会话已变化，请重新选择音源"); return false; }
             PlaybackState live = controller.getPlaybackState();
@@ -469,7 +540,15 @@ final class BrowserSession {
                     : command == SourceRuntime.SEEK ? PlaybackState.ACTION_SEEK_TO : 0;
             if (required == 0 || (actions & required) == 0 || (command == SourceRuntime.SEEK && position < 0)) return false;
             ExternalLyrics.beforeCommand(stamp, command);
+            if(restoredDisplay) {
+                // Lyric preparation can synchronously render/reenter. It is before the final gate.
+                if(!valid() || controller==null || !uniqueToken(controller.getSessionToken())
+                        || !SourceRuntime.uiControlCurrent(proof,this,command,position)) return false;
+                PlaybackState latest=controller.getPlaybackState();
+                if(latest==null || (latest.getActions()&required)==0) return false;
+            }
             MediaController.TransportControls controls = controller.getTransportControls();
+            if(controls==null || restoredDisplay && !SourceRuntime.consumeUiControl(proof,this,command,position)) return false;
             if (command == SourceRuntime.PLAY) controls.play();
             else if (command == SourceRuntime.PAUSE) controls.pause();
             else if (command == SourceRuntime.NEXT) controls.skipToNext();
@@ -503,7 +582,18 @@ final class BrowserSession {
     }
     boolean closed() { return closed; }
 
-    boolean netaClick(boolean favorite) { return !closed && netaControls != null && netaControls.click(favorite); }
+    boolean netaClick(boolean favorite) { return netaClick(favorite,null); }
+    boolean netaClick(boolean favorite,SourceRuntime.UiControlProof proof) {
+        SelectionGuard.main();
+        int command=favorite?SourceRuntime.UI_FAVORITE:SourceRuntime.UI_MODE;
+        return valid() && netaControls!=null
+                && (!restoredDisplay || SourceRuntime.uiControlCurrent(proof,this,command,0))
+                && netaControls.click(favorite,this,proof);
+    }
+    boolean authorizeNetaWrite(SourceRuntime.UiControlProof proof,int code) {
+        return valid() && (!restoredDisplay || SourceRuntime.consumeUiControl(proof,this,
+                code==3?SourceRuntime.UI_FAVORITE:SourceRuntime.UI_MODE,0));
+    }
 
     NetaControlState netaState() { return netaControls == null ? NetaControlState.UNKNOWN : netaControls.snapshot(metadata); }
 }

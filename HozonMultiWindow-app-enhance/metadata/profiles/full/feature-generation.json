@@ -328,7 +328,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;",
-      "sha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852"
+      "sha256": "72f890f4d5cd2a952ae48fe6e7ec17772bad684fc79bbb75c975c7d4eb9fc08e"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.smali",
@@ -428,7 +428,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
       "class": "Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;",
-      "sha256": "c851bb0ba579e6143ac475b0f0b2bb65d51dc5de5b46baadbbd4935bb6ef4fa0"
+      "sha256": "b567292f19ca9bf993794b7e7516a23ac71b736836dd3b0a040cd0255e92eb52"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper$1.smali",

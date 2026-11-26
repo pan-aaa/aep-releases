@@ -28,11 +28,125 @@ import java.util.Set;
 /** Host hooks and selected explicit browser routing. No OEM command accepts an external UI handle. */
 public final class SourceRuntime {
     public static final int PLAY = 1, PAUSE = 2, NEXT = 3, PREVIOUS = 4, SEEK = 5;
+    static final int UI_MODE=6, UI_FAVORITE=7;
+    private static long routeAuthorityEpoch;
+    static long routeAuthorityEpoch() { return routeAuthorityEpoch; }
+    private static RestoredFence restoredFence;
+    private static final class RestoredFence {
+        final BrowserSession route;
+        final SelectedObservationOwner.Proof proof;
+        final SelectionGuard.Stamp stamp;
+        final CardLease lease;
+        final Object audioEpoch;
+        final long ingressOrder;
+        RestoredFence(BrowserSession value,SelectedObservationOwner.Proof accepted,SelectionGuard.Stamp selected) {
+            route=value; proof=accepted; stamp=selected; lease=cardLease;
+            audioEpoch=oemAudioEpoch; ingressOrder=OEM_INGRESS_ORDER.get();
+        }
+    }
+    private static boolean restoredFenceCurrent() {
+        RestoredFence fence=restoredFence;
+        return fence!=null && fence.route==browser && browser!=null && !browser.closed()
+                && browser.restoredDisplay() && fence.lease==cardLease && SelectionGuard.accepts(fence.stamp);
+    }
+    /** Only current bound UI callbacks may construct this; downstream code may only validate/consume it. */
+    static final class UiControlProof {
+        final BrowserSession route;
+        final SelectedObservationOwner.Proof observation;
+        final SelectionGuard.Stamp stamp;
+        final CardLease lease;
+        final Object owner;
+        final View view;
+        final int command;
+        final long argument,issued,trackEpoch;
+        private boolean consumed;
+        final int purpose,sourceIndex,sourceTarget;
+        final Object sourceCallback,sourceHelper;
+        private UiControlProof(BrowserSession value,Object holder,View input,int action,long target) {
+            route=value; observation=value.displayProof(); stamp=SelectionGuard.current(); lease=cardLease;
+            owner=holder; view=input; command=action; argument=target; issued=android.os.SystemClock.elapsedRealtime();
+            trackEpoch=action==SEEK?value.currentDisplayTrackEpoch():-1L;
+            purpose=0; sourceIndex=-1; sourceTarget=0; sourceCallback=null; sourceHelper=null;
+        }
+        private UiControlProof(BrowserSession value,Object holder,View input,int index,int target,Object callback) {
+            route=value; observation=value.displayProof(); stamp=SelectionGuard.current(); lease=cardLease;
+            owner=holder; view=input; command=PAUSE; argument=0; issued=android.os.SystemClock.elapsedRealtime(); trackEpoch=-1L;
+            purpose=SOURCE_SELECTION_PAUSE; sourceIndex=index; sourceTarget=target; sourceCallback=callback; sourceHelper=helper.get();
+        }
+    }
+    private static final int SOURCE_SELECTION_PAUSE=8;
+    static boolean uiControlCurrent(UiControlProof proof,BrowserSession route,int command,long argument) {
+        SelectionGuard.main();
+        long age=proof==null?-1:android.os.SystemClock.elapsedRealtime()-proof.issued;
+        return proof!=null && !proof.consumed && age>=0 && age<=1000L && proof.command==command && proof.argument==argument
+                && route==browser && proof.route==route && route!=null && route.restoredDisplay()
+                && proof.observation==route.displayProof() && SelectionGuard.accepts(proof.stamp)
+                && proof.lease==cardLease && cardLeaseCurrent(proof.lease,true) && holder.get()==proof.owner
+                && holderLeaseCurrent(proof.owner) && viewOriginCurrent(proof.view) && card!=null
+                && (proof.purpose==SOURCE_SELECTION_PAUSE
+                    ? command==PAUSE && argument==0 && proof.sourceHelper==helper.get()
+                        && sourceSelectionCurrent(proof.view,proof.sourceIndex,proof.sourceTarget,proof.sourceCallback)
+                    : proof.purpose==0 && uiCommandView(proof.view,command))
+                && (command!=SEEK || proof.view instanceof SeekBar && argument>=0 && argument<=((SeekBar)proof.view).getMax()
+                    && argument==((SeekBar)proof.view).getProgress() && proof.trackEpoch>=0
+                    && proof.trackEpoch==route.currentDisplayTrackEpoch()) && route.displayCurrent();
+    }
+    static boolean consumeUiControl(UiControlProof proof,BrowserSession route,int command,long argument) {
+        SelectionGuard.main();
+        if(!uiControlCurrent(proof,route,command,argument)) return false;
+        proof.consumed=true; return true;
+    }
+    private static boolean uiCommandView(View view,int command) {
+        return command==PLAY || command==PAUSE ? card.is(view,"dock_card_btn_play_pause")
+                : command==NEXT ? card.is(view,"dock_card_btn_next")
+                : command==PREVIOUS ? card.is(view,"dock_card_btn_previous")
+                : command==SEEK ? card.is(view,"seek_bar")
+                : command==UI_MODE ? card.is(view,"dock_card_btn_loop")
+                : command==UI_FAVORITE && card.is(view,"dock_card_btn_list");
+    }
+    private static final class SeekGesture {
+        final BrowserSession route;
+        final SelectedObservationOwner.Proof proof;
+        final SelectionGuard.Stamp stamp;
+        final CardLease lease;
+        final Object owner;
+        final SeekBar view;
+        final long started=android.os.SystemClock.elapsedRealtime();
+        final long trackEpoch;
+        boolean fromUser;
+        int progress;
+        SeekGesture(BrowserSession value,Object holder,SeekBar input) {
+            route=value; proof=value.displayProof(); stamp=SelectionGuard.current(); lease=cardLease; owner=holder; view=input;
+            trackEpoch=value.currentDisplayTrackEpoch();
+        }
+        boolean current(Object holder,SeekBar input) {
+            long age=android.os.SystemClock.elapsedRealtime()-started;
+            return age>=0 && age<=30000L && owner==holder && view==input && route==browser && route!=null
+                    && proof==route.displayProof() && lease==cardLease && SelectionGuard.accepts(stamp)
+                    && holderLeaseCurrent(owner) && SourceRuntime.holder.get()==owner && viewOriginCurrent(view)
+                    && card!=null && card.is(view,"seek_bar") && route.displayCurrent()
+                    && trackEpoch>=0 && trackEpoch==route.currentDisplayTrackEpoch();
+        }
+    }
+    private static SeekGesture restoredSeek;
+    private static final Runnable RESTORED_SEEK_TIMEOUT=new Runnable() {
+        @Override public void run() {
+            SeekGesture gesture=restoredSeek;
+            if(gesture==null) return;
+            long remaining=30000L-(android.os.SystemClock.elapsedRealtime()-gesture.started);
+            if(remaining>0) MAIN.postDelayed(this,remaining); else cancelSeek();
+        }
+    };
     private static SelectedObservationOwner observation;
     private static long nextDesktopEpoch, nextCardEpoch;
     private static volatile CardLease cardLease;
     private static WeakReference<Object> pendingInitialization = new WeakReference<Object>(null);
-    private static final WeakHashMap<View,CardLease> SOURCE_VIEWS = new WeakHashMap<View,CardLease>();
+    private static final WeakHashMap<View,SourceItemBinding> SOURCE_VIEWS = new WeakHashMap<View,SourceItemBinding>();
+    private static final class SourceItemBinding {
+        final CardLease lease;
+        int target;
+        SourceItemBinding(CardLease value) { lease=value; }
+    }
     static final class CardLease {
         final long desktopEpoch, epoch;
         final WeakReference<Object> holder;
@@ -202,7 +316,7 @@ public final class SourceRuntime {
     public static void sourceItemBound(View view,Object captured) {
         if(!(captured instanceof CardLease) || !cardLeaseCurrent((CardLease)captured,false)) return;
         if(SOURCE_VIEWS.size()>=128 && !SOURCE_VIEWS.containsKey(view)) return;
-        SOURCE_VIEWS.put(view,(CardLease)captured);
+        SOURCE_VIEWS.put(view,new SourceItemBinding((CardLease)captured));
     }
     public static boolean viewOriginCurrent(View view) {
         if(!cardLeaseCurrent(cardLease,true) || view==null) return false;
@@ -214,7 +328,46 @@ public final class SourceRuntime {
         return false;
     }
     public static boolean sourceItemCurrent(View view) {
-        return SOURCE_VIEWS.get(view)==cardLease && viewOriginCurrent(view);
+        SourceItemBinding binding=SOURCE_VIEWS.get(view);
+        return binding!=null && binding.lease==cardLease && viewOriginCurrent(view);
+    }
+    /** Binding records what this exact rendered icon represented; it never grants a command. */
+    public static void sourceItemTargetBound(View view,int target) {
+        SelectionGuard.main();
+        SourceItemBinding binding=SOURCE_VIEWS.get(view);
+        if(binding!=null && binding.lease==cardLease && cardLeaseCurrent(cardLease,false)) binding.target=target;
+    }
+    private static boolean sourceSelectionCurrent(View view,int index,int target,Object callback) {
+        if(!globalConnectionLeaseCurrent(cardLease) || holder.get()!=cardLease.holder.get()
+                || !sourceItemCurrent(view) || index<=0 || target==0 || target==SelectionGuard.current().uiId || callback==null) return false;
+        SourceItemBinding binding=SOURCE_VIEWS.get(view);
+        if(binding==null || binding.target!=target) return false;
+        Object directory=helper.get();
+        SourceCatalog.Entry next=SourceCatalog.byUi(target);
+        if(next==null || directory==null) return false;
+        try {
+            if(SourceDirectory.field(callback,"this$0")!=directory || SourceDirectory.field(callback,"selectedLease")!=cardLease
+                    || Class.forName("com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewAdapter")
+                        .getField("iconCallBack").get(null)!=callback) return false;
+            java.util.List<?> rows=(java.util.List<?>)SourceDirectory.field(directory,"iconList");
+            if(rows==null || rows.size()>128 || index>=rows.size()) return false;
+            Object bean=rows.get(index);
+            return bean!=null && ((Integer)SourceDirectory.invoke(bean,"getMediaSource",new Class<?>[0])).intValue()==target
+                    && SourceDirectory.joined(directory,next) && SourceDirectory.available(context,next,SourceDirectory.netease(directory));
+        } catch(ReflectiveOperationException | RuntimeException unavailable) { return false; }
+    }
+    /** Only the real Adapter view callback calls this, synchronously before its unchanged selection callback. */
+    public static void pauseRestoredForSourceClick(View view,int index,Object callback) {
+        try {
+            SelectionGuard.main();
+            BrowserSession route=browser;
+            SourceItemBinding binding=SOURCE_VIEWS.get(view);
+            if(route==null || !route.restoredDisplay() || binding==null
+                    || !sourceSelectionCurrent(view,index,binding.target,callback) || !route.displayCurrent()) return;
+            UiControlProof proof=new UiControlProof(route,holder.get(),view,index,binding.target,callback);
+            route.command(PAUSE,0,proof);
+        } catch(RuntimeException unavailable) { continuity(45,15); }
+        // Failure to pause must not swallow the host's real selection callback.
     }
     public static void registerCardObserver(Object owner,ContentResolver resolver,Uri uri,boolean descendants,ContentObserver callback) {
         SelectionGuard.main();
@@ -533,6 +686,7 @@ public final class SourceRuntime {
         SelectionGuard.main();
         if(event==null || !contentOnly && oemDisplaySuperseded(event) || event.ingress.audioEpoch!=oemAudioEpoch
                 || event.ingress.explicitEpoch!=explicitSelectionEpoch
+                || authority && restoredFenceCurrent() && event.ingress.order<=restoredFence.ingressOrder
                 || !(SelectionGuard.accepts(event.ingress.stamp) || event.ingress.kind==1 && sameOemDisplayTransition(event,id)
                     || authority && sameOemAuthorityTransition(event) || contentOnly && sameOemCommittedContent(event,id))
                 || event.ingress.lease!=cardLease || !cardLeaseCurrent(cardLease,true)
@@ -879,6 +1033,8 @@ public final class SourceRuntime {
                 routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,10); return;
             }
         } else {
+            // A local replay has no authority to replace a restored passive display.
+            if(restoredFenceCurrent()) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,10); return; }
             // Legacy/unproven local calls retain every existing arbitration gate.
             if (!live.acceptsOem(notice.id, SelectionGuard.externalSelected(),notice)) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,10); return; }
             if (!followOem(live, notice.id)) { routeNotice(notice,FollowDiagnostics.ROUTE_COMMIT,1); return; }
@@ -915,6 +1071,11 @@ public final class SourceRuntime {
     }
     @SuppressWarnings("unchecked")
     private static void followSelection(SourceCatalog.Entry entry,boolean durable,OemDisplayEvent display) throws ReflectiveOperationException {
+        followSelection(entry,durable,display,-1L,null);
+    }
+    @SuppressWarnings("unchecked")
+    private static void followSelection(SourceCatalog.Entry entry,boolean durable,OemDisplayEvent display,
+            long scanAuthority,SelectionGuard.Stamp scanSelection) throws ReflectiveOperationException {
         StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);
         Object h = helper.get();
         java.util.List<Object> rows = (java.util.List<Object>) SourceDirectory.field(h, "iconList");
@@ -922,6 +1083,9 @@ public final class SourceRuntime {
         Object selectedBean = null;
         for (Object bean : rows) if (bean != null && ((Integer) SourceDirectory.invoke(bean, "getMediaSource", new Class<?>[0])).intValue() == entry.uiId) { selectedBean = bean; break; }
         if (selectedBean == null) throw new IllegalStateException("Source no longer joined");
+        if(scanSelection!=null && (scanAuthority!=routeAuthorityEpoch || !SelectionGuard.accepts(scanSelection)))
+            throw new IllegalStateException("Global scan no longer current");
+        if(display!=null && !oemDisplayCurrent(display,entry.uiId,true)) throw new IllegalStateException("OEM authority no longer current");
         SourceCatalog.Entry previous = SourceCatalog.byUi(SelectionGuard.current().uiId);
         com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
         closeBrowser(); cancelSeek(); followedToken = null; oemAwaitingInfo = null;
@@ -953,13 +1117,14 @@ public final class SourceRuntime {
         SourceBar.refreshOwner();
     }
     static boolean followPublic(PlaybackSourceFollower caller, SourceCatalog.Entry entry,
-                                android.media.session.MediaController actual) {
+                                android.media.session.MediaController actual,long capturedAuthority,SelectionGuard.Stamp capturedSelection) {
         SelectionGuard.main();
+        if(capturedAuthority!=routeAuthorityEpoch || !SelectionGuard.accepts(capturedSelection)) return false;
         long trace=FollowDiagnostics.nextRouteSequence(), traceAt=android.os.SystemClock.elapsedRealtime();
         SelectionGuard.Stamp traceStamp=SelectionGuard.current();
         if (!followerActive(caller)) { routePublic(trace,entry,traceStamp,traceAt,1); return false; }
         if (!followJoined(entry)) { routePublic(trace,entry,traceStamp,traceAt,2); return false; }
-        if (!caller.permits(actual)) { routePublic(trace,entry,traceStamp,traceAt,3); return false; }
+        if (!caller.permits(actual) || capturedAuthority!=routeAuthorityEpoch || !SelectionGuard.accepts(capturedSelection)) { routePublic(trace,entry,traceStamp,traceAt,3); return false; }
         if (followedToken != null && followedToken.equals(actual.getSessionToken()) && browser != null && browser.matchesToken(actual.getSessionToken())) { routePublic(trace,entry,traceStamp,traceAt,4); return true; }
         // Retain an explicit route only when its actual token and current identity match.
         if (!followedBinding && SelectionGuard.current().uiId == entry.uiId && browser != null && browser.matchesToken(actual.getSessionToken())) { routePublic(trace,entry,traceStamp,traceAt,5); return true; }
@@ -968,7 +1133,7 @@ public final class SourceRuntime {
         if(observation!=null && observation.selectedIntent(entry)) { observation.cardWaiting(); routePublic(trace,entry,traceStamp,traceAt,6); return false; }
         routePublic(trace,entry,traceStamp,traceAt,0);
         try {
-            followSelection(entry);
+            followSelection(entry,true,null,capturedAuthority,capturedSelection);
             followedToken = actual.getSessionToken();
             SelectionGuard.Stamp stamp = SelectionGuard.current();
             browser = new BrowserSession(context, entry, stamp, new BrowserSession.Sink() {
@@ -1079,7 +1244,9 @@ public final class SourceRuntime {
             diagnosticSink(trace,link,playback,accepted?0:1,2);
             if (!accepted) return;
             diagnosticLink=link; diagnosticTrace=trace;
-            if (metadata != value) cancelSeek(); metadata = value; state = playback; status = reason; render();
+            boolean trackChanged=browser!=null && browser.restoredDisplay()
+                    ?browser.restoredTrackChangedForSink():metadata!=value;
+            if (trackChanged) cancelSeek(); metadata = value; state = playback; status = reason; render();
         }
     }
     static boolean followOem(PlaybackSourceFollower caller, int id) {
@@ -1144,29 +1311,47 @@ public final class SourceRuntime {
         if(proof==null || observation!=proof.issuer || !proof.issuer.seedPermitted(proof)
                 || !cardLeaseCurrent(proof.card,true) || card==null) return false;
         PlaybackSourceFollower live=follower;
-        BrowserSession next=null; boolean accepted=false;
+        BrowserSession next=null; boolean accepted=false; SelectionGuard.Stamp attempted=null;
         try {
-            if(!proof.explicitPublic && (live==null || !live.seedContinued(proof))) return false;
+            boolean display=proof.scope==SelectedObservationOwner.RESTORED_DISPLAY;
+            if(!display && !proof.explicitPublic && (live==null || !live.seedContinued(proof))) return false;
             closeBrowser(); cancelSeek();
-            SelectionGuard.Stamp connected=SelectionGuard.reconnect(); clear("正在交还选中音源的媒体会话");
+            SelectionGuard.Stamp before=SelectionGuard.current();
+            SelectionGuard.Stamp connected=SelectionGuard.reconnect(); attempted=connected;
+            if(!proof.issuer.reconnectProof(proof,before,connected)) return false;
+            clear("正在交还选中音源的媒体会话");
             next=new BrowserSession(context,proof.entry,connected,new RecoverySink(),proof.uid,proof.updated,proof.installed);
             browser=next;
             next.connectContinuedObserved(proof);
             boolean qualified=!next.closed() && SelectionGuard.accepts(connected) && proof.issuer.valid(proof,proof.controller)
-                    && (proof.explicitPublic || live==follower && live.permits(proof.controller));
+                    && (display || proof.explicitPublic || live==follower && live.permits(proof.controller));
             if(!qualified) return false;
-            render();
-            if(live!=null) live.commitContinued(proof);
-            followedBinding=!proof.explicitPublic; followedToken=proof.token;
-            next.publishStrictOwner(); accepted=true; return true;
+            if(display) {
+                // Same main-thread commit, before attach's deferred first visible publication.
+                if(!proof.issuer.valid(proof,proof.controller) || browser!=next || !SelectionGuard.accepts(connected)) return false;
+                restoredFence=new RestoredFence(next,proof,connected); routeAuthorityEpoch++;
+                if(live!=null) live.restoredDisplayCommitted();
+                followedBinding=false; followedToken=null;
+                StrictAppSelectionOwner.revoke(StrictAppSelectionOwner.RUNTIME_LIFECYCLE);
+                next.activateRestoredDisplay();
+                if(browser!=next || next.closed() || !proof.issuer.valid(proof,proof.controller)) return false;
+            } else {
+                if(live!=null) live.commitContinued(proof);
+                followedBinding=!proof.explicitPublic; followedToken=proof.token;
+                next.publishStrictOwner();
+            }
+            render(); accepted=true; return true;
         } catch(RuntimeException unavailable) { continuity(45,15); return false; }
         finally {
             if(!accepted) {
                 try { if(next!=null) next.close(); }
                 finally {
                     if(next!=null && browser==next) browser=null;
+                    if(restoredFence!=null && restoredFence.route==next) restoredFence=null;
                     if(live!=null) live.clearContinued(proof);
                     proof.issuer.returned(proof);
+                    if(SelectionGuard.accepts(attempted) && browser==null && cardLease==proof.card)
+                        clear("等待选中音源的媒体会话");
                 }
             }
         }
@@ -1228,13 +1413,13 @@ public final class SourceRuntime {
     }
     static long beginStrictAppRoute(BrowserSession route) {
         SelectionGuard.main();
-        return browser==route && cardLeaseCurrent(cardLease,true) ? StrictAppSelectionOwner.begin(route,SelectionGuard.current(),cardLease)
+        return browser==route && route!=null && !route.restoredDisplay() && cardLeaseCurrent(cardLease,true) ? StrictAppSelectionOwner.begin(route,SelectionGuard.current(),cardLease)
                 : StrictAppSelectionOwner.beginRejected(route,SelectionGuard.current(),cardLease);
     }
     static void commitStrictAppRoute(long ticket,BrowserSession route,Context userContext,SourceCatalog.Entry entry,
             SelectionGuard.Stamp stamp,android.media.session.MediaController actual,int uid,long updated) {
         SelectionGuard.main();
-        if(browser!=route || route==null || route.closed()) {
+        if(browser!=route || route==null || route.closed() || route.restoredDisplay()) {
             StrictAppSelectionOwner.rejected(StrictAppSelectionOwner.RUNTIME_ROUTE,ticket,route,stamp,cardLease); return;
         }
         if(!followJoined(entry)) {
@@ -1242,7 +1427,10 @@ public final class SourceRuntime {
         }
         StrictAppSelectionOwner.commit(ticket,route,userContext,entry,stamp,actual,uid,updated,cardLease,holder.get());
     }
-    private static void closeBrowser() { if (browser != null) { browser.close(); browser = null; } }
+    private static void closeBrowser() {
+        restoredFence=null; restoredSeek=null; MAIN.removeCallbacks(RESTORED_SEEK_TIMEOUT);
+        if (browser != null) { browser.close(); browser = null; }
+    }
     private static void diagnosticSink(OfflineMusicDiagnostics.Trace trace,PlaybackFollowDiagnostics.Link link,
                                        PlaybackState playback,int gate,int flags) {
         SelectedObservationOwner owner=observation;
@@ -1302,6 +1490,7 @@ public final class SourceRuntime {
         OemMetadataSnapshot.traceGate(FollowDiagnostics.ROUTE_HOLDER_GATE,2,-1,1); render(); return true;
     }
     public static boolean handleClick(Object owner, View view) {
+        SelectionGuard.main();
         if (!holderLeaseCurrent(owner) || holder.get()!=owner || !viewOriginCurrent(view)) { continuity(45,10); return true; }
         if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
         if (card == null || SelectionGuard.emptySelected()) return true;
@@ -1309,6 +1498,17 @@ public final class SourceRuntime {
             SourceCatalog.Entry selected=SourceCatalog.byUi(SelectionGuard.current().uiId); grantExplicitRecovery(selected);
             if(observation!=null) observation.selected(selected,SelectedObservationOwner.EXPLICIT);
             open(SelectionGuard.current().uiId);
+        }
+        else if (browser!=null && browser.restoredDisplay()) {
+            BrowserSession route=browser;
+            if(!route.displayCurrent()) return true;
+            int command=card.is(view,"dock_card_btn_play_pause")?route.liveToggleCommand()
+                    :card.is(view,"dock_card_btn_next")?NEXT:card.is(view,"dock_card_btn_previous")?PREVIOUS
+                    :card.is(view,"dock_card_btn_loop")?UI_MODE:card.is(view,"dock_card_btn_list")?UI_FAVORITE:0;
+            if(command==0) return true;
+            UiControlProof proof=new UiControlProof(route,owner,view,command,0);
+            if(command==UI_MODE || command==UI_FAVORITE) route.netaClick(command==UI_FAVORITE,proof);
+            else route.command(command,0,proof);
         }
         else if (card.is(view, "dock_card_btn_play_pause")) control(SelectionGuard.current().uiId,
                 state != null && state.getState() == PlaybackState.STATE_PLAYING ? PAUSE : PLAY, 0);
@@ -1322,7 +1522,20 @@ public final class SourceRuntime {
     public static boolean beginSeekFor(Object owner,SeekBar view) {
         SelectionGuard.main();
         if(!holderLeaseCurrent(owner) || !viewOriginCurrent(view) || card==null) return false;
+        restoredSeek=null; MAIN.removeCallbacks(RESTORED_SEEK_TIMEOUT);
+        if(browser!=null && browser.restoredDisplay()) {
+            if(holder.get()!=owner || !card.is(view,"seek_bar") || !browser.displayCurrent()) return false;
+            restoredSeek=new SeekGesture(browser,owner,view); MAIN.postDelayed(RESTORED_SEEK_TIMEOUT,30000L);
+        }
         seekLease=cardLease; seekView=new WeakReference<View>(view); beginSeek(); return true;
+    }
+    /** p3 is the real framework fromUser value; no gesture is minted by a progress callback. */
+    public static void noteSeekFromUser(Object owner,SeekBar view,int progress,boolean fromUser) {
+        SelectionGuard.main();
+        SeekGesture gesture=restoredSeek;
+        if(!fromUser || gesture==null) return;
+        if(!gesture.current(owner,view) || progress<0 || progress>view.getMax()) { cancelSeek(); return; }
+        gesture.fromUser=true; gesture.progress=progress;
     }
     public static boolean finishSeekFor(Object owner,SeekBar view) {
         SelectionGuard.main();
@@ -1331,12 +1544,22 @@ public final class SourceRuntime {
         if(!holderLeaseCurrent(owner) || !viewOriginCurrent(view) || !SelectionGuard.accepts(seekOrigin)) {
             cancelSeek(); return true;
         }
+        SeekGesture gesture=restoredSeek;
+        if(gesture!=null || browser!=null && browser.restoredDisplay()) {
+            boolean qualified=gesture!=null && gesture.current(owner,view) && gesture.fromUser
+                    && gesture.progress>=0 && gesture.progress<=view.getMax() && gesture.progress==view.getProgress();
+            restoredSeek=null;
+            UiControlProof proof=qualified?new UiControlProof(gesture.route,owner,view,SEEK,gesture.progress):null;
+            cancelSeek();
+            if(qualified && proof.trackEpoch==gesture.trackEpoch) gesture.route.command(SEEK,gesture.progress,proof);
+            return true;
+        }
         seekLease=null; seekView.clear(); return finishSeek(view);
     }
     private static void beginSeek() { SelectionGuard.main(); seekOrigin = SelectionGuard.current(); }
     static boolean dragging() { return seekOrigin != null && SelectionGuard.accepts(seekOrigin); }
     private static void cancelSeek() {
-        seekOrigin = null; seekLease=null; seekView.clear();
+        seekOrigin = null; seekLease=null; seekView.clear(); restoredSeek=null; MAIN.removeCallbacks(RESTORED_SEEK_TIMEOUT);
         Object owner = holder.get();
         try { if (owner != null) SourceDirectory.set(owner, "isDragSeekBar", false); }
         catch (ReflectiveOperationException error) { throw new IllegalStateException(error); }

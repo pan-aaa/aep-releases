@@ -23,6 +23,15 @@ import java.util.Set;
 /** Activity-owned selected-source responsibility. No UI, player control, Browser or lyric request. */
 final class SelectedObservationOwner implements Runnable {
     static final int NONE=0, EXPLICIT=1, AUTOMATIC=2, RESTORED=3;
+    static final int GLOBAL_FOLLOW=0, EXPLICIT_PUBLIC=1, RESTORED_DISPLAY=2;
+    private boolean restoredDisplay() { return origin==RESTORED && !explicitPublic; }
+    private boolean globalRequired() { return !explicitPublic && !restoredDisplay(); }
+    static boolean displayState(PlaybackState state) {
+        return state!=null && (state.getState()==PlaybackState.STATE_PLAYING || state.getState()==PlaybackState.STATE_PAUSED);
+    }
+    private SourceRuntime.CardLease pendingLease;
+    private long pendingMembership=-1, pendingObservation=-1, pendingSelection=-1;
+    private SelectionGuard.Stamp pendingConnection;
     private final WeakReference<Activity> desktop;
     private final Context context;
     final long desktopEpoch;
@@ -59,13 +68,16 @@ final class SelectedObservationOwner implements Runnable {
         final MediaSession.Token token;
         final SourceCatalog.Entry entry;
         final long desktopEpoch, selection, observation, membership, updated, installed;
-        final int origin, uid;
+        final int origin, uid, scope;
         final boolean explicitPublic;
+        private SelectionGuard.Stamp connection;
         Proof(SelectedObservationOwner owner, SourceRuntime.CardLease lease, MediaController actual) {
             issuer=owner; card=lease; controller=actual; token=actual.getSessionToken(); entry=owner.entry;
             desktopEpoch=owner.desktopEpoch; selection=owner.selection; observation=owner.observationEpoch;
             membership=owner.memberEpoch; updated=owner.expectedUpdated; installed=owner.expectedInstalled; origin=owner.origin;
             uid=owner.expectedUid; explicitPublic=owner.explicitPublic;
+            scope=owner.restoredDisplay()?RESTORED_DISPLAY:explicitPublic?EXPLICIT_PUBLIC:GLOBAL_FOLLOW;
+            connection=SelectionGuard.current();
         }
     }
     /** Only a current Browser may supply a seed before its callback/connection are closed. */
@@ -175,7 +187,7 @@ final class SelectedObservationOwner implements Runnable {
                 && seed.uid==expectedUid && seed.updated==expectedUpdated && seed.installed==expectedInstalled) {
             if (origin==EXPLICIT && seed.explicitPublic) explicitPublic=true;
             if (seed.controller!=null) try {
-                Scan facts=read(explicitPublic ? false : true, seed.controller.getSessionToken());
+                Scan facts=read(globalRequired(), seed.controller.getSessionToken());
                 if (facts.controller!=null && facts.reason==1 && facts.controller.getSessionToken().equals(seed.controller.getSessionToken()))
                     verifiedToken=seed.controller.getSessionToken();
             } catch (RuntimeException ignored) { verifiedToken=null; }
@@ -308,6 +320,8 @@ final class SelectedObservationOwner implements Runnable {
             if (sessions==null) { log(43,15); return; }
             if (!listening) { sessions.addOnActiveSessionsChangedListener(changed,null,main); listening=true; }
             Scan selected=read(false,verifiedToken);
+            if (restoredDisplay() && selected.controller!=null && !displayState(selected.controller.getPlaybackState()))
+                selected=new Scan(25,null);
             if (selected.reason!=1 || selected.controller==null) {
                 pendingToken=null;
                 if (subscription!=null || verifiedToken!=null) {
@@ -323,20 +337,28 @@ final class SelectedObservationOwner implements Runnable {
             if (verifiedToken!=null) {
                 log(44,9); releaseTarget(); verifiedToken=null; descriptor=null; observationEpoch++; trackEpoch++;
             }
-            Scan next=read(!explicitPublic,null);
+            Scan next=read(globalRequired(),null);
             if (next.reason!=1 || next.controller==null) { pendingToken=null; log(43,next.reason); return; }
             PlaybackState state=next.controller.getPlaybackState();
-            if (state==null || state.getState()!=PlaybackState.STATE_PLAYING) { pendingToken=null; log(43,state==null?19:25); return; }
+            if (restoredDisplay() ? !displayState(state) : state==null || state.getState()!=PlaybackState.STATE_PLAYING) { pendingToken=null; log(43,state==null?19:25); return; }
             long now=SystemClock.elapsedRealtime();
             MediaSession.Token token=next.controller.getSessionToken();
-            if (pendingToken==null || !pendingToken.equals(token)) {
+            SourceRuntime.CardLease lease=SourceRuntime.currentCardLease();
+            if (!SourceRuntime.cardLeaseCurrent(lease,true)) { pendingToken=null; return; }
+            if (pendingToken==null || !pendingToken.equals(token) || pendingLease!=lease
+                    || pendingMembership!=memberEpoch || pendingObservation!=observationEpoch || pendingSelection!=selection
+                    || !SelectionGuard.accepts(pendingConnection)) {
+                pendingLease=lease; pendingMembership=memberEpoch; pendingObservation=observationEpoch; pendingSelection=selection;
+                pendingConnection=SelectionGuard.current();
                 pendingToken=token; pendingAt=now; log(43,0); request(150L); return;
             }
             if (now-pendingAt<150L) { request(150L); return; }
-            Scan finalRead=read(!explicitPublic,null);
+            Scan finalRead=read(globalRequired(),null);
             PlaybackState finalState=finalRead.controller==null?null:finalRead.controller.getPlaybackState();
             if (finalRead.reason!=1 || finalRead.controller==null || !token.equals(finalRead.controller.getSessionToken())
-                    || finalState==null || finalState.getState()!=PlaybackState.STATE_PLAYING || !current()) {
+                    || (restoredDisplay() ? !displayState(finalState) : finalState==null || finalState.getState()!=PlaybackState.STATE_PLAYING)
+                    || !current() || pendingLease!=SourceRuntime.currentCardLease() || pendingMembership!=memberEpoch
+                    || pendingObservation!=observationEpoch || pendingSelection!=selection || !SelectionGuard.accepts(pendingConnection)) {
                 pendingToken=null; log(43,finalRead.reason==1?10:finalRead.reason); return;
             }
             subscribe(finalRead.controller); pendingToken=null; observe(finalRead.controller); offer(finalRead.controller);
@@ -347,8 +369,17 @@ final class SelectedObservationOwner implements Runnable {
     private void subscribe(MediaController actual) {
         releaseTarget(); verifiedToken=actual.getSessionToken(); observationEpoch++;
         Subscription next=new Subscription(actual,observationEpoch); subscription=next;
-        try { actual.registerCallback(next.callback,main); log(43,1); }
-        catch (RuntimeException unavailable) { subscription=null; verifiedToken=null; throw unavailable; }
+        try {
+            // Registration is not authority: read the same real identity/token again afterwards.
+            actual.registerCallback(next.callback,main);
+            Scan after=read(globalRequired(),verifiedToken);
+            if (after.reason!=1 || after.controller==null || !verifiedToken.equals(after.controller.getSessionToken())
+                    || restoredDisplay() && !displayState(after.controller.getPlaybackState())) {
+                releaseTarget(); verifiedToken=null; observationEpoch++; throw new IllegalStateException("observation changed during registration");
+            }
+            log(43,1);
+        }
+        catch (RuntimeException unavailable) { releaseTarget(); verifiedToken=null; throw unavailable; }
     }
     private void observe(MediaController actual) {
         MediaMetadata metadata=actual.getMetadata(); PlaybackState state=actual.getPlaybackState();
@@ -374,13 +405,26 @@ final class SelectedObservationOwner implements Runnable {
     }
     boolean valid(Proof proof, MediaController actual) {
         SelectionGuard.main();
-        if (!proofKey(proof) || proof.observation!=observationEpoch || proof.membership!=memberEpoch
+        if (!proofKey(proof) || !SelectionGuard.accepts(proof.connection) || proof.observation!=observationEpoch || proof.membership!=memberEpoch
                 || verifiedToken==null || !verifiedToken.equals(proof.token) || actual==null
                 || !actual.getSessionToken().equals(proof.token) || !SourceRuntime.cardLeaseCurrent(proof.card,true)) return false;
-        Scan facts=read(!explicitPublic,verifiedToken);
-        return facts.reason==1 && facts.controller!=null && facts.controller.getSessionToken().equals(proof.token);
+        try {
+        Scan facts=read(globalRequired(),verifiedToken);
+        return facts.reason==1 && facts.controller!=null && facts.controller.getSessionToken().equals(proof.token)
+                && proof.scope==(restoredDisplay()?RESTORED_DISPLAY:explicitPublic?EXPLICIT_PUBLIC:GLOBAL_FOLLOW)
+                && (proof.scope!=RESTORED_DISPLAY || displayState(facts.controller.getPlaybackState()));
+        } catch(RuntimeException unavailable) { return false; }
     }
     boolean seedPermitted(Proof proof) { return valid(proof,proof==null?null:proof.controller); }
+    /** The sole accepted reconnect: exact old stamp to the just-created same-selection UI connection. */
+    boolean reconnectProof(Proof proof,SelectionGuard.Stamp before,SelectionGuard.Stamp connected) {
+        SelectionGuard.main();
+        if(!proofKey(proof) || proof.connection!=before || proof.observation!=observationEpoch || proof.membership!=memberEpoch
+                || !SelectionGuard.accepts(connected) || connected.selectionEpoch!=before.selectionEpoch
+                || !connected.key.equals(before.key) || connected.connectionEpoch!=before.connectionEpoch+1) return false;
+        proof.connection=connected;
+        return valid(proof,proof.controller);
+    }
     private boolean permission() { return context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL")==PackageManager.PERMISSION_GRANTED; }
     private int selectedIdentity() {
         if (expectedUid<0 || expectedUpdated<0 || expectedInstalled<0 || packageRecheck) return 4;

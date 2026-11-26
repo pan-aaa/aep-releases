@@ -2847,7 +2847,7 @@
     },
     {
       "path": "metadata/feature-generation.json",
-      "sha256": "ea8e3e2bd82be74ab95202ca9bfae95c46855aa613911e017468958c32b822a2"
+      "sha256": "739d67f28b43b70c55b16c6f4908a9e0dbbe87c340915d169f90d087fc96bae8"
     },
     {
       "path": "metadata/feature-profiles.json",
@@ -2903,7 +2903,7 @@
     },
     {
       "path": "scripts/release_contract.py",
-      "sha256": "d835ab7a536b75bf26bd63b5c37bd346dff11e2b49fa932410956c0d2dc6377a"
+      "sha256": "70b014c049f0dd718162743ebaab40b41c580facb14099cf6775ddd64684285a"
     },
     {
       "path": "scripts/scope_source.py",

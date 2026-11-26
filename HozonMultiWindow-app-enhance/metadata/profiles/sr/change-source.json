@@ -3215,17 +3215,12 @@
     {
       "action": "edit",
       "afterSha256": "56b081438a5df2c8e6f29476536c58a8324dd8a29e6859371c61d99573cfe63a",
-      "beforeSha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852",
+      "beforeSha256": "72f890f4d5cd2a952ae48fe6e7ec17772bad684fc79bbb75c975c7d4eb9fc08e",
       "patch": {
-        "afterSha256": "56b081438a5df2c8e6f29476536c58a8324dd8a29e6859371c61d99573cfe63a",
-        "beforeSha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852",
-        "changedSignatures": [
-          "onProgressChanged(Landroid/widget/SeekBar;IZ)V",
-          "onStartTrackingTouch(Landroid/widget/SeekBar;)V",
-          "onStopTrackingTouch(Landroid/widget/SeekBar;)V"
-        ],
-        "deletedMethods": {},
+        "schemaVersion": 1,
         "kind": "smali",
+        "beforeSha256": "72f890f4d5cd2a952ae48fe6e7ec17772bad684fc79bbb75c975c7d4eb9fc08e",
+        "afterSha256": "56b081438a5df2c8e6f29476536c58a8324dd8a29e6859371c61d99573cfe63a",
         "oldStructure": [
           {
             "kind": "gap",
@@ -3241,7 +3236,7 @@
           },
           {
             "kind": "method:onProgressChanged(Landroid/widget/SeekBar;IZ)V",
-            "sha256": "73be2e2b986c3cff5ab93df6766ac1ca07763ee416a7215cd024ff08ddbc6ea7"
+            "sha256": "8bd8d75317e866bc3fa5aaf54541ef40a0dc7ff59da59f45142ccfc625ba7fea"
           },
           {
             "kind": "gap",
@@ -3260,60 +3255,65 @@
             "sha256": "1b4ca72768d8c518e7e2e92d2bce050dce41e52b5ce97dfd53303e49d378f3e5"
           }
         ],
-        "outsideAfterSha256": "3f03bacffd445cc70690a828f6198009d5c163486079a0ae294f108ea4ac193a",
-        "outsideBeforeSha256": "3f03bacffd445cc70690a828f6198009d5c163486079a0ae294f108ea4ac193a",
-        "schemaVersion": 1,
         "tokens": [
           {
-            "index": 0,
             "kind": "keep-gap",
+            "index": 0,
             "sha256": "8746d6dc369e1b6b142819524f44e20392d09d0b5372405a92ba688c9d949b07"
           },
           {
             "kind": "keep-method",
-            "sha256": "ff01af700d1b8c3f59f9f7d754c6aeb7b9af8be8e3a23a7cdbefe0fffc9b0ee3",
-            "signature": "<init>(Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;)V"
+            "signature": "<init>(Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;)V",
+            "sha256": "ff01af700d1b8c3f59f9f7d754c6aeb7b9af8be8e3a23a7cdbefe0fffc9b0ee3"
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "5800e7e6d375f02bfb2e5a8b9efe4f425781dc8c33ea7fb7cfe3c5c4dd8651d1"
           },
           {
+            "kind": "method-edit",
+            "signature": "onProgressChanged(Landroid/widget/SeekBar;IZ)V",
+            "beforeSha256": "8bd8d75317e866bc3fa5aaf54541ef40a0dc7ff59da59f45142ccfc625ba7fea",
             "afterSha256": "4c9c34f92a7c34b3fbb7ebefcedb55308698a2a0596952eadd73a881ec164966",
-            "beforeSha256": "73be2e2b986c3cff5ab93df6766ac1ca07763ee416a7215cd024ff08ddbc6ea7",
-            "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBwdWJsaWMgb25Qcm9ncmVzc0NoYW5nZWQoTGFuZHJvaWQvd2lkZ2V0L1NlZWtCYXI7SVopVgogICAgLmxvY2FscyAwCgogICAgaWYtZXF6IHAzLCA6Y29uZF8wCgogICAgLmxpbmUgMjg0CiAgICBpZ2V0LW9iamVjdCBwMSwgcDAsIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXIkNDstPnRoaXMkMDpMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOwoKICAgIGludm9rZS1zdGF0aWMge3AxfSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjstPmFjY2VzcyQyMDAoTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjspTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvZGF0YWJpbmRpbmcvRG9ja0NhcmRJdGVtTWVkaWFCaW5kaW5nOwoKICAgIG1vdmUtcmVzdWx0LW9iamVjdCBwMQoKICAgIGlnZXQtb2JqZWN0IHAxLCBwMSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvZGF0YWJpbmRpbmcvRG9ja0NhcmRJdGVtTWVkaWFCaW5kaW5nOy0+dHZQcm9ncmVzczpMY29tL2hvem9uYXV0by9jb21tb25iYXNlL3dpZGdldC9IelRleHRWaWV3OwoKICAgIGRpdi1pbnQvbGl0MTYgcDIsIHAyLCAweDNlOAoKICAgIGludC10by1sb25nIHAyLCBwMgoKICAgIGludm9rZS1zdGF0aWMge3AyLCBwM30sIExhbmRyb2lkL3RleHQvZm9ybWF0L0RhdGVVdGlsczstPmZvcm1hdEVsYXBzZWRUaW1lKEopTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHAyCgogICAgaW52b2tlLXZpcnR1YWwge3AxLCBwMn0sIExhbmRyb2lkL3dpZGdldC9UZXh0VmlldzstPnNldFRleHQoTGphdmEvbGFuZy9DaGFyU2VxdWVuY2U7KVYKCiAgICA6Y29uZF8wCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo=",
-            "signature": "onProgressChanged(Landroid/widget/SeekBar;IZ)V"
+            "payload": "Lm1ldGhvZCBwdWJsaWMgb25Qcm9ncmVzc0NoYW5nZWQoTGFuZHJvaWQvd2lkZ2V0L1NlZWtCYXI7SVopVgogICAgLmxvY2FscyAwCgogICAgaWYtZXF6IHAzLCA6Y29uZF8wCgogICAgLmxpbmUgMjg0CiAgICBpZ2V0LW9iamVjdCBwMSwgcDAsIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXIkNDstPnRoaXMkMDpMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOwoKICAgIGludm9rZS1zdGF0aWMge3AxfSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjstPmFjY2VzcyQyMDAoTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjspTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvZGF0YWJpbmRpbmcvRG9ja0NhcmRJdGVtTWVkaWFCaW5kaW5nOwoKICAgIG1vdmUtcmVzdWx0LW9iamVjdCBwMQoKICAgIGlnZXQtb2JqZWN0IHAxLCBwMSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvZGF0YWJpbmRpbmcvRG9ja0NhcmRJdGVtTWVkaWFCaW5kaW5nOy0+dHZQcm9ncmVzczpMY29tL2hvem9uYXV0by9jb21tb25iYXNlL3dpZGdldC9IelRleHRWaWV3OwoKICAgIGRpdi1pbnQvbGl0MTYgcDIsIHAyLCAweDNlOAoKICAgIGludC10by1sb25nIHAyLCBwMgoKICAgIGludm9rZS1zdGF0aWMge3AyLCBwM30sIExhbmRyb2lkL3RleHQvZm9ybWF0L0RhdGVVdGlsczstPmZvcm1hdEVsYXBzZWRUaW1lKEopTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHAyCgogICAgaW52b2tlLXZpcnR1YWwge3AxLCBwMn0sIExhbmRyb2lkL3dpZGdldC9UZXh0VmlldzstPnNldFRleHQoTGphdmEvbGFuZy9DaGFyU2VxdWVuY2U7KVYKCiAgICA6Y29uZF8wCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo="
           },
           {
-            "index": 2,
             "kind": "keep-gap",
+            "index": 2,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
-            "afterSha256": "21bc84f9110ffea8556f27aad1addcdd9418f4e29862350f1b81653668a9711b",
+            "kind": "method-edit",
+            "signature": "onStartTrackingTouch(Landroid/widget/SeekBar;)V",
             "beforeSha256": "81ffabf2bea41631956f9c788e1ec74889cb54764a541db2f0f14387d5aa03f5",
-            "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBwdWJsaWMgb25TdGFydFRyYWNraW5nVG91Y2goTGFuZHJvaWQvd2lkZ2V0L1NlZWtCYXI7KVYKICAgIC5sb2NhbHMgMQoKICAgIC5saW5lIDI5MAogICAgaWdldC1vYmplY3QgcDEsIHAwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyJDQ7LT50aGlzJDA6TGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjsKCiAgICBjb25zdC80IHYwLCAweDEKCiAgICBpbnZva2Utc3RhdGljIHtwMSwgdjB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOy0+YWNjZXNzJDQwMihMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyO1opWgoKICAgIHJldHVybi12b2lkCi5lbmQgbWV0aG9kCg==",
-            "signature": "onStartTrackingTouch(Landroid/widget/SeekBar;)V"
+            "afterSha256": "21bc84f9110ffea8556f27aad1addcdd9418f4e29862350f1b81653668a9711b",
+            "payload": "Lm1ldGhvZCBwdWJsaWMgb25TdGFydFRyYWNraW5nVG91Y2goTGFuZHJvaWQvd2lkZ2V0L1NlZWtCYXI7KVYKICAgIC5sb2NhbHMgMQoKICAgIC5saW5lIDI5MAogICAgaWdldC1vYmplY3QgcDEsIHAwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyJDQ7LT50aGlzJDA6TGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvRG9ja0NhcmRNZWRpYUhvbGRlcjsKCiAgICBjb25zdC80IHYwLCAweDEKCiAgICBpbnZva2Utc3RhdGljIHtwMSwgdjB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOy0+YWNjZXNzJDQwMihMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyO1opWgoKICAgIHJldHVybi12b2lkCi5lbmQgbWV0aG9kCg=="
           },
           {
-            "index": 2,
             "kind": "keep-gap",
+            "index": 2,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
-            "afterSha256": "99689c9b52b2320964bc505cbb589312171389964f306634a61476f616f4a1c0",
-            "beforeSha256": "1b4ca72768d8c518e7e2e92d2bce050dce41e52b5ce97dfd53303e49d378f3e5",
             "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBwdWJsaWMgb25TdG9wVHJhY2tpbmdUb3VjaChMYW5kcm9pZC93aWRnZXQvU2Vla0JhcjspVgogICAgLmxvY2FscyAzCgogICAgLmxpbmUgMjk1CiAgICBpZ2V0LW9iamVjdCB2MCwgcDAsIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXIkNDstPnRoaXMkMDpMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOwoKICAgIGNvbnN0LzQgdjEsIDB4MAoKICAgIGludm9rZS1zdGF0aWMge3YwLCB2MX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXI7LT5hY2Nlc3MkNDAyKExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXI7WilaCgogICAgLmxpbmUgMjk2CiAgICBpbnZva2Utc3RhdGljIHt9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjsKCiAgICBtb3ZlLXJlc3VsdC1vYmplY3QgdjAKCiAgICBpbnZva2UtdmlydHVhbCB7djB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjstPmdldEN1cnJlbnRTb3VyY2VUeXBlKClJCgogICAgbW92ZS1yZXN1bHQgdjAKCiAgICAubGluZSAyOTcKICAgIGludm9rZS12aXJ0dWFsIHtwMX0sIExhbmRyb2lkL3dpZGdldC9TZWVrQmFyOy0+Z2V0UHJvZ3Jlc3MoKUkKCiAgICBtb3ZlLXJlc3VsdCBwMQoKICAgIC5saW5lIDI5OAogICAgbmV3LWluc3RhbmNlIHYxLCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLWRpcmVjdCB7djF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT48aW5pdD4oKVYKCiAgICBjb25zdC1zdHJpbmcgdjIsICJvblN0b3BUcmFja2luZ1RvdWNoIHByb2dyZXNzPSIKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYyfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+YXBwZW5kKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLXZpcnR1YWwge3YxLCBwMX0sIExqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjstPmFwcGVuZChJKUxqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjsKCiAgICBpbnZva2UtdmlydHVhbCB7djF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT50b1N0cmluZygpTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYxCgogICAgY29uc3Qtc3RyaW5nIHYyLCAiRG9ja0NhcmRNZWRpYUhvbGRlciIKCiAgICBpbnZva2Utc3RhdGljIHt2MiwgdjF9LCBMY29tL2hvem9uYXV0by9jb21tb25iYXNlL3V0aWxzL0xvZ1V0aWxzOy0+ZChMamF2YS9sYW5nL1N0cmluZztMamF2YS9sYW5nL1N0cmluZzspVgoKICAgIC5saW5lIDI5OQogICAgaW52b2tlLXN0YXRpYyB7fSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvY2FyZGxpc3QvQ2FyZEJ1cmllZFBvaW50TWFuYWdlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9jYXJkbGlzdC9DYXJkQnVyaWVkUG9pbnRNYW5hZ2VyOwoKICAgIG1vdmUtcmVzdWx0LW9iamVjdCB2MQoKICAgIGNvbnN0LXN0cmluZyB2MiwgIlx1NjJkNlx1NTJhOFx1OGZkYlx1NWVhNlx1Njc2MSIKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYwLCB2Mn0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL2NhcmRsaXN0L0NhcmRCdXJpZWRQb2ludE1hbmFnZXI7LT5idXJpZWRNZWRpYUNhcmRDb250cm9sKElMamF2YS9sYW5nL1N0cmluZzspVgoKICAgIC5saW5lIDMwMAogICAgaW52b2tlLXN0YXRpYyB7fSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvTWVkaWFTdGF0dXNNYW5hZ2VyOy0+Z2V0SW5zdGFuY2UoKUxjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhU3RhdHVzTWFuYWdlcjsKCiAgICBtb3ZlLXJlc3VsdC1vYmplY3QgdjEKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYwLCBwMX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhU3RhdHVzTWFuYWdlcjstPmNvbnRyb2xNZWRpYVBvc2l0aW9uKElJKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo=",
-            "signature": "onStopTrackingTouch(Landroid/widget/SeekBar;)V"
+            "signature": "onStopTrackingTouch(Landroid/widget/SeekBar;)V",
+            "beforeSha256": "1b4ca72768d8c518e7e2e92d2bce050dce41e52b5ce97dfd53303e49d378f3e5",
+            "afterSha256": "99689c9b52b2320964bc505cbb589312171389964f306634a61476f616f4a1c0",
+            "payload": "Lm1ldGhvZCBwdWJsaWMgb25TdG9wVHJhY2tpbmdUb3VjaChMYW5kcm9pZC93aWRnZXQvU2Vla0JhcjspVgogICAgLmxvY2FscyAzCgogICAgLmxpbmUgMjk1CiAgICBpZ2V0LW9iamVjdCB2MCwgcDAsIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXIkNDstPnRoaXMkMDpMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9Eb2NrQ2FyZE1lZGlhSG9sZGVyOwoKICAgIGNvbnN0LzQgdjEsIDB4MAoKICAgIGludm9rZS1zdGF0aWMge3YwLCB2MX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXI7LT5hY2Nlc3MkNDAyKExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL0RvY2tDYXJkTWVkaWFIb2xkZXI7WilaCgogICAgLmxpbmUgMjk2CiAgICBpbnZva2Utc3RhdGljIHt9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjsKCiAgICBtb3ZlLXJlc3VsdC1vYmplY3QgdjAKCiAgICBpbnZva2UtdmlydHVhbCB7djB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0hlbHBlcjstPmdldEN1cnJlbnRTb3VyY2VUeXBlKClJCgogICAgbW92ZS1yZXN1bHQgdjAKCiAgICAubGluZSAyOTcKICAgIGludm9rZS12aXJ0dWFsIHtwMX0sIExhbmRyb2lkL3dpZGdldC9TZWVrQmFyOy0+Z2V0UHJvZ3Jlc3MoKUkKCiAgICBtb3ZlLXJlc3VsdCBwMQoKICAgIC5saW5lIDI5OAogICAgbmV3LWluc3RhbmNlIHYxLCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLWRpcmVjdCB7djF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT48aW5pdD4oKVYKCiAgICBjb25zdC1zdHJpbmcgdjIsICJvblN0b3BUcmFja2luZ1RvdWNoIHByb2dyZXNzPSIKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYyfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+YXBwZW5kKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLXZpcnR1YWwge3YxLCBwMX0sIExqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjstPmFwcGVuZChJKUxqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjsKCiAgICBpbnZva2UtdmlydHVhbCB7djF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT50b1N0cmluZygpTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYxCgogICAgY29uc3Qtc3RyaW5nIHYyLCAiRG9ja0NhcmRNZWRpYUhvbGRlciIKCiAgICBpbnZva2Utc3RhdGljIHt2MiwgdjF9LCBMY29tL2hvem9uYXV0by9jb21tb25iYXNlL3V0aWxzL0xvZ1V0aWxzOy0+ZChMamF2YS9sYW5nL1N0cmluZztMamF2YS9sYW5nL1N0cmluZzspVgoKICAgIC5saW5lIDI5OQogICAgaW52b2tlLXN0YXRpYyB7fSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvY2FyZGxpc3QvQ2FyZEJ1cmllZFBvaW50TWFuYWdlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9jYXJkbGlzdC9DYXJkQnVyaWVkUG9pbnRNYW5hZ2VyOwoKICAgIG1vdmUtcmVzdWx0LW9iamVjdCB2MQoKICAgIGNvbnN0LXN0cmluZyB2MiwgIlx1NjJkNlx1NTJhOFx1OGZkYlx1NWVhNlx1Njc2MSIKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYwLCB2Mn0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL2NhcmRsaXN0L0NhcmRCdXJpZWRQb2ludE1hbmFnZXI7LT5idXJpZWRNZWRpYUNhcmRDb250cm9sKElMamF2YS9sYW5nL1N0cmluZzspVgoKICAgIC5saW5lIDMwMAogICAgaW52b2tlLXN0YXRpYyB7fSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvTWVkaWFTdGF0dXNNYW5hZ2VyOy0+Z2V0SW5zdGFuY2UoKUxjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhU3RhdHVzTWFuYWdlcjsKCiAgICBtb3ZlLXJlc3VsdC1vYmplY3QgdjEKCiAgICBpbnZva2UtdmlydHVhbCB7djEsIHYwLCBwMX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhU3RhdHVzTWFuYWdlcjstPmNvbnRyb2xNZWRpYVBvc2l0aW9uKElJKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo="
           }
         ],
+        "deletedMethods": {},
         "unchangedMethods": {
           "method:<init>(Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;)V": "ff01af700d1b8c3f59f9f7d754c6aeb7b9af8be8e3a23a7cdbefe0fffc9b0ee3"
-        }
+        },
+        "changedSignatures": [
+          "onProgressChanged(Landroid/widget/SeekBar;IZ)V",
+          "onStartTrackingTouch(Landroid/widget/SeekBar;)V",
+          "onStopTrackingTouch(Landroid/widget/SeekBar;)V"
+        ],
+        "outsideBeforeSha256": "3f03bacffd445cc70690a828f6198009d5c163486079a0ae294f108ea4ac193a",
+        "outsideAfterSha256": "3f03bacffd445cc70690a828f6198009d5c163486079a0ae294f108ea4ac193a"
       },
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali"
     },
@@ -6767,17 +6767,12 @@
     {
       "action": "edit",
       "afterSha256": "4dae8f85561e7cd62fabdc0b68fa2065707b203a635be61051bb049798d65260",
-      "beforeSha256": "c851bb0ba579e6143ac475b0f0b2bb65d51dc5de5b46baadbbd4935bb6ef4fa0",
+      "beforeSha256": "b567292f19ca9bf993794b7e7516a23ac71b736836dd3b0a040cd0255e92eb52",
       "patch": {
-        "afterSha256": "4dae8f85561e7cd62fabdc0b68fa2065707b203a635be61051bb049798d65260",
-        "beforeSha256": "c851bb0ba579e6143ac475b0f0b2bb65d51dc5de5b46baadbbd4935bb6ef4fa0",
-        "changedSignatures": [
-          "<init>(Landroid/content/Context;)V",
-          "lambda$onBindViewHolder$0(ILandroid/view/View;)V",
-          "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
-        ],
-        "deletedMethods": {},
+        "schemaVersion": 1,
         "kind": "smali",
+        "beforeSha256": "b567292f19ca9bf993794b7e7516a23ac71b736836dd3b0a040cd0255e92eb52",
+        "afterSha256": "4dae8f85561e7cd62fabdc0b68fa2065707b203a635be61051bb049798d65260",
         "oldStructure": [
           {
             "kind": "gap",
@@ -6793,7 +6788,7 @@
           },
           {
             "kind": "method:lambda$onBindViewHolder$0(ILandroid/view/View;)V",
-            "sha256": "b492cbc76ccc98627791bed10599401e415fac63bb09cad271dffe0b83acc2e3"
+            "sha256": "b45ebe17b8fab6e217e025cd8f9afefc42f3189bb74f7c859fbd9ff2ba42eea7"
           },
           {
             "kind": "gap",
@@ -6825,7 +6820,7 @@
           },
           {
             "kind": "method:onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V",
-            "sha256": "e12d83785b10440a5af91a0072616aa8be68ae1f252d76575d21e69162737ac2"
+            "sha256": "084b95cc88e15734c5570351bfcd4dd28fb15318b0260fccb8d88d386175d6b2"
           },
           {
             "kind": "gap",
@@ -6844,104 +6839,109 @@
             "sha256": "50fc49cbe860676593b51e98f5fe6d9617b38f18115f358c7b62ce408131f43a"
           }
         ],
-        "outsideAfterSha256": "4af20018e123aa768ef91f95b5e2b37076949557d51c057074ae736474e3359d",
-        "outsideBeforeSha256": "21a8d061819c41332a2612c8a6984e5ef4088e0981c0c11ffbdea43fcbb7e056",
-        "schemaVersion": 1,
         "tokens": [
           {
-            "afterSha256": "b46c0b478bb4fded38c14f0860fe9788b2eab712678b977e956b1c1aa3d08b09",
             "kind": "outside-method-edit",
+            "afterSha256": "b46c0b478bb4fded38c14f0860fe9788b2eab712678b977e956b1c1aa3d08b09",
             "payload": "LmNsYXNzIHB1YmxpYyBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXI7Ci5zdXBlciBMYW5kcm9pZHgvcmVjeWNsZXJ2aWV3L3dpZGdldC9SZWN5Y2xlclZpZXckQWRhcHRlcjsKLnNvdXJjZSAiU291bmRJY29uVmlld0FkYXB0ZXIuamF2YSIKCgojIGFubm90YXRpb25zCi5hbm5vdGF0aW9uIHN5c3RlbSBMZGFsdmlrL2Fubm90YXRpb24vTWVtYmVyQ2xhc3NlczsKICAgIHZhbHVlID0gewogICAgICAgIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL3ZvaWNlYW5pbS9Tb3VuZEljb25WaWV3QWRhcHRlciRTb3VuZEljb25DYWxsQmFjazsKICAgIH0KLmVuZCBhbm5vdGF0aW9uCgouYW5ub3RhdGlvbiBzeXN0ZW0gTGRhbHZpay9hbm5vdGF0aW9uL1NpZ25hdHVyZTsKICAgIHZhbHVlID0gewogICAgICAgICJMYW5kcm9pZHgvcmVjeWNsZXJ2aWV3L3dpZGdldC9SZWN5Y2xlclZpZXckQWRhcHRlcjwiLAogICAgICAgICJMYW5kcm9pZHgvcmVjeWNsZXJ2aWV3L3dpZGdldC9SZWN5Y2xlclZpZXckVmlld0hvbGRlcjsiLAogICAgICAgICI+OyIKICAgIH0KLmVuZCBhbm5vdGF0aW9uCgoKIyBzdGF0aWMgZmllbGRzCi5maWVsZCBwdWJsaWMgc3RhdGljIGljb25DYWxsQmFjazpMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXIkU291bmRJY29uQ2FsbEJhY2s7CgoKIyBpbnN0YW5jZSBmaWVsZHMKLmZpZWxkIHByaXZhdGUgaWNvbkxpc3Q6TGphdmEvdXRpbC9MaXN0OwogICAgLmFubm90YXRpb24gc3lzdGVtIExkYWx2aWsvYW5ub3RhdGlvbi9TaWduYXR1cmU7CiAgICAgICAgdmFsdWUgPSB7CiAgICAgICAgICAgICJMamF2YS91dGlsL0xpc3Q8IiwKICAgICAgICAgICAgIkxjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL3ZvaWNlYW5pbS9Tb3VuZEljb25CZWFuOyIsCiAgICAgICAgICAgICI+OyIKICAgICAgICB9CiAgICAuZW5kIGFubm90YXRpb24KLmVuZCBmaWVsZAoKCiMgZGlyZWN0IG1ldGhvZHMK"
           },
           {
-            "afterSha256": "bdd9a16fe9ec4737089e2e0337005b9797729e1977907ab360ca03a413eece5d",
-            "beforeSha256": "604a1841bf2b1ea4fa4574d0477a85d9001003ac56dbdc516e6cf22c0ef3d6b2",
             "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBwdWJsaWMgY29uc3RydWN0b3IgPGluaXQ+KExhbmRyb2lkL2NvbnRlbnQvQ29udGV4dDspVgogICAgLmxvY2FscyAwCgogICAgLmxpbmUgMjUKICAgIGludm9rZS1kaXJlY3Qge3AwfSwgTGFuZHJvaWR4L3JlY3ljbGVydmlldy93aWRnZXQvUmVjeWNsZXJWaWV3JEFkYXB0ZXI7LT48aW5pdD4oKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo=",
-            "signature": "<init>(Landroid/content/Context;)V"
+            "signature": "<init>(Landroid/content/Context;)V",
+            "beforeSha256": "604a1841bf2b1ea4fa4574d0477a85d9001003ac56dbdc516e6cf22c0ef3d6b2",
+            "afterSha256": "bdd9a16fe9ec4737089e2e0337005b9797729e1977907ab360ca03a413eece5d",
+            "payload": "Lm1ldGhvZCBwdWJsaWMgY29uc3RydWN0b3IgPGluaXQ+KExhbmRyb2lkL2NvbnRlbnQvQ29udGV4dDspVgogICAgLmxvY2FscyAwCgogICAgLmxpbmUgMjUKICAgIGludm9rZS1kaXJlY3Qge3AwfSwgTGFuZHJvaWR4L3JlY3ljbGVydmlldy93aWRnZXQvUmVjeWNsZXJWaWV3JEFkYXB0ZXI7LT48aW5pdD4oKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo="
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
-            "afterSha256": "47ba793abb69238a67b26f09b611412a3a97de2cbeef8eabcdceee29740a1358",
-            "beforeSha256": "b492cbc76ccc98627791bed10599401e415fac63bb09cad271dffe0b83acc2e3",
             "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBzdGF0aWMgc3ludGhldGljIGxhbWJkYSRvbkJpbmRWaWV3SG9sZGVyJDAoSUxhbmRyb2lkL3ZpZXcvVmlldzspVgogICAgLmxvY2FscyAxCgogICAgLmxpbmUgNTEKICAgIG5ldy1pbnN0YW5jZSBwMSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOwoKICAgIGludm9rZS1kaXJlY3Qge3AxfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+PGluaXQ+KClWCgogICAgY29uc3Qtc3RyaW5nIHYwLCAic2VsZWN0IHNvdW5kIGluZGV4OiIKCiAgICBpbnZva2UtdmlydHVhbCB7cDEsIHYwfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+YXBwZW5kKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLXZpcnR1YWwge3AxLCBwMH0sIExqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjstPmFwcGVuZChJKUxqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjsKCiAgICBpbnZva2UtdmlydHVhbCB7cDF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT50b1N0cmluZygpTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHAxCgogICAgY29uc3Qtc3RyaW5nIHYwLCAiU291bmRJY29uVmlld0FkYXB0ZXIiCgogICAgaW52b2tlLXN0YXRpYyB7djAsIHAxfSwgTGNvbS9ob3pvbmF1dG8vY29tbW9uYmFzZS91dGlscy9Mb2dVdGlsczstPmQoTGphdmEvbGFuZy9TdHJpbmc7TGphdmEvbGFuZy9TdHJpbmc7KVYKCiAgICBpZi1uZXogcDAsIDpjb25kXzAKCiAgICByZXR1cm4tdm9pZAoKICAgIC5saW5lIDUzCiAgICA6Y29uZF8wCiAgICBzZ2V0LW9iamVjdCBwMSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvblZpZXdBZGFwdGVyOy0+aWNvbkNhbGxCYWNrOkxjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL3ZvaWNlYW5pbS9Tb3VuZEljb25WaWV3QWRhcHRlciRTb3VuZEljb25DYWxsQmFjazsKCiAgICBpbnZva2UtaW50ZXJmYWNlIHtwMSwgcDB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXIkU291bmRJY29uQ2FsbEJhY2s7LT5vblNvdW5kVHlwZVNlbGVjdChJKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo=",
-            "signature": "lambda$onBindViewHolder$0(ILandroid/view/View;)V"
+            "signature": "lambda$onBindViewHolder$0(ILandroid/view/View;)V",
+            "beforeSha256": "b45ebe17b8fab6e217e025cd8f9afefc42f3189bb74f7c859fbd9ff2ba42eea7",
+            "afterSha256": "47ba793abb69238a67b26f09b611412a3a97de2cbeef8eabcdceee29740a1358",
+            "payload": "Lm1ldGhvZCBzdGF0aWMgc3ludGhldGljIGxhbWJkYSRvbkJpbmRWaWV3SG9sZGVyJDAoSUxhbmRyb2lkL3ZpZXcvVmlldzspVgogICAgLmxvY2FscyAxCgogICAgLmxpbmUgNTEKICAgIG5ldy1pbnN0YW5jZSBwMSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOwoKICAgIGludm9rZS1kaXJlY3Qge3AxfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+PGluaXQ+KClWCgogICAgY29uc3Qtc3RyaW5nIHYwLCAic2VsZWN0IHNvdW5kIGluZGV4OiIKCiAgICBpbnZva2UtdmlydHVhbCB7cDEsIHYwfSwgTGphdmEvbGFuZy9TdHJpbmdCdWlsZGVyOy0+YXBwZW5kKExqYXZhL2xhbmcvU3RyaW5nOylMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7CgogICAgaW52b2tlLXZpcnR1YWwge3AxLCBwMH0sIExqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjstPmFwcGVuZChJKUxqYXZhL2xhbmcvU3RyaW5nQnVpbGRlcjsKCiAgICBpbnZva2UtdmlydHVhbCB7cDF9LCBMamF2YS9sYW5nL1N0cmluZ0J1aWxkZXI7LT50b1N0cmluZygpTGphdmEvbGFuZy9TdHJpbmc7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHAxCgogICAgY29uc3Qtc3RyaW5nIHYwLCAiU291bmRJY29uVmlld0FkYXB0ZXIiCgogICAgaW52b2tlLXN0YXRpYyB7djAsIHAxfSwgTGNvbS9ob3pvbmF1dG8vY29tbW9uYmFzZS91dGlscy9Mb2dVdGlsczstPmQoTGphdmEvbGFuZy9TdHJpbmc7TGphdmEvbGFuZy9TdHJpbmc7KVYKCiAgICBpZi1uZXogcDAsIDpjb25kXzAKCiAgICByZXR1cm4tdm9pZAoKICAgIC5saW5lIDUzCiAgICA6Y29uZF8wCiAgICBzZ2V0LW9iamVjdCBwMSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvblZpZXdBZGFwdGVyOy0+aWNvbkNhbGxCYWNrOkxjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL3ZvaWNlYW5pbS9Tb3VuZEljb25WaWV3QWRhcHRlciRTb3VuZEljb25DYWxsQmFjazsKCiAgICBpbnZva2UtaW50ZXJmYWNlIHtwMSwgcDB9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXIkU291bmRJY29uQ2FsbEJhY2s7LT5vblNvdW5kVHlwZVNlbGVjdChJKVYKCiAgICByZXR1cm4tdm9pZAouZW5kIG1ldGhvZAo="
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
             "kind": "keep-method",
-            "sha256": "fea0379f69d0934c3abffd1c95d203da6c6b4bb80e22bb12149e2f102962da0a",
-            "signature": "setSoundIconCallBack(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;)V"
+            "signature": "setSoundIconCallBack(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;)V",
+            "sha256": "fea0379f69d0934c3abffd1c95d203da6c6b4bb80e22bb12149e2f102962da0a"
           },
           {
-            "index": 3,
             "kind": "keep-gap",
+            "index": 3,
             "sha256": "5800e7e6d375f02bfb2e5a8b9efe4f425781dc8c33ea7fb7cfe3c5c4dd8651d1"
           },
           {
             "kind": "keep-method",
-            "sha256": "fe1fead8b04d016d3ab0205934e9ecb61aa27a29104bbc45d8fe9f7effce9761",
-            "signature": "getItemCount()I"
+            "signature": "getItemCount()I",
+            "sha256": "fe1fead8b04d016d3ab0205934e9ecb61aa27a29104bbc45d8fe9f7effce9761"
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
             "kind": "keep-method",
-            "sha256": "ca2685ebd2feb8f9b026a2a30888ed50c231a45237409abce54b846822e10329",
-            "signature": "getItemViewType(I)I"
+            "signature": "getItemViewType(I)I",
+            "sha256": "ca2685ebd2feb8f9b026a2a30888ed50c231a45237409abce54b846822e10329"
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
-            "afterSha256": "29dcc1cf5ebd9cfd4a850ec75c33bc447d728be1abee04476416b66870478b66",
-            "beforeSha256": "e12d83785b10440a5af91a0072616aa8be68ae1f252d76575d21e69162737ac2",
             "kind": "method-edit",
-            "payload": "Lm1ldGhvZCBwdWJsaWMgb25CaW5kVmlld0hvbGRlcihMYW5kcm9pZHgvcmVjeWNsZXJ2aWV3L3dpZGdldC9SZWN5Y2xlclZpZXckVmlld0hvbGRlcjtJKVYKICAgIC5sb2NhbHMgMgoKICAgIC5saW5lIDQ3CiAgICBpZ2V0LW9iamVjdCBwMSwgcDEsIExhbmRyb2lkeC9yZWN5Y2xlcnZpZXcvd2lkZ2V0L1JlY3ljbGVyVmlldyRWaWV3SG9sZGVyOy0+aXRlbVZpZXc6TGFuZHJvaWQvdmlldy9WaWV3OwoKICAgIGNoZWNrLWNhc3QgcDEsIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7CgogICAgLmxpbmUgNDgKICAgIGludm9rZS1zdGF0aWMge30sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhTWFuYWdlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9NZWRpYU1hbmFnZXI7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYwCgogICAgaWdldC1vYmplY3QgdjEsIHAwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXI7LT5pY29uTGlzdDpMamF2YS91dGlsL0xpc3Q7CgogICAgaW52b2tlLWludGVyZmFjZSB7djEsIHAyfSwgTGphdmEvdXRpbC9MaXN0Oy0+Z2V0KEkpTGphdmEvbGFuZy9PYmplY3Q7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYxCgogICAgY2hlY2stY2FzdCB2MSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvbkJlYW47CgogICAgaW52b2tlLXZpcnR1YWwge3YxfSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvbkJlYW47LT5nZXRNZWRpYVNvdXJjZSgpSQoKICAgIG1vdmUtcmVzdWx0IHYxCgogICAgaW52b2tlLXZpcnR1YWwge3YwLCB2MX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhTWFuYWdlcjstPmdldFNvdXJjZVJlc0lkKEkpSQoKICAgIG1vdmUtcmVzdWx0IHYwCgogICAgaW52b2tlLXZpcnR1YWwge3AxLCB2MH0sIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7LT5zZXRJbWFnZVJlc291cmNlKEkpVgoKICAgIGlmLW5leiBwMiwgOmNvbmRfMAoKICAgIGNvbnN0L2hpZ2gxNiB2MCwgMHgzZjgwMDAwMCAgICAjIDEuMGYKCiAgICBnb3RvIDpnb3RvXzAKCiAgICA6Y29uZF8wCiAgICBjb25zdCB2MCwgMHgzZTk5OTk5YSAgICAjIDAuM2YKCiAgICAubGluZSA0OQogICAgOmdvdG9fMAogICAgaW52b2tlLXZpcnR1YWwge3AxLCB2MH0sIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7LT5zZXRBbHBoYShGKVYKCiAgICAubGluZSA1MAogICAgbmV3LWluc3RhbmNlIHYwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vLSQkTGFtYmRhJFNvdW5kSWNvblZpZXdBZGFwdGVyJEl0TVJGcnQzcjRxOEw2WnpJS1lCLVdDeWF2MDsKCiAgICBpbnZva2UtZGlyZWN0IHt2MCwgcDJ9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vLSQkTGFtYmRhJFNvdW5kSWNvblZpZXdBZGFwdGVyJEl0TVJGcnQzcjRxOEw2WnpJS1lCLVdDeWF2MDstPjxpbml0PihJKVYKCiAgICBpbnZva2UtdmlydHVhbCB7cDEsIHYwfSwgTGFuZHJvaWQvd2lkZ2V0L0ltYWdlVmlldzstPnNldE9uQ2xpY2tMaXN0ZW5lcihMYW5kcm9pZC92aWV3L1ZpZXckT25DbGlja0xpc3RlbmVyOylWCgogICAgcmV0dXJuLXZvaWQKLmVuZCBtZXRob2QK",
-            "signature": "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
+            "signature": "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V",
+            "beforeSha256": "084b95cc88e15734c5570351bfcd4dd28fb15318b0260fccb8d88d386175d6b2",
+            "afterSha256": "29dcc1cf5ebd9cfd4a850ec75c33bc447d728be1abee04476416b66870478b66",
+            "payload": "Lm1ldGhvZCBwdWJsaWMgb25CaW5kVmlld0hvbGRlcihMYW5kcm9pZHgvcmVjeWNsZXJ2aWV3L3dpZGdldC9SZWN5Y2xlclZpZXckVmlld0hvbGRlcjtJKVYKICAgIC5sb2NhbHMgMgoKICAgIC5saW5lIDQ3CiAgICBpZ2V0LW9iamVjdCBwMSwgcDEsIExhbmRyb2lkeC9yZWN5Y2xlcnZpZXcvd2lkZ2V0L1JlY3ljbGVyVmlldyRWaWV3SG9sZGVyOy0+aXRlbVZpZXc6TGFuZHJvaWQvdmlldy9WaWV3OwoKICAgIGNoZWNrLWNhc3QgcDEsIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7CgogICAgLmxpbmUgNDgKICAgIGludm9rZS1zdGF0aWMge30sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhTWFuYWdlcjstPmdldEluc3RhbmNlKClMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS9NZWRpYU1hbmFnZXI7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYwCgogICAgaWdldC1vYmplY3QgdjEsIHAwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vU291bmRJY29uVmlld0FkYXB0ZXI7LT5pY29uTGlzdDpMamF2YS91dGlsL0xpc3Q7CgogICAgaW52b2tlLWludGVyZmFjZSB7djEsIHAyfSwgTGphdmEvdXRpbC9MaXN0Oy0+Z2V0KEkpTGphdmEvbGFuZy9PYmplY3Q7CgogICAgbW92ZS1yZXN1bHQtb2JqZWN0IHYxCgogICAgY2hlY2stY2FzdCB2MSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvbkJlYW47CgogICAgaW52b2tlLXZpcnR1YWwge3YxfSwgTGNvbS9ob3pvbmF1dG8vbmV0YWhvbWUvZG9ja2NhcmQvbWVkaWEvdm9pY2VhbmltL1NvdW5kSWNvbkJlYW47LT5nZXRNZWRpYVNvdXJjZSgpSQoKICAgIG1vdmUtcmVzdWx0IHYxCgogICAgaW52b2tlLXZpcnR1YWwge3YwLCB2MX0sIExjb20vaG96b25hdXRvL25ldGFob21lL2RvY2tjYXJkL21lZGlhL01lZGlhTWFuYWdlcjstPmdldFNvdXJjZVJlc0lkKEkpSQoKICAgIG1vdmUtcmVzdWx0IHYwCgogICAgaW52b2tlLXZpcnR1YWwge3AxLCB2MH0sIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7LT5zZXRJbWFnZVJlc291cmNlKEkpVgoKICAgIGlmLW5leiBwMiwgOmNvbmRfMAoKICAgIGNvbnN0L2hpZ2gxNiB2MCwgMHgzZjgwMDAwMCAgICAjIDEuMGYKCiAgICBnb3RvIDpnb3RvXzAKCiAgICA6Y29uZF8wCiAgICBjb25zdCB2MCwgMHgzZTk5OTk5YSAgICAjIDAuM2YKCiAgICAubGluZSA0OQogICAgOmdvdG9fMAogICAgaW52b2tlLXZpcnR1YWwge3AxLCB2MH0sIExhbmRyb2lkL3dpZGdldC9JbWFnZVZpZXc7LT5zZXRBbHBoYShGKVYKCiAgICAubGluZSA1MAogICAgbmV3LWluc3RhbmNlIHYwLCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vLSQkTGFtYmRhJFNvdW5kSWNvblZpZXdBZGFwdGVyJEl0TVJGcnQzcjRxOEw2WnpJS1lCLVdDeWF2MDsKCiAgICBpbnZva2UtZGlyZWN0IHt2MCwgcDJ9LCBMY29tL2hvem9uYXV0by9uZXRhaG9tZS9kb2NrY2FyZC9tZWRpYS92b2ljZWFuaW0vLSQkTGFtYmRhJFNvdW5kSWNvblZpZXdBZGFwdGVyJEl0TVJGcnQzcjRxOEw2WnpJS1lCLVdDeWF2MDstPjxpbml0PihJKVYKCiAgICBpbnZva2UtdmlydHVhbCB7cDEsIHYwfSwgTGFuZHJvaWQvd2lkZ2V0L0ltYWdlVmlldzstPnNldE9uQ2xpY2tMaXN0ZW5lcihMYW5kcm9pZC92aWV3L1ZpZXckT25DbGlja0xpc3RlbmVyOylWCgogICAgcmV0dXJuLXZvaWQKLmVuZCBtZXRob2QK"
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
             "kind": "keep-method",
-            "sha256": "2c88fe80d9ba8e066de932e1a2befeeef5ec45e98acd8179d6083ff89346f690",
-            "signature": "onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;"
+            "signature": "onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;",
+            "sha256": "2c88fe80d9ba8e066de932e1a2befeeef5ec45e98acd8179d6083ff89346f690"
           },
           {
-            "index": 1,
             "kind": "keep-gap",
+            "index": 1,
             "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
           },
           {
             "kind": "keep-method",
-            "sha256": "50fc49cbe860676593b51e98f5fe6d9617b38f18115f358c7b62ce408131f43a",
-            "signature": "setData(Ljava/util/List;)V"
+            "signature": "setData(Ljava/util/List;)V",
+            "sha256": "50fc49cbe860676593b51e98f5fe6d9617b38f18115f358c7b62ce408131f43a"
           }
         ],
+        "deletedMethods": {},
         "unchangedMethods": {
+          "method:setSoundIconCallBack(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;)V": "fea0379f69d0934c3abffd1c95d203da6c6b4bb80e22bb12149e2f102962da0a",
           "method:getItemCount()I": "fe1fead8b04d016d3ab0205934e9ecb61aa27a29104bbc45d8fe9f7effce9761",
           "method:getItemViewType(I)I": "ca2685ebd2feb8f9b026a2a30888ed50c231a45237409abce54b846822e10329",
           "method:onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;": "2c88fe80d9ba8e066de932e1a2befeeef5ec45e98acd8179d6083ff89346f690",
-          "method:setData(Ljava/util/List;)V": "50fc49cbe860676593b51e98f5fe6d9617b38f18115f358c7b62ce408131f43a",
-          "method:setSoundIconCallBack(Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;)V": "fea0379f69d0934c3abffd1c95d203da6c6b4bb80e22bb12149e2f102962da0a"
-        }
+          "method:setData(Ljava/util/List;)V": "50fc49cbe860676593b51e98f5fe6d9617b38f18115f358c7b62ce408131f43a"
+        },
+        "changedSignatures": [
+          "<init>(Landroid/content/Context;)V",
+          "lambda$onBindViewHolder$0(ILandroid/view/View;)V",
+          "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V"
+        ],
+        "outsideBeforeSha256": "21a8d061819c41332a2612c8a6984e5ef4088e0981c0c11ffbdea43fcbb7e056",
+        "outsideAfterSha256": "4af20018e123aa768ef91f95b5e2b37076949557d51c057074ae736474e3359d"
       },
       "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali"
     },
@@ -10208,7 +10208,7 @@
   "tools": {
     "profile_transaction.py": "f81a87190c854fd51137831ac8b8364122b8238e5cb071f686356bd3a9015062",
     "baseline_patch.py": "647abc208322fe65994e7235aa95c463cfe4fe4656f7b136f1ffe43887dacd5d",
-    "release_contract.py": "d835ab7a536b75bf26bd63b5c37bd346dff11e2b49fa932410956c0d2dc6377a",
+    "release_contract.py": "70b014c049f0dd718162743ebaab40b41c580facb14099cf6775ddd64684285a",
     "feature_profiles.py": "9795762eed2296605ab75254eaa5e09adea4480c3fb92452df54de0892972c30",
     "source_layout.py": "5cfcc679c80bf50199170b927b96c4a876ebcb9b5f940c6260cccad19458881e",
     "snapshot_log_methods.py": "7e82f68564be6dc9924922b4d876d19f10636297de262bee98fa4f113c009f0c"

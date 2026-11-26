@@ -151,7 +151,7 @@ final class NetaControls {
             }
         } catch(RuntimeException failed){invalidate(NetaControlDiagnostics.MALFORMED);}
     }
-    boolean click(boolean favorite) {
+    boolean click(boolean favorite,BrowserSession route,SourceRuntime.UiControlProof proof) {
         SelectionGuard.main();
         if(!endpoint || !registered || !gate()){log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.IDENTITY,favorite?3:4);return false;}
         if(pending!=null){log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.BUSY,favorite?3:4);return false;}
@@ -170,11 +170,15 @@ final class NetaControls {
         try {
             NetaControlState live=NetaControlState.read(controller.getMetadata());
             if(!gate() || !before.sameValues(live)){refresh(false);log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.STALE,favorite?3:4);return false;}
-            return favorite?send(before.favorite==1?"unfavorite":"favorite",3,null,before.favorite==1?0:1)
-                    :send("set_mode",4,NetaControlState.nextMode(before.mode),-1);
+            return favorite?send(before.favorite==1?"unfavorite":"favorite",3,null,before.favorite==1?0:1,route,proof)
+                    :send("set_mode",4,NetaControlState.nextMode(before.mode),-1,route,proof);
         } catch(RuntimeException unavailable){invalidate(NetaControlDiagnostics.SESSION);return false;}
     }
     private boolean send(String command,int code,String mode,int favorite) {
+        // Automatic query/reply paths cannot upgrade into a write.
+        return code<=2 && send(command,code,mode,favorite,null,null);
+    }
+    private boolean send(String command,int code,String mode,int favorite,BrowserSession route,SourceRuntime.UiControlProof proof) {
         if(closed || pending!=null || !registered || !gate() || !endpoint())return false;
         try {
             if(code>=3 && !state.sameValues(NetaControlState.read(controller.getMetadata()))) {
@@ -190,7 +194,11 @@ final class NetaControls {
         if(mode!=null)request.putExtra("mode",mode);
         main.postDelayed(timeout,3000L);
         log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.OBSERVED,code);
-        try { context.sendBroadcast(request);log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.DISPATCHED,code);changed();return true; }
+        try {
+            // Final write gate, after track/endpoint/pending binding and immediately before the side effect.
+            if(code>=3 && (route==null || !route.authorizeNetaWrite(proof,code))) { cancelPending(); changed(); return false; }
+            context.sendBroadcast(request);log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.DISPATCHED,code);changed();return true;
+        }
         catch(RuntimeException failed){log(NetaControlDiagnostics.REQUEST,NetaControlDiagnostics.ERROR,code);finish();return false;}
     }
     private void receive(Intent intent) {

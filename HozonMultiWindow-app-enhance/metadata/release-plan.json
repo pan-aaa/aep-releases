@@ -1412,7 +1412,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
       "beforeSha256": "794e306a613dbc563f95eb7bfd4f9c7c5fcf932ffc0ef36f1daa8a1e63937791",
-      "afterSha256": "67cac89a002cddf86f111c2a493a2b1b382a673c3c6082348b0b2aa5d4894852",
+      "afterSha256": "72f890f4d5cd2a952ae48fe6e7ec17772bad684fc79bbb75c975c7d4eb9fc08e",
       "beforeFile": "metadata/release-preimages/multiwindow-05.33.33-20261106-185723972/smali_classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.smali",
       "methods": [
         {
@@ -1423,7 +1423,7 @@
         {
           "signature": "onProgressChanged(Landroid/widget/SeekBar;IZ)V",
           "beforeSha256": "7a323bef1146a7026a9b16fb1431300ea8fee66332a9d86f01750f41c5fc4988",
-          "afterSha256": "73be2e2b986c3cff5ab93df6766ac1ca07763ee416a7215cd024ff08ddbc6ea7"
+          "afterSha256": "8bd8d75317e866bc3fa5aaf54541ef40a0dc7ff59da59f45142ccfc625ba7fea"
         },
         {
           "signature": "onStartTrackingTouch(Landroid/widget/SeekBar;)V",
@@ -3337,7 +3337,7 @@
     {
       "path": "smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
       "beforeSha256": "b75f563dc09bb21a081ff50719fe178ea602c65b8c0adaaa124cdb754fe36829",
-      "afterSha256": "c851bb0ba579e6143ac475b0f0b2bb65d51dc5de5b46baadbbd4935bb6ef4fa0",
+      "afterSha256": "b567292f19ca9bf993794b7e7516a23ac71b736836dd3b0a040cd0255e92eb52",
       "beforeFile": "metadata/release-preimages/multiwindow-05.33.33-20261106-185723972/smali_classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter.smali",
       "methods": [
         {
@@ -3358,12 +3358,12 @@
         {
           "signature": "lambda$onBindViewHolder$0(ILandroid/view/View;)V",
           "beforeSha256": "d47e9454b92ce26180e364038aea0da56142b22fdc1054ec89e1d076e16fe6b4",
-          "afterSha256": "b492cbc76ccc98627791bed10599401e415fac63bb09cad271dffe0b83acc2e3"
+          "afterSha256": "b45ebe17b8fab6e217e025cd8f9afefc42f3189bb74f7c859fbd9ff2ba42eea7"
         },
         {
           "signature": "onBindViewHolder(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;I)V",
           "beforeSha256": "69e3ab37eaeb7026612756d535a5f9f6fa1e73440881030ecb29d139ba594c71",
-          "afterSha256": "e12d83785b10440a5af91a0072616aa8be68ae1f252d76575d21e69162737ac2"
+          "afterSha256": "084b95cc88e15734c5570351bfcd4dd28fb15318b0260fccb8d88d386175d6b2"
         },
         {
           "signature": "onCreateViewHolder(Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;",
@@ -4107,7 +4107,7 @@
     },
     {
       "path": "scripts/release_contract.py",
-      "sha256": "d835ab7a536b75bf26bd63b5c37bd346dff11e2b49fa932410956c0d2dc6377a"
+      "sha256": "70b014c049f0dd718162743ebaab40b41c580facb14099cf6775ddd64684285a"
     },
     {
       "path": "scripts/scope_source.py",

@@ -51,6 +51,10 @@
     :selected_seek_view_current
     if-eqz p3, :cond_0
 
+    # Preserve framework progress/fromUser before the existing formatting overwrites p1/p2/p3.
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
+    invoke-static {v0, p1, p2, p3}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->noteSeekFromUser(Ljava/lang/Object;Landroid/widget/SeekBar;IZ)V
+
     .line 284
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4;->this$0:Lcom/hozonauto/netahome/dockcard/media/DockCardMediaHolder;
 

@@ -51,7 +51,7 @@
 .end method
 
 .method static synthetic lambda$onBindViewHolder$0(ILandroid/view/View;)V
-    .locals 1
+    .locals 2
 
     .line 51
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->sourceItemCurrent(Landroid/view/View;)Z
@@ -59,6 +59,7 @@
     if-nez v0, :selected_source_view_current
     return-void
     :selected_source_view_current
+    move-object v1, p1
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -85,6 +86,7 @@
     :cond_0
     sget-object p1, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter;->iconCallBack:Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;
 
+    invoke-static {v1, p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->pauseRestoredForSourceClick(Landroid/view/View;ILjava/lang/Object;)V
     invoke-interface {p1, p0}, Lcom/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewAdapter$SoundIconCallBack;->onSoundTypeSelect(I)V
 
     return-void
@@ -148,6 +150,7 @@
 
     move-result v1
 
+    invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->sourceItemTargetBound(Landroid/view/View;I)V
     invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->bindIcon(Landroid/widget/ImageView;I)Z
     move-result v1
     if-nez v1, :sources_icon_bound

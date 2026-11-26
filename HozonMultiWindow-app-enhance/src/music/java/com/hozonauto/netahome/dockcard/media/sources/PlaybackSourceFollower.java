@@ -22,7 +22,7 @@ final class PlaybackSourceFollower implements Runnable {
     private final ArrayList<Watch> watches = new ArrayList<Watch>();
     private MediaSessionManager sessions;
     private boolean closed, listening, running, oemConflict;
-    private long scheduledAt, pendingAt;
+    private long scheduledAt, pendingAt, pendingAuthority=-1;
     private MediaSession.Token pendingToken, suppressed, boundToken;
     private SelectionGuard.Stamp pendingStamp;
     private Sample last;
@@ -78,13 +78,24 @@ final class PlaybackSourceFollower implements Runnable {
         if (scheduledAt != 0 && scheduledAt <= due) return;
         main.removeCallbacks(this); scheduledAt = due == 0 ? 1 : due; main.postDelayed(this, delay);
     }
+    void restoredDisplayCommitted() {
+        SelectionGuard.main();
+        pendingToken=null; pendingStamp=null; pendingAuthority=-1; clearRecovery(); request(150L);
+    }
     @Override public void run() {
         scheduledAt = 0;
         if (!active()) { close(); return; }
         if (running) { request(150L); return; }
         running = true; recoveryVisited = false;
         try {
-            Sample facts = read(true); last = facts;
+            long authority=SourceRuntime.routeAuthorityEpoch();
+            SelectionGuard.Stamp scanSelection=SelectionGuard.current();
+            Sample facts = read(true);
+            // read() can reconcile/reenter runtime. Never promote facts captured before a new route.
+            if(authority!=SourceRuntime.routeAuthorityEpoch() || !SelectionGuard.accepts(scanSelection)) {
+                pendingToken=null; pendingStamp=null; request(150L); return;
+            }
+            last = facts;
             if (facts.playing == 0 && facts.reason == FollowDiagnostics.NO_PLAYING) { suppressed = null; oemConflict = false; }
             if (facts.reason != FollowDiagnostics.OK) { reject(facts); return; }
             if (suppressed != null && suppressed.equals(facts.only.token)) {
@@ -92,12 +103,12 @@ final class PlaybackSourceFollower implements Runnable {
             }
             SelectionGuard.Stamp stamp = SelectionGuard.current();
             long now = SystemClock.elapsedRealtime();
-            if (pendingToken == null || !pendingToken.equals(facts.only.token) || pendingStamp != stamp) {
-                pendingToken = facts.only.token; pendingStamp = stamp; pendingAt = now;
+            if (pendingToken == null || !pendingToken.equals(facts.only.token) || pendingStamp != stamp || pendingAuthority!=authority) {
+                pendingToken = facts.only.token; pendingStamp = stamp; pendingAt = now; pendingAuthority=authority;
                 log(FollowDiagnostics.CONFIRMING, facts.entry.uiId, facts); request(150L); return;
             }
             if (now - pendingAt < 150L) { request(150L); return; }
-            if (SourceRuntime.followPublic(this, facts.entry, facts.only.controller)) {
+            if (SourceRuntime.followPublic(this, facts.entry, facts.only.controller,authority,scanSelection)) {
                 // Another confirmed binding retires the old manual veto. Merely observing A cannot do this.
                 if (suppressed != null && !suppressed.equals(facts.only.token)) {
                     suppressed = null; repair(36, 1, SelectionGuard.current());
