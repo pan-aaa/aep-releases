@@ -19,11 +19,24 @@ from types import SimpleNamespace
 from datetime import datetime, timezone, timedelta
 from ledger_xml import Ledger
 from ledger_paths import relocate
-from storage import Store, DEFAULT_STORAGE, identity, legacy_files, code_bytes, code_key, publish, plain
+from storage import Store, DEFAULT_STORAGE, identity, legacy_files, code_bytes, code_key, publish, plain, version_label
 
-PROFILES = {'full': ('完整增强＋采集','com.hozonauto.multiwindow'),
-            'sr': ('SR增强','com.hozonauto.multiwindow.sr-sample'),
-            'music': ('音乐增强','com.hozonauto.multiwindow.music-enhancement')}
+from product_catalog import Catalog, definitions
+
+
+def configured_products():
+    data=definitions()
+    return {key:dict(p,key=key,software=data['software'][p['softwareId']]['label'],
+        signable=p['stableIdentity'] and p['activationMode']=='vin',
+        releaseState='在册制品' if p['stableIdentity'] else '未发行实验',
+        reason='' if p['stableIdentity'] else '未发行：实验免激活，身份未稳定，禁止签发。')
+        for key,p in data['products'].items()}
+
+
+# Compatibility exports for original recovery/migration consumers; no second list.
+PRODUCTS=configured_products()
+PROFILES={key:(p['label'],p['enhancementId']) for key,p in PRODUCTS.items() if p['stableIdentity']}
+
 from settings import defaults
 _DEFAULTS = defaults()
 DEFAULT_ROOT = _DEFAULTS['root']
@@ -205,50 +218,89 @@ class Service:
 
     def pending_text(self):
         index=self.store.records/'待关联.json'
-        count=len(load(index).get('items',[])) if index.exists() else 0
-        return str(count)+'项待关联，仍在原位置' if count else '无待关联旧码'
+        items=load(index).get('items',[]) if index.exists() else []
+        matched=sum(i.get('association',{}).get('state')=='matched' for i in items)
+        count=len(items)-matched
+        return ('历史资料（上次核对）：'+str(count)+'项待关联，'+str(matched)+'项已对应（点查询刷新实际状态）') if items else '无待关联旧码'
 
-    def catalog(self, profiles=None):
-        self.phase('读取台账中的已接收制品…')
-        book=Ledger(self.ledger.read_bytes()); releases=book.rows('产物'); assets=book.rows('附件摘要')
-        items={}
-        for profile,(label,eid) in PROFILES.items():
-            if profiles is not None and profile not in profiles: continue
-            metadata=load(self.root/f'metadata/profiles/{profile}/aep.json')
-            if metadata.get('enhancementId')!=eid or metadata.get('activationMode')!='vin':
-                raise ValueError('维护元数据身份不符：'+label)
-            options=[]
-            for n,row in assets.items():
-                if row.get('C')!='AEP' or row.get('I')!='本地在册': continue
-                build=row.get('B')
-                if not any(r.get('B')==build and r.get('D')==eid for r in releases.values()): continue
-                try: path=book.asset_path(n,self.root,profile)
-                except ValueError: continue
-                options.append((build,row,path))
-            if not options: raise ValueError('没有找到已接收的 '+label+' AEP，请完成归集并登记原生文件链接。')
-            build,row,path=max(options,key=lambda x:x[0])
-            # Never infer identity from filenames/version; compare bytes, signed header, metadata and ledger.
-            self.phase('核对 '+label+' 制品摘要…')
-            if path.stat().st_size!=int(row['E']) or self.backend.protocol.sha256(path)!=row['F']:
-                raise ValueError(label+' AEP 与正式台账摘要不一致。')
-            self.phase('核验 '+label+' AEP 身份及作者资料…')
-            h,fingerprint=self.backend.inspect(path)
-            if h.get('enhancementId')!=eid or h.get('activationMode')!='vin' or h.get('package')!=metadata['package'] or h.get('releaseId')!=build:
-                raise ValueError(label+' AEP 身份/发行与维护资料或台账不一致。')
-            items[profile]=dict(profile=profile,label=label,enhancementId=eid,buildId=build,aep=str(path),sha256=row['F'],author=fingerprint)
-        return items
-
-    def preview(self, vin, profiles, alias='', note=''):
-        self.phase('检查输入及台账占用…')
+    def lookup_vin(self, vin):
+        from authorization_lookup import Inventory
         vin=self.backend.normalize(vin)
-        if not profiles or any(p not in PROFILES for p in profiles): raise ValueError('请至少选择一个包型。')
+        return Inventory(self).query(vin)
+
+    def sync_pending(self):
+        """Only updates correspondence in the original index; never edits a code or ledger."""
+        from authorization_lookup import Inventory
+        with file_guard(self.ledger.with_suffix('.offline-license.lock')),workbook_guard(self.ledger):
+            inventory=Inventory(self)
+            if inventory.index_bytes is None:return inventory.pending_summary()
+            data=inventory.index_data
+            for row,association in zip(data['items'],inventory.pending):row['association']=association
+            data['status']='关联状态已按当前正式台账核对；原码和历史原因保留'
+            # Detect index, source and workbook changes before the single atomic index write.
+            if Inventory(self).snapshot!=inventory.snapshot:
+                raise ValueError('关联资料在核对期间变化，请重新查询。')
+            if load(inventory.index)!=data:save(inventory.index,data)
+            return inventory.pending_summary()
+
+    def product_options(self):
+        return list(configured_products().values())
+
+    def require_signable(self, profiles):
+        products=configured_products()
+        if not profiles or any(p not in products for p in profiles): raise ValueError('请选择软件及增强身份。')
+        self.store.folders={k:p.get('storageFolder',p['deliveryLabel']) for k,p in products.items()}
+        self.store.labels={k:p['deliveryLabel'] for k,p in products.items()}
+        for key in profiles:
+            product=products[key]
+            if not product['signable']:
+                raise ValueError(product['label']+'：'+product['reason'])
+
+    def catalog(self, profiles=None, version='', builds=None):
+        version=version_label(version)
+        products=configured_products()
+        profiles=[k for k,p in products.items() if p['signable']] if profiles is None else profiles
+        self.require_signable(profiles)
+        public=Catalog(root=self.root)
+        # Exact base selection precedes reading the authorization workbook.
+        selected={key:public.resolve(key,version,(builds or {}).get(key),signing=True) for key in profiles}
+        self.phase('核对所选系统底包与在册制品…')
+        book=Ledger(self.ledger.read_bytes()); releases=book.rows('产物'); assets=book.rows('附件摘要')
+        for key,item in selected.items():
+            candidates=[]
+            for n,row in assets.items():
+                if row.get('C')!='AEP' or row.get('I')!='本地在册' or row.get('B')!=item['buildId']: continue
+                if not any(r.get('B')==item['buildId'] and r.get('D')==item['enhancementId'] for r in releases.values()): continue
+                path=book.asset_path(n,self.root,key,canonical=item['aep'])
+                if path.resolve()!=Path(item['aep']).resolve() or row.get('F')!=item['sha256'] or int(row['E'])!=path.stat().st_size:
+                    raise ValueError('台账与所选制品不一致，停止授权。')
+                candidates.append(path)
+            if len(candidates)!=1: raise ValueError('所选制品没有唯一在册AEP，先完成原归集接收。')
+            path=candidates[0]
+            if self.backend.protocol.sha256(path)!=item['sha256']: raise ValueError('所选AEP摘要变化。')
+            self.phase('核对所选AEP签名及作者身份…')
+            h,author=self.backend.inspect(path)
+            if (h['enhancementId']!=item['enhancementId'] or h['activationMode']!='vin' or
+                h['package']!=item['package'] or h['releaseId']!=item['buildId'] or author!=item['author'] or
+                h['compatibility']!=item['compatibility']): raise ValueError('所选制品签名身份或底包不符。')
+        return selected
+
+    def preview(self, vin, profiles, alias='', note='', version='', builds=None):
+        version=version_label(version.strip())
+        self.phase('检查输入及台账占用…')
+        self.require_signable(profiles)
+        vin=self.backend.normalize(vin)
         for text in (alias,note):
             if len(text)>1000 or any(ord(c)<32 and c not in '\t\r\n' for c in text): raise ValueError('使用人/备注过长或含控制字符。')
         with workbook_guard(self.ledger):
-            catalog=self.catalog(profiles)
+            catalog=self.catalog(profiles,version=version,builds=builds)
+            inventory=self.lookup_vin(vin)
         items=[catalog[p] for p in dict.fromkeys(profiles)]
-        return dict(vin=vin,alias=alias.strip(),note=note.strip(),items=items,
-            outputs={i['profile']:str(self.store.code(i['profile'],vin,alias)) for i in items})
+        from authorization_lookup import decision
+        return dict(vin=vin,alias=alias.strip(),note=note.strip(),version=version,items=items,
+            authorization={i['profile']:decision(inventory,i) for i in items},
+            authorizationSnapshot=inventory['snapshot'],vinLookup=inventory,
+            outputs={i['profile']:str(self.store.code(i['profile'],vin,alias,version)) for i in items})
 
     def _find(self, book, item, vin):
         matches=[]
@@ -265,13 +317,22 @@ class Service:
 
     def execute(self, preview):
         """Only called after explicit GUI/terminal confirmation. One durable transaction per scope."""
+        self.require_signable([i['profile'] for i in preview['items']])
         self.phase('获取发码锁并检查台账占用…')
         results=[]
         with file_guard(self.ledger.with_suffix('.offline-license.lock')), workbook_guard(self.ledger):
             # Re-read catalog after confirmation/locking; detect concurrent artifact changes.
-            current=self.catalog([i['profile'] for i in preview['items']])
+            current=self.catalog([i['profile'] for i in preview['items']],version=preview['version'],
+                builds={i['profile']:i['buildId'] for i in preview['items']})
             if any(current[i['profile']]!=i for i in preview['items']):
                 raise ValueError('制品在预览后发生变化，请重新预览确认。')
+            from authorization_lookup import decision
+            inventory=self.lookup_vin(preview['vin'])
+            if inventory['snapshot']!=preview.get('authorizationSnapshot'):
+                raise ValueError('授权台账或目录在预览后发生变化，请重新预览。')
+            for item in preview['items']:
+                plan=decision(inventory,item)
+                if plan['action']=='blocked':raise ValueError(plan['reason'])
             for item in preview['items']:
                 self.phase('处理 '+item['label']+' 授权…')
                 results.append(self._one(item,preview))
@@ -280,7 +341,7 @@ class Service:
     def _one(self,item,request):
         vin=request['vin']; before=self.ledger.read_bytes(); book=Ledger(before)
         scope=identity(item['author'],item['enhancementId'],vin)
-        codefile=self.store.code(item['profile'],vin,request['alias'])
+        codefile=self.store.code(item['profile'],vin,request['alias'],request['version'])
         if request.get('outputs',{}).get(item['profile'],str(codefile))!=str(codefile):
             raise ValueError('交付路径在预览后发生变化，请重新预览。')
         codefile.parent.mkdir(exist_ok=True)
@@ -344,10 +405,10 @@ class Service:
         elif journal.exists() and receipt.get('state') not in ('prepared','issuing'):
             raise ValueError('已有完成回执但原码缺失，请恢复原文件，不能重新签发。')
         receipt.setdefault('requests',[])
-        if not receipt['requests'] or any(receipt['requests'][-1].get(k)!=request[k] for k in ('alias','note')):
-            receipt['requests'].append(dict(at=now(),alias=request['alias'],note=request['note']))
+        if not receipt['requests'] or any(receipt['requests'][-1].get(k)!=request[k] for k in ('alias','note','version')):
+            receipt['requests'].append(dict(at=now(),alias=request['alias'],note=request['note'],version=request['version']))
         if previous and previous!=str(codefile): receipt['retireFile']=previous
-        receipt.update(targetFile=str(codefile),state='issuing' if payload is None else 'verified-awaiting-ledger')
+        receipt.update(deliveryVersion=request['version'],targetFile=str(codefile),state='issuing' if payload is None else 'verified-awaiting-ledger')
         save(journal,receipt)
         if not active.exists():
             save(active,dict(kind='issue',scope=scope,receipt=str(journal),target=str(codefile),licenseId=receipt['licenseId']))
@@ -405,29 +466,58 @@ class Service:
             code=codefile.read_text('ascii').strip(),file=str(codefile),receipt=str(journal),ledgerStatus='已登记（复用原授权）' if found else '已登记（已签发；激活待确认）')
 
 
-def preview_text(p):
-    return '\n'.join(['VIN：'+p['vin'],'使用人/代号：'+p['alias'],'备注：'+p['note'],'']+
-        [i['label']+'\n增强 ID：'+i['enhancementId']+'\n作者指纹：'+i['author']+'\n制品：'+i['aep']+'\n构建：'+i['buildId']+'\n码文件：'+p['outputs'][i['profile']] for i in p['items']])
+def preview_text(p, technical=False):
+    lines=['VIN：'+p['vin'],'车机系统：'+p['version']]
+    if p['alias']:lines.append('使用人：'+p['alias'])
+    if p['note']:lines.append('备注：'+p['note'])
+    for i in p['items']:
+        lines+=['',i['label'],p.get('authorization',{}).get(i['profile'],{}).get('reason','尚未查询授权记录'),
+            '码文件：'+p['outputs'][i['profile']]]
+        if technical:lines+=['增强 ID：'+i['enhancementId'],'作者指纹：'+i['author'],'制品：'+i['aep'],'构建：'+i['buildId']]
+    return '\n'.join(lines)
+
 
 def terminal(service):
-    print('离线发码。完整 VIN/码仅显示在本机；请勿复制终端内容到公开日志。')
-    print(service.pending_text()+'；受限清单：'+str(service.store.records/'待关联.json'))
+    from product_catalog import describe
+    from authorization_lookup import query_text
+    def choose(prompt, options):
+        keys=list(options)
+        for n,key in enumerate(keys,1): print(str(n)+' '+options[key])
+        value=input(prompt+'（空输入退出）：').strip()
+        if not value: raise EOFError
+        if not value.isdigit() or not 1<=int(value)<=len(keys): raise ValueError('请选择列表中的编号。')
+        return keys[int(value)-1]
+    print('发码中心：普通更新只取包；首次授权/明确恢复才填写VIN。')
     while True:
         try:
-            vin=input('VIN（空输入退出）：')
-            if not vin: return
-            alias=input('使用人/车辆代号（可空）：'); note=input('备注（可空）：')
-            selected=input('包型 1完整增强＋采集 2 SR增强 3音乐增强，可输入 1,2,3：')
-            mapping={'1':'full','2':'sr','3':'music'}
-            profiles=[mapping[x.strip()] for x in selected.split(',')]
-            p=service.preview(vin,profiles,alias,note); print(preview_text(p))
-            if input('确认后将签发/复用并登记正式台账。输入“确认发码”继续：')!='确认发码': continue
-            for r in service.execute(p):
-                print(r['label'],r['ledgerStatus'],'\n激活码：'+r['code']+'\n文件：'+r['file']+'\n回执：'+r['receipt'])
-                action=input('输入 o 打开码文件，d 打开目录，其他键继续：').lower()
-                if action=='o': os.startfile(r['file'])
-                elif action=='d': os.startfile(str(Path(r['file']).parent))
-        except Exception as e: print(safe_error(e))
+            c=Catalog(root=service.root)
+            software=choose('选择软件或查询入口',dict({k:s['label'] for k,s in c.software.items()},
+                __vin__='查询VIN已有包型（只读、不发码）',__pending__='同步历史资料关联（只更新原清单）'))
+            if software=='__vin__':
+                print(query_text(service.lookup_vin(input('查询VIN：'))));continue
+            if software=='__pending__':
+                summary=service.sync_pending()
+                print(str(summary['matched'])+'项已对应，'+str(summary['unresolved'])+'项仍待关联；正式台账和原码未修改。');continue
+            version=choose('选择车机系统版本',{v['version']:v['version']+(' '+v['reason'] if not v.get('target') else '') for v in c.software[software]['systems']})
+            product=choose('选择固定组合',{k:p['label'] for k,p in c.products.items() if p['softwareId']==software})
+            rows=c.records(product,version,True)
+            if not rows:
+                print('没有匹配制品，需要构建/适配；未回落其他版本。');continue
+            build=choose('选择软件包',{r['buildId']:r['window']+' '+r['status']+' / '+r['buildId'] for r in rows})
+            item=c.delivery_preview(product,version,build);print(describe(item,c))
+            action=input('o 打开包目录；a 首次授权/明确恢复；其他键返回：').strip().lower()
+            if action=='o':
+                c.validate_preview(item);os.startfile(str(Path(item['aep']).parent))
+            elif action=='a':
+                if not item['signable']: raise ValueError('未正式VIN发行，禁止签发。')
+                vin=input('VIN：');alias=input('使用人（可空）：');note=input('备注（可空）：')
+                preview=service.preview(vin,[product],alias,note,version,{product:build});print(preview_text(preview))
+                if input('输入“确认发码”才处理原授权事务：')!='确认发码': continue
+                for result in service.execute(preview):
+                    print(result['label'],result['ledgerStatus'],'文件：'+result['file'])
+        except EOFError: return
+        except Exception as error: print(safe_error(error))
+
 
 def safe_error(error):
     if isinstance(error,PermissionError): return '文件被占用或无写入权限。请关闭 Excel、检查目录权限后重试；已生成的码保留并将在重试时核验复用。'
@@ -438,126 +528,8 @@ def safe_error(error):
     return '处理失败（'+type(error).__name__+'）。保留受限回执，修复依赖/台账后重试；未宣布全流程成功。'
 
 def gui(service, smoke=False):
-    import tkinter as tk
-    from tkinter import ttk,messagebox
-    window=tk.Tk(); window.title('离线激活码工具'); window.geometry('850x760')
-    frame=ttk.Frame(window,padding=14); frame.pack(fill='both',expand=True)
-    inputs=[]; form=[]
-    for label in ('VIN（必填）','使用人/车辆代号（可选）','备注（可选）'):
-        ttk.Label(frame,text=label).pack(anchor='w'); field=ttk.Entry(frame); field.pack(fill='x',pady=3); inputs.append(field); form.append(field)
-    choices={}
-    for key,(label,_) in PROFILES.items():
-        var=tk.BooleanVar(); choices[key]=var
-        check=ttk.Checkbutton(frame,text=label,variable=var); check.pack(anchor='w'); form.append(check)
-    ttk.Label(frame,text='先预览，再确认。普通更新自动核验并复用已有有效授权。').pack(anchor='w',pady=7)
-    status=tk.StringVar(value='就绪：填写信息并选择包型。')
-    ttk.Label(frame,textvariable=status).pack(anchor='w')
-    progress=ttk.Progressbar(frame,mode='indeterminate'); progress.pack(fill='x',pady=4)
-    output=tk.Text(frame,wrap='word',height=24); output.pack(fill='both',expand=True)
-    state={'preview':None,'results':[],'busy':False,'closing':False}
-    events=queue.Queue()
-    def callback_error(kind,error,traceback):
-        gui_diagnostic('callback',error)
-        messagebox.showerror('界面操作失败',safe_error(error),parent=window)
-    window.report_callback_exception=callback_error
-    if service:
-        pending=ttk.Frame(frame); pending.pack(fill='x')
-        ttk.Label(pending,text=service.pending_text()).pack(side='left')
-        def open_pending():
-            index=service.store.records/'待关联.json'
-            if index.exists(): os.startfile(str(index))
-        pending_button=ttk.Button(pending,text='打开待关联清单',command=open_pending)
-        pending_button.pack(side='left',padx=6); form.append(pending_button)
-    def show(text): output.delete('1.0','end'); output.insert('1.0',text)
-    def set_busy(busy):
-        state['busy']=busy
-        for control in form: control.configure(state='disabled' if busy else 'normal')
-        confirm.configure(state='normal' if not busy and state['preview'] else 'disabled')
-        if busy: progress.start(12)
-        else: progress.stop(); progress.configure(value=0)
-    def start(kind, work):
-        if state['busy']: return
-        state['preview']=None; set_busy(True)
-        status.set('准备预览…' if kind=='preview' else '准备签发／复用与登记…')
-        def worker():
-            # This thread sends data only. All Tk calls stay in poll() on the main thread.
-            service.progress=lambda text:events.put(('phase',text))
-            try: result=work(); completion=('done',(kind,result))
-            except Exception as error: completion=('error',(kind,error))
-            finally: service.progress=None
-            events.put(completion)
-        # Non-daemon: a normal window close must not abandon a commit halfway through.
-        try: threading.Thread(target=worker,name='offline-license-operation',daemon=False).start()
-        except Exception as error: events.put(('error',(kind,error)))
-    def preview():
-        if state['busy']: return
-        snapshot=(inputs[0].get(),[k for k,v in choices.items() if v.get()],inputs[1].get(),inputs[2].get())
-        state['results']=[]
-        start('preview',lambda:service.preview(*snapshot))
-    def issue():
-        if state['busy']: return
-        p=state['preview']
-        if not p: return
-        try:
-            same=(service.backend.normalize(inputs[0].get())==p['vin'] and inputs[1].get().strip()==p['alias']
-                and inputs[2].get().strip()==p['note'] and [k for k,v in choices.items() if v.get()]==[i['profile'] for i in p['items']])
-        except Exception as error:
-            changed(); messagebox.showerror('请重新预览',safe_error(error),parent=window); return
-        if not same:
-            changed(); messagebox.showinfo('请重新预览','输入在预览后发生变化，请先重新预览。',parent=window); return
-        if not messagebox.askyesno('明确确认发码',preview_text(p)+'\n\n确认签发/复用这些包并登记正式台账？',parent=window): return
-        start('issue',lambda:service.execute(p))
-    def poll():
-        try:
-            while True:
-                event,value=events.get_nowait()
-                if event=='phase':
-                    status.set(('完成后关闭；' if state['closing'] else '')+value); continue
-                kind,value=value
-                if event=='done' and kind=='preview':
-                    state['preview']=value; show(preview_text(value));status.set('预览完成；核对后确认。')
-                elif event=='done':
-                    state['results']=value
-                    show('\n\n'.join(r['label']+'\n'+r['ledgerStatus']+'\n激活码：\n'+r['code']+'\n文件：'+r['file']+'\n受限回执：'+r['receipt'] for r in value))
-                    status.set('核验、台账与回执均已完成。')
-                else:
-                    state['preview']=None;status.set('本次未全部完成；请按提示处理后重试。')
-                set_busy(False)
-                if event=='error':
-                    logged=gui_diagnostic(kind,value)
-                    detail=safe_error(value)
-                    if not logged: detail+='\n诊断日志无法写入，请检查程序目录的权限或空间。'
-                    if kind=='issue': detail+='\n多包可能已有部分完成；重试会核验复用。请保留码文件和恢复资料。'
-                    messagebox.showerror('尚未发码' if kind=='preview' else '未全部完成',detail,parent=window)
-                elif kind=='issue':
-                    messagebox.showinfo('完成','原 verify 与正式台账提交均已成功。车端激活状态仍待确认。',parent=window)
-                if state['closing']: window.destroy(); return
-        except queue.Empty: pass
-        window.after(40,poll)
-    actions=ttk.Frame(frame); actions.pack(fill='x',pady=9)
-    preview_button=ttk.Button(actions,text='预览',command=preview); preview_button.pack(side='left'); form.append(preview_button)
-    confirm=ttk.Button(actions,text='确认生成/复用并登记',command=issue,state='disabled'); confirm.pack(side='left',padx=6)
-    def copy():
-        if state['results']: window.clipboard_clear(); window.clipboard_append('\n\n'.join(r['label']+'\n'+r['code'] for r in state['results']))
-    copy_button=ttk.Button(actions,text='复制全部结果',command=copy);copy_button.pack(side='left');form.append(copy_button)
-    def open_result(folder=False):
-        if state['results']:
-            for r in state['results']: os.startfile(str(Path(r['file']).parent) if folder else r['file'])
-    for label,command in (('打开码文件',open_result),('打开所在目录',lambda:open_result(True))):
-        button=ttk.Button(actions,text=label,command=command);button.pack(side='left',padx=6);form.append(button)
-    def changed(*_):
-        if not state['busy']: state['preview']=None;confirm.configure(state='disabled')
-    def close():
-        if not state['busy']: window.destroy(); return
-        if not state['closing'] and messagebox.askyesno('正在处理',
-                '当前操作不能中途取消。是否等待本次完成或报错后自动关闭？\n请勿通过任务管理器强制结束；异常中断后须按原身份重试恢复。',parent=window):
-            state['closing']=True;status.set('已请求完成后关闭；当前操作继续，恢复资料保留原规则。')
-    for field in inputs: field.bind('<KeyRelease>',changed)
-    for v in choices.values(): v.trace_add('write',changed)
-    window.protocol('WM_DELETE_WINDOW',close)
-    window.after(40,poll)
-    if smoke: window.after(300,window.destroy)
-    window.mainloop()
+    from product_ui import gui as product_gui
+    return product_gui(service,smoke)
 
 
 def main():
@@ -571,13 +543,15 @@ def main():
     try:
         if args.gui_smoke:
             gui(None,True); return 0
-        # User requirement: fail before initializing business state or opening the form.
-        with workbook_guard(args.ledger): pass
-        service=Service(args.root,args.ledger)
         if args.check:
-            items=service.catalog()
-            print(json.dumps({'status':'ready','profiles':[{k:v for k,v in i.items() if k!='author'} for i in items.values()],
-                'issued':False,'ledgerWritten':False,'python':sys.executable},ensure_ascii=False,indent=2)); return
+            public=Catalog(root=args.root)
+            rows=[]
+            for key,p in public.products.items():
+                for system in public.software[p['softwareId']]['systems']:
+                    rows.extend(public.records(key,system['version'],True))
+            print(json.dumps({'status':'ready','packages':[{k:r.get(k) for k in ('product','version','buildId','kind','available','signable','reason')} for r in rows],
+                'issued':False,'codesVerified':False,'ledgerWritten':False,'python':sys.executable},ensure_ascii=False,indent=2)); return 0
+        service=Service(args.root,args.ledger)
         if args.terminal: terminal(service)
         else:
             try: gui(service,args.gui_smoke)

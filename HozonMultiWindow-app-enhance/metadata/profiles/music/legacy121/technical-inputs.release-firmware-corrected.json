@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "status": "r121-current-assembly-technical-inputs-not-build-approval",
+  "files": [
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\metadata\\aep.json",
+        "sha256": "c6860529783b684452e1ddf1ecf2006fd716e112b06de320f2a14a7549f5daff",
+        "bytes": 883
+      },
+      "after": {
+        "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/r121-music/aep.release-firmware-corrected.json",
+        "sha256": "a186cff75da18e0fd6e8cd80afa2a3a8173508d618f7ee4869b5ceb7d2af35ce",
+        "bytes": 942
+      }
+    },
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\metadata\\release-plan.json",
+        "sha256": "d58502887293de281167028f8b146c700dbe297c1908b7601a77b9d205f3464f",
+        "bytes": 727
+      },
+      "after": {
+        "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/r121-music/plan.json",
+        "sha256": "d9b738017a2ab21700d450908024668d4a92cad6d0226a098cd2b1dba615fcdf",
+        "bytes": 745
+      }
+    },
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\metadata\\build-baseline.json",
+        "sha256": "db6ed02f9da5b3ceb240a76b887e584f8f77f2640000ee175afcd81567ac3c33",
+        "bytes": 4435
+      },
+      "after": {
+        "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/r121-music/build-baseline.release-firmware-corrected.json",
+        "sha256": "bbbe2fc4300a1bd5543b562f849bb1c7bd50670b9e5e10b758875ad6df6de70d",
+        "bytes": 4462
+      }
+    }
+  ],
+  "unchangedLocalTools": {
+    "path": "E:/muwindown/.work/music-revision/control/technical-inputs/local-tools.json",
+    "sha256": "28064e06e82adb4e196406256c3cccecd1e0a04fcccc1062310d4f5e1a5591bb",
+    "bytes": 609
+  },
+  "naming": {
+    "productVersion": "音乐增强",
+    "enhancementRevision": "r121-music050000-20261130",
+    "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+    "activationMode": "vin",
+    "target": "stock-30814"
+  },
+  "declaredBuild": {
+    "buildId": "multiwindow-music-stock30814-20261130-153602",
+    "buildTime": "2026-11-30 15:36:02",
+    "meaning": "Declared task label, not actual producer start",
+    "workspace": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace",
+    "decoded": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\target\\decoded",
+    "output": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\out",
+    "audit": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\.work\\release-20261130-153602",
+    "work": "E:\\muwindown\\.work\\r121\\bm\\build-work",
+    "sign": "E:\\muwindown\\.work\\r121\\bm\\sign-work",
+    "producerReceipt": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\.work\\release-20261130-153602\\producer-output.json",
+    "lowerCandidate": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-lower-music/build_aep.py",
+    "lowerSourceAccepted": false,
+    "environment": {
+      "TEMP": "E:\\muwindown\\.work\\r121\\bm\\temp",
+      "TMP": "E:\\muwindown\\.work\\r121\\bm\\temp",
+      "TMPDIR": "E:\\muwindown\\.work\\r121\\bm\\temp",
+      "JAVA_TOOL_OPTIONSRequiredTokens": [
+        "-Dfile.encoding=UTF-8",
+        "-Djava.io.tmpdir=E:\\muwindown\\.work\\r121\\bm\\temp"
+      ],
+      "pythonUTF8": true,
+      "pythonFlags": [
+        "-X",
+        "utf8"
+      ],
+      "home": "E:\\muwindown\\.work\\r121\\bm\\home",
+      "javaHome": "E:\\muwindown\\.work\\r121\\bm\\java-home",
+      "cache": "E:\\muwindown\\.work\\r121\\bm\\cache"
+    },
+    "frameworkSource": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\framework\\1.apk",
+      "sha256": "1ef3b7ae9e0dd44d01958e798a75593e8ed1a948e309932b30a691312867249f"
+    },
+    "referenceRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance"
+  },
+  "actualAssembly": {
+    "root": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace",
+    "mainlineReception": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/R121-MUSIC-MATERIALIZE-MAINLINE-RECEPTION.json",
+      "sha256": "c36d4c2850ada2463a4b3ec267fa8b01278cf1ff2a6f9a1ae0844785afd60f87",
+      "bytes": 3821
+    },
+    "materializeResult": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-music-materialize-execution.json",
+      "sha256": "3e4d06d37e1cd39b5fba5642812cc65a6e33b2758d5cc8af179d8d6287c79e08",
+      "bytes": 941
+    },
+    "isolationReceipt": {
+      "path": "E:/muwindown/.work/r121/music-enhancement-workspace/.isolation-receipt.json",
+      "sha256": "ceef9dd4fd3fe1d9b1b064beceec11637befdf477306956e46d086b841da2a99",
+      "bytes": 6763575
+    },
+    "isolationEntry": {
+      "path": "E:/muwindown/.work/r121/music-enhancement-workspace/.isolation-entry.json",
+      "sha256": "e9855391bbae220e97f90c4aa669d683c0c109b4d19523434f53fc5269fbdce6",
+      "bytes": 581
+    },
+    "manifest": {
+      "path": "E:/muwindown/.work/r121-control-music/manifest.draft.json",
+      "sha256": "ff3508b5f6e888b9f03877e403f3ec0ae1338293715185737acea04722836a58",
+      "bytes": 6583667
+    },
+    "policy": {
+      "path": "E:/muwindown/.work/r121-control-music/policy.draft.json",
+      "sha256": "9cf956198b2383bf8dcef363b4de6ab197d911a076d8e08628e207e7ff89eb4b",
+      "bytes": 1314555
+    },
+    "preparation": {
+      "path": "E:/muwindown/.work/r121-control-music/PREPARATION.json",
+      "sha256": "454f158b620a7b4f12a98c6da5de14a764a0dd116b99535649979b98bf43c2f0",
+      "bytes": 89340
+    },
+    "resolvedPlanSeal": "7352d5c078ae3c4b134d301bf02d4c217785175fef23c181041c24d0d1d54dab",
+    "metadataPlan": {
+      "path": "E:/muwindown/.work/r121/music-enhancement-workspace/metadata/release-plan.json",
+      "sha256": "d58502887293de281167028f8b146c700dbe297c1908b7601a77b9d205f3464f",
+      "bytes": 727
+    },
+    "configuration": {
+      "path": "E:/muwindown/.work/r121/music-enhancement-workspace/metadata/feature-generation.json",
+      "sha256": "750110a46d119426f9141063c3c3c1827b95b96d85ebf0ba0f3abd622f65e3c5",
+      "bytes": 35384
+    },
+    "counts": {
+      "copyFiles": 15983,
+      "readReferences": 303,
+      "copyBytes": 354823789,
+      "omittedInputs": 0
+    },
+    "sourceReview": {
+      "path": "E:/muwindown/.work/music-generation-independent-20261129/R121-SOURCE-STATIC-ROOT-RECEPTION.json",
+      "sha256": "73dfb935c3fc49eb60c14ac541ce8f8b9afac51663d4d4ba72756d841db30092",
+      "bytes": 1747
+    },
+    "consumerDataReview": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-metadata-finite-music-sr.json",
+      "sha256": "d07ab964711099ef521b49c19b68062175e7f35d75f04a08df40618d7fb52c23",
+      "bytes": 3505
+    },
+    "receiptOrPayloadRehashed": false
+  },
+  "featureEvidence": {
+    "featureReport": {
+      "root": "feature-output",
+      "path": ".work/feature-generation-i94pmdl9/report.json",
+      "sha256": "a7d4df64a81ace6d4fef328f93082c64e33e19a8af50562747d8355e93a26741"
+    },
+    "generatedTargets": {
+      "root": "feature-control",
+      "path": "feature-generation-clock-fixed.generated-target-map.json",
+      "sha256": "86b04b53ce7b70601e4749fce7b452739e239bc243b32b4a24cf484ba4b61597"
+    },
+    "selectedGeneratedCount": 248,
+    "newGenerationInvoked": false,
+    "currentAssemblyDoesNotCreateFeatureAcceptance": true
+  },
+  "packageComponents": {
+    "components": {
+      "root": "assembly-data",
+      "path": "metadata/package-managed-inputs/COMPONENTS.fresh-layout.json",
+      "sha256": "47a1de0b0ca1e007ce4d97aa47a107c682f3970168ba07aa51177b2fad6aba45"
+    },
+    "changes": {
+      "root": "assembly-data",
+      "path": "metadata/package-managed-inputs/r121-music/changes.json",
+      "sha256": "b3cf6c737449408849e50fd5bbca97ac1fc726fd1dcce03ae8ac02330a1cf183"
+    },
+    "totalOperations": 280,
+    "decodedOperations": 278,
+    "sourceOnly": 2,
+    "dataIndex": {
+      "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/r121-music/INDEX.json",
+      "sha256": "50a85f90bf9a86694433908d6e22a3a0d5b0d79be93fd59584332ae4e5ec029f",
+      "bytes": 6410
+    }
+  },
+  "compatibilityFacts": {
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "systemTarget": "ep32-1.2.1",
+    "carCode": "5",
+    "firmware": [
+      "05.30.53",
+      "05.30.47"
+    ],
+    "vehicleSelectionOnly": true,
+    "deviceValidated": false,
+    "source": "user-confirmed-2026-11-30",
+    "firmwareIndividuallyVehicleValidated": true,
+    "vehicleValidationSource": "user-reported-2026-11-30",
+    "vehicleFirmwareEvidence": [
+      {
+        "vehicle": "车3",
+        "firmware": "05.30.53"
+      },
+      {
+        "vehicle": "车1",
+        "firmware": "05.30.47"
+      }
+    ],
+    "validationScope": "existing-1.2.1-adaptation; current-three-builds-not-yet-vehicle-tested"
+  },
+  "unknown": {
+    "packageFeatureAcceptance": null,
+    "packageLoggingAcceptance": null,
+    "wholeConsumerAcceptance": null,
+    "runtimeVerified": false,
+    "compiledResources": null,
+    "finalApk": null,
+    "finalAep": null,
+    "actualBuildStart": null,
+    "actualBuildExit": null
+  },
+  "execution": {
+    "metadataReadOnly": true,
+    "actualSlotModified": false,
+    "prepare": false,
+    "originalConsumer": false,
+    "JVM": false,
+    "build": false,
+    "signing": false,
+    "AEP": false,
+    "reviewed": false,
+    "releaseReady": false,
+    "runtimeVerified": false
+  }
+}

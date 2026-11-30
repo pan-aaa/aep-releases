@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "external-resource-source-edit-evidence-not-assembly-operation",
+  "parentChanges": {
+    "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/changes.json",
+    "sha256": "c94252f210286c7e2cc5c89112c921b1310fbccd17f461ab71c5df5d918d7528",
+    "bytes": 992038
+  },
+  "resourceSourceEdit": {
+    "path": "target/decoded/res/layout/dock_card_item_media.xml",
+    "action": "edit",
+    "beforeSha256": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83",
+    "afterSha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44",
+    "patch": {
+      "schemaVersion": 1,
+      "kind": "resource",
+      "beforeSha256": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83",
+      "afterSha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44",
+      "edits": [
+        {
+          "offset": 1434,
+          "length": 1260,
+          "beforeSha256": "c14b9279f64cd3d944179e5b3fca9d1f8a33c06fd340e441e06bbf072b20ad1a",
+          "after": "MGRwIiBhbmRyb2lkOmxheW91dF9oZWlnaHQ9IkBkaW1lbi9weF8xNiIgYW5kcm9pZDpsYXlvdXRfbWFyZ2luTGVmdD0iMTY2cHgiIGFwcDpsYXlvdXRfY29uc3RyYWludExlZnRfdG9MZWZ0T2Y9InBhcmVudCIgYXBwOmxheW91dF9jb25zdHJhaW50UmlnaHRfdG9SaWdodE9mPSJwYXJlbnQiIGFwcDpsYXlvdXRfY29uc3RyYWludFRvcF90b1RvcE9mPSJwYXJlbnQiPg0KICAgICAgICA8TGluZWFyTGF5b3V0IGFuZHJvaWQ6Z3Jhdml0eT0iZW5kfGNlbnRlcl92ZXJ0aWNhbCIgYW5kcm9pZDpvcmllbnRhdGlvbj0iaG9yaXpvbnRhbCIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9Im1hdGNoX3BhcmVudCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJtYXRjaF9wYXJlbnQiPg0KICAgICAgICAgICAgPExpbmVhckxheW91dCBhbmRyb2lkOm9yaWVudGF0aW9uPSJ2ZXJ0aWNhbCIgYW5kcm9pZDpsYXlvdXRfd2lkdGg9IjBkcCIgYW5kcm9pZDpsYXlvdXRfaGVpZ2h0PSJtYXRjaF9wYXJlbnQiIGFuZHJvaWQ6bGF5b3V0X3dlaWdodD0iMS4wIj4NCiAgICAgICAgICAgICAgICA8VGV4dFZpZXcgYW5kcm9pZDp0ZXh0U2l6ZT0iMjBweCIgYW5kcm9pZDp0ZXh0Q29sb3I9IkBjb2xvci9uZXV0cmFsX2NvbG9yX2ljb25fcHJpbWFyeSIgYW5kcm9pZDplbGxpcHNpemU9Im1hcnF1ZWUiIGFuZHJvaWQ6Z3Jhdml0eT0iZW5kfGNlbnRlcl92ZXJ0aWNhbCIgYW5kcm9pZDppZD0iQGlkL3R2X211c2ljX3RpdGxlIiBhbmRyb2lkOmxheW91dF93aWR0aD0ibWF0Y2hfcGFyZW50IiBhbmRyb2lkOmxheW91dF9oZWlnaHQ9IkBkaW1lbi9weF84IiBhbmRyb2lkOnRleHQ9IkBzdHJpbmcvdGV4dF91bmtub3duX3NvbmciIGFuZHJvaWQ6c2luZ2xlTGluZT0idHJ1ZSIgc3R5bGU9IkBzdHlsZS9Ib3pvblRoZW1lLlRleHRBcHBlYXJhbmNlLkJvZHkuTGFyZ2UuSGVhdnkiPg0KICAgICAgICAgICAgICAgIDwvVGV4dFZpZXc+DQogICAgICAgICAgICAgICAgPFRleHRWaWV3IGFuZHJvaWQ6dGV4dFNpemU9IjE2cHgiIGFuZHJvaWQ6dGV4dENvbG9yPSJAY29sb3IvbmV1dHJhbF9jb2xvcl90ZXh0X3NlY29uZGFyeSIgYW5kcm9pZDplbGxpcHNpemU9ImVuZCIgYW5kcm9pZDpncmF2aXR5PSJlbmR8Y2VudGVyX3ZlcnRpY2FsIiBhbmRyb2lkOmlkPSJAaWQvdHZfbXVzaWNfc3VidGl0bGUiIGFuZHJvaWQ6bGF5b3V0X3dpZHRoPSJtYXRjaF9wYXJlbnQiIGFuZHJvaWQ6bGF5b3V0X2hlaWdodD0iQGRpbWVuL3B4XzgiIGFuZHJvaWQ6dGV4dD0iQHN0cmluZy90ZXh0X3Vua25vd25fc2luZ2VyIiBhbmRyb2lkOnNpbmdsZUxpbmU9InRydWUiIHN0eWxlPSJAc3R5bGUvSG96b25UaGVtZS5UZXh0QXBwZWFyYW5jZS5Cb2R5LlNtYWxsLlJlZ3VsYXIiPg0KICAgICAgICAgICAgICAgIDwvVGV4dFZpZXc+DQogICAgICAgICAgICA8L0xpbmVhckxheW91dD4NCiAgICAgICAgICAgIDxjb20uaG96b25hdXRvLmNvbW1vbmJhc2Uud2lkZ2V0LlJvdW5kQW5nbGVJbWFnZVZpZXcgYW5kcm9pZDppZD0iQGlkL2l2X3NtYWxsX2NvdmVyIiBhbmRyb2lkOmxheW91dF93aWR0aD0iQGRpbWVuL3B4XzE2IiBhbmRyb2lkOmxheW91dF9oZWlnaHQ9IkBkaW1lbi9weF8xNiIgYW5kcm9pZDpsYXlvdXRfbWFyZ2luU3RhcnQ9IjEwcHgiIGFwcDpjb3JuZXJfcmFkaXVzPSJAZGltZW4vcHhfMiI+DQogICAgICAgICAgICA8L2NvbS5ob3pvbmF1dG8uY29tbW9uYmFzZS53aWRnZXQuUm91bmRBbmdsZUltYWdlVmlldz4NCiAgICAgICAgPC9MaW5lYXJMYXlvdXQ="
+        }
+      ]
+    }
+  },
+  "source": {
+    "root": "revision-input",
+    "path": "target/decoded/res/layout/dock_card_item_media.xml",
+    "sha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44",
+    "bytes": 5537
+  },
+  "stockDecodedBefore": {
+    "root": "stock",
+    "path": "res/layout/dock_card_item_media.xml",
+    "sha256": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83",
+    "bytes": 5046
+  },
+  "stockCompiledMemberSha256": "818d79cbc019e5fbe4e24060d0f4bc69c30a9c4ef8de308bef251496c3283be8",
+  "writeOwner": "original builder after complete decoded copy into its fresh work/decoded, once per fresh root",
+  "assemblyWrites": 0,
+  "candidateAction": "read",
+  "candidateRole": "resource",
+  "compiledLayoutSha256": null,
+  "overlayReview": null,
+  "originalStageFunction": null,
+  "sourceStageReview": null,
+  "executed": false
+}

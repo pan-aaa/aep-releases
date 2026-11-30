@@ -1,6 +1,6 @@
 """Resolve the protected external inputs of the internal SR sample only."""
 from pathlib import Path
-from release_contract import ROOT, located, require
+from release_contract import ROOT, located, require, previous_apk_input
 
 
 def resolve_inputs(plan, previous):
@@ -13,8 +13,9 @@ def resolve_inputs(plan, previous):
         require(path_root.resolve() == path_root and not path_root.is_symlink(), 'Invalid SR reference root')
     relatives = {'keystore': '.local/app-enhance-signing.keystore',
                  'authorProfile': '.local/aep/author-profile.json', 'authorKey': '.local/aep/author-private.pem',
-                 'original': 'input/original.apk', 'previousApk': 'out/' + previous['apk']}
+                 'original': 'input/original.apk'}
     inputs = {name: located(relative, path_root) for name, relative in relatives.items()}
+    inputs['previousApk'] = previous_apk_input(path_root, plan['previousApkPath'], previous['apk'])
     if plan.get('featureProfile') == 'sr-sample':
         for name, path in inputs.items():
             require(path.is_file(), 'Required existing SR reference missing: ' + name)

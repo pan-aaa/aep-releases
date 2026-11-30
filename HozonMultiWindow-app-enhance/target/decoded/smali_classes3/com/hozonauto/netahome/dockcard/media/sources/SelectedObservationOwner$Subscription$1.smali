@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;)V
     .registers 2
 
-    .line 480
+    .line 524
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
     invoke-direct {p0}, Landroid/media/session/MediaController$Callback;-><init>()V
@@ -35,7 +35,7 @@
 .method public onMetadataChanged(Landroid/media/MediaMetadata;)V
     .registers 4
 
-    .line 481
+    .line 525
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
     invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->valid()Z
@@ -59,7 +59,7 @@
 .method public onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V
     .registers 4
 
-    .line 482
+    .line 526
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
     invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->valid()Z
@@ -83,7 +83,7 @@
 .method public onSessionDestroyed()V
     .registers 4
 
-    .line 484
+    .line 528
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->valid()Z
@@ -94,7 +94,7 @@
 
     return-void
 
-    .line 485
+    .line 529
     :cond_9
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
@@ -110,7 +110,7 @@
 
     const/16 v2, 0x9
 
-    invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1400(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;II)V
+    invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1600(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;II)V
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
@@ -122,7 +122,7 @@
 
     invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->tokenDestroyed(Landroid/media/session/MediaSession$Token;)V
 
-    .line 486
+    .line 530
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
@@ -133,7 +133,7 @@
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1508(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)J
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$1708(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;)J
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Subscription;
 
@@ -143,6 +143,6 @@
 
     invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->access$000(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;J)V
 
-    .line 487
+    .line 531
     return-void
 .end method

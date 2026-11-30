@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "status": "r121-current-assembly-technical-inputs-not-build-approval",
+  "files": [
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\full-workspace/metadata/aep.json",
+        "sha256": "eac574db2484a27602fff4aabcc8b44337c7574a2592ecfbf1f4de2288f56679",
+        "bytes": 972
+      },
+      "after": {
+        "path": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/aep.release-firmware-corrected.json",
+        "sha256": "be971e73b08baf322be0b2cc375051d4afb9b60ac8eb0c64560f0a624b2e396d",
+        "bytes": 1031
+      }
+    },
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\full-workspace/metadata/release-plan.json",
+        "sha256": "2695c4c690a407f777d96a74e2ace1ee63f3f1974627a28f4633d3649fdd709c",
+        "bytes": 2482
+      },
+      "after": {
+        "path": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/plan.json",
+        "sha256": "805b8c3023854c7422aff6b9574d9cc36f092643108319ef1a3dff56f1da43d0",
+        "bytes": 2538
+      }
+    },
+    {
+      "before": {
+        "path": "E:\\muwindown\\.work\\r121\\full-workspace/metadata/build-baseline.json",
+        "sha256": "7dd8bf717f731aac265cf2705871588ee80e6f28ed3dd96c333deab27f34a61e",
+        "bytes": 4331
+      },
+      "after": {
+        "path": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/build-baseline.release-firmware-corrected.json",
+        "sha256": "5467ddb9d848dbe78930079e2fd5feda479841067239a48b03519f22580bb8cb",
+        "bytes": 4358
+      }
+    }
+  ],
+  "unchangedLocalTools": {
+    "path": "E:/muwindown/.work/version-portability/metadata/old-full-technical-root2/local-tools.json",
+    "sha256": "28064e06e82adb4e196406256c3cccecd1e0a04fcccc1062310d4f5e1a5591bb",
+    "bytes": 609
+  },
+  "naming": {
+    "productVersion": "套餐一（色带+三方音源及歌词）",
+    "enhancementRevision": "r121-full-music050000-sr220100-20261130",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "activationMode": "vin",
+    "target": "stock-30814"
+  },
+  "declaredBuild": {
+    "buildId": "multiwindow-full-stock30814-20261130-153600",
+    "buildTime": "2026-11-30 15:36:00",
+    "meaning": "Declared task label, not actual producer start",
+    "workspace": "E:\\muwindown\\.work\\r121\\full-workspace",
+    "decoded": "E:\\muwindown\\.work\\r121\\full-workspace\\target\\decoded",
+    "output": "E:\\muwindown\\.work\\r121\\full-workspace\\out",
+    "audit": "E:\\muwindown\\.work\\r121\\full-workspace\\.work\\release-20261130-153600",
+    "work": "E:\\muwindown\\.work\\r121\\bf\\build-work",
+    "sign": "E:\\muwindown\\.work\\r121\\bf\\sign-work",
+    "producerReceipt": "E:\\muwindown\\.work\\r121\\full-workspace\\.work\\release-20261130-153600\\producer-output.json",
+    "lowerCandidate": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-lower-full/build_aep.py",
+    "lowerSourceAccepted": false,
+    "environment": {
+      "TEMP": "E:\\muwindown\\.work\\r121\\bf\\temp",
+      "TMP": "E:\\muwindown\\.work\\r121\\bf\\temp",
+      "TMPDIR": "E:\\muwindown\\.work\\r121\\bf\\temp",
+      "JAVA_TOOL_OPTIONSRequiredTokens": [
+        "-Dfile.encoding=UTF-8",
+        "-Djava.io.tmpdir=E:\\muwindown\\.work\\r121\\bf\\temp"
+      ],
+      "pythonUTF8": true,
+      "pythonFlags": [
+        "-X",
+        "utf8"
+      ],
+      "home": "E:\\muwindown\\.work\\r121\\bf\\home",
+      "javaHome": "E:\\muwindown\\.work\\r121\\bf\\java-home",
+      "cache": "E:\\muwindown\\.work\\r121\\bf\\cache"
+    },
+    "frameworkSource": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\framework\\1.apk",
+      "sha256": "1ef3b7ae9e0dd44d01958e798a75593e8ed1a948e309932b30a691312867249f"
+    },
+    "referenceRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance"
+  },
+  "actualAssembly": {
+    "root": "E:\\muwindown\\.work\\r121\\full-workspace",
+    "mainlineReception": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/R121-FULL-MATERIALIZE-MAINLINE-RECEPTION.json",
+      "sha256": "85442a1c8223977493a7a15181032ae5abd0a590aa4c3e3e0ad503647ed4c044",
+      "bytes": 3737
+    },
+    "materializeResult": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-full-materialize-execution.json",
+      "sha256": "03c230bec191fb8c92520cb80b6240f3d9ad1a5cb031295c05ce9984f254dcf7",
+      "bytes": 901
+    },
+    "isolationReceipt": {
+      "path": "E:/muwindown/.work/r121/full-workspace/.isolation-receipt.json",
+      "sha256": "173f1c7c4dba0e1e792699a26b6ead388911559a1811318d110c89681502020e",
+      "bytes": 6905727
+    },
+    "isolationEntry": {
+      "path": "E:/muwindown/.work/r121/full-workspace/.isolation-entry.json",
+      "sha256": "734ef2f4e5a8ca4f8d45a91a1ca4e98cfaa85351a19035377c812599da2981a6",
+      "bytes": 553
+    },
+    "manifest": {
+      "path": "E:/muwindown/.work/r121-control-full/manifest.draft.json",
+      "sha256": "3ae9fc70bf2964189b6a7f085f4c7278d169380023c76194ba5ac6e3ae7c09ce",
+      "bytes": 6729260
+    },
+    "policy": {
+      "path": "E:/muwindown/.work/r121-control-full/policy.draft.json",
+      "sha256": "78b600f3df8498d50c7d3f75a39e1a0243c41f660e41002826d8b11214945306",
+      "bytes": 1356812
+    },
+    "preparation": {
+      "path": "E:/muwindown/.work/r121-control-full/PREPARATION.json",
+      "sha256": "15be19e9a14831a50bd5a1a67d5307b1eb29f9232379aff106befeeba2f9e70e",
+      "bytes": 106161
+    },
+    "resolvedPlanSeal": "49257af6d6f2800257b91b2c26b3b7f1daa819c80df3f83b6754de5029e71bcc",
+    "metadataPlan": {
+      "path": "E:/muwindown/.work/r121/full-workspace/metadata/release-plan.json",
+      "sha256": "2695c4c690a407f777d96a74e2ace1ee63f3f1974627a28f4633d3649fdd709c",
+      "bytes": 2482
+    },
+    "configuration": {
+      "path": "E:/muwindown/.work/r121/full-workspace/metadata/feature-generation.json",
+      "sha256": "3f463fed5681e685d46a7459b8f0562e8be58a598798f2724e2e61747e96866c",
+      "bytes": 36509
+    },
+    "counts": {
+      "copyFiles": 16036,
+      "readReferences": 638,
+      "copyBytes": 356008197,
+      "omittedInputs": 0
+    },
+    "sourceReview": {
+      "path": "E:/muwindown/.work/music-generation-independent-20261129/R121-SOURCE-STATIC-ROOT-RECEPTION.json",
+      "sha256": "73dfb935c3fc49eb60c14ac541ce8f8b9afac51663d4d4ba72756d841db30092",
+      "bytes": 1747
+    },
+    "consumerDataReview": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/r121-metadata-finite-full.json",
+      "sha256": "a73bebf34332bc4847f9e8ab75e0fbf99931da59191b881335ebe1d266e9da3f",
+      "bytes": 2975
+    },
+    "receiptOrPayloadRehashed": false
+  },
+  "featureEvidence": {
+    "featureReport": {
+      "root": "full-output",
+      "path": ".work/feature-generation-bzs7uz25/report.json",
+      "sha256": "ed28eecb4875029158cd5a99303d34d9fef3710c0318d47492976c7a8904edc2"
+    },
+    "generatedTargets": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/generated-target-map.json",
+      "sha256": "a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a"
+    },
+    "selectedGeneratedCount": 285,
+    "newGenerationInvoked": false,
+    "currentAssemblyDoesNotCreateFeatureAcceptance": true
+  },
+  "packageComponents": {
+    "components": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/COMPONENTS.json",
+      "sha256": "daa79af494cf140f681b0d7a232ee4beb55f453d227898e4eba1315badfbf2e9"
+    },
+    "changes": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/changes.json",
+      "sha256": "be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446"
+    },
+    "totalOperations": 344,
+    "decodedOperations": 343,
+    "sourceOnly": 1,
+    "dataIndex": {
+      "path": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/INDEX.json",
+      "sha256": "56eb04de03e9c1042c94339e13b7da7e8ea55ce10f518e0023543ae8a4d98f38",
+      "bytes": 5747
+    }
+  },
+  "compatibilityFacts": {
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "systemTarget": "ep32-1.2.1",
+    "carCode": "5",
+    "firmware": [
+      "05.30.53",
+      "05.30.47"
+    ],
+    "vehicleSelectionOnly": true,
+    "deviceValidated": false,
+    "source": "user-confirmed-2026-11-30",
+    "firmwareIndividuallyVehicleValidated": true,
+    "vehicleValidationSource": "user-reported-2026-11-30",
+    "vehicleFirmwareEvidence": [
+      {
+        "vehicle": "车3",
+        "firmware": "05.30.53"
+      },
+      {
+        "vehicle": "车1",
+        "firmware": "05.30.47"
+      }
+    ],
+    "validationScope": "existing-1.2.1-adaptation; current-three-builds-not-yet-vehicle-tested"
+  },
+  "unknown": {
+    "packageFeatureAcceptance": null,
+    "packageLoggingAcceptance": null,
+    "wholeConsumerAcceptance": null,
+    "runtimeVerified": false,
+    "compiledResources": null,
+    "finalApk": null,
+    "finalAep": null,
+    "actualBuildStart": null,
+    "actualBuildExit": null
+  },
+  "execution": {
+    "metadataReadOnly": true,
+    "actualSlotModified": false,
+    "prepare": false,
+    "originalConsumer": false,
+    "JVM": false,
+    "build": false,
+    "signing": false,
+    "AEP": false,
+    "reviewed": false,
+    "releaseReady": false,
+    "runtimeVerified": false
+  }
+}

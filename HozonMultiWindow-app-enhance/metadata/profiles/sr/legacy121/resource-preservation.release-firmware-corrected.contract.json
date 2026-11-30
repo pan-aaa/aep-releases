@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "old-stock30814-resource-preservation",
+  "profile": "sr-sample",
+  "scopeId": "sr-sample",
+  "workspaceRoot": "E:\\muwindown\\.work\\r121\\sr-sample-workspace",
+  "stock": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-121\\com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+    "sha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  },
+  "assembly": {
+    "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/R121-SR-MATERIALIZE-MAINLINE-RECEPTION.json",
+    "sha256": "6cda6ccf52d564c5550be6fd4878653d15942a3beae3e1589550b044f5a5617a"
+  },
+  "technicalInputs": {
+    "path": "E:/muwindown/.work/sr-diagnostic/control/metadata/package-managed-inputs/r121-sr/technical-inputs.release-firmware-corrected.json",
+    "sha256": "cab28baa82fc00dd449187fa4757953920d096edbb983909a27dda4dff4e70ca"
+  },
+  "producerScope": {
+    "workspaceRoot": "E:\\muwindown\\.work\\r121\\sr-sample-workspace",
+    "buildId": "multiwindow-sr-stock30814-20261130-153601",
+    "audit": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\.work\\release-20261130-153601",
+    "target": "stock-30814",
+    "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+    "decoded": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\target\\decoded",
+    "originalApk": "E:\\muwindown\\HozonMultiWindow-app-121\\com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+    "metadata": "E:\\muwindown\\.work\\sr-diagnostic\\control\\metadata\\package-managed-inputs\\r121-sr\\aep.release-firmware-corrected.json",
+    "output": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\out",
+    "work": "E:\\muwindown\\.work\\r121\\bs\\build-work",
+    "sign": "E:\\muwindown\\.work\\r121\\bs\\sign-work",
+    "receipt": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\.work\\release-20261130-153601\\producer-output.json",
+    "framework": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\framework\\1.apk",
+      "sha256": "1ef3b7ae9e0dd44d01958e798a75593e8ed1a948e309932b30a691312867249f"
+    }
+  },
+  "registry": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/INDEX.json",
+    "sha256": "c072edd9eaeb4c8a9b1c9d39aa897a3f718518ad3e1206f49c80087667cd9728"
+  },
+  "pureModule": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/old_resource_preservation_schema_ready.py",
+    "sha256": "a62dd397948a22f23bfceb7c2e5485546314e08f112affe72be70c2b9ff86450"
+  },
+  "parserModule": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/binary_resource_types_count_ready.py",
+    "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+  },
+  "pureReview": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-INDEPENDENT-REVIEW.json",
+    "sha256": "c042a5620dd5955680790cac9eff38bfacae7efa96aa797a14ac51073926c739"
+  },
+  "capture": {
+    "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\stock-resource-capture.json",
+    "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+  },
+  "sourceAssets": [
+    {
+      "id": "0x7f070a94",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-ss_acc_on.png",
+      "sha256": "2355330ab563ecba283825784c4689f242b088cd26b73d78575bd18f4ce882c4"
+    },
+    {
+      "id": "0x7f070a95",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-ss_acc_off.png",
+      "sha256": "c1efe0b175b1176e9d63c22c220fb8438517d90e6c691a3110ef5e32f3331155"
+    },
+    {
+      "id": "0x7f070a96",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_active.xml",
+      "sha256": "7d0219a74371558b86f70cb90b8de50502ce262c1c36a994ae2051a7a82d2fd4"
+    },
+    {
+      "id": "0x7f070a97",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_active.xml",
+      "sha256": "2c5a498dfad4435551b1909c3459505af2e4e96e5f070d3d3af2cbdc45214abc"
+    },
+    {
+      "id": "0x7f070a98",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_active.xml",
+      "sha256": "114656d08aa43b7725fc74b4e9d8faf615c2d631f817cdaedfb00ce8aed78f40"
+    },
+    {
+      "id": "0x7f070a99",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-lcc_band_on.png",
+      "sha256": "88b2a6016d381ab720b7932e3425dd6747b1e456a333c317d8b0dde2f63c9789"
+    },
+    {
+      "id": "0x7f070a9a",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-lcc_band_off.png",
+      "sha256": "f88701303a0a74c7d3321389de55a1a5deb50dbcd822083759866a8d45a1d9d5"
+    },
+    {
+      "id": "0x7f070a9b",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_standby.xml",
+      "sha256": "676bd8eb1cf35efaec8a21e5c53fed7875b6a33ca8e77742a1b6aac7194bb53f"
+    },
+    {
+      "id": "0x7f070a9c",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_suspend.xml",
+      "sha256": "357676bec38da7149bed8c9f8f4400cf80aeb55d8d45c84fd39bbc04470ad5bb"
+    },
+    {
+      "id": "0x7f070a9d",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_standby.xml",
+      "sha256": "845a29f65b419f6b1fc4c67df4b730f2480efa9be80416bc546777cabad5af19"
+    },
+    {
+      "id": "0x7f070a9e",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_suspend.xml",
+      "sha256": "51883eecbd69c4c443601a40410b1956ca830603300ffadac7a4d0c78ad63907"
+    },
+    {
+      "id": "0x7f070a9f",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_standby.xml",
+      "sha256": "c030213ac824628bb606091d1ccd7ed62b487e550229ca941f0d273f6fd06f86"
+    },
+    {
+      "id": "0x7f070aa0",
+      "path": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_suspend.xml",
+      "sha256": "128a496c01d526d4a26456b06ce0111952e5c8821555f7e1330a9d3927dc8e60"
+    }
+  ],
+  "policyReview": {
+    "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+    "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+  },
+  "manifestUnchanged": {
+    "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+    "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+  }
+}

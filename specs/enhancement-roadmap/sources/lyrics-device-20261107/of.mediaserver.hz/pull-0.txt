@@ -1,1 +1,0 @@
-/system/priv-app/MediaServer/MediaServer.apk: 1 file pulled, 0 skipped. 0.6 MB/s (6950929 bytes in 10.416s)

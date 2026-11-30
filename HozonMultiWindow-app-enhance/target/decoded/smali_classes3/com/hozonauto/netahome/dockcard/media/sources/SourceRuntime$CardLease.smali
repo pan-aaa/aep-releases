@@ -64,10 +64,10 @@
 .method constructor <init>(Ljava/lang/Object;Landroid/view/View;)V
     .registers 5
 
-    .line 44
+    .line 158
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 40
+    .line 154
     new-instance v0, Ljava/util/ArrayList;
 
     const/4 v1, 0x2
@@ -76,17 +76,17 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->observers:Ljava/util/ArrayList;
 
-    .line 41
+    .line 155
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->constructing:Z
 
-    .line 43
+    .line 157
     const-wide/16 v0, 0x1
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->observerEpoch:J
 
-    .line 45
+    .line 159
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -99,8 +99,8 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->root:Ljava/lang/ref/WeakReference;
 
-    .line 46
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
+    .line 160
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1100()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
 
     move-result-object p1
 
@@ -108,12 +108,12 @@
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->desktopEpoch:J
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$104()J
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1204()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->epoch:J
 
-    .line 47
+    .line 161
     return-void
 .end method

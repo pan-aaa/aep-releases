@@ -3,6 +3,7 @@ import ast
 import hashlib
 import json
 import re
+import stat
 import sys
 from pathlib import Path
 
@@ -197,6 +198,44 @@ def located(value, root=ROOT):
     return path
 
 
+def previous_apk_relative(value, previous_apk):
+    """Validate only the exact reviewed baseline-location prefixes; never search."""
+    require(isinstance(value, str) and value and value.isascii()
+            and all(0x21 <= ord(c) <= 0x7e for c in value)
+            and not any(c in value for c in '\\:<>"|?*'),
+            "Previous APK path must be canonical ASCII POSIX relative")
+    parts = value.split("/")
+    require(((len(parts) == 3 and tuple(parts[:2]) in (("input", "baselines"), ("out", "full")))
+            or (len(parts) == 4 and tuple(parts[:3]) == ("out", "1.3.1", "full")))
+            and all(p not in ("", ".", "..") and p.rstrip(" .") == p for p in parts),
+            "Previous APK path is outside the reviewed baseline locations")
+    require(isinstance(previous_apk, str) and previous_apk and previous_apk.isascii()
+            and previous_apk.endswith(".apk") and parts[-1] == previous_apk,
+            "Previous APK path basename differs from the bound baseline record")
+    return value
+
+
+def previous_apk_input(root, value, previous_apk):
+    relative = previous_apk_relative(value, previous_apk)
+    root = Path(root)
+    require(root.is_absolute() and str(root).isascii(), "Previous APK reference root must be absolute ASCII")
+    path = root / relative
+    for item in (path, *path.parents):
+        linked = item.is_symlink() or getattr(item, "is_junction", lambda: False)()
+        require(not linked, "Linked previous APK path refused: " + str(item))
+        if item.exists():
+            require(not (getattr(item.lstat(), "st_file_attributes", 0)
+                         & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+                    "Reparse previous APK path refused: " + str(item))
+    resolved_root = root.resolve(strict=True)
+    resolved = path.resolve(strict=True)
+    require(stat.S_ISREG(path.stat().st_mode), "Previous APK must be an existing regular file")
+    require(root.is_dir() and str(resolved_root).isascii() and str(resolved).isascii()
+            and resolved.is_relative_to(resolved_root),
+            "Previous APK path escapes its ASCII reference root")
+    return path
+
+
 def file_map(record):
     result = {k.replace("\\", "/"): v for k, v in record["inputFilesSha256"].items()}
     require(len(result) == len(record["inputFilesSha256"]), "Ambiguous input paths")
@@ -240,6 +279,7 @@ def load_plan(value="metadata/release-plan.json", ready=True):
     require(sha(previous_path) == plan["previousRecord"]["sha256"], "Previous record hash changed")
     previous = read_json(previous_path)
     require(previous["id"] == plan["previousRecord"]["buildId"], "Previous build ID changed")
+    previous_apk_relative(plan["previousApkPath"], previous["apk"])
     require(plan["target"] == previous["target"] == "ep32-2.0.0", "Target continuity failed")
     require(plan["activationMode"] == "vin", "Activation mode continuity failed")
     check_plan_identity(plan, previous, ready)

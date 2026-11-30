@@ -300,7 +300,7 @@
 .method private cancelPending()V
     .registers 3
 
-    .line 248
+    .line 256
     const/4 v0, 0x0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
@@ -317,7 +317,7 @@
 .method private changed()V
     .registers 3
 
-    .line 249
+    .line 257
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->main:Landroid/os/Handler;
 
     new-instance v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;
@@ -532,12 +532,12 @@
 .method private finish()V
     .registers 5
 
-    .line 243
+    .line 251
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->cancelPending()V
 
-    .line 244
+    .line 252
     iget-boolean v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
 
     if-nez v1, :cond_d
@@ -546,7 +546,7 @@
 
     invoke-direct {p0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
 
-    .line 245
+    .line 253
     :cond_d
     iget-boolean v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
 
@@ -578,11 +578,11 @@
 
     invoke-direct {p0, v2, v3, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;I)Z
 
-    .line 246
+    .line 254
     :cond_28
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->changed()V
 
-    .line 247
+    .line 255
     return-void
 .end method
 
@@ -863,7 +863,7 @@
 .method private invalidate(I)V
     .registers 4
 
-    .line 250
+    .line 258
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
 
     if-eqz v0, :cond_5
@@ -887,7 +887,7 @@
 .method private log(III)V
     .registers 15
 
-    .line 260
+    .line 268
     iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     iget-wide v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->binding:J
@@ -942,7 +942,7 @@
 .method private receive(Landroid/content/Intent;)V
     .registers 15
 
-    .line 197
+    .line 205
     const-string v0, "mode"
 
     const-string v1, "repeat_mode"
@@ -953,7 +953,7 @@
 
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
 
-    .line 199
+    .line 207
     const/4 v4, 0x0
 
     const/16 v5, 0xb
@@ -985,7 +985,7 @@
 
     iget-object v7, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->context:Landroid/content/Context;
 
-    .line 200
+    .line 208
     invoke-virtual {v7}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v7
@@ -1014,7 +1014,7 @@
 
     if-nez v7, :cond_1df
 
-    .line 201
+    .line 209
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v9
@@ -1027,13 +1027,13 @@
 
     goto/16 :goto_1df
 
-    .line 204
+    .line 212
     :cond_4f
     invoke-virtual {p1}, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;
 
     move-result-object p1
 
-    .line 205
+    .line 213
     if-eqz p1, :cond_1d9
 
     iget-object v7, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->id:Ljava/lang/String;
@@ -1066,7 +1066,7 @@
 
     goto/16 :goto_1d9
 
-    .line 208
+    .line 216
     :cond_73
     iget-object v7, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->controller:Landroid/media/session/MediaController;
 
@@ -1078,7 +1078,7 @@
 
     move-result-object v7
 
-    .line 209
+    .line 217
     iget-boolean v8, v7, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->protocol:Z
 
     const/4 v9, 0x7
@@ -1097,7 +1097,7 @@
 
     goto/16 :goto_1d0
 
-    .line 212
+    .line 220
     :cond_8e
     const-string v7, "success"
 
@@ -1111,7 +1111,7 @@
 
     move-result-object v8
 
-    .line 213
+    .line 221
     instance-of v10, v7, Ljava/lang/Boolean;
 
     if-eqz v10, :cond_1ca
@@ -1122,7 +1122,7 @@
 
     const-string v10, "completed"
 
-    .line 214
+    .line 222
     invoke-virtual {v10, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v10
@@ -1142,7 +1142,7 @@
 
     goto/16 :goto_1ca
 
-    .line 217
+    .line 225
     :cond_b4
     sget-object v10, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -1160,7 +1160,7 @@
 
     goto/16 :goto_1bf
 
-    .line 220
+    .line 228
     :cond_c4
     invoke-virtual {p1, v2}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1180,7 +1180,7 @@
 
     if-eqz v7, :cond_1b9
 
-    .line 221
+    .line 229
     invoke-virtual {p1, v1}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v7
@@ -1199,7 +1199,7 @@
 
     sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
-    .line 222
+    .line 230
     invoke-virtual {p1, v2}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v8
@@ -1225,7 +1225,7 @@
 
     if-eqz v7, :cond_1b9
 
-    .line 223
+    .line 231
     invoke-virtual {p1, v8}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v7
@@ -1246,7 +1246,7 @@
 
     goto/16 :goto_1b9
 
-    .line 226
+    .line 234
     :cond_112
     sget-object v7, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -1258,7 +1258,7 @@
 
     move-result v2
 
-    .line 227
+    .line 235
     if-eqz v2, :cond_140
 
     invoke-virtual {p1, v10}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
@@ -1289,7 +1289,7 @@
 
     if-le v7, v11, :cond_140
 
-    .line 228
+    .line 236
     :cond_13a
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
 
@@ -1297,7 +1297,7 @@
 
     return-void
 
-    .line 230
+    .line 238
     :cond_140
     iget-object v7, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->track:Ljava/lang/String;
 
@@ -1355,7 +1355,7 @@
 
     goto :goto_1b3
 
-    .line 233
+    .line 241
     :cond_173
     invoke-virtual {p1, v0}, Landroid/os/Bundle;->get(Ljava/lang/String;)Ljava/lang/Object;
 
@@ -1369,7 +1369,7 @@
 
     check-cast p1, Ljava/lang/String;
 
-    .line 234
+    .line 242
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->nextMode(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -1402,7 +1402,7 @@
 
     goto :goto_1ad
 
-    .line 237
+    .line 245
     :cond_19e
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
 
@@ -1410,18 +1410,18 @@
 
     invoke-direct {p0, v6, v0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
 
-    .line 239
+    .line 247
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
 
     if-gt p1, v6, :cond_1ac
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->finish()V
 
-    .line 240
+    .line 248
     :cond_1ac
     goto :goto_1f2
 
-    .line 235
+    .line 243
     :cond_1ad
     :goto_1ad
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1430,7 +1430,7 @@
 
     return-void
 
-    .line 231
+    .line 239
     :cond_1b3
     :goto_1b3
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1439,7 +1439,7 @@
 
     return-void
 
-    .line 224
+    .line 232
     :cond_1b9
     :goto_1b9
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1448,7 +1448,7 @@
 
     return-void
 
-    .line 218
+    .line 226
     :cond_1bf
     :goto_1bf
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1461,7 +1461,7 @@
 
     return-void
 
-    .line 215
+    .line 223
     :cond_1ca
     :goto_1ca
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1470,7 +1470,7 @@
 
     return-void
 
-    .line 210
+    .line 218
     :cond_1d0
     :goto_1d0
     invoke-direct {p0, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
@@ -1481,7 +1481,7 @@
 
     return-void
 
-    .line 206
+    .line 214
     :cond_1d9
     :goto_1d9
     iget p1, v3, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;->code:I
@@ -1490,7 +1490,7 @@
 
     return-void
 
-    .line 202
+    .line 210
     :cond_1df
     :goto_1df
     if-nez v3, :cond_1e3
@@ -1509,7 +1509,7 @@
 
     return-void
 
-    .line 240
+    .line 248
     :catch_1e9
     move-exception p1
 
@@ -1523,7 +1523,7 @@
     :goto_1ef
     invoke-direct {p0, v6, v5, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
 
-    .line 241
+    .line 249
     :goto_1f2
     return-void
 .end method
@@ -1824,304 +1824,370 @@
 .end method
 
 .method private send(Ljava/lang/String;ILjava/lang/String;I)Z
-    .registers 18
+    .registers 13
 
-    .line 178
-    iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
+    .line 179
+    const/4 v0, 0x2
 
-    const/4 v11, 0x0
+    if-gt p2, v0, :cond_12
 
-    if-nez v0, :cond_105
+    const/4 v6, 0x0
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
+    const/4 v7, 0x0
 
-    if-nez v0, :cond_105
-
-    iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
-
-    if-eqz v0, :cond_105
-
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->gate()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_105
-
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->endpoint()Z
-
-    move-result v0
-
-    if-nez v0, :cond_1b
-
-    goto/16 :goto_105
-
-    .line 180
-    :cond_1b
-    const/4 v0, 0x3
-
-    const/4 v12, 0x1
-
-    if-lt p2, v0, :cond_40
-
-    :try_start_1f
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
-
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->controller:Landroid/media/session/MediaController;
-
-    invoke-virtual {v1}, Landroid/media/session/MediaController;->getMetadata()Landroid/media/MediaMetadata;
-
-    move-result-object v1
-
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->read(Landroid/media/MediaMetadata;)Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->sameValues(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_40
-
-    .line 181
-    invoke-direct {p0, v11}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
-
-    const/16 p1, 0xa
-
-    invoke-direct {p0, v12, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
-    :try_end_39
-    .catch Ljava/lang/RuntimeException; {:try_start_1f .. :try_end_39} :catch_3a
-
-    return v11
-
-    .line 183
-    :catch_3a
-    move-exception v0
-
-    const/4 p1, 0x4
-
-    invoke-direct {p0, p1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->invalidate(I)V
-
-    return v11
-
-    :cond_40
-    nop
-
-    .line 184
-    iget-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
-
-    const-wide/16 v2, 0x1
-
-    add-long/2addr v0, v2
-
-    iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
-
-    .line 185
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->processNonce:Ljava/lang/String;
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    const-string v1, ":"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
-
-    iget-wide v2, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
-
-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
-
-    iget-wide v2, v2, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
-
-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->binding:J
-
-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-wide v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->trackGeneration:J
-
-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-wide v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
-
-    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v1
-
-    .line 186
-    new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
-
-    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
-
-    iget-wide v4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->trackGeneration:J
-
-    iget-wide v6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
+    move-object v1, p0
 
     move-object v2, p1
 
-    move v8, p2
+    move v3, p2
 
-    move-object/from16 v9, p3
+    move-object v4, p3
 
-    move/from16 v10, p4
+    move v5, p4
 
-    invoke-direct/range {v0 .. v10}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;-><init>(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;JJILjava/lang/String;I)V
+    invoke-direct/range {v1 .. v7}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;ILcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;)Z
 
-    iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
+    move-result p1
+
+    if-eqz p1, :cond_12
+
+    const/4 p1, 0x1
+
+    goto :goto_13
+
+    :cond_12
+    const/4 p1, 0x0
+
+    :goto_13
+    return p1
+.end method
+
+.method private send(Ljava/lang/String;ILjava/lang/String;ILcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;)Z
+    .registers 23
+
+    .line 182
+    move-object/from16 v1, p0
+
+    move/from16 v10, p2
+
+    move-object/from16 v0, p5
+
+    iget-boolean v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
+
+    const/4 v13, 0x0
+
+    if-nez v2, :cond_120
+
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
+
+    if-nez v2, :cond_120
+
+    iget-boolean v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
+
+    if-eqz v2, :cond_120
+
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->gate()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_120
+
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->endpoint()Z
+
+    move-result v2
+
+    if-nez v2, :cond_21
+
+    goto/16 :goto_120
+
+    .line 184
+    :cond_21
+    const/4 v14, 0x3
+
+    const/4 v15, 0x1
+
+    if-lt v10, v14, :cond_46
+
+    :try_start_25
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->controller:Landroid/media/session/MediaController;
+
+    invoke-virtual {v3}, Landroid/media/session/MediaController;->getMetadata()Landroid/media/MediaMetadata;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->read(Landroid/media/MediaMetadata;)Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->sameValues(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_46
+
+    .line 185
+    invoke-direct {v1, v13}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
+
+    const/16 v0, 0xa
+
+    invoke-direct {v1, v15, v0, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+    :try_end_3f
+    .catch Ljava/lang/RuntimeException; {:try_start_25 .. :try_end_3f} :catch_40
+
+    return v13
 
     .line 187
-    new-instance v0, Landroid/content/Intent;
-
-    const-string v3, "io.neta.music.action.CONTROL"
-
-    invoke-direct {v0, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const-string v3, "io.neta.music"
-
-    invoke-virtual {v0, v3}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object v0
-
-    new-instance v4, Landroid/content/ComponentName;
-
-    const-string v5, "io.neta.music.playback.PlaybackBroadcastReceiver"
-
-    invoke-direct {v4, v3, v5}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {v0, v4}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
-
-    move-result-object v0
-
-    .line 188
-    const-string v3, "command"
-
-    invoke-virtual {v0, v3, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object p1
-
-    const-string v0, "request_id"
-
-    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object p1
-
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->context:Landroid/content/Context;
-
-    .line 189
-    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "reply_package"
-
-    invoke-virtual {p1, v1, v0}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object p1
-
-    const-string v0, "reply_action"
-
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->replyAction:Ljava/lang/String;
-
-    invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    move-result-object p1
-
-    .line 190
-    if-eqz v9, :cond_e1
-
-    const-string v0, "mode"
-
-    invoke-virtual {p1, v0, v9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    .line 191
-    :cond_e1
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->main:Landroid/os/Handler;
-
-    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->timeout:Ljava/lang/Runnable;
-
-    const-wide/16 v2, 0xbb8
-
-    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    .line 192
-    invoke-direct {p0, v12, v11, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
-
-    .line 193
-    :try_start_ed
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->context:Landroid/content/Context;
-
-    invoke-virtual {v0, p1}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
-
-    const/16 p1, 0xd
-
-    invoke-direct {p0, v12, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
-
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->changed()V
-    :try_end_fa
-    .catch Ljava/lang/RuntimeException; {:try_start_ed .. :try_end_fa} :catch_fb
-
-    return v12
-
-    .line 194
-    :catch_fb
+    :catch_40
     move-exception v0
 
-    const/16 p1, 0xc
+    const/4 v0, 0x4
 
-    invoke-direct {p0, v12, p1, p2}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+    invoke-direct {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->invalidate(I)V
 
-    invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->finish()V
+    return v13
 
-    return v11
+    :cond_46
+    nop
 
-    .line 178
-    :cond_105
-    :goto_105
-    return v11
+    .line 188
+    iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
+
+    const-wide/16 v4, 0x1
+
+    add-long/2addr v2, v4
+
+    iput-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
+
+    .line 189
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->processNonce:Ljava/lang/String;
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, ":"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    iget-wide v4, v4, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->selectionEpoch:J
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    iget-wide v4, v4, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;->connectionEpoch:J
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-wide v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->binding:J
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-wide v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->trackGeneration:J
+
+    invoke-virtual {v2, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
+
+    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    .line 190
+    new-instance v2, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
+
+    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
+
+    iget-wide v6, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->trackGeneration:J
+
+    iget-wide v8, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->sequence:J
+
+    move-object/from16 v4, p1
+
+    move-object/from16 v11, p3
+
+    move/from16 v12, p4
+
+    invoke-direct/range {v2 .. v12}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;-><init>(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;JJILjava/lang/String;I)V
+
+    iput-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
+
+    .line 191
+    new-instance v2, Landroid/content/Intent;
+
+    const-string v4, "io.neta.music.action.CONTROL"
+
+    invoke-direct {v2, v4}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v4, "io.neta.music"
+
+    invoke-virtual {v2, v4}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    new-instance v5, Landroid/content/ComponentName;
+
+    const-string v6, "io.neta.music.playback.PlaybackBroadcastReceiver"
+
+    invoke-direct {v5, v4, v6}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-virtual {v2, v5}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    .line 192
+    const-string v4, "command"
+
+    move-object/from16 v5, p1
+
+    invoke-virtual {v2, v4, v5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    const-string v4, "request_id"
+
+    invoke-virtual {v2, v4, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->context:Landroid/content/Context;
+
+    .line 193
+    invoke-virtual {v3}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "reply_package"
+
+    invoke-virtual {v2, v4, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    const-string v3, "reply_action"
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->replyAction:Ljava/lang/String;
+
+    invoke-virtual {v2, v3, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v2
+
+    .line 194
+    if-eqz v11, :cond_e9
+
+    const-string v3, "mode"
+
+    invoke-virtual {v2, v3, v11}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    .line 195
+    :cond_e9
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->main:Landroid/os/Handler;
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->timeout:Ljava/lang/Runnable;
+
+    const-wide/16 v5, 0xbb8
+
+    invoke-virtual {v3, v4, v5, v6}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    .line 196
+    invoke-direct {v1, v15, v13, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+
+    .line 199
+    if-lt v10, v14, :cond_108
+
+    if-eqz v0, :cond_101
+
+    move-object/from16 v3, p6
+
+    :try_start_fb
+    invoke-virtual {v0, v3, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->authorizeNetaWrite(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;I)Z
+
+    move-result v0
+
+    if-nez v0, :cond_108
+
+    :cond_101
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->cancelPending()V
+
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->changed()V
+
+    return v13
+
+    .line 200
+    :cond_108
+    iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->context:Landroid/content/Context;
+
+    invoke-virtual {v0, v2}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
+
+    const/16 v0, 0xd
+
+    invoke-direct {v1, v15, v0, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->changed()V
+    :try_end_115
+    .catch Ljava/lang/RuntimeException; {:try_start_fb .. :try_end_115} :catch_116
+
+    return v15
+
+    .line 202
+    :catch_116
+    move-exception v0
+
+    const/16 v0, 0xc
+
+    invoke-direct {v1, v15, v0, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+
+    invoke-direct {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->finish()V
+
+    return v13
+
+    .line 182
+    :cond_120
+    :goto_120
+    return v13
 .end method
 
 
 # virtual methods
-.method click(Z)Z
-    .registers 13
+.method click(ZLcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;)Z
+    .registers 16
 
     .line 155
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
@@ -2137,34 +2203,36 @@
 
     const/4 v4, 0x0
 
-    if-eqz v0, :cond_b5
+    if-eqz v0, :cond_ca
 
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
 
-    if-eqz v0, :cond_b5
+    if-eqz v0, :cond_ca
 
     invoke-direct {p0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->gate()Z
 
     move-result v0
 
-    if-nez v0, :cond_17
+    if-nez v0, :cond_18
 
-    goto/16 :goto_b5
+    move-object v5, p0
+
+    goto/16 :goto_cb
 
     .line 157
-    :cond_17
+    :cond_18
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
 
-    if-eqz v0, :cond_25
+    if-eqz v0, :cond_26
 
-    if-eqz p1, :cond_1e
+    if-eqz p1, :cond_1f
 
-    goto :goto_1f
+    goto :goto_20
 
-    :cond_1e
+    :cond_1f
     move v1, v2
 
-    :goto_1f
+    :goto_20
     const/16 p1, 0x9
 
     invoke-direct {p0, v3, p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
@@ -2172,56 +2240,56 @@
     return v4
 
     .line 160
-    :cond_25
+    :cond_26
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->presented:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
 
     .line 161
     iget-wide v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->presentedTrackGeneration:J
 
     .line 162
-    if-eqz p1, :cond_32
+    if-eqz p1, :cond_33
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->canFavorite()Z
 
     move-result v7
 
-    if-nez v7, :cond_46
+    if-nez v7, :cond_47
 
-    goto :goto_38
+    goto :goto_39
 
-    :cond_32
+    :cond_33
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->canMode()Z
 
     move-result v7
 
-    if-nez v7, :cond_46
+    if-nez v7, :cond_47
 
     .line 163
-    :goto_38
-    if-eqz p1, :cond_3c
+    :goto_39
+    if-eqz p1, :cond_3d
 
-    const/4 v0, 0x7
+    const/4 p2, 0x7
 
-    goto :goto_3e
+    goto :goto_3f
 
-    :cond_3c
-    const/16 v0, 0x8
+    :cond_3d
+    const/16 p2, 0x8
 
-    :goto_3e
-    if-eqz p1, :cond_41
+    :goto_3f
+    if-eqz p1, :cond_42
 
-    goto :goto_42
+    goto :goto_43
 
-    :cond_41
+    :cond_42
     move v1, v2
 
-    :goto_42
-    invoke-direct {p0, v3, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
+    :goto_43
+    invoke-direct {p0, v3, p2, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
 
     return v4
 
     .line 165
-    :cond_46
+    :cond_47
     invoke-direct {p0, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
 
     .line 166
@@ -2229,17 +2297,17 @@
 
     const/16 v8, 0xa
 
-    if-nez v7, :cond_ad
+    if-nez v7, :cond_c1
 
     iget-object v7, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->pending:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$Pending;
 
-    if-nez v7, :cond_ad
+    if-nez v7, :cond_c1
 
     iget-wide v9, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->trackGeneration:J
 
     cmp-long v5, v5, v9
 
-    if-nez v5, :cond_ad
+    if-nez v5, :cond_c1
 
     iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->state:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
 
@@ -2247,13 +2315,15 @@
 
     move-result v5
 
-    if-nez v5, :cond_62
+    if-nez v5, :cond_65
 
-    goto :goto_ad
+    move-object v5, p0
+
+    goto/16 :goto_c2
 
     .line 171
-    :cond_62
-    :try_start_62
+    :cond_65
+    :try_start_65
     iget-object v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->controller:Landroid/media/session/MediaController;
 
     invoke-virtual {v5}, Landroid/media/session/MediaController;->getMetadata()Landroid/media/MediaMetadata;
@@ -2269,120 +2339,165 @@
 
     move-result v6
 
-    if-eqz v6, :cond_9d
+    if-eqz v6, :cond_ad
 
     invoke-virtual {v0, v5}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->sameValues(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;)Z
 
     move-result v5
 
-    if-nez v5, :cond_79
+    if-nez v5, :cond_7d
 
-    goto :goto_9d
+    move-object v5, p0
+
+    goto :goto_ae
 
     .line 173
-    :cond_79
-    if-eqz p1, :cond_8f
+    :cond_7d
+    if-eqz p1, :cond_9b
 
     iget p1, v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->favorite:I
 
-    if-ne p1, v3, :cond_82
+    if-ne p1, v3, :cond_86
 
     const-string p1, "unfavorite"
 
-    goto :goto_84
+    goto :goto_88
 
-    :cond_82
+    :cond_86
     const-string p1, "favorite"
 
-    :goto_84
-    iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->favorite:I
+    :goto_88
+    move-object v6, p1
 
-    if-ne v0, v3, :cond_89
+    iget p1, v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->favorite:I
 
-    move v3, v4
+    if-ne p1, v3, :cond_8f
 
-    :cond_89
-    const/4 v0, 0x0
+    move v9, v4
 
-    invoke-direct {p0, p1, v1, v0, v3}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;I)Z
+    goto :goto_90
+
+    :cond_8f
+    move v9, v3
+
+    :goto_90
+    const/4 v7, 0x3
+
+    const/4 v8, 0x0
+
+    move-object v5, p0
+
+    move-object v10, p2
+
+    move-object v11, p3
+
+    invoke-direct/range {v5 .. v11}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;ILcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;)Z
 
     move-result p1
 
-    goto :goto_9c
+    move-object v5, p0
+
+    goto :goto_ac
 
     .line 174
-    :cond_8f
-    const-string p1, "set_mode"
+    :cond_9b
+    move-object v10, p2
 
-    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->mode:Ljava/lang/String;
+    move-object v11, p3
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->nextMode(Ljava/lang/String;)Ljava/lang/String;
+    const-string v6, "set_mode"
 
-    move-result-object v0
+    iget-object p1, v0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->mode:Ljava/lang/String;
 
-    const/4 v1, -0x1
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;->nextMode(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-direct {p0, p1, v2, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;I)Z
+    move-result-object v8
+    :try_end_a5
+    .catch Ljava/lang/RuntimeException; {:try_start_65 .. :try_end_a5} :catch_bb
+
+    const/4 v9, -0x1
+
+    const/4 v7, 0x4
+
+    move-object v5, p0
+
+    :try_start_a8
+    invoke-direct/range {v5 .. v11}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->send(Ljava/lang/String;ILjava/lang/String;ILcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof;)Z
 
     move-result p1
 
     .line 173
-    :goto_9c
+    :goto_ac
     return p1
 
     .line 172
-    :cond_9d
-    :goto_9d
+    :cond_ad
+    move-object v5, p0
+
+    :goto_ae
     invoke-direct {p0, v4}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->refresh(Z)V
 
-    if-eqz p1, :cond_a3
+    if-eqz p1, :cond_b4
 
-    goto :goto_a4
+    goto :goto_b5
 
-    :cond_a3
+    :cond_b4
     move v1, v2
 
-    :goto_a4
+    :goto_b5
     invoke-direct {p0, v3, v8, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
-    :try_end_a7
-    .catch Ljava/lang/RuntimeException; {:try_start_62 .. :try_end_a7} :catch_a8
+    :try_end_b8
+    .catch Ljava/lang/RuntimeException; {:try_start_a8 .. :try_end_b8} :catch_b9
 
     return v4
 
     .line 175
-    :catch_a8
-    move-exception p1
+    :catch_b9
+    move-exception v0
 
+    goto :goto_bd
+
+    :catch_bb
+    move-exception v0
+
+    move-object v5, p0
+
+    :goto_bd
     invoke-direct {p0, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->invalidate(I)V
 
     return v4
 
+    .line 166
+    :cond_c1
+    move-object v5, p0
+
     .line 167
-    :cond_ad
-    :goto_ad
-    if-eqz p1, :cond_b0
+    :goto_c2
+    if-eqz p1, :cond_c5
 
-    goto :goto_b1
+    goto :goto_c6
 
-    :cond_b0
+    :cond_c5
     move v1, v2
 
-    :goto_b1
+    :goto_c6
     invoke-direct {p0, v3, v8, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
 
     return v4
 
     .line 156
-    :cond_b5
-    :goto_b5
-    if-eqz p1, :cond_b8
+    :cond_ca
+    move-object v5, p0
 
-    goto :goto_b9
+    :goto_cb
+    if-eqz p1, :cond_ce
 
-    :cond_b8
+    goto :goto_cf
+
+    :cond_ce
     move v1, v2
 
-    :goto_b9
+    :goto_cf
     const/4 p1, 0x2
 
     invoke-direct {p0, v3, p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->log(III)V
@@ -2393,7 +2508,7 @@
 .method close()V
     .registers 4
 
-    .line 254
+    .line 262
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->main()V
 
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
@@ -2402,7 +2517,7 @@
 
     return-void
 
-    .line 255
+    .line 263
     :cond_8
     const/4 v0, 0x5
 
@@ -2426,7 +2541,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->presented:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControlState;
 
-    .line 256
+    .line 264
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->callbackRegistered:Z
 
     if-eqz v0, :cond_2c
@@ -2448,7 +2563,7 @@
     :goto_2a
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->callbackRegistered:Z
 
-    .line 257
+    .line 265
     :cond_2c
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->listening:Z
 
@@ -2475,7 +2590,7 @@
     :goto_3d
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->listening:Z
 
-    .line 258
+    .line 266
     :cond_3f
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
 
@@ -2498,7 +2613,7 @@
     :goto_4c
     iput-boolean v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->registered:Z
 
-    .line 259
+    .line 267
     :cond_4e
     return-void
 .end method
@@ -2506,7 +2621,7 @@
 .method retryable()Z
     .registers 2
 
-    .line 252
+    .line 260
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->closed:Z
 
     if-eqz v0, :cond_a

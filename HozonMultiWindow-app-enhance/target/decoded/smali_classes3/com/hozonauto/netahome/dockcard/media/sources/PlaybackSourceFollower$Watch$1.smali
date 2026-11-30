@@ -22,7 +22,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;)V
     .registers 2
 
-    .line 292
+    .line 303
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
     invoke-direct {p0}, Landroid/media/session/MediaController$Callback;-><init>()V
@@ -35,7 +35,7 @@
 .method public onPlaybackStateChanged(Landroid/media/session/PlaybackState;)V
     .registers 4
 
-    .line 294
+    .line 305
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
     iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
@@ -70,7 +70,7 @@
 
     invoke-static {p1, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$000(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;J)V
 
-    .line 295
+    .line 306
     :cond_23
     return-void
 .end method
@@ -78,7 +78,7 @@
 .method public onSessionDestroyed()V
     .registers 4
 
-    .line 297
+    .line 308
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;
@@ -107,7 +107,7 @@
 
     goto :goto_4a
 
-    .line 298
+    .line 309
     :cond_1b
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
@@ -121,7 +121,7 @@
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$300(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)V
 
-    .line 299
+    .line 310
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->token:Landroid/media/session/MediaSession$Token;
@@ -146,7 +146,7 @@
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->followUnavailable(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;)V
 
-    .line 300
+    .line 311
     :cond_40
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;
 
@@ -156,10 +156,10 @@
 
     invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;->access$000(Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower;J)V
 
-    .line 301
+    .line 312
     return-void
 
-    .line 297
+    .line 308
     :cond_4a
     :goto_4a
     return-void

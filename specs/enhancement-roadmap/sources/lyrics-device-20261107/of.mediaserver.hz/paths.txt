@@ -1,1 +1,0 @@
-package:/system/priv-app/MediaServer/MediaServer.apk

@@ -50,7 +50,15 @@ class Ledger:
             result[int(row.get('r'))] = values
         return result
 
-    def asset_path(self, row, root, folder):
+    def asset_path(self, row, root, folder, canonical=None):
+        if canonical is not None:
+            # The caller already matched base/build/enhancement/hash in the catalog.
+            # Resolve this one registered filename only; never search another version.
+            name=self.rows('附件摘要')[row]['D']
+            p=Path(canonical).resolve();root=Path(root).resolve()
+            if Path(name).name!=name or p.name!=name or not p.is_relative_to(root) or not p.is_file():
+                raise ValueError('所选制品与台账附件文件名或精确路径不一致，请先完成原归集。')
+            return p
         part = self.sheets['附件摘要']
         relpart = posixpath.dirname(part) + '/_rels/' + posixpath.basename(part) + '.rels'
         rels = {r.get('Id'): r.get('Target') for r in ET.fromstring(self.parts[relpart])} if relpart in self.parts else {}

@@ -26,12 +26,18 @@ def seal(value):
 
 def trusted(spec, policy, manifest_sha):
     """Policy is caller-approved input, never inferred from manifest roots."""
-    require(set(policy) == {'schemaVersion', 'scopeId', 'manifestSha256', 'roots', 'outputRoot'},
+    package = 'exactStockDecoded' in policy
+    stock_allowed = {}
+    require(set(policy) == ({'schemaVersion', 'scopeId', 'manifestSha256', 'roots', 'outputRoot'}
+                            | ({'exactStockDecoded'} if package else set())),
             'Unknown caller policy fields')
     require(policy['schemaVersion'] == 1 and policy['scopeId'] == spec['scopeId'], 'Scope policy mismatch')
     require(re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', spec['scopeId']) is not None, 'Unsafe scope ID')
     require(policy['manifestSha256'] == manifest_sha, 'Caller has not approved this manifest')
     require(set(policy['roots']) == set(spec['roots']), 'Caller root set differs')
+    if package:
+        from package_inputs import trusted_stock
+        stock_allowed = trusted_stock(spec, policy)
     for name, rule in policy['roots'].items():
         require(set(rule) == {'path', 'role', 'workProjectException', 'copyPaths', 'readPaths'},
                 'Invalid caller root rule')
@@ -59,7 +65,8 @@ def trusted(spec, policy, manifest_sha):
                         'Protected path refused by caller policy')
                 if field == 'copyPaths':
                     require(path.split('/')[0].casefold() in
-                            {'src', 'scripts', 'metadata', 'target', 'compile-only', 'patches', '.tools'},
+                            {'src', 'scripts', 'metadata', 'target', 'compile-only', 'patches', '.tools'}
+                            or (package and path in stock_allowed.get(name, set())),
                             'Caller cannot approve history/output tree copy')
     allowed = {name: {a: {p.casefold() for p in rule[f]} for a, f in
                      (('copy', 'copyPaths'), ('read', 'readPaths'), ('omit', 'readPaths'))}

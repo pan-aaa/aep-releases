@@ -1,8 +1,0 @@
-{
-  "status": "passed",
-  "files": 23,
-  "artifacts": 4,
-  "releaseReceiptSha256": "4ce412bfa796b0dc6805564a07d7201d1d905aa578805d9af678bf8b35e20672",
-  "manifestSha256": "ffd0ebed34729952b3644296e0fa8c60ed63dbfb31fad5ee3e5050171b227cfd",
-  "runtimeVerified": false
-}

@@ -5,6 +5,7 @@
   "enhancementId": "com.hozonauto.multiwindow.sr-sample",
   "productVersion": "V1.3.1",
   "enhancementRevision": "V2.0.34-sr-sample.1",
+  "previousApkPath": "out/1.3.1/full/multiwindow-05.33.33-20261124-172914321.apk",
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "runtimeVerified": false,

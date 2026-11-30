@@ -28,10 +28,10 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;ILcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)V
     .registers 5
 
-    .line 400
+    .line 553
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 401
+    .line 554
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayCommit;->event:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayCommit;->id:I
@@ -40,6 +40,6 @@
 
     iput-object p4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayCommit;->after:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 402
+    .line 555
     return-void
 .end method

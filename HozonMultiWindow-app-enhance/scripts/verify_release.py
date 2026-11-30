@@ -113,7 +113,7 @@ inv=json.loads((AUDIT/'invocation.json').read_text(encoding='utf-8'))
 from scope_source import profile_selection
 profile_selection(ROOT,_handoff_cli.profile,plan_path=inv["releasePlan"],config_path="metadata/feature-generation.json")
 plan_path,plan,previous=load_plan(inv['releasePlan'])
-inputs=(resolve_reviewed_inputs(ROOT,"verification",isolation_expected["authority_path"],isolation_expected["authority_sha"],previous["apk"]) if input_isolation else resolve_inputs(plan,previous))
+inputs=(resolve_reviewed_inputs(ROOT,"verification",isolation_expected["authority_path"],isolation_expected["authority_sha"],previous["apk"],previous_apk_path=plan["previousApkPath"]) if input_isolation else resolve_inputs(plan,previous))
 profile_id=plan_profile(plan)
 profile_build=profile_id!='full'
 assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==inv['releasePlanSha256']

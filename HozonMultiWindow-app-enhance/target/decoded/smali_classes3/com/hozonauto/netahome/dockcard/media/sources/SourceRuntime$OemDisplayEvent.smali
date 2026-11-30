@@ -30,10 +30,10 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Landroid/os/IBinder;)V
     .registers 6
 
-    .line 393
+    .line 546
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 394
+    .line 547
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;->ingress:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;->controller:Ljava/lang/Object;
@@ -44,6 +44,6 @@
 
     iput-object p5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;->binder:Landroid/os/IBinder;
 
-    .line 395
+    .line 548
     return-void
 .end method

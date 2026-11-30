@@ -66,7 +66,7 @@
 .method constructor <init>(Ljava/lang/Object;Ljava/lang/Object;ILandroid/view/View;)V
     .registers 12
 
-    .line 578
+    .line 732
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -83,29 +83,29 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;-><init>(Ljava/lang/Object;Ljava/lang/Object;ILandroid/view/View;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;Z)V
 
-    .line 579
+    .line 733
     return-void
 .end method
 
 .method constructor <init>(Ljava/lang/Object;Ljava/lang/Object;ILandroid/view/View;Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;Z)V
     .registers 9
 
-    .line 580
+    .line 734
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 570
+    .line 724
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics;->nextRouteSequence()J
 
     move-result-wide v0
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->traceSequence:J
 
-    .line 581
+    .line 735
     iput-object p5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->display:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;
 
     iput-boolean p6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->displayRequired:Z
 
-    .line 582
+    .line 736
     if-nez p5, :cond_14
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -122,7 +122,7 @@
     :goto_18
     iput-object p6, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->traceStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 583
+    .line 737
     if-nez p5, :cond_21
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -139,12 +139,12 @@
     :goto_25
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->at:J
 
-    .line 584
+    .line 738
     iput p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->id:I
 
     if-nez p5, :cond_30
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1000()J
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1900()J
 
     move-result-wide p5
 
@@ -176,7 +176,7 @@
     :goto_42
     iput-boolean p3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->hadRoot:Z
 
-    .line 585
+    .line 739
     new-instance p3, Ljava/lang/ref/WeakReference;
 
     invoke-direct {p3, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -189,6 +189,6 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemNotice;->callback:Ljava/lang/ref/WeakReference;
 
-    .line 586
+    .line 740
     return-void
 .end method

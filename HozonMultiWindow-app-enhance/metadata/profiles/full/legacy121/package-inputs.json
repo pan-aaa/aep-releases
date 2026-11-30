@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "purpose": "package-assembly",
+  "ready": true,
+  "targetBase": "stock-30814-2bed85df",
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "profile": "full",
+  "changesSha256": "be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446",
+  "stockDecoded": {
+    "schemaVersion": 1,
+    "purpose": "package-assembly",
+    "targetBase": "stock-30814-2bed85df",
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "profileId": "full",
+    "enhancementId": "com.hozonauto.multiwindow",
+    "root": "stock",
+    "inventory": {
+      "root": "candidate",
+      "path": "common/stock-30814-2bed85df-oem.json",
+      "sha256": "c1d1a4cf0d3e5d89003caf926fbc2c956bdaef6780c67a14ef1822a25c4c8cc3"
+    },
+    "reception": {
+      "root": "common-control",
+      "path": "OEM-MAINLINE-RECEPTION.json",
+      "sha256": "55fafe56bee69a456eefb20700a3acad26bebe7c8b87738d1c5543d6c181e9bd"
+    },
+    "validator": {
+      "root": "candidate",
+      "path": "oem_comparison.py",
+      "sha256": "c96b2be5f4ff073fe186f193d11d41658d4816d29694ebf0c42c6e7393e61bf4"
+    },
+    "changes": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/changes.json",
+      "sha256": "be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446"
+    },
+    "tools": {
+      "scope_source.py": {
+        "root": "diag-entry-catalog",
+        "path": "scope_source.py",
+        "sha256": "fbd555f96470553eb626727bea51c7ff5217f65493175848ad85ae438e2b6ece"
+      },
+      "target_bases.py": {
+        "root": "diag-entry-catalog",
+        "path": "target_bases.py",
+        "sha256": "2a3440dd7fe2bebc952aa5b3e46cee8f4226af826938152916e33b5429b2f3ac"
+      },
+      "isolation_workspace.py": {
+        "root": "diag-entry-catalog",
+        "path": "isolation_workspace.py",
+        "sha256": "bd83f027a3f17b35a0e2c49f9415efd44486dc979a9315268f5c63bf9ba8354a"
+      },
+      "input_scope.py": {
+        "root": "diag-entry-catalog",
+        "path": "input_scope.py",
+        "sha256": "fa89b9f13d595b63c169748ad40102df86a01f0ea95ece5475bd2e5f10a6db94"
+      },
+      "package_inputs.py": {
+        "root": "connection-source",
+        "path": "package_inputs.r121.py",
+        "sha256": "5b9bbd4b90b320119b54958355998465cdd4fb1bf1059ebdbe190d968177c40e"
+      },
+      "package_lifecycle.py": {
+        "root": "diag-entry-catalog",
+        "path": "package_lifecycle.py",
+        "sha256": "4d9e22e7a97f5ef49a6b3ca59aee9c0908627297ceed166ba064b08c5820c0eb"
+      },
+      "oem_comparison.py": {
+        "root": "diag-entry-catalog",
+        "path": "oem_comparison.py",
+        "sha256": "c96b2be5f4ff073fe186f193d11d41658d4816d29694ebf0c42c6e7393e61bf4"
+      },
+      "logging_base_inputs.py": {
+        "root": "diag-entry-catalog",
+        "path": "logging_base_inputs.py",
+        "sha256": "6730e770f9357dc17db7ca79314299e8b4651e7ccd0ce239a12323a48eca1f44"
+      }
+    },
+    "featureReport": {
+      "root": "full-output",
+      "path": ".work/feature-generation-bzs7uz25/report.json",
+      "sha256": "ed28eecb4875029158cd5a99303d34d9fef3710c0318d47492976c7a8904edc2"
+    },
+    "generatedTargets": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/generated-target-map.json",
+      "sha256": "a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a"
+    },
+    "stockOriginal": {
+      "root": "stock-apk",
+      "path": "com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+      "sha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+    },
+    "components": {
+      "root": "candidate",
+      "path": "metadata/full-package-managed-inputs/r121/COMPONENTS.json",
+      "sha256": "daa79af494cf140f681b0d7a232ee4beb55f453d227898e4eba1315badfbf2e9"
+    }
+  },
+  "featureReport": {
+    "root": "full-output",
+    "path": ".work/feature-generation-bzs7uz25/report.json",
+    "sha256": "ed28eecb4875029158cd5a99303d34d9fef3710c0318d47492976c7a8904edc2"
+  },
+  "generatedTargets": {
+    "root": "candidate",
+    "path": "metadata/full-package-managed-inputs/r121/generated-target-map.json",
+    "sha256": "a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a"
+  },
+  "buildBaseline": {
+    "root": "candidate",
+    "path": "metadata/full-package-managed-inputs/r121/build-baseline.json",
+    "sha256": "7dd8bf717f731aac265cf2705871588ee80e6f28ed3dd96c333deab27f34a61e"
+  },
+  "stockOriginal": {
+    "root": "stock-apk",
+    "path": "com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+    "sha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  }
+}

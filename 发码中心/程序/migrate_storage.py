@@ -16,7 +16,8 @@ def sha(data): return hashlib.sha256(data).hexdigest()
 
 
 class Migration:
-    def __init__(self, root, ledger, destination, backend, ledger_target=None):
+    def __init__(self, root, ledger, destination, backend, ledger_target=None, delivery_version=None):
+        self.delivery_version=delivery_version
         self.root, self.ledger = Path(root), Path(ledger)
         self.ledger_target=Path(ledger_target) if ledger_target else self.ledger
         self.store, self.backend = Store(destination), backend
@@ -91,7 +92,7 @@ class Migration:
                 alias = receipt.get('alias', row.get('B',''))
                 # Historical batch labels and auto-generated masked VIN labels aren't people.
                 if alias == 'VIN尾号'+p['vin'][-4:]: alias = ''
-                target = self.store.code(profile,p['vin'],alias)
+                target = self.store.code(profile,p['vin'],alias,receipt.get('deliveryVersion') or self.delivery_version)
                 if target.exists() and code_bytes(target) != original:
                     raise ValueError('新位置已存在不同字节的码，保留原件并停止。')
                 if self.store.records.exists(): self.store.check_owner(target,scope,load)
@@ -99,7 +100,7 @@ class Migration:
                 receipt.update(vin=p['vin'],alias=alias,note=receipt.get('note',row.get('M','')),
                                author=p['authorKeyFingerprint'],enhancementId=eid,licenseId=p['licenseId'],
                                issuedAt=p['issuedAt'],aep=str(aep),buildId=row.get('E',''),
-                               codeFile=str(target),ledger=str(self.ledger_target),ledgerRow=n,state='committed',
+                               deliveryVersion=receipt.get('deliveryVersion') or self.delivery_version,codeFile=str(target),ledger=str(self.ledger_target),ledgerRow=n,state='committed',
                                migratedAt=now(),previousRestrictedRecord=row.get('K',''))
                 entries.append(dict(scope=scope,profile=profile,vin=p['vin'],sources=g['sources'],
                     target=str(target),codeSHA256=sha(original),receiptTarget=str(self.store.record(scope)),
@@ -156,7 +157,7 @@ class Migration:
         for e in plan['entries']:
             if self.backend.normalize(e['vin'])!=e['vin']:raise ValueError('计划身份未规范化。')
             if self.store.record(e['scope'])!=Path(e['receiptTarget']):raise ValueError('回执路径越界。')
-            if self.store.code(e['profile'],e['vin'],e['receipt']['alias'])!=Path(e['target']):raise ValueError('交付路径越界。')
+            if self.store.code(e['profile'],e['vin'],e['receipt']['alias'],e['receipt'].get('deliveryVersion'))!=Path(e['target']):raise ValueError('交付路径越界。')
             if e['receipt']['ledger']!=str(self.ledger_target):raise ValueError('回执仍指向旧台账。')
             self.store.check_owner(Path(e['target']),e['scope'],load)
             if e.get('priorReceipt') and sha(Path(e['priorReceipt']).read_bytes())!=e['priorReceiptSHA256']:
@@ -261,6 +262,7 @@ def main():
     parser.add_argument('--ledger',type=Path,help='计划时指定当前唯一正式台账；执行时必须与计划一致')
     parser.add_argument('--ledger-target',type=Path,default=DEFAULT_LEDGER)
     parser.add_argument('--destination',type=Path,default=DEFAULT_STORAGE)
+    parser.add_argument('--delivery-version',help='新建迁移计划必须显式指定文件名版本；不推断系统版本')
     parser.add_argument('--plan',type=Path,required=True)
     parser.add_argument('--apply-plan-sha256')
     parser.add_argument('--finalize-plan-sha256')
@@ -277,7 +279,7 @@ def main():
         migration=Migration(args.root,plan['ledger'],plan['destination'],backend,plan['ledgerTarget'])
         result=migration.apply(plan,args.recover_marked) if args.apply_plan_sha256 else migration.finalize(plan)
     else:
-        migration=Migration(args.root,args.ledger or DEFAULT_LEDGER,args.destination,backend,args.ledger_target)
+        migration=Migration(args.root,args.ledger or DEFAULT_LEDGER,args.destination,backend,args.ledger_target,args.delivery_version)
         plan=migration.plan();save(args.plan,plan)
         result=dict(status='planned-only',entries=len(plan['entries']),unresolved=len(plan['unresolved']),canonicalWritten=False,licenseIssued=False)
     print(json.dumps(result,ensure_ascii=False,indent=2))

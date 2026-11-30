@@ -29,5 +29,62 @@
       "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\profile_collection_links.py",
       "sha256": "cd32666664342399ccfe67623473941c4281577561079fc72a9a517507514735"
     }
+  ],
+  "collectionOnlyEntries": [
+    {
+      "buildId": "multiwindow-full-stock30814-20261128-071501",
+      "profile": "full",
+      "workspace": "E:/muwindown/.work/oldfullpkg2/output/full-collection-workspace",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "role": "verified-success"
+    },
+    {
+      "buildId": "multiwindow-sr-stock30814-20261128-071500",
+      "profile": "sr-sample",
+      "workspace": "E:/muwindown/.work/oldsrpkg2/output/sr-sample-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "role": "verified-success"
+    },
+    {
+      "buildId": "multiwindow-music-stock30814-20261128-052605",
+      "profile": "music-enhancement",
+      "workspace": "E:/muwindown/.work/oldpkg/output/music-enhancement-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "role": "verified-success"
+    },
+    {
+      "buildId": "multiwindow-music-revision-1.2.1-20261129-050000",
+      "profile": "music-enhancement",
+      "workspace": "E:/muwindown/.work/music-revision/package-output/music-enhancement-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "role": "verified-success"
+    },
+    {
+      "buildId": "multiwindow-sr-stock30814-20261129-060000",
+      "profile": "sr-sample",
+      "workspace": "E:/muwindown/.work/sr-diagnostic/package-output/sr-sample-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "role": "user-confirmed-physical-only"
+    }
   ]
 }

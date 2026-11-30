@@ -9,7 +9,8 @@ from itertools import islice
 from settings import defaults
 DEFAULT_STORAGE = defaults()['storage']
 IGNORE_BYTES = b'/.\xe8\xae\xb0\xe5\xbd\x95/\n/.\xe4\xba\x8b\xe5\x8a\xa1/\n*.lock\n~$*\n*.next\n*.staged*\n*.before*\n'
-FOLDERS = {'full': '完整增强', 'sr': 'SR增强', 'music': '音乐增强'}
+from product_catalog import definitions
+FOLDERS = {key:p.get('storageFolder',p['deliveryLabel']) for key,p in definitions().get('products',{}).items()}
 MAX_FILES = 10000
 
 
@@ -17,7 +18,18 @@ def identity(author, enhancement_id, vin):
     return hashlib.sha256((author+'\0'+enhancement_id+'\0'+vin).encode()).hexdigest()
 
 
-def filename(alias, vin):
+def version_label(version):
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,4}){2}", version):
+        raise ValueError("请明确选择或填写车机系统版本号（例如 1.2.1）。")
+    return version
+
+
+def filename(alias, vin, version, package_label, allowed_labels=None):
+    allowed_labels=(set(FOLDERS.values())|{p['deliveryLabel'] for p in definitions()['products'].values()}) if allowed_labels is None else allowed_labels
+    if package_label not in allowed_labels: raise ValueError("未知交付包型，不能构造文件名。")
+    if re.search(r'[<>:"/\\|?*\x00-\x1f]',package_label) or package_label in ('.','..') or package_label!=package_label.rstrip(' .'):
+        raise ValueError('交付包型含非法路径字符。')
+    version = version_label(version)
     if not re.fullmatch(r'[A-Z0-9]{17}', vin):
         raise ValueError('文件名 VIN 必须先通过原 VIN 规范化。')
     name = unicodedata.normalize('NFC', alias.strip())
@@ -32,7 +44,7 @@ def filename(alias, vin):
             if len((prefix+c).encode('utf-16-le'))//2 > 55: break
             prefix += c
         name = prefix.rstrip(' .')+suffix
-    return (name+'_' if name else '')+vin+'.txt'
+    return (name+'_' if name else '')+vin+'_'+version+'_'+package_label+'.txt'
 
 
 def plain(path):
@@ -116,8 +128,10 @@ def legacy_files(root):
 
 
 class Store:
-    def __init__(self, root):
+    def __init__(self, root, folders=None, labels=None):
         self.root = plain(Path(root))
+        self.folders = dict(FOLDERS if folders is None else folders)
+        self.labels = dict(({key:p['deliveryLabel'] for key,p in definitions()['products'].items()} if folders is None else folders) if labels is None else labels)
         self.records = plain(self.root/'.记录')
         self.transaction = plain(self.root/'.事务')
 
@@ -133,9 +147,9 @@ class Store:
         elif ignore.read_bytes() != IGNORE_BYTES:
             raise ValueError('激活码根的 Git 排除规则发生变化，请维护者核对。')
 
-    def code(self, profile, vin, alias):
-        folder = plain(self.root/FOLDERS[profile])
-        path = plain(folder/filename(alias, vin))
+    def code(self, profile, vin, alias, version):
+        folder = plain(self.root/self.folders[profile])
+        path = plain(folder/filename(alias, vin, version, self.labels[profile], self.labels.values()))
         if path.parent != folder: raise ValueError('交付路径越界。')
         return path
 

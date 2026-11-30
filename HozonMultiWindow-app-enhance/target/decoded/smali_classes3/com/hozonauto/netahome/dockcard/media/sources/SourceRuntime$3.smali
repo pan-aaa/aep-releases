@@ -3,12 +3,12 @@
 .source "SourceRuntime.java"
 
 # interfaces
-.implements Landroid/view/View$OnAttachStateChangeListener;
+.implements Ljava/lang/Runnable;
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->bind(Ljava/lang/Object;)V
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -17,22 +17,11 @@
 .end annotation
 
 
-# instance fields
-.field final synthetic val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-
 # direct methods
-.method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;)V
-    .registers 2
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
+.method constructor <init>()V
+    .registers 1
 
-    .line 634
-    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
+    .line 469
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -40,170 +29,292 @@
 
 
 # virtual methods
-.method public onViewAttachedToWindow(Landroid/view/View;)V
-    .registers 4
+.method public run()V
+    .registers 12
 
-    .line 636
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    const/4 v1, 0x1
-
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->cardLeaseCurrent(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1a
-
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->root:Ljava/lang/ref/WeakReference;
-
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+    .line 472
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1500()Ljava/lang/Object;
 
     move-result-object v0
 
-    if-eq v0, p1, :cond_14
+    monitor-enter v0
+
+    .line 473
+    :try_start_5
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()[Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, [Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;->clone()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, [Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()[Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    invoke-static {v2, v3}, Ljava/util/Arrays;->fill([Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 474
+    monitor-exit v0
+    :try_end_18
+    .catchall {:try_start_5 .. :try_end_18} :catchall_ad
+
+    .line 477
+    const/4 v0, 0x0
+
+    move v2, v0
+
+    :goto_1a
+    const/4 v4, 0x1
+
+    :try_start_1b
+    array-length v5, v1
+
+    if-ge v2, v5, :cond_51
+
+    .line 478
+    nop
+
+    .line 479
+    const/4 v5, -0x1
+
+    move v6, v0
+
+    :goto_21
+    array-length v7, v1
+
+    if-ge v6, v7, :cond_42
+
+    aget-object v7, v1, v6
+
+    if-eqz v7, :cond_3f
+
+    if-ltz v5, :cond_3e
+
+    aget-object v7, v1, v6
+
+    iget-object v7, v7, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;->event:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;
+
+    iget-object v7, v7, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;->ingress:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;
+
+    iget-wide v7, v7, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->order:J
+
+    aget-object v9, v1, v5
+
+    iget-object v9, v9, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;->event:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;
+
+    iget-object v9, v9, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemDisplayEvent;->ingress:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;
+
+    iget-wide v9, v9, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->order:J
+
+    cmp-long v7, v7, v9
+
+    if-lez v7, :cond_3f
+
+    .line 480
+    :cond_3e
+    move v5, v6
+
+    .line 479
+    :cond_3f
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_21
+
+    .line 481
+    :cond_42
+    if-gez v5, :cond_45
+
+    goto :goto_51
+
+    .line 482
+    :cond_45
+    aget-object v6, v1, v5
+
+    aput-object v3, v1, v5
+
+    .line 483
+    iget-object v5, v6, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;->delivery:Ljava/lang/Runnable;
+
+    invoke-interface {v5}, Ljava/lang/Runnable;->run()V
+    :try_end_4e
+    .catchall {:try_start_1b .. :try_end_4e} :catchall_7f
+
+    .line 477
+    add-int/lit8 v2, v2, 0x1
 
     goto :goto_1a
 
-    .line 637
-    :cond_14
-    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
+    .line 486
+    :cond_51
+    :goto_51
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1500()Ljava/lang/Object;
 
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2000(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;)V
+    move-result-object v1
 
-    .line 638
-    return-void
+    monitor-enter v1
 
-    .line 636
-    :cond_1a
-    :goto_1a
-    return-void
-.end method
+    .line 487
+    nop
 
-.method public onViewDetachedFromWindow(Landroid/view/View;)V
-    .registers 5
-
-    .line 640
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    const/4 v1, 0x0
-
-    invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->cardLeaseCurrent(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;Z)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_70
-
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->root:Ljava/lang/ref/WeakReference;
-
-    invoke-virtual {v0}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
-
-    move-result-object v0
-
-    if-eq v0, p1, :cond_14
-
-    goto :goto_70
-
-    .line 641
-    :cond_14
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery;->cardReleased()V
-
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    iput-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;->selectionRestored:Z
-
-    .line 642
-    const/16 v0, 0x33
-
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner;->revoke(I)V
-
-    .line 643
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2100()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
-
-    move-result-object v0
-
-    const/4 v1, 0x0
-
-    if-nez v0, :cond_29
-
-    move-object v0, v1
-
-    goto :goto_31
-
-    :cond_29
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2100()Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/BrowserSession;->continuationSeed()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;
-
-    move-result-object v0
-
-    .line 644
-    :goto_31
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
+    .line 488
+    :try_start_57
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()[Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;
 
     move-result-object v2
 
-    if-eqz v2, :cond_3e
+    array-length v3, v2
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;
+    move v5, v0
+
+    :goto_5d
+    if-ge v5, v3, :cond_67
+
+    aget-object v6, v2, v5
+
+    if-eqz v6, :cond_64
+
+    goto :goto_68
+
+    :cond_64
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_5d
+
+    :cond_67
+    move v4, v0
+
+    .line 489
+    :goto_68
+    if-eqz v4, :cond_76
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$900()Landroid/os/Handler;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1700()Ljava/lang/Runnable;
 
     move-result-object v2
 
-    invoke-virtual {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner;->detached(Lcom/hozonauto/netahome/dockcard/media/sources/SelectedObservationOwner$Seed;)V
+    invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 645
-    :cond_3e
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2200()V
+    goto :goto_79
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1200()V
+    :cond_76
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1802(Z)Z
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->reconnect()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    .line 490
+    :goto_79
+    monitor-exit v1
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2300()V
+    .line 491
+    nop
 
-    .line 646
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->dismissFor(Landroid/view/View;)V
-
-    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$3;->val$lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
-
-    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2400(Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;)V
-
-    .line 647
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1700()Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_5f
-
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1700()Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;->clear()V
-
-    :cond_5f
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1702(Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCard;
-
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2500()Ljava/lang/ref/WeakReference;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->clear()V
-
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2602(Landroid/media/MediaMetadata;)Landroid/media/MediaMetadata;
-
-    invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$2702(Landroid/media/session/PlaybackState;)Landroid/media/session/PlaybackState;
-
-    .line 648
+    .line 492
     return-void
 
-    .line 640
-    :cond_70
-    :goto_70
-    return-void
+    .line 490
+    :catchall_7c
+    move-exception v0
+
+    monitor-exit v1
+    :try_end_7e
+    .catchall {:try_start_57 .. :try_end_7e} :catchall_7c
+
+    throw v0
+
+    .line 486
+    :catchall_7f
+    move-exception v1
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1500()Ljava/lang/Object;
+
+    move-result-object v2
+
+    monitor-enter v2
+
+    .line 487
+    nop
+
+    .line 488
+    :try_start_86
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1600()[Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemQueued;
+
+    move-result-object v3
+
+    array-length v5, v3
+
+    move v6, v0
+
+    :goto_8c
+    if-ge v6, v5, :cond_96
+
+    aget-object v7, v3, v6
+
+    if-eqz v7, :cond_93
+
+    goto :goto_97
+
+    :cond_93
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_8c
+
+    :cond_96
+    move v4, v0
+
+    .line 489
+    :goto_97
+    if-eqz v4, :cond_a5
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$900()Landroid/os/Handler;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1700()Ljava/lang/Runnable;
+
+    move-result-object v3
+
+    invoke-virtual {v0, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    goto :goto_a8
+
+    :cond_a5
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1802(Z)Z
+
+    .line 490
+    :goto_a8
+    monitor-exit v2
+    :try_end_a9
+    .catchall {:try_start_86 .. :try_end_a9} :catchall_aa
+
+    .line 491
+    throw v1
+
+    .line 490
+    :catchall_aa
+    move-exception v0
+
+    :try_start_ab
+    monitor-exit v2
+    :try_end_ac
+    .catchall {:try_start_ab .. :try_end_ac} :catchall_aa
+
+    throw v0
+
+    .line 474
+    :catchall_ad
+    move-exception v1
+
+    :try_start_ae
+    monitor-exit v0
+    :try_end_af
+    .catchall {:try_start_ae .. :try_end_af} :catchall_ad
+
+    throw v1
 .end method

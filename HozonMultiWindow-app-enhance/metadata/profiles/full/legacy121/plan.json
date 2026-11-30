@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "purpose": "package-assembly",
+  "targetBase": "stock-30814-2bed85df",
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "featureProfile": "full",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "target": "stock-30814-full",
+  "productVersion": "套餐一（色带+三方音源及歌词）",
+  "enhancementRevision": "r121-full-music050000-sr220100-20261130",
+  "reviewed": false,
+  "releaseReady": false,
+  "runtimeVerified": false,
+  "previousRecord": "metadata/baselines/stock-30814-2bed85df-oem.json",
+  "previousEnhancedRelease": null,
+  "oemComparisonRecord": {
+    "path": "metadata/baselines/stock-30814-2bed85df-oem.json",
+    "sha256": "c1d1a4cf0d3e5d89003caf926fbc2c956bdaef6780c67a14ef1822a25c4c8cc3"
+  },
+  "featureGeneration": {
+    "directory": "E:/muwindown/.work/oldfull/output/full-collection-workspace/.work/feature-generation-bzs7uz25",
+    "report": "E:/muwindown/.work/oldfull/output/full-collection-workspace/.work/feature-generation-bzs7uz25/report.json",
+    "reportSha256": "ed28eecb4875029158cd5a99303d34d9fef3710c0318d47492976c7a8904edc2"
+  },
+  "featureGenerationConfiguration": {
+    "path": "E:/muwindown/.work/oldfull/output/full-collection-workspace/metadata/feature-generation.json",
+    "sha256": "3f463fed5681e685d46a7459b8f0562e8be58a598798f2724e2e61747e96866c"
+  },
+  "featureReception": {
+    "path": "E:/muwindown/.work/oldfull/control/FEATURE-RECEPTION.json",
+    "sha256": "35455be0c03c869159d691da347d432f18f58be3463c163d4dadb21406ca73ed",
+    "bytes": 1551
+  },
+  "generatedMap": {
+    "path": "E:/muwindown/.work/oldfull/control/feature-installed-targets.json",
+    "sha256": "5fd0612e0747722d166007b41b69ab43d5b54d647fe3665eaca0159fc92eed66",
+    "bytes": 46111
+  },
+  "packageFeatureAcceptance": null,
+  "packageLoggingAcceptance": null,
+  "vehicleSystemContract": {
+    "approved": false,
+    "carCode": "5",
+    "firmware": null,
+    "systemTarget": "ep32-1.2.1"
+  },
+  "buildId": "multiwindow-full-stock30814-20261130-153600",
+  "declaredBuildTime": "2026-11-30 15:36:00",
+  "selectedGeneratedMap": {
+    "path": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/generated-target-map.json",
+    "sha256": "a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a",
+    "count": 285,
+    "meaning": "selected received Full266 + Music2 new owners + connection17; not a new feature generation"
+  }
+}

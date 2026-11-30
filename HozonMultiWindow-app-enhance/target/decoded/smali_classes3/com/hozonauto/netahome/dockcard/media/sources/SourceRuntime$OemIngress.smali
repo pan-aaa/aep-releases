@@ -38,18 +38,18 @@
 .method constructor <init>(Ljava/lang/Object;I)V
     .registers 5
 
-    .line 374
+    .line 527
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 367
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$800()Ljava/lang/Object;
+    .line 520
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$100()Ljava/lang/Object;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->audioEpoch:Ljava/lang/Object;
 
-    .line 369
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$900()Ljava/util/concurrent/atomic/AtomicLong;
+    .line 522
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$200()Ljava/util/concurrent/atomic/AtomicLong;
 
     move-result-object v0
 
@@ -59,15 +59,15 @@
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->order:J
 
-    .line 370
+    .line 523
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 371
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1000()J
+    .line 524
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1900()J
 
     move-result-wide v0
 
@@ -79,14 +79,14 @@
 
     iput-wide v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->at:J
 
-    .line 372
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$1100()Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
+    .line 525
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->access$000()Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
-    .line 373
+    .line 526
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->lease:Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$CardLease;
 
     if-eqz v0, :cond_3d
@@ -113,7 +113,7 @@
     :goto_3e
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->running:Z
 
-    .line 374
+    .line 527
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->callback:Ljava/lang/Object;
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime$OemIngress;->kind:I

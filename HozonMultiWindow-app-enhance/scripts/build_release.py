@@ -14,6 +14,7 @@ from reference_inputs import resolve_inputs as resolve_reviewed_inputs
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--plan',default='metadata/release-plan.json')
 parser.add_argument('--collect-accepted',type=Path,help='Post-acceptance four-file collection only; no build or verification')
+parser.add_argument('--classify-physical',type=Path,help='Fixed accepted SR060000 physical classification only; never verified CURRENT or ledger')
 parser.add_argument('--collection-acceptance-sha256')
 parser.add_argument("--profile", help="Finite full/sr/music selection; prepare with the original scope_source first")
 parser.add_argument('--producer-contract',type=Path)
@@ -24,19 +25,21 @@ parser.add_argument('--handoff-audit', type=Path)
 parser.add_argument('--verify-existing-audit', help='原构建成功但最终核验失败的审计目录；不重新构建')
 parser.add_argument('--verification-freeze', help='经审查的仅核验修复冻结收据')
 from isolation_entry import entry_preflight, entry_authority_arguments, forwarded_arguments
-if any(x.split('=',1)[0] in ('--collect-accepted','--collection-acceptance-sha256') for x in sys.argv[1:]):
+if any(x.split('=',1)[0] in ('--collect-accepted','--classify-physical','--collection-acceptance-sha256') for x in sys.argv[1:]):
  isolation_expected,remaining={"mode":"collection-only","authority_path":None,"authority_sha":None},sys.argv[1:]
 else:
  isolation_expected,remaining=entry_authority_arguments(sys.argv[1:])
 cli=parser.parse_args(remaining)
 from scope_source import profile_selection, profile_name
 if cli.profile is not None: profile_name(cli.profile)
-if cli.collect_accepted or cli.collection_acceptance_sha256:
- if not (cli.collect_accepted and cli.collection_acceptance_sha256): parser.error("Collection needs external accepted record and fixed SHA")
+if cli.collect_accepted or cli.classify_physical or cli.collection_acceptance_sha256:
+ if bool(cli.collect_accepted)==bool(cli.classify_physical) or not cli.collection_acceptance_sha256: parser.error("Choose exactly one collection disposition with external accepted record and fixed SHA")
  if cli.profile is not None or cli.producer_contract or cli.producer_contract_sha256 or cli.resume_isolation_handoff or cli.handoff_request_sha256 or cli.handoff_audit or cli.verify_existing_audit or cli.verification_freeze or '--plan' in remaining or any(x.startswith('--plan=') for x in remaining): parser.error("Collection conflicts with build/verify/profile/plan arguments")
  if isolation_expected["mode"]!="collection-only": parser.error("Collection uses its external acceptance, never a release/verification authority")
- from package_lifecycle import collect_accepted
- print(json.dumps(collect_accepted(ROOT,cli.collect_accepted,cli.collection_acceptance_sha256),ensure_ascii=False,indent=2))
+ from package_lifecycle import collect_accepted, collect_physical_sr060000
+ operation=collect_accepted if cli.collect_accepted else collect_physical_sr060000
+ acceptance=cli.collect_accepted if cli.collect_accepted else cli.classify_physical
+ print(json.dumps(operation(ROOT,acceptance,cli.collection_acceptance_sha256),ensure_ascii=False,indent=2))
  sys.exit(0)
 from package_lifecycle import guard_managed_writer
 managed_writer_guard=guard_managed_writer(ROOT)
@@ -59,7 +62,7 @@ if cli.verify_existing_audit or cli.verification_freeze:
  from reverify_release import run
  sys.exit(run(cli.verify_existing_audit,cli.verification_freeze,cli.plan))
 plan_path,plan,history=load_plan(cli.plan)
-inputs=(resolve_reviewed_inputs(ROOT,"release",isolation_expected["authority_path"],isolation_expected["authority_sha"],history["apk"]) if input_isolation else resolve_inputs(plan,history))
+inputs=(resolve_reviewed_inputs(ROOT,"release",isolation_expected["authority_path"],isolation_expected["authority_sha"],history["apk"],previous_apk_path=plan["previousApkPath"]) if input_isolation else resolve_inputs(plan,history))
 profile_id=plan_profile(plan)
 profile_build=profile_id!='full'
 config = json.loads((ROOT/'metadata/local-tools.json').read_text(encoding='utf-8'))

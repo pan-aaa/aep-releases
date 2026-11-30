@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "purpose": "package-assembly",
+  "targetBase": "stock-30814-2bed85df",
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "featureProfile": "sr-sample",
+  "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+  "activationMode": "vin",
+  "target": "stock-30814-sr",
+  "productVersion": "SR增强",
+  "enhancementRevision": "r121-sr-legacy-connection-20261130",
+  "reviewed": false,
+  "releaseReady": false,
+  "runtimeVerified": false,
+  "previousRecord": "metadata/baselines/stock-30814-2bed85df-oem.json",
+  "previousEnhancedRelease": null,
+  "oemComparisonRecord": {
+    "path": "metadata/baselines/stock-30814-2bed85df-oem.json",
+    "sha256": "c1d1a4cf0d3e5d89003caf926fbc2c956bdaef6780c67a14ef1822a25c4c8cc3"
+  },
+  "featureGeneration": {
+    "directory": "E:/muwindown/.work/sr-diagnostic/output/sr-sample-workspace/.work/feature-generation-gs7e33xt",
+    "report": "E:/muwindown/.work/sr-diagnostic/output/sr-sample-workspace/.work/feature-generation-gs7e33xt/report.json",
+    "reportSha256": "b7ce3a777438bfafeebe4a4f615984be95bfb5541e2750d7a11228aaae45fbcf"
+  },
+  "featureGenerationConfiguration": {
+    "path": "E:/muwindown/.work/sr-diagnostic/output/sr-sample-workspace/metadata/feature-generation.json",
+    "sha256": "0313d507861a239d7b1518819f6e46722005c5ce3a2fc3717ee49a450d734099",
+    "bytes": 31662
+  },
+  "generatedMap": {
+    "sha256": "dfab6aaa9b48b8a7e64d3df2492dfbe0711dec9e8fe7c9a59dc4f8fe5044cd6b",
+    "path": "E:/muwindown/.work/sr-diagnostic/control/connection-fix.generated-target-map.json",
+    "bytes": 6918
+  },
+  "packageFeatureAcceptance": null,
+  "packageLoggingAcceptance": null,
+  "vehicleSystemContract": {
+    "approved": false,
+    "carCode": "5",
+    "firmware": null,
+    "systemTarget": "ep32-1.2.1"
+  },
+  "featureOutputIndependentReview": {
+    "path": "E:/muwindown/.work/sr-diagnostic/control/FEATURE-GENERATION-OUTPUT-INDEPENDENT-REVIEW.json",
+    "sha256": "8ddf0e10d3670b30097e94c4a7d90879705cfbbd367cc36d74add259c5f278a0",
+    "bytes": 20567
+  },
+  "buildId": "multiwindow-sr-stock30814-20261130-153601",
+  "declaredBuildTime": "2026-11-30 15:36:01",
+  "connectionRepair": {
+    "family": {
+      "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
+      "count": 17,
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/family-generation/generation.json"
+    },
+    "assembled": false,
+    "buildExecuted": false,
+    "manifest": {
+      "path": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/host-patches.raw-bound.json",
+      "sha256": "a5421057a95c6c96ff4da5d55d617c5187d8167748e132a741887f8e4541224f"
+    },
+    "deviceVerified": false
+  }
+}

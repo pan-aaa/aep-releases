@@ -142,4 +142,4 @@ JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8 python -I <skill>/scripts/aep.py verify 
 | ZIP/资源/native | `evidence/zip-diff.json`、`evidence/resource-semantic-diff.json`、`evidence/xml-semantic-diff.json`、`evidence/native-diff.json` |
 | 解密载荷与反汇编（可删） | `.aep-verify/`（enhanced-payload.apk、stock/enhanced dexdump、target-*.txt） |
 | 审计脚本 | `audit_package.py`、`complete_audit.py`（只读输入，输出落 `evidence/`） |
-| 工作日志 | `../../apk-comparison-app-enhance/docs/app-enhance-work-log.md` |
+| 工作日志 | [早期工作记录](../../排查/双版本静态对照/早期工作记录.md) |

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "targetBase": "stock-30814-2bed85df",
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "featureProfile": "music-enhancement",
+  "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+  "activationMode": "vin",
+  "target": "stock-30814-2bed85df-music-package-assembly-only",
+  "reviewed": false,
+  "releaseReady": false,
+  "runtimeVerified": false,
+  "previousRecord": "metadata/baselines/stock-30814-2bed85df-oem.json",
+  "purpose": "package-assembly",
+  "productVersion": "音乐增强",
+  "enhancementRevision": "r121-music050000-20261130",
+  "buildId": "multiwindow-music-stock30814-20261130-153602",
+  "declaredBuildTime": "2026-11-30 15:36:02"
+}

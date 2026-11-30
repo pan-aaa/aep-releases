@@ -6,10 +6,11 @@
     "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f",
     "buildId": "multiwindow-05.33.33-20261106-185723972"
   },
+  "previousApkPath": "input/baselines/multiwindow-05.33.33-20261106-185723972.apk",
   "target": "ep32-2.0.0",
   "activationMode": "vin",
   "productVersion": "V1.3.1",
-  "enhancementRevision": "V2.0.34",
+  "enhancementRevision": "V2.0.35",
   "loggingGeneration": {
     "directory": ".work/pending-logging-generation",
     "reportSha256": "0000000000000000000000000000000000000000000000000000000000000000"

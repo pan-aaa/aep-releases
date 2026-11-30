@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)V
     .registers 2
 
-    .line 249
+    .line 257
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public run()V
     .registers 2
 
-    .line 249
+    .line 257
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls$5;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;->access$900(Lcom/hozonauto/netahome/dockcard/media/sources/NetaControls;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;

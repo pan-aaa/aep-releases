@@ -1,0 +1,34 @@
+{
+  "activationMode": "vin",
+  "compatibility": {
+    "allOf": [
+      {
+        "equals": "5",
+        "property": "ro.hozon.car.code"
+      }
+    ],
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "stockPackageVersionName": "3.08.14.1910.9231940.P"
+  },
+  "description": "SR增强\n【增强修订】r121-sr-legacy-connection-20261130",
+  "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+  "name": "SR增强",
+  "offlineAepLabel": {
+    "application": "多窗口桌面",
+    "model": "哪吒 L（EP32）",
+    "productVersion": "SR增强"
+  },
+  "package": "com.hozonauto.multiwindow",
+  "purpose": "reviewed-release-input",
+  "releaseReady": true,
+  "schemaVersion": 2,
+  "vehicleSystemContract": {
+    "approved": false,
+    "carCode": "5",
+    "firmware": [
+      "05.30.53",
+      "05.30.47"
+    ],
+    "systemTarget": "ep32-1.2.1"
+  }
+}

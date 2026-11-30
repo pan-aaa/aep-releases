@@ -68,7 +68,7 @@
 .method constructor <init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)V
     .registers 16
 
-    .line 337
+    .line 348
     const/4 v7, 0x0
 
     const/4 v8, -0x1
@@ -89,14 +89,14 @@
 
     invoke-direct/range {v0 .. v8}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;-><init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;II)V
 
-    .line 338
+    .line 349
     return-void
 .end method
 
 .method constructor <init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;I)V
     .registers 22
 
-    .line 345
+    .line 356
     const/4 v11, -0x1
 
     const/4 v13, 0x0
@@ -127,14 +127,14 @@
 
     invoke-direct/range {v0 .. v13}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;-><init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;IIIIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;)V
 
-    .line 346
+    .line 357
     return-void
 .end method
 
 .method constructor <init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;II)V
     .registers 21
 
-    .line 341
+    .line 352
     const/4 v10, -0x1
 
     const/4 v11, -0x1
@@ -161,14 +161,14 @@
 
     invoke-direct/range {v0 .. v11}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;-><init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;IIIII)V
 
-    .line 342
+    .line 353
     return-void
 .end method
 
 .method constructor <init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;IIIII)V
     .registers 26
 
-    .line 349
+    .line 360
     const/4 v12, 0x1
 
     const/4 v13, 0x0
@@ -199,41 +199,41 @@
 
     invoke-direct/range {v0 .. v13}, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;-><init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;IIIIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;)V
 
-    .line 350
+    .line 361
     return-void
 .end method
 
 .method private constructor <init>(IIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;IIIIIILcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;)V
     .registers 24
 
-    .line 352
+    .line 363
     move-object/from16 v0, p13
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 353
+    .line 364
     nop
 
-    .line 354
+    .line 365
     const/4 v2, 0x0
 
     const-wide/16 v3, -0x1
 
     if-eqz v0, :cond_14
 
-    .line 355
+    .line 366
     iget v5, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateOrigin:I
 
     iget-wide v6, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateWallMs:J
 
-    .line 356
+    .line 367
     iget-wide v8, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateMonoMs:J
 
     iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     goto :goto_29
 
-    .line 358
+    .line 369
     :cond_14
     :try_start_14
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -250,7 +250,7 @@
     :try_end_20
     .catchall {:try_start_14 .. :try_end_20} :catchall_23
 
-    .line 359
+    .line 370
     move/from16 v5, p12
 
     goto :goto_29
@@ -266,7 +266,7 @@
 
     move-wide v8, v6
 
-    .line 360
+    .line 371
     :goto_29
     iput v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateOrigin:I
 
@@ -276,7 +276,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->candidateStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 361
+    .line 372
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->reason:I
 
     iput p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->count:I
@@ -291,7 +291,7 @@
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
-    .line 362
+    .line 373
     const-wide/16 p2, 0x0
 
     const/4 p4, 0x7
@@ -310,7 +310,7 @@
     :goto_4a
     iput-wide v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->routeSequence:J
 
-    .line 363
+    .line 374
     if-ne p1, p4, :cond_53
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -325,7 +325,7 @@
     :goto_54
     iput-wide v5, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->routeAt:J
 
-    .line 364
+    .line 375
     if-ne p1, p4, :cond_5d
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
@@ -340,7 +340,7 @@
     :goto_5e
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->routeStamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 365
+    .line 376
     const/4 p1, -0x1
 
     if-nez p5, :cond_65
@@ -367,18 +367,18 @@
 
     iput p4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->routeJoined:I
 
-    .line 366
+    .line 377
     nop
 
-    .line 367
+    .line 378
     nop
 
-    .line 368
+    .line 379
     const/4 p4, 0x0
 
     if-eqz p7, :cond_9c
 
-    .line 369
+    .line 380
     :try_start_7a
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -388,19 +388,19 @@
 
     move-result-object v2
 
-    .line 370
+    .line 381
     iget p1, p5, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->uid:I
 
     iget-wide v3, p5, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->updated:J
 
-    .line 371
+    .line 382
     iget-object v0, p5, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Watch;->packageName:Ljava/lang/String;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog;->byPackage(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
 
     move-result-object v0
 
-    .line 372
+    .line 383
     if-eqz v0, :cond_96
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;->external()Z
@@ -413,7 +413,7 @@
     :try_end_96
     .catchall {:try_start_7a .. :try_end_96} :catchall_99
 
-    .line 373
+    .line 384
     :cond_96
     move/from16 v0, p7
 
@@ -426,11 +426,11 @@
 
     goto :goto_9e
 
-    .line 368
+    .line 379
     :cond_9c
     move/from16 v0, p7
 
-    .line 374
+    .line 385
     :goto_9e
     iput v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->nullOrigin:I
 
@@ -440,7 +440,7 @@
 
     iput p4, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->nullIndex:I
 
-    .line 375
+    .line 386
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->nullUid:I
 
     iput-wide v3, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->nullUpdated:J
@@ -449,7 +449,7 @@
 
     iput-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->nullSelection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 376
+    .line 387
     return-void
 .end method
 
@@ -458,7 +458,7 @@
 .method withReason(I)Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;
     .registers 16
 
-    .line 377
+    .line 388
     new-instance v0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;
 
     iget v2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower$Sample;->count:I

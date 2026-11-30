@@ -85,7 +85,7 @@ def profile_selection(root, value, plan_path=None, config_path=None, transaction
             'activePlan': 'metadata/release-plan.json', 'activeConfig': 'metadata/feature-generation.json'}
 
 
-def prepare_profile(root, value, control, destination, reference_root, project_role='maintenance-project'):
+def prepare_profile(root, value, control, destination, reference_root, project_role='maintenance-project', target_base=None, purpose='profile', *, catalog_root=None, catalog_path=None, catalog_sha256=None):
     """Prepare small draft data and exact patched hosts. Never assemble, generate or approve."""
     import hashlib, json
     from input_scope import checked, plain, PHASES
@@ -95,6 +95,11 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
     root, control, destination, reference_root = map(lambda p: plain(Path(p)),
                                                     (root, control, destination, reference_root))
     key, slot = profile_name(value)
+    selection = None
+    external_catalog = any(value is not None for value in (catalog_root,catalog_path,catalog_sha256))
+    if target_base is not None or purpose != 'profile' or external_catalog:
+        from target_bases import prepare_selection, input_bytes, record, validate_profile, declaration_references
+        selection = prepare_selection(root, target_base, slot, purpose, catalog_root=catalog_root, catalog_path=catalog_path, catalog_sha256=catalog_sha256)
     require(all(p.is_absolute() for p in (root, control, destination, reference_root)), 'Absolute paths required')
     require(root.is_dir() and reference_root.is_dir() and control.parent.is_dir()
             and destination.parent.is_dir(), 'Existing input/control/output parents required')
@@ -110,23 +115,47 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
     require(project_role in ('maintenance-project','frozen-project'), 'Explicit input project role required')
     work_project='.work' in {p.casefold() for p in root.parts}
     require(work_project == (project_role=='frozen-project'), 'Project path differs from explicit role')
-    descriptor = strict_json(checked(root, 'metadata/profiles/' + slot + '/profile.json').read_bytes())
+    input_roots = {'project': {'path': str(root), 'role': project_role, 'workProjectException': work_project}}
+    phases = list(PHASES)
+    if selection is None:
+        descriptor = strict_json(checked(root, 'metadata/profiles/' + slot + '/profile.json').read_bytes())
+        def load_input(field): return strict_json(checked(root, descriptor[field]).read_bytes())
+    else:
+        input_roots = selection['inputRoots']; phases = selection['allowedPhases']
+        descriptor = record(input_bytes(selection, selection['profileInputs']['descriptor']))
+        def load_input(field): return record(input_bytes(selection, selection['profileInputs'][field]))
+        for rule in input_roots.values():
+            source = plain(Path(rule['path']))
+            require(not overlap(control, source) and not overlap(destination.parent, source),
+                    'Selected base input overlaps control/output')
     require(descriptor['profileId'] == key and descriptor['schemaVersion'] == 1, 'Descriptor profile differs')
-    template = strict_json(checked(root, descriptor['scopeSource']).read_bytes())
-    require(template['rootSlots'] == ['project'] and template['scopeId'] == 'production',
-            'Only the maintained finite base scope is supported')
-    plan = strict_json(checked(root, descriptor['plan']).read_bytes())
-    cfg = strict_json(checked(root, descriptor['config']).read_bytes())
-    meta = strict_json(checked(root, descriptor['aep']).read_bytes())
+    template = load_input('scopeSource')
+    require((template['rootSlots'] == ['project'] if selection is None else set(template['rootSlots']) == set(input_roots))
+            and template['scopeId'] == 'production', 'Finite base scope or input roots differ')
+    plan, cfg, meta = (load_input(field) for field in ('plan', 'config', 'aep'))
     require(plan.get('featureProfile') == cfg.get('featureProfile') == key, 'Profile template conflict')
     require(plan['reviewed'] is False, 'Prepare never inherits a reviewed plan')
-    changes = strict_json(checked(root, descriptor['changes']).read_bytes())
+    if selection is None or selection['targetBase'] == 'stock-31025-28f51757':
+        # The deployed A4 prior-record/apk contract remains mandatory for managed/current inputs.
+        from release_contract import previous_apk_relative
+        previous_binding = plan['previousRecord']
+        previous_raw = checked(root, previous_binding['path']).read_bytes()
+        require(hashlib.sha256(previous_raw).hexdigest() == previous_binding['sha256'],
+                'Profile baseline record changed before prepare')
+        previous = strict_json(previous_raw)
+        require(previous['id'] == previous_binding['buildId'], 'Profile baseline build ID differs')
+        previous_apk_relative(plan['previousApkPath'], previous['apk'])
+    else:
+        require(plan.get('previousRecord') is None, 'OEM bootstrap cannot pretend to be an enhanced prior release')
+    changes = load_input('changes')
     require(changes['profileId'] == key, 'Change-source profile differs')
+    if selection is not None:
+        validate_profile(selection, descriptor, plan, cfg, meta, changes, template)
     # Validate all declarations and cross-phase identities before writing any draft.
     copies, reads = {}, []
     for item in template['files']:
         row = copy.deepcopy(item)
-        require(row['root'] == 'project', 'Unbound base root')
+        require(row['root'] in input_roots, 'Unbound base root')
         relative(row['path'])
         if row['action'] != 'copy':
             reads.append(row); continue
@@ -142,6 +171,9 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
     for path in keys:
         require(not any('/'.join(path.split('/')[:i]) in keys for i in range(1,len(path.split('/')))),
                 'Cross-phase file/directory collision')
+    stock_original = ({row['path']:copy.deepcopy(row) for row in copies.values()
+                       if row['root']==selection['stockDecoded']['root']}
+                      if selection is not None and selection.get('purpose')=='package-assembly' else {})
     staged = {}; touched=[]; seen=set()
     def stage(path, raw, role):
         relative(path)
@@ -149,38 +181,59 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
         staged[path] = raw
         copies[path.casefold()] = {'root':'control', 'path':'metadata/prepared-overlay/' + path,
             'sha256':hashlib.sha256(raw).hexdigest(), 'role':role, 'action':'copy',
-            'destination':path, 'phases':list(PHASES)}
+            'destination':path, 'phases':phases}
+    if selection is not None:
+        for item in selection['snapshotInputs']:
+            stage(item['destination'],input_bytes(selection,item['source']),item['role'])
     for row in changes['changes']:
         path=relative(row['path']); require(path not in seen, 'Repeated profile operation'); seen.add(path)
         require(path.startswith(('target/decoded/', 'src/')), 'Profile operation outside source/decoded')
         kind=row['action']; existing=copies.get(path.casefold())
         if kind in ('edit','remove'):
             require(existing is not None and existing['sha256']==row['beforeSha256'], 'Profile scope preimage differs')
-            raw=checked(root,path).read_bytes()
+            raw=(staged[path] if existing['root']=='control' else
+                 checked(Path(input_roots[existing['root']]['path']),existing['path']).read_bytes())
             require(hashlib.sha256(raw).hexdigest()==row['beforeSha256'], 'Actual profile preimage drift')
+            if existing['root']=='control':
+                require(selection is not None and path in {item['destination'] for item in selection['snapshotInputs']},
+                        'Only an exact initial snapshot can be transformed once')
+                del staged[path]  # Exact before SHA and unique operation already checked above.
             if kind=='edit': stage(path,apply(raw,row['patch']),existing['role'])
             else: del copies[path.casefold()]
         else:
             require(kind=='add' and existing is None, 'Invalid/existing profile addition')
-            source=checked(root,row['source']['path']); raw=source.read_bytes()
+            source_root = row['source'].get('root', 'project')
+            require(source_root in input_roots, 'Addition source root is unbound')
+            source=checked(Path(input_roots[source_root]['path']),row['source']['path']); raw=source.read_bytes()
             require(hashlib.sha256(raw).hexdigest()==row['source']['sha256']==row['afterSha256'], 'Addition payload drift')
             stage(path,raw,'source' if path.startswith('src/') else 'generated')
         touched.append({'path':path,'action':kind,'beforeSha256':row.get('beforeSha256'),
                         'afterSha256':row.get('afterSha256')})
+    # Replaced OEM inputs remain exact read references; unchanged OEM inputs are
+    # copied directly once by the original materializer, never small snapshots.
+    for path, row in stock_original.items():
+        if copies.get(row['destination'].casefold(),{}).get('root') != row['root']:
+            row.update(action='read',destination=None)
+            reads.append(row)
     stage('metadata/release-plan.json',encoded(plan),'configuration')
     stage('metadata/feature-generation.json',encoded(cfg),'configuration')
     stage('metadata/aep.json',encoded(meta),'configuration')
-    manifest={'schemaVersion':1,'scopeId':key,'roots':{'project':str(root),'control':str(control)},
+    if selection is not None:
+        for row in declaration_references(selection):
+            if row not in reads: reads.append(row)
+    manifest={'schemaVersion':1,'scopeId':key,'roots':{**{name:rule['path'] for name,rule in input_roots.items()},'control':str(control)},
               'files':sorted(list(copies.values())+reads,key=lambda r:(r['root'],r['path'],str(r['phases']))),
               'externalServices':template['externalServices'],
               'boundary':'Draft only; caller must independently approve roots, exact scope, policy and every phase. Reference root: '+str(reference_root)}
     policy={'schemaVersion':1,'scopeId':key,'manifestSha256':hashlib.sha256(encoded(manifest)).hexdigest(),
             'outputRoot':str(destination.parent),'roots':{}}
-    for name, source in (('project',root),('control',control)):
+    for name, source in [(name,Path(rule['path'])) for name,rule in input_roots.items()]+[('control',control)]:
         rows=[r for r in manifest['files'] if r['root']==name]
-        policy['roots'][name]={'path':str(source),'role':project_role if name=='project' else 'frozen-project',
-            'workProjectException':work_project if name=='project' else True,'copyPaths':sorted({r['path'] for r in rows if r['action']=='copy'}),
+        policy['roots'][name]={'path':str(source),'role':input_roots[name]['role'] if name!='control' else 'frozen-project',
+            'workProjectException':input_roots[name]['workProjectException'] if name!='control' else True,'copyPaths':sorted({r['path'] for r in rows if r['action']=='copy'}),
             'readPaths':sorted({r['path'] for r in rows if r['action']!='copy'})}
+    if selection is not None and selection.get('purpose')=='package-assembly':
+        policy['exactStockDecoded']=copy.deepcopy(selection['stockDecoded'])
     # Existing policy validation checks root privileges; it does not approve the derived policy.
     require(destination.name.startswith(key+'-'), 'Destination name must start with canonical profile plus dash')
     control.mkdir()
@@ -197,6 +250,11 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
                     'identityPending':descriptor['identityPending'],'changes':touched,
                     'overlayFiles':len(staged),'copiedInputs':len(copies),'readInputs':len(reads),
                     'next':'Independent input review, original isolation_workspace materialize, then original generation/stage/build/verify gates'}}
+        if selection is not None:
+            values['PREPARATION.json'].update(targetBaseSelection=selection,
+                phasePlan={'allowedPhases': phases, 'releaseApproved': False,
+                           'manifestSha256': policy['manifestSha256'], 'policySha256': hashlib.sha256(encoded(policy)).hexdigest(),
+                           'requiresOriginalPlannerAndIndependentAuthority': True})
         for name,data in values.items():
             with (control/name).open('xb') as f:f.write(encoded(data))
     except BaseException as error:
@@ -215,10 +273,19 @@ if __name__ == '__main__':
     parser.add_argument('--destination',type=Path)
     parser.add_argument('--reference-root',type=Path)
     parser.add_argument('--staging-build-id')
+    parser.add_argument('--target-base')
+    parser.add_argument('--prepare-purpose', choices=('profile','common-generation','feature-generation','package-assembly'), default='profile')
+    parser.add_argument('--catalog-root', type=Path)
+    parser.add_argument('--catalog-path')
+    parser.add_argument('--catalog-sha256')
     parser.add_argument('--cleanup-receipt',type=Path)
     parser.add_argument('--cleanup-receipt-sha256')
     args=parser.parse_args()
     root=Path(__file__).resolve().parent.parent
+    explicit_base = (args.target_base is not None or args.prepare_purpose != 'profile'
+                     or any(v is not None for v in (args.catalog_root,args.catalog_path,args.catalog_sha256)))
+    if explicit_base and (args.command != 'prepare' or args.staging_build_id):
+        parser.error('Explicit base/purpose is manual prepare only; managed lifecycle remains unchanged')
     if args.command=='retention-dry-run':
         if any((args.profile,args.staging_build_id,args.control,args.destination,args.reference_root,args.cleanup_receipt,args.cleanup_receipt_sha256)): parser.error("Retention dry run takes no source/build overrides")
         from package_lifecycle import retention_dry_run
@@ -235,5 +302,8 @@ if __name__ == '__main__':
             result=(prepare_staging(root,args.profile,args.staging_build_id,args.reference_root,prepare_profile) if args.command=='prepare' else recover_staging(root,args.profile,args.staging_build_id,args.reference_root))
     else:
         if args.command!='prepare' or not args.control or not args.destination or not args.reference_root or args.cleanup_receipt or args.cleanup_receipt_sha256: parser.error("Manual prepare requires exact control/destination/reference root")
-        result=prepare_profile(root,args.profile,args.control,args.destination,args.reference_root)
+        result=prepare_profile(root,args.profile,args.control,args.destination,args.reference_root,
+                               target_base=args.target_base,purpose=args.prepare_purpose,
+                               catalog_root=args.catalog_root,catalog_path=args.catalog_path,
+                               catalog_sha256=args.catalog_sha256)
     print(json.dumps(result,ensure_ascii=False,indent=2))
