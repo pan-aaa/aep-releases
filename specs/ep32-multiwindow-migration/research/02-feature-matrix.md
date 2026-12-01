@@ -1,4 +1,9 @@
-﻿# EP32/EP40 多窗口全模块静态候选清单与场景矩阵
+# EP32/EP40 多窗口全模块静态候选清单与场景矩阵
+
+当前输入位置（2026-12-01）：EP32读取 `E:/muwindown/HozonMultiWindow-app-enhance/input/original.apk`；EP40 donor读取 `E:/muwindown/HozonMultiWindow-app-enhance/input/baselines/originals/application-3.08.16/com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk`。下文旧文件名、原命令和测量结论为历史事实；真实脚本已迁接这两个输入，本次只整理路径，未重跑原分析或实车验证。
+
+现行路径（2026-11-29实际迁接）：本页列出的工作区根静态报告、paths/strings/classes和六个分析辅助脚本已移到 `E:/muwindown/排查/双版本静态对照`；报告原字节保留，下面历史测量/原命令按当时事实保留。分析脚本从自身目录定位报告、从工作区根读取原APK/既有提取目录，调用不再依赖cwd；本次未重跑分析。逐文件映射见原治理CURRENT-COORDINATION.json/staticComparisonShallowMigration1129。
+
 
 > 仅离线检查 `HozonMultiWindow.apk`（EP32）与 `com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk`（EP40）。无实车/ADB；条目、类名、资源或字符串命中只能证明打包候选，不能写成运行时支持。
 

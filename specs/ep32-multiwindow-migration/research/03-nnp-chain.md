@@ -1,10 +1,12 @@
 # EP32 NNP 导航线原车链路重建（静态候选）
 
+当前输入位置（2026-12-01）：EP32读取 `E:/muwindown/HozonMultiWindow-app-enhance/input/original.apk`；EP40 donor读取 `E:/muwindown/HozonMultiWindow-app-enhance/input/baselines/originals/application-3.08.16/com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk`。下文旧文件名、原命令和测量结论为历史事实；真实脚本已迁接这两个输入，本次只整理路径，未重跑原分析或实车验证。
+
 ## 范围与证据边界
 
 本次只读比较了两份 APK：`HozonMultiWindow.apk`（按用户映射为 EP32）和 `com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk`（按用户映射为 EP40 donor）。没有实车、目标系统日志或运行时 trace，所以“来源、触发时序、权限已生效、线已绘出”均只能标为候选，不能视为验收结论。APK 原文件未修改。
 
-输入摘要（与 `apk-comparison-app-enhance/docs/app-enhance-work-log.md` 一致）：
+输入摘要（与 [早期工作记录](../../../排查/双版本静态对照/早期工作记录.md) 一致）：
 
 | 角色 | 文件 | SHA-256 | Manifest 版本 |
 |---|---|---|---|

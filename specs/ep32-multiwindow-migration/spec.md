@@ -1,5 +1,8 @@
 Status: ready-for-agent
 
+现行模型源码位置（2026-11-29实际迁接）：早期L1参考模型已由工作区根seam整体移至 `E:/muwindown/排查/接缝模型/seam`，Python导入名seam保持。原验证工具与小证据已实际迁到同级verification，入口为 `E:/muwindown/排查/接缝模型/verification/run_verification.py`，现已改实际模型根，原75模型测试及11域注册/用例定位通过；旧验包证据/报告正文不重写，L1不等于Android/设备或当前生产功能通过。历史正文中的seam相对路径按此映射查找。
+
+
 # EP32 多窗口桌面跨车型功能平移规格
 
 文档版本：1.0（基于 2026-11-02 已掌握信息）  

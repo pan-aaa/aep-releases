@@ -5,6 +5,8 @@ status: done
 claimed_by: apk_baseline_research
 ---
 
+现行路径（2026-11-29实际迁接）：本页列出的工作区根静态报告、paths/strings/classes和六个分析辅助脚本已移到 `E:/muwindown/排查/双版本静态对照`；报告原字节保留，下面历史测量/原命令按当时事实保留。分析脚本从自身目录定位报告、从工作区根读取原APK/既有提取目录，调用不再依赖cwd；本次未重跑分析。逐文件映射见原治理CURRENT-COORDINATION.json/staticComparisonShallowMigration1129。
+
 ## 问题（Question）
 
 在不修改输入 APK 的前提下，确认两份 APK 的包名、versionName/versionCode、签名证书摘要、Manifest 入口、DEX/原生库/资源清单和构建差异。用户已确认：`HozonMultiWindow.apk` 来自 EP32，`com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk` 来自 EP40；本工单要把这条人工映射与包内证据对齐，并输出可复查的 EP32 目标基线/EP40 donor 对照关系。若包内证据与人工映射冲突，明确列出需要用户或实车补充的最小信息。
