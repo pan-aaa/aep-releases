@@ -239,6 +239,11 @@ def input_bytes(selection, binding):
     require(set(binding) == {'root', 'path', 'sha256'} and binding['root'] in selection['inputRoots'],
             'Invalid exact base input binding')
     require(re.fullmatch('[0-9a-f]{64}', binding['sha256']) is not None, 'Invalid exact base input SHA')
+    if binding['path'] in selection.get('_legacy121Inputs', {}):
+        raw = selection['_legacy121Inputs'][binding['path']]
+        require(binding['root'] == 'project' and digest(raw) == binding['sha256'],
+                'In-memory maintained assembly declaration differs')
+        return raw
     path = checked(Path(selection['inputRoots'][binding['root']]['path']), binding['path'])
     raw = path.read_bytes()
     require(digest(raw) == binding['sha256'], 'Base input drift: ' + binding['path'])

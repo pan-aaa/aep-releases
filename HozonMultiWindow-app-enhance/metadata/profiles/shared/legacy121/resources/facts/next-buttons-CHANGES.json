@@ -1,0 +1,192 @@
+{
+  "status": "candidate-only-unreviewed",
+  "baseTarget": "stock-30814-2bed85df",
+  "profiles": [
+    "full",
+    "sr"
+  ],
+  "musicExcluded": true,
+  "host": {
+    "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/MainActivity.smali",
+    "beforeSha256": "627c6dbc2bbcd84af54d3a5b07f6afb068d3591eb70c675ef86e376ad0b93433",
+    "afterSha256": "d7fda0af80b5cb17e73dfbe261e43e15ff9e0c4c1b4f536a2ffa9915a06d14cd",
+    "patch": "next-buttons-MainActivity.delta.json",
+    "onlyMethod": "initRightFaultView()V",
+    "unchangedMethods": 69,
+    "outsideBytesUnchanged": true
+  },
+  "listeners": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/AdasToggleClickListener;",
+      "target": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/AdasToggleClickListener.smali",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\AdasToggleClickListener.smali",
+      "sourceSha256": "2554cf0d6a283c2b76b765116b41a922377753c430cb1711dc149b1b7de4e4ed",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-AdasToggleClickListener.smali",
+      "afterSha256": "f66fbb08065d7b2ea9d72d9b94c9d91598e72eac705286987a2da7013d9f2cd8",
+      "oldAbsent": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/SwapClickListener;",
+      "target": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SwapClickListener.smali",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\SwapClickListener.smali",
+      "sourceSha256": "aac351b854d632cc8ab0c677643b1636de7702dabd17474633b9eea7ba08e96f",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-SwapClickListener.smali",
+      "afterSha256": "595fd04e9731a7c6cc546e67bafbd7bb470c81bb0ad79804bea11ca800171897",
+      "oldAbsent": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;",
+      "target": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\NamingModeClickListener.smali",
+      "sourceSha256": "542a481c28352b59b6338d17a69d7ede61e84c467a448761c68ddf2403fc1802",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-NamingModeClickListener.smali",
+      "afterSha256": "1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01",
+      "oldAbsent": true
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LccBandClickListener;",
+      "target": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LccBandClickListener.smali",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\LccBandClickListener.smali",
+      "sourceSha256": "bc69d8932a6a4f7f084f15f7e24a6ba9f35ed05828dedf43843f8fe2bdf066ec",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-LccBandClickListener.smali",
+      "afterSha256": "1d4d145c8b51a7a6b20c04aa4f5b6004abdbc10b24767c0c24a83fd7ff8044c0",
+      "oldAbsent": true
+    }
+  ],
+  "resources": [
+    {
+      "name": "ss_acc_on",
+      "id": "0x7f070a94",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\ss_acc_on.png",
+      "sha256": "2355330ab563ecba283825784c4689f242b088cd26b73d78575bd18f4ce882c4",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-ss_acc_on.png",
+      "target": "target/decoded/res/drawable/ss_acc_on.png",
+      "references": []
+    },
+    {
+      "name": "ss_acc_off",
+      "id": "0x7f070a95",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\ss_acc_off.png",
+      "sha256": "c1efe0b175b1176e9d63c22c220fb8438517d90e6c691a3110ef5e32f3331155",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-ss_acc_off.png",
+      "target": "target/decoded/res/drawable/ss_acc_off.png",
+      "references": []
+    },
+    {
+      "name": "adas_icon_nnp_nca_active",
+      "id": "0x7f070a96",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_nca_active.xml",
+      "sha256": "7d0219a74371558b86f70cb90b8de50502ce262c1c36a994ae2051a7a82d2fd4",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_active.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_nca_active.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default"
+      ]
+    },
+    {
+      "name": "adas_icon_nnp_noa_active",
+      "id": "0x7f070a97",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_noa_active.xml",
+      "sha256": "2c5a498dfad4435551b1909c3459505af2e4e96e5f070d3d3af2cbdc45214abc",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_active.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_noa_active.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default"
+      ]
+    },
+    {
+      "name": "adas_icon_nnp_mmp_active",
+      "id": "0x7f070a98",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\adas_icon_nnp_mmp_active.xml",
+      "sha256": "114656d08aa43b7725fc74b4e9d8faf615c2d631f817cdaedfb00ce8aed78f40",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_active.xml",
+      "target": "target/decoded/res/drawable/adas_icon_nnp_mmp_active.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default",
+        "color/function_color_link_default"
+      ]
+    },
+    {
+      "name": "lcc_band_on",
+      "id": "0x7f070a99",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\lcc_band_on.png",
+      "sha256": "88b2a6016d381ab720b7932e3425dd6747b1e456a333c317d8b0dde2f63c9789",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-lcc_band_on.png",
+      "target": "target/decoded/res/drawable-mdpi/lcc_band_on.png",
+      "references": []
+    },
+    {
+      "name": "lcc_band_off",
+      "id": "0x7f070a9a",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\lcc_band_off.png",
+      "sha256": "f88701303a0a74c7d3321389de55a1a5deb50dbcd822083759866a8d45a1d9d5",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-lcc_band_off.png",
+      "target": "target/decoded/res/drawable-mdpi/lcc_band_off.png",
+      "references": []
+    }
+  ],
+  "public": {
+    "beforeSha256": "a69e6d76bddabb7d1bd60fcbdd5d57dccc4d9f9cc7fa0b034500952ef6d3d1b5",
+    "afterSha256": "6d18ff3aad3693b80b1cc33404db41f77f5c2428d0b12976363ed103abe716e3",
+    "patch": "next-buttons-public.delta.json",
+    "reservedCandidateIDsOnly": true
+  },
+  "receiverRequiredABI": [
+    "sAdasAlwaysOn:Z",
+    "sLccBandOn:Z",
+    "sNamingMode:I",
+    "sNnpIconOn:Z",
+    "ssModeName(I)Ljava/lang/String;",
+    "ssNextNamingMode(Landroid/content/Context;)V",
+    "ssRefreshAdasIcons()V",
+    "ssSaveLccBand(Landroid/content/Context;Z)V",
+    "ssSaveNnpIcon(Landroid/content/Context;Z)V",
+    "ssSaveState(Landroid/content/Context;Z)V"
+  ],
+  "resourceMapping": {
+    "0x7f070565": "0x7f070a95",
+    "0x7f070564": "0x7f070a94"
+  },
+  "listenerStatic": {
+    "errors": [],
+    "unresolvedInheritedMembers": [],
+    "counts": {
+      "methods": 12,
+      "invoke": 49,
+      "booleanFields": 6,
+      "wideOperands": 0,
+      "localMembers": 3
+    },
+    "boundary": "G7 frame/range and G8 field type checks; invoke word slots, wide pairs, local method visibility and result kind. No complete dataflow/receiver-type/protected receiver/ART verification; reflection/JNI/platform ABI are outside these checks."
+  },
+  "lifecycleHandoff": {
+    "release": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->release(Landroid/app/Activity;)V",
+    "owner": "sole MainActivity integrator",
+    "implementedHere": false
+  },
+  "remaining": [
+    "Receiver actual candidate ABI/control closure",
+    "AdasToSysUIDispatcher old exact control adaptation",
+    "Main destroy release sole-integrator combination",
+    "resource allocation merge approval",
+    "independent review",
+    "original generation/fullDEX/build/device"
+  ],
+  "JVM": false,
+  "prepareReady": false,
+  "issuable": false
+}

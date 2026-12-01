@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-old-resource-preservation-source-review",
+  "decision": "accepted-source-only-pending-syntax-and-actual-input",
+  "reviewerId": "full_entry_review",
+  "authorId": "old_collection_path",
+  "subject": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/old_resource_preservation_schema_ready.py",
+    "sha256": "a62dd397948a22f23bfceb7c2e5485546314e08f112affe72be70c2b9ff86450",
+    "bytes": 17565
+  },
+  "parent": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/old_resource_preservation_candidate.py",
+    "sha256": "b54402f1d48378e252e032686458fd78e8907b84be791f935deb991fc567ef74",
+    "bytes": 17513
+  },
+  "delta": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-SCHEMA-READY-DELTA.json",
+    "sha256": "c9673a83fa34211cd6b84b739f83deed250697eb40ae1efe8a163fb02395ac51"
+  },
+  "inheritedContract": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-CANDIDATE.json",
+    "sha256": "63759711ead48b380361389ccbc610dcd29eeeb2ab59b8830d560b731ed7d84e"
+  },
+  "fixedParser": {
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/binary_resource_types_count_ready.py",
+    "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+  },
+  "checks": [
+    {
+      "check": "Candidate, parent, inherited contract and fixed parser/review exact small pins checked",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New source exactly equals applying the single declared byte patch to retained parent",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Reverse declared byte patch restores retained parent exactly",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Only source change closes JSON true equals integer1 schema gap; other functions byte-preserved",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Pure dependency import names explicit and fixed parser provenance delegated to admitted caller",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "No filesystem, ZIP, process, signing or authority calls in module",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Profile limited to old stock full/sr stable IDs; fixed stock ARSC SHA required",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Registry raw SHA fixed; thirteen source IDs and source SHA pins exact",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Duplicate JSON object keys rejected; capture exact top-level field set",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Capture schemaVersion exact int1; per-file length exact int rejecting boolean",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Caller-supplied independent capture SHA required; module does not authorize that evidence",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Both raw tables fully parsed by fixed bounded parser before address inventory",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Old names and complete spec keysets retained; exactly thirteen added resource IDs",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "All old full64-byte configuration keys retained; new configurations restricted to registry IDs",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Address inventory keysets must match original complete parser output",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Address inventory reads use bounded Binary regions and fully consumed original type chunks",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Patch writer validates original byte preimage and equal fixed widths",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Touched-byte tracking rejects overlap; output initialized from entire compiled ARSC",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Spec writes only old IDs, complete 32-bit flags restored to fixed stock",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Entry writes only old variants, complete 16-bit flags restored including known weak/public transitions",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Value writes only known admitted non-string type byte and data32 slots",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "No old string pool index transplantation or pool/header/config/name/key writes",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Known color data bits retained; narrow observed DEC/HEX and attr mask changes restored",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Unknown typed changes rejected; non-file strings retain text and styles exactly",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Bag parent, map key identity and order unchanged; address keysets exact",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "File locators require both sides TYPE_STRING, no styles and safe resource member names",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Old-to-new and new-to-old path mapping consistency enforces bijection",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Captured old member set equals manifest and complete discovered old-file set",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Actual old payload bytes length/SHA checked against independently admitted capture",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Conflicting replacement target payloads rejected",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Caller must prove each replacement target already exists uniquely in same admitted unsigned ZIP",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New thirteen exact identity and single approved default/mdpi configuration required",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New thirteen exact public spec0x40000000 and entry2 scalar string only",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New paths derive only fixed registry qualifier/name/suffix and cannot collide with old replacements",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New four PNG exact approved source bytes and nine XML original narrow vector semantics required",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Output reparsed; old complete identity/spec/entry tuples equal stock",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Output old non-file typed values equal stock; file locator remains exact bound compiled tuple",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "New thirteen semantic tuples and all their spec/entry/value byte ranges unchanged",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Output length equal compiled input; returned byte patch journal records every actual write",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Return object reports final same-artifact verification pending and authorityVerifiedHere false",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    },
+    {
+      "check": "Manifest/ZIP/signing/lower hook and actual capture acceptance explicitly outside pure module",
+      "passed": true,
+      "method": "independent-PowerShell-source-text-and-exact-small-byte-projection"
+    }
+  ],
+  "issues": [],
+  "resolvedIssues": [
+    {
+      "priority": "P2",
+      "parent": "b54402f1d48378e252e032686458fd78e8907b84be791f935deb991fc567ef74",
+      "finding": "capture schemaVersion equality alone accepts JSON true",
+      "resolution": "Single declared descendant patch requires exact int before equality1"
+    }
+  ],
+  "pending": [
+    "Syntax/AST not executed in producer window",
+    "Actual raw input execution/capture acceptance not performed",
+    "Original caller independent unsigned ZIP membership and duplicate protections",
+    "Original final same-artifact archive/resource verification",
+    "Reviewed lower pre-sign hook and original stock Manifest byte preservation"
+  ],
+  "execution": {
+    "powerShellOnly": true,
+    "python": false,
+    "ast": false,
+    "api": false,
+    "jvm": false,
+    "zip": false,
+    "payloadRead": false,
+    "artifactHash": false,
+    "treeScan": false,
+    "syntaxAccepted": false,
+    "actualCaptureAccepted": false,
+    "lowerHookAccepted": false,
+    "authorityCreated": false,
+    "productsModified": false
+  },
+  "reviewedAt": "2026-11-27T19:07:50.9383681+08:00"
+}

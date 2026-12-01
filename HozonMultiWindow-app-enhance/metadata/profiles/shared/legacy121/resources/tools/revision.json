@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "baselineBuildId": "multiwindow-music-stock30814-20261128-052605",
+  "featureProfile": "music-enhancement",
+  "files": [
+    {
+      "target": "target/decoded/res/layout/dock_card_item_media.xml",
+      "payload": "dock_card_item_media.xml",
+      "before": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83",
+      "after": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44"
+    },
+    {
+      "target": "target/decoded/smali_classes2/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "payload": "SoundIconViewHelper.smali",
+      "before": "6a7f80ebd36e22464e3839d99a854979b71696ba83a59ca86572d95e001e5ae5",
+      "after": "ff02c2d108aed35501525afbd702e17e06ff12492b458df9be89e5bce2a048cf"
+    },
+    {
+      "target": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "payload": "SourceRuntime.java",
+      "before": "20444c70c2747880c81be52ab98a7f87f26471470953bdb42ca8ece994702309",
+      "after": "667b1f45d7c5f3d0a013eeb7307666f5ca9352ff70c92e69029d96e4a273f92e"
+    },
+    {
+      "target": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "payload": "SourceBar.java",
+      "before": "2fe9b36fd6a5fb56eb2a5dce12bfb3a2caeab5952e3e7a3f318cf3d6cc1026f8",
+      "after": "58231bb03488651a24ce85dc957de3efacb46881ec89e9880d3745ef2bfa6814"
+    },
+    {
+      "target": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "payload": "SourceDirectory.java",
+      "before": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079",
+      "after": "9cc0d4e98b9f00fd1b082d81401b39a816c8926cb4e2aafeb3e3b17315df946b"
+    },
+    {
+      "target": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.java",
+      "payload": "OemNeteaseMembership.java",
+      "before": null,
+      "after": "df911ae0039afaee7133ed381980caeb1a80f86a06e8749e0638ade4b6f64977"
+    }
+  ],
+  "originalIdsSha256": "207f89834f4a76e7eb9da450613c0d758cfd41ade333b68166d55970d3eee421",
+  "resourceOverlayMember": "res/layout/dock_card_item_media.xml",
+  "resourceOriginalPolicyUnchanged": true,
+  "buildReady": false,
+  "pending": [
+    "new input contracts/generation/freeze",
+    "actual same-artifact binary XML review pin",
+    "overlay producer bindings and final archive allowed member",
+    "same-final-APK verification and vehicle acceptance"
+  ],
+  "toolFiles": {
+    "apply_revision.py": "ea82752d3e99beedff00269b6c6bbfabc6ae07693a198999691686620c9f89c2",
+    "compile_check.py": "287e6d844381118ff8cc44bc3ecb03539aa979f29ff11b009a6ddae973a6455a",
+    "layout_binary.py": "c4e2a7c1c8060fb6da408e606838307f6b29d113582e2403958b54d90c2de3a4",
+    "lifecycle_check.py": "300be7d3f72aa7ac9e60ed394cee1329b1e6d3de814a4ce4a20438aa3028da35",
+    "replay.py": "e581ecdba07ae486c2f8031f0afdd5c43f6616a7fa51e02a057389257c5d2501",
+    "resource_overlay.py": "c421c1238851f9ada368b9da239cefc0fa1c39b1cbff5386ea125a7ed87ccdad",
+    "seal_revision.py": "34cbce4af3027b307e12411c4938c82db5ac78ad185c9464338bed36aba4e425",
+    "test_revision.py": "677ce81ed2fdbe2bf8873ee5d03439381db62abd94f6be83bf12f0263879fe44"
+  }
+}

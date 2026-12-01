@@ -1,0 +1,367 @@
+{
+  "candidatePath": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/compiled_resource_glue.py",
+  "sha256": "9d577eca2dcf2fd8c980c7ed6f4d6728c758697d1599242219a2027701e10d41",
+  "bytes": 2725,
+  "resources": [
+    {
+      "id": "0x7f070a94",
+      "name": "ss_acc_on",
+      "type": "drawable",
+      "qualifier": "drawable",
+      "archivePath": "res/drawable/ss_acc_on.png",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_on.png",
+      "sourceSha256": "2355330ab563ecba283825784c4689f242b088cd26b73d78575bd18f4ce882c4",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a95",
+      "name": "ss_acc_off",
+      "type": "drawable",
+      "qualifier": "drawable",
+      "archivePath": "res/drawable/ss_acc_off.png",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_off.png",
+      "sourceSha256": "c1efe0b175b1176e9d63c22c220fb8438517d90e6c691a3110ef5e32f3331155",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a96",
+      "name": "adas_icon_nnp_nca_active",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_nca_active.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_active.xml",
+      "sourceSha256": "7d0219a74371558b86f70cb90b8de50502ce262c1c36a994ae2051a7a82d2fd4",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a97",
+      "name": "adas_icon_nnp_noa_active",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_noa_active.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_active.xml",
+      "sourceSha256": "2c5a498dfad4435551b1909c3459505af2e4e96e5f070d3d3af2cbdc45214abc",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a98",
+      "name": "adas_icon_nnp_mmp_active",
+      "type": "drawable",
+      "qualifier": "drawable",
+      "archivePath": "res/drawable/adas_icon_nnp_mmp_active.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_active.xml",
+      "sourceSha256": "114656d08aa43b7725fc74b4e9d8faf615c2d631f817cdaedfb00ce8aed78f40",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a99",
+      "name": "lcc_band_on",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/lcc_band_on.png",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_on.png",
+      "sourceSha256": "88b2a6016d381ab720b7932e3425dd6747b1e456a333c317d8b0dde2f63c9789",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a9a",
+      "name": "lcc_band_off",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/lcc_band_off.png",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_off.png",
+      "sourceSha256": "f88701303a0a74c7d3321389de55a1a5deb50dbcd822083759866a8d45a1d9d5",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-buttons-CHANGES.json",
+        "sha256": "54f0680727e12a7011046a6eb806f57e04758d5ebfb1568799191a05fe5f8734"
+      }
+    },
+    {
+      "id": "0x7f070a9b",
+      "name": "adas_icon_nnp_nca_standby",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_nca_standby.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_standby.xml",
+      "sourceSha256": "676bd8eb1cf35efaec8a21e5c53fed7875b6a33ca8e77742a1b6aac7194bb53f",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    },
+    {
+      "id": "0x7f070a9c",
+      "name": "adas_icon_nnp_nca_suspend",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_nca_suspend.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_suspend.xml",
+      "sourceSha256": "357676bec38da7149bed8c9f8f4400cf80aeb55d8d45c84fd39bbc04470ad5bb",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    },
+    {
+      "id": "0x7f070a9d",
+      "name": "adas_icon_nnp_noa_standby",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_noa_standby.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_standby.xml",
+      "sourceSha256": "845a29f65b419f6b1fc4c67df4b730f2480efa9be80416bc546777cabad5af19",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    },
+    {
+      "id": "0x7f070a9e",
+      "name": "adas_icon_nnp_noa_suspend",
+      "type": "drawable",
+      "qualifier": "drawable-mdpi",
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_noa_suspend.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_suspend.xml",
+      "sourceSha256": "51883eecbd69c4c443601a40410b1956ca830603300ffadac7a4d0c78ad63907",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    },
+    {
+      "id": "0x7f070a9f",
+      "name": "adas_icon_nnp_mmp_standby",
+      "type": "drawable",
+      "qualifier": "drawable",
+      "archivePath": "res/drawable/adas_icon_nnp_mmp_standby.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_standby.xml",
+      "sourceSha256": "c030213ac824628bb606091d1ccd7ed62b487e550229ca941f0d273f6fd06f86",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    },
+    {
+      "id": "0x7f070aa0",
+      "name": "adas_icon_nnp_mmp_suspend",
+      "type": "drawable",
+      "qualifier": "drawable",
+      "archivePath": "res/drawable/adas_icon_nnp_mmp_suspend.xml",
+      "source": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_suspend.xml",
+      "sourceSha256": "128a496c01d526d4a26456b06ce0111952e5c8821555f7e1330a9d3927dc8e60",
+      "sourceReceipt": {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/resources/facts/next-modes-RECEIPT.json",
+        "sha256": "9a62e4aebefa974f2ca914133331438c9fa6b63745c5987868fd0282b19c9de3"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "kind": "shared-sr-full-compiled-resource-tool-glue-design",
+  "status": "text-candidate-no-parser-no-execution-no-acceptance",
+  "profiles": [
+    "sr-sample",
+    "full-collection"
+  ],
+  "targetBase": {
+    "id": "stock-30814",
+    "stockSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  },
+  "public": {
+    "path": "E:/muwindown/.work/version-portability/sr/next-modes-public.xml",
+    "sha256": "a00f9a18c3bc36f5d6c22888dfe4a60440852031ee039f1dcb56593edff4a4d1",
+    "type": "drawable",
+    "ids": "0x7f070a94..0x7f070aa0",
+    "onlyThirteenAdditions": true
+  },
+  "existingCapabilities": {
+    "check_apk": {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.tools/app-enhance/scripts/check_apk.py",
+      "sha256": "a91d747252336559f6d275fd1a4a9a9f9f3f8c22b1d010df0dff285c1648545f",
+      "functions": "check:138 native/signature/allDEX/runtime entry only; no resource dump parser"
+    },
+    "runtime": {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/.tools/app-enhance/scripts/aep_runtime.py",
+      "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b",
+      "reuse": "run:28 accepts exact argv and rejects nonzero; executable:63 explicit file path only; no resource parser"
+    },
+    "build_aep": "apk_identity:94 only parses aapt dump badging identity; cannot validate resource tables",
+    "originalVerifier": "P/scripts/verify_release.py and G/release-tools/verify_release.py no resource dump parsing found",
+    "integration": "G/sr-release/sr_release_inputs.py:287..318 COMPILED_RESOURCE_CHECK remains None; original verify_archive_changes must run after semantic gate"
+  },
+  "toolSource": {
+    "localTools": {
+      "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/local-tools.json",
+      "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+    },
+    "sdk": "C:/Users/W/AppData/Local/Android/Sdk",
+    "buildTools": "36.1.0",
+    "aapt": "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt.exe",
+    "aaptSha256": "1dd5ddd47b124514a2f3921edfdd6c9888bcbdb0a15fc0a6e425983b1d41addf",
+    "aapt2": null,
+    "selection": "Exact aapt path from received localtools SDK/buildTools and original baseline argv; PS actual small-file SHA now verified. No PATH/latest/aapt2 substitution. No tool invocation.",
+    "aaptBytes": 2033816
+  },
+  "actual": {
+    "stockApk": null,
+    "finalApk": null,
+    "buildId": null,
+    "buildResult": null,
+    "assemblyReceipt": null,
+    "verificationAuthority": null,
+    "independentSourceReception": null,
+    "resourceEvidence": null,
+    "parserSource": null
+  },
+  "commandPlan": {
+    "tableStock": [
+      "aapt.exe",
+      "dump",
+      "--values",
+      "resources",
+      "<exact stock APK>"
+    ],
+    "tableFinal": [
+      "aapt.exe",
+      "dump",
+      "--values",
+      "resources",
+      "<exact final APK>"
+    ],
+    "xmlFinal": "aapt.exe dump xmltree <same final APK> <each of nine exact res/...xml>",
+    "calls": 11,
+    "capture": "Original aep_runtime.run only, fixed executable+module pins; retain complete stdout UTF-8 bytes/hash and exact argv/exit0. No substring-only extraction. Original run merges stderr: unknown diagnostic lines must reject rather than be skipped.",
+    "executionApproved": false
+  },
+  "evidenceSchema": {
+    "exactTopKeys": [
+      "schemaVersion",
+      "stock",
+      "final",
+      "build",
+      "tool",
+      "sourceMap",
+      "commands",
+      "table",
+      "xml",
+      "png",
+      "independentReception"
+    ],
+    "artifactObject": "path,sha256,bytes. Stock exact2bed original accepted binding; final exact producer/build/verification artifact. All same-artifact references must match.",
+    "commandObject": "argv,exitCode,stdout{path,sha256,bytes}; exactly2 table+9xml commands, original tool only",
+    "tableCanonical": "Complete package list/dynamic-library maps/type and type-spec flags/resource ID+package/type/name/public visibility/config+typed scalar or bag values. Retain all semantic flags/parent/ordered or keyed bags as their grammar specifies. String pool indexes/physical chunk offsets may differ only after complete semantic resolution.",
+    "xmlCanonical": "Ordered tree with namespace URI+local element name, ordered children and all attributes keyed URI+name plus framework ID/type/value. Preserve text nodes. Resolve typed resource references through complete table. No dropping unknown attributes, skipping lines or normalizing pathData text.",
+    "pngCanonical": "Exact original ZIP entry path and accepted candidate bytes/hash; no image transcoding exception."
+  },
+  "comparisonContract": [
+    "Authenticate source map and all actual artifact/tool/authority/reception pins before any command; candidate JSON cannot select parser or accepted semantics. Missing/null hard reject.",
+    "Parse every nonblank dump line with a version-bound grammar; unknown/unconsumed/duplicate/malformed/truncated records, unsupported value/config/bag forms hard reject. No parser is implemented or accepted in this candidate.",
+    "Require final table package/type/config semantics outside approved13 IDs exactly equal stock; same names cannot appear at alternate IDs/types/configurations. No removed stock entry, changed value/bag/reference/public flag, injected package/type/spec/config or dynamic library mapping permitted.",
+    "The only permitted table delta is exact13 unique drawable IDs/names/config variants listed here. Default drawable and drawable-mdpi are distinct; require exact accepted qualifier and no extra variant. Resolve default density using observed pinned-tool grammar, never assume mdpi equals default.",
+    "For9 XML: parse accepted source XML by namespace-aware strict limited vector/group/clip-path/path grammar. Resolve @dimen/@color against unchanged table IDs; float values require exact compiled IEEE754 and enum fillType mapping; retain pathData/string payload and node sequence. Framework attr IDs/names/types must have an independently pinned framework binding. No untyped string-only equality or shape-only acceptance.",
+    "For4 PNG: original per-entry ZIP checker remains responsible for exact candidate payload bytes, and table must link exact intended path/config.",
+    "Then original verify_archive_changes still checks every non-DEX/non-signature ZIP entry before/after hash. resources.arsc differing wholeSHA is permitted only after full semantic equality-plus13 succeeds; no resource-directory wildcard allowlist."
+  ],
+  "minimumNextInputs": [
+    "Two proposed exact stock-only commands here establish initial complete table and vector grammar. Root must approve their later short read-only window; then implement bounded parser+negative probes. Final SR/full two table+nine XML evidence still required after actual builds.",
+    "Full exact stock SHA from existing accepted baseline plus actual SR/full final artifact/build/result/verification/assembly bindings; no synthetic examples substituted.",
+    "Independent acceptance pins for current shared13 source/public map (source23); historical candidate receipts are provenance, not latest acceptance authority.",
+    "Actual original aapt executable SHA from fixed original tool binding; independently pinned framework attr ID/type/enum map if required by actual xmltree/source syntax.",
+    "Reviewed bounded complete parser descendant, finite positive/negative probes then independent review, all in later approved window. This text candidate cannot satisfy COMPILED_RESOURCE_CHECK yet."
+  ],
+  "boundary": {
+    "powershellTextOnly": true,
+    "pythonSyntaxChecked": false,
+    "pythonExecuted": false,
+    "originalToolImported": false,
+    "aaptExecuted": false,
+    "apkReadOrHashed": false,
+    "xmlPayloadsRead": [
+      "next-adas_icon_nnp_nca_active.xml",
+      "next-adas_icon_nnp_mmp_standby.xml"
+    ],
+    "otherResourcePayloadsRead": false,
+    "productionOrPackageWrites": false,
+    "currentHookModified": false,
+    "semanticSuccessClaimed": false,
+    "archiveGatePreserved": true
+  },
+  "stockGrammarCapture": {
+    "status": "proposed-exact-readonly-window-not-executed",
+    "stock": {
+      "path": "E:/muwindown/HozonMultiWindow-app-121/com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+      "sha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+      "bytes": 187988471,
+      "currentCheck": "PS existence+length only; no APK read/hash",
+      "pinSource": "existing received oldstock baseline and fixed original lower argv"
+    },
+    "tool": {
+      "path": "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt.exe",
+      "sha256": "1dd5ddd47b124514a2f3921edfdd6c9888bcbdb0a15fc0a6e425983b1d41addf",
+      "bytes": 2033816
+    },
+    "sourcePins": [
+      {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/local-tools.json",
+        "sha256": "fe2cec0c92a7d6c12adbc8bd4511e65fbf82ee8c4bb2a7ecdfdb3db01a67461e"
+      },
+      {
+        "path": "E:/muwindown/HozonMultiWindow-app-enhance/.tools/app-enhance/scripts/aep_runtime.py",
+        "sha256": "ace956da64111af345e42805b9771175896c956faa7f0d8df1ed7e0097385c7b"
+      },
+      {
+        "path": "E:/muwindown/.work/version-portability/common/stock-30814-2bed85df-oem.json",
+        "sha256": "c1d1a4cf0d3e5d89003caf926fbc2c956bdaef6780c67a14ef1822a25c4c8cc3"
+      }
+    ],
+    "commands": [
+      {
+        "argv": [
+          "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt.exe",
+          "dump",
+          "--values",
+          "resources",
+          "E:/muwindown/HozonMultiWindow-app-121/com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1"
+        ],
+        "output": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/stock30814-resources.stdout.txt"
+      },
+      {
+        "argv": [
+          "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt.exe",
+          "dump",
+          "xmltree",
+          "E:/muwindown/HozonMultiWindow-app-121/com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+          "res/drawable-mdpi/adas_icon_nnp_active.xml"
+        ],
+        "output": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/stock30814-vector.stdout.txt"
+      }
+    ],
+    "xmlFixture": {
+      "archivePath": "res/drawable-mdpi/adas_icon_nnp_active.xml",
+      "decodedSourceSha256": "9bf68a7375ca242c16e22373a41ad37b2c807d2467db1b31c68a65540c2b5f70",
+      "membership": "Exact key lookup in already accepted OEM map; not a decoded/tree scan",
+      "purpose": "Existing stock vector only to determine pinned-tool grammar; not one of thirteen added resources and not semantic acceptance of final SR/full"
+    },
+    "capturePolicy": "One original run call per command, CreateNew outputs + one result in this same directory; no APK rewrite/decode/compile/builder/inventory. Source/module/tool pins before/after. Existing original stock SHA remains provenance; any future mandatory fresh APK hash must be explicit in approval. Record elapsed/argv/exitCode/full stdout/hash; nonzero stops, no automatic retry. No parsing or acceptance in capture window.",
+    "resultPath": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-GRAMMAR-CAPTURE-RESULT.json",
+    "result": null,
+    "possibleExtraFixture": "If stock table does not cover every bag/config/overlay form needed later, enumerate unsupported grammar and request a precise existing artifact/report fixture separately; no broad archive search."
+  }
+}

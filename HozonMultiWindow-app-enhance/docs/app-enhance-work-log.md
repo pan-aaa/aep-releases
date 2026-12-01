@@ -1477,3 +1477,14 @@ VIN已有包型查询原先只输出名称与授权/激活状态，丢失交付�
 - F131台账归集保护先拒绝旧六个附件文件名格的xml:space归一化，随后发现新增Full行名称条件遗漏本次精确ID。只恢复原六格节点并同步原写入/保护工具同一套餐名；旧单元格、公式、样式、授权保护不放宽。续接原复制四件检查点及原commit_pair尾段，正式提交结果另记，不以中央复制或候选通过冒提交完成。
 
 正式收尾实际：2026-12-01 00:14:55 原检查点尾段exit0，台账和CURRENT提交完成，中央四件保持原摘要；CURRENT成功11条/当前6项，V1.3.1套餐一已切204000000。尾段结果 `8f5c5843197d71ff636c6f10f6a2d75511010865817c2eb2e9742e25fa53c340`，producer快照和四件复制未重跑。
+
+
+### 2026-12-01：1.2.1 维护消费者迁接（准备选择）
+
+用户要求继续整理，以实际消费者迁接后释放旧目录。三型选中 provider 已持久化到维护工程 `metadata/profiles/shared/legacy121/providers`：311 个唯一文件、5,241,229 字节，另保 SourceCard 精确原始前像；历史 43 件原字节保持。当前选择为 `metadata/profiles/shared/legacy121/current.json`，SHA-256 `117e6ecae35bde762c7eec8f21a31f0523741c9ddb07a3f4c30d06231e7a359b`。资源依赖另以 `resources/current.json` 定位，原 INDEX 字节继续供资源纯函数核对，维护 locator 不冒充原审件。
+
+原 `scope_source.prepare_profile` 显式 1.2.1 参数已接 `package_inputs.prepare_legacy121_selection`，限定 OLD/package-assembly；未选择参数时保留原入口。主线实际调用三型选择、六输入读取与原 `target_bases.validate_profile`，一次约 3.85 秒、退出 0：Full 344 项、SR 87 项、Music 280 项，均为九个真实工具快照。未创建 control、未装配、未生成或构建，未重算 APK 或工作树摘要，未运行单元测试。
+
+此结果只确认声明及准备选择边界。资源构建钩子仍在迁接，旧 C/MR/D/V/M provider 尚未解除，`activeLegacyConsumerMigrated=false`；391 个旧工作叶只是映射分组，不是删除许可。维护目录内 Timing 与 SourceCard 原件明确保留。
+
+资源入口随后实际读取：`resource_inputs_legacy121.load_context` 三型一次退出 0，约 0.18 秒；Full/SR 各 13 个资产，Music 原完整恢复依赖及 Full/Music 布局钩子加载正常。原 INDEX `c072...` 继续作为纯函数输入，已核原字节执行，不读取旧 provider 模块。原构建入口新增显式版本参数，顺序为布局 stage、apktool、unsigned 保护、native-store、签名、signed 布局检查及原 AEP 链；新资源源码须进入本次 producer 工具集合。本次只做源码及依赖加载，没有 ZIP 改写、签名、装配或新构建。最后的维护根/工作区调用坐标与旧动态读取边界仍在核销，旧目录未据此删除。

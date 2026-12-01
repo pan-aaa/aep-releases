@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "full": {
+      "registry": {
+        "path": "metadata/profiles/shared/legacy121/resources/registry.current.json",
+        "sha256": "a69bdd05ed84d73da2d76dfa889027462001131c912013b74e3434dd07675ebb"
+      },
+      "pureModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/old_resource_preservation_schema_ready.py",
+        "sha256": "a62dd397948a22f23bfceb7c2e5485546314e08f112affe72be70c2b9ff86450"
+      },
+      "parserModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/binary_resource_types_count_ready.py",
+        "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+      },
+      "pureReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/OLD-RESOURCE-PRESERVATION-INDEPENDENT-REVIEW.json",
+        "sha256": "c042a5620dd5955680790cac9eff38bfacae7efa96aa797a14ac51073926c739"
+      },
+      "capture": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/stock-resource-capture.json",
+        "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+      },
+      "policyReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+        "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+      },
+      "manifestUnchanged": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+        "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+      },
+      "overlayReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/compiled-layout.overlay-review.json",
+        "sha256": "a9a4d50e71080919fedb9b0f4a900f1f9d50628006c9247c1a22126a379b1bed"
+      },
+      "overlayTools": {
+        "resource_overlay.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/resource_overlay.py",
+          "sha256": "c421c1238851f9ada368b9da239cefc0fa1c39b1cbff5386ea125a7ed87ccdad"
+        },
+        "layout_binary.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/layout_binary.py",
+          "sha256": "1f9b45ba2bc139850d5ce53ffe3fdaf13418be28fe75f2ba60a57a1afa422141"
+        },
+        "original-ids.json": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/original-ids.json",
+          "sha256": "207f89834f4a76e7eb9da450613c0d758cfd41ade333b68166d55970d3eee421"
+        },
+        "revision.json": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/revision.json",
+          "sha256": "61b1e50b7f1350e21fe52ae7cf5cd5c9bb678e2ce330afe0a9e9f5b11c315090"
+        },
+        "layout_build_inputs.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/layout_build_inputs.py",
+          "sha256": "7e825f0ade27d7d9792ad27ae38749d9b2dc112c4d6222e6377586c4f6ffa1ec"
+        },
+        "stock-layout.xml": {
+          "path": "metadata/profiles/shared/legacy121/resources/assets/dock_card_item_media.stock.xml",
+          "sha256": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83"
+        },
+        "candidate-layout.xml": {
+          "path": "metadata/profiles/shared/legacy121/resources/res/layout/dock_card_item_media.xml",
+          "sha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44"
+        }
+      },
+      "sourceAssets": [
+        {
+          "id": "0x7f070a94",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_on.png",
+          "sha256": "2355330ab563ecba283825784c4689f242b088cd26b73d78575bd18f4ce882c4"
+        },
+        {
+          "id": "0x7f070a95",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_off.png",
+          "sha256": "c1efe0b175b1176e9d63c22c220fb8438517d90e6c691a3110ef5e32f3331155"
+        },
+        {
+          "id": "0x7f070a96",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_active.xml",
+          "sha256": "7d0219a74371558b86f70cb90b8de50502ce262c1c36a994ae2051a7a82d2fd4"
+        },
+        {
+          "id": "0x7f070a97",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_active.xml",
+          "sha256": "2c5a498dfad4435551b1909c3459505af2e4e96e5f070d3d3af2cbdc45214abc"
+        },
+        {
+          "id": "0x7f070a98",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_active.xml",
+          "sha256": "114656d08aa43b7725fc74b4e9d8faf615c2d631f817cdaedfb00ce8aed78f40"
+        },
+        {
+          "id": "0x7f070a99",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_on.png",
+          "sha256": "88b2a6016d381ab720b7932e3425dd6747b1e456a333c317d8b0dde2f63c9789"
+        },
+        {
+          "id": "0x7f070a9a",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_off.png",
+          "sha256": "f88701303a0a74c7d3321389de55a1a5deb50dbcd822083759866a8d45a1d9d5"
+        },
+        {
+          "id": "0x7f070a9b",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_standby.xml",
+          "sha256": "676bd8eb1cf35efaec8a21e5c53fed7875b6a33ca8e77742a1b6aac7194bb53f"
+        },
+        {
+          "id": "0x7f070a9c",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_suspend.xml",
+          "sha256": "357676bec38da7149bed8c9f8f4400cf80aeb55d8d45c84fd39bbc04470ad5bb"
+        },
+        {
+          "id": "0x7f070a9d",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_standby.xml",
+          "sha256": "845a29f65b419f6b1fc4c67df4b730f2480efa9be80416bc546777cabad5af19"
+        },
+        {
+          "id": "0x7f070a9e",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_suspend.xml",
+          "sha256": "51883eecbd69c4c443601a40410b1956ca830603300ffadac7a4d0c78ad63907"
+        },
+        {
+          "id": "0x7f070a9f",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_standby.xml",
+          "sha256": "c030213ac824628bb606091d1ccd7ed62b487e550229ca941f0d273f6fd06f86"
+        },
+        {
+          "id": "0x7f070aa0",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_suspend.xml",
+          "sha256": "128a496c01d526d4a26456b06ce0111952e5c8821555f7e1330a9d3927dc8e60"
+        }
+      ]
+    },
+    "sr": {
+      "registry": {
+        "path": "metadata/profiles/shared/legacy121/resources/registry.current.json",
+        "sha256": "a69bdd05ed84d73da2d76dfa889027462001131c912013b74e3434dd07675ebb"
+      },
+      "pureModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/old_resource_preservation_schema_ready.py",
+        "sha256": "a62dd397948a22f23bfceb7c2e5485546314e08f112affe72be70c2b9ff86450"
+      },
+      "parserModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/binary_resource_types_count_ready.py",
+        "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+      },
+      "pureReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/OLD-RESOURCE-PRESERVATION-INDEPENDENT-REVIEW.json",
+        "sha256": "c042a5620dd5955680790cac9eff38bfacae7efa96aa797a14ac51073926c739"
+      },
+      "capture": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/stock-resource-capture.json",
+        "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+      },
+      "policyReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+        "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+      },
+      "manifestUnchanged": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-RESTORATION-POLICY-INDEPENDENT-REVIEW.json",
+        "sha256": "2139532436e0f143780f28b4044262dd5f4e550c7c4de31ef2dc10e1bb114fae"
+      },
+      "sourceAssets": [
+        {
+          "id": "0x7f070a94",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_on.png",
+          "sha256": "2355330ab563ecba283825784c4689f242b088cd26b73d78575bd18f4ce882c4"
+        },
+        {
+          "id": "0x7f070a95",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-ss_acc_off.png",
+          "sha256": "c1efe0b175b1176e9d63c22c220fb8438517d90e6c691a3110ef5e32f3331155"
+        },
+        {
+          "id": "0x7f070a96",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_active.xml",
+          "sha256": "7d0219a74371558b86f70cb90b8de50502ce262c1c36a994ae2051a7a82d2fd4"
+        },
+        {
+          "id": "0x7f070a97",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_active.xml",
+          "sha256": "2c5a498dfad4435551b1909c3459505af2e4e96e5f070d3d3af2cbdc45214abc"
+        },
+        {
+          "id": "0x7f070a98",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_active.xml",
+          "sha256": "114656d08aa43b7725fc74b4e9d8faf615c2d631f817cdaedfb00ce8aed78f40"
+        },
+        {
+          "id": "0x7f070a99",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_on.png",
+          "sha256": "88b2a6016d381ab720b7932e3425dd6747b1e456a333c317d8b0dde2f63c9789"
+        },
+        {
+          "id": "0x7f070a9a",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-lcc_band_off.png",
+          "sha256": "f88701303a0a74c7d3321389de55a1a5deb50dbcd822083759866a8d45a1d9d5"
+        },
+        {
+          "id": "0x7f070a9b",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_standby.xml",
+          "sha256": "676bd8eb1cf35efaec8a21e5c53fed7875b6a33ca8e77742a1b6aac7194bb53f"
+        },
+        {
+          "id": "0x7f070a9c",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_nca_suspend.xml",
+          "sha256": "357676bec38da7149bed8c9f8f4400cf80aeb55d8d45c84fd39bbc04470ad5bb"
+        },
+        {
+          "id": "0x7f070a9d",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_standby.xml",
+          "sha256": "845a29f65b419f6b1fc4c67df4b730f2480efa9be80416bc546777cabad5af19"
+        },
+        {
+          "id": "0x7f070a9e",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_noa_suspend.xml",
+          "sha256": "51883eecbd69c4c443601a40410b1956ca830603300ffadac7a4d0c78ad63907"
+        },
+        {
+          "id": "0x7f070a9f",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_standby.xml",
+          "sha256": "c030213ac824628bb606091d1ccd7ed62b487e550229ca941f0d273f6fd06f86"
+        },
+        {
+          "id": "0x7f070aa0",
+          "path": "metadata/profiles/shared/legacy121/resources/assets/next-adas_icon_nnp_mmp_suspend.xml",
+          "sha256": "128a496c01d526d4a26456b06ce0111952e5c8821555f7e1330a9d3927dc8e60"
+        }
+      ]
+    },
+    "music": {
+      "pureModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/music_stock_resource_preservation.py",
+        "sha256": "df0f341857a349dac9f60fcc5fb4c3c566fac0b6280e6d998e0ca39006c122c8"
+      },
+      "parserModule": {
+        "path": "metadata/profiles/shared/legacy121/resources/tools/binary_resource_types_count_ready.py",
+        "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+      },
+      "pureReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/MUSIC-STOCK-RESOURCE-PRESERVATION-INDEPENDENT-REVIEW.json",
+        "sha256": "f62cf08aa600d98177bd46bfe4a1b62fa598628b6819a5a5803d24b57524a802"
+      },
+      "capture": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/stock-resource-capture.json",
+        "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+      },
+      "policyReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-POLICY-CONSUMERS-ACCEPTED-INDEPENDENT-REVIEW.json",
+        "sha256": "b67a3b5ca87ce9a09cb8d53c1cbf37d2799e5967d347620da1005805d8886017"
+      },
+      "manifestUnchanged": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/RESOURCE-POLICY-CONSUMERS-ACCEPTED-INDEPENDENT-REVIEW.json",
+        "sha256": "b67a3b5ca87ce9a09cb8d53c1cbf37d2799e5967d347620da1005805d8886017"
+      },
+      "stockManifest": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/stock30814-manifest.axml.bin",
+        "sha256": "86343e729c1ac255ee548911ae7caa60f488c9039ee5c03c114e3f5f55fd2c5f"
+      },
+      "overlayReview": {
+        "path": "metadata/profiles/shared/legacy121/resources/facts/compiled-layout.overlay-review.json",
+        "sha256": "a9a4d50e71080919fedb9b0f4a900f1f9d50628006c9247c1a22126a379b1bed"
+      },
+      "overlayTools": {
+        "resource_overlay.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/resource_overlay.py",
+          "sha256": "c421c1238851f9ada368b9da239cefc0fa1c39b1cbff5386ea125a7ed87ccdad"
+        },
+        "layout_binary.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/layout_binary.py",
+          "sha256": "1f9b45ba2bc139850d5ce53ffe3fdaf13418be28fe75f2ba60a57a1afa422141"
+        },
+        "original-ids.json": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/original-ids.json",
+          "sha256": "207f89834f4a76e7eb9da450613c0d758cfd41ade333b68166d55970d3eee421"
+        },
+        "revision.json": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/revision.json",
+          "sha256": "61b1e50b7f1350e21fe52ae7cf5cd5c9bb678e2ce330afe0a9e9f5b11c315090"
+        },
+        "layout_build_inputs.py": {
+          "path": "metadata/profiles/shared/legacy121/resources/tools/layout_build_inputs.py",
+          "sha256": "7e825f0ade27d7d9792ad27ae38749d9b2dc112c4d6222e6377586c4f6ffa1ec"
+        },
+        "stock-layout.xml": {
+          "path": "metadata/profiles/shared/legacy121/resources/assets/dock_card_item_media.stock.xml",
+          "sha256": "655a0d4d2dfb08791b088cdb37d105d15c0df071dd33f852b737499330ca2b83"
+        },
+        "candidate-layout.xml": {
+          "path": "metadata/profiles/shared/legacy121/resources/res/layout/dock_card_item_media.xml",
+          "sha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44"
+        }
+      }
+    }
+  }
+}

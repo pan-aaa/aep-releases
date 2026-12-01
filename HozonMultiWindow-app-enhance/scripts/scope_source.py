@@ -57,13 +57,18 @@ def profile_name(value):
     return PROFILE_NAMES[value]
 
 
-def profile_selection(root, value, plan_path=None, config_path=None, transaction_path=None):
+def profile_selection(root, value, plan_path=None, config_path=None, transaction_path=None, *, legacy121_selection=None):
     """Validate explicit entry arguments; absent CLI preserves the original legacy route."""
     if value is None:
         return None
     from feature_profiles import strict_json
     from input_scope import checked
     key, slot = profile_name(value)
+    if legacy121_selection is not None:
+        require(all(path is None for path in (plan_path, config_path, transaction_path)),
+                'Maintained version selection conflicts with legacy overrides')
+        from package_inputs import load_legacy121_profile
+        return load_legacy121_profile(root, slot, legacy121_selection)
     for label, path in (('plan', plan_path), ('config', config_path)):
         if path is not None:
             data = strict_json(checked(Path(root), path).read_bytes())
@@ -85,7 +90,7 @@ def profile_selection(root, value, plan_path=None, config_path=None, transaction
             'activePlan': 'metadata/release-plan.json', 'activeConfig': 'metadata/feature-generation.json'}
 
 
-def prepare_profile(root, value, control, destination, reference_root, project_role='maintenance-project', target_base=None, purpose='profile', *, catalog_root=None, catalog_path=None, catalog_sha256=None):
+def prepare_profile(root, value, control, destination, reference_root, project_role='maintenance-project', target_base=None, purpose='profile', *, catalog_root=None, catalog_path=None, catalog_sha256=None, legacy121_selection=None):
     """Prepare small draft data and exact patched hosts. Never assemble, generate or approve."""
     import hashlib, json
     from input_scope import checked, plain, PHASES
@@ -97,7 +102,14 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
     key, slot = profile_name(value)
     selection = None
     external_catalog = any(value is not None for value in (catalog_root,catalog_path,catalog_sha256))
-    if target_base is not None or purpose != 'profile' or external_catalog:
+    if legacy121_selection is not None:
+        require(target_base == 'stock-30814-2bed85df' and purpose == 'package-assembly'
+                and not external_catalog, 'Maintained 1.2.1 is explicit assembly-only')
+        from package_inputs import prepare_legacy121_selection
+        from target_bases import input_bytes, record, validate_profile
+        from package_inputs import legacy121_declaration_references as declaration_references
+        selection = prepare_legacy121_selection(root, slot, legacy121_selection)
+    elif target_base is not None or purpose != 'profile' or external_catalog:
         from target_bases import prepare_selection, input_bytes, record, validate_profile, declaration_references
         selection = prepare_selection(root, target_base, slot, purpose, catalog_root=catalog_root, catalog_path=catalog_path, catalog_sha256=catalog_sha256)
     require(all(p.is_absolute() for p in (root, control, destination, reference_root)), 'Absolute paths required')
@@ -251,7 +263,7 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
                     'overlayFiles':len(staged),'copiedInputs':len(copies),'readInputs':len(reads),
                     'next':'Independent input review, original isolation_workspace materialize, then original generation/stage/build/verify gates'}}
         if selection is not None:
-            values['PREPARATION.json'].update(targetBaseSelection=selection,
+            values['PREPARATION.json'].update(targetBaseSelection={key:value for key,value in selection.items() if key != '_legacy121Inputs'},
                 phasePlan={'allowedPhases': phases, 'releaseApproved': False,
                            'manifestSha256': policy['manifestSha256'], 'policySha256': hashlib.sha256(encoded(policy)).hexdigest(),
                            'requiresOriginalPlannerAndIndependentAuthority': True})
@@ -267,7 +279,7 @@ def prepare_profile(root, value, control, destination, reference_root, project_r
 if __name__ == '__main__':
     import argparse, json
     parser=argparse.ArgumentParser(description='Original scope preparation only; no build or approval')
-    parser.add_argument('command',choices=['prepare','recover-staging','release-staging','retention-dry-run'])
+    parser.add_argument('command',choices=['prepare','recover-staging','release-staging','retention-dry-run','load-profile'])
     parser.add_argument('--profile')
     parser.add_argument('--control',type=Path)
     parser.add_argument('--destination',type=Path)
@@ -278,10 +290,24 @@ if __name__ == '__main__':
     parser.add_argument('--catalog-root', type=Path)
     parser.add_argument('--catalog-path')
     parser.add_argument('--catalog-sha256')
+    parser.add_argument('--legacy121-selection-sha256')
     parser.add_argument('--cleanup-receipt',type=Path)
     parser.add_argument('--cleanup-receipt-sha256')
     args=parser.parse_args()
     root=Path(__file__).resolve().parent.parent
+    if args.command == 'load-profile':
+        if not args.profile or not args.legacy121_selection_sha256:
+            parser.error('Maintained load-profile requires profile and exact selection SHA')
+        if any((args.control, args.destination, args.reference_root, args.staging_build_id,
+                args.target_base, args.catalog_root, args.catalog_path, args.catalog_sha256,
+                args.cleanup_receipt, args.cleanup_receipt_sha256)):
+            parser.error('Load-profile is declaration-only; no prepare/build overrides')
+        result = profile_selection(root, args.profile, legacy121_selection={
+            'path': 'metadata/profiles/shared/legacy121/current.json',
+            'sha256': args.legacy121_selection_sha256})
+        print(json.dumps(result, ensure_ascii=False, indent=2)); raise SystemExit(0)
+    if args.legacy121_selection_sha256 and args.command != 'prepare':
+        parser.error('Maintained version locator is manual assembly preparation only')
     explicit_base = (args.target_base is not None or args.prepare_purpose != 'profile'
                      or any(v is not None for v in (args.catalog_root,args.catalog_path,args.catalog_sha256)))
     if explicit_base and (args.command != 'prepare' or args.staging_build_id):
@@ -305,5 +331,8 @@ if __name__ == '__main__':
         result=prepare_profile(root,args.profile,args.control,args.destination,args.reference_root,
                                target_base=args.target_base,purpose=args.prepare_purpose,
                                catalog_root=args.catalog_root,catalog_path=args.catalog_path,
-                               catalog_sha256=args.catalog_sha256)
+                               catalog_sha256=args.catalog_sha256,
+                               legacy121_selection=({'path':'metadata/profiles/shared/legacy121/current.json',
+                                                     'sha256':args.legacy121_selection_sha256}
+                                                    if args.legacy121_selection_sha256 else None))
     print(json.dumps(result,ensure_ascii=False,indent=2))

@@ -167522,7 +167522,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "74eb2515fa653e13064363cf94bddd318c6ef533da5e7f5ff70ea8d6d6f9fd9d"
+      "sha256": "1849501b1bf50c0595e72e32875447720557712d4036ae9014f6a57d51e88cac"
     },
     {
       "action": "copy",
@@ -167661,7 +167661,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "aa3d560651aa5d1815a7c231f99ee9edff7ee87f4fab46613f9947ee235451f3"
+      "sha256": "591f3495b6a4afe12e4a8792a09e28b709eda44cf9e11c412850a291cac885b3"
     },
     {
       "action": "copy",
@@ -167687,7 +167687,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "cda1ca40b497fc4f225191a066b6869b48abee237358b787489d1ee43d459f31"
+      "sha256": "a421b77cd06c5e017a9e03bd73b13b1dedd3b3e6bb1448727a43b5e2ab8da05a"
     },
     {
       "action": "copy",
@@ -172639,7 +172639,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "d9f970f46fc82641f8f61abb1229c2875b785ac1fdcbd03cebda27849ff2fcef"
+      "sha256": "c9bf2c9884879ed25aeb431738f24345f881ce38323cc54af0dfe86eb6c1962c"
     },
     {
       "action": "copy",
@@ -172652,7 +172652,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "30f6c2587b754d4252ab2485dcf74141f365034c2f823b7d80d193d0199cb3d2"
+      "sha256": "17bddcad3599fc297fe7acaa058b1feacb3066f29e1c5754371a5b009be3e0bf"
     },
     {
       "action": "copy",
@@ -172757,6 +172757,58 @@
       ],
       "action": "copy",
       "destination": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime$UiControlProof.smali"
+    },
+    {
+      "action": "copy",
+      "phases": [
+        "generation",
+        "assembly",
+        "release",
+        "verification"
+      ],
+      "role": "tool",
+      "sha256": "3987054110e5bcf339891adcfc07ecd6c3a71db8463444ebf10812487bc1dd4c",
+      "destination": "scripts/package_inputs_legacy121.py",
+      "path": "scripts/package_inputs_legacy121.py",
+      "root": "project"
+    },
+    {
+      "action": "read",
+      "phases": [
+        "assembly"
+      ],
+      "role": "configuration",
+      "sha256": "117e6ecae35bde762c7eec8f21a31f0523741c9ddb07a3f4c30d06231e7a359b",
+      "destination": null,
+      "path": "metadata/profiles/shared/legacy121/current.json",
+      "root": "project"
+    },
+    {
+      "root": "project",
+      "path": "scripts/resource_inputs_legacy121.py",
+      "sha256": "b59fcacefb9703d23bdb13b3c4ca4e8e6c7f01221a2132f03d4ee99e5d3c587d",
+      "role": "tool",
+      "phases": [
+        "generation",
+        "assembly",
+        "release",
+        "verification"
+      ],
+      "action": "copy",
+      "destination": "scripts/resource_inputs_legacy121.py"
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/resources/current.json",
+      "sha256": "0ac88357009c5f0a46a00ba9d60faee4ffea2b4018ccedc5e9098df0919e2bb3",
+      "role": "configuration",
+      "phases": [
+        "assembly",
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
     }
   ],
   "rootSlots": [

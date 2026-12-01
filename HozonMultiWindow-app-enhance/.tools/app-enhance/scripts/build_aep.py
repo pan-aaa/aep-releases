@@ -151,6 +151,54 @@ def validate_inputs(args, aapt):
     return metadata, identity
 
 
+def _legacy121_resources(args, metadata):
+    """Explicit maintained old-profile hook; the default current build is unchanged."""
+    slot = getattr(args, 'legacy121_profile', None)
+    pin = getattr(args, 'legacy121_resources_sha256', None)
+    maintenance = getattr(args, 'legacy121_maintenance_root', None)
+    if not any((slot, pin, maintenance)):
+        if metadata['compatibility']['stockApkSha256'] == '2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e':
+            raise ValueError('1.2.1 build requires its explicit maintained resource profile')
+        return None, None
+    if not all((slot, pin, maintenance)):
+        raise ValueError('Maintained resource profile/root/SHA must be supplied together')
+    import hashlib
+    import types
+    root = Path(maintenance)
+    if not root.is_absolute() or root.resolve() != SCRIPTS.parents[2].resolve():
+        raise ValueError('Resource maintenance root must be the actual original builder project')
+    path = root / 'scripts/resource_inputs_legacy121.py'
+    scope = load_json(root / 'metadata/isolation/production.scope-source.json')
+    rows = [row for row in scope['files'] if row['root'] == 'project'
+            and row['path'] == 'scripts/resource_inputs_legacy121.py']
+    raw = path.read_bytes()
+    if (len(rows) != 1 or rows[0]['role'] != 'tool' or rows[0]['action'] != 'copy'
+            or rows[0]['destination'] != rows[0]['path']
+            or hashlib.sha256(raw).hexdigest() != rows[0]['sha256']):
+        raise ValueError('Resource helper must be its exact declared maintained source')
+    module = types.ModuleType('_original_builder_legacy121_resources')
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), module.__dict__)
+    context = module.load_context(root, slot, {
+        'path': module.CURRENT, 'sha256': pin})
+    if (metadata['compatibility']['stockApkSha256'] != module.STOCK
+            or metadata['enhancementId'] != module.IDENTITIES[slot][1]):
+        raise ValueError('Resource profile differs from actual metadata stock/stable identity')
+    args.enhancement_id = metadata['enhancementId']
+    if not args.producer_receipt or not args.producer_contract_sha256:
+        raise ValueError('Maintained resources require the original reviewed producer contract')
+    contract_path = getattr(args, 'producer_contract', None)
+    if (contract_path is None or not contract_path.is_absolute() or not contract_path.is_file()
+            or sha256(contract_path) != args.producer_contract_sha256):
+        raise ValueError('Actual producer contract path/SHA required for resource tools')
+    contract = load_json(contract_path)
+    tools = module.context_tools(context)
+    if any(contract['tools'].get(name) != value for name, value in tools.items()):
+        raise ValueError('Executing resource tool absent from actual producer tool bindings')
+    args._legacy121_resource_tools = tools
+    return module, context
+
+
 def build(args):
     from producer_outputs import validate_arguments
     validate_arguments(args)
@@ -158,6 +206,7 @@ def build(args):
     apksigner = find_android_tool('apksigner', args.apksigner)
     zipalign = find_android_tool('zipalign', args.zipalign)
     metadata, identity = validate_inputs(args, aapt)
+    resource_input, resource_context = _legacy121_resources(args, metadata)
     moment = datetime.strptime(args.build_time, '%Y-%m-%d %H:%M:%S')
     if moment.strftime('%Y-%m-%d %H:%M:%S') != args.build_time:
         raise ValueError('build-time 必须为 YYYY-MM-DD HH:mm:ss')
@@ -182,6 +231,9 @@ def build(args):
             seed_framework(args)
             decoded = work / 'decoded'
             shutil.copytree(args.decoded, decoded, ignore=shutil.ignore_patterns('build', 'dist', '__pycache__'))
+            layout_stage = None
+            if resource_input is not None and resource_context['slot'] != 'sr':
+                layout_stage = resource_context['layout'].stage_layout(args.decoded, decoded, work)
             inputs = {str(path.relative_to(args.decoded)): sha256(path)
                       for path in sorted(args.decoded.rglob('*'))
                       if path.is_file() and not any(part in {'build', 'dist', '__pycache__'} for part in path.relative_to(args.decoded).parts)}
@@ -194,6 +246,8 @@ def build(args):
                 command += ['--abi', abi]
             run_logged(work, 'runtime', command)
             raw = work / 'unsigned.apk'
+            if layout_stage is not None:
+                resource_context['layout'].assert_staged(layout_stage)
             apktool_command = [java, '-jar', args.apktool_jar, 'b', decoded, '-p', args.work_dir / 'framework', '-o', raw]
             try:
                 run_logged(work, 'apktool-build', apktool_command)
@@ -217,6 +271,11 @@ def build(args):
                     'reason': '精确 Manifest 收尾 AccessDenied；具体句柄来源未确认', 'attemptsAllowed': 1,
                     'sameDirectory': str(decoded), 'manifestSha256': sha256(manifest), 'firstExitCode': 1})
                 run_logged(work, 'apktool-build-incremental', apktool_command)
+            if layout_stage is not None:
+                write_json(work / 'layout-compile-input.json',
+                           resource_input.compiled_fact(resource_context, raw, layout_stage))
+            if resource_input is not None:
+                raw, resource_report = resource_input.preserve_unsigned(args, resource_context, raw, work)
             stored = work / 'native-stored.apk'
             store_native_libraries(raw, stored)
             signed = work / (args.build_id + '.apk')
@@ -227,6 +286,9 @@ def build(args):
             if args.sign_work_dir:
                 sign_command += ['--work-dir', args.sign_work_dir]
             run_logged(work, 'apk-sign', sign_command)
+            if layout_stage is not None:
+                write_json(work / 'layout-signed-input.json',
+                           resource_input.compiled_fact(resource_context, signed, layout_stage))
             # 从最终签名 APK检查，不以工作副本替代发行内容。
             check_result = work / 'apk-check.json'
             check_command = [sys.executable, SCRIPTS / 'check_apk.py', '--apk', signed,
@@ -248,6 +310,8 @@ def build(args):
                       'metadataSha256': sha256(metadata_path), 'runtime': load_json(check_result),
                       'checks': ['apktool', 'signature', 'zipalign16K', 'finalApkRuntime'],
                       'installed': False, 'published': False, 'vehicleTested': False}
+            if resource_input is not None:
+                record['resourcePreservation'] = resource_report
             write_json(record_path, record)
             result_path = work / (args.build_id + '.aep.json')
             run_logged(work, 'aep-create', [sys.executable, SCRIPTS / 'aep.py', 'create', '--apk', signed,
@@ -316,6 +380,10 @@ def main():
     parser.add_argument('--sign-work-dir', type=Path)
     parser.add_argument('--producer-receipt', type=Path)
     parser.add_argument('--producer-contract-sha256')
+    parser.add_argument('--producer-contract', type=Path)
+    parser.add_argument('--legacy121-profile', choices=('full', 'sr', 'music'))
+    parser.add_argument('--legacy121-maintenance-root', type=Path)
+    parser.add_argument('--legacy121-resources-sha256')
     parser.add_argument('--framework-source', type=Path)
     parser.add_argument('--framework-sha256')
     parser.add_argument('--author-key', type=Path, default=LOCAL / 'author-private.pem')

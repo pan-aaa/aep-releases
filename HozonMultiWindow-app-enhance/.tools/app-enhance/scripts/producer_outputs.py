@@ -101,6 +101,32 @@ def seed_framework(args):
         shutil.copyfileobj(incoming,outgoing)
     require(digest(target)==args.framework_sha256 and digest(source)==args.framework_sha256,'Framework copy/source changed')
 
+def _legacy121_tool_paths(command):
+    """Derive the executing version source set from explicit original CLI inputs."""
+    values=list(map(str,command))
+    flags=('--legacy121-profile','--legacy121-maintenance-root','--legacy121-resources-sha256')
+    if not any(flag in values for flag in flags):return set()
+    require(all(values.count(flag)==1 and values.index(flag)+1<len(values) for flag in flags),
+            'Incomplete/duplicate maintained resource invocation')
+    slot,root,pin=(values[values.index(flag)+1] for flag in flags)
+    root=plain(root)
+    require(root.resolve()==Path(command[4]).resolve().parents[3],
+            'Resource maintenance root is not the executing original builder project')
+    current=plain(root/'metadata/profiles/shared/legacy121/resources/current.json')
+    require(digest(current)==pin and slot in ('full','sr','music'),
+            'Resource invocation locator changed')
+    data=record(current)['profiles'][slot]
+    selected=[data['pureModule'],data['parserModule']]
+    selected.extend(item for name,item in data.get('overlayTools',{}).items() if name.endswith('.py'))
+    paths={str(plain(root/'scripts/resource_inputs_legacy121.py'))}
+    for item in selected:
+        require(item['path'].startswith('metadata/profiles/shared/legacy121/resources/tools/')
+                and '..' not in Path(item['path']).parts and digest(root/item['path'])==item['sha256'],
+                'Executing resource dependency differs from invocation')
+        paths.add(str(plain(root/item['path'])))
+    return paths
+
+
 def finish(args,working,succeeded):
     """Called from original build finally; writes a proposal receipt even after a real failure."""
     if not args.producer_receipt:return
@@ -111,8 +137,9 @@ def finish(args,working,succeeded):
     value={'schemaVersion':1,'kind':'original-build-producer-receipt','decision':'proposal-only','reviewed':False,
            'contractSha256':args.producer_contract_sha256,'buildId':args.build_id,'buildSucceeded':bool(succeeded),
            'workRoot':str(work),'workingRoot':str(working),'signRoot':str(sign),
-           'tools':{str(p):digest(p) for p in (Path(__file__),Path(__file__).with_name('build_aep.py'),
+           'tools':{**{str(p):digest(p) for p in (Path(__file__),Path(__file__).with_name('build_aep.py'),
                                              Path(__file__).with_name('sign_apk.py'))},
+                    **getattr(args,'_legacy121_resource_tools',{})},
            'work':snapshot(work,('aep-build.lock',)),
            'sign':snapshot(sign) if sign.exists() else {'files':{},'directories':[]},
            'releasedLockToVerify':str(work/'aep-build.lock'),'runtimeVerified':False}
@@ -160,6 +187,7 @@ def verify_receipt(root,audit,invocation,approved,facts):
     require(value['releasedLockToVerify']==str(work/'aep-build.lock') and (work/'aep-build.lock').is_file(),
             'Producer lock output missing')
     required={str(Path(__file__)),str(Path(command[4])),str(Path(command[4]).with_name('sign_apk.py'))}
+    required.update(_legacy121_tool_paths(command))
     require(set(value['tools'])==required,'Producer receipt tool set differs')
     for name,h in value['tools'].items():
         require(approved['toolBindings'].get(name)==h and digest(plain(name))==h,'Producer receipt tool digest differs')

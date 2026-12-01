@@ -1,0 +1,127 @@
+{
+  "status": "frozen-six-resource-candidate",
+  "files": {
+    "next-modes.py": "bd016a5518330eacaaaf58763d7e05b0785a0ff542bcad248b26621f28bb2a32",
+    "next-modes-CHANGES.json": "cabdada40aacbb38ab5927f80b9af37dfcc5d88ff4fe91686b68e2b7f4dc6b85",
+    "next-modes-public.delta.json": "e1d2c1e7973bb102b12d126f2b3049f4e0a478e8a18ebcc0da023173d19dcbdd",
+    "next-modes-public.combined.json": "b63fbf926a4230510ff1353db179cac77dd198c86d4d1fcfacdd267a94bfbc98",
+    "next-modes-public.xml": "a00f9a18c3bc36f5d6c22888dfe4a60440852031ee039f1dcb56593edff4a4d1"
+  },
+  "resources": [
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_nca_standby",
+      "currentID": "0x7f070567",
+      "oldCandidateID": "0x7f070a9b",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_nca_standby.xml",
+      "sourceSha256": "676bd8eb1cf35efaec8a21e5c53fed7875b6a33ca8e77742a1b6aac7194bb53f",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_standby.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_nca_standby.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_nca_suspend",
+      "currentID": "0x7f070568",
+      "oldCandidateID": "0x7f070a9c",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_nca_suspend.xml",
+      "sourceSha256": "357676bec38da7149bed8c9f8f4400cf80aeb55d8d45c84fd39bbc04470ad5bb",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_nca_suspend.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_nca_suspend.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_noa_standby",
+      "currentID": "0x7f07056a",
+      "oldCandidateID": "0x7f070a9d",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_noa_standby.xml",
+      "sourceSha256": "845a29f65b419f6b1fc4c67df4b730f2480efa9be80416bc546777cabad5af19",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_standby.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_noa_standby.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_noa_suspend",
+      "currentID": "0x7f07056b",
+      "oldCandidateID": "0x7f070a9e",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable-mdpi\\adas_icon_nnp_noa_suspend.xml",
+      "sourceSha256": "51883eecbd69c4c443601a40410b1956ca830603300ffadac7a4d0c78ad63907",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_noa_suspend.xml",
+      "target": "target/decoded/res/drawable-mdpi/adas_icon_nnp_noa_suspend.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_mmp_standby",
+      "currentID": "0x7f07056f",
+      "oldCandidateID": "0x7f070a9f",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\adas_icon_nnp_mmp_standby.xml",
+      "sourceSha256": "c030213ac824628bb606091d1ccd7ed62b487e550229ca941f0d273f6fd06f86",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_standby.xml",
+      "target": "target/decoded/res/drawable/adas_icon_nnp_mmp_standby.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal",
+        "color/acc_normal"
+      ]
+    },
+    {
+      "action": "add",
+      "name": "adas_icon_nnp_mmp_suspend",
+      "currentID": "0x7f070570",
+      "oldCandidateID": "0x7f070aa0",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\res\\drawable\\adas_icon_nnp_mmp_suspend.xml",
+      "sourceSha256": "128a496c01d526d4a26456b06ce0111952e5c8821555f7e1330a9d3927dc8e60",
+      "candidate": "E:\\muwindown\\.work\\version-portability\\sr\\next-adas_icon_nnp_mmp_suspend.xml",
+      "target": "target/decoded/res/drawable/adas_icon_nnp_mmp_suspend.xml",
+      "references": [
+        "dimen/px_24",
+        "dimen/px_24",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default",
+        "color/function_color_warning_default"
+      ]
+    }
+  ],
+  "exactDualReplay": true,
+  "oldNamedXMLReferencesResolved": true,
+  "parentSevenPreserved": true,
+  "reviewed": false,
+  "JVM": false,
+  "prepareReady": false,
+  "issuable": false
+}

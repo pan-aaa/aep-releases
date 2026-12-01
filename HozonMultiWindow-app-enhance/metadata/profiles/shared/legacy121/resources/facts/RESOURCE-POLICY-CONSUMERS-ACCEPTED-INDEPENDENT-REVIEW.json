@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-resource-restoration-policy-review",
+  "decision": "accepted",
+  "reviewerId": "full_entry_review",
+  "authorId": "01a22137-c7e8-73c0-8617-8eefebc6c531",
+  "subject": {
+    "path": "E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.consumers-accepted.json",
+    "sha256": "5b229ab80cefd0af5bd0e850521a19bc502eac528bec3852d186ca8f6e7506e9"
+  },
+  "closure": {
+    "path": "E:\\muwindown\\.work\\music-revision\\control\\resource-release-next\\closure.dependencies.json",
+    "sha256": "f6088c890244cef64734a5dd1f6f0a11a598f1540827a04df9ce9b3e939ef3e7"
+  },
+  "acceptedScope": {
+    "profile": "music-enhancement",
+    "workspaceRoot": "E:/muwindown/.work/music-revision/package-output/music-enhancement-workspace",
+    "targetBase": "stock-30814-2bed85df",
+    "stock": {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-121\\com.hozonauto.multiwindow-3.08.14.1910.9231940.P-30814.apk.1",
+      "sha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+    },
+    "assembly": {
+      "path": "E:/muwindown/.work/music-generation-independent-20261129/PACKAGE-MATERIALIZATION-INDEPENDENT-REVIEW.json",
+      "sha256": "7116ea140b9199ff3190d89d5fb0612038005013d288407749ebaa5ca45dfe92"
+    },
+    "technicalInputs": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.consumers-accepted.json",
+      "sha256": "5b229ab80cefd0af5bd0e850521a19bc502eac528bec3852d186ca8f6e7506e9"
+    },
+    "components": {
+      "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/COMPONENTS.fresh-layout.json",
+      "sha256": "47a1de0b0ca1e007ce4d97aa47a107c682f3970168ba07aa51177b2fad6aba45"
+    },
+    "onlyResourceMemberException": "res/layout/dock_card_item_media.xml",
+    "stockLayoutSha256": "818d79cbc019e5fbe4e24060d0f4bc69c30a9c4ef8de308bef251496c3283be8",
+    "compiledLayoutSha256": "c1520adbdc1a45e6f91dc72dc6d4b76c76ac774008411fcc3fa7edd09877ed3f",
+    "overlayReview": {
+      "path": "E:/muwindown/.work/music-revision/control/layout-build-hook/compiled-layout.overlay-review.json",
+      "sha256": "a9a4d50e71080919fedb9b0f4a900f1f9d50628006c9247c1a22126a379b1bed"
+    },
+    "stockResourceMemberCount": 3475,
+    "otherExactStockResourceMemberCount": 3474,
+    "newResourceCount": 0,
+    "manifestOperations": 0,
+    "assemblyResourceWrites": 0,
+    "freshBuilderSourceReplacements": 1,
+    "hostDecodedOperations": 30,
+    "actualGeneratedSmali": 248,
+    "totalDecodedSmali": 278,
+    "sourceOnlyOperations": 2,
+    "assemblyOperations": 280
+  },
+  "manifestUnchanged": {
+    "decision": "accepted-no-Manifest-change-authorized-in-fixed-component-scope",
+    "profiles": [
+      "music-enhancement"
+    ],
+    "workspaceRoot": "E:/muwindown/.work/music-revision/package-output/music-enhancement-workspace",
+    "components": {
+      "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/COMPONENTS.fresh-layout.json",
+      "sha256": "47a1de0b0ca1e007ce4d97aa47a107c682f3970168ba07aa51177b2fad6aba45"
+    },
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "member": "AndroidManifest.xml",
+    "stockManifest": {
+      "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\stock30814-manifest.axml.bin",
+      "sha256": "86343e729c1ac255ee548911ae7caa60f488c9039ee5c03c114e3f5f55fd2c5f"
+    },
+    "stockManifestBytes": 16492,
+    "captureResult": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-MANIFEST-CAPTURE-RESULT.json",
+      "sha256": "06222a9d126a15b5676e9d0b46e8c11b4503146893085f5faa811367e9fb1d7e"
+    },
+    "authorizedManifestOperations": 0,
+    "requiredActualOutput": "Preserved unsigned and final signed APK must both contain the exact captured stock AndroidManifest.xml bytes 86343e729c1ac255ee548911ae7caa60f488c9039ee5c03c114e3f5f55fd2c5f.",
+    "boundary": "This accepts unchanged-Manifest policy and actual accepted assembly operation scope, not a future APK Manifest result."
+  },
+  "resourcePolicy": {
+    "stockArscSha256": "805f45319fc84f534c90f7bd3387e1645a5157eb4dceb05b86c628a633559cb9",
+    "stockArscByteEqualityRequired": true,
+    "stockResourceMemberSetEqualityRequired": true,
+    "other3474ResourceBytesExactStockRequired": true,
+    "stockRestoreBeforeSingleLayoutOverlayRequired": true,
+    "ownRawAndSignedMatchIndependentCompiledPinRequired": true,
+    "onlyNonDexNonNativeException": "res/layout/dock_card_item_media.xml",
+    "nativeLibraryStillRequiresOriginalRuntimeSHA": true,
+    "dexStillRequiresOriginalFeatureAndFinalGates": true,
+    "oldPolicyMayAuthorizeNewScope": false
+  },
+  "evidence": {
+    "assembly": {
+      "path": "E:/muwindown/.work/music-generation-independent-20261129/PACKAGE-MATERIALIZATION-INDEPENDENT-REVIEW.json",
+      "sha256": "7116ea140b9199ff3190d89d5fb0612038005013d288407749ebaa5ca45dfe92"
+    },
+    "technicalInputs": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.consumers-accepted.json",
+      "sha256": "5b229ab80cefd0af5bd0e850521a19bc502eac528bec3852d186ca8f6e7506e9"
+    },
+    "technicalReview": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/INDEPENDENT-REVIEW.json",
+      "sha256": "02e76b5c046f732c75980a3d0f44364caeae5c644fb4577a25fbb6b48d688cb7"
+    },
+    "components": {
+      "path": "E:/muwindown/.work/music-revision/control/assembly-data/metadata/package-managed-inputs/COMPONENTS.fresh-layout.json",
+      "sha256": "47a1de0b0ca1e007ce4d97aa47a107c682f3970168ba07aa51177b2fad6aba45"
+    },
+    "capture": {
+      "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\stock-resource-capture.json",
+      "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+    },
+    "stockManifest": {
+      "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\stock30814-manifest.axml.bin",
+      "sha256": "86343e729c1ac255ee548911ae7caa60f488c9039ee5c03c114e3f5f55fd2c5f"
+    },
+    "pureModule": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/music_stock_resource_preservation.py",
+      "sha256": "df0f341857a349dac9f60fcc5fb4c3c566fac0b6280e6d998e0ca39006c122c8"
+    },
+    "parserModule": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/binary_resource_types_count_ready.py",
+      "sha256": "75235ffb2f63679ef288562946645f46d661e4345ef2a99ffe6a35a3fcf9b1fc"
+    },
+    "pureReview": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/MUSIC-STOCK-RESOURCE-PRESERVATION-INDEPENDENT-REVIEW.json",
+      "sha256": "f62cf08aa600d98177bd46bfe4a1b62fa598628b6819a5a5803d24b57524a802"
+    },
+    "compiledLayoutReview": {
+      "path": "E:/muwindown/.work/music-revision/control/layout-build-hook/compiled-layout.overlay-review.json",
+      "sha256": "a9a4d50e71080919fedb9b0f4a900f1f9d50628006c9247c1a22126a379b1bed"
+    },
+    "compiledDetailedReview": {
+      "path": "E:/muwindown/.work/music-revision/control/layout-build-hook/COMPILED-LAYOUT-INDEPENDENT-REVIEW.json",
+      "sha256": "0331d5c0e825a2b2f662e616e5a2dcea9023624cd915c9cce7809ebc09cd600b"
+    },
+    "sourceInput": {
+      "path": "E:/muwindown/.work/music-revision/input/target/decoded/res/layout/dock_card_item_media.xml",
+      "sha256": "c3fccc783d1f014c29789fc57059cacf55963268ff38957e1e0b354da8697c44"
+    },
+    "sourceAdapter": {
+      "path": "E:/muwindown/.work/music-revision/control/layout-build-hook/layout_build_inputs.py",
+      "sha256": "7e825f0ade27d7d9792ad27ae38749d9b2dc112c4d6222e6377586c4f6ffa1ec"
+    },
+    "sourceHook": {
+      "path": "E:/muwindown/.work/music-revision/control/layout-build-hook/build_aep.py",
+      "sha256": "3c293147e6241fbb85a15ac04048d8fe2efa52a15bff5215218cc3096a0f9bc0"
+    },
+    "sourceSuccessorDelta": {
+      "path": "E:/muwindown/.work/music-revision/control/resource-release-next/source-delta.json",
+      "sha256": "c8adfce29425c6f87000d4c8a797f75227b960e5d226b3cea31c6fec78025831"
+    },
+    "consumerTechnicalPlan": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/plan.consumers-accepted.json",
+      "sha256": "f26389a3c3c5c6027108e9d25affa9e9d7cb4d1cb8d28adc54226a6a6d0de5fc"
+    },
+    "consumerAcceptancesIndependentReview": {
+      "path": "E:/muwindown/.work/music-generation-independent-20261129/MUSIC-ACTUAL-CONSUMERS-RESULT-INDEPENDENT-REVIEW.json",
+      "sha256": "8b09e4c621c5a76f05f9373085ae5b20ab87c06f6e480c3f31eb31b88574b31b",
+      "bytes": 26131
+    },
+    "featureConsumerReception": {
+      "path": "E:/muwindown/.work/music-revision/control/PACKAGE-FEATURE-MAINLINE-RECEPTION.json",
+      "sha256": "d6be9424d269254ba8ecfa7704a11fa5f0c025e9ea7a15efbccf977e9fb7d3ca",
+      "bytes": 2764
+    },
+    "loggingConsumerReception": {
+      "path": "E:/muwindown/.work/music-revision/control/PACKAGE-LOGGING-MAINLINE-RECEPTION.json",
+      "sha256": "38392a137976e1920ae9f7b35b57ff68953e47f3d493a42c628d1f23fa88646c",
+      "bytes": 2705
+    }
+  },
+  "evidenceOrigin": {
+    "stockCaptureReception": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-FULL-RESOURCE-CAPTURE-MAINLINE-RECEPTION.json",
+      "sha256": "62dd74b799f2e8a9e5005ca92dab9f7e62366114ed001193ff3cae73605e851b"
+    },
+    "stockCaptureProvenance": "Original reception62dd verified 3501 selected members. Reuse only exact captured stock/source bytes, not historical Full13-resource or Music zero-XML authorization.",
+    "compiledProbe": "Actual independent0331 reviewed original validator success and complete17 nodes/120 attributes against the accepted source; actual member was read/hash independently once.",
+    "sourceAndAlgorithm": "Pure/parser bytes and f62c source engineering review are retained; their historical no-XML caller policy does not override this new exact one-layout policy."
+  },
+  "checks": [
+    "15 fixed proposal source/metadata references independently SHA-matched actual small files; stock APK and all resource payloads were not rehashed.",
+    "Closure11 accepted mappings equal their corresponding proposal pairs; policyProposal reference binds this exact643cc985 subject.",
+    "Assembly7116 is accepted actual materialization at package-output; generation output remains separate.",
+    "Technical94a2/independent02e76 and product identity/car5/signed metadata boundaries retain their previously independently accepted scope.",
+    "Components47a1 has exact30 decodedSmali+248 actualGenerated+2source-only operations; all280 path/action/before/after projections match the changes.fresh-layout b3cf map bound by assembly7116.",
+    "No280 materialized change targets a resource member, resources.arsc or AndroidManifest.xml; removals empty.",
+    "Components singleXml declares stock-copy-only at assembly, read/null candidate and sole original-builder fresh work/decoded write owner; retained stock source before655a and candidate5537-byte c3f are separate.",
+    "Capture5a6a schema1 binds stock2bed/table805f and exactly3475 original member facts; reviewed layout preimage818d is4680 bytes.",
+    "Manifest capture06222 source stock2bed, stable before/after stats, safe central metadata, one read, exact86343/16492 byte result agrees with actual standalone raw bytes.",
+    "Compiled a9a4 exact6-field ordered4tools review binds actualc152/4996 bytes, stock818d and actual full17-node/120-attribute independent0331 review.",
+    "Fresh builder staging and formal raw/signed matching same independent pin are enforced by previously reviewed original-layout hook and static5-source776735.",
+    "Formal final archive source enforces exact native+single-layout changed set; original namespace3475, other3474, ARSC and Manifest exact stock remain mandatory.",
+    "The new policy is accepted only for this music-revision package-output root/assembly/components; old213953/b729 policy is not reused to grant the new root or XML change.",
+    "A single review may bind policyReview and manifestUnchanged to this same exact file while the two meanings above remain explicit.",
+    "INDEX reverse projection exactly equals original 94a2; only two acceptances, plan pin and explicit provenance added",
+    "Plan reverse projection exact; only two null acceptance fields replaced",
+    "bounded small ref E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.json",
+    "SHA E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.json",
+    "length E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.json",
+    "bounded small ref E:/muwindown/.work/music-revision/control/technical-inputs/INDEPENDENT-REVIEW.json",
+    "SHA E:/muwindown/.work/music-revision/control/technical-inputs/INDEPENDENT-REVIEW.json",
+    "length E:/muwindown/.work/music-revision/control/technical-inputs/INDEPENDENT-REVIEW.json",
+    "bounded small ref E:/muwindown/.work/music-revision/control/technical-inputs/plan.consumers-accepted.json",
+    "SHA E:/muwindown/.work/music-revision/control/technical-inputs/plan.consumers-accepted.json",
+    "length E:/muwindown/.work/music-revision/control/technical-inputs/plan.consumers-accepted.json",
+    "bounded small ref E:/muwindown/.work/music-revision/control/PACKAGE-FEATURE-MAINLINE-RECEPTION.json",
+    "SHA E:/muwindown/.work/music-revision/control/PACKAGE-FEATURE-MAINLINE-RECEPTION.json",
+    "length E:/muwindown/.work/music-revision/control/PACKAGE-FEATURE-MAINLINE-RECEPTION.json",
+    "feature plan reception exact",
+    "feature unknown reception exact",
+    "feature evidence reception exact",
+    "feature reception exact root/profile/operation/issues",
+    "feature actual assembly 7116 exact",
+    "feature retains false runtimeVerified",
+    "feature retains false releaseReady",
+    "feature retains false wholeProfileReady",
+    "feature retains false workspaceWrites",
+    "feature retains false jvm",
+    "feature retains false generation",
+    "feature retains false build",
+    "feature retains false authorityIssued",
+    "feature source link onceWrapperResult",
+    "bounded small ref E:/muwindown/.work/music-revision/control/package-feature-native-once-result.json",
+    "SHA E:/muwindown/.work/music-revision/control/package-feature-native-once-result.json",
+    "length E:/muwindown/.work/music-revision/control/package-feature-native-once-result.json",
+    "feature source link originalApiResponse",
+    "bounded small ref E:/muwindown/.work/music-revision/evidence/package-feature-native-once.stdout.log",
+    "SHA E:/muwindown/.work/music-revision/evidence/package-feature-native-once.stdout.log",
+    "feature source link source",
+    "bounded small ref E:/muwindown/.work/music-revision/control/consumers/feature_checked.py",
+    "SHA E:/muwindown/.work/music-revision/control/consumers/feature_checked.py",
+    "feature source link executionContract",
+    "bounded small ref E:/muwindown/.work/music-revision/control/package-feature.native-path.execution-contract.json",
+    "SHA E:/muwindown/.work/music-revision/control/package-feature.native-path.execution-contract.json",
+    "feature counts equal actual reception",
+    "bounded small ref E:/muwindown/.work/music-revision/control/PACKAGE-LOGGING-MAINLINE-RECEPTION.json",
+    "SHA E:/muwindown/.work/music-revision/control/PACKAGE-LOGGING-MAINLINE-RECEPTION.json",
+    "length E:/muwindown/.work/music-revision/control/PACKAGE-LOGGING-MAINLINE-RECEPTION.json",
+    "logging plan reception exact",
+    "logging unknown reception exact",
+    "logging evidence reception exact",
+    "logging reception exact root/profile/operation/issues",
+    "logging actual assembly 7116 exact",
+    "logging retains false runtimeVerified",
+    "logging retains false releaseReady",
+    "logging retains false wholeProfileReady",
+    "logging retains false workspaceWrites",
+    "logging retains false jvm",
+    "logging retains false generation",
+    "logging retains false build",
+    "logging retains false authorityIssued",
+    "logging source link onceWrapperResult",
+    "bounded small ref E:/muwindown/.work/music-revision/control/package-logging-native-once-result.json",
+    "SHA E:/muwindown/.work/music-revision/control/package-logging-native-once-result.json",
+    "length E:/muwindown/.work/music-revision/control/package-logging-native-once-result.json",
+    "logging source link originalApiResponse",
+    "bounded small ref E:/muwindown/.work/music-revision/evidence/package-logging-native-once.stdout.log",
+    "SHA E:/muwindown/.work/music-revision/evidence/package-logging-native-once.stdout.log",
+    "logging source link source",
+    "bounded small ref E:/muwindown/.work/music-revision/control/consumers/logging_checked.py",
+    "SHA E:/muwindown/.work/music-revision/control/consumers/logging_checked.py",
+    "logging source link executionContract",
+    "bounded small ref E:/muwindown/.work/music-revision/control/package-logging.native-path.execution-contract.json",
+    "SHA E:/muwindown/.work/music-revision/control/package-logging.native-path.execution-contract.json",
+    "logging counts equal actual reception",
+    "bounded small ref E:/muwindown/.work/music-generation-independent-20261129/MUSIC-ACTUAL-CONSUMERS-RESULT-INDEPENDENT-REVIEW.json",
+    "SHA E:/muwindown/.work/music-generation-independent-20261129/MUSIC-ACTUAL-CONSUMERS-RESULT-INDEPENDENT-REVIEW.json",
+    "length E:/muwindown/.work/music-generation-independent-20261129/MUSIC-ACTUAL-CONSUMERS-RESULT-INDEPENDENT-REVIEW.json",
+    "Actual two-consumer independent review issues empty; no calls repeated",
+    "No whole, layout or future artifact acceptance inferred from two consumer checks",
+    "Original 6a0 policy remains exact",
+    "Resource-relevant unchanged INDEX projection components",
+    "Resource-relevant unchanged INDEX projection changes",
+    "Resource-relevant unchanged INDEX projection actualAssembly",
+    "Resource-relevant unchanged INDEX projection layoutBoundary",
+    "Resource-relevant unchanged INDEX projection declaredBuild",
+    "Resource-relevant unchanged INDEX projection compatibilityBoundary",
+    "Resource-relevant unchanged INDEX projection naming",
+    "Resource-relevant unchanged INDEX projection commandTemplate",
+    "Resource-relevant unchanged INDEX projection unchangedLocalTools"
+  ],
+  "issues": [],
+  "boundaries": [
+    "This accepts resource policy and immutable input provenance only, not a producer/release authority or a generated future artifact.",
+    "Current components compiledMemberSha256/overlayReview null are assembly-stage historical state; actual later compiled acceptance is separately fixed by a9a4/0331 and must be included in the formal external contract.",
+    "None literals must be filled only by the unique reviewed source author in a new pinned descendant; caller graph, contract scope, authority and producer remain separate future gates.",
+    "No permission for additional XML/PNG/resource IDs, Full/SR13-resource policy or Manifest edit is granted.",
+    "No new Python/AST/API/JVM/ZIP/build/relink/device test or capture-member payload scan ran in this policy review.",
+    "This incremental independent acceptance carries the exact 6a0 resource/Manifest policy to the new two-consumer technical INDEX only; parent policy/proposal/old formal contract remain unchanged.",
+    "No Python/AST/API/JVM/ZIP/payload scan or new consumer call ran in this incremental review.",
+    "The prior V2 finite harness exited at CRLF fulltext representation comparison before any admission predicate; no V2 business failure or acceptance is claimed. V3 exact contract/caller and finite runtime checks remain separate."
+  ],
+  "formalBuildAccepted": false,
+  "authorityIssued": false,
+  "runtimeVerified": false,
+  "parentResourcePolicy": {
+    "path": "E:/muwindown/.work/music-revision/control/resource-release-next/RESOURCE-POLICY-INDEPENDENT-REVIEW.json",
+    "sha256": "6a0fd9a2ab25861e7732e5e297fb5857aa30d741f8e81fc1212b9951df1f3eec"
+  },
+  "parentPolicySubject": {
+    "path": "E:\\muwindown\\.work\\music-revision\\control\\resource-release-next\\resource-policy-inputs.proposal.json",
+    "sha256": "643cc9850f142a78e50c520703ed051cab0c4ac397b600bb9a487dbafa0516a1"
+  },
+  "technicalConsumersDelta": {
+    "consumerAcceptanceOnly": true,
+    "compiledOverlayUnchanged": true,
+    "planAfter": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/plan.consumers-accepted.json",
+      "sha256": "f26389a3c3c5c6027108e9d25affa9e9d7cb4d1cb8d28adc54226a6a6d0de5fc"
+    },
+    "planBefore": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/plan.json",
+      "sha256": "4b03d56dc6627b3b8b71ce2f1bfa3b08b3930838ba457aadda9284d1bc628b56",
+      "bytes": 1790
+    },
+    "parentTechnicalInputs": {
+      "path": "E:/muwindown/.work/music-revision/control/technical-inputs/INDEX.json",
+      "sha256": "94a2cf886b6bfca782027a84160bea2317fc00873d7e3b52dc65fef3d1ca31c1",
+      "bytes": 14397
+    },
+    "manifestPolicyUnchanged": true,
+    "resourceProjectionUnchanged": true,
+    "rawFutureArtifactAccepted": false
+  }
+}

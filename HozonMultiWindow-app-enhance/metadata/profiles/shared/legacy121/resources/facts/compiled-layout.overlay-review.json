@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "independently-reviewed-music-layout-overlay",
+  "member": "res/layout/dock_card_item_media.xml",
+  "stockLayoutSha256": "818d79cbc019e5fbe4e24060d0f4bc69c30a9c4ef8de308bef251496c3283be8",
+  "compiledLayoutSha256": "c1520adbdc1a45e6f91dc72dc6d4b76c76ac774008411fcc3fa7edd09877ed3f",
+  "tools": [
+    {
+      "path": "E:\\muwindown\\.work\\music-revision\\provider\\resource_overlay.py",
+      "sha256": "c421c1238851f9ada368b9da239cefc0fa1c39b1cbff5386ea125a7ed87ccdad"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\music-revision\\provider\\layout_binary.py",
+      "sha256": "1f9b45ba2bc139850d5ce53ffe3fdaf13418be28fe75f2ba60a57a1afa422141"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\music-revision\\provider\\original-ids.json",
+      "sha256": "207f89834f4a76e7eb9da450613c0d758cfd41ade333b68166d55970d3eee421"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\music-revision\\provider\\revision.json",
+      "sha256": "61b1e50b7f1350e21fe52ae7cf5cd5c9bb678e2ce330afe0a9e9f5b11c315090"
+    }
+  ]
+}

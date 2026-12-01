@@ -21,6 +21,74 @@ RECEPTION_SHA='55fafe56bee69a456eefb20700a3acad26bebe7c8b87738d1c5543d6c181e9bd'
 VALIDATOR_SHA='c96b2be5f4ff073fe186f193d11d41658d4816d29694ebf0c42c6e7393e61bf4'
 TOOL_NAMES={'scope_source.py','target_bases.py','isolation_workspace.py','input_scope.py','package_inputs.py','package_lifecycle.py','oem_comparison.py','logging_base_inputs.py'}
 
+def _legacy121_module(root):
+    """The ninth version tool is explicit; the canonical eight remain unchanged."""
+    import importlib.util
+    root = plain(Path(root))
+    caller = plain(Path(__file__))
+    expected = checked(root, 'scripts/package_inputs_legacy121.py')
+    canonical = checked(root, 'scripts/package_inputs.py')
+    if caller.resolve() != canonical.resolve():
+        workspace = caller.parent.parent
+        require(caller == checked(workspace, 'scripts/package_inputs.py')
+                and caller.read_bytes() == canonical.read_bytes(),
+                'Maintained package input caller origin/bytes differ')
+        receipt = parse(checked(workspace, '.isolation-receipt.json').read_bytes())
+        require(receipt.get('materialized') is True and receipt.get('scopeId') in
+                ('full', 'sr-sample', 'music-enhancement')
+                and plain(Path(receipt['destination'])).resolve() == workspace.resolve(),
+                'Version tool requires its actual materialized copy declaration')
+        for name in ('package_inputs.py', 'package_inputs_legacy121.py'):
+            copy_path = checked(workspace, 'scripts/' + name)
+            copies = [row for row in receipt['copyFiles']
+                      if row['destination'] == 'scripts/' + name]
+            require(len(copies) == 1 and copies[0]['role'] == 'tool'
+                    and copies[0]['sha256'] == sha(copy_path.read_bytes())
+                    == sha(checked(root, 'scripts/' + name).read_bytes()),
+                    'Version tool is not its exact declared canonical snapshot')
+        expected = checked(workspace, 'scripts/package_inputs_legacy121.py')
+    scope = parse(checked(root, 'metadata/isolation/production.scope-source.json').read_bytes())
+    matches = [row for row in scope['files'] if row['root'] == 'project'
+               and row['path'] == 'scripts/package_inputs_legacy121.py']
+    require(len(matches) == 1 and matches[0]['role'] == 'tool' and matches[0]['action'] == 'copy'
+            and matches[0]['destination'] == matches[0]['path'], 'Version tool copy binding missing')
+    raw = expected.read_bytes()
+    require(sha(raw) == matches[0]['sha256'], 'Maintained version tool bytes differ')
+    cached = globals().get('_legacy121_loaded')
+    if cached is not None and cached[0] == matches[0]['sha256']:
+        require(plain(Path(cached[1].__file__)).resolve() == expected.resolve(), 'Cached version module origin differs')
+        return cached[1]
+    module_spec = importlib.util.spec_from_loader('_package_inputs_legacy121', loader=None)
+    module = importlib.util.module_from_spec(module_spec)
+    module.__file__ = str(expected)
+    exec(compile(raw, str(expected), 'exec'), module.__dict__)
+    require(plain(Path(module.__file__)).resolve() == expected.resolve(), 'Version module origin differs')
+    globals()['_legacy121_loaded'] = (matches[0]['sha256'], module)
+    return module
+
+
+def load_legacy121_profile(root, slot, selection):
+    return _legacy121_module(root).load_profile(root, slot, selection)
+
+
+def legacy121_source_request(root, profile, target):
+    return _legacy121_module(root).source_request(root, profile, target)
+
+
+def legacy121_source_reader(root, profile):
+    """Bind the verified helper once for a caller's explicit batch of leaves."""
+    module = _legacy121_module(root)
+    return lambda target: module.source_request(root, profile, target)
+
+
+def prepare_legacy121_selection(root, slot, selection):
+    return _legacy121_module(root).assembly_selection(root, slot, selection)
+
+
+def legacy121_declaration_references(selection):
+    return _legacy121_module(P).declaration_references(selection)
+
+
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 
 def parse(raw):
@@ -45,6 +113,8 @@ def evidence_rows(spec,item):
             'Package evidence requires exactly one assembly read')
 
 def load_stock(spec,contract):
+    if 'maintenanceSelection' in contract:
+        return _legacy121_module(P).load_stock(spec, contract, P)
     require(isinstance(contract,dict) and set(contract)=={'schemaVersion','purpose','targetBase','stockApkSha256','profileId','enhancementId',
             'root','inventory','reception','validator','changes','tools','featureReport','generatedTargets','stockOriginal'},'Exact stock decoded policy fields differ')
     require(contract['schemaVersion']==1 and contract['purpose']=='package-assembly' and contract['targetBase']==OLD
@@ -92,6 +162,8 @@ def load_stock(spec,contract):
     return files
 
 def change_map(spec,contract,files):
+    if 'maintenanceSelection' in contract:
+        return _legacy121_module(P).change_map(spec, contract, files, P)
     data=parse(read_binding(spec['roots'],contract['changes']))
     require(data.get('profileId')=='music-enhancement' and isinstance(data.get('changes'),list) and data['changes'],
             'Exact nonempty old music enhancement operations required')
@@ -205,6 +277,8 @@ def validate_selection(selection):
                 'Package snapshot must use its exact admitted provider')
 
 def validate_profile(selection,descriptor,plan,config,meta,changes,template):
+    if 'maintenanceSelection' in selection:
+        return _legacy121_module(P).validate_profile(selection,descriptor,plan,config,meta,changes,template)
     import target_bases as b
     # Reuse all original profile identity/config/provider checks, without turning
     # this purpose into a ready whole profile or invoking managed lifecycle.

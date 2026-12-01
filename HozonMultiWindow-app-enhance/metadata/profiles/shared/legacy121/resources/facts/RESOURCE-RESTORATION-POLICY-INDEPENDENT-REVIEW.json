@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-resource-restoration-policy-review",
+  "decision": "accepted",
+  "reviewerId": "full_entry_review",
+  "authorId": "old_collection_path",
+  "subject": {
+    "sha256": "b7293671aeb002bcd4cb28cb6986af5dc408d9a8af72ca4103e99a99136f7423",
+    "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/RESOURCE-RESTORATION-POLICY-INPUTS.json"
+  },
+  "acceptanceScope": "Only the bounded old-stock resource restoration policy and existing input provenance; this is not a build, unsigned APK, final artifact, device runtime or release acceptance",
+  "profiles": [
+    {
+      "newResourcesAllowed": 0,
+      "workspaceRoot": "E:\\muwindown\\.work\\oldpkg\\output\\music-enhancement-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "profile": "music-enhancement",
+      "manifestAuthorizedOperations": 0,
+      "components": {
+        "path": "E:/muwindown/.work/version-portability/MUSIC-PACKAGE-COMPONENTS.json",
+        "sha256": "42217a3f164c2ddbabcd4186dac0cd370c9602ba48ef2ab8a28d5eb1def46758"
+      },
+      "technicalIndex": {
+        "path": "E:/muwindown/.work/version-portability/metadata/old-music-technical/INDEX-ep32.json",
+        "sha256": "8f2c8129faaf2e5f49df47c361dbf30c247f845a95e69cc725bc62924a3ac33a"
+      },
+      "finiteDecodedPermit": 276,
+      "assemblyReception": {
+        "path": "E:/muwindown/.work/version-portability/入口/整包/MATERIALIZE-MAINLINE-RECEPTION.json",
+        "sha256": "6984799fb0a724284df4842ba86763f9b6c02bab4b0ea6e146979183f339f946"
+      }
+    },
+    {
+      "newResourcesAllowed": 13,
+      "workspaceRoot": "E:/muwindown/.work/oldfullpkg/output/full-collection-workspace",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "profile": "full",
+      "manifestAuthorizedOperations": 0,
+      "components": {
+        "path": "E:/muwindown/.work/version-portability/full/FULL-PACKAGE-COMPONENTS.json",
+        "sha256": "e903e4e456d6ba7dbe746c47aca138d7b67b86a97c48768182cd2327ba4a3122"
+      },
+      "technicalIndex": {
+        "path": "E:/muwindown/.work/version-portability/metadata/old-full-technical/INDEX.json",
+        "sha256": "8d7f60eea92ab25c0895c3b1b8a6d16f80c602a145f2d5bdd71cbbd96bce448b"
+      },
+      "finiteDecodedPermit": 319,
+      "assemblyReception": {
+        "path": "E:/muwindown/.work/oldfullpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+        "sha256": "fdda5dd4794a2da6d222ad863a782189db12521b649219e17db3fccd7165e077"
+      }
+    },
+    {
+      "newResourcesAllowed": 13,
+      "workspaceRoot": "E:/muwindown/.work/oldsrpkg/output/sr-sample-workspace",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "profile": "sr-sample",
+      "manifestAuthorizedOperations": 0,
+      "components": {
+        "path": "E:/muwindown/.work/version-portability/SR-PACKAGE-COMPONENTS.json",
+        "sha256": "9be8a133475934cae9a7766a4b331cea2be5393671b8c0691f81e973195dba51"
+      },
+      "technicalIndex": {
+        "path": "E:/muwindown/.work/version-portability/metadata/old-sr-technical/INDEX.json",
+        "sha256": "d83782cd1a8e1702e04cf56fc1a782d70dea4dd08eb8c8989b0e22294297d116"
+      },
+      "finiteDecodedPermit": 64,
+      "assemblyReception": {
+        "path": "E:/muwindown/.work/oldsrpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+        "sha256": "3c1f3f62e0c918a8e4af7ab5f1ba53f83a5ac61b0cc1cc122d4173259973e696"
+      }
+    }
+  ],
+  "policyFacts": {
+    "noObservedDiffAllowlist": true,
+    "fullAndSR": "Restore all old RID/full-config spec/entry/typed values, string styles and exact old payloads. Only actual ID/full-config bijection may relocate an equal old resource payload. Exactly thirteen reviewed resources and public-ID update; no other resource allowance.",
+    "music": "Complete original stock resource table/member names/payloads and Manifest; zero new resources. Exact complete C/S differences only; original native-only archive gate remains.",
+    "zip": "Actual unique raw ZIP identity, final resource semantics, proof-derived exact archive rows and original whole nonDEX archive comparison still mandatory"
+  },
+  "manifestUnchanged": {
+    "decision": "accepted-no-Manifest-change-authorized-in-fixed-component-scopes",
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "member": "AndroidManifest.xml",
+    "stockManifest": {
+      "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\stock30814-manifest.axml.bin",
+      "member": "AndroidManifest.xml",
+      "bytes": 16492,
+      "sha256": "86343e729c1ac255ee548911ae7caa60f488c9039ee5c03c114e3f5f55fd2c5f",
+      "crc32": 300920424,
+      "readbackMatched": true
+    },
+    "captureResult": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-MANIFEST-CAPTURE-RESULT.json",
+      "sha256": "06222a9d126a15b5676e9d0b46e8c11b4503146893085f5faa811367e9fb1d7e"
+    },
+    "authorizedManifestOperations": {
+      "sr-sample": 0,
+      "full": 0,
+      "music-enhancement": 0
+    },
+    "requiredActualOutput": "Exact bytes of independently captured stock Manifest required in each preserved unsigned/final artifact",
+    "boundary": "This fact approves unchanged-Manifest policy from fixed actual component registries and existing capture. It does not claim a future APK Manifest was read or verified."
+  },
+  "actualDiagnosticEvidence": {
+    "stockManifestCapture": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-MANIFEST-CAPTURE-RESULT.json",
+      "sha256": "06222a9d126a15b5676e9d0b46e8c11b4503146893085f5faa811367e9fb1d7e"
+    },
+    "music": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/MUSIC-STOCK-RESOURCE-ACTUAL-INTEGRATION.json",
+      "sha256": "fa331748ad000ef90b8573b28ee9732cd1c4fbc7a41c9376aecaa0b57ed80311"
+    },
+    "full": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-ACTUAL-INTEGRATION.json",
+      "sha256": "e8ef418f4b8096310725f53ae7ed68064b296d6735dfe8022e7db437b3636ed1"
+    },
+    "captureManifest": {
+      "path": "E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\STOCK-FULL-RESOURCE-CAPTURE-MANIFEST.json",
+      "sha256": "959c4d99629b2b1aabb11194a33f07b88463603dde68a533226d8b3699059d55"
+    },
+    "innerStockManifest": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/stock-resource-capture.json",
+      "sha256": "5a6a15a97d2da5fe7fceec1de8f90919b3411cbd5caf532f5572c3c2766cc8e1"
+    },
+    "captureReception": {
+      "path": "E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-FULL-RESOURCE-CAPTURE-MAINLINE-RECEPTION.json",
+      "sha256": "62dd74b799f2e8a9e5005ca92dab9f7e62366114ed001193ff3cae73605e851b"
+    }
+  },
+  "checks": [
+    "Exact policy draft input pin",
+    "Exact original stock2bed target",
+    "Exactly three explicit profiles",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/INDEX.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/INDEX.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/common/F1-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/common/F1-INDEPENDENT-REVIEW.json",
+    "Exact accepted bounded F1 thirteen-resource source registry",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/MUSIC-PACKAGE-COMPONENTS.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/MUSIC-PACKAGE-COMPONENTS.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-music-technical/INDEX-ep32.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-music-technical/INDEX-ep32.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-music-technical/MAINLINE-KNOWN-TARGET-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-music-technical/MAINLINE-KNOWN-TARGET-REVIEW.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/common/PACKAGE-FEATURE-CHECK-MAINLINE-RECEPTION.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/common/PACKAGE-FEATURE-CHECK-MAINLINE-RECEPTION.json",
+    "Metadata-only JSON reference E:\\muwindown\\.work\\version-portability\\入口\\整包\\MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:\\muwindown\\.work\\version-portability\\入口\\整包\\MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "music-enhancement actual component profile",
+    "music-enhancement finite exact decoded/generated/source counts",
+    "music-enhancement no authorized Manifest decoded/generated/entry operation",
+    "music-enhancement no selected decoded removal",
+    "music-enhancement generated additions only smali",
+    "music-enhancement actual received workspace mapping",
+    "music-enhancement actual reception receipt entry independent-review pointers",
+    "Music no resource or public-ID additions authorized",
+    "Music exact276 and30+246 scope",
+    "Music retains native-only nonDEX non-signature archive gate",
+    "music-enhancement no future production acceptance inferred",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/full/FULL-PACKAGE-COMPONENTS.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/full/FULL-PACKAGE-COMPONENTS.json",
+    "Metadata-only JSON reference E:/muwindown/.work/oldfullpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Actual metadata SHA E:/muwindown/.work/oldfullpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-full-technical/INDEX.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-full-technical/INDEX.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-full-technical/INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-full-technical/INDEPENDENT-REVIEW.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/full/PACKAGE-COMPONENTS-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/full/PACKAGE-COMPONENTS-INDEPENDENT-REVIEW.json",
+    "Metadata-only JSON reference E:/muwindown/.work/oldfullpkg/control/MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/oldfullpkg/control/MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "full actual component profile",
+    "full finite exact decoded/generated/source counts",
+    "full no authorized Manifest decoded/generated/entry operation",
+    "full no selected decoded removal",
+    "full generated additions only smali",
+    "full actual received workspace mapping",
+    "full actual reception receipt entry independent-review pointers",
+    "full actual same original stock SHA",
+    "full only13 added resources plus public edit",
+    "full exact actual component resource 0x7f070a94",
+    "full exact actual component resource 0x7f070a95",
+    "full exact actual component resource 0x7f070a96",
+    "full exact actual component resource 0x7f070a97",
+    "full exact actual component resource 0x7f070a98",
+    "full exact actual component resource 0x7f070a99",
+    "full exact actual component resource 0x7f070a9a",
+    "full exact actual component resource 0x7f070a9b",
+    "full exact actual component resource 0x7f070a9c",
+    "full exact actual component resource 0x7f070a9d",
+    "full exact actual component resource 0x7f070a9e",
+    "full exact actual component resource 0x7f070a9f",
+    "full exact actual component resource 0x7f070aa0",
+    "full exact public XML before/after metadata",
+    "Full319 and entry aliases do not add operations",
+    "full no future production acceptance inferred",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/SR-PACKAGE-COMPONENTS.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/SR-PACKAGE-COMPONENTS.json",
+    "Metadata-only JSON reference E:/muwindown/.work/oldsrpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Actual metadata SHA E:/muwindown/.work/oldsrpkg/control/MATERIALIZE-MAINLINE-RECEPTION.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-sr-technical/INDEX.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-sr-technical/INDEX.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/metadata/old-sr-technical/INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/metadata/old-sr-technical/INDEPENDENT-REVIEW.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/SR-PACKAGE-COMPONENTS-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/SR-PACKAGE-COMPONENTS-INDEPENDENT-REVIEW.json",
+    "Metadata-only JSON reference E:/muwindown/.work/oldsrpkg/control/MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "Actual metadata SHA E:/muwindown/.work/oldsrpkg/control/MATERIALIZE-INDEPENDENT-REVIEW.json",
+    "sr-sample actual component profile",
+    "sr-sample finite exact decoded/generated/source counts",
+    "sr-sample no authorized Manifest decoded/generated/entry operation",
+    "sr-sample no selected decoded removal",
+    "sr-sample generated additions only smali",
+    "sr-sample actual received workspace mapping",
+    "sr-sample actual reception receipt entry independent-review pointers",
+    "sr-sample actual same original stock SHA",
+    "sr-sample only13 added resources plus public edit",
+    "sr-sample exact actual component resource 0x7f070a94",
+    "sr-sample exact actual component resource 0x7f070a95",
+    "sr-sample exact actual component resource 0x7f070a96",
+    "sr-sample exact actual component resource 0x7f070a97",
+    "sr-sample exact actual component resource 0x7f070a98",
+    "sr-sample exact actual component resource 0x7f070a99",
+    "sr-sample exact actual component resource 0x7f070a9a",
+    "sr-sample exact actual component resource 0x7f070a9b",
+    "sr-sample exact actual component resource 0x7f070a9c",
+    "sr-sample exact actual component resource 0x7f070a9d",
+    "sr-sample exact actual component resource 0x7f070a9e",
+    "sr-sample exact actual component resource 0x7f070a9f",
+    "sr-sample exact actual component resource 0x7f070aa0",
+    "sr-sample exact public XML before/after metadata",
+    "SR64 is38+24+2 independently accepted entry methods",
+    "sr-sample no future production acceptance inferred",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-ACTUAL-INTEGRATION.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/OLD-RESOURCE-PRESERVATION-ACTUAL-INTEGRATION.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/MUSIC-STOCK-RESOURCE-ACTUAL-INTEGRATION.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/MUSIC-STOCK-RESOURCE-ACTUAL-INTEGRATION.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-FULL-RESOURCE-CAPTURE-MAINLINE-RECEPTION.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-FULL-RESOURCE-CAPTURE-MAINLINE-RECEPTION.json",
+    "Metadata-only JSON reference E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\STOCK-FULL-RESOURCE-CAPTURE-MANIFEST.json",
+    "Actual metadata SHA E:\\muwindown\\.work\\version-portability\\入口\\整包\\resource-verification\\STOCK-FULL-RESOURCE-CAPTURE-MANIFEST.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/stock-resource-capture.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/stock-resource-capture.json",
+    "Metadata-only JSON reference E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-MANIFEST-CAPTURE-RESULT.json",
+    "Actual metadata SHA E:/muwindown/.work/version-portability/入口/整包/resource-verification/STOCK-MANIFEST-CAPTURE-RESULT.json",
+    "Full actual captured pure/final diagnostic limited one each no production",
+    "Full diagnostic copied observations and final proof match actual receipt",
+    "Music one actual pure diagnostic no production installation authority or release",
+    "Music captured exact-stock output proof does not claim archive membership or other entries",
+    "Actual3501 capture receipt cited not rerun",
+    "Standalone original-byte capture JSON exact5a6a and3475 metadata entries",
+    "Captured exact stock Manifest86343 coordinate16492 bytes",
+    "Manifest actual capture06222 records one member no fresh wholeAPK hash unchanged four outputs",
+    "Policy input has no execution authority or speculative facts"
+  ],
+  "checkCount": 126,
+  "issues": [],
+  "execution": {
+    "newProducer": false,
+    "capture3501Rerun": false,
+    "freshApkHash": false,
+    "api": false,
+    "pureRerun": false,
+    "zipRead": false,
+    "authorityWrite": false,
+    "jvm": false,
+    "python": false,
+    "powerShellSmallMetadataOnly": true,
+    "payloadHash": false,
+    "payloadRead": false
+  },
+  "remaining": [
+    "Future literal contexts must pin this independent policy/Manifest fact and actual evidence separately from producer self-report",
+    "Actual unsigned ZIP identity membership and preservation verification remains mandatory",
+    "SR has no actual compiled resource pure integration here; Full diagnostic is not SR acceptance",
+    "Actual final same-artifact resource and archive verification and original release gates remain required"
+  ],
+  "timestamp": "2026-11-27T12:48:01.5000236Z"
+}
