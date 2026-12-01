@@ -1,1 +1,0 @@
-{"status":"passed","combinedClasses":18,"generatedClasses":13,"compilationRun":false}

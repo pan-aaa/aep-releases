@@ -1,1 +1,0 @@
-{"status": "ok", "observations_validated": 0, "observations_emitted": 0, "rejected": {}, "io_errors": {}, "stop_reason": null, "realPositiveSampleVerified": false}

@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "E:\muwindown\HozonMultiWindow-app-enhance\patches\sr-oem-position-callback-analysis-20261110\collect_evidence.py", line 150, in <module>
-    reader.Dex(raw)
-    ~~~~~~~~~~^^^^^
-  File "E:\muwindown\HozonMultiWindow-app-enhance\patches\sr-desktop-clip-analysis-20261110\inputs\previous-stage\offline_dex_refs.py", line 34, in __init__
-    assert raw[12:32] == hashlib.sha1(raw[32:]).digest()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

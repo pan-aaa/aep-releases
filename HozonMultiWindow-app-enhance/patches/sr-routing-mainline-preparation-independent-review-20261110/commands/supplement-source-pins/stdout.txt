@@ -1,1 +1,0 @@
-{"status": "PASS-read-only-source-pins", "supplementalSourcePins": 3, "totalSnapshotPins": 99, "currentGeneratorMinApi": 28, "currentGeneratorDexPartition": "smali_classes3", "existingPackagePrefixesIncludeBothAffectedPackages": true, "generationPerformed": false}

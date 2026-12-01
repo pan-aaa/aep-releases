@@ -1,9 +1,0 @@
-{
-  "firstAttemptExitCode": 1,
-  "cause": "Reviewer counted only dockcard/media (200 preserved) but asserted the broader dockcard projection count (262). No actual media file changed.",
-  "correction": "Use complete dockcard projection; exact before/current hashes and count262 remain required. Existing identical captures/INPUTS reused read-only.",
-  "originalScriptAndLogsPreserved": true,
-  "productionModified": false,
-  "oldScriptSha256": "864d37edf026c569b9cba528cbcceba752d9f4f6a77e83c5231889d9a585e574",
-  "newScriptSha256": "cdb86b1311500a9fb6d50a64c536f60c094c12d1512a6bbf777a3670dc8e7735"
-}

@@ -1,1 +1,0 @@
-{"status": "PASS-read-only-integrity", "manifestSha256": "3fa96c5be0fa45423bdff7493536f9fd97003a9f173e25cad676eeaed5730849", "files": 787, "bytes": 13917680, "sourcePinEntries": 78, "staticChecks": 339, "runtimeVerified": false, "srRootCauseDetermined": false, "srRecoveryProven": false}

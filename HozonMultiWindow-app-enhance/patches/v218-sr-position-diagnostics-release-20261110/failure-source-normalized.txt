@@ -1,9 +1,0 @@
-.method private sPositionRequest()V
-.locals 1
-const/4 v0, 1
-invoke-virtual {p0, v0}, Lcom/hozonauto/multiwindow/map/nav/view/CardScrollLayout;->sPosition(I)V
-.catch Ljava/lang/Throwable; {:boundary_2 .. :boundary_4} :boundary_5
-return-void
-move-exception v0
-return-void
-.end method

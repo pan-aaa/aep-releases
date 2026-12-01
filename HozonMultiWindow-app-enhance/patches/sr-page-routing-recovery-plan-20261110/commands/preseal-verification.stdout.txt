@@ -1,1 +1,0 @@
-{"status": "PASS", "mode": "preseal", "sourceSnapshots": 35, "v215ExactTexts": 16, "boundSmali": 18, "indexedMethods": 286, "completeMethodExcerpts": 65, "diagnosticTextComparisons": 2, "manifestFiles": null, "verifierWrites": 0, "deviceCommands": 0, "builds": 0, "gitCommands": 0}

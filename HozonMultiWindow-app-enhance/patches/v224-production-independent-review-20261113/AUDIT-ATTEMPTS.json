@@ -1,9 +1,0 @@
-{
-  "script": "audit-attempt-1.py",
-  "phase": "freeze_review preparationHelpers",
-  "reason": "The V224 helper candidates intentionally add V224-specific validation statements; exact AST equality is only valid for freeze_inputs.py, not the two preparation helpers.",
-  "status": "failed",
-  "attempt": 1,
-  "error": "ValueError: AST list length",
-  "exitCode": 1
-}

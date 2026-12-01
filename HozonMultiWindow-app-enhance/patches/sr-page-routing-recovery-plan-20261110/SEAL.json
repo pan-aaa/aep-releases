@@ -1,9 +1,0 @@
-{
-  "manifest": "SHA256.json",
-  "manifestSha256": "4cb1963bfca6706ff71188aaf7432d409cea5f853a905b280ddeff6a6b68bf86",
-  "fileCount": 122,
-  "sealedAtAsiaShanghai": "2026-11-10T20:18:23.051204+08:00",
-  "scope": "Read-only SR page-routing source analysis and future recovery acceptance plan; no device test.",
-  "postSealVerification": "Run verify_delivery.py --manifest-sha256 with the digest held outside this directory.",
-  "authenticity": "Integrity manifest only; no signing or artifact/runtime authentication claim."
-}

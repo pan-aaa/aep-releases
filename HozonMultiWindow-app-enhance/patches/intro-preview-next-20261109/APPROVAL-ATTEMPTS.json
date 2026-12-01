@@ -1,7 +1,0 @@
-{
-  "failedApprovalAttempts": 2,
-  "cause": "Coordinator overwrote bound preparation receipt; approval refused before production writes",
-  "recovery": "Reconstructed original receipt using historical finalize-status update; SHA256 equals sealed review binding",
-  "sha256": "b7a49d952eabdc7405ccb73dbb7201a2b106b69f88f4592c81308417ea5f0650",
-  "mainlineReceipt": "MAINLINE-RECEPTION.json"
-}

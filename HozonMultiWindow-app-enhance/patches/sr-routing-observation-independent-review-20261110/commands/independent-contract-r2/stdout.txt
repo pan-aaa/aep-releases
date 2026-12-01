@@ -1,1 +1,0 @@
-{"contract": "FAIL", "missingStages": [24], "build": "PASS-isolated-evidence", "generatedClasses": 21, "hostClasses": 4, "roundtripClasses": 25}

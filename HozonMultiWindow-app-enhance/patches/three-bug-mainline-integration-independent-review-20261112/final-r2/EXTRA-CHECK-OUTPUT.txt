@@ -1,4 +1,0 @@
-{'status': 'passed', 'revision': 'V2.0.20', 'featureClasses': 146, 'combinedClasses': 147, 'inputs': 14647, 'changedProductionFiles': 56, 'featureGeneration': 2, 'receptionSha256': '9e4ba99addd6ea5938f1fba3ae2f21eedd95396cbbec540216ebf0658b8ed5dd', 'combinedVerification': 2, 'exactGeneratedUnion': True, 'unitTestsRun': False, 'applicationSimulated': False, 'runtimeVerified': False, 'reviewedReleaseApproved': False, 'fullBuildStarted': False, 'sourceSwitchRepairIncluded': True, 'explicitlySelectedRecoveryIncluded': True, 'pauseMetadataRepairIncluded': True, 'minimalNullDiagnosticsIncluded': True, 'allLyricBlanksFixed': False, 'reason9Resolved': False, 'srRootCauseProven': False}
-metadata exact original fields and declared description append
-original cumulative preimage paths unchanged 180 -> 182
-delta groups {'target/java/': 7, 'target/decoded/': 44, 'scripts/': 2, 'metadata/': 3}

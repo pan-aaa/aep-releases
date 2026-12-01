@@ -1,6 +1,0 @@
-{
-  "cause": "Invoking historical combined wrapper rewrote its own verification pointer. Historical byte content restored immediately from committed baseline and checked against original freeze. Raw .work reports retained; subsequent runs use new exclusive checker.",
-  "overwrittenSha256": "ae71be79f7798173fd0db35de5081713adf103f69ee5c4315eee6d2c2084f9dd",
-  "restored": true,
-  "restoredSha256": "ea27eb801c4053f13c5b61023a0e94cb8d74d2beda659883e9cf6b7a804397e6"
-}

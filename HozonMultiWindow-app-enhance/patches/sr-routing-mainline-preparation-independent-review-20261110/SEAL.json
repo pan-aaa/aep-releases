@@ -1,9 +1,0 @@
-{
-  "manifestSha256": "07dd189a4e662149021ee590cddcdd8e5a66365ef6e70d3fd108191a6a6d0ee5",
-  "payloadFiles": 142,
-  "payloadBytes": 8091785,
-  "sealedAt": "2026-11-10T16:01:24.913592+00:00",
-  "reviewStatus": "pass_preparation_only",
-  "runtimeVerified": false,
-  "srRecoveryProven": false
-}

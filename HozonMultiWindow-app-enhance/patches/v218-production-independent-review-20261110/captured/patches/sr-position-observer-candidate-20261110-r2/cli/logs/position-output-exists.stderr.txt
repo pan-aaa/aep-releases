@@ -1,1 +1,0 @@
-{"status": "output_io_error", "errno": 17, "outputMayBePartial": true, "observations_emitted": 0}

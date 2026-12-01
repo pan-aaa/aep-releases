@@ -1,9 +1,0 @@
-{
-  "sourceInvocation": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261110T170833840\\invocation.json",
-  "sourceInvocationSha256": "10aaa775a488bea6afb93b88f8b5ce53365b41632559a794abb97a0778c66efa",
-  "javaToolOptions": "-Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\temp -Duser.home=E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v217-health-follow-cover-retain-release-20261110\\v216-comparison\\java-home -Dfile.encoding=UTF-8 -XX:-UsePerfData",
-  "adaptedFrom": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\v216-health-builder-20261110-r1\\compare_v215.py",
-  "adaptationRecord": "PROCESS-ADAPTATION.json",
-  "productionInputsChanged": false,
-  "releaseRebuilt": false
-}

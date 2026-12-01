@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "inventoryItems": 14634,
-  "actualOriginalInventoryMatchesBaseFreeze": true,
-  "afterOnlyTwoProjectedDigestsMatchesFullReviewInputs": true,
-  "inputSetSha256": "69eaa971c9efb95422e3a7e2b09294a2ee8d9c3c65355c71e1f9296f92446a85",
-  "productionChanged": false,
-  "validateV218Executed": false
-}

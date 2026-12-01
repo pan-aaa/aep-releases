@@ -1,7 +1,0 @@
-# Revision 3 — bounded source-tag normalization
-
-The earlier revisions and all real output remain in `../author` and `../author-r2`. Revision 2 passed static generation, actual host/SDK ABI validation and strict API28 readback, but is explicitly not accepted for integration because artist component comparison repeatedly split and normalized values.
-
-This revision changes only NetaSessionLyrics, within its existing class. The expected title and artist whole strings are normalized once per source document; each ti/ar whole string is normalized once for its tag. Version masks retain the r2 once-per-document/ti behavior. Whole-artist compatibility still short-circuits before component splitting. When component matching is first required, the expected artist is split and each token normalized once for the document; each actual artist is split and each token normalized once for that tag. A static Pattern uses the exact previous separator expression and default split limit. Nested comparisons use only nonempty normalized tokens and bidirectional containment. Empty-string compatibility, shared-singer acceptance, duplicate-tag checks, version words/masks, limits and lifecycle behavior remain unchanged.
-
-No new class, acceptance policy, parser limit, unit test or synthetic event is introduced. A complete production-to-r3 diff and separate r2-to-r3 diff accompany the new seal. Real fixed-tool generation preserves all 31 original guards and the run function, followed by actual SDK/host ABI validation and strict API28 assembly/readback without installation.

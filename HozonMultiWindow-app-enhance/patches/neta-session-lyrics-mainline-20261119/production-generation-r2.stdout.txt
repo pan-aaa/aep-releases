@@ -1,1 +1,0 @@
-{"report": ".work/feature-generation-e2si7wfg/report.json", "sha256": "929781d323a7e20da764a4d6a6747a3d7a8b367eaa1d89bd33faf1aa94e296de", "status": "passed", "installed": true}

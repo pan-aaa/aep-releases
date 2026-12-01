@@ -1,1 +1,0 @@
-Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\neta-upstream-compat-20261119\author-r2\candidate-generation-nye0z1rl\tmp -Duser.home=E:\muwindown\HozonMultiWindow-app-enhance\patches\neta-upstream-compat-20261119\author-r2\candidate-generation-nye0z1rl\java-home -XX:-UsePerfData

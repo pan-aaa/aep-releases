@@ -1,9 +1,0 @@
-{
-  "schema": "v225-commit-path-audit-seal-v1",
-  "files": 11,
-  "bytes": 336631,
-  "manifestSha256": "8cf8ba9fba736ca2d46d06344256daf1e8db09167d2bb3ad712b9463be035e47",
-  "resultSha256": "56b02299f4edb077a7e99891defde2a2d606db0cbf2b7a634dbef6ba27a985d6",
-  "reviewSha256": "06efaf66a249637025ecabda3fb74cdd6bf143b6bff3762ed697bd6dafdfc3da",
-  "helperSha256": "037835b821480348eda86f29be9ff07352b8c007387b4cd8b6bd4d94693cb2b5"
-}

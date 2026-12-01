@@ -1,1 +1,0 @@
-{"status": "passed", "axes": ["spec", "tools", "standards"], "findings": [0, 0, 0], "additionalSources": 10, "checkedAtUtc": "2026-11-10T12:29:26.393917+00:00", "productionToolsExecuted": false, "compilationRun": false}

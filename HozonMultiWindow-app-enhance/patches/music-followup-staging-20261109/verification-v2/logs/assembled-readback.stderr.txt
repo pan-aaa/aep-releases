@@ -1,1 +1,0 @@
-Picked up JAVA_TOOL_OPTIONS: -Djava.io.tmpdir=E:\muwindown\HozonMultiWindow-app-enhance\patches\music-followup-staging-20261109\verification-v2\tmp -XX:-UsePerfData

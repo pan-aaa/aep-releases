@@ -1,9 +1,0 @@
---- smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onPlayStateChanged(IZ)V
-+++ smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali#onPlayStateChanged(IZ)V
-@@ -6,5 +6,6 @@
-         }
-     .end annotation
- 
-+    invoke-static {p1, p2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->onPlaybackState(IZ)V
-     return-void
- .end method

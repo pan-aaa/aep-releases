@@ -1,9 +1,0 @@
-{
-  "launchTerminalChunk": "737c24",
-  "sessionId": 70558,
-  "freezeCheckPid": 6116,
-  "completeReleaseEntryPid": 5572,
-  "executionDirectory": "E:/muwindown/HozonMultiWindow-app-enhance/patches/release-execution-v220-20261112T105908540902",
-  "sourceThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
-  "headNote": "The source commit is 7edcef47ed7c1f8857b1a016fcaeddb427561665. Main thread reports HEAD e497de8516938a8a59527962917aa6ffe69ed461 contains only FREEZE itself; no rollback or FREEZE modification."
-}

@@ -1,1 +1,0 @@
-{"status": "evidence-collected", "changedInputs": 21, "hosts": 5, "selectedMethods": 15, "preservedMethods": 78, "sources": 35, "generated": 136, "unchangedSources": 33, "unchangedGenerated": 127, "preservedOemUtilHosts": 23, "preservedMediaFiles": 262, "consumedSources": 536}

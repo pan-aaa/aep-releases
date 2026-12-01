@@ -1,1 +1,0 @@
-{"status": "PASS", "sealed": false, "reviewReceiptSchemaMatched": true, "candidatePayloadFiles": 441, "fullReviewInputs": 14634, "reviewArtifacts": 81, "axes": ["standards", "spec", "tools"], "openFindings": 0, "realMethodPairs": 1579, "rawDexMethods": 3, "originalAuditFiles": 22505, "fullVerifierResumed": false, "verifierWrites": false}

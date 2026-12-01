@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "E:\muwindown\HozonMultiWindow-app-enhance\patches\v218-production-independent-review-20261110\audit_production.py", line 289, in <module>
-    assert len(preserved_media) == 262 and all(current[rel] == before[rel] for rel in preserved_media)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

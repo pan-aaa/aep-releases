@@ -1,7 +1,0 @@
-{
-  "shellPid": 27460,
-  "startedAt": "2026-11-10T17:08:28.7253791+08:00",
-  "entry": "scripts/build_release.py",
-  "freeze": "patches/v217-mainline-integration-20261110/FREEZE.json",
-  "freezeSha256": "08d81b0c724d14ca711b1e63cce2ec5baee2c74552e4d9f0993fec7e7245aef0"
-}

@@ -1,8 +1,0 @@
-{
-  "revision": "V2.0.21",
-  "inputs": {
-    "target/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235",
-    "target/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java": "1c200ef6438127c94bf067ca1b5a60f150c49886790c19ff47aa866bb674278b"
-  },
-  "productionWrites": false
-}

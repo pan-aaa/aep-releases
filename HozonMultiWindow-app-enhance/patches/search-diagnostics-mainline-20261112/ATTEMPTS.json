@@ -1,8 +1,0 @@
-[
-  {
-    "command": "apply_sources.py first invocation",
-    "exitCode": 1,
-    "productionWrites": false,
-    "reason": "Candidate before/ contains only two Java snapshots. Existing offline exporter was incorrectly classified as an addition. Preflight stopped before the first mutation; use already verified V221 frozen input SHA for existing files without candidate before snapshots."
-  }
-]

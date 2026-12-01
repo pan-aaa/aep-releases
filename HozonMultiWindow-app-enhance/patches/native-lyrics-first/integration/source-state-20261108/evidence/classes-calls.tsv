@@ -1,3 +1,0 @@
-Landroidx/exifinterface/media/ExifInterface;->getHeifAttributes(Landroidx/exifinterface/media/ExifInterface$SeekableByteOrderedDataInputStream;)V	18	Landroidx/exifinterface/media/ExifInterfaceUtils$Api23Impl;->setDataSource(Landroid/media/MediaMetadataRetriever;Landroid/media/MediaDataSource;)V
-Landroidx/exifinterface/media/a;->a(Landroid/media/MediaMetadataRetriever;Landroid/media/MediaDataSource;)V	0	Landroid/media/MediaMetadataRetriever;->setDataSource(Landroid/media/MediaDataSource;)V
-Lcom/facebook/imagepipeline/producers/LocalVideoThumbnailProducer;->createThumbnailFromContentProvider(Landroid/content/ContentResolver;Landroid/net/Uri;)Landroid/graphics/Bitmap;	15	Landroid/media/MediaMetadataRetriever;->setDataSource(Ljava/io/FileDescriptor;)V

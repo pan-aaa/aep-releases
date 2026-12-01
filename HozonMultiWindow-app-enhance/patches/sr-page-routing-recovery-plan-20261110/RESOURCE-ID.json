@@ -1,7 +1,0 @@
-{
-  "snapshot": "inputs/target/decoded/res/values/public.xml",
-  "sourceSha256": "73159d2fe17bd7328c8550cb876749e6a4ccad3543c51e928b326f866bf370ee",
-  "line": 9692,
-  "text": "    <public type=\"id\" name=\"split_float_layout\" id=\"0x7f0902d5\" />",
-  "meaning": "Resource id name only; no page-content or runtime-visibility proof."
-}

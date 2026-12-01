@@ -1,9 +1,0 @@
-{
-  "status": "passed",
-  "exitCode": 0,
-  "inputs": 14645,
-  "protectedFiles": 16794,
-  "freezeSha256": "4e6ab426b31facae4ca9aa8ad6f68bfcc05caec8b180259f409301da09818e21",
-  "fullEntryStarted": false,
-  "releaseAccepted": false
-}

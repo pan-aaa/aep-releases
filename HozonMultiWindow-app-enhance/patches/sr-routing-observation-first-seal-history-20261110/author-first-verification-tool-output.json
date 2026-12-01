@@ -1,9 +1,0 @@
-{
-  "evidenceKind": "transcription-of-actual-tool-result",
-  "toolChunk": "813832",
-  "command": "& 'E:/WorkBuddy/resources/vendor/python/python.exe' -X utf8 -B 'E:/muwindown/HozonMultiWindow-app-enhance/patches/sr-routing-observation-next-20261110/verify_delivery.py' --manifest-sha256 e3a29a3b1e6ac680ea438fee0568ad0c0bdb950f16963fdc7719d009595a067b",
-  "exitCode": 1,
-  "output": "Traceback (most recent call last):\r\n  File \"E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-observation-next-20261110\\verify_delivery.py\", line 28, in <module>\r\n    if __name__=='__main__':main()\r\n                            ~~~~^^\r\n  File \"E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\sr-routing-observation-next-20261110\\verify_delivery.py\", line 15, in main\r\n    assert actual==set(manifest['files']),'payload file set mismatch'\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: payload file set mismatch\r\n",
-  "stdoutStderrSplitAvailable": false,
-  "boundary": "Copied from the original exec_command tool result retained in this chat; command was not rerun to fabricate historical output."
-}

@@ -1,7 +1,0 @@
-# Final integration-driver schema reception
-
-The initial SOURCE-RESULT and SOURCE-INPUT-PINS are preserved as SOURCE-INITIAL-RESULT.json and SOURCE-INITIAL-INPUT-PINS.json. SOURCE-REVIEW.md remains the original business-source review. Its initial integration-driver acceptance missed the actual r3 VERIFICATION schema: staticStatus/authorStaticAccepted were present, while the driver required status. That initial tool acceptance is superseded here.
-
-The final integrate.py is 18861 bytes, SHA-256 `9b375d15097ffd509598c15da9102f4e3193226807fefb184469addb206b45ca`. Independently reversing its single predicate correction from passed staticStatus plus true authorStaticAccepted to the old status predicate reconstructs all 18810 initially pinned bytes and SHA-256 `d598fc7f3838ed86fc2bb668217dbe841ba4665bb52bdc08657bf97b42af8fdd`. Thus there are no other changes relative to the initially pinned driver; the fixed VERIFICATION and generation hashes were already present in that pinned intermediate version.
-
-The final schema predicate matches the actual pinned VERIFICATION file, SHA-256 `740850a8c6ff10a754e96c97741dd6ae76900e2459e1dea7cc9678a3c7415a4a`; its artifact row binds candidate-generation-wyhy_p7b/report.json SHA-256 `753cdcbb1263c47a5d9aad5ede09ba83e7d33977e294346ec7f1872d0d155231`. Both file hashes are additionally fixed directly by the final driver. The driver remains unexecuted by this reviewer. Final SOURCE-RESULT and SOURCE-INPUT-PINS accept this exact driver; business-source review remains unchanged. P1=0, P2=0, P3=0 after correction.
