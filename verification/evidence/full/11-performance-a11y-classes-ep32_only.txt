@@ -1,2 +1,0 @@
-Lcom/hozon/widget/HorizontalPicker$AccessibilityNodeProviderImpl
-Lcom/hozon/widget/NumberPicker$AccessibilityNodeProviderImpl

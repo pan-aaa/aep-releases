@@ -1,5 +1,0 @@
-assets\bin\Data\sharedassets4.assets.split0
-assets\bin\Data\sharedassets4.assets.split1
-res\drawable\split_guidance_tbt_floating_bg_comfort_night.xml
-res\drawable\split_guidance_tbt_floating_bg_lassie.xml
-res\drawable\split_guidance_tbt_floating_bg_lassie_night.xml

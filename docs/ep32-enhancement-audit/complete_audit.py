@@ -116,7 +116,7 @@ def axml(data):
 
 
 def xml_and_resources():
-    with zipfile.ZipFile(ROOT / "HozonMultiWindow.apk") as a, zipfile.ZipFile(TMP / "enhanced-payload.apk") as b:
+    with zipfile.ZipFile(ROOT / "HozonMultiWindow-app-enhance/input/original.apk") as a, zipfile.ZipFile(TMP / "enhanced-payload.apk") as b:
         za = {normalize_path(n): n for n in a.namelist() if not n.endswith("/")}
         zb = {normalize_path(n): n for n in b.namelist() if not n.endswith("/")}
         aliases = []
@@ -293,7 +293,7 @@ def identity():
     header = json.loads(parsed["header"])
     write_json("authenticated-header.json", header)
     inputs = []
-    for p in (aep, ROOT / "HozonMultiWindow.apk", TMP / "enhanced-payload.apk"):
+    for p in (aep, ROOT / "HozonMultiWindow-app-enhance/input/original.apk", TMP / "enhanced-payload.apk"):
         inputs.append({"path": str(p.relative_to(ROOT)), "size": p.stat().st_size, "sha256": module.sha256(p)})
     write_json("identity.json", {"inputs": inputs, "header_authenticated_by_official_parser": True,
         "scope": "Only one EP32 stock and its authenticated AEP payload; EP40 and seam model not enhancement evidence."})

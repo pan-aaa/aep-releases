@@ -1,4 +1,0 @@
-Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaAiqutingBinding
-Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBdBinding
-Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBtBinding
-Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaUsbBinding

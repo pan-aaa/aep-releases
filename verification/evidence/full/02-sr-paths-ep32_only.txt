@@ -1,5 +1,0 @@
-res\drawable-night-v8\icon_sr_dantaban.png
-res\drawable-night-v8\icon_sr_eco_v2.png
-res\drawable-night-v8\icon_sr_normal_v3.png
-res\drawable-night-v8\icon_sr_sport_v2.png
-res\drawable-night-v8\img_sr_mask.png

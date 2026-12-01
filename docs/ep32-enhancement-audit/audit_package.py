@@ -114,7 +114,7 @@ def normalize_path(path):
 
 def audit_zip():
     import zipfile
-    paths = [ROOT / "HozonMultiWindow.apk", TMP / "enhanced-payload.apk"]
+    paths = [ROOT / "HozonMultiWindow-app-enhance/input/original.apk", TMP / "enhanced-payload.apk"]
     files = []
     for path in paths:
         with zipfile.ZipFile(path) as archive:
@@ -166,7 +166,7 @@ def audit_zip():
 
 def audit_aapt():
     output = {}
-    for tag, apk in [("stock", ROOT / "HozonMultiWindow.apk"), ("enhanced", TMP / "enhanced-payload.apk")]:
+    for tag, apk in [("stock", ROOT / "HozonMultiWindow-app-enhance/input/original.apk"), ("enhanced", TMP / "enhanced-payload.apk")]:
         for name, args in [("manifest", ["dump", "xmltree", str(apk), "AndroidManifest.xml"]),
                            ("resources", ["dump", "--values", "resources", str(apk)]),
                            ("badging", ["dump", "badging", str(apk)])]:

@@ -1,2 +1,0 @@
-assets\bin\Data\sharedassets2.assets.split25
-res\drawable-night-v8\split_guidance_tbt_floating_bg.xml

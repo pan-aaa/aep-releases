@@ -1,1 +1,0 @@
-Lcom/hozonauto/netahome/dockcard/databinding/DockCardItemMediaBigBinding
