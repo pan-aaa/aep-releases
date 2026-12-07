@@ -1,0 +1,18 @@
+{
+  "driverExit": 0,
+  "priorDriverExit": 1,
+  "reusedNativeCommands": 10,
+  "nativeCommandsRerun": [],
+  "behavioralVerification": false,
+  "completeNormalizedFamily": 34,
+  "manifestSemanticallyIdentical": true,
+  "ignoredXmlSourceLineNumbers": [
+    83,
+    83
+  ],
+  "compiledViews": true,
+  "apkSha256": "4D5EFD8A4BD6ED16425FC8EC1F60D2348262CD65595AFF53CDD1503BB121CF77",
+  "v1SignatureEntries": [],
+  "signingBlockPresent": false,
+  "lockReleased": true
+}

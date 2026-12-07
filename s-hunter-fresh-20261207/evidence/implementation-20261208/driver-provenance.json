@@ -1,0 +1,8 @@
+{
+  "archival": "reconstructed from current source by reversing recorded post-javac patches; not contemporaneous archive",
+  "sourcePinsUntouched": true,
+  "reconstructedHash": "1975679E4CE872DC7BBA42BB4775BFD976CBAC60511F85B6C1EB128C41E9A7D6",
+  "currentHash": "5CA6DF8BFD2E9603823705D2F3A65BEFC85657AFB535645655F43EBFFD7B596E",
+  "oldFreezeUntouched": true,
+  "originalFrozenHash": "1975679E4CE872DC7BBA42BB4775BFD976CBAC60511F85B6C1EB128C41E9A7D6"
+}

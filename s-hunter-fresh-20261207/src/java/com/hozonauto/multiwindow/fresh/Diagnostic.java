@@ -19,14 +19,18 @@ public final class Diagnostic {
     public enum Event {
         startup, preference_read, card_attach, card_detach, card_visible, branch_input,
         branch_change, click, preference_write, indicator_bind, discovery_start,
-        discovery_end, candidate, capability_gate, oem_projection, lyric_input, drop_summary
+        discovery_end, candidate, capability_gate, oem_projection, lyric_input, drop_summary,
+        directory_read, member_add, member_remove, directory_write, identity_check,
+        manager_open, manager_close, stale_result
     }
-    public enum Result { requested, observed, saved, failed, skipped, unknown, unsupported }
+    public enum Result { requested, queued, observed, saved, failed, skipped, unknown, unsupported }
     public enum Reason {
         none, process_default, no_saved_value, invalid_saved_value, storage_failure,
         explicit_nnp, explicit_pilot, ambiguous_input, unchanged, stale_card,
         not_visible, package_unavailable, permission_denied, component_unavailable,
-        not_implemented, contract_pending, rate_limit, repeated, oversized, output_failure
+        not_implemented, contract_pending, rate_limit, repeated, oversized, output_failure, superseded,
+        identity_changed, identity_unknown, worker_busy, capacity_limit, malformed_directory,
+        partial_result, no_candidates, already_member, not_member, no_activity
     }
     public enum Source { sr, music, oem, none }
 
@@ -48,6 +52,27 @@ public final class Diagnostic {
     public static synchronized void record(Module module, Feature feature, Event event,
             Result result, Reason reason, Source source, int observedBranch,
             int effectiveBranch, int before, int after, int count) {
+        record(module, feature, event, result, reason, source, observedBranch, effectiveBranch,
+                before, after, count, -1);
+    }
+
+    /** Stored slot identity is separate from the vehicle observation. -1 means inapplicable. */
+    public static synchronized void record(Module module, Feature feature, Event event,
+            Result result, Reason reason, Source source, int observedBranch,
+            int effectiveBranch, int before, int after, int count, int preferenceBranch) {
+        emit(module, feature, event, result, reason, source, observedBranch, effectiveBranch,
+                before, after, count, preferenceBranch, -1, -1);
+    }
+
+    public static synchronized void directory(Event event, Result result, Reason reason,
+            int count, long generation, long operation) {
+        emit(Module.music_source, Feature.directory, event, result, reason, Source.music,
+                -1, -1, -1, -1, count, -1, generation, operation);
+    }
+
+    private static void emit(Module module, Feature feature, Event event, Result result, Reason reason,
+            Source source, int observedBranch, int effectiveBranch, int before, int after, int count,
+            int preferenceBranch, long generation, long operation) {
         long now = SystemClock.elapsedRealtime();
         if (now - window >= WINDOW_MS) {
             window = now;
@@ -68,11 +93,14 @@ public final class Diagnostic {
         }
         String identity = module + "/" + feature + "/" + event + "/" + result + "/" + reason
                 + "/" + source + "/" + observedBranch + "/" + effectiveBranch
-                + "/" + before + "/" + after + "/" + count;
+                + "/" + before + "/" + after + "/" + count + "/" + preferenceBranch
+                + "/" + generation + "/" + operation;
         // Allocate a sequence even when suppressed. A later record/summary exposes the gap.
         String body = envelope(module, feature, event, result, reason)
                 + ",\"source\":\"" + source + "\",\"observed_branch\":" + bounded(observedBranch)
                 + ",\"effective_branch\":" + bounded(effectiveBranch)
+                + ",\"preference_branch\":" + Math.max(-1, Math.min(preferenceBranch, 1))
+                + ",\"generation\":" + Math.max(-1, generation) + ",\"operation\":" + Math.max(-1, operation)
                 + ",\"before\":" + bounded(before) + ",\"after\":" + bounded(after)
                 + ",\"count\":" + Math.max(0, Math.min(count, 65535)) + "}";
         if (identity.equals(previous)) { repeated = increment(repeated); return; }

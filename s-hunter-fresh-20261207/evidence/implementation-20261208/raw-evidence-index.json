@@ -1,0 +1,206 @@
+{
+  ".work/implementation-20261208-r7-apk/apktool-unsigned.probe.raw.log": {
+    "sha256": "FD236DF40F81C8952B7D0CE0637CFE1BBCC474D52AC3478624163CEA9F1773F9",
+    "bytes": 423
+  },
+  ".work/implementation-20261208-r7-apk/apktool-unsigned.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-apk/apktool-unsigned.stdout.raw.log": {
+    "sha256": "391AFF709E4058F728410F61239848DD345F91C9074E67FD7EDD731EC15927B7",
+    "bytes": 784
+  },
+  ".work/implementation-20261208-r7-apk/driver.raw.log": {
+    "sha256": "74E8CB2861279A252F5727B50A4F9003255E36F44FD6D2F061E453300F6D257E",
+    "bytes": 31
+  },
+  ".work/implementation-20261208-r7-apk/freeze.json": {
+    "sha256": "A43DA947656E3EFEDA2376AFC7A98E8D06740CEEDC4B43716B316835788293F7",
+    "bytes": 3656182
+  },
+  ".work/implementation-20261208-r7-apk/preflight.json": {
+    "sha256": "60286692169BEFD27B9C417AB2BBF9266A83B535FFF2EFEDBF85361FB02D0B09",
+    "bytes": 1048
+  },
+  ".work/implementation-20261208-r7-apk/result.json": {
+    "sha256": "351FD273FF38E6F500D09E404CED4C68DC069D7F4382EF543C0417A050D27BD8",
+    "bytes": 3654577
+  },
+  ".work/implementation-20261208-r7-apk/wrapper-exit.json": {
+    "sha256": "9970689E82C8CA2C3D6D7E7B23798A79997B1FFA1A42365B66CEB155833EEFEE",
+    "bytes": 267
+  },
+  ".work/implementation-20261208-r7-audit/static-audit.json": {
+    "sha256": "8A2A80B00950C310FEAB8E8C17D55FA8F88A5E2F12DE480ACF96081C92ED3B84",
+    "bytes": 4443
+  },
+  ".work/implementation-20261208-r7-dex/static-audit-exit.json": {
+    "sha256": "F90C811F07C5C020822791CD3340C5B4E11FC2B1839741CA8CF29AB108AC2E3F",
+    "bytes": 391
+  },
+  ".work/implementation-20261208-r7-dex/static-audit.raw.log": {
+    "sha256": "F44F925377CCF7998A9DCDBBFC1233679B484C31318CDE18959C61003E9D7579",
+    "bytes": 290
+  },
+  ".work/implementation-20261208-r7-readback/class-closure.probe.raw.log": {
+    "sha256": "43D0C08A6F6AF284645840E4E46540EE8DC0BC5C254EC40F39E226196706D7E5",
+    "bytes": 557
+  },
+  ".work/implementation-20261208-r7-readback/class-closure.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/class-closure.stdout.raw.log": {
+    "sha256": "1302386B208787771FF52BC4C98DFF6C3D8FE9CF252CA5A844DC23A771727436",
+    "bytes": 2070
+  },
+  ".work/implementation-20261208-r7-readback/driver.raw.log": {
+    "sha256": "57DEED23A5C7F41D5A2D2E65C8EDD32A83BEA5C3C13C10FEF2DA35F66D1019BF",
+    "bytes": 335
+  },
+  ".work/implementation-20261208-r7-readback/freeze.json": {
+    "sha256": "942593CB17C102CB593DDC1D8215469A7046637F63F05E2525098B3BCC2A5072",
+    "bytes": 14321
+  },
+  ".work/implementation-20261208-r7-readback/normalized-family.probe.raw.log": {
+    "sha256": "137B3D636E130454DEAFB8235EC975C22C98230E217EB3617EDC580AF2E365EB",
+    "bytes": 448
+  },
+  ".work/implementation-20261208-r7-readback/normalized-family.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/normalized-family.stdout.raw.log": {
+    "sha256": "1791020D2062C0F30E2F1B73B484EB3B8D929AD8EC6244B0679CD48BEC450937",
+    "bytes": 106
+  },
+  ".work/implementation-20261208-r7-readback/original-badging.probe.raw.log": {
+    "sha256": "E77F05A3DC0BF8E90962D89B0F516DBD7864D623FE74CAB401CD5A5A27358742",
+    "bytes": 207
+  },
+  ".work/implementation-20261208-r7-readback/original-badging.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/original-badging.stdout.raw.log": {
+    "sha256": "CD55A6AFBC127B69EE88F1BE69CF26D6104233EF6B9C7D8A35CF8A76D42CB750",
+    "bytes": 9091
+  },
+  ".work/implementation-20261208-r7-readback/original-manifest.probe.raw.log": {
+    "sha256": "75A802E739D6A080FAD2D204EC044FA7C959FF309866360DB71C6EFAFDE98601",
+    "bytes": 230
+  },
+  ".work/implementation-20261208-r7-readback/original-manifest.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/original-manifest.stdout.raw.log": {
+    "sha256": "4634FF232FF26CEC8E0B4EBD59F5905DC59FC238CF23A991128D4FF556EFC3BD",
+    "bytes": 16389
+  },
+  ".work/implementation-20261208-r7-readback/original-music-layout.probe.raw.log": {
+    "sha256": "EC7BD1DDF0EB1BFBE2AE5DBCF3D13D17E8A031E43CEA890D58EF5370B4082CEC",
+    "bytes": 252
+  },
+  ".work/implementation-20261208-r7-readback/original-music-layout.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/original-music-layout.stdout.raw.log": {
+    "sha256": "64CA69F1B899E37A442F0747A49296BCEF927913C80AA1ABC64D1679F4AFE796",
+    "bytes": 9284
+  },
+  ".work/implementation-20261208-r7-readback/original-sr-layout.probe.raw.log": {
+    "sha256": "C3BC76B8FFF6AC4C89FCF96AA30166083819AAF8A42C6A9B5CF7E9B5357D8D21",
+    "bytes": 239
+  },
+  ".work/implementation-20261208-r7-readback/original-sr-layout.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/original-sr-layout.stdout.raw.log": {
+    "sha256": "75146B56F5EE75A481213AE4779A7C64358BDA955B99ADFCC63F91CC2E859F1A",
+    "bytes": 18478
+  },
+  ".work/implementation-20261208-r7-readback/result.json": {
+    "sha256": "655D790BF8AAB74B5DEA20C7B0FE17FAB72EA8022FBBD4A50DF22F79776AFEEB",
+    "bytes": 4638
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-badging.probe.raw.log": {
+    "sha256": "D0EEB596B7339FC1E49057E140DB555D600414522DF20C148C9DE42B7B7D0EF6",
+    "bytes": 193
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-badging.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-badging.stdout.raw.log": {
+    "sha256": "FBE2CA770ABBC32304B19FBB2111EAD6490FFDE5FB079B7F939EF601FB678015",
+    "bytes": 9073
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-manifest.probe.raw.log": {
+    "sha256": "0DBC6202D9C5808B42C0EBC0192DA6442DDD0803713EC9BD42D15965C3CC2848",
+    "bytes": 216
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-manifest.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-manifest.stdout.raw.log": {
+    "sha256": "10D4EB665B5A00DCA257F5E1AB3E18AEA46112D241C61B74CE403E85F343C564",
+    "bytes": 16358
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-music-layout.probe.raw.log": {
+    "sha256": "3F3CD483E60379B34CE25A34E8D1E1D00363600C1FC4D778FEAB0E92833E09D4",
+    "bytes": 238
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-music-layout.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-music-layout.stdout.raw.log": {
+    "sha256": "85CEFDDE4BB50B7ED63C0576E92708A61D2DF4E69C0E51CA80793054C2E6D025",
+    "bytes": 9948
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-sr-layout.probe.raw.log": {
+    "sha256": "0CDAD761726F4717DC4D24E4A7CC930CC94B24466A379BBA5D1C7C19EBAA9139",
+    "bytes": 225
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-sr-layout.stderr.raw.log": {
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0
+  },
+  ".work/implementation-20261208-r7-readback/unsigned-sr-layout.stdout.raw.log": {
+    "sha256": "9F0735F249EB6D2A9ED6E235C4460AC21B99E69F287D5ADBE12634210CC6DDCD",
+    "bytes": 19442
+  },
+  ".work/implementation-20261208-r7-readback-finalize2/freeze.json": {
+    "sha256": "FDBEDB8F41FEDDA562817F8842B74B34D4E1C9A351D37BD3404D0B9C3BB947B5",
+    "bytes": 24390
+  },
+  ".work/implementation-20261208-r7-readback-finalize2/normalized-family.json": {
+    "sha256": "D760100468411F7FAEF01D4AF222A7BC3F89D267EFB207EA7CAF898CFE25C564",
+    "bytes": 9235
+  },
+  ".work/implementation-20261208-r7-readback-finalize2/original-manifest.normalized.raw.log": {
+    "sha256": "B15756C58624065C3216B79917033129F2166728D377C4DA8A27C44A21032811",
+    "bytes": 15537
+  },
+  ".work/implementation-20261208-r7-readback-finalize2/result.json": {
+    "sha256": "F48D2B7D1C08C480A3447AA5EE4981D41EF0417E61A3FE88F851C1635F626407",
+    "bytes": 480
+  },
+  ".work/implementation-20261208-r7-readback-finalize2/unsigned-manifest.normalized.raw.log": {
+    "sha256": "B15756C58624065C3216B79917033129F2166728D377C4DA8A27C44A21032811",
+    "bytes": 15537
+  },
+  ".work/implementation-20261208-r7-readback-finalize2-wrapper-exit.json": {
+    "sha256": "5F3A930E0181DF6D4D0330F79F5CB55D0081898C77B03878EE0B90D29F15246A",
+    "bytes": 389
+  },
+  ".work/implementation-20261208-r7-readback-finalize2.raw.log": {
+    "sha256": "518CB5F4CEC8FEF6185B0FBB3C7FEFDB37D1BC160BD28415DD3C08C4C6F5B86E",
+    "bytes": 423
+  }
+}

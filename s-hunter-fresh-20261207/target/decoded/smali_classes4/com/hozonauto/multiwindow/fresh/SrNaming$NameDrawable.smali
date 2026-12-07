@@ -26,10 +26,10 @@
 .method constructor <init>(Landroid/graphics/drawable/BitmapDrawable;)V
     .locals 7
 
-    .line 134
+    .line 137
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 132
+    .line 135
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -38,24 +38,24 @@
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->text:Landroid/graphics/Paint;
 
-    .line 135
+    .line 138
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
-    .line 136
+    .line 139
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->access$000()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->caption:Ljava/lang/String;
 
-    .line 137
+    .line 140
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->text:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Paint$Align;->CENTER:Landroid/graphics/Paint$Align;
 
     invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setTextAlign(Landroid/graphics/Paint$Align;)V
 
-    .line 138
+    .line 141
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->text:Landroid/graphics/Paint;
 
     sget-object v2, Landroid/graphics/Typeface;->DEFAULT:Landroid/graphics/Typeface;
@@ -66,18 +66,18 @@
 
     invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setTypeface(Landroid/graphics/Typeface;)Landroid/graphics/Typeface;
 
-    .line 139
+    .line 142
     invoke-virtual {p1}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
 
     move-result-object p1
 
-    .line 141
+    .line 144
     nop
 
-    .line 142
+    .line 145
     nop
 
-    .line 143
+    .line 146
     invoke-virtual {p1}, Landroid/graphics/Bitmap;->getHeight()I
 
     move-result v0
@@ -99,7 +99,7 @@
 
     if-ge v0, v4, :cond_2
 
-    .line 144
+    .line 147
     move v4, v2
 
     :goto_1
@@ -109,12 +109,12 @@
 
     if-ge v4, v5, :cond_1
 
-    .line 145
+    .line 148
     invoke-virtual {p1, v4, v0}, Landroid/graphics/Bitmap;->getPixel(II)I
 
     move-result v5
 
-    .line 146
+    .line 149
     ushr-int/lit8 v6, v5, 0x18
 
     if-le v6, v3, :cond_0
@@ -123,32 +123,32 @@
 
     move v3, v6
 
-    .line 144
+    .line 147
     :cond_0
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    .line 143
+    .line 146
     :cond_1
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 149
+    .line 152
     :cond_2
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->text:Landroid/graphics/Paint;
 
     invoke-virtual {p1, v1}, Landroid/graphics/Paint;->setColor(I)V
 
-    .line 150
+    .line 153
     return-void
 .end method
 
-.method static synthetic access$1102(Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$1002(Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
-    .line 130
+    .line 133
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->caption:Ljava/lang/String;
 
     return-object p1
@@ -159,17 +159,17 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .locals 8
 
-    .line 152
+    .line 155
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
 
-    .line 153
+    .line 156
     invoke-virtual {p1}, Landroid/graphics/Canvas;->save()I
 
     move-result v1
 
-    .line 154
+    .line 157
     iget v2, v0, Landroid/graphics/Rect;->left:I
 
     int-to-float v2, v2
@@ -200,20 +200,20 @@
 
     invoke-virtual {p1, v2, v3, v4, v5}, Landroid/graphics/Canvas;->clipRect(FFFF)Z
 
-    .line 155
+    .line 158
     iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v2, v0}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(Landroid/graphics/Rect;)V
 
-    .line 156
+    .line 159
     iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v2, p1}, Landroid/graphics/drawable/BitmapDrawable;->draw(Landroid/graphics/Canvas;)V
 
-    .line 157
+    .line 160
     invoke-virtual {p1, v1}, Landroid/graphics/Canvas;->restoreToCount(I)V
 
-    .line 158
+    .line 161
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->text:Landroid/graphics/Paint;
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->height()I
@@ -228,7 +228,7 @@
 
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setTextSize(F)V
 
-    .line 159
+    .line 162
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->caption:Ljava/lang/String;
 
     invoke-virtual {v0}, Landroid/graphics/Rect;->exactCenterX()F
@@ -255,14 +255,14 @@
 
     invoke-virtual {p1, v1, v2, v3, v0}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
 
-    .line 160
+    .line 163
     return-void
 .end method
 
 .method public getIntrinsicHeight()I
     .locals 1
 
-    .line 162
+    .line 165
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getIntrinsicHeight()I
@@ -275,7 +275,7 @@
 .method public getIntrinsicWidth()I
     .locals 1
 
-    .line 161
+    .line 164
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getIntrinsicWidth()I
@@ -288,7 +288,7 @@
 .method public getOpacity()I
     .locals 1
 
-    .line 165
+    .line 168
     const/4 v0, -0x3
 
     return v0
@@ -297,7 +297,7 @@
 .method public setAlpha(I)V
     .locals 1
 
-    .line 163
+    .line 166
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/BitmapDrawable;->setAlpha(I)V
@@ -314,7 +314,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .locals 1
 
-    .line 164
+    .line 167
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->original:Landroid/graphics/drawable/BitmapDrawable;
 
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/BitmapDrawable;->setColorFilter(Landroid/graphics/ColorFilter;)V

@@ -38,7 +38,21 @@ def tree(path):
     return {str(p.relative_to(path)): sha(p) for p in sorted(path.rglob("*")) if p.is_file()}
 
 
-def prepare(batch, kind, prior):
+def normalized_tree(entries):
+    result, seen = {}, set()
+    for name, digest in entries.items():
+        relative = Path(name)
+        if relative.is_absolute() or relative.drive or ".." in relative.parts:
+            raise RuntimeError("non-relative tree path")
+        key = relative.as_posix()
+        if key.casefold() in seen:
+            raise RuntimeError("duplicate equivalent tree path: " + key)
+        seen.add(key.casefold())
+        result[key] = digest
+    return result
+
+
+def prepare(batch, kind, prior, generated_prior, removals, target_manifest):
     if sha(SPEC) != SPEC_HASH:
         raise RuntimeError("spec differs from accepted pin")
     if batch.exists():
@@ -67,6 +81,20 @@ def prepare(batch, kind, prior):
             if sha(path) != expected:
                 raise RuntimeError("source changed after javac: " + path)
         inputs += classes + [ROOT / "scripts/OfflineDex.java"]
+        if generated_prior is None:
+            raise RuntimeError("--generated-prior manifest required")
+        old = json.loads(generated_prior.read_text(encoding="utf-8"))
+        destination = ROOT / "target/decoded/smali_classes4/com/hozonauto/multiwindow/fresh"
+        if {str(p.relative_to(ROOT)): sha(p) for p in destination.glob("*.smali")} != old:
+            raise RuntimeError("prior generated target pin mismatch")
+        class_names = {p.stem + ".smali" for p in classes}
+        obsolete = {path: digest for path, digest in old.items() if Path(path).name not in class_names}
+        reviewed = json.loads(removals.read_text(encoding="utf-8")) if removals else {}
+        if reviewed != obsolete:
+            raise RuntimeError("obsolete generated classes require exact reviewed path/hash manifest")
+        inputs += [generated_prior] + [ROOT / path for path in old]
+        if removals:
+            inputs.append(removals)
         for folder in ["dex", "adapter", "generated"]:
             (batch / folder).mkdir()
         commands = [
@@ -80,22 +108,66 @@ def prepare(batch, kind, prior):
     elif kind == "apk":
         # The product maintenance tree stays untouched by apktool's build/cache writes.
         target = ROOT / "target/decoded"
-        target_tree = tree(target)
+        if prior is not None:
+            if not prior.is_relative_to(ROOT / ".work"):
+                raise RuntimeError("prior outside allowed task staging")
+            if target_manifest is None:
+                raise RuntimeError("reuse requires --target-manifest from the final structural audit")
+            prior_freeze = json.loads((prior / "freeze.json").read_text(encoding="utf-8"))
+            if prior_freeze["kind"] != "apk" or prior_freeze["signed"]:
+                raise RuntimeError("reuse requires unsigned APK preparation")
+            staging = prior / "decoded"
+            if not staging.resolve().is_relative_to(ROOT / ".work"):
+                raise RuntimeError("staging outside allowed new-root workspace")
+            old_tree = normalized_tree(json.loads((prior / "target-tree.json").read_text(encoding="utf-8")))
+            if normalized_tree(tree(staging)) != old_tree:
+                raise RuntimeError("prior staging no longer matches its accepted baseline")
+            target_tree = normalized_tree(json.loads(target_manifest.read_text(encoding="utf-8")))
+            changed = [p for p in target_tree if old_tree.get(p) != target_tree[p]]
+            deleted = [p for p in old_tree if p not in target_tree]
+            for relative in changed + deleted:
+                if not (staging / relative).resolve().is_relative_to(staging.resolve()):
+                    raise RuntimeError("delta path escapes staging")
+            for relative in changed:
+                if sha(target / relative) != target_tree[relative]:
+                    raise RuntimeError("target leaf changed after audit: " + relative)
+            save(batch / "reuse-delta.json", {"priorFreezeSha256": sha(prior / "freeze.json"),
+                "targetManifestSha256": sha(target_manifest), "changed": changed, "deleted": deleted})
+            for relative in deleted:
+                (staging / relative).unlink()
+            for relative in changed:
+                destination = staging / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(target / relative, destination)
+                if sha(destination) != target_tree[relative]:
+                    raise RuntimeError("copied leaf mismatch")
+            inputs += [prior / "freeze.json", target_manifest]
+            save(prior / "superseded-staging.json", {"replacementBatch": str(batch),
+                "oldFreezeRetained": True, "oldStagingPinsNoLongerCurrent": True})
+        else:
+            target_tree = tree(target)
+            staging = batch / "decoded"
+            shutil.copytree(target, staging)
+            if tree(staging) != target_tree:
+                raise RuntimeError("staging copy differs from frozen target")
         save(batch / "target-tree.json", target_tree)
-        shutil.copytree(target, batch / "decoded")
-        if tree(batch / "decoded") != target_tree:
-            raise RuntimeError("staging copy differs from frozen target")
-        inputs += [batch / "decoded" / path for path in target_tree]
+        # The whole staging tree was verified above; don't hash the same leaves again in prepare.
+        staging_pins = {str(staging / p): digest for p, digest in target_tree.items()}
         inputs += [ROOT / ".work/framework/1.apk"]
         commands = [{"name": "apktool-unsigned", "argv": [str(JAVA), "-jar", str(JAR), "b",
-            str(batch / "decoded"), "-p", str(ROOT / ".work/framework"), "-o", str(batch / "unsigned.apk"), "-j", "2"]}]
+            str(staging), "-p", str(ROOT / ".work/framework"), "-o", str(batch / "unsigned.apk"), "-j", "2"]}]
     freeze = {"kind": kind, "root": str(ROOT), "batch": str(batch), "cwd": str(ROOT),
-        "prior": str(prior) if prior else None, "commands": commands,
+        "prior": str(prior) if prior else None,
+        "generatedPrior": str(generated_prior) if generated_prior else None, "commands": commands,
+        "reviewedRemovals": reviewed if kind == "dex" else {},
         "tools": {str(p): sha(p) for p in [Path(sys.executable).resolve(), JAVA, JAVAC, ANDROID, D8, JAR, Path(__file__).resolve()]},
         "inputs": {str(p): sha(p) for p in inputs},
         "environment": {key: str(batch / "tmp") for key in ["TEMP", "TMP", "TMPDIR"]},
         "lock": str(batch / "compile.lock"), "signed": False, "metadata": None, "unitTests": False}
     save(batch / "freeze.json", freeze)
+    if kind == "apk":
+        freeze["inputs"].update(staging_pins)
+        save(batch / "freeze.json", freeze)
     print("prepared", kind, batch / "freeze.json", flush=True)
 
 
@@ -149,14 +221,19 @@ def run(batch):
             if actual != class_names:
                 raise RuntimeError("all compiled classes must be disassembled exactly once")
             destination = ROOT / "target/decoded/smali_classes4/com/hozonauto/multiwindow/fresh"
-            previous = ROOT / ".work/implementation-20261208-r1-baksmali/generated-files.json"
+            previous = Path(freeze["generatedPrior"])
             old = json.loads(previous.read_text(encoding="utf-8"))
             existing = {str(p.relative_to(ROOT)): sha(p) for p in destination.glob("*.smali")}
             if existing != old:
                 raise RuntimeError("generated target changed outside this writer")
-            for path in old:
-                if Path(path).name not in actual:
-                    raise RuntimeError("obsolete generated class requires explicit removal review")
+            obsolete = {path: digest for path, digest in old.items() if Path(path).name not in actual}
+            if obsolete != freeze["reviewedRemovals"]:
+                raise RuntimeError("generated removals differ from the exact reviewed set")
+            for path in obsolete:
+                resolved = (ROOT / path).resolve()
+                if resolved.parent != destination.resolve() or sha(resolved) != old[path]:
+                    raise RuntimeError("unreviewed generated removal")
+                resolved.unlink()
             for file in generated.glob("*.smali"):
                 shutil.copy2(file, destination / file.name)
             result["outputs"] = {str(p.relative_to(ROOT)): sha(p) for p in destination.glob("*.smali")}
@@ -178,10 +255,16 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["prepare-java", "prepare-dex", "prepare-apk", "run"])
     parser.add_argument("--work-dir", required=True)
     parser.add_argument("--prior")
+    parser.add_argument("--generated-prior")
+    parser.add_argument("--reviewed-removals")
+    parser.add_argument("--target-manifest")
     args = parser.parse_args()
     batch = Path(args.work_dir).resolve()
     if not batch.is_relative_to(ROOT / ".work"):
         raise RuntimeError("work-dir outside new-root ASCII staging")
     if args.mode == "run":
         sys.exit(run(batch))
-    prepare(batch, args.mode.removeprefix("prepare-"), Path(args.prior).resolve() if args.prior else None)
+    prepare(batch, args.mode.removeprefix("prepare-"), Path(args.prior).resolve() if args.prior else None,
+            Path(args.generated_prior).resolve() if args.generated_prior else None,
+            Path(args.reviewed_removals).resolve() if args.reviewed_removals else None,
+            Path(args.target_manifest).resolve() if args.target_manifest else None)

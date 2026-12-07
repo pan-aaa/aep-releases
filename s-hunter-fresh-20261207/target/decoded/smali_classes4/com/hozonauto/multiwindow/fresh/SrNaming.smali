@@ -50,6 +50,10 @@
 
 .field private static observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
+.field private static final pendingWrites:[Z
+
+.field private static persistenceRunning:Z
+
 .field private static preferences:Landroid/content/SharedPreferences;
 
 .field private static renderPending:Z
@@ -57,6 +61,8 @@
 .field private static final slots:[I
 
 .field private static startupRecorded:Z
+
+.field private static final writeVersions:[J
 
 
 # direct methods
@@ -126,19 +132,29 @@
     .line 34
     const/4 v0, 0x2
 
-    new-array v0, v0, [I
+    new-array v1, v0, [I
 
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+    sput-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
 
     .line 35
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->PILOT:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->PILOT:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+    sput-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     .line 36
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+    sput-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+
+    .line 42
+    new-array v1, v0, [Z
+
+    sput-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    .line 43
+    new-array v0, v0, [J
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeVersions:[J
 
     return-void
 .end method
@@ -146,7 +162,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 42
+    .line 45
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -170,15 +186,6 @@
     invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->initialize(Landroid/content/Context;)V
 
     return-void
-.end method
-
-.method static synthetic access$1000()[Ljava/lang/String;
-    .locals 1
-
-    .line 26
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
-
-    return-object v0
 .end method
 
 .method static synthetic access$200(Landroid/widget/TextView;)V
@@ -228,16 +235,7 @@
     return-void
 .end method
 
-.method static synthetic access$700()Z
-    .locals 1
-
-    .line 26
-    sget-boolean v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->initialized:Z
-
-    return v0
-.end method
-
-.method static synthetic access$800()V
+.method static synthetic access$700()V
     .locals 0
 
     .line 26
@@ -246,13 +244,22 @@
     return-void
 .end method
 
-.method static synthetic access$900()Landroid/content/SharedPreferences;
-    .locals 1
+.method static synthetic access$800(II)V
+    .locals 0
 
     .line 26
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
+    invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->queueWrite(II)V
 
-    return-object v0
+    return-void
+.end method
+
+.method static synthetic access$900()V
+    .locals 0
+
+    .line 26
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->persist()V
+
+    return-void
 .end method
 
 .method public static declared-synchronized applyIndicator(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V
@@ -262,7 +269,7 @@
 
     monitor-enter v0
 
-    .line 113
+    .line 116
     :try_start_0
     invoke-virtual {p0}, Landroid/widget/ImageView;->getContext()Landroid/content/Context;
 
@@ -270,17 +277,17 @@
 
     invoke-static {v1}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->initialize(Landroid/content/Context;)V
 
-    .line 114
+    .line 117
     instance-of v1, p1, Landroid/graphics/drawable/BitmapDrawable;
 
     const/4 v2, -0x1
 
     if-nez v1, :cond_0
 
-    .line 115
+    .line 118
     invoke-virtual {p0, p1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 116
+    .line 119
     sget-object p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->indicator_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->unknown:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -299,12 +306,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 117
+    .line 120
     monitor-exit v0
 
     return-void
 
-    .line 119
+    .line 122
     :cond_0
     :try_start_1
     new-instance v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;
@@ -313,14 +320,14 @@
 
     invoke-direct {v1, p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;-><init>(Landroid/graphics/drawable/BitmapDrawable;)V
 
-    .line 120
+    .line 123
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->INDICATORS:Ljava/util/ArrayList;
 
     invoke-virtual {p1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object p1
 
-    .line 121
+    .line 124
     :goto_0
     invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
@@ -328,7 +335,7 @@
 
     if-eqz v3, :cond_3
 
-    .line 122
+    .line 125
     invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v3
@@ -341,7 +348,7 @@
 
     check-cast v3, Landroid/widget/ImageView;
 
-    .line 123
+    .line 126
     if-eqz v3, :cond_1
 
     if-ne v3, p0, :cond_2
@@ -349,11 +356,11 @@
     :cond_1
     invoke-interface {p1}, Ljava/util/Iterator;->remove()V
 
-    .line 124
+    .line 127
     :cond_2
     goto :goto_0
 
-    .line 125
+    .line 128
     :cond_3
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->INDICATORS:Ljava/util/ArrayList;
 
@@ -363,10 +370,10 @@
 
     invoke-virtual {p1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 126
+    .line 129
     invoke-virtual {p0, v1}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    .line 127
+    .line 130
     sget-object p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->indicator_bind:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object p1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -385,12 +392,12 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 128
+    .line 131
     monitor-exit v0
 
     return-void
 
-    .line 112
+    .line 115
     :catchall_0
     move-exception p0
 
@@ -405,7 +412,7 @@
 .method private static index()I
     .locals 2
 
-    .line 44
+    .line 47
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->NNP:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
@@ -424,13 +431,13 @@
 .end method
 
 .method private static declared-synchronized initialize(Landroid/content/Context;)V
-    .locals 17
+    .locals 18
 
     const-class v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;
 
     monitor-enter v1
 
-    .line 59
+    .line 62
     :try_start_0
     sget-boolean v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->initialized:Z
     :try_end_0
@@ -442,19 +449,19 @@
 
     return-void
 
-    .line 60
+    .line 63
     :cond_0
     const/4 v2, 0x1
 
     :try_start_1
     sput-boolean v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->initialized:Z
 
-    .line 63
+    .line 66
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->startup()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 65
+    .line 68
     const/4 v3, -0x1
 
     :try_start_2
@@ -472,62 +479,62 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
 
-    .line 66
-    move v12, v5
+    .line 69
+    move v4, v5
 
     :goto_0
     const/4 v0, 0x2
 
-    if-ge v12, v0, :cond_4
+    if-ge v4, v0, :cond_4
 
-    .line 67
+    .line 70
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_saved_value:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 68
+    .line 71
     nop
 
-    .line 69
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
+    .line 72
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
 
-    sget-object v6, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
+    sget-object v7, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
 
-    aget-object v6, v6, v12
+    aget-object v7, v7, v4
 
-    invoke-interface {v4, v6}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
+    invoke-interface {v6, v7}, Landroid/content/SharedPreferences;->contains(Ljava/lang/String;)Z
 
-    move-result v4
+    move-result v6
     :try_end_2
     .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    if-eqz v4, :cond_3
+    if-eqz v6, :cond_3
 
-    .line 71
+    .line 74
     :try_start_3
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
 
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
 
-    aget-object v4, v4, v12
+    aget-object v6, v6, v4
 
-    invoke-interface {v0, v4, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+    invoke-interface {v0, v6, v3}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
 
-    move-result v4
+    move-result v6
     :try_end_3
     .catch Ljava/lang/ClassCastException; {:try_start_3 .. :try_end_3} :catch_1
     .catch Ljava/lang/RuntimeException; {:try_start_3 .. :try_end_3} :catch_2
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 72
-    if-ltz v4, :cond_2
+    .line 75
+    if-ltz v6, :cond_2
 
     const/4 v0, 0x3
 
-    if-le v4, v0, :cond_1
+    if-le v6, v0, :cond_1
 
     goto :goto_1
 
-    .line 73
+    .line 76
     :cond_1
     :try_start_4
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -538,13 +545,13 @@
 
     goto :goto_3
 
-    .line 74
+    .line 77
     :catch_0
     move-exception v0
 
     goto :goto_2
 
-    .line 72
+    .line 75
     :cond_2
     :goto_1
     :try_start_5
@@ -554,15 +561,15 @@
     .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_5} :catch_2
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
-    move v4, v5
+    move v6, v5
 
     goto :goto_3
 
-    .line 74
+    .line 77
     :catch_1
     move-exception v0
 
-    move v4, v5
+    move v6, v5
 
     :goto_2
     :try_start_6
@@ -571,23 +578,23 @@
     :goto_3
     move-object v10, v0
 
-    move v15, v4
+    move v15, v6
 
     goto :goto_4
 
-    .line 69
+    .line 72
     :cond_3
     move-object v10, v0
 
     move v15, v5
 
-    .line 76
+    .line 79
     :goto_4
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
 
-    aput v15, v0, v12
+    aput v15, v0, v4
 
-    .line 77
+    .line 80
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     sget-object v7, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;->naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;
@@ -598,45 +605,55 @@
 
     sget-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->sr:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+
+    .line 81
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->ordinal()I
+
+    move-result v0
+
+    add-int/lit8 v12, v0, -0x1
+
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    .line 78
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->ordinal()I
 
     move-result v0
 
     add-int/lit8 v13, v0, -0x1
 
-    .line 77
+    .line 80
     const/4 v14, -0x1
 
     const/16 v16, 0x0
 
-    invoke-static/range {v6 .. v16}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->record(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIII)V
+    move/from16 v17, v4
+
+    invoke-static/range {v6 .. v17}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->record(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIII)V
     :try_end_6
     .catch Ljava/lang/RuntimeException; {:try_start_6 .. :try_end_6} :catch_2
     .catchall {:try_start_6 .. :try_end_6} :catchall_0
 
-    .line 66
-    add-int/lit8 v12, v12, 0x1
+    .line 69
+    add-int/lit8 v4, v17, 0x1
 
     goto :goto_0
 
-    .line 83
+    .line 86
     :cond_4
     goto :goto_5
 
-    .line 80
+    .line 83
     :catch_2
     move-exception v0
 
-    .line 81
+    .line 84
     const/4 v0, 0x0
 
     :try_start_7
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
 
-    .line 82
+    .line 85
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->preference_read:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -655,13 +672,13 @@
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_0
 
-    .line 84
+    .line 87
     :goto_5
     monitor-exit v1
 
     return-void
 
-    .line 58
+    .line 61
     :catchall_0
     move-exception v0
 
@@ -680,7 +697,7 @@
 
     monitor-enter v1
 
-    .line 48
+    .line 51
     :try_start_0
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
@@ -690,7 +707,7 @@
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    .line 49
+    .line 52
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->ordinal()I
 
     move-result v0
@@ -705,7 +722,7 @@
 
     add-int/lit8 v9, v0, -0x1
 
-    .line 48
+    .line 51
     const/4 v12, 0x0
 
     move-object v4, p0
@@ -722,12 +739,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 50
+    .line 53
     monitor-exit v1
 
     return-void
 
-    .line 47
+    .line 50
     :catchall_0
     move-exception v0
 
@@ -744,7 +761,7 @@
 .method private static name()Ljava/lang/String;
     .locals 3
 
-    .line 45
+    .line 48
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->index()I
 
     move-result v0
@@ -781,16 +798,16 @@
 
     monitor-enter v0
 
-    .line 88
+    .line 91
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->startup()V
 
-    .line 89
+    .line 92
     if-nez p0, :cond_0
 
     sget-object p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    .line 90
+    .line 93
     :cond_0
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
     :try_end_0
@@ -802,12 +819,12 @@
 
     return-void
 
-    .line 91
+    .line 94
     :cond_1
     :try_start_1
     sput-object p0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    .line 92
+    .line 95
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->branch_input:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
@@ -821,7 +838,7 @@
     :cond_2
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
 
-    .line 93
+    .line 96
     :goto_0
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->NNP:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
@@ -836,7 +853,7 @@
 
     if-ne p0, v3, :cond_4
 
-    .line 94
+    .line 97
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->explicit_pilot:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     goto :goto_1
@@ -861,10 +878,10 @@
 
     aget v5, v5, v6
 
-    .line 92
+    .line 95
     invoke-static {v1, v2, v3, v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;II)V
 
-    .line 95
+    .line 98
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     if-eq p0, v1, :cond_5
@@ -873,7 +890,7 @@
 
     if-eq p0, v1, :cond_5
 
-    .line 96
+    .line 99
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
 
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->index()I
@@ -882,10 +899,10 @@
 
     aget v1, v1, v2
 
-    .line 97
+    .line 100
     sput-object p0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
-    .line 98
+    .line 101
     sget-object p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->branch_change:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -902,18 +919,18 @@
 
     invoke-static {p0, v2, v3, v1, v4}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->log(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;II)V
 
-    .line 99
+    .line 102
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->render()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 101
+    .line 104
     :cond_5
     monitor-exit v0
 
     return-void
 
-    .line 87
+    .line 90
     :catchall_0
     move-exception p0
 
@@ -928,7 +945,7 @@
 .method public static onNnpRaw(I)V
     .locals 1
 
-    .line 107
+    .line 110
     const/4 v0, 0x2
 
     if-eq p0, v0, :cond_2
@@ -943,7 +960,7 @@
 
     goto :goto_0
 
-    .line 108
+    .line 111
     :cond_0
     const/4 v0, 0x5
 
@@ -958,7 +975,7 @@
 
     goto :goto_1
 
-    .line 107
+    .line 110
     :cond_2
     :goto_0
     sget-object p0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->NNP:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
@@ -966,7 +983,375 @@
     :goto_1
     invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observe(Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;)V
 
-    .line 109
+    .line 112
+    return-void
+.end method
+
+.method private static persist()V
+    .locals 10
+
+    .line 261
+    nop
+
+    :goto_0
+    const-class v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;
+
+    monitor-enter v0
+
+    .line 262
+    :try_start_0
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    const/4 v2, 0x0
+
+    aget-boolean v1, v1, v2
+
+    const/4 v3, 0x1
+
+    const/4 v4, -0x1
+
+    if-eqz v1, :cond_0
+
+    move v1, v2
+
+    goto :goto_1
+
+    :cond_0
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    aget-boolean v1, v1, v3
+
+    if-eqz v1, :cond_1
+
+    move v1, v3
+
+    goto :goto_1
+
+    :cond_1
+    move v1, v4
+
+    .line 263
+    :goto_1
+    if-gez v1, :cond_2
+
+    sput-boolean v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->persistenceRunning:Z
+
+    monitor-exit v0
+
+    return-void
+
+    .line 264
+    :cond_2
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    aput-boolean v2, v5, v1
+
+    .line 265
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+
+    aget v5, v5, v1
+
+    .line 266
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeVersions:[J
+
+    aget-wide v6, v6, v1
+
+    .line 267
+    sget-object v8, Lcom/hozonauto/multiwindow/fresh/SrNaming;->preferences:Landroid/content/SharedPreferences;
+
+    .line 268
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    .line 269
+    nop
+
+    .line 271
+    if-eqz v8, :cond_3
+
+    :try_start_1
+    invoke-interface {v8}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    sget-object v9, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
+
+    aget-object v9, v9, v1
+
+    invoke-interface {v0, v9, v5}, Landroid/content/SharedPreferences$Editor;->putInt(Ljava/lang/String;I)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    move-result v0
+    :try_end_1
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_0
+
+    if-eqz v0, :cond_3
+
+    move v0, v3
+
+    goto :goto_2
+
+    .line 273
+    :catch_0
+    move-exception v0
+
+    goto :goto_3
+
+    .line 271
+    :cond_3
+    move v0, v2
+
+    .line 272
+    :goto_2
+    if-eqz v0, :cond_4
+
+    :try_start_2
+    sget-object v9, Lcom/hozonauto/multiwindow/fresh/SrNaming;->KEYS:[Ljava/lang/String;
+
+    aget-object v9, v9, v1
+
+    invoke-interface {v8, v9, v4}, Landroid/content/SharedPreferences;->getInt(Ljava/lang/String;I)I
+
+    move-result v0
+    :try_end_2
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_1
+
+    if-ne v0, v5, :cond_4
+
+    move v2, v3
+
+    goto :goto_3
+
+    .line 273
+    :catch_1
+    move-exception v2
+
+    move v2, v0
+
+    :cond_4
+    :goto_3
+    nop
+
+    .line 274
+    const-class v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;
+
+    monitor-enter v3
+
+    .line 275
+    if-nez v2, :cond_5
+
+    :try_start_3
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v8, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    invoke-static {v0, v8, v1, v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 276
+    :cond_5
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeVersions:[J
+
+    aget-wide v8, v0, v1
+
+    cmp-long v0, v6, v8
+
+    if-eqz v0, :cond_6
+
+    .line 277
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->superseded:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    invoke-static {v0, v2, v1, v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    goto :goto_4
+
+    .line 278
+    :cond_6
+    if-eqz v2, :cond_7
+
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->saved:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    invoke-static {v0, v2, v1, v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 279
+    :cond_7
+    :goto_4
+    monitor-exit v3
+
+    .line 280
+    goto :goto_0
+
+    .line 279
+    :catchall_0
+    move-exception v0
+
+    monitor-exit v3
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    throw v0
+
+    .line 268
+    :catchall_1
+    move-exception v1
+
+    :try_start_4
+    monitor-exit v0
+    :try_end_4
+    .catchall {:try_start_4 .. :try_end_4} :catchall_1
+
+    throw v1
+.end method
+
+.method private static queueWrite(II)V
+    .locals 7
+
+    .line 237
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+
+    aget v2, v2, p0
+
+    invoke-static {v0, v1, p0, p1, v2}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 238
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    aget-boolean v0, v0, p0
+
+    const/4 v1, -0x1
+
+    if-eqz v0, :cond_0
+
+    .line 239
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->skipped:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->superseded:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+
+    aget v3, v3, p0
+
+    invoke-static {v0, v2, p0, v1, v3}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 240
+    :cond_0
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    const/4 v2, 0x1
+
+    aput-boolean v2, v0, p0
+
+    .line 241
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeVersions:[J
+
+    aget-wide v3, v0, p0
+
+    const-wide/16 v5, 0x1
+
+    add-long/2addr v3, v5
+
+    aput-wide v3, v0, p0
+
+    .line 242
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->queued:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+
+    aget v4, v4, p0
+
+    invoke-static {v0, v3, p0, p1, v4}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 243
+    sget-boolean p0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->persistenceRunning:Z
+
+    if-eqz p0, :cond_1
+
+    return-void
+
+    .line 244
+    :cond_1
+    sput-boolean v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->persistenceRunning:Z
+
+    .line 246
+    :try_start_0
+    new-instance p0, Ljava/lang/Thread;
+
+    new-instance p1, Lcom/hozonauto/multiwindow/fresh/SrNaming$1;
+
+    invoke-direct {p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming$1;-><init>()V
+
+    const-string v0, "FreshSrSave"
+
+    invoke-direct {p0, p1, v0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/lang/Thread;->start()V
+    :try_end_0
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 253
+    goto :goto_1
+
+    .line 247
+    :catch_0
+    move-exception p0
+
+    .line 248
+    const/4 p0, 0x0
+
+    sput-boolean p0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->persistenceRunning:Z
+
+    .line 249
+    move p1, p0
+
+    :goto_0
+    const/4 v0, 0x2
+
+    if-ge p1, v0, :cond_3
+
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    aget-boolean v0, v0, p1
+
+    if-eqz v0, :cond_2
+
+    .line 250
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming;->pendingWrites:[Z
+
+    aput-boolean p0, v0, p1
+
+    .line 251
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;->slots:[I
+
+    aget v3, v3, p1
+
+    invoke-static {v0, v2, p1, v1, v3}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+
+    .line 249
+    :cond_2
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_0
+
+    .line 254
+    :cond_3
+    :goto_1
     return-void
 .end method
 
@@ -977,11 +1362,11 @@
 
     monitor-enter v0
 
-    .line 218
+    .line 284
     :try_start_0
     invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->unregister(Landroid/widget/TextView;)V
 
-    .line 219
+    .line 285
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->LABELS:Ljava/util/ArrayList;
 
     new-instance v2, Ljava/lang/ref/WeakReference;
@@ -990,17 +1375,17 @@
 
     invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    .line 220
+    .line 286
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->render()V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 221
+    .line 287
     monitor-exit v0
 
     return-void
 
-    .line 217
+    .line 283
     :catchall_0
     move-exception p0
 
@@ -1019,7 +1404,7 @@
 
     monitor-enter v0
 
-    .line 232
+    .line 298
     :try_start_0
     invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
 
@@ -1033,46 +1418,46 @@
 
     if-eq v1, v2, :cond_1
 
-    .line 233
+    .line 299
     sget-boolean v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->renderPending:Z
 
     if-nez v1, :cond_0
 
-    .line 234
+    .line 300
     sput-boolean v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;->renderPending:Z
 
-    .line 235
+    .line 301
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->MAIN:Landroid/os/Handler;
 
-    new-instance v2, Lcom/hozonauto/multiwindow/fresh/SrNaming$1;
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/SrNaming$2;
 
-    invoke-direct {v2}, Lcom/hozonauto/multiwindow/fresh/SrNaming$1;-><init>()V
+    invoke-direct {v2}, Lcom/hozonauto/multiwindow/fresh/SrNaming$2;-><init>()V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 237
+    .line 303
     :cond_0
     monitor-exit v0
 
     return-void
 
-    .line 239
+    .line 305
     :cond_1
     const/4 v1, 0x0
 
     :try_start_1
     sput-boolean v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->renderPending:Z
 
-    .line 240
+    .line 306
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->INDICATORS:Ljava/util/ArrayList;
 
     invoke-virtual {v2}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
     move-result-object v2
 
-    .line 241
+    .line 307
     :goto_0
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1080,7 +1465,7 @@
 
     if-eqz v4, :cond_4
 
-    .line 242
+    .line 308
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
@@ -1093,14 +1478,14 @@
 
     check-cast v4, Landroid/widget/ImageView;
 
-    .line 243
+    .line 309
     if-nez v4, :cond_2
 
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
     goto :goto_1
 
-    .line 244
+    .line 310
     :cond_2
     invoke-virtual {v4}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
@@ -1110,29 +1495,29 @@
 
     if-eqz v5, :cond_3
 
-    .line 245
+    .line 311
     invoke-virtual {v4}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
 
     move-result-object v4
 
     check-cast v4, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;
 
-    .line 246
+    .line 312
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->name()Ljava/lang/String;
 
     move-result-object v5
 
-    invoke-static {v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->access$1102(Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4, v5}, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->access$1002(Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 247
+    .line 313
     invoke-virtual {v4}, Lcom/hozonauto/multiwindow/fresh/SrNaming$NameDrawable;->invalidateSelf()V
 
-    .line 249
+    .line 315
     :cond_3
     :goto_1
     goto :goto_0
 
-    .line 250
+    .line 316
     :cond_4
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/SrNaming;->LABELS:Ljava/util/ArrayList;
 
@@ -1140,7 +1525,7 @@
 
     move-result-object v2
 
-    .line 251
+    .line 317
     :goto_2
     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1148,7 +1533,7 @@
 
     if-eqz v4, :cond_6
 
-    .line 252
+    .line 318
     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v4
@@ -1161,14 +1546,14 @@
 
     check-cast v4, Landroid/widget/TextView;
 
-    .line 253
+    .line 319
     if-nez v4, :cond_5
 
     invoke-interface {v2}, Ljava/util/Iterator;->remove()V
 
     goto :goto_3
 
-    .line 255
+    .line 321
     :cond_5
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -1194,7 +1579,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 256
+    .line 322
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -1225,25 +1610,25 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/TextView;->setContentDescription(Ljava/lang/CharSequence;)V
 
-    .line 257
+    .line 323
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 258
+    .line 324
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setVisibility(I)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 260
+    .line 326
     :goto_3
     goto :goto_2
 
-    .line 261
+    .line 327
     :cond_6
     monitor-exit v0
 
     return-void
 
-    .line 231
+    .line 297
     :catchall_0
     move-exception v1
 
@@ -1262,7 +1647,7 @@
 
     monitor-enter v0
 
-    .line 53
+    .line 56
     :try_start_0
     sget-boolean v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->startupRecorded:Z
     :try_end_0
@@ -1274,14 +1659,14 @@
 
     return-void
 
-    .line 54
+    .line 57
     :cond_0
     const/4 v1, 0x1
 
     :try_start_1
     sput-boolean v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->startupRecorded:Z
 
-    .line 55
+    .line 58
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->startup:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->observed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1296,12 +1681,12 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 56
+    .line 59
     monitor-exit v0
 
     return-void
 
-    .line 52
+    .line 55
     :catchall_0
     move-exception v1
 
@@ -1320,7 +1705,7 @@
 
     monitor-enter v0
 
-    .line 224
+    .line 290
     :try_start_0
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming;->LABELS:Ljava/util/ArrayList;
 
@@ -1328,7 +1713,7 @@
 
     move-result-object v1
 
-    .line 225
+    .line 291
     :goto_0
     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
@@ -1336,7 +1721,7 @@
 
     if-eqz v2, :cond_2
 
-    .line 226
+    .line 292
     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v2
@@ -1349,7 +1734,7 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    .line 227
+    .line 293
     if-eqz v2, :cond_0
 
     if-ne v2, p0, :cond_1
@@ -1359,17 +1744,17 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 228
+    .line 294
     :cond_1
     goto :goto_0
 
-    .line 229
+    .line 295
     :cond_2
     monitor-exit v0
 
     return-void
 
-    .line 223
+    .line 289
     :catchall_0
     move-exception p0
 
@@ -1379,4 +1764,52 @@
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     throw p0
+.end method
+
+.method private static writeLog(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;III)V
+    .locals 12
+
+    .line 231
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;->naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->preference_write:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->sr:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;->observed:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+
+    .line 232
+    invoke-virtual {v3}, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->ordinal()I
+
+    move-result v3
+
+    add-int/lit8 v6, v3, -0x1
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/SrNaming;->effective:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
+
+    invoke-virtual {v3}, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->ordinal()I
+
+    move-result v3
+
+    add-int/lit8 v7, v3, -0x1
+
+    .line 231
+    const/4 v10, 0x0
+
+    move-object v3, p0
+
+    move-object v4, p1
+
+    move v11, p2
+
+    move v8, p3
+
+    move/from16 v9, p4
+
+    invoke-static/range {v0 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->record(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIII)V
+
+    .line 233
+    return-void
 .end method

@@ -1,0 +1,130 @@
+{
+  "driverExit": 1,
+  "commands": [
+    {
+      "name": "class-closure",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-inspect\\classes;E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+        "InspectApk",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-dex\\dex\\classes.dex"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "original-manifest",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+        "AndroidManifest.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "original-sr-layout",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+        "res/layout/activity_main.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "original-music-layout",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+        "res/layout/dock_card_media_play_panel.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "original-badging",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "badging",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "unsigned-manifest",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+        "AndroidManifest.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "unsigned-sr-layout",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+        "res/layout/activity_main.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "unsigned-music-layout",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "xmltree",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+        "res/layout/dock_card_media_play_panel.xml"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "unsigned-badging",
+      "argv": [
+        "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+        "dump",
+        "badging",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    },
+    {
+      "name": "normalized-family",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-dex\\adapter;E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+        "OfflineDex",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-readback\\classes4.dex",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-readback\\normalized"
+      ],
+      "probeExit": 0,
+      "nativeExit": 0
+    }
+  ],
+  "lockReleased": true,
+  "behavioralVerification": false,
+  "zipEntries": 3646,
+  "v1SignatureEntries": []
+}

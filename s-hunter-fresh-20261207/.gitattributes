@@ -1,0 +1,5 @@
+# Build pins describe the bytes on disk, including original APK line endings.
+/src/** -text whitespace=cr-at-eol
+/scripts/** -text whitespace=cr-at-eol
+/target/decoded/** -text whitespace=cr-at-eol
+/evidence/implementation-20261208/** -text whitespace=cr-at-eol

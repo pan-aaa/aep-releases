@@ -38,6 +38,9 @@ public final class SrNaming {
     private static boolean initialized;
     private static boolean startupRecorded;
     private static boolean renderPending;
+    private static boolean persistenceRunning;
+    private static final boolean[] pendingWrites = new boolean[2];
+    private static final long[] writeVersions = new long[2];
 
     private SrNaming() {}
 
@@ -75,7 +78,7 @@ public final class SrNaming {
                 }
                 slots[branch] = slot;
                 record(Module.sr_naming, Feature.naming, Event.preference_read, Result.observed,
-                        reason, Source.sr, branch, effective.ordinal() - 1, -1, slot, 0);
+                        reason, Source.sr, observed.ordinal() - 1, effective.ordinal() - 1, -1, slot, 0, branch);
             }
         } catch (RuntimeException failed) {
             preferences = null;
@@ -167,6 +170,8 @@ public final class SrNaming {
 
     /** Inflated inside the fault card; parent visibility controls the button, never driving state. */
     public static final class NamingButton extends TextView implements View.OnClickListener {
+        private boolean visibilityKnown;
+        private boolean lastVisible;
         public NamingButton(Context context, android.util.AttributeSet attrs) {
             super(context, attrs);
             setGravity(Gravity.CENTER);
@@ -178,8 +183,10 @@ public final class SrNaming {
             initialize(getContext());
             register(this);
             log(Event.card_attach, Result.observed, Reason.none, -1, slots[index()]);
+            recordVisibility();
         }
         @Override protected void onDetachedFromWindow() {
+            visibilityKnown = false;
             setPressed(false);
             unregister(this);
             log(Event.card_detach, Result.observed, Reason.none, slots[index()], -1);
@@ -187,9 +194,22 @@ public final class SrNaming {
         }
         @Override protected void onWindowVisibilityChanged(int visibility) {
             super.onWindowVisibilityChanged(visibility);
-            if (initialized) log(Event.card_visible, visibility == View.VISIBLE ? Result.observed
-                    : Result.skipped, visibility == View.VISIBLE ? Reason.none : Reason.not_visible,
-                    -1, slots[index()]);
+            recordVisibility();
+        }
+        @Override protected void onVisibilityChanged(View changedView, int visibility) {
+            super.onVisibilityChanged(changedView, visibility);
+            recordVisibility();
+        }
+        private void recordVisibility() {
+            synchronized (SrNaming.class) {
+                if (!isAttachedToWindow()) return;
+                boolean visible = isShown() && getWindowVisibility() == View.VISIBLE;
+                if (visibilityKnown && visible == lastVisible) return;
+                visibilityKnown = true;
+                lastVisible = visible;
+                log(Event.card_visible, visible ? Result.observed : Result.skipped,
+                        visible ? Reason.none : Reason.not_visible, -1, slots[index()]);
+            }
         }
         @Override public void onClick(View view) {
             synchronized (SrNaming.class) {
@@ -202,14 +222,60 @@ public final class SrNaming {
             slots[branch] = (before + 1) % 4;
             log(Event.click, Result.observed, Reason.none, before, slots[branch]);
             render();
-            log(Event.preference_write, Result.requested, Reason.none, before, slots[branch]);
+            queueWrite(branch, before);
+            }
+        }
+    }
+
+    private static void writeLog(Result result, Reason reason, int branch, int before, int after) {
+        record(Module.sr_naming, Feature.naming, Event.preference_write, result, reason, Source.sr,
+                observed.ordinal() - 1, effective.ordinal() - 1, before, after, 0, branch);
+    }
+
+    /** At most one worker and two coalesced pending slots. Never commit under the state/UI lock. */
+    private static void queueWrite(int branch, int before) {
+        writeLog(Result.requested, Reason.none, branch, before, slots[branch]);
+        if (pendingWrites[branch])
+            writeLog(Result.skipped, Reason.superseded, branch, -1, slots[branch]);
+        pendingWrites[branch] = true;
+        writeVersions[branch]++;
+        writeLog(Result.queued, Reason.none, branch, before, slots[branch]);
+        if (persistenceRunning) return;
+        persistenceRunning = true;
+        try {
+            new Thread(new Runnable() { public void run() { persist(); } }, "FreshSrSave").start();
+        } catch (RuntimeException failed) {
+            persistenceRunning = false;
+            for (int i = 0; i < 2; i++) if (pendingWrites[i]) {
+                pendingWrites[i] = false;
+                writeLog(Result.failed, Reason.storage_failure, i, -1, slots[i]);
+            }
+        }
+    }
+
+    private static void persist() {
+        while (true) {
+            final int branch, slot;
+            final long version;
+            final SharedPreferences storage;
+            synchronized (SrNaming.class) {
+                branch = pendingWrites[0] ? 0 : pendingWrites[1] ? 1 : -1;
+                if (branch < 0) { persistenceRunning = false; return; }
+                pendingWrites[branch] = false;
+                slot = slots[branch];
+                version = writeVersions[branch];
+                storage = preferences;
+            }
             boolean saved = false;
             try {
-                saved = preferences != null && preferences.edit().putInt(KEYS[branch], slots[branch]).commit();
-                saved = saved && preferences.getInt(KEYS[branch], -1) == slots[branch];
-            } catch (RuntimeException failed) { /* Keep the visible in-memory choice, report failure. */ }
-            log(Event.preference_write, saved ? Result.saved : Result.failed,
-                    saved ? Reason.none : Reason.storage_failure, before, slots[branch]);
+                saved = storage != null && storage.edit().putInt(KEYS[branch], slot).commit();
+                saved = saved && storage.getInt(KEYS[branch], -1) == slot;
+            } catch (RuntimeException failed) { /* Retain visible choice; report actual failure. */ }
+            synchronized (SrNaming.class) {
+                if (!saved) writeLog(Result.failed, Reason.storage_failure, branch, -1, slot);
+                if (version != writeVersions[branch])
+                    writeLog(Result.skipped, Reason.superseded, branch, -1, slot);
+                else if (saved) writeLog(Result.saved, Reason.none, branch, -1, slot);
             }
         }
     }

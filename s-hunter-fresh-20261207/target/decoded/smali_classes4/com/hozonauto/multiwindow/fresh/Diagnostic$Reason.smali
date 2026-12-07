@@ -25,7 +25,11 @@
 # static fields
 .field private static final synthetic $VALUES:[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
+.field public static final enum already_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
 .field public static final enum ambiguous_input:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum capacity_limit:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum component_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
@@ -35,13 +39,25 @@
 
 .field public static final enum explicit_pilot:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
+.field public static final enum identity_changed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum identity_unknown:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
 .field public static final enum invalid_saved_value:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum malformed_directory:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum no_activity:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum no_candidates:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum no_saved_value:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum not_implemented:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum not_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum not_visible:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
@@ -50,6 +66,8 @@
 .field public static final enum oversized:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum package_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum partial_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 .field public static final enum permission_denied:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
@@ -63,14 +81,18 @@
 
 .field public static final enum storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
+.field public static final enum superseded:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
 .field public static final enum unchanged:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+.field public static final enum worker_busy:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
-    .locals 21
+    .locals 32
 
-    .line 25
+    .line 27
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->process_default:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -111,7 +133,29 @@
 
     sget-object v20, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->output_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    filled-new-array/range {v1 .. v20}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+    sget-object v21, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->superseded:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v22, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->identity_changed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v23, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->identity_unknown:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v24, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->worker_busy:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v25, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->capacity_limit:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v26, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->malformed_directory:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v27, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->partial_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v28, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_candidates:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v29, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->already_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v30, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->not_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v31, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_activity:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    filled-new-array/range {v1 .. v31}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     move-result-object v0
 
@@ -121,7 +165,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 26
+    .line 28
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     const-string v1, "none"
@@ -172,7 +216,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->storage_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 27
+    .line 29
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     const-string v1, "explicit_nnp"
@@ -223,7 +267,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->stale_card:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 28
+    .line 30
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     const-string v1, "not_visible"
@@ -264,7 +308,7 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->component_unavailable:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 29
+    .line 31
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     const-string v1, "not_implemented"
@@ -325,7 +369,119 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->output_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 25
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "superseded"
+
+    const/16 v2, 0x14
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->superseded:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    .line 32
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "identity_changed"
+
+    const/16 v2, 0x15
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->identity_changed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "identity_unknown"
+
+    const/16 v2, 0x16
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->identity_unknown:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "worker_busy"
+
+    const/16 v2, 0x17
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->worker_busy:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "capacity_limit"
+
+    const/16 v2, 0x18
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->capacity_limit:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "malformed_directory"
+
+    const/16 v2, 0x19
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->malformed_directory:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    .line 33
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "partial_result"
+
+    const/16 v2, 0x1a
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->partial_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "no_candidates"
+
+    const/16 v2, 0x1b
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_candidates:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "already_member"
+
+    const/16 v2, 0x1c
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->already_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "not_member"
+
+    const/16 v2, 0x1d
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->not_member:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    const-string v1, "no_activity"
+
+    const/16 v2, 0x1e
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->no_activity:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    .line 27
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->$values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     move-result-object v0
@@ -343,7 +499,7 @@
         }
     .end annotation
 
-    .line 25
+    .line 27
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -352,7 +508,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
     .locals 1
 
-    .line 25
+    .line 27
     const-class v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -367,7 +523,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
     .locals 1
 
-    .line 25
+    .line 27
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->clone()Ljava/lang/Object;

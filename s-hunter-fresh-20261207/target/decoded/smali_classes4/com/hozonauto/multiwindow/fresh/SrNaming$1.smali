@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/hozonauto/multiwindow/fresh/SrNaming;->render()V
+    value = Lcom/hozonauto/multiwindow/fresh/SrNaming;->queueWrite(II)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 235
+    .line 246
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,8 +32,8 @@
 .method public run()V
     .locals 0
 
-    .line 235
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->access$800()V
+    .line 246
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->access$900()V
 
     return-void
 .end method

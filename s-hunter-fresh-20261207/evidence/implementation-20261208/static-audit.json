@@ -1,0 +1,55 @@
+{
+  "kind": "static structural audit, not behavioral verification",
+  "exit": 0,
+  "referenceFiles": 15406,
+  "targetFiles": 15423,
+  "changed": [
+    "res/layout/activity_main.xml",
+    "smali/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali/com/hozonauto/adas/view/AdasNnpView.smali"
+  ],
+  "added": [
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Event.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Feature.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Module.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Reason.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Result.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Source.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Availability.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Snapshot.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$2.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$Branch.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$NameDrawable.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$NamingButton.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming.smali"
+  ],
+  "removed": [],
+  "duplicateOwnClasses": [],
+  "baselineDuplicateClassCount": 0,
+  "classCount": 9250,
+  "exactHostDelta": true,
+  "exactLayoutDelta": true,
+  "xmlInflationConstructor": true,
+  "generatedMatchesJavaPipeline": true,
+  "manifestUnchanged": true,
+  "changedPins": {
+    "res/layout/activity_main.xml": {
+      "before": "2E81272100F2CA046F9CCF6BEBA2D8B8B31F7F860CA3DA7060B04F732EE13396",
+      "after": "B7364AA7C36C1A1B6790A32CD30ACCF04F1AF4010D56E6FC13779E60A9E2BB07"
+    },
+    "smali/com/hozonauto/adas/DrivingStatusHelper.smali": {
+      "before": "848921696123E40E751C4AE07948291B8C0F712E9D1EE4E0B5589E3A0BF4CBB2",
+      "after": "5B2D74215051E1D0FDE8208F1B48C9D9C942B4A00C79C443B76DCC2203EB6CE6"
+    },
+    "smali/com/hozonauto/adas/view/AdasNnpView.smali": {
+      "before": "3FD756A40B479C7BF53F382864ACFF8CEAACF1DFA64DCDC5913533AB4C5C285F",
+      "after": "E3452F68591273437A941D6DBEE0F4308813AA4C56F6C098BB04D2D1B5B2734C"
+    }
+  },
+  "dynamicScenariosExecuted": false,
+  "unitTestsExecuted": false
+}

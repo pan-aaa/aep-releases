@@ -1,0 +1,30 @@
+{
+  "kind": "apk",
+  "driverExit": 0,
+  "commands": [
+    {
+      "name": "apktool-unsigned",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-jar",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+        "b",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r2-apk\\decoded",
+        "-p",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\framework",
+        "-o",
+        "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+        "-j",
+        "2"
+      ],
+      "probeExit": 0,
+      "childExit": 0,
+      "seconds": 119.94766616821289
+    }
+  ],
+  "lockReleased": true,
+  "outputs": {
+    "unsigned.apk": "4D5EFD8A4BD6ED16425FC8EC1F60D2348262CD65595AFF53CDD1503BB121CF77"
+  },
+  "childrenRunning": false
+}

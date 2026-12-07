@@ -1,5 +1,6 @@
 """Whole-target structural comparison against the OEM tree. Not behavioral tests."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import re
@@ -21,16 +22,25 @@ def inventory(root):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--generated-manifest", required=True)
+    parser.add_argument("--output-dir")
+    args = parser.parse_args()
+    if args.output_dir:
+        OUT = Path(args.output_dir).resolve()
+        if not OUT.is_relative_to(ROOT / ".work"):
+            raise RuntimeError("output outside task staging")
     OUT.mkdir(parents=True, exist_ok=True)
     reference, target = inventory(REFERENCE), inventory(TARGET)
     changed = [p for p in reference if p in target and reference[p] != target[p]]
     added = sorted(set(target) - set(reference))
     removed = sorted(set(reference) - set(target))
     expected = sorted(["smali/com/hozonauto/adas/DrivingStatusHelper.smali",
-        "smali/com/hozonauto/adas/view/AdasNnpView.smali", "res/layout/activity_main.xml"])
+        "smali/com/hozonauto/adas/view/AdasNnpView.smali", "res/layout/activity_main.xml",
+        "res/layout/dock_card_media_play_panel.xml"])
     if sorted(changed) != expected or removed:
         raise RuntimeError("unexpected OEM changes/removals")
-    generated = json.loads((ROOT / ".work/implementation-20261208-r2-dex/generated-files.json").read_text())
+    generated = json.loads(Path(args.generated_manifest).read_text())
     if sorted("target/decoded/" + p for p in added) != sorted(p.replace("\\", "/") for p in generated):
         raise RuntimeError("unexpected added target files")
     for path, digest in generated.items():
@@ -53,6 +63,13 @@ if __name__ == "__main__":
     button = [line for line in data.splitlines(keepends=True) if b'SrNaming$NamingButton' in line]
     if len(button) != 1 or data.replace(button[0], b"", 1) != (REFERENCE / rel).read_bytes():
         raise RuntimeError("layout changes exceed one view")
+    rel = "res/layout/dock_card_media_play_panel.xml"
+    data = (TARGET / rel).read_bytes()
+    manager = [line for line in data.splitlines(keepends=True) if b'MusicDirectory$ManageButton' in line]
+    if len(manager) != 1 or data.replace(manager[0], b"", 1) != (REFERENCE / rel).read_bytes():
+        raise RuntimeError("music panel changes exceed one management view")
+    ET.parse(TARGET / rel)
+    rel = "res/layout/activity_main.xml"
     document = ET.parse(TARGET / rel)
     if len([node for node in document.iter() if node.attrib.get("class", "").endswith("$NamingButton")]) != 1:
         raise RuntimeError("missing naming view")
@@ -71,11 +88,20 @@ if __name__ == "__main__":
     naming = (own / "SrNaming.smali").read_text(encoding="utf-8")
     button_class = (own / "SrNaming$NamingButton.smali").read_text(encoding="utf-8")
     for signature in [".method public static onNnpRaw(I)V",
-                      ".method public static synchronized applyIndicator(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V"]:
+                      ".method public static declared-synchronized applyIndicator(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V"]:
         if signature not in naming:
             raise RuntimeError("missing host target descriptor: " + signature)
+    indicator_method = naming.split(".method public static declared-synchronized applyIndicator(", 1)[1].split(".end method", 1)[0]
+    if "monitor-enter" not in indicator_method or "monitor-exit" not in indicator_method:
+        raise RuntimeError("synchronized Java method lost DEX monitor implementation")
     if ".method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V" not in button_class:
         raise RuntimeError("XML inflation constructor missing")
+    manager_class = (own / "MusicDirectory$ManageButton.smali").read_text(encoding="utf-8")
+    if ".method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V" not in manager_class:
+        raise RuntimeError("music management XML constructor missing")
+    for layout in ["dock_card_item_media.xml", "dock_card_item_media_big.xml"]:
+        if '@layout/dock_card_media_play_panel' not in (TARGET / "res/layout" / layout).read_text():
+            raise RuntimeError("music entry absent from actual host layout")
     report = {"kind": "static structural audit, not behavioral verification", "exit": 0,
         "referenceFiles": len(reference), "targetFiles": len(target), "changed": changed,
         "added": added, "removed": removed, "duplicateOwnClasses": own_duplicates,
@@ -84,5 +110,7 @@ if __name__ == "__main__":
         "generatedMatchesJavaPipeline": True, "manifestUnchanged": reference["AndroidManifest.xml"] == target["AndroidManifest.xml"],
         "changedPins": {p: {"before": reference[p], "after": target[p]} for p in changed},
         "dynamicScenariosExecuted": False, "unitTestsExecuted": False}
+    (OUT / "target-tree.json").write_text(json.dumps(target, indent=2) + "\n", encoding="utf-8")
+    (OUT / "reference-tree.json").write_text(json.dumps(reference, indent=2) + "\n", encoding="utf-8")
     (OUT / "static-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ["exit", "referenceFiles", "targetFiles", "classCount", "changed", "removed"]}))

@@ -1,0 +1,42 @@
+{
+  "priorFreezeSha256": "6B19F8FCE5A748B0E3B5C9A5E6C363590C025C1B1C812405B09CAD0BDD37BBCC",
+  "targetManifestSha256": "03D213373B0F80FA907CB0A47A0A49116F6F22A43698D9824C7FC86FA6594110",
+  "changed": [
+    "res/layout/dock_card_media_play_panel.xml",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Event.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Reason.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Result.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic$Source.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/Diagnostic.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Action.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Delivery.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Lease.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$3.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$4.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$5.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$6.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Member.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Model.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Row.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory$Work.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDirectory.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Availability.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Origin.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Scan.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$2.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$NameDrawable.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming$NamingButton.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/SrNaming.smali"
+  ],
+  "deleted": [
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$1.smali",
+    "smali_classes4/com/hozonauto/multiwindow/fresh/MusicDiscovery$Snapshot.smali"
+  ]
+}

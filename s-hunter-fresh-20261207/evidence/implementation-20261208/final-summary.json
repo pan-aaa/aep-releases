@@ -1,0 +1,80 @@
+{
+  "status": "authorized independent slices implemented; full spec not complete",
+  "originalClasses": 11540,
+  "generatedClasses": 34,
+  "finalClasses": 11574,
+  "dexCounts": [
+    5387,
+    762,
+    5391,
+    34
+  ],
+  "staticAuditRecognizedDescriptorSubset": 9261,
+  "staticAuditSubsetLimitation": "old regex excludes class declarations without modifiers; package class_defs closure is authoritative",
+  "originalFiles": 15406,
+  "targetFiles": 15440,
+  "oemChanges": 4,
+  "originalFilesRemoved": 0,
+  "apk": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-apk\\unsigned.apk",
+  "apkSha256": "4D5EFD8A4BD6ED16425FC8EC1F60D2348262CD65595AFF53CDD1503BB121CF77",
+  "apkBytes": 191466185,
+  "nativeUnsignedExit": 0,
+  "unsignedDriverExit": 0,
+  "unsignedWrapperExit": 0,
+  "initialReadbackDriverExit": 1,
+  "firstFinalizeDriverExit": 1,
+  "finalize2DriverExit": 0,
+  "finalize2WrapperExit": 0,
+  "reusedNativeReadbackCommands": 10,
+  "nativeReadbackExits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "normalizedFullFamilyEqual": true,
+  "manifestNormalization": "only 83 E-node source line suffixes on each side; all element/attribute/value/order bytes equal",
+  "uiClassAttributeEvidence": {
+    "sr": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-readback\\unsigned-sr-layout.stdout.raw.log:117",
+    "music": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\implementation-20261208-r7-readback\\unsigned-music-layout.stdout.raw.log:167"
+  },
+  "diagnosticsConnected": [
+    "sr_naming",
+    "music_source"
+  ],
+  "schemaOnlyNoCallbacks": [
+    "playback",
+    "session_restore",
+    "lyrics"
+  ],
+  "unitTestsRun": false,
+  "tddClaimed": false,
+  "dynamicScenariosRun": false,
+  "signed": false,
+  "aep": false,
+  "adb": false,
+  "pushed": false,
+  "pending": [
+    "source selection and open/play side effects",
+    "standard control/seek/capability observation budgets",
+    "session restore effects",
+    "lyrics deferred",
+    "formal logging/stage freeze",
+    "product identity/signing",
+    "all device behavior/layout validation"
+  ],
+  "review": {
+    "standardsHardViolations": 0,
+    "standardsNonblockingSmells": [
+      "Data Clumps positional diagnostic parameters"
+    ],
+    "specNewDefects": 0,
+    "previousFindings": "SR three, music two, UI retention, storage lock and staging path normalization reviewed closed; categories may overlap"
+  }
+}
