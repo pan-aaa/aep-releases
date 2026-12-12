@@ -335,15 +335,15 @@ def _preserve_old(args, context, raw_path, work):
                 before_files[name] = {'sha256': digest_bytes(original), 'bytes': len(original)}
                 after_files[name] = {'sha256': digest_bytes(data), 'bytes': len(data)}
                 outgoing.writestr(copy.copy(row), data)
-    with zipfile.ZipFile(output) as checked:
-        checked_rows = members(checked)
+    with zipfile.ZipFile(output) as checked_archive:
+        checked_rows = members(checked_archive)
         need(set(checked_rows) == set(before_files), 'Resource restoration changed ZIP member set')
         for name, fact in after_files.items():
-            payload = checked.read(checked_rows[name])
+            payload = checked_archive.read(checked_rows[name])
             need({'sha256': digest_bytes(payload), 'bytes': len(payload)} == fact, 'Restored archive readback differs')
             if name not in replacements:
                 need(fact == before_files[name], 'Unapproved DEX/assets/native/other payload change')
-        need(all(checked.read(checked_rows[name]) == data for name, data in new_files.items()),
+        need(all(checked_archive.read(checked_rows[name]) == data for name, data in new_files.items()),
              'Thirteen new compiled resources changed')
     need(digest_file(raw_path) == raw_before, 'Raw unsigned input changed')
     for binding in context['protected']:

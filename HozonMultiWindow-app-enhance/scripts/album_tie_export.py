@@ -71,7 +71,7 @@ def parse_line(line):
     if row['flow'] == 0 or row['request'] == 0 or row['count'] == 0:
         raise ValueError('missing_request_or_count')
     ties, source_ok, complete, exact, decision = (row[key] for key in DETAIL)
-    if not 0 <= ties <= 3 or source_ok not in (0, 1) or complete not in (0, 1) or not 0 <= exact <= ties or not 0 <= decision <= 3:
+    if not 0 <= ties <= 10 or source_ok not in (0, 1) or complete not in (0, 1) or not 0 <= exact <= ties or not 0 <= decision <= 3:
         raise ValueError('album_enum_or_bound')
     if (source_ok == 0 or complete == 0) and exact != 0:
         raise ValueError('album_exact_without_complete_source')

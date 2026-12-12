@@ -47,7 +47,7 @@ def java_relative(path, root=ROOT):
     return Path(*parts[3:])
 
 
-def java_sources(group="all", root=ROOT, feature_profile=None):
+def java_sources(group="all", root=ROOT, feature_profile=None, *, reviewed_full_successor_sources=None):
     _require(group in {"all", "feature", "logging"}, "Unknown Java generation group")
     _require(feature_profile is None or group == "feature",
              "Unknown profile or profile used outside the feature generator")
@@ -74,7 +74,22 @@ def java_sources(group="all", root=ROOT, feature_profile=None):
     _require(found == set((root / "src").rglob("*.java")), "Java outside declared module roots")
     _require(LOGGER_FILES <= seen, "Required logging sources missing")
     # Full ownership/package validation above always precedes finite selection.
-    selected = select_sources(found, root, group, feature_profile, load_contract(root))
+    successor_sources = {} if reviewed_full_successor_sources is None else reviewed_full_successor_sources
+    detached = set()
+    if successor_sources:
+        exact = {"src/collection/java/com/hozonauto/multiwindow/sr/LaneRibbonShadow.java":
+                 "80ceb233d74343e0a1cdbd29964b4fd8d7f81b25b10844c28aa385899223dfcc"}
+        _require(type(successor_sources) is dict and successor_sources == exact
+                 and group == "feature" and feature_profile in (None, "full"),
+                 "Unreviewed full successor source selection")
+        detached = {root / relative for relative in successor_sources}
+        _require(detached <= found, "Reviewed full successor source missing")
+        for path in detached:
+            _require(hashlib.sha256(_plain(path, root).read_bytes()).hexdigest()
+                     == successor_sources[path.relative_to(root).as_posix()],
+                     "Reviewed full successor source bytes differ")
+    selected = select_sources(found - detached, root, group, feature_profile, load_contract(root))
+    selected.extend(detached)
     # Preserve the original target/java package order passed to javac.
     return sorted(selected, key=lambda p: java_relative(p, root))
 

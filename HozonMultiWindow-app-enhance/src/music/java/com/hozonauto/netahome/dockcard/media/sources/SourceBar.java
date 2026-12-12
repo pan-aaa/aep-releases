@@ -22,6 +22,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
     private final int[] rootPosition = new int[2], childPosition = new int[2];
     private int lastUiMode, previousTextVisibility = -1, backgroundAlpha;
     private Drawable background;
+    private boolean disposed;
 
     private SourceBar(Object owner) throws ReflectiveOperationException {
         helper = new WeakReference<Object>(owner); lease=SourceRuntime.captureHelperLease(owner);
@@ -100,12 +101,23 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
     }
 
     private void dispose() {
+        if (disposed) return;
+        disposed = true;
         SourcePicker.dismissFor(root); unlisten();
         presentation(false);
         ((ViewGroup) row).setClipChildren(rowClipped);
         ((ViewGroup) row).setClipToPadding(rowPaddingClipped);
         root.removeOnAttachStateChangeListener(this);
         ((ViewGroup) bar).removeView(plus);
+    }
+
+    public static void release(View root) {
+        SelectionGuard.main();
+        SourceBar value = active.get();
+        if (value != null && value.root == root) {
+            value.dispose();
+            active.clear();
+        }
     }
 
     public static void refresh(Object owner) {
@@ -158,6 +170,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
     }
 
     private void measure() {
+        if (disposed) return;
         Object owner = helper.get();
         if (owner == null || !SourceRuntime.helperLeaseCurrent(lease)) return;
         int uiMode = root.getResources().getConfiguration().uiMode;
@@ -193,7 +206,7 @@ public final class SourceBar implements View.OnLayoutChangeListener, View.OnAtta
 
     @Override public void onLayoutChange(View view, int l, int t, int r, int b, int ol, int ot, int or, int ob) { measure(); }
     @Override public boolean onPreDraw() { measure(); return true; }
-    @Override public void onViewAttachedToWindow(View view) { listen(); measure(); }
+    @Override public void onViewAttachedToWindow(View view) { if (!disposed) { listen(); measure(); } }
     @Override public void onViewDetachedFromWindow(View view) {
         SourcePicker.dismissFor(root); unlisten(); presentation(false);
     }

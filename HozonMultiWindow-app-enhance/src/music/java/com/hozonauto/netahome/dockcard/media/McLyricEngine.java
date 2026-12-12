@@ -68,6 +68,7 @@ public final class McLyricEngine {
                     LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, update.diagnosticTrace); return;
                 }
                 acceptNative(update.document, update.index);
+                AnonymousOemDiagnostics.record(5, update.revision, track, update.index, -1L, positionNow(), update.receivedMs, false);
                 LyricDiagnostics.record(LyricDiagnostics.NATIVE_ACCEPTED, update.diagnosticTrace);
                 LyricHost.deliverNative(update.document == null ? -1 : update.index,
                         update.document == null ? null : update.document.lines());
@@ -152,6 +153,7 @@ public final class McLyricEngine {
     public static void queueNativeLyric(int index, List<?> lines) {
         final OfflineMusicDiagnostics.Trace diagnosticTrace=OfflineMusicDiagnostics.current();
         try {
+            AnonymousOemDiagnostics.record(1, INGRESS.get(), track, index, -1L, -1L, SystemClock.elapsedRealtime(), false);
             LyricDiagnostics.record(LyricDiagnostics.NATIVE_RECEIVED, diagnosticTrace);
             if (!SelectionGuard.permitsAnonymousOem()) {
                 LyricDiagnostics.record(LyricDiagnostics.NATIVE_REJECTED, diagnosticTrace); return;
@@ -279,6 +281,7 @@ public final class McLyricEngine {
         final LyricProtocol.Track identity = track;
         final long revision = INGRESS.get();
         final long receivedMs = SystemClock.elapsedRealtime();
+        AnonymousOemDiagnostics.record(2, revision, identity, -1, -1L, -1L, receivedMs, false);
         return new Runnable() {
             @Override public void run() {
                 try {
@@ -313,6 +316,7 @@ public final class McLyricEngine {
     /** Explicit OEM seek handles even sub-five-second jumps; no playback command is sent here. */
     public static void onSeek(int source, int positionMs) {
         if (!mainThread() || track == null || track.source != source || positionMs < 0) return;
+        AnonymousOemDiagnostics.record(4, INGRESS.get(), track, -1, positionMs, positionNow(), SystemClock.elapsedRealtime(), true);
         INGRESS.incrementAndGet(); HISTORICAL.cancelPending();
         boolean active = playing;
         historicalAwaitProgress = true;
@@ -353,14 +357,17 @@ public final class McLyricEngine {
             if (!playing && (age < 0 || age > 5000L) && pausedDocumentAt(positionMs)) return;
             age = Math.max(0L, age);
             // Native windows have no timestamps: discard them on a backwards seek or a large jump.
+            long normalized = positionMs + (playing ? age : 0L);
             long expected = positionNow();
-            if (positionMs < progressMs || Math.abs(positionMs - expected) > 5000L) {
+            boolean clearsWindow = normalized < progressMs || Math.abs(normalized - expected) > 5000L;
+            AnonymousOemDiagnostics.record(3, INGRESS.get(), track, -1, positionMs, expected, receivedMs, clearsWindow);
+            if (clearsWindow) {
                 nativeWindow = null; nativeIndex = -1;
                 metadataFallback = true;
             }
             historicalAwaitProgress = false;
             if (held == null || playing || positionMs != held.progressMs || age > 5000L) invalidatePausedDisplay(16);
-            setPosition(positionMs + (playing ? age : 0L), playing);
+            setPosition(normalized, playing);
             captureHistorical(receivedMs, positionMs, playing); render();
         } catch (ReflectiveOperationException | RuntimeException error) { diagnostic("progress", error); }
     }
@@ -746,7 +753,7 @@ public final class McLyricEngine {
         if (now - lastDiagnosticMs < 5000L) return;
         lastDiagnosticMs = now;
         // No lyric text, metadata, external file or exception-handler replacement.
-        Log.w("McLyricEngine", code + ":" + error.getClass().getSimpleName());
+        try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(Log.WARN, "music", "McLyricEngine", code + ":" + error.getClass().getSimpleName(), null); } catch (Throwable ignored) { }
     }
 
     private static final class PendingState {

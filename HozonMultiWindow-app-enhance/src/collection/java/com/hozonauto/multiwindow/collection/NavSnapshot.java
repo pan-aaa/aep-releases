@@ -22,6 +22,12 @@ final class NavSnapshot {
     long workerMs, outputMs, sendMs, finishMs;
     long gateEpoch;
     long diagnosticWorkerToken;
+    // Diagnostic only: one existing sample; 2 denotes ambiguity, never a growing history.
+    int decisionCalls, decisionSlot = -1, decisionState, decisionId, decisionIdStatus;
+    float decisionC0;
+    Object decisionEnvironment;
+    boolean decisionSelectionObserved, decisionOutputObserved, decisionOutputMatches;
+    String decisionCoefficientPath = "not_observed", decisionResult = "not_observed";
     String output = "null", context = "null", override = "null";
 
     NavSnapshot(Object raw, long gen, long seq, boolean advanced) {
@@ -69,21 +75,33 @@ final class NavSnapshot {
         boolean complete = true;
         for (int i = 0; i < Math.min(total, cap); i++) {
             Object item = Array.get(array, i);
-            String row;
-            if (kind == 0) row = cells(item, LANE);
-            else if (kind == 1) row = cells(item, XYZ);
+            int oldLength = rows.length();
+            if (recorded != 0) rows.append(',');
+            rows.append('[');
+            int rowStart = rows.length();
+            if (kind == 0) appendCells(rows, item, LANE);
+            else if (kind == 1) appendCells(rows, item, XYZ);
             else {
-                row = number(field(item, "id")) + "," + number(field(item, "type")) + ","
-                    + cells(field(item, "localPose"), XYZ);
-                if (kind == 2) row += "," + cells(field(item, "obSize"),
-                    new String[]{"obSize_length", "obSize_width", "obSize_height"})
-                    + "," + number(field(item, "heading")) + "," + number(field(item, "isHighlight"));
+                rows.append(number(field(item, "id"))).append(',')
+                    .append(number(field(item, "type"))).append(',');
+                appendCells(rows, field(item, "localPose"), XYZ);
+                if (kind == 2) {
+                    rows.append(',');
+                    appendCells(rows, field(item, "obSize"),
+                        new String[]{"obSize_length", "obSize_width", "obSize_height"});
+                    rows.append(',').append(number(field(item, "heading")))
+                        .append(',').append(number(field(item, "isHighlight")));
+                }
             }
-            if (row.contains("null")) complete = false;
-            // Reserve the entire closing structure before accepting another complete row.
-            if (rows.length() + row.length() + 4 > budget) break;
-            if (recorded++ != 0) rows.append(',');
-            rows.append('[').append(row).append(']');
+            if (rows.indexOf("null", rowStart) >= 0) complete = false;
+            int rowContentLength = rows.length() - rowStart;
+            // Use the original content-only budget, before brackets and any leading comma.
+            if (oldLength + rowContentLength + 4 > budget) {
+                rows.setLength(oldLength);
+                break;
+            }
+            rows.append(']');
+            recorded++;
         }
         if (kind == 0 && (!complete || recorded != total)) inputValid = false;
         return "{\"present\":true,\"count\":" + total + ",\"recorded\":" + recorded
@@ -91,13 +109,12 @@ final class NavSnapshot {
             + ",\"rows\":[" + rows + "]}";
     }
 
-    private static String cells(Object object, String[] fields) {
-        StringBuilder row = new StringBuilder();
+    private static void appendCells(StringBuilder row, Object object, String[] fields) {
+        int start = row.length();
         for (String key : fields) {
-            if (row.length() != 0) row.append(',');
+            if (row.length() != start) row.append(',');
             row.append(number(field(object, key)));
         }
-        return row.toString();
     }
 
     static String number(Object value) {
@@ -115,11 +132,21 @@ final class NavSnapshot {
         StringBuilder rows = new StringBuilder(2048);
         int recorded = 0;
         for (int i = 0; i < Math.min(64, Math.max(0, Math.min(nx, Math.min(ny, nz)))); i++) {
-            String row = number(Array.get(x, i)) + "," + number(Array.get(y, i)) + "," + number(Array.get(z, i));
-            if (row.contains("null")) outputValid = false;
-            if (rows.length() + row.length() + 4 > 3500) { outputValid = false; break; }
-            if (recorded++ != 0) rows.append(',');
-            rows.append('[').append(row).append(']');
+            int oldLength = rows.length();
+            if (recorded != 0) rows.append(',');
+            rows.append('[');
+            int rowStart = rows.length();
+            rows.append(number(Array.get(x, i))).append(',')
+                .append(number(Array.get(y, i))).append(',').append(number(Array.get(z, i)));
+            if (rows.indexOf("null", rowStart) >= 0) outputValid = false;
+            int rowContentLength = rows.length() - rowStart;
+            if (oldLength + rowContentLength + 4 > 3500) {
+                rows.setLength(oldLength);
+                outputValid = false;
+                break;
+            }
+            rows.append(']');
+            recorded++;
         }
         output = "{\"lengths\":[" + nx + "," + ny + "," + nz + "],\"recorded\":"
             + recorded + ",\"valid\":" + outputValid + ",\"rows\":[" + rows + "]}";
@@ -137,6 +164,37 @@ final class NavSnapshot {
 
     boolean valid() {
         return sourceTime != null && sourceAdvanced && inputValid && outputValid && sendReturned && workerReturned && !workerOverlap;
+    }
+
+    String decisionJson() {
+        boolean single = decisionCalls == 1;
+        boolean selected = single && decisionSelectionObserved && decisionSlot >= 0;
+        String availability = decisionCalls > 1 ? "multiple_calls" : decisionCalls == 0 ? "hook_not_observed" : "observed";
+        String idStatus = !single ? "unavailable" : !decisionSelectionObserved ? "scan_not_observed"
+            : decisionIdStatus == 3 ? "observed_non_atomic" : decisionIdStatus == 2 ? "out_of_range"
+            : decisionIdStatus == 1 ? "field_null" : "no_selected_slot";
+        return "{\"availability\":\"" + availability + "\",\"scan_observed\":" + (single && decisionSelectionObserved)
+            + ",\"calls_capped_2\":" + decisionCalls + ",\"rule\":\"state_eq_1_min_signed_c0\""
+            + ",\"slot\":" + (selected ? Integer.toString(decisionSlot) : "null")
+            + ",\"raw_state\":" + (selected ? Integer.toString(decisionState) : "null")
+            + ",\"c0\":" + (selected ? number(Float.valueOf(decisionC0)) : "null")
+            + ",\"c0_nonfinite\":" + (selected && (Float.isNaN(decisionC0) || Float.isInfinite(decisionC0)))
+            + ",\"id\":" + (selected && decisionIdStatus == 3 ? Integer.toString(decisionId) : "null")
+            + ",\"id_status\":\"" + idStatus + "\",\"coefficient_path\":\"" + (single ? decisionCoefficientPath : "unknown")
+            + "\",\"result\":\"" + (single ? decisionResult : "unknown") + "\",\"output_observed\":" + decisionOutputObserved
+            + ",\"environment_matches_output\":" + (single && decisionOutputMatches)
+            + ",\"atomic\":false,\"lane_role\":\"unknown\",\"send_payload_version\":\"unknown\"}";
+    }
+
+    private String appendDecision(String record) {
+        try {
+            String selection = decisionJson();
+            String tail = ",\"selection\":" + selection;
+            // All keys/values are fixed ASCII or numbers. Preserve core and worker diagnostics if no room.
+            if (selection.length() > 768 || record.length() + tail.length() > MAX_BYTES
+                    || !record.endsWith("}\n")) return record;
+            return record.substring(0, record.length() - 2) + tail + "}\n";
+        } catch (Throwable ignored) { return record; }
     }
 
     String encode(String session, long dropped, long failures, long previousSequence, long previousStartMs, long previousWriteMs, long queuedMs) {
@@ -158,6 +216,6 @@ final class NavSnapshot {
             + ",\"state\":" + context + ",\"nnp_override\":" + override + "}\n";
         // All serialized input values are finite numbers and fixed ASCII keys: chars == UTF-8 bytes.
         if (record.length() > MAX_BYTES) throw new IllegalStateException("sample_budget");
-        return NavCollector.appendDiagnostics(record, MAX_BYTES, diagnosticWorkerToken, true);
+        return appendDecision(NavCollector.appendDiagnostics(record, MAX_BYTES, diagnosticWorkerToken, true));
     }
 }

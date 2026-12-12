@@ -47,7 +47,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             NavCollectionButton button = new NavCollectionButton(activity, parent);
             bound = new WeakReference<NavCollectionButton>(button);
             parent.addView(button);
-        } catch (Throwable failure) { android.util.Log.w("NavCollection", "button_bind_failed"); }
+        } catch (Throwable failure) { try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(android.util.Log.WARN, "nav", "NavCollection", "button_bind_failed", failure); } catch (Throwable ignored) { } }
     }
 
     public static void detach(Activity activity) {
@@ -56,7 +56,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             if (button != null && button.getContext() == activity) {
                 button.remove(); bound.clear();
             }
-        } catch (Throwable failure) { android.util.Log.w("NavCollection", "button_detach_failed"); }
+        } catch (Throwable failure) { try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(android.util.Log.WARN, "nav", "NavCollection", "button_detach_failed", failure); } catch (Throwable ignored) { } }
     }
 
     private void remove() {

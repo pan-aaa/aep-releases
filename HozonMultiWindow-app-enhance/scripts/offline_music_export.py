@@ -21,6 +21,100 @@ AVAIL_ENUMS=set('flag_value helper_before helper_after source8_before source8_af
 
 SEARCH_FIELDS='title_chars artist_chars album_chars title_cf artist_cf album_cf title_controls artist_controls album_controls title_edge_zwsp artist_edge_zwsp album_edge_zwsp returned_bucket examined title_pass valid_pass artist_pass duration_pass match_outcome'.split()
 
+LYRICS_FIELDS=('v process source package selection connection flow request wall_ms mono_ms build profile package_profile '
+ 'track_epoch attempt provider phase reason event_seq detail_a detail_b detail_c detail_d queue_dropped recovered_drops '
+ 'legacy_queue_dropped store_budget_dropped store_queue_rejected store_worker_failures api_accepted_before api_rejected_before sink_api durable').split()
+LYRICS_TEXT=set('process source package build profile package_profile provider phase reason sink_api'.split())
+LYRICS_JOURNAL_FIELDS='journal_written_before journal_failures_before journal_dropped_before'.split()
+LYRICS_FIELDS+=LYRICS_JOURNAL_FIELDS
+LYRICS_PROVIDERS='route netease lrclib soda qq kugou kuwo session'.split()
+LYRICS_PHASES='start terminal candidates http cooldown retry cache metadata delivery display sink'.split()
+
+def lyrics_source_row(line):
+ # v12 uses the existing MWEnhance sink directly so its boolean API outcome can be observed.
+ # Raw fragments are reassembled by LyricsFragments before this strict field parser.
+ if len(line)>4096 or not line.endswith('\n'):return None
+ if ' | music_diag | v=12 ' in line:
+  payload=line.split(' | music_diag | ',1)[1].strip()
+ elif ' event=music_diag ' in line and ' | v=12 ' in line:
+  envelope,payload=line.split(' | ',1)
+  if not all(re.search(r'(?:^|\s)'+key+r'=1(?:\s|$)',envelope) for key in ['part','parts']):return None
+  payload=payload.strip()
+ else:return None
+ parts=payload.split();row={}
+ for part in parts:
+  if part.count('=')!=1:return None
+  key,value=part.split('=',1)
+  if key not in LYRICS_FIELDS or key in row:return None
+  row[key]=value
+ legacy_fields=set(LYRICS_FIELDS)-set(LYRICS_JOURNAL_FIELDS)
+ if set(row)==legacy_fields:
+  row.update({key:'-1' for key in LYRICS_JOURNAL_FIELDS})
+ elif set(row)!=set(LYRICS_FIELDS):return None
+ if row['v']!='12' or row['provider'] not in LYRICS_PROVIDERS or row['phase'] not in LYRICS_PHASES or row['reason'] not in REASONS or row['sink_api'] not in ['host','compat']:return None
+ if re.fullmatch(r'[0-9]{1,12}-[0-9]{1,22}',row['process']) is None:return None
+ source,pkg=row['source'],row['package']
+ if source.startswith('app:'):
+  if source!='app:'+pkg or len(pkg)>255 or re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+',pkg) is None:return None
+ elif source not in SOURCES or pkg!='none':return None
+ if not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',row['build']) or row['profile'] not in ['unknown','1.2.1','1.3.1'] or row['package_profile'] not in ['unknown','full','music']:return None
+ for key in set(LYRICS_FIELDS)-LYRICS_TEXT:
+  if re.fullmatch(r'-?(?:0|[1-9][0-9]{0,18})',row[key]) is None:return None
+  number=int(row[key])
+  if str(number)!=row[key] or not (-2147483648 if key.startswith('detail_') else -1 if key in LYRICS_JOURNAL_FIELDS else 0)<=number<(1<<63):return None
+ if not 0<=int(row['attempt'])<=2147483647 or row['durable']!='0' or int(row['event_seq'])<=0:return None
+ return row
+
+class LyricsFragments:
+ """Bounded v12 reassembly of the existing ASCII numeric/token contract, per supplied file."""
+ def __init__(self):self.pending={};self.incomplete=0;self.invalid=0;self.orphans=0
+ def accept(self,line):
+  if ' event=music_diag ' not in line or ' | ' not in line:return False,None
+  envelope,payload=line.rstrip('\n').split(' | ',1)
+  fields=dict(re.findall(r'(?:^|\s)([a-z_]+)=([^\s]+)',envelope))
+  if not all(re.fullmatch(r'[0-9]{1,22}',fields.get(k,'')) for k in ['pid','session','seq','part','parts','offset','end','escaped_chars']):
+   if payload.startswith('v=12 '):self.invalid+=1;return True,None
+   return False,None
+  key=tuple(fields[k] for k in ['pid','session','seq'])
+  part,total,start,end,length=(int(fields[k]) for k in ['part','parts','offset','end','escaped_chars'])
+  first=part==1 and payload.startswith('v=12 ')
+  if not first and key not in self.pending:
+   if part>1:self.orphans+=1
+   return False,None
+  if (len(line)>4096 or not line.endswith('\n') or fields.get('encoding')!='backslash'
+      or not 1<=part<=total<=4 or not 0<=start<end<=length<=4096
+      or len(payload)!=end-start or not payload.isascii() or '\\' in payload):
+   self.pending.pop(key,None);self.invalid+=1;return True,None
+  signature=tuple(sorted((k,v) for k,v in fields.items() if k not in ['part','offset','end']))
+  if first:
+   if key in self.pending:self.incomplete+=1
+   if len(self.pending)>=32:self.pending.pop(next(iter(self.pending)));self.incomplete+=1
+   self.pending[key]=(signature,total,length,{})
+  saved=self.pending[key]
+  if signature!=saved[0] or part in saved[3]:
+   self.pending.pop(key);self.invalid+=1;return True,None
+  saved[3][part]=(start,end,payload)
+  if len(saved[3])!=total:return True,None
+  self.pending.pop(key)
+  position=0;chunks=[]
+  for index in range(1,total+1):
+   a,b,chunk=saved[3][index]
+   if a!=position:self.invalid+=1;return True,None
+   position=b;chunks.append(chunk)
+  if position!=length:self.invalid+=1;return True,None
+  return True,' | music_diag | '+''.join(chunks)+'\n'
+ def finish(self):self.incomplete+=len(self.pending);self.pending.clear()
+
+def lyrics_source_write(out,rows,rejected,over,fragments):
+ with (out/'lyrics_sources.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+  writer=csv.DictWriter(stream,fieldnames=LYRICS_FIELDS);writer.writeheader();writer.writerows(rows)
+ result=dict(records=len(rows),rejected=rejected,over_row_budget=over,raw_fragments=fragments,
+  providers={name:dict(start=sum(r['provider']==name and r['phase']=='start' for r in rows),
+                       terminal=sum(r['provider']==name and r['phase']=='terminal' for r in rows)) for name in LYRICS_PROVIDERS},
+  api_receipts=sum(r['phase']=='sink' for r in rows),
+  limits='Only supplied real v12 rows. Journal counters are process-local snapshots before this row; -1 means an older row without journal fields. Journal files rotate at 3 x 512 KiB; a closed write is not fsync or power-loss durability. Supply the retrieved Mutwindown/lyrics directory explicitly; upstream ZIP collection is not assumed. Sink detail_b=1 observes Android log API acceptance, not durable export or pixels. Source phase and request outcome differ. Missing/unknown build identity fails build binding; missing rows may be queue/sink/ring/export loss. No lyric text, platform IDs or access keys are exported.')
+ (out/'lyrics_sources_summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
 def valid_search(row,parts):
  if set(row)!=set(FIELDS+SEARCH_FIELDS) or len(parts)!=len(FIELDS+SEARCH_FIELDS):return False
  if row.get('v')!='4' or row.get('stage')!='search_diagnostic' or row.get('reason')!='observed':return False
@@ -36,7 +130,7 @@ def valid_search(row,parts):
  if not re.fullmatch(r'-1|[0-4]',row.get('returned_bucket','')):return False
  v=[int(row[f]) for f in SEARCH_FIELDS]
  if any(n>512 for n in v[:12]) or any(v[i]>v[i%3] for i in range(3,12)):return False
- if v[13]>3 or v[18]>3 or (v[13]!=0 if v[12]<0 else v[13]>v[12]):return False
+ if v[13]>10 or v[18]>3 or (v[13]!=0 if v[12]<0 else v[12]<4 and v[13]>v[12]):return False
  if any(v[i]>v[i-1] for i in range(14,18)):return False
  if v[18] in (2,3) and v[17]==0:return False
  return True
@@ -199,8 +293,10 @@ def main():
  rows=[]; availability_rows=[]; search_rows=[]; search_rejected=0; rejected=0; skipped_files=0; input_bytes=0; files_seen=0; seen_files=set(); input_errors=[]; duplicate_files=0
  follow_rows=[];follow_summary=follow_stats()
  observation_rows=[];observation_summary=observation_stats()
+ lyrics_rows=[];lyrics_rejected=0;lyrics_over=0
+ lyrics_fragments=[]
  for path in a.logs:
-  paths=sorted(path.glob('mutwindown-*.log')) if path.is_dir() else [path]
+  paths=sorted(set(path.glob('mutwindown-*.log')) | set(path.glob('lyric-events-*.log')) | set(path.glob('lyrics/lyric-events-*.log'))) if path.is_dir() else [path]
   for file in paths:
    try:
     resolved=file.resolve(strict=True)
@@ -217,10 +313,21 @@ def main():
    try: stream=file.open(encoding='utf-8',errors='replace')
    except OSError:
     input_errors.append(str(file));continue
+   fragments=LyricsFragments();lyrics_fragments.append(fragments)
    with stream:
     while True:
      line=stream.readline(65537)
      if not line:break
+     fragment,complete=fragments.accept(line)
+     if fragment and complete is None:continue
+     if complete is not None:line=complete
+     if re.search(r'(?:^|\s)v=12(?:\s|$)',line) and (' | music_diag | ' in line or ' event=music_diag ' in line):
+      parsed=lyrics_source_row(line)
+      if parsed is None:lyrics_rejected+=1
+      elif len(lyrics_rows)>=8192:lyrics_over+=1
+      else:lyrics_rows.append(parsed)
+      while line and not line.endswith('\n'):line=stream.readline(65537)
+      continue
      if candidate_identifiable(line) or owner_identifiable(line) or frame_identifiable(line) or album_identifiable(line) or pause_identifiable(line):
       while line and not line.endswith('\n'):line=stream.readline(65537)
       continue
@@ -254,6 +361,7 @@ def main():
       rejected+=1;continue
      row.setdefault('source_overflow','0')
      rows.append(row)
+   fragments.finish()
  rows.sort(key=lambda r:(r['process'],int(r['mono_ms']),int(r['wall_ms'])))
  # Bounded input is the existing two-volume 20MB budget. Output contains only allowlisted fields.
  with (a.out/'timeline.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -286,7 +394,7 @@ def main():
  search_rows.sort(key=lambda r:(r['process'],int(r['mono_ms']),int(r['wall_ms'])))
  with (a.out/'search_diagnostics.csv').open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.DictWriter(f,fieldnames=FIELDS+SEARCH_FIELDS);w.writeheader();w.writerows(search_rows)
- search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in the existing legacy summaries. One bounded local observation per real search attempt, correlated by captured request identity. returned_bucket=-1 means no parsed candidate list, 4 means at least four. At most three candidates examined under unchanged matching rules. Character counts use UTF-16 length and Unicode format/control properties; edge_zwsp counts only consecutive edge U+200B. Metadata and candidate content/IDs are not exported. Partial counts can precede an exception; match_outcome is candidate selection, not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits; not evidence that a search did not occur.'}
+ search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in legacy summaries. One bounded observation per real search attempt. returned_bucket=-1 means no parsed list; 4 means at least four, not the examined limit. v4 examined/pass counters support up to ten candidates in the new build; older builds examined at most three. v6 per-candidate details still cover only the first three and cannot explain all ten; match_outcome describes the full selection. Character counts use UTF-16 and Unicode format/control properties. Content and IDs are not exported. Partial counts can precede an exception; selection is not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits.'}
  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  follow_write(a.out,follow_rows,follow_summary)
  export_neta_control(a.logs,a.out)
@@ -296,5 +404,7 @@ def main():
  export_album_tie(a.logs,a.out)
  export_pause_boundary(a.logs,a.out)
  observation_write(a.out,observation_rows,observation_summary)
+ lyrics_source_write(a.out,lyrics_rows,lyrics_rejected,lyrics_over,
+  {name:sum(getattr(f,name) for f in lyrics_fragments) for name in ['incomplete','invalid','orphans']})
  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
 if __name__=='__main__':main()

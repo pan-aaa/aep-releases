@@ -55,6 +55,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             LyricDiagnostics.record(LyricDiagnostics.PROVIDER_INELIGIBLE, OfflineMusicDiagnostics.track(expected)); return;
         }
         LyricDiagnostics.record(LyricDiagnostics.PROVIDER_STARTED, OfflineMusicDiagnostics.track(expected));
+        OfflineMusicDiagnostics.lyricIdentity(application.getApplicationContext());
         Run next = new Run(expected);
         // A fresh Run for the same song retains its ordinary retry history, including after stop().
         if (!next.key.equals(retryKey)) { retryKey = next.key; failures = 0; retryAfter = 0; }
@@ -101,12 +102,13 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         volatile boolean cancelled;
         boolean closed, busy, documentSent;
         int diagnosticCache; // 0 unobserved, 1 hit, 2 miss
+        int diagnosticAttempts;
         volatile FutureTask<Void> task;
         Runnable delivery;
         long requestExpires;
         final Runnable requestTimeout = new Runnable() {
             @Override public void run() {
-                if (busy && live()) { OfflineMusicDiagnostics.record(6,2,diagnosticRequest); backoff(Run.this, null); close(); }
+                if (busy && live()) { diagnosticDelivery(OfflineMusicDiagnostics.TIMEOUT,0); OfflineMusicDiagnostics.record(6,2,diagnosticRequest); backoff(Run.this, null); close(); }
             }
         };
 
@@ -181,7 +183,13 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     LyricProtocol.TIME_UNIT, kind, last.state, position, lrc);
             if (kind == LyricProtocol.DOCUMENT) LyricDiagnostics.record(accepted
                     ? LyricDiagnostics.DOCUMENT_ACCEPTED : LyricDiagnostics.DOCUMENT_REJECTED, diagnosticRequest);
+            if (kind == LyricProtocol.DOCUMENT) diagnosticDelivery(accepted?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.REFUSED,1);
             return accepted;
+        }
+
+        void diagnosticDelivery(int reason,long documentAttempt) {
+            OfflineMusicDiagnostics.lyrics(diagnosticRequest,track.generation,diagnosticAttempts,
+                    diagnosticRequest==null?0:diagnosticRequest.lyricProvider,8,reason,documentAttempt,documentSent?1:0,busy?1:0,0);
         }
 
         @Override public void run() {
@@ -200,6 +208,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             if (hit != null) {
                 diagnosticCache=1;
                 LyricDiagnostics.record(LyricDiagnostics.CACHE_HIT, diagnosticRequest);
+                OfflineMusicDiagnostics.lyrics(diagnosticRequest,track.generation,diagnosticAttempts,0,6,OfflineMusicDiagnostics.OK,1,cache.size(),0,0);
                 documentSent = send(LyricProtocol.DOCUMENT, hit);
                 if (documentSent) clearRetry(this); else close();
                 return;
@@ -208,6 +217,8 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
             if (SystemClock.elapsedRealtime() < Math.max(retryAfter, HistoricalLyricsClient.serviceRetryAt())) return;
             final OfflineMusicDiagnostics.Trace attempt=OfflineMusicDiagnostics.request(track);
             diagnosticRequest=attempt;
+            final int number=diagnosticAttempts==Integer.MAX_VALUE?diagnosticAttempts:++diagnosticAttempts;
+            OfflineMusicDiagnostics.lyrics(attempt,track.generation,number,0,6,OfflineMusicDiagnostics.OBSERVED,0,cache.size(),0,0);
             LyricDiagnostics.record(LyricDiagnostics.REQUEST_STARTED, attempt);
             busy = true;
             requestExpires = SystemClock.elapsedRealtime() + HistoricalLyricsClient.DEADLINE_MS;
@@ -217,7 +228,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     HistoricalLyricsClient.Document answer = null;
                     Exception failed = null;
                     try {
-                        answer = client.fetch(track, cancellation, attempt);
+                        answer = client.fetch(track, cancellation, attempt,number);
                         LyricDiagnostics.record(LyricDiagnostics.REQUEST_MATCHED, attempt);
                     }
                     catch (IOException | RuntimeException unavailable) {
@@ -228,18 +239,19 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
                     final HistoricalLyricsClient.Document result = answer;
                     final Exception failure = failed;
                     synchronized (Run.this) {
-                        if (cancelled) { OfflineMusicDiagnostics.record(22,16,attempt); return null; }
+                        if (cancelled) { diagnosticDelivery(OfflineMusicDiagnostics.CANCELLED,0); OfflineMusicDiagnostics.record(22,16,attempt); return null; }
                         delivery = new Runnable() {
                             @Override public void run() {
                                 main.removeCallbacks(requestTimeout);
                                 delivery = null; busy = false; task = null;
                                 try {
-                                    if (!live()) { OfflineMusicDiagnostics.record(22,10,attempt); close(); return; }
-                                    if (SystemClock.elapsedRealtime() >= requestExpires) { backoff(Run.this, failure); close(); return; }
-                                    if (failure != null || result == null) { backoff(Run.this, failure); return; }
+                                    if (!live()) { diagnosticDelivery(OfflineMusicDiagnostics.STALE,0); OfflineMusicDiagnostics.record(22,10,attempt); close(); return; }
+                                    if (SystemClock.elapsedRealtime() >= requestExpires) { diagnosticDelivery(OfflineMusicDiagnostics.TIMEOUT,0); backoff(Run.this, failure); close(); return; }
+                                    if (failure != null || result == null) { diagnosticDelivery(failure==null?OfflineMusicDiagnostics.FAILED:HistoricalLyricsClient.failureReason(failure),0); backoff(Run.this, failure); return; }
                                     // Revalidate the captured instance and a real recent event before any cache/commit.
                                     if (!observe() || !send(LyricProtocol.DOCUMENT, result.lrc) || !live()) { close(); return; }
                                     put(key, result.lrc); clearRetry(Run.this); documentSent = true;
+                                    OfflineMusicDiagnostics.lyrics(attempt,track.generation,number,result.provider,8,OfflineMusicDiagnostics.OK,1,cache.size(),0,0);
                                 } catch (RuntimeException unavailable) {
                                     close(); McLyricEngine.diagnostic("historical_delivery", unavailable);
                                 }
@@ -273,6 +285,7 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
 
         void close() {
             if (closed) return;
+            diagnosticDelivery(OfflineMusicDiagnostics.DESTROYED,0);
             closed = true;
             if (current == this) current = null;
             main.removeCallbacks(this); main.removeCallbacks(requestTimeout); cancelWork(); last = null;
@@ -316,6 +329,8 @@ public final class HistoricalLyricProvider implements NativeLyricAdapter {
         if (!run.live() || !run.key.equals(retryKey) || HistoricalLyricsClient.isServiceFailure(error)) return;
         failures = Math.min(RETRY_DELAYS_MS.length, failures + 1);
         retryAfter = SystemClock.elapsedRealtime() + RETRY_DELAYS_MS[failures - 1];
+        OfflineMusicDiagnostics.lyrics(run.diagnosticRequest,run.track.generation,run.diagnosticAttempts,0,5,OfflineMusicDiagnostics.OBSERVED,
+                1,retryAfter-SystemClock.elapsedRealtime(),failures,0);
     }
 
     private static final class Cached {

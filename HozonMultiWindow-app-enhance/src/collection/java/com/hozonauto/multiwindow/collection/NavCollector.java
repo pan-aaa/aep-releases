@@ -6,7 +6,7 @@ import android.os.SystemClock;
 import java.util.ArrayDeque;
 import java.util.UUID;
 
-/** App-scoped intent, four-state health and one bounded writer. No background service or wake lock. */
+/** App-scoped intent, four-state health and one bounded worker. System output is volatile, not durable storage. */
 public final class NavCollector {
     private static final Object LOCK = new Object();
     private static final ThreadLocal<NavSnapshot> CURRENT = new ThreadLocal<NavSnapshot>();
@@ -142,7 +142,7 @@ public final class NavCollector {
             if ("等待".equals(state) && accepting && lastValidSample != 0) reason = "数据未更新";
             if ("等待".equals(state) && accepting && !entryReady) reason = "等待采集入口恢复";
             diagnosticEvent(0, 23, lastValidSample, lastWrite, activeCopies, outstandingCaptures);
-            return new String[]{state, reason, "已写入时间(ms): " + lastWrite + "\n丢弃: " + dropped
+            return new String[]{state, reason, "最近系统日志提交时间(ms): " + lastWrite + "\n丢弃: " + dropped
                 + "，失败: " + failures + "\n" + NavLogStore.DIR + "\n仅驻车时操作"};
         }
     }
@@ -211,7 +211,7 @@ public final class NavCollector {
             String failureReason = null;
             try { STORE.append(pending.record); }
             catch (Throwable failure) {
-                failureReason = "low_space".equals(failure.getMessage()) ? "空间不足，采集暂停" : "无法写入，等待重试";
+                failureReason = "系统日志未接收，等待重试";
             }
             completed = SystemClock.elapsedRealtime();
             synchronized (LOCK) {
@@ -376,12 +376,94 @@ public final class NavCollector {
             };
     }
 
+    /** Diagnostic fields on the existing admitted sample only; never authorizes collection. */
+    public static void observeDecisionBegin(Object environment) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            long token = diagnosticCurrent();
+            synchronized (LOCK) {
+                if (sample == null || token == 0 || token != sample.diagnosticWorkerToken
+                        || !accepting || !entryReady || savePending || sample.generation != generation) return;
+                sample.decisionCalls = Math.min(2, sample.decisionCalls + 1);
+                sample.decisionEnvironment = sample.decisionCalls == 1 ? environment : null;
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    public static void observeDecisionSelection(Object environment, int slot, int rawState,
+            float c0, int rawId, int idStatus) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            long token = diagnosticCurrent();
+            synchronized (LOCK) {
+                if (sample == null || token == 0 || token != sample.diagnosticWorkerToken
+                        || !accepting || !entryReady || savePending || sample.generation != generation
+                        || sample.decisionCalls != 1 || sample.decisionEnvironment != environment) return;
+                sample.decisionSelectionObserved = true;
+                sample.decisionSlot = slot; sample.decisionState = rawState; sample.decisionC0 = c0;
+                sample.decisionId = rawId; sample.decisionIdStatus = idStatus;
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    public static void observeDecisionCoefficients(int laneCoefficients) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            long token = diagnosticCurrent();
+            synchronized (LOCK) {
+                if (sample == null || token == 0 || token != sample.diagnosticWorkerToken
+                        || !accepting || !entryReady || savePending || sample.generation != generation
+                        || sample.decisionCalls != 1 || sample.decisionEnvironment == null) return;
+                sample.decisionCoefficientPath = laneCoefficients == 1 ? "selected_lane" : "fallback_zero";
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    public static void observeDecisionResult(Object environment, String result) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            long token = diagnosticCurrent();
+            synchronized (LOCK) {
+                if (sample == null || token == 0 || token != sample.diagnosticWorkerToken
+                        || !accepting || !entryReady || savePending || sample.generation != generation
+                        || sample.decisionCalls != 1 || sample.decisionEnvironment != environment) return;
+                if ("generated".equals(result) || "gate_off".equals(result)
+                        || "laneEquationC0_null".equals(result) || "laneState_null".equals(result)
+                        || "laneEquationC0_empty".equals(result)) sample.decisionResult = result;
+                else sample.decisionResult = "other";
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** Appends to the existing sr line after its original ssTick admission; never emits. */
+    public static void appendDecisionSummary(StringBuilder out, Object environment) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            long token = diagnosticCurrent();
+            synchronized (LOCK) {
+                if (sample == null || token == 0 || token != sample.diagnosticWorkerToken
+                        || !accepting || !entryReady || savePending || sample.generation != generation
+                        || sample.decisionCalls != 1 || sample.decisionEnvironment != environment) return;
+                String selection = sample.decisionJson();
+                if (selection.length() > 768) return;
+                out.append(" collection_session=").append(STORE.sessionId())
+                    .append(" collection_generation=").append(sample.generation)
+                    .append(" collection_seq=").append(sample.sequence)
+                    .append(" worker=").append(token).append(" selection=").append(selection);
+            }
+        } catch (Throwable ignored) { }
+    }
+
     public static void captureOutput(Object output) {
         NavSnapshot sample = CURRENT.get();
         long token = diagnosticCurrent();
         diagnosticPhase(token, 10, 0, 0);
         if (!beginCopy(sample)) { diagnosticPhase(token, 11, 0, 0); return; }
-        try { sample.output(output); }
+        try {
+            sample.decisionOutputObserved = true;
+            sample.decisionOutputMatches = sample.decisionCalls == 1 && sample.decisionEnvironment == output;
+            sample.output(output);
+        }
         catch (Throwable failure) { sample.outputValid = false; captureFailure(); }
         finally { endCopy(); diagnosticPhase(token, 11, 1, 0); }
     }

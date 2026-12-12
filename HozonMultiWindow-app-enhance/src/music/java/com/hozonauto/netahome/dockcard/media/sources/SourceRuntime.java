@@ -415,6 +415,8 @@ public final class SourceRuntime {
         if(handoff && observation!=null) observation.detached(seed);
         stopFollower(); closeBrowser(); SelectionGuard.reconnect(); cancelSeek();
         releaseObservers(cardLease);
+        View sourceRoot = root != null ? root : directoryRoot.get();
+        if (sourceRoot != null) SourceBar.release(sourceRoot);
         if(root!=null) { SourcePicker.dismissFor(root); if(attachListener!=null) root.removeOnAttachStateChangeListener(attachListener); }
         card=null; holder.clear(); boundRoot.clear(); attachListener=null; metadata=null; state=null;
         diagnosticLink=null; diagnosticTrace=null;

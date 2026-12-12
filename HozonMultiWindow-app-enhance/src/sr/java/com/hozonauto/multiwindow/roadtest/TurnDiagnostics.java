@@ -200,7 +200,7 @@ public final class TurnDiagnostics {
         }
         public void run() {
             try {
-                long[] io = RoadTestLog.ssDiagnosticCounters();
+                String sinkCounters = RoadTestLog.ssLogcatCountersBeforeDispatch();
                 RoadTestLog.ssLog("turn_diag", "v=1 process=" + owner.process + " thread=" + thread
                         + " stage=" + owner.stages[stage] + " detail=" + detail
                         + " identity=" + (tuple ? "property_tuple" : "unknown")
@@ -211,8 +211,7 @@ public final class TurnDiagnostics {
                         + " observed=" + owner.observed.get() + " suppressed=" + owner.suppressed.get()
                         + " lock_dropped=" + owner.lockDropped.get() + " rate_dropped=" + owner.rateDropped.get()
                         + " queue_dropped=" + owner.queueDropped.get() + " capture_failures=" + owner.captureFailures.get()
-                        + " io_failures_before=" + io[0] + " lock_contentions_before=" + io[1]
-                        + " rotations_before=" + io[2] + " rendered=unknown audio=unknown side_view=unknown");
+                        + sinkCounters + " rendered=unknown audio=unknown side_view=unknown");
             } catch (Throwable ignored) { owner.captureFailures.incrementAndGet(); }
         }
     }
@@ -399,7 +398,7 @@ public final class TurnDiagnostics {
         public void run() {
             SrStore s = owner.sr;
             try {
-                long[] io = RoadTestLog.ssDiagnosticCounters();
+                String sinkCounters = RoadTestLog.ssLogcatCountersBeforeDispatch();
                 RoadTestLog.ssLog("sr_display", "v=1 process=" + owner.process + " seq=" + seq
                         + " mono_ns=" + mono + " wall_ms=" + wall + " thread=" + thread
                         + " owner=" + ownerId + " owner_epoch=" + epoch + " stage=" + s.stages[stage]
@@ -411,8 +410,7 @@ public final class TurnDiagnostics {
                         + " lock_dropped=" + s.lockDropped.get() + " rate_dropped=" + s.rateDropped.get()
                         + " queue_dropped=" + s.queueDropped.get() + " slot_dropped=" + s.slotDropped.get()
                         + " cap_dropped=" + s.capDropped.get() + " capture_failures=" + s.failures.get()
-                        + " io_failures_before=" + io[0] + " lock_contentions_before=" + io[1]
-                        + " rotations_before=" + io[2]
+                        + sinkCounters
                         + " counters_at=write snapshot=non_atomic callback_link=unknown"
                         + " native_show_hide=unknown native_camera=unknown rendered=unknown");
             } catch (Throwable ignored) { s.failures.incrementAndGet(); }
@@ -484,7 +482,7 @@ public final class TurnDiagnostics {
         public void run() {
             try {
                 SrStore s = owner.sr;
-                long[] io = RoadTestLog.ssDiagnosticCounters();
+                String sinkCounters = RoadTestLog.ssLogcatCountersBeforeDispatch();
                 StringBuilder out = new StringBuilder(24576);
                 out.append("v=1 process=").append(owner.process).append(" seq=").append(seq)
                    .append(" op=").append(token >>> 48).append(" owner=").append((token >>> 32) & 65535)
@@ -500,8 +498,7 @@ public final class TurnDiagnostics {
                    .append(" rate_dropped=").append(s.rateDropped.get()).append(" queue_dropped=").append(s.queueDropped.get())
                    .append(" slot_dropped=").append(s.slotDropped.get()).append(" cap_dropped=").append(s.capDropped.get())
                    .append(" capture_failures=").append(s.failures.get())
-                   .append(" io_failures_before=").append(io[0]).append(" lock_contentions_before=").append(io[1])
-                   .append(" rotations_before=").append(io[2])
+                   .append(sinkCounters)
                    .append(" counters_at=write budget=shared_sr snapshot=sequential rt_events=unknown")
                    .append(" native_show_hide=unknown native_camera=unknown rendered=unknown");
                 if (out.length() <= 32768) RoadTestLog.ssLog("sr_position", out.toString());
@@ -544,7 +541,7 @@ public final class TurnDiagnostics {
         public void run() {
             SrStore s=owner.sr;
             try {
-                long[] io=RoadTestLog.ssDiagnosticCounters();
+                String sinkCounters=RoadTestLog.ssLogcatCountersBeforeDispatch();
                 StringBuilder out=new StringBuilder(18000);
                 out.append("v=1 process=").append(owner.process).append(" seq=").append(seq)
                    .append(" mono_ns=").append(mono).append(" wall_ms=").append(wall)
@@ -558,8 +555,7 @@ public final class TurnDiagnostics {
                    .append(" rate_dropped=").append(s.rateDropped.get()).append(" queue_dropped=").append(s.queueDropped.get())
                    .append(" slot_dropped=").append(s.slotDropped.get()).append(" cap_dropped=").append(s.capDropped.get())
                    .append(" capture_failures=").append(s.failures.get())
-                   .append(" io_failures_before=").append(io[0]).append(" lock_contentions_before=").append(io[1])
-                   .append(" rotations_before=").append(io[2])
+                   .append(sinkCounters)
                    .append(" counters_at=write local_losses_at=commit budget=shared_sr snapshot=sequential")
                    .append(" vehicle_event=unknown dispatch_acceptance=unknown rt_events=unknown rendered=unknown");
                 if(out.length()<=20480)RoadTestLog.ssLog("sr_observation",out.toString());

@@ -1,3 +1,45 @@
+## 2026-12-12 双版本源码及制品远端同步授权
+
+用户另行要求提交并远端推送源码和制品。沿既有私有 Gitee 源码仓、GitHub 制品仓分工执行，GitHub 延续 Draft Release 归档，不扩大公开范围；仅上传已验 AEP、schemaVersion=2 索引、说明与摘要。原 APK、作者凭据、VIN、台账及实车日志保持本地。
+
+本轮按已接收 source manifest、两包 producer tools 和本批 source delta 核对当前小件 pins，再纳入必要的 Python 直接导入依赖及交付文档。50项实际暂存变更包含前置公共实现，不等同于50项本批新功能；无关工作区改动保留。历史临时编译配置与桩另存可维护副本，冻结输入不改、副本未运行。原生成和出包结果继续复用，没有重生产、重复大件摘要、设备操作或新增单元测试。两包仍为离线验收通过、实车待验；正式归集、CURRENT、台账及发码预览继续停止。远端真实提交与上传回执另记 `docs/releases/l-common-baseline-20261212/`。
+
+## 2026-12-12 L131 首次终检失败：版本标签合同接缝
+
+session48551已取回真实工具1；final entry24656／runner33176、PowerShell native／wrapper均1，03:23:56结束。stderr定位原`verify_release.py:518`调用`release_contract.verify_versions:325`：runtime plan产品版本为`V1.3.1`，实际metadata文件标签为按包型命名的`V1.3.1-一`，描述首行仍为技能要求的`V1.3.1`。原函数要求这三处完全相同，触发`Product version differs`；没有final-verification.json。原退出码、raw与提取成果保留。限定两PID及直接children0，真实byte lock加解关闭，失败释放helper native／PowerShell0，回执`l131-final-execution-r1/release-receipt.json`。
+
+主线仅准备final-label-r2恢复候选：冻结原包、metadata、plan、binding、12tools和实际发行时间均不改；在内存helper中精确核原plan/meta全值及`V1.3.1-一`标签，只向原完整版本检查传入标签字段的deepcopy投影，仍执行其全部条件。另用fresh VERIFY_AUDIT隔离输出，原AUDIT输入来源不变。129条原断言相对已审变换表达式及顺序全保留。静态准备native／PowerShell0，subject seal `1a1eea74c2d3dbbf5b28ed6fed5c40d8302ba2b0dda70a18705c9d0fd7c3c04f`，已交原可见独审，仅核该接缝、必要runner及接收路径；尚未重跑final，不生产新包、不删除旧失败。
+
+## 2026-12-12 L131 生产接收成功，同件独立验包阶段记录
+
+session81715真实工具0；builder18988、entry31424／runner4316、PowerShell各层均0，结束02:59:17。`receive_131_stage.py producer` native／PowerShell0，限定三PID及直接children0，真实byte lock加解并关闭，生产写窗释放。四件已生成，L131 AEP为`多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-0245.aep`，207632042B／SHA `64e3eca0c5f24cedd3cff300b2446b48a552256ef22cd910cf04752f15a9462f`；APK 207599850B／SHA `b0c274df5fa0de10bda72ae791f0fdb1c871cc034e9999ec9781d34f2fd35f4d`。只读取同次AEP小记录，不另做大件hash。主线接收为`l131-producer-reception-r1.json`。
+
+随后按当前freeze单次final授权启动原已审`verify_131.py --execute`，session48551／entry24656，仅同件final-only。保留原verify来源与四处受审内存变换，不称原字节未变直接执行成功；最终报告、独立结构退出码及四件接收仍待真实终态。未重生产121或131，未执行归集、设备、发码、清理、Git或远端操作。
+
+## 2026-12-12 L131 r5 已接收，原完整入口阶段记录
+
+主线实际读回r5独审报告`6c54733952daf49f286cd22cd7bad0040a46299151d241c9c9c551623d8a38f2`与四事实全SHA，blockingOpen为空。新授权绑定当前freeze，session81715／entry31424／runner4316。实际发行时间为2026-12-12 02:45:41；TEMP三写probe、process-preflight18428、argv-probe26472均通过，冻结输入核对结束后才启动原builder18988。原stdout已依次记录runtime、apktool-build、apk-sign、apk-check、aep-create、aep-check完成；截至本记录尚待builder真实终态与输出回执，不能把阶段日志代替接收成功。未运行final、归集、设备、发码或Git操作。
+
+## 2026-12-12 L131 启动 r2：精确 audit 路径恢复
+
+r4 四份独审事实已由主线接收。02:37:12 启动的 entry27492／runner34368 均真实退出1；process-preflight29948、argv-probe32636均0。失败在 `producer_outputs.load_contract` 的原 audit 名称门：buildId允许点号，但audit只允许`release-[A-Za-z0-9_-]+`，因此含`05.33.33`的audit被拒。尚未启动原builder，未回编译、签名或生成APK/AEP。限定四PID及直接子进程查询0，build-work及真实锁未产生。原raw及runner终态保留在主线 `l131-producer-execution-r2`；外PowerShell finally使用不兼容的`Split-Path -LiteralPath/-Parent`，工具退出1且原powershell-exit未写，另存startup-failure-receipt，不补造成功回执。
+
+最窄r5保持buildId、identity、metadata、已装配37叶和所有源码不变，只将audit改为`release-multiwindow-full-053333-20261212-lyrics-feedback-131-full`，loader精确绑定同一binding及唯一新路径，原producer输出门不改。同步work/sign/receipt/TEMP及必要工具／合同引用；r4事实、runtime、started、launch-time与execution全部保留。材料命令native／PowerShell0，新freeze `1631feddb3d781895a80ceca05da1f4dab4afc7e8b3de18b719a3f10a73afa92`，交原可见独审仅核该路径增量及四事实。未重装配、重生成或重生产L121；此处尚不签未来131出包成功。
+
+## 2026-12-12 L121 终检接收与 L131 候选主线接管
+
+L121 `final-identity-r4` 独审已实际接收，唯一终检 session93469、verifier392／runner32160 于02:02:18真实成功，工具、verifier、runner与PowerShell各层均0。修正仅投影旧 plan 中身份资产 after 摘要，再调用原完整归档算法，原产物与计划保持。主线 `receive_121_r4.py` native0，接收四件与三DEX共11,855类，报告SHA `2e7a1c9a45946a3a09fa89e8d21d3e6307a442289796397d1174182d8dec5d5f`；限定两PID及直接子进程0，原byte锁真实加解并关闭，写窗释放。旧失败及各层退出事实保留，不重生产121。
+
+L131 原准备会话因两次 PowerShell 辅助错误停在合同模板及空 run 目录，主线撤回其写窗后接管。主线两条材料命令实际 native0，生成37叶装配合同、51功能叶、新身份与131专用完整 argv／env、launch/final 入口。首轮 freeze 为 `2b72715464e4f0fdb262e392596a202f6e628b4a6a3e8026fa05d0d5d7576f5c`；它是静态候选，未安装、load、构建或验包。原独审可见会话已接收，首 blocking 为 required 中 direct121 工具与实际131工具 pins 不闭合；冻结原件待有限审核收口，未造 accepted。121释放前不改两项维护Java。
+
+本次接续另有三项定点只读路径错误：维护根不存在 AGENTS.md、生命周期 choice 漏了文件名中的 l131 前缀、consumer-map 误放 package-prep 查询。错误原输出保留，准确父目录与已知绝对路径修正后继续；这些不是产品、builder 或 verifier 失败。未设备、归集、发码、Git或远端操作。
+
+121释放后主线仅应用既审两Java生命周期patch，实际hash等于候选SourceBar `6870ca…fc45`、Runtime `416d34…218`，沿25类逐方法生成接收不重生成。首次行内Python摘要观察因Windows argv双引号丢失发生SyntaxError native1，随后只替换受影响观察为PowerShell原生Get-FileHash精确比对，wrapper0；不是产品编译失败。接收见主线 `lifecycle-source-applied-r1.json`。131静态首轮另发现capture文件名仍为direct121、原R7后继读取direct131，已通知独审一并收口，未提前运行候选。
+
+131 r2两blocking关闭，r3仅补描述V1.3.1首行及易读更新，原历史正文与其他字段保留；独审实际CreateNew四事实，主线读回全SHA后接收。`assemble_131.py --execute` 实际native／PowerShell0，37叶（36类+identity）有前像保留，51功能叶核对通过，新loader864fa…已安装；parent active binding原SHA保持。未重复OEM解包或全量生成。
+
+131首启动entry13656／runner33020于02:24:45各层真实1；process-preflight30864为0。未到capture、argv-probe或producer，started、runtime、launch-time不存在。根因是PowerShell预检自动创建尚不存在的audit/temp，随后audit.mkdir拒绝。唯一隔离最小观察`launcher-diagnosis-r1/result.json` child0、明确before不存在／after仅temp，未运行候选。限定三PID及直接子进程无匹配；build-work与锁从未产生。原空audit与execution移动保存r3-preserved和execution-startup-r1，四旧facts原字节保存；不删除失败。r4仅移动原预检调用至显式audit/temp创建+probe之后，冻结及必要事实链同步，交原独审做该增量，未自动重启。一次事实存在性只读命令误将foreach直接接管道而ParserError1，修正仅该观察为先赋值再管道0，不属产品失败。
+
 ## 2026-11-26 三包本地流程验证接收与维护数据收尾
 
 音乐包同成品验包10:17返回0，完整包12:15返回0，均只构建一次且builtAgain=false；独审与主线接收已落。完整3DEX共11,364类、258功能类、305允许输入变化，308canonical比较通过；音乐3DEX共11,340类、238功能类、26精确排除及21公共F10类通过。原签名、16K对齐、运行库/native及AEP检查通过，runtimeVerified仍false，保留54/88外部继承提示及平台/信封边界。SR沿用此前已接收实包与统一流程验证，不重复构建。
@@ -1493,3 +1535,114 @@ VIN已有包型查询原先只输出名称与授权/激活状态，丢失交付�
 ### 2026-12-01 集中整理实际收口
 
 用户要求两小时内优先整理.work/patches、豁免中央成品。本轮08:13开始，09:14完成主力及残余归位：10组实际删除861,778文件、19,722,794,133逻辑字节；末次E盘可用33,129,111,552字节（30.854GiB）。765项历史目录/文件同卷隔离保留全部原件，隔离计零回收；原O/CSV记录路径和例外。唯一维护源、legacy121所选provider/资源、OEM库存、签名原件和中央成品保持。末端796处引用/423唯一文件无缺失或越界；当前六套成品24文件存在/大小匹配，无新构建或包hash。四个候选新增类不属于旧inputs前像，本轮未触及。三个OS拒绝移动、四根reparse和原工具策略拒绝的小项明确原地保留，未改ACL或换API绕过。清理结束后的历史跟踪路径退休与现行说明由根精确提交；源码迁接此前已推送Gitee ac7e001171abb9ea30d7d3ad2ff0a6752863721d。
+
+
+### 2026-12-01 下一步适配有界解析与双版本对照
+
+沿当前工作区规则及app-enhance执行，无全盘审计、旧事务重跑、构建、单元测试、发码或设备操作。读取CURRENT.currentByTargetProfile确认六项选择，131套餐一为204000000；保留CURRENT、台账及码文件的既有改动。
+
+用户指定状态栏布局参照131原厂交互；本地主线及三个仅读子任务完成音乐、非音乐桌面、原厂状态栏的拆分核对，主线复核原生让位方法和布局选择，并安排独立复核三份发行记录的时钟输入差异。131状态栏基线包名/版本/ABI和单件SHA已核，参考解析未当作已适配。
+
+121full153600/music153602已选provider承接时钟delivery归一、网易v4与匿名数值诊断；131full204000对应绑定输入未全部对齐，当前共享Java也存在同步边界。不能回退121 provider或笼统宣称两版全部修订相同；本轮没有重新提取最终DEX。完整证据和下一步顺序集中于E:/muwindown/docs/旧版适配/双版本功能差异.md，原矩阵和音乐对照已补当前说明，历史原文保留。未改业务源码、原件、冻结记录、成品、正式账或CURRENT。
+
+用户后续希望独立实施放在侧边栏可见对话，由主线拆解、排期、分发、监督及接收；本轮前三项使用子代理完成仅读核查，后继具体实施按明确范围分发，避免同一共享根多writer。
+
+### 2026-12-01 音乐时钟、网易成员与131正式生成接线
+
+本轮唯一维护根为 E:/muwindown/HozonMultiWindow-app-enhance。在维护 Java 中将 McLyricEngine.onProgress 的回退/跳跃比较统一改为先归一化 raw + (playing ? max(age, 0) : 0)；setPosition 使用归一值，历史采样仍保留 raw 和 receipt。恢复精确音乐输入中的 AnonymousOemDiagnostics.java、OemNeteaseMembership.java 并同步原调用/接线。网易 v4 仍以 v3 membership、explicit choice 和可观察 enabled 转换为证据，缺失意图不默认补 source 8；不以 selected、Binder UID 或邻近 metadata 推断匿名来源。121 保持既有 host/provider 文件不动。
+
+首轮全量正式生成 exit 2：SourceDirectory.java 对 121 候选新增、而 131 当前基线没有的 MusicHostAbi 作直接 Java 静态引用，Javac 因此无法解析。核对 121 候选中的 LEGACY_OPEN=true 与 131 输入后，将共享 Java 改为可选反射读取；该 ABI 存在时保持 121 开关语义，缺类时返回 false。未添加 121 专用 Java 源或 compile-only stub。
+
+选源同步后 music 源 47 个、含共享诊断的既有选择 50 个，计入独立 timing overlay 为 51；full 维护 feature 源 56 个。production.scope-source.json 纳入两个新增 Java 源并同步本轮受影响摘要；音乐 SOURCE-DECLARATION、feature inventory/registry、profile 计数及音乐 profile 的 preserved-host 摘要与当前文件一致。
+
+原入口和实际退出码：
+- E:/WorkBuddy/resources/vendor/python/python.exe scripts/source_layout.py --check：最终 exit 0（56 feature、2 logging、58 条源码记录）。
+- E:/WorkBuddy/resources/vendor/python/python.exe scripts/regenerate_features.py --config metadata/feature-generation.json --install --isolation-mode legacy：修正前 exit 2，report .work/feature-generation-oa2s4y7y/report.json；修正后 exit 0，report .work/feature-generation-r1qgei_j/report.json，SHA-256 428b9d8db787c5bb0cf71ee8527ba68f8e98c166740e1810db5e7466c4ddc1cd。
+
+最终报告 status=passed、inputsUnchanged=true、56 个编译源、266 个 DEX 类、unresolved class 0、静态错误 0、compile-only stub 未进入 DEX。88 个继承宿主成员仍由静态报告单独记录；检查器边界不覆盖 ART/设备运行时验证。生成的 McLyricEngine、SourceDirectory、AnonymousOemDiagnostics、OemNeteaseMembership 四个关键 smali SHA 与 report 匹配；两个诊断/成员 helper 的输出 SHA 分别与 121 generated-target-map 中既有 hash 一致。McLyricEngine smali 已核归一值参与回退/跳跃比较并传入 setPosition，匿名数值诊断调用共 5 处。
+
+本里程碑只生成并安装 smali 到本地 target/decoded/smali_classes3；没有完整 APK 出包、CURRENT/台账/码更新、ADB、设备安装或播放、提交推送及单元测试。没有重提最终 DEX，也不宣称歌词闪烁根因闭环。设备运行时行为、完整出包和实车验证留待主线验收及后续明确步骤。
+
+审查材料保留于 .work/music-sync-20261201/、.work/feature-generation-oa2s4y7y/ 和 .work/feature-generation-r1qgei_j/（失败诊断、源码布局记录、成功报告与生成中间物）；未做清退。待主线审查并确认不再需要复现/回退证据后，才按现行清理流程释放。
+
+### 音乐适配 writer 释放状态（本机 2026-12-01 20:47:42）
+
+本会话已停止写入维护源码、metadata/isolation/production.scope-source.json 和 target/decoded；本轮正式生成、源码布局检查、Javac/D8 任务均已结束，共用生成槽释放。只读进程快照未发现命令行匹配本工程 source_layout.py、regenerate_features.py、feature-generation 临时目录，以及相关 Javac/Java/ADB/APKTool 的运行进程。target/decoded 保留四个本轮音乐生成候选 smali，供主线审查。当前没有启动中的下游消费者；后继消费者是主线审查后决定是否继续正式打包与最终对照。本轮没有替新 LCC/NNP 命名任务修改源码，也未替主线发消息。
+
+### 2026-12-01 歌词多源顺序回退（维护源码候选）
+
+此前 1.3.1 正式包的在线搜词客户端只有网易查询；“＋”中的 QQ、酷狗、酷我等是播放器接入/发现选项，不是各自的在线歌词检索实现。本轮在共享 HistoricalLyricsClient.java 中增加 LRCLIB 独立歌词库作为网易之后的回退，外部播放器会话/原厂会话歌词仍优先；若已有时间轴歌词则不继续外查，网易纯文本会暂存并继续查 LRCLIB，优先采用可同步版本。标题和歌手规范化一致、时长差不超过 8 秒才接受；多版本用专辑名消歧，仍歧义则拒绝。每曲只发一次 LRCLIB search，使用独立限速/服务冷却、固定域名 HTTPS、取消令牌及有界响应；请求只带曲名/歌手，不带播放器账号、Cookie 或授权信息。
+
+源码布局检查 scripts/source_layout.py --check 通过。正式生成入口 scripts/regenerate_features.py --config metadata/feature-generation.json --install --isolation-mode legacy 最终退出 0；报告 .work/feature-generation-bffsgkzs/report.json 状态 passed、输入未变、56 个 Java 输入、266 个生成 DEX 类、未解析类 0、静态错误 0、已安装到 target。公开接口格式烟测使用固定公共曲目名，返回 20 条候选且字段包含曲名、歌手、时长和歌词，无用户正在播放曲目数据参与。按本轮生成摘要同步 production.scope-source.json 的现有 Java 输入及 generation/assembly 两个目标类记录；源码/目标 SHA 分别为 1438bfeeea842b8e0987d8f6aed8b5b63b280b286594f6e60b62ba55a831996d 与 093dbca06a0e265fcbbf47c3caadf67fb10769b5a0af6dba3b813788c8cad935。
+
+本轮只更新维护 Java、其生成 smali、支持范围说明、工作记录及精确输入清单；未重打/签名/封装 APK/AEP，未运行 ADB、设备安装或播放，也未提交/推送。LRCLIB 仅存在于本轮维护源码候选；需正式构建后才能确认发行包与车机实际包含该源。本工程 app-enhance 规程禁止新增或运行单元测试，本轮未新增/运行单元测试。
+
+
+### 2026-12-03 L 双版本交付外名检查补记
+
+本轮 L 两版套餐一已完成离线构建与同件内容接收，但交付时漏执行既有 AEP 外名规则：121 外名沿用 skill 的套餐显示标签而漏系统版本和“一”，131 外名漏“一”。构建成功与命名归集、报告验收须分别确认，不能把原 producer/skill 标签当作人用外名已迁接的依据。外名纠正由原工具 owner 按同字节流程处理，本条不宣称其归集事务已完成，也不改历史冻结记录或包内容。
+
+唯一命名依据为 [工作区规则“短路径与可读命名”](E:/muwindown/docs/工作区规则.md)，2026-11-30 原文：
+
+> 2026-11-30用户最终更正成品命名：系统版本指映射后的V1.2.1或V1.3.1。AEP文件名保留应用、车型、该系统版本、包型及真实发行日期时间，不加入固件号段；full包型在文件名中仅写“一”，SR增强、音乐增强仍分别标识。示例：`多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1130-1536.aep`。产品显示名与人用目录仍为套餐一（色带+三方音源及歌词）。固件适用范围另记兼容资料。此规则取代此前误加固件号的命名定义。
+
+后续交付沿该规则核对实际 AEP basename 的应用、车型、映射后的系统版本、包型及真实发行日期时间；full 的包型字段必须是“一”，部分功能包分别为“SR增强”或“音乐增强”，不得以产品显示名替代。原工具 owner 完成同字节改名和索引、sidecar 定位、台账原生链接、GUI 查询迁接并回报后，交付报告再确认正式入口。报告不能只写构建成功或引用旧 skill 标签。
+
+本轮最终交付报告必须同时列出并按原工具 owner 实际回执确认以下两个正确地址；这里列明应交名称，命名迁接完成状态以该 owner 的回执为准：
+
+- V1.2.1：[多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1202-2141.aep](<E:/muwindown/HozonMultiWindow-app-enhance/out/1.2.1/full/多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1202-2141.aep>)。
+- V1.3.1：[多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1203-0722.aep](<E:/muwindown/HozonMultiWindow-app-enhance/out/1.3.1/full/多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1203-0722.aep>)。
+
+本条仅补交付检查；不重封、重建或重复验包，不改 metadata、工具源码、活动 scope、CURRENT、台账及历史冻结证据。
+
+### 2026-12-09 L r7 原入口接续与生产审核
+
+用户明确要求将 L 多源歌词改动出包供车测，并再次指定严格遵守 `C:/Users/W/.agents/skills/app-enhance/SKILL.md`。主线已加载技能、SOP、AEP、签名及 metadata 资料；集成 writer、独立生产 reviewer 与低思考 builder 均收到相同要求。沿工程原 `build_aep.py` 生产路径，不新造 AEP 封装，不生成作者或 APK 签名凭据，不新增或运行单元测试。最终签名 APK 的 DEX/runtime/原组件入口、ARM64、16KB、资源、签名及 AEP 生成自检和独立结构检查继续保留。
+
+本次接收源码 freeze `f8634f0f89aec0bc16250d526c171e708b6ea55d8acc6600603f459c6f84149f`，源码独审 `c4bdecabca9a97609a0b882fdf0b71f2049385add0df0417279e1b138c034215` 已再次实读吻合；源码结论为静态 PASS_WITH_CONDITIONS，未证明网络取词、429 动态重试、Android 或实车效果。
+
+真实角色与授权范围已写 `.work/lyrics-mainline-production-20261209-r7/delegation.json`（工作区根下），SHA `c898b4e6a4bd9e0f9f229529bbe4e87d9d91f7a6c87bb2fb948e33f0bbc1982a`。集成会话 `01a2550a-863c-7be3-be40-8f653c033ebb/local` 准备完整输入及最窄 direct 接缝，独审 `01a25600-ebb6-7e41-9e3a-79a1a4487c0b/local` 核实际控制链和验收保持，builder `01a255f9-72c4-7ae2-ac7a-b1c422cf3f5c/local` 已确认就绪。该角色分配不代替独立生产审核或最终冻结接收。
+
+原 direct121/131 验收分支不进入通用隔离 phase authority/verify_handoff；本批新输入仍须绑定真实独立 review、合同、capture、producer receipt、工作/签名快照和锁释放，并保持原最终同件验收。此前 music 缺少的 46 项有 515 个精确 SHA 匹配候选，逐项按旧发行基线与 L 来源选择后独审；131 music metadata 明确作为新输入审核。完整包可先行，四消费者完整构建保持串行。当前尚未 L full、签名或生成新 APK/AEP，未改 CURRENT/台账，未 ADB、安装、发码或提交推送。原始命令与后续实际退出码按各任务窗保留，出包后另补同批四件大小、摘要和最终检查范围。
+
+### 2026-12-12 L121／L131 共同基线实施接续
+
+用户授权实施 `specs/l121-l131-common-baseline/spec.md`：L121 验证本批已有成品，L131 使用自身 OEM／专用适配与元数据，复用同源公共修复和原 `build_aep.py` 出包。主线 T3 `b8b3ed04-dee9-4eb0-8bb7-1c6a0f925fdc`，host local。继续遵守 app-enhance，不新增或运行单元测试；collection 安装／执行、CURRENT、台账、preview、设备、实际发码、远端发布及清理仍停止。规格明确把 Git 提交与推送列在范围外，优先于 implement 技能默认收尾要求；本批保留工作树，不提交或推送。
+
+L121 构建 `multiwindow-full-stock30814-20261211-lyrics-feedback-121-full` 已由原 producer 完成，native／wrapper 均 0，发行时间保持 2026-12-11 20:57:00。APK 188909050 B，SHA-256 `2cdda2590ada935e74af062f1ed2130f3a383b2f52e4d55337bf14723ce9e464`；AEP 188914931 B，SHA-256 `f3b437ca5b21b22e8448d434547b9fea84864095af21e710cd6f8e1927d6719b`，当前地址 `out/多窗口桌面-哪吒 L（EP32）-V1.2.1-2026-1211-2057.aep`。未重生产或重复大件摘要。保持原作者、`com.hozonauto.multiwindow` 增强身份及 vin 激活方式，未实际发码。
+
+独立验包首次 PID10928 native1 为历史宿主快照路径与实际 DEX 分区不符；第二次 PID25824 native1 为 `binding.buildTime` 字段读取故障。两次原 raw／分码及进程锁释放保留，不当作产品断言失败。新 `final-schema-r2` 仅对原验证源码作三处已独审的内存变换：绑定真实宿主路径、隔离验包输出、强核发行时间读取。129 条原断言保留，128 条表达式及顺序不变，唯一319比较右项换 helper。原源码 SHA `02917a42d55dc591f7c75840427e88a4f6d09f83859e15fa5f9efd42cdb9fa34`，变换 SHA `43efbb51cc3833a7ff6f5bab3c981ca390a12735143f1031d99dfd42c838f062`，不称原脚本字节未变直接成功。
+
+原可见执行会话启动前把待传入子进程的环境与尚未应用的父环境错误比较，未启动 verifier；保留原 PS1，verifier native 为 null。其后 provider 401／容量失败，主线撤回该窗启动权限后接管。预检修正只核实际传给 Popen 的环境，保留子进程内部检查；TEMP／TMP／TMPDIR 真实写 probe、原 byte lock 加解、进程排他和原生 argv 回读通过。2026-12-12 00:03:13 实际启动唯一 verifier PID23936／runner22764，session97365，证据 `.work/l121-mainline-succession-20261211-r1/final-schema-r2/execution`（工作区根下）。本节写入时仍在途，尚无终态，不以空日志判成功。
+
+公共输入对照限定于已有 268 个生成类清单，命令 `compare_common_inputs.py` native／PowerShell 均 0；结果 `common-input-comparison-r1.json`（同一主线工作根）。216 字节同、38 经原 smali 归一化相同、14 有内容差异。六族38类以外只有 SourceBar、SourceRuntime、SourceCard 三类不同；前两类包含公共释放修复，已通知131准备 writer纳入映射，SourceCard 保留版本专用资源适配。此观察仅针对当前装配输入，不代替最终 APK 或运行验证。L131 准备 writer仍只持新根 metadata／映射／recipe／freeze 写窗，未装配或生产；旧 overlay 观察错路径已限定修正，不重做已过步骤。
+
+用户易读草稿已写 `docs/L双版本共同基线更新公告-20261212.md`、`docs/L双版本功能日志-20261212.md`，明确在途与实车待验。歌词诊断最多3份、每份512 KiB，外部存储 `Mutwindown/lyrics/lyric-events-{0,1,2}.log` 需单独取回；尚未证明原导出ZIP自动收录。无歌词全文、上游ID、私钥、令牌、完整VIN或激活码记录。最终双包身份、产物引用、成品验证结果及共同基线结论在实际结束后补记。
+
+00:34:02 补记：PID23936 实际 native1，runner22764／wrapper 均 1。原 stderr 的真实失败为 `verify_release.py:333` → 原 `logcat_final` 禁止歌词诊断 owner 使用 `Ljava/io/`，与已授权 v12 bounded journal 冲突。它是旧验证策略冲突，不能描述为已证明歌词功能失败。限定 PID／父及直接子进程查询为 0，原 byte lock 实际非阻塞加锁、解锁成功且句柄已关闭；`final-schema-r2/execution/release-receipt.json` 保留原始事实。未重生产。
+
+01:02 接续：`final-journal-r3` 独审 accepted，review SHA `4c8900f39f139536d7afff9b75a7205be62219f0d3575e852f999cf875982762`、subject seal `4878da434a9a4e813bd6b6598fa23e1f627b613af458e8ebc7a5d162f232082d`。只给歌词 owner 两个 journal 方法及六种类型设置有界例外，原完整 logcat 函数与三非歌词策略保持。129 原断言保留，唯一时间比较右项沿已审 helper；新内存变换 SHA `628b9cd96ae265a2273929f942639c362becea90b823d3ecf3d45c1eb24694ac`。主线 CreateNew grant 后唯一启动 runner22552／verifier21464，session90660，process-preflight17836、argv-probe16000 均 native0，TEMP/锁/环境核对通过。此补记时仍在途，无未来成功结论。
+
+L131 A/B 准备交件已实际读回并核五份小件 SHA；准备命令 native／wrapper0，未装配或生产。38反馈叶来源已接收 r2，34替换／4不变。SourceBar／SourceRuntime 两项实际较新来源与121 parent expectedInputs、baselineProviders、当前装配及比较记录四者一致；主线在 `l131-lifecycle-source-choice-r2.json`（同一主线根，SHA `ed90e7a065f89055137c70c4232271491805e37dda0f4ce578a317125a9ea134`）记录来源选择，命令0，未复制。维护源码同步待121 verifier释放，避免改变在途冻结输入；131 writer仅准备新合同候选，不改共享 loader／binding／decoded。SourceCard仍保131专用资源映射。
+
+01:26:06 真实终态补记：r3 verifier21464 native1、runner22552 native1/wrapper1；session90660工具0，但PowerShell LASTEXITCODE空且wrapper结果字段null，外层0不作成功。真实失败在verify496→release_contract1293，`assets/lyrics-build.json`旧计划after为`b5e589c2...`，本批binding.identityAsset、装配及最终签名APK实际均`dc4013e5...`；旧比较APK无该entry，before null正确。根因是prepare_templates继承parent计划后未更新这一身份项。原件不改，未重生产；限定PID21464/22552及直接子进程0，原byte锁实际加解并关闭，释放回执`final-journal-r3/execution/release-receipt.json`。新`final-identity-r4`仅准备精确内存投影候选，独审待收，未启动终检。
+
+生命周期两轴补审已实读接收：Spec SHA`6dc2292051a2bbefc2ddd547999dbf06498ef09e91f5f79f4265347f0ccad7fb`，Standards SHA`ba6e1a8c6a0474301b2d1d76e5b774a89d1e7728ecd0780a58e9a4962860af1a`，均无blocking。隔离两源最小生成三条命令native0，25类；原整体比较exit1保留，逐方法及类外字段复核全部一致，差异为全类标签跨方法重用导致的归一化编号。补充接收`lifecycle-generation-reception-r2.json` SHA`2d2f3b327582aa09e10feaefe5665bead7bf0c75e45e7f2026011074f8f64382`，native0，未修改维护源或安装。L121后续终检仍消费原冻结，因此维护Java继续不动；L131复用已接收smali候选，不重生成全量。
+
+03:39 接续实读：L121 已在02:02:18完成既有成品终检并释放，接收 `l121-final-r4-reception.json` SHA `85d6ee6998189da7a999ef3c03d4b0f6c70317d4ec6cd58fabdcf3713e96553e`，未重生产。维护两项生命周期源已在释放后应用，L131复用已接收局部生成，37叶实际装配及51功能叶核对完成；ABI受影响检查缺失／错误均0。L131 原builder18988仅生产一次，于02:59:17成功结束，entry31424／runner4316／PowerShell／工具均0，真实发行时间02:45:41；`l131-producer-reception-r1.json` 已接收并释放。
+
+L131 首次final entry24656／runner33176于03:23:56真实1，失败为原 `verify_versions` 把 `V1.3.1-一` 文件标签与 `V1.3.1` 产品版本要求全等；未生成终检报告。原raw与真实退出、限定PID及直接子进程0、原byte lock加解关闭证据保留于 `l131-final-execution-r1`，不据此宣称歌词业务失败。`l131-final-label-r2` 仅对原verify内存增加输出隔离和精确版本label投影，先核原plan/meta全值、SHA及各自真实版本，再调用原全部版本条件；相对已审131变换的129条assert表达式与顺序全等，原AUDIT读取／ROOT／__file__保持。
+
+独审交件 SHA `d4ec36f517dbc33cc3717509337a466b32ca2205556aa4a14eebef01bc862835`、review SHA `d025ca2f8e3c7333a9b78b3166b7c93217c99f55315103fb229df472dd4cf533` 已实际读回。wrapper `0ad85413ddd851894d4e31ef334ce50699bb5cd3ceebecbab3dbd97fd4cca710`、subject文件 `c2a18ece83cd8a7124f962047b157b1a91c75e9a83c8d1969fdd019831ed6e33`、runner与receiver均实核指定pin；subject seal `1a1eea74c2d3dbbf5b28ed6fed5c40d8302ba2b0dda70a18705c9d0fd7c3c04f`。唯一单次grant只授权final恢复，生产与collection均未授权。entry932／runner23972、session6705已实际启动，`l131-final-execution-r2/preflight.json` 记录process及argv探针native0、TEMP三项可写与原byte lock释放；目前尚无completion／新报告／退出终态，不能预填成功。所有本节相对路径位于 `E:/muwindown/.work/l121-mainline-succession-20261211-r1`。
+
+### 2026-12-12 L双版本共同基线最终收口
+
+L131唯一恢复终检entry932／runner23972、session6705于03:57:49成功结束，实际entry、runner native／wrapper、PowerShell及工具均0，stderr 0B。最终报告 `E:/muwindown/HozonMultiWindow-app-enhance/.work/release-multiwindow-full-053333-20261212-lyrics-feedback-131-full/final-label-r2/final-verification.json` SHA `42521bd5e022610adcc62bd17947ebaef2c8f6907ba9dc4dc574f49dc2150956` 已实读，与completion引用一致。report exitCode／independentStructureExitCode0，currentInputMapEqualsProducerRecord／identityAndCompatibilityUnchanged／historicalOutUnchanged均true，runtimeVerified false；3DEX共11,377类。原验证源码SHA `02917a42d55dc591f7c75840427e88a4f6d09f83859e15fa5f9efd42cdb9fa34`、最终变换SHA `77522da0ab69e4bc0f1bed007de9bdbda5efdc8d41cf41ad157847521fa337e4`，不能称原脚本字节未变直接成功。
+
+L131四件已接收，buildId `multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full`，真实发行时间2026-12-12 02:45:41。均在维护根out：APK 207599850B／SHA `b0c274df5fa0de10bda72ae791f0fdb1c871cc034e9999ec9781d34f2fd35f4d`；AEP `多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-0245.aep` 207632042B／SHA `64e3eca0c5f24cedd3cff300b2446b48a552256ef22cd910cf04752f15a9462f`；同buildId发行JSON 2187574B／SHA `c6b1e925775153af6fcef8bba4f92344e335beb6118a3fa2f2a481410785ada4`；aep.json 1252B／SHA `ef1f5e6fd670099313dc89b8ecd3687cd733309329f6d8a00ba5a8853963cd84`。生成自检payloadVerified及apkSignatureVerified true、envelopeVerified false；独立structure0。作者、稳定enhancementId及VIN模式保持。
+
+主线预先定位外PS回执键名与原receiver不一致，没有运行原receiver制造可避免的KeyError。只新建 `receive_131_final_schema_r2.py`，SHA `6b40f8ccb1c93363723162ebeed02c85c107cc0f7ccedf447ddf6d1fbf47bd84`；原receiver SHA `113822d057293def760e0bca87c71baf658d0faf427696edb6e3a8e2687220ee`不改。独审交件 `E:/muwindown/.work/l131-lyrics-feedback-20261211-r1/independent-review/l131-reception-schema-r2/delivery.md` SHA `5393d3e5576d324262b215bf6d55dbe5158ea74997706ecc7ee0d4c46af73292` 已实读接受，静态native／wrapper0；唯一内存字段名替换后原17条接收断言顺序保持，报告／退出／大小／binding／PID／byte lock流程继续执行，transform SHA `b636f015b760106e8c31de3180e2b5f8a60006d46ce115eedb4d47f1a3caa92f`。原PS回执保留；adapter实际native／PowerShell／工具0，未执行verifier或producer。接收 `l131-final-reception-r1.json` SHA `3f5c7f8a442e3a97ec0b06169bbf65ad52753b5e62b6632ba9610057bdbcaa74`，附加schema receipt SHA `b6b61732ffcbb3eddbf2c078346250cba74f43ebccb0d9d1e476cb8e31b5048c`。限定932／23972及直接子进程查询0，真实audit/build-work/aep-build.lock非阻塞加锁／解锁成功且句柄关闭，写窗释放，不宣称全局无进程。
+
+`receive_common_baseline.py` 实际native／PowerShell／工具0；已接收共同基线 `common-baseline-reception-r1.json` SHA `fa1d7f3e532ded7c12897819f0ae3a92fb165ccfecd2bd6825205c9d8d66912d`。268公共生成类中252同字节、15继承canonical等效、1为SourceCard版本资源适配；sixLyricsFixFamiliesAligned／twoLifecycleFixesAligned／allExistingFullFeaturesRetainedByPerPackageFinalChecks／nextFeatureBaselineReady均true，runtimeVerified false。OEM／宿主／资源／Manifest／兼容条件、L121历史SR补层与L131绑定、发行时间及DEX布局保持各版本边界。L121没有重生产，L131原builder只生产一次，没有重复OEM解包、全量生成或大件hash扫描。
+
+本地主线出包报告、用户更新公告与功能日志已按真实终态更新，列双包地址、四件大小／摘要、各层退出、共同基线、诊断取回与实车待验。继续未新增或运行单元测试，未collection安装／执行、CURRENT、台账、preview、ADB／安装、实际发码、完整信封解密、远端发布、Git提交推送或清理。旧v2–v11分析器兼容缺口仍为继承限制，不据此改包。最终交付为两个离线已验证本地包及共同开发基线，未宣称正式发码工具接入或实车成功。

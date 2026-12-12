@@ -18,6 +18,7 @@ import org.json.JSONObject;
 public final class SourceDirectory {
     private static final String STORE="music_sources_v1", ORDER="ordered_keys", SELECTED="selected_key", MEMBERS="managed_apps_v2";
     private static final String OEM_MEMBERS="oem_members_v3", SELECTED_IDENTITY="selected_identity_v1";
+    private static final String NETEASE_CHOICE="netease_explicit_v4", NETEASE_ENABLED="netease_enabled_v4";
     private SourceDirectory() { }
     static Object field(Object value,String name) throws ReflectiveOperationException {
         Field f=value.getClass().getDeclaredField(name); f.setAccessible(true); return f.get(value);
@@ -30,6 +31,13 @@ public final class SourceDirectory {
     }
     static SharedPreferences preferences(Context c) { return c.getSharedPreferences(STORE,Context.MODE_PRIVATE); }
     static boolean netease(Object helper) throws ReflectiveOperationException { return (Boolean)field(helper,"hasNetEaseSource"); }
+    private static boolean legacyOpenHost() {
+        try {
+            Class<?> abi=Class.forName("com.hozonauto.netahome.dockcard.media.sources.MusicHostAbi",false,SourceDirectory.class.getClassLoader());
+            Field enabled=abi.getDeclaredField("LEGACY_OPEN"); enabled.setAccessible(true);
+            return enabled.getBoolean(null);
+        } catch(ReflectiveOperationException|RuntimeException unavailable) { return false; }
+    }
     static JSONArray array(String value) { try { return new JSONArray(value); } catch(Exception bad) { return new JSONArray(); } }
     public static ArrayList<Object> restoreLegacy(String value,Class<?> beanClass) {
         ArrayList<Object> result=new ArrayList<Object>(); LinkedHashSet<Integer> seen=new LinkedHashSet<Integer>();
@@ -90,7 +98,9 @@ public final class SourceDirectory {
                 } else for(String key:current) { SourceCatalog.Entry value=SourceCatalog.byKey(key);if(value!=null&&!value.external())nativeKeys.add(key); }
                 if(join)nativeKeys.add(entry.key);else nativeKeys.remove(entry.key);
                 JSONArray nativeRows=new JSONArray();for(String key:nativeKeys)nativeRows.put(key);
-                preferences(c).edit().putString(OEM_MEMBERS,nativeRows.toString()).apply();
+                SharedPreferences.Editor edit=preferences(c).edit().putString(OEM_MEMBERS,nativeRows.toString());
+                if(legacyOpenHost() && entry.uiId==8) edit.putInt(NETEASE_CHOICE,join?1:-1);
+                edit.apply();
                 merge(helper);refreshView(helper);return;
             }
             JSONArray rows=array(preferences(c).getString(MEMBERS,"[]")), next=new JSONArray();
@@ -120,6 +130,19 @@ public final class SourceDirectory {
                 for(int i=0;i<choices.length();i++)nativeKeys.add(choices.optString(i));
             } else for(String key:actual(helper)) {
                 SourceCatalog.Entry entry=SourceCatalog.byKey(key);if(entry!=null&&!entry.external())nativeKeys.add(key);
+            }
+            // Old OEM enabled transitions used to restore source8. Keep explicit
+            // v4 hides; a legacy absence with no observed transition stays unknown.
+            if(legacyOpenHost()) {
+                SharedPreferences p=preferences(c);
+                boolean wasDisabled=p.contains(NETEASE_ENABLED) && !p.getBoolean(NETEASE_ENABLED,false);
+                boolean include=OemNeteaseMembership.include(netease,nativeKeys.contains("oem:netease"),
+                        p.getInt(NETEASE_CHOICE,0),wasDisabled);
+                if(include) nativeKeys.add("oem:netease");
+                // Availability filtering must not erase membership intent when disabled.
+                if(netease && !include) nativeKeys.remove("oem:netease");
+                JSONArray saved=new JSONArray();for(String key:nativeKeys)saved.put(key);
+                p.edit().putString(OEM_MEMBERS,saved.toString()).putBoolean(NETEASE_ENABLED,netease).apply();
             }
             if(!preferences(c).contains(OEM_MEMBERS)) {
                 JSONArray initial=new JSONArray();for(String key:nativeKeys)initial.put(key);

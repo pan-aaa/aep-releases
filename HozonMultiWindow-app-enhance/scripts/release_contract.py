@@ -12,6 +12,7 @@ sys.dont_write_bytecode = True
 from snapshot_log_methods import parse_methods
 from source_layout import java_sources, java_relative, layout_record, profile_record
 from feature_profiles import canonical_profile, strict_json, load_contract
+import legacy121_release
 
 SR_SAMPLE_ID = "com.hozonauto.multiwindow.sr-sample"
 
@@ -43,6 +44,15 @@ def plan_profile(plan):
 
 def check_plan_identity(plan, previous, ready):
     key = plan_profile(plan)
+    if legacy121_release.is_legacy121(plan):
+        baseline = legacy121_release.resolve(plan)
+        require(key in ("full", "sr-sample")
+                and plan.get("enhancementId") == baseline["record"]["aep"]["enhancementId"]
+                and plan.get("activationMode") == baseline["record"]["aep"]["activationMode"] == "vin",
+                "1.2.1 accepted enhanced comparison identity differs")
+        require(previous["id"] == plan["comparisonBaseline"]["record"]["buildId"],
+                "1.2.1 comparison baseline record differs")
+        return key
     if key == "full":
         require(plan.get("enhancementId", previous["aep"]["enhancementId"])
                 == previous["aep"]["enhancementId"], "Full enhancement identity continuity failed")
@@ -70,6 +80,8 @@ def check_plan_identity(plan, previous, ready):
 
 
 def profile_baseline(plan):
+    if legacy121_release.is_legacy121(plan):
+        return file_map(legacy121_release.resolve(plan)["record"])
     binding = plan["previousRecord"]
     path = located(binding["path"])
     require(sha(path) == binding["sha256"], "Profile baseline record changed")
@@ -78,6 +90,12 @@ def profile_baseline(plan):
     if plan_profile(plan) != "full":
         require(binding["sha256"] == V234_RECORD_SHA256, "Profile omissions need the V234 baseline")
     return file_map(previous)
+
+
+def comparison_record_path(plan):
+    if legacy121_release.is_legacy121(plan):
+        return legacy121_release.resolve(plan)["recordPath"]
+    return located(plan["previousRecord"]["path"])
 
 
 def family_of(owner, family):
@@ -185,6 +203,14 @@ def read_json(path):
 
 
 def located(value, root=ROOT):
+    if isinstance(value, str) and (Path(value).is_absolute() or "\\" in value or ":" in value):
+        if legacy121_release.current_plan_is_legacy121():
+            return legacy121_release.resolve_authorized_path(value, root)
+    if (root == ROOT and isinstance(value, str) and value.startswith("target/decoded/")
+            and legacy121_release.current_plan_is_legacy121()):
+        decoded = legacy121_release.current_decoded_root()
+        if decoded is not None:
+            return decoded / value.removeprefix("target/decoded/")
     require(isinstance(value, str) and value and "\\" not in value and ":" not in value,
             "Expected a project-relative POSIX path: " + str(value))
     require(all(p not in ("", ".", "..") for p in value.split("/")), "Unsafe path: " + value)
@@ -242,8 +268,8 @@ def file_map(record):
     return result
 
 
-def current_inputs():
-    decoded = ROOT / "target/decoded"
+def current_inputs(decoded_root=None):
+    decoded = Path(decoded_root) if decoded_root is not None else ROOT / "target/decoded"
     return {p.relative_to(decoded).as_posix(): sha(p) for p in sorted(decoded.rglob("*"))
             if p.is_file() and not any(x in {"build", "dist", "__pycache__"}
                                       for x in p.relative_to(decoded).parts)}
@@ -273,8 +299,17 @@ def load_plan(value="metadata/release-plan.json", ready=True):
     path = located(value)
     plan = read_json(path)
     require(plan["schemaVersion"] == 1, "Unsupported release plan")
+    legacy121_release.configure_plan(plan)
     if ready:
         require(plan["reviewed"] is True, "Release plan is not reviewed for current inputs; refresh generation/freeze and obtain review")
+    if legacy121_release.is_legacy121(plan):
+        baseline = legacy121_release.resolve(plan)
+        previous = baseline["record"]
+        require(plan["target"] == previous["target"] == plan["comparisonBaseline"]["releaseTarget"],
+                "1.2.1 target continuity failed")
+        require(plan["activationMode"] == "vin", "Activation mode continuity failed")
+        check_plan_identity(plan, previous, ready)
+        return path, plan, previous
     previous_path = located(plan["previousRecord"]["path"])
     require(sha(previous_path) == plan["previousRecord"]["sha256"], "Previous record hash changed")
     previous = read_json(previous_path)
@@ -372,29 +407,59 @@ def check_music_change_scope(plan, old, current, actual, removals):
                     "Music final Timing output differs from the approved two-class overlay")
 
 
-def check_changes(plan, previous, current=None):
+def check_changes(plan, previous, current=None, *, record_inputs=None, decoded_root=None, reviewed_preimages=None):
     old = file_map(previous)
-    current = current_inputs() if current is None else current
+    current = current_inputs(decoded_root) if current is None else current
+    if record_inputs is not None:
+        require(current == record_inputs,
+                "Current decoded input map differs from the original build record")
     allowed = {item["path"]: item for item in plan["allowedChanges"]}
     require(len(allowed) == len(plan["allowedChanges"]), "Duplicate allowed path")
     actual = {p for p in old.keys() | current.keys() if old.get(p) != current.get(p)}
     require(actual == allowed.keys(), "Exact change allowlist mismatch: " + json.dumps({
         "unexpected": sorted(actual - allowed.keys()), "stale": sorted(allowed.keys() - actual)}))
-    removals = removed_owners(plan)
+    removals = removed_owners(plan, reviewed_preimages=reviewed_preimages)
     check_music_change_scope(plan, old, current, actual, removals)
     for relative, item in allowed.items():
-        path = located(relative, ROOT / "target/decoded")
+        if decoded_root is not None and legacy121_release.is_legacy121(plan):
+            suffix = relative.removeprefix("target/decoded/")
+            path = Path(decoded_root) / suffix
+        else:
+            path = located(relative, ROOT / "target/decoded")
         require(item["beforeSha256"] == old.get(relative), "Untrusted before hash: " + relative)
         require(item["afterSha256"] == current.get(relative), "Unreviewed after hash: " + relative)
         if item["afterSha256"] is None:
             require(item.get("removedOwner") in removals and item["beforeSha256"] is not None,
                     "Unapproved deletion: " + relative)
-            before = located(item["beforeFile"]).read_bytes()
+            preimage=(reviewed_preimages or {}).get(relative)
+            before_path=Path(preimage['path']) if preimage else located(item["beforeFile"])
+            if preimage:
+                require(item['beforeFile']==preimage['planPath'] and preimage['sha256']==item['beforeSha256'],
+                        'Reviewed removed-class raw locator differs: '+relative)
+            before = before_path.read_bytes()
             require(digest(before) == item["beforeSha256"] and parse_methods(before)[0] == item["removedOwner"],
                     "Removed class preimage differs: " + relative)
             continue
         if path.suffix == ".smali" and item["beforeSha256"] is not None:
-            before_path = located(item["beforeFile"])
+            before_file = item.get("beforeFile")
+            if before_file is None and legacy121_release.is_legacy121(plan):
+                policy = plan.get("sourcePreimagePolicy")
+                baseline = plan.get("comparisonBaseline", {})
+                require(policy == {
+                    "schemaVersion": 1,
+                    "kind": "accepted-signed-apk-dex-canonical",
+                    "sourceBeforeShaRole": "comparisonBaseline.record.inputFilesSha256",
+                    "sourceBytesRecovered": False,
+                    "changedMethodsMustMatchPinnedAfterSource": True,
+                    "classOutsideMethodsMustMatchSignedBaseline": True,
+                } and baseline.get("role") == "accepted-enhanced-comparison",
+                    "121 source preimage requires the pinned signed-APK semantic policy")
+                continue
+            preimage=(reviewed_preimages or {}).get(relative)
+            before_path=Path(preimage['path']) if preimage else located(before_file)
+            if preimage:
+                require(before_file==preimage['planPath'] and preimage['sha256']==item['beforeSha256'],
+                        'Reviewed host raw locator differs: '+relative)
             before, after = before_path.read_bytes(), path.read_bytes()
             require(digest(before) == item["beforeSha256"], "Host preimage is not previous release input")
             require(method_delta(before, after) == item["methods"], "Exact method overlay differs: " + relative)
@@ -406,26 +471,51 @@ def check_changes(plan, previous, current=None):
     return sorted(actual)
 
 
-def removed_owners(plan):
+def removed_owners(plan, reviewed_preimages=None):
     entries = [item for item in plan["allowedChanges"] if item["afterSha256"] is None]
     key = plan_profile(plan)
     if key == "full":
+        if plan.get('diagnosticTransport') == 'MWEnhance-logcat-v1':
+            binding = plan['featureGenerationDelta']
+            require(binding['path'] == 'metadata/feature-increments/l-optimization-20261203/source-delta.json'
+                    and sha(located(binding['path'])) == binding['sha256'], 'Unbound L helper removal')
+            delta = read_json(located(binding['path']))
+            exact = {'smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali',
+                     'smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali',
+                     'smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali'}
+            require({x['path'] for x in entries} == exact
+                    == {p.removeprefix('target/decoded/') for p in delta['removedPaths']}, 'Only three obsolete L file helpers may be removed')
+            found={}
+            for item in entries:
+                relative=item['path']
+                preimage=(reviewed_preimages or {}).get(relative)
+                raw_path=Path(preimage['path']) if preimage else located(item['beforeFile'])
+                if preimage:
+                    require(item['beforeFile']==preimage['planPath'] and preimage['sha256']==item['beforeSha256'],
+                            'Reviewed removed-class raw locator differs: '+relative)
+                raw=raw_path.read_bytes();owner=parse_methods(raw)[0]
+                require(digest(raw)==item['beforeSha256'] and owner==item['removedOwner'], 'L removed helper preimage changed')
+                found[owner]=item
+            return found
         require(not entries, "Full profile cannot delete feature owners")
         return {}
     return validate_removal_rows(key, entries, profile_baseline(plan), ROOT)
 
 
-def compare_profile_classes(plan, classes, read_class):
+def compare_profile_classes(plan, classes, read_class, reviewed_preimages=None):
     key = plan_profile(plan)
-    denied = removed_owners(plan)
+    denied = removed_owners(plan, reviewed_preimages=reviewed_preimages)
     require(not set(denied) & set(classes), "Excluded profile class definitions present")
     families = {name[1:-1].split("$", 1)[0] for name in denied}
+    if key == "full": families = set()  # Exact dead nested owners, never their live parent family.
     tokens = re.compile(rb"[A-Za-z_$][\w$]*(?:[/.][A-Za-z_$][\w$]*)+")
     markers = (b"nav-collection", b"nav_collection_v1", b"vehicle_properties_diag")
     simple_names = {name.rsplit("/", 1)[-1] for name in families}
     string_literals = re.compile(rb'const-string(?:/jumbo)?[^"\r\n]*"([^"\r\n]*)"')
     for owner, entry in classes.items():
         data = read_class(entry)
+        if key == "full":
+            require(not any(owner.encode() in data for owner in denied), 'Removed L file helper still referenced by ' + owner)
         if key != "full":
             require(not any(token in data for token in markers), "Research collection marker in " + owner)
         for token in tokens.findall(data):
@@ -477,13 +567,15 @@ def compare_profile_classes(plan, classes, read_class):
             "sharedDiagnosticsRetained": 21 if key == "music-enhancement" else None}
 
 
-def check_historical_hosts(plan):
+def check_historical_hosts(plan, *, reviewed_overlays=None):
     manifest_path = ROOT / "patches/logging-hosts/manifest.json"
     hosts = read_json(manifest_path)
     require(len(hosts["files"]) == 6, "Expected six historical hosts")
     protected = {str(manifest_path): sha(manifest_path)}
     profile_overlay = plan_profile(plan) != "full"
     selected_overlays = plan["historicalHostOverlays"] if profile_overlay else plan["allowedChanges"]
+    if reviewed_overlays is not None:
+        selected_overlays = reviewed_overlays
     changes = {i["path"]: i for i in selected_overlays}
     require(len(changes) == len(selected_overlays), "Duplicate historical overlay")
     overlays = []
@@ -577,15 +669,39 @@ def check_logging_generation(plan):
     return report
 
 
-def check_profile_report(plan, cfg, report):
+def check_profile_report(plan, cfg, report, reviewed_successor_sources=None, reviewed_script_pin=None):
     key = plan_profile(plan)
     require(canonical_profile(cfg.get("featureProfile"), allow_legacy_absent=True) == key,
             "Feature profile differs from release plan")
-    selected = java_sources("feature", ROOT, feature_profile=cfg.get("featureProfile"))
+    source_pins = {} if reviewed_successor_sources is None else reviewed_successor_sources
+    require(type(source_pins) is dict, "131 reviewed source pins must be a mapping")
+    selected = java_sources("feature", ROOT, feature_profile=cfg.get("featureProfile"),
+                            reviewed_full_successor_sources=source_pins)
     expected = {p.relative_to(ROOT).as_posix() for p in selected}
-    require(len(report["sources"]) == len(expected) and expected == {i["path"] for i in report["sources"]},
-            "New Java source absent/duplicated in generation")
-    require(report.get("featureProfileSelection") == profile_record(ROOT, cfg.get("featureProfile"), sources=selected),
+    successor_sources=set(source_pins)
+    require(successor_sources <= expected, "131 reviewed successor source is absent from current profile")
+    historical_expected=expected-successor_sources
+    report_sources={i["path"] for i in report["sources"]}
+    require(len(report["sources"]) == len(historical_expected) and historical_expected == report_sources,
+            "Historical full-generation Java source set differs outside the exact 131 successor source")
+    historical_selected=[p for p in selected if p.relative_to(ROOT).as_posix() not in successor_sources]
+    current_binding = profile_record(ROOT, cfg.get("featureProfile"), sources=historical_selected)
+    if successor_sources:
+        historical_resolver = {"path": "scripts/source_layout.py",
+                               "sha256": "5cfcc679c80bf50199170b927b96c4a876ebcb9b5f940c6260cccad19458881e"}
+        require(key == "full" and callable(reviewed_script_pin)
+                and report["featureProfileSelection"]["sourceLayoutResolver"] == historical_resolver,
+                "131 historical source resolver transition missing")
+        approved_resolver = reviewed_script_pin(historical_resolver["path"],
+            historical_resolver["sha256"], located(plan["featureGeneration"]["report"]))
+        require(approved_resolver != historical_resolver["sha256"]
+                and current_binding["sourceLayoutResolver"] == {"path": historical_resolver["path"],
+                                                              "sha256": approved_resolver}
+                and sha(located(historical_resolver["path"])) == approved_resolver,
+                "131 current source resolver differs from reviewed transition")
+        # The real current resolver is independently bound above; historical report stays immutable.
+        current_binding = dict(current_binding, sourceLayoutResolver=historical_resolver)
+    require(report.get("featureProfileSelection") == current_binding,
             "Profile registry/resolver/inventory/source report binding differs")
     if key in ("sr-sample", "music-enhancement"):
         require(report["featureProfileSelection"]["overlaySources"] == [
@@ -599,7 +715,435 @@ def check_profile_report(plan, cfg, report):
     return selected
 
 
-def check_feature_generation(plan):
+
+def _l_logcat_source_delta(plan, report, binding, reviewed_successor=None):
+    """Finite 2026-12-03 source evidence; never a replacement full-generation report."""
+    require(plan_profile(plan) == 'full' and plan.get('diagnosticTransport') == 'MWEnhance-logcat-v1',
+            'Logcat delta is confined to the independently bound L Full release')
+    require(binding == plan.get('featureGenerationDelta') and set(binding) == {'path','sha256'}
+            and binding['path'] == 'metadata/feature-increments/l-optimization-20261203/source-delta.json',
+            'Unexpected/unbound L source delta')
+    require(sha(located(binding['path'])) == binding['sha256'], 'L source delta changed')
+    delta = read_json(located(binding['path']))
+    successor_sources=(reviewed_successor['currentSources'] if reviewed_successor is not None else {})
+    require(isinstance(successor_sources,dict), '131 reviewed successor source map is invalid')
+    historical_source_rows={x['path']:x for x in delta['changedSources']}
+    require(len(historical_source_rows)==len(delta['changedSources']), 'Duplicate historical L source delta row')
+    retained_historical_source_pins=({
+        'src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java':'435a089a439b0832ba25a158041d4ac0457867397c5925492155c99eaea370d6',
+        'src/common/java/com/hozonauto/multiwindow/roadtest/SrLogStore.java':'8aca48754c4d7f0aba4f104d4861b177d6f597a8baa4591cf584465da12f2dc0'}
+        if reviewed_successor is not None else {})
+    require(delta['schema'] == 'l-logcat-and-navsnapshot-source-delta-20261203'
+            and not delta['fullProfileGenerationRerun'] and not delta['ARTVerified'] and not delta['performanceMeasured'],
+            'L incremental evidence scope differs')
+    def evidence(item):
+        p = Path(item['path'])
+        require(p.is_absolute() and sha(p) == item['sha256'], 'L increment evidence changed: ' + str(p))
+        return read_json(p)
+    require(delta['baseFeatureReport'] == {'path':str(ROOT/'.work/feature-generation-endoyjli/report.json'),
+            'sha256':'6cb46c4afe33b12a476c5c749b6e4bc4414c4695ad84ead317e8ae340e81ad06'}, 'L base report differs')
+    evidence(delta['baseFeatureReport'])
+    generation = evidence(delta['generation']); review = evidence(delta['generationReview'])
+    require(generation['status'] == 'generated-not-installed' and generation['inputsUnchanged']
+            and not generation['stubInDex'] and len(generation['sources']) == 11
+            and len(generation['generated']) == 47 and all(c['exitCode'] == 0 for c in generation['commands'])
+            and not review['staticChecks']['errors'], 'L bounded generation failed')
+    if reviewed_successor is not None:
+        historical_only_paths={item['path'] for item in generation['sources']} - set(historical_source_rows)
+        require(historical_only_paths==set(retained_historical_source_pins),
+                '131 historical generation sources without delta rows differ')
+    for item in generation['sources']:
+        current_sha=successor_sources.get(item['path'])
+        if current_sha is None:
+            require(sha(located(item['path'])) == item['sha256'], 'L generated source changed')
+        else:
+            require(sha(located(item['path'])) == current_sha, '131 successor live source differs from receipt pin')
+            historical=historical_source_rows.get(item['path'])
+            historical_sha=(historical['sha256'] if historical is not None
+                            else retained_historical_source_pins.get(item['path']))
+            require(historical_sha is not None and item['sha256']==historical_sha,
+                    '131 successor source does not preserve historical generated-source pin')
+    for item in generation['classInputs']:
+        require(sha(Path(item['path'])) == item['sha256'], 'L compiled class changed')
+    for item in generation['generated']:
+        require(sha(Path(item['generatedPath'])) == item['sha256'], 'L generated output changed')
+    require(sha(Path(generation['dex']['path'])) == generation['dex']['sha256']
+            and set(generation['dex']['classes']) == {i['class'] for i in generation['generated']}, 'L incremental DEX differs')
+    runtime = evidence(delta['fragmentAudit'])
+    require(all(c['exitCode'] == 0 for c in runtime['commands']) and runtime['startupEnvelopeComplete']
+            and runtime['maxWholePayloadBytesIncludingPriorityAndTerminators'] <= 3000
+            and runtime['cases']['unicode16k.txt']['inputBytes'] == 16384
+            and runtime['cases']['unicode16k.txt']['reassembledExactly'], 'L fragment audit differs')
+    nav = evidence(delta['navGeneration']); nav_review = evidence(delta['navReview'])
+    require(nav['smali']['sha256'] == '4522734ec12e5fe4ee7edf7c44aae189a6c425a3e9e415ba6e9ec8a0fb7d23ca'
+            and nav['source']['sha256'] == 'c984d5472492eec646da32a6ee0737ccb8ec27ce2099be7c1c0e26814f35ba85'
+            and all(c['exitCode'] == 0 for c in nav['commands']) and not nav_review['unexpectedMethodChanges'],
+            'Retained NavSnapshot single-class evidence differs')
+    for entry in (nav['source'],nav['smali'],nav['dex']):
+        if reviewed_successor is None:
+            require(sha(Path(entry['path'])) == entry['sha256'], 'Retained NavSnapshot material changed')
+            continue
+        entry_path=Path(entry['path']) if Path(entry['path']).is_absolute() else located(entry['path'])
+        if entry is nav['source']:
+            relative=entry_path.resolve().relative_to(ROOT.resolve()).as_posix()
+            current_sha=successor_sources.get(relative)
+        else:
+            current_sha=None
+        if current_sha is None:
+            require(sha(entry_path) == entry['sha256'], 'Retained NavSnapshot material changed')
+        else:
+            require(sha(entry_path)==current_sha, '131 NavSnapshot live source differs from reviewed successor')
+    names = {'NavCollectionButton','NavCollector','NavLogStore','NavSnapshot','ShortcutButtonIcons',
+             'LyricDiagnosticStore','OfflineMusicDiagnostics','LyricDiagnostics','OemCoverGuard','McLyricEngine'}
+    sources = {x['path']:x for x in delta['changedSources']}
+    require(len(sources) == 10 and {Path(x).stem for x in sources} == names, 'L exact changed source set differs')
+    original_sources = {x['path']:x for x in report['sources']}
+    generated_sources = {x['path']:x['sha256'] for x in generation['sources']}
+    for path, item in sources.items():
+        require(path in original_sources and original_sources[path]['sha256'] == item['beforeSha256'],
+                'L before source provenance differs')
+        if path in successor_sources:
+            require(sha(located(path))==successor_sources[path], '131 current source differs from reviewed successor')
+        else:
+            require(sha(located(path))==item['sha256'], 'L live source differs from historical delta')
+        if Path(path).stem != 'NavSnapshot':require(generated_sources[path] == item['sha256'], 'L compiled source does not bind delta')
+    outputs = {x['path']:x for x in delta['outputs131']}
+    require(len(outputs) == 14 and len(review['effectiveGenerated']) == 13, 'L exact effective output set differs')
+    reviewed = {x['path']:x for x in review['effectiveGenerated']}
+    nav_target='target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali'
+    for path, item in outputs.items():
+        require(sha(Path(item['generatedPath'])) == item['sha256'], 'L effective output bytes changed')
+        require(item == reviewed.get(path) or (path == nav_target and item['sha256'] == nav['smali']['sha256']), 'Unreviewed L generated output')
+    removed = set(delta['removedPaths'])
+    expected_removed = {
+        'target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali',
+        'target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali',
+        'target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali'}
+    require(removed == expected_removed == set(review['removedObsoleteClasses']), 'L dead helper removal set differs')
+    require(not removed & set(outputs), 'L removal/output collision')
+    effective = [outputs.get(x['path'],x) for x in report['generated'] if x['path'] not in removed]
+    require(len(effective) == 264, 'L effective feature set differs')
+    return {'sources':sources,'generated':effective,'evidence':delta,'reference':binding}
+
+
+def _check_l_131_source_successor(plan, report, reviewed):
+    """Bind parent f9/full-report bytes to the accepted 131 successor receipt union."""
+    require(set(reviewed)=={'reference','value'}, '131 source successor must use its reviewed path/value binding')
+    ref, projection = reviewed['reference'], reviewed['value']
+    prep = Path(r'E:\muwindown\日志\分析\L实施准备\131出包准备')
+    path = Path(ref['path'])
+    require(path == prep/'131-source-delta-successor-projection-r3.json'
+            and sha(path) == ref['sha256'] and read_json(path) == projection,
+            '131 source successor projection pin differs')
+    require(projection['schema']=='131-l-logcat-source-delta-successor-v1'
+            and projection['status']=='candidate projection; parent f9/full report bytes preserved; not release acceptance',
+            '131 source successor scope differs')
+    parent_delta_ref=projection['parentSourceDelta'];plan_delta_ref=plan['featureGenerationDelta']
+    require(set(plan_delta_ref)=={'path','sha256'}
+            and set(parent_delta_ref)=={'path','sha256','schema','outputs131RoadTestLogParentSha256'},
+            '131 parent source delta reference schema differs')
+    parent_delta_path=Path(parent_delta_ref['path']);plan_delta_path=located(plan_delta_ref['path'])
+    require(parent_delta_path.resolve()==plan_delta_path.resolve()
+            and parent_delta_ref['sha256']==plan_delta_ref['sha256']
+            and parent_delta_ref['schema']=='l-logcat-and-navsnapshot-source-delta-20261203'
+            and sha(plan_delta_path)==plan_delta_ref['sha256'],
+            '131 parent source delta path/SHA differs from original plan pin')
+    parent_report_ref=projection['parentFullFeatureReport'];plan_report_ref=plan['featureGeneration']
+    require(set(plan_report_ref)=={'report','sha256'}, '131 original full report reference schema differs')
+    plan_report_path=located(plan_report_ref['report'])
+    require(Path(parent_report_ref['path']).resolve()==plan_report_path.resolve()
+            and parent_report_ref['sha256']==plan_report_ref['sha256']
+            and sha(plan_report_path)==plan_report_ref['sha256'],
+            '131 parent full report path/SHA differs from original plan pin')
+    baseline=projection['currentReleaseBaseline']
+    require(plan['previousRecord']['buildId']==baseline['buildId']
+            and plan['previousRecord']['sha256']==baseline['recordSha256'], '131 previous record projection differs')
+    parent=read_json(plan_delta_path)
+    road_parent_path='target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali'
+    road_parent=next(x for x in parent['outputs131'] if x['path']==road_parent_path)
+    require(parent_delta_ref['outputs131RoadTestLogParentSha256']==road_parent['sha256'],
+            '131 parent RoadTestLog historical output pin differs')
+    report_map={x['path']:x['sha256'] for x in parent['outputs131']}
+    current_outputs={x['path']:x['currentTargetSha256'] for x in projection['featureOutputs131']}
+    require(len(current_outputs)==14 and len(report_map)==14 and set(current_outputs)==set(report_map),
+            '131 current feature output set differs from parent')
+    require(set(projection['removedPaths'])==set(parent['removedPaths']) and len(projection['removedPaths'])==3,
+            '131 exact parent removal set differs')
+    matrix_ref=projection['receiptMatrix']; matrix_path=Path(matrix_ref['path'])
+    require(matrix_path==prep/'131-fourteen-leaf-receipt-matrix.json' and sha(matrix_path)==matrix_ref['sha256'],
+            '131 fourteen-leaf receipt matrix pin differs')
+    matrix=read_json(matrix_path)
+    require(isinstance(matrix,list) and len(matrix)==14, '131 fourteen-leaf matrix shape differs')
+    matrix_by_path={x['targetPath']:x for x in matrix}
+    matrix_map={k:v['currentTargetSha256'] for k,v in matrix_by_path.items()}
+    require(matrix_map==current_outputs, '131 matrix/current successor outputs differ')
+    for x in projection['featureOutputs131']:
+        mr=matrix_by_path[x['path']]
+        require(mr['prior131RecordSha256']==x['previousRecordBeforeSha256']
+                and mr['currentTargetSha256']==x['currentTargetSha256']
+                and mr['latestReceiptPath'].replace('\\','/')==x['latestReceipt']['path'].replace('\\','/')
+                and mr['latestReceiptOutputSha256']==x['currentTargetSha256'],
+                '131 previous/current matrix lineage differs')
+    def pinned(item):
+        p=Path(item['path'])
+        require(p.is_absolute() and p.is_file() and sha(p)==item['sha256'], '131 source receipt pin differs: '+str(p))
+        return read_json(p)
+    c_accept=pinned(projection['cReceipt']['mainlineAcceptance'])
+    require(c_accept['decision']==projection['cReceipt']['mainlineAcceptance']['decision']
+            and c_accept['decision']=='accepted-maintained-source-and-local-generation-preparation-only',
+            '131 C source acceptance differs')
+    pinned(projection['cReceipt']['sourceInstall']);pinned(projection['cReceipt']['generatedInstall'])
+    counter=pinned(projection['counterReceipt']['handoff'])
+    require(counter['status']==projection['counterReceipt']['handoff']['status'] and counter['releaseApproved'] is False,
+            '131 counter source handoff status differs')
+    counter_install=pinned(projection['counterReceipt']['sourceTargetInstall'])
+    install=pinned({'path':projection['defaultOnReceipt']['receiptPath'],'sha256':projection['defaultOnReceipt']['receiptSha256']})
+    manifest=pinned({'path':projection['defaultOnReceipt']['manifestPath'],'sha256':projection['defaultOnReceipt']['manifestSha256']})
+    reception=pinned({'path':projection['defaultOnReceipt']['mainlineReceptionPath'],'sha256':projection['defaultOnReceipt']['mainlineReceptionSha256']})
+    require(reception['decision']=='accepted-installed-maintenance-not-release' and install['commandExitCode']==0,
+            '131 default-on maintenance receipt differs')
+    java_install=install['java'];smali_install=install['smali']
+    source_current=manifest['sourceCurrent'];source_candidate=manifest['sourceCandidate']
+    target_current=manifest['target131Current'];target_reusable=manifest['target131ReusableOn']
+    require(install['manifest']=={'path':projection['defaultOnReceipt']['manifestPath'],
+                                  'sha256':projection['defaultOnReceipt']['manifestSha256']}
+            and java_install['live']==source_current['path']
+            and java_install['beforeSha256']==source_current['sha256']
+            and java_install['candidate']==source_candidate['path']
+            and java_install['candidateSha256']==source_candidate['sha256']
+            and java_install['afterSha256']==java_install['candidateSha256']
+            and java_install['writtenThisRun'] is True
+            and sha(Path(java_install['live']))==java_install['afterSha256']
+            and sha(Path(java_install['candidate']))==java_install['candidateSha256']
+            and smali_install['live']==target_current['path']
+            and smali_install['beforeSha256']==target_current['sha256']
+            and smali_install['candidate']==target_reusable['path']
+            and smali_install['candidateSha256']==target_reusable['sha256']
+            and smali_install['afterSha256']==smali_install['candidateSha256']
+            and sha(Path(smali_install['candidate']))==smali_install['candidateSha256']
+            and smali_install['writtenThisRun'] is True
+            and sha(Path(smali_install['live']))==smali_install['afterSha256']
+            and manifest['writePerformed'] is False
+            and manifest['behavior']['geometryWriteback'] is False
+            and manifest['behavior']['unityVisualization'] is False,
+            '131 default-on source/install facts differ')
+    main_target=next(x for x in manifest['exactProductLeaves'] if x.startswith('target/decoded/'))
+    on_additions={main_target.removeprefix('target/decoded/'):manifest['target131ReusableOn']['sha256']}
+    on_additions.update({x['path'].removeprefix('target/decoded/'):x['currentSha256'] for x in manifest['unchangedInnerClasses']})
+    shadow_rows=[x for x in projection['exactInputChanges'] if x['class'].startswith('Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow')]
+    projected_additions={x['targetPath'].removeprefix('target/decoded/'):x['afterSha256'] for x in shadow_rows}
+    require(len(on_additions)==4 and len(projected_additions)==4 and on_additions==projected_additions,
+            '131 default-on four-class output set differs')
+    main_row=next(x for x in shadow_rows if x['class']=='Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;')
+    require(main_row['kind']=='add' and main_row['beforeSha256'] is None
+            and main_row['source']['path']==java_install['live']
+            and main_row['source']['sha256']==java_install['afterSha256']
+            and main_row['latestReceipt']['path']==projection['defaultOnReceipt']['receiptPath']
+            and main_row['latestReceipt']['sha256']==projection['defaultOnReceipt']['receiptSha256']
+            and main_row['latestReceipt']['acceptancePath']==projection['defaultOnReceipt']['mainlineReceptionPath']
+            and main_row['latestReceipt']['acceptanceSha256']==projection['defaultOnReceipt']['mainlineReceptionSha256'],
+            '131 default-on main-class source/install receipt differs')
+    pinned(main_row['latestReceipt']);pinned({'path':main_row['latestReceipt']['acceptancePath'],'sha256':main_row['latestReceipt']['acceptanceSha256']})
+    env=pinned(projection['environmentMaintenance']['handoff'])
+    require(env['releaseApproved'] is False
+            and env['status']=='default-off-source-integration-and-true-loader-readback-complete-not-release-ready'
+            and projection['environmentMaintenance']['previousRecordRawBefore']['sha256']=='797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d',
+            '131 EnvironmentData source lineage differs')
+    expected={}
+    current_targets={};current_sources={}
+    for x in projection['featureOutputs131']:
+        expected[x['path'].removeprefix('target/decoded/')]=(x['previousRecordBeforeSha256'],x['currentTargetSha256'])
+        target=located(x['path'])
+        require(sha(target)==x['currentTargetSha256'], '131 current feature target pin differs: '+x['path'])
+        current_targets[x['path']]=x['currentTargetSha256']
+        for refkey in ('latestReceipt','sourceDeltaFile','sourceInstallFile','mainlineAcceptance'):
+            if x.get(refkey): pinned(x[refkey])
+        if x.get('source'):
+            source=Path(x['source']['path'])
+            require(source.is_relative_to(ROOT) and source.is_file() and sha(source)==x['source']['sha256'], '131 current feature source pin differs')
+            relative=source.relative_to(ROOT).as_posix()
+            if relative in current_sources: require(current_sources[relative]==x['source']['sha256'], '131 duplicate current source pin differs')
+            current_sources[relative]=x['source']['sha256']
+    # Independent accepted counter layer; parent f9 / parent fourteen stay intact.
+    counter_refs=projection['counterReceipt']
+    counter_paths={
+        'sourceDelta':(ROOT/'metadata/feature-increments/l-logcat-counter-semantics-preparation/source-delta.json','73a82889dc3c006ce99621419afb437201246601afc7fc3bc45119d2759264d5'),
+        'generation':(Path('E:/muwindown/日志/分析/L统一日志计数修正')/'generation.json','fd6de64dcfb6a8aab2e884c2c1b739740e5f174d59d80f36ee0de50deab5bcbf'),
+        'generatedReview':(Path('E:/muwindown/日志/分析/L统一日志计数修正')/'generated-review.json','17c8eb4ccafbc76132e326f114f98ab8833f453bb15f6dec57e98a61bc1c5add'),
+        'mainlineAcceptance':(Path('E:/muwindown/日志/分析/L统一日志计数修正')/'integration/主线维护合入最终接收.json','f71e40f2b8411c58b440ce7c2049102df73fba105c15124ec8d48e493911d3bc'),
+    }
+    counter_material={}
+    for key,(expected_path,expected_sha) in counter_paths.items():
+        require(Path(counter_refs[key]['path'])==expected_path and counter_refs[key]['sha256']==expected_sha,
+                '131 exact accepted counter reference differs: '+key)
+        counter_material[key]=pinned(counter_refs[key])
+    counter_delta=counter_material['sourceDelta'];counter_generation=counter_material['generation']
+    counter_review=counter_material['generatedReview'];counter_accept=counter_material['mainlineAcceptance']
+    require(counter_delta['status']=='installed-source-preparation-not-release-authority'
+            and counter_accept['decision']=='accepted-installed-source-and-maintenance-preparation-not-release'
+            and counter_accept['packagingAuthorized'] is False
+            and counter_accept['handoff']=={k:counter_refs['handoff'][k] for k in ('path','sha256')},
+            '131 counter maintenance is not the independently accepted install')
+    counter_parent=counter_delta['parentSourceDelta']
+    require(counter_parent['path']=='metadata/feature-increments/l-delivery-diagnostic-preparation/source-delta.json'
+            and sha(located(counter_parent['path']))==counter_parent['sha256'],
+            '131 independent counter parent differs')
+    for key,refkey in (('generation','generation'),('generatedReview','generatedReview')):
+        require(all(counter_delta[key][k]==counter_refs[refkey][k] for k in ('path','sha256')),
+                '131 counter generation/review binding differs')
+    require(counter_generation['status']=='candidate-generated-not-installed'
+            and counter_generation['sourcePinsUnchanged'] is True and counter_generation['exitCode']==0
+            and counter_generation['fullBuild'] is False and counter_generation['ARTVerified'] is False
+            and all(x['exitCode']==0 for x in counter_generation['commands'])
+            and counter_review['exitCode']==0, '131 accepted counter generation failed')
+    turn_source='src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java'
+    turn_sha='6cfb581fd89d56fede79a8500c90c8bb6c1d46c634fea075c5840a092dd3bb3e'
+    turn_before=next(x['sha256'] for x in report['sources'] if x['path']==turn_source)
+    source_binding=next(x for x in counter_delta['sourceBindings'] if Path(x['intendedPath'])==ROOT/turn_source)
+    source_install=next(x for x in counter_install['writes'] if Path(x['path'])==ROOT/turn_source)
+    require(source_binding['applied'] is True and source_binding['beforeSha256']==turn_before
+            and source_binding['candidate']['sha256']==turn_sha
+            and source_install['beforeSha256']==turn_before and source_install['afterSha256']==turn_sha
+            and source_install['acceptedCandidate']['path']==source_binding['candidate']['path'],
+            '131 Turn source install lineage differs')
+    source_generation=[x for x in counter_generation['sources'] if Path(x['path'])==Path(source_binding['candidate']['path'])]
+    require(len(source_generation)==1 and source_generation[0]['sha256']==turn_sha
+            and sha(ROOT/turn_source)==turn_sha, '131 Turn generated source pin differs')
+    for row,expected_sha in ((source_install['before'],turn_before),(source_install['after'],turn_sha),
+                             (source_install['acceptedCandidate'],turn_sha)):
+        require(row['sha256']==expected_sha and sha(Path(row['path']))==expected_sha,
+                '131 Turn source before/candidate/install raw differs')
+    turn_owners={'Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$'+suffix+';'
+                 for suffix in ('Entry','SrEntry','SrObservationEntry','SrPositionEntry')}
+    turn_rows=[x for x in projection['additionalCurrentInputChanges'] if x['class'] in turn_owners]
+    require(len(turn_rows)==4 and {x['class'] for x in turn_rows}==turn_owners,
+            '131 exact four Turn successor owners differ')
+    previous=read_json(located(plan['previousRecord']['path']))
+    require(sha(located(plan['previousRecord']['path']))==plan['previousRecord']['sha256'],
+            '131 counter previous record pin differs')
+    old_inputs=file_map(previous);turn_by_owner={}
+    for row in turn_rows:
+        owner=row['class'];path='target/decoded/smali_classes3/'+owner[1:-1]+'.smali'
+        relative=path.removeprefix('target/decoded/')
+        require(row['kind']=='edit' and row['targetPath']==path and path not in current_targets
+                and relative not in expected and row['source']=={'path':str(ROOT/turn_source),'sha256':turn_sha},
+                '131 Turn successor is not an exact disjoint edit')
+        parent_generated=next(x for x in report['generated'] if x['path']==path)
+        installed=next(x for x in counter_install['writes'] if Path(x['path'])==ROOT/path)
+        delta_output=next(x for x in counter_delta['outputs131'] if x['path']==path and x['version']=='131')
+        generated=next(x for x in counter_generation['generated'] if x['path']==path and x['owner']==owner)
+        reviewed=next(x for x in counter_review['classes'] if x['path']==path and x['owner']==owner)
+        consumers=[x for x in reviewed['consumers'] if x['version']=='131']
+        require(len(consumers)==1, '131 Turn generation review consumer differs')
+        consumer=consumers[0]
+        require(row['beforeSha256']==old_inputs[relative]==parent_generated['sha256']
+                ==installed['beforeSha256']==delta_output['beforeSha256']==consumer['beforeSha256']
+                and row['afterSha256']==installed['afterSha256']==delta_output['candidateSha256']==consumer['candidateSha256']
+                and delta_output['candidate']==consumer['candidate']==installed['acceptedCandidate']['path'],
+                '131 Turn previous/generated-candidate/installed lineage differs')
+        require(delta_output['generatedPath']==generated['generatedPath']==reviewed['generatedPath']
+                and delta_output['generatedSha256']==generated['sha256']==reviewed['generatedSha256']
+                and sha(Path(generated['generatedPath']))==generated['sha256'],
+                '131 Turn raw generation pin differs from generation report')
+        require(consumer['changedMethods']==['run()V'] and consumer['retainedRaw'] is False
+                and consumer['unmodifiedMethodsRawExact'] is True
+                and consumer['outsideMethodsRawExactExceptAddedEOFSeparator'] is True
+                and consumer['generatedSemanticMatchAllMethods'] is True,
+                '131 Turn counter edit exceeds the exact reviewed run method')
+        for key,refkey in (('latestReceipt','handoff'),('sourceDeltaFile','sourceDelta'),
+                ('sourceInstallFile','sourceTargetInstall'),('mainlineAcceptance','mainlineAcceptance'),
+                ('generationReport','generation'),('generationReview','generatedReview')):
+            require(all(row[key][k]==counter_refs[refkey][k] for k in ('path','sha256')),
+                    '131 Turn row receipt differs: '+key)
+        require(sha(Path(parent_generated['generatedPath']))==row['beforeSha256'],
+                '131 historical Turn generated raw changed')
+        for entry,expected_sha in ((installed['before'],row['beforeSha256']),
+                (installed['after'],row['afterSha256']),(installed['acceptedCandidate'],row['afterSha256'])):
+            require(entry['sha256']==expected_sha and sha(Path(entry['path']))==expected_sha,
+                    '131 Turn installed before/after/candidate raw differs')
+        require(sha(located(path))==row['afterSha256'], '131 Turn current target pin differs')
+        exact_rows=[x for x in projection['exactInputChanges'] if x['class']==owner]
+        require(len(exact_rows)==1 and exact_rows[0]==row, '131 Turn exact-input row differs')
+        current_targets[path]=row['afterSha256'];expected[relative]=(row['beforeSha256'],row['afterSha256'])
+        turn_by_owner[owner]=row
+    require(turn_source not in current_sources or current_sources[turn_source]==turn_sha,
+            '131 Turn duplicate current source differs')
+    current_sources[turn_source]=turn_sha
+    for x in projection['additionalCurrentInputChanges']:
+        if x['kind']=='add':
+            require(x['beforeSha256'] is None and x['generatedEvidence']['byteIdentical'] is True
+                    and x['afterSha256']==x['generatedEvidence']['currentTargetSha256']==x['generatedEvidence']['reusableGeneratedSha256']
+                    and x['source']['path']==java_install['live']
+                    and x['source']['sha256']==java_install['afterSha256'],
+                    '131 default-on inner-class output evidence differs')
+            expected[x['targetPath'].removeprefix('target/decoded/')]=(None,x['afterSha256'])
+        elif x['class'] in turn_owners:
+            require(x==turn_by_owner[x['class']], '131 Turn additional edit differs from its validated receipt union')
+        else:
+            require(x['kind']=='edit' and x['class']=='Lcom/hozonauto/sr/unity/data/EnvironmentData;',
+                    '131 additional current input is outside the exact Env edit')
+        pinned(x['latestReceipt'])
+    env_rows=[x for x in projection['exactInputChanges'] if x['class']=='Lcom/hozonauto/sr/unity/data/EnvironmentData;']
+    require(len(env_rows)==1, '131 EnvironmentData exact successor row missing')
+    env_row=env_rows[0]
+    expected[env_row['targetPath'].removeprefix('target/decoded/')]=(env_row['beforeSha256'],env_row['afterSha256'])
+    require(env_row['beforeSha256']==projection['environmentMaintenance']['previousRecordRawBefore']['sha256']
+            and env_row['afterSha256']==projection['environmentMaintenance']['currentTarget']['sha256'],
+            '131 EnvironmentData before/after projection differs')
+    env_target=located(env_row['targetPath'])
+    require(sha(env_target)==env_row['afterSha256'], '131 EnvironmentData current target pin differs')
+    current_targets[env_row['targetPath']]=env_row['afterSha256']
+    shadow_rows=[x for x in projection['exactInputChanges'] if x['class'].startswith('Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow')]
+    added_features=[];added_source_paths=set()
+    for row in shadow_rows:
+        require(row['kind']=='add' and row['beforeSha256'] is None, '131 LaneRibbonShadow must be previous-record-absent')
+        path=row['targetPath'];target=located(path)
+        require(sha(target)==row['afterSha256'], '131 default-on target pin differs: '+path)
+        current_targets[path]=row['afterSha256']
+        relative_target=path.removeprefix('target/decoded/')
+        addition=(None,row['afterSha256'])
+        require(relative_target not in expected or expected[relative_target]==addition,
+                '131 duplicate shadow addition differs')
+        expected[relative_target]=addition
+        source=Path(row['source']['path'])
+        require(source.is_relative_to(ROOT) and source.is_file() and sha(source)==row['source']['sha256'],
+                '131 default-on source pin differs')
+        relative=source.relative_to(ROOT).as_posix()
+        if relative in current_sources: require(current_sources[relative]==row['source']['sha256'], '131 duplicate shadow source pin differs')
+        current_sources[relative]=row['source']['sha256'];added_source_paths.add(relative)
+        added_features.append({'path':path,'class':row['class'],'sha256':row['afterSha256'],
+                               'sourcePath':relative,'sourceSha256':row['source']['sha256'],
+                               'generatedFromAcceptedDefaultOnManifest':True})
+    require(len(added_features)==4 and len(added_source_paths)==1, '131 exact default-on source/class closure differs')
+    raw={x['targetPath'].removeprefix('target/decoded/'):x for x in projection['beforeRawBindings']}
+    require(len(raw)==22, '131 exact before raw set differs')
+    for row in raw.values():
+        for key in ('sourceReceipt','locatorEvidence'):
+            if row.get(key): pinned(row[key])
+    for path in projection['removedPaths']:
+        row=raw.get(path.removeprefix('target/decoded/'))
+        require(row is not None and row['beforeSha256'], '131 removal raw binding absent')
+        expected[path.removeprefix('target/decoded/')]=(row['beforeSha256'],None)
+    exact={x['targetPath'].removeprefix('target/decoded/'):(x['beforeSha256'],x['afterSha256']) for x in projection['exactInputChanges']}
+    require(len(exact)==26 and exact==expected, '131 receipt union does not derive the exact 26-input change map')
+    planned={x['path']:(x['beforeSha256'],x['afterSha256']) for x in plan['allowedChanges']}
+    require(len(planned)==26 and planned==exact, '131 release plan differs from receipt-derived exact change map')
+    preimages={}
+    for target,row in raw.items():
+        raw_path=Path(row['rawPath'])
+        ref_path=str(raw_path.relative_to(ROOT).as_posix()) if raw_path.is_relative_to(ROOT) else str(raw_path)
+        planned_row=next(x for x in plan['allowedChanges'] if x['path']==target)
+        require(planned_row['beforeFile']==ref_path and planned_row['beforeSha256']==row['beforeSha256'],
+                '131 release plan before-image binding differs: '+target)
+        preimages[target]={'path':raw_path,'sha256':row['beforeSha256'],'planPath':ref_path}
+    return {'expectedChanges':exact,'preimages':preimages,'currentTargets':current_targets,
+        'currentSources':current_sources,'addedSourcePaths':added_source_paths,'addedFeatures':added_features,
+        'sourceLayering':{'parentSourceDelta':projection['parentSourceDelta'],
+        'cSourceAndGeneratedReceiptsSeparate':True,'counterHandoffAndSourceTargetInstallSeparate':True,
+        'defaultOnMaintenanceOnly':True,'environmentMaintenanceNotReleaseAccepted':True}}
+
+
+def check_feature_generation(plan, *, reviewed_script_pin=None, reviewed_source_delta=None, reviewed_successor_projection=None):
     record = plan["featureGeneration"]
     path = located(record["report"])
     require(sha(path) == record["sha256"], "Feature generation report changed/unreviewed")
@@ -610,29 +1154,63 @@ def check_feature_generation(plan):
     require(report["inputsUnchanged"] and not report["stubInDex"], "Feature generation inputs/stubs invalid")
     require(all(c["exitCode"] == 0 for c in report["commands"]), "Feature generation command failed")
     require(not report["closure"]["unresolvedClasses"] and not report["staticChecks"]["errors"], "Feature closure/static check failed")
+    if reviewed_successor_projection is not None:
+        require(reviewed_source_delta is not None, '131 successor requires the original reviewed parent delta')
+        successor = _check_l_131_source_successor(plan, report, reviewed_successor_projection)
+        source_delta = _l_logcat_source_delta(plan, report, reviewed_source_delta, reviewed_successor=successor)
+    else:
+        successor = None
+        source_delta = _l_logcat_source_delta(plan, report, reviewed_source_delta) if reviewed_source_delta is not None else None
+    successor_sources=successor['currentSources'] if successor is not None else {}
+    successor_targets=successor['currentTargets'] if successor is not None else {}
     for item in report["sources"] + report["compileOnlyStubs"] + report["hostContracts"]:
+        if item['path'] in successor_targets:
+            item = dict(item, sha256=successor_targets[item['path']])
+        elif item['path'] in successor_sources:
+            item = dict(item, sha256=successor_sources[item['path']])
+        elif source_delta is not None and item["path"] in source_delta["sources"]:
+            item = dict(item, sha256=source_delta["sources"][item["path"]]["sha256"])
+        elif source_delta is not None and item['path'] == 'target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali':
+            item = dict(item, sha256=next(x['sha256'] for x in source_delta['evidence']['outputs131'] if x['path'] == item['path']))
         require(sha(located(item["path"])) == item["sha256"], "Generation input changed: " + item["path"])
     cfg = read_json(located(report["configuration"]["path"]))
-    check_profile_report(plan, cfg, report)
-    for item in report["generated"]:
+    added_source_pins = ({p: successor['currentSources'][p] for p in successor['addedSourcePaths']}
+                         if successor is not None else {})
+    check_profile_report(plan, cfg, report, reviewed_successor_sources=added_source_pins,
+                         reviewed_script_pin=reviewed_script_pin)
+    effective_generated = source_delta["generated"] if source_delta is not None else report["generated"]
+    verified_generated=[]
+    for item in effective_generated:
         target = located(item["path"])
-        generated = located(item["generatedPath"])
-        require(sha(target) == sha(generated) == item["sha256"], "Generated smali differs: " + item["path"])
+        generated = Path(item["generatedPath"]) if Path(item["generatedPath"]).is_absolute() else located(item["generatedPath"])
+        generated_hash=sha(generated);target_hash=sha(target)
+        require(generated_hash==item["sha256"], "Historical/generated raw smali differs: " + item["path"])
+        successor_hash=(successor['currentTargets'].get(item['path']) if successor is not None else None)
+        if successor_hash is None:
+            require(target_hash==generated_hash, "Generated smali differs: " + item["path"])
+        else:
+            require(target_hash==successor_hash, "131 installed successor smali differs: " + item["path"])
+        item=dict(item,sha256=target_hash,generationRawSha256=generated_hash,
+                  installedFromSuccessorProjection=(target_hash!=generated_hash))
         require(target.parts[len(ROOT.parts) + 2] == "smali_classes3", "Unexpected feature DEX partition")
+        verified_generated.append(item)
+    effective_generated=verified_generated
+    if successor is not None:
+        paths={x['path'] for x in effective_generated}
+        require(not paths & {x['path'] for x in successor['addedFeatures']}, '131 successor additions overlap historical generation')
+        effective_generated.extend(successor['addedFeatures'])
     require(set(report["dexClasses"]) == {i["class"] for i in report["generated"]}, "Feature class closure differs")
     require(sha(located(report["configuration"]["path"])) == report["configuration"]["sha256"], "Feature configuration changed")
     preserved = cfg.get("preservedHostClasses", [])
     require(preserved == report.get("preservedHostClasses", []), "Preserved host configuration differs")
     # Bind to the supplied plan, including when the caller selected a nondefault
     # release plan. Never reload the default plan to establish this baseline.
-    previous_path = located(plan["previousRecord"]["path"])
-    require(sha(previous_path) == plan["previousRecord"]["sha256"], "Preserved host baseline record changed")
-    previous = read_json(previous_path)
-    require(previous["id"] == plan["previousRecord"]["buildId"], "Preserved host baseline ID differs")
-    old = file_map(previous)
+    old = profile_baseline(plan)
     overlays = {item["path"]: item for item in plan["allowedChanges"]}
     host_paths, host_owners = set(), set()
     source_owners = {"L" + java_relative(located(item["path"])).as_posix()[:-5] for item in report["sources"]}
+    if successor is not None:
+        source_owners |= {"L"+java_relative(located(path)).as_posix()[:-5] for path in successor['addedSourcePaths']}
     for item in preserved:
         path = located(item["path"])
         require(path.is_relative_to(ROOT / "target/decoded" / cfg["dexPartition"]), "Preserved host partition differs")
@@ -648,17 +1226,36 @@ def check_feature_generation(plan):
             require(overlay is not None and overlay["beforeSha256"] == old[relative]
                     and overlay["afterSha256"] == item["sha256"], "Preserved host has unreviewed overlay")
         host_paths.add(item["path"]); host_owners.add(owner)
-    generated_paths = {item["path"] for item in report["generated"]}
+    generated_paths = {item["path"] for item in effective_generated}
     require(not generated_paths & host_paths and not set(report["dexClasses"]) & host_owners, "Generated/host collision")
     destination = ROOT / "target/decoded" / cfg["dexPartition"]
     existing = {p.relative_to(ROOT).as_posix() for prefix in cfg["packagePrefixes"] for p in (destination / prefix).rglob("*.smali")}
+    if successor is not None:
+        # Scan the complete packages of the already verified exact additions.
+        # Undeclared sibling classes must still fail the inventory equality.
+        for item in successor['addedFeatures']:
+            target = located(item['path'])
+            require(target.is_relative_to(destination) and target.suffix == '.smali',
+                    '131 added feature inventory partition differs')
+            owner, _ = parse_methods(target.read_bytes())
+            require(owner == item['class'], '131 added feature inventory owner differs')
+            require(sha(target) == item['sha256'], '131 added feature inventory bytes differ')
+            existing.update(p.relative_to(ROOT).as_posix() for p in target.parent.rglob('*.smali'))
     require(existing == generated_paths | host_paths, "Feature package inventory differs")
     require(sha(located(report["driver"]["path"])) == report["driver"]["sha256"], "Disassembly driver changed")
     for item in report["tools"].values():
         require(sha(Path(item["path"])) == item["sha256"], "Generation tool changed")
     require({"scripts/source_layout.py", "scripts/feature_profiles.py", "scripts/scope_source.py"} <= set(report["generatorScripts"]), "Source/profile resolver provenance missing")
     for script, expected in report["generatorScripts"].items():
+        if reviewed_script_pin is not None:
+            expected = reviewed_script_pin(script, expected, located(record["report"]))
         require(sha(located(script)) == expected, "Generation script changed; regenerate: " + script)
+    if source_delta is not None:
+        result={"kind":"historical-full-report-plus-exact-L-source-delta", "baseReportReference":dict(record),
+                "sourceDeltaReference":source_delta["reference"], "generated":effective_generated,
+                "executionScope":{"fullProfileGenerationRerun":False,"ARTVerified":False,"performanceMeasured":False}}
+        if successor is not None: result['131SuccessorProjection']=successor
+        return result
     return report
 
 

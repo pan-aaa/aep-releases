@@ -7,17 +7,17 @@ from feature_profiles import strict_json
 CURRENT = 'metadata/profiles/shared/legacy121/current.json'
 STOCK = '2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e'
 PROFILES = {
-    'full': ('full', 'com.hozonauto.multiwindow', 344, 285),
-    'sr': ('sr-sample', 'com.hozonauto.multiwindow.sr-sample', 87, 42),
+    'full': ('full', 'com.hozonauto.multiwindow', 350, 288),
+    'sr': ('sr-sample', 'com.hozonauto.multiwindow.sr-sample', 91, 43),
     'music': ('music-enhancement', 'com.hozonauto.multiwindow.music-enhancement', 280, 248),
 }
 FACT_PINS = {
-    'full': ('be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446',
-             'daa79af494cf140f681b0d7a232ee4beb55f453d227898e4eba1315badfbf2e9',
-             'a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a'),
-    'sr': ('9a38097723f4334a1dc328368ca510c15bc883486ed545d607a15c8c49428575',
-           'd48485a326eeb5ef480eb76ffa338accff2db348bec7a4c53ffa459ba4875542',
-           'dfab6aaa9b48b8a7e64d3df2492dfbe0711dec9e8fe7c9a59dc4f8fe5044cd6b'),
+    'full': ('4f315e5bdc7cb0324f94baba1391a22388f4b40d3b63d2e409ac5f3fd6cdf42b',
+             '80f374b0778f922d621abd23387a5983357e8059f8ac38ae1e06fd1b57b02c2c',
+             '1a9ff896d1e115121c6031fe6341591a609478a12dbc4c9967e5a71eed4f2705'),
+    'sr': ('2a10421af28a2f5ca15c2e7c0d8ef65ee30304e430ba3635400cbd6db26a72cb',
+           '8c3ea568f47732fad9bc0e0345eddd4f00d40a54a9fb60968696681c2f79ad05',
+           '7cdf1a090615838ff54ebe7a2816f0d6ca358ad0d2354d1bd4119d62f4270223'),
     'music': ('b3cf6c737449408849e50fd5bbca97ac1fc726fd1dcce03ae8ac02330a1cf183',
               '47a1de0b0ca1e007ce4d97aa47a107c682f3970168ba07aa51177b2fad6aba45',
               '86b04b53ce7b70601e4749fce7b452739e239bc243b32b4a24cf484ba4b61597'),

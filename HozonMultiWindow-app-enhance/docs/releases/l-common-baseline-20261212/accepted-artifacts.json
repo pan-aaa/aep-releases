@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "kind": "l-common-baseline-offline-accepted",
+  "artifacts": [
+    {
+      "version": "1.2.1",
+      "buildId": "multiwindow-full-stock30814-20261211-lyrics-feedback-121-full",
+      "releaseTime": "2026-12-11 20:57:00",
+      "tag": "archive/multiwindow-full-stock30814-20261211-lyrics-feedback-121-full",
+      "receipt": {
+        "path": "E:\\muwindown\\.work\\l121-mainline-succession-20261211-r1\\l121-final-r4-reception.json",
+        "sha256": "85d6ee6998189da7a999ef3c03d4b0f6c70317d4ec6cd58fabdcf3713e96553e"
+      },
+      "finalReport": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-stock30814-20261211-lyrics-feedback-121-full\\final-identity-r4\\final-verification.json",
+        "sha256": "2e7a1c9a45946a3a09fa89e8d21d3e6307a442289796397d1174182d8dec5d5f"
+      },
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261211-lyrics-feedback-121-full.apk",
+          "size": 188909050,
+          "sha256": "2cdda2590ada935e74af062f1ed2130f3a383b2f52e4d55337bf14723ce9e464"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-2026-1211-2057.aep",
+          "size": 188914931,
+          "sha256": "f3b437ca5b21b22e8448d434547b9fea84864095af21e710cd6f8e1927d6719b"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261211-lyrics-feedback-121-full.json",
+          "size": 2382487,
+          "sha256": "60f5c43de7194b3c673c75c714ba8cbecd350791bf9e9d32cc0a869cef82839c"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261211-lyrics-feedback-121-full.aep.json",
+          "size": 1250,
+          "sha256": "ce781f2835aabf51b058f110edde85c27df3e0e57b08d794f3c8d1dfb76f7733"
+        }
+      ],
+      "runtimeVerified": false
+    },
+    {
+      "version": "1.3.1",
+      "buildId": "multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full",
+      "releaseTime": "2026-12-12 02:45:41",
+      "tag": "archive/multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full",
+      "receipt": {
+        "path": "E:\\muwindown\\.work\\l121-mainline-succession-20261211-r1\\l131-final-reception-r1.json",
+        "sha256": "3f5c7f8a442e3a97ec0b06169bbf65ad52753b5e62b6632ba9610057bdbcaa74"
+      },
+      "finalReport": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-feedback-131-full\\final-label-r2\\final-verification.json",
+        "sha256": "42521bd5e022610adcc62bd17947ebaef2c8f6907ba9dc4dc574f49dc2150956"
+      },
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full.apk",
+          "size": 207599850,
+          "sha256": "b0c274df5fa0de10bda72ae791f0fdb1c871cc034e9999ec9781d34f2fd35f4d"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-0245.aep",
+          "size": 207632042,
+          "sha256": "64e3eca0c5f24cedd3cff300b2446b48a552256ef22cd910cf04752f15a9462f"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full.json",
+          "size": 2187574,
+          "sha256": "c6b1e925775153af6fcef8bba4f92344e335beb6118a3fa2f2a481410785ada4"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261212-lyrics-feedback-131-full.aep.json",
+          "size": 1252,
+          "sha256": "ef1f5e6fd670099313dc89b8ecd3687cd733309329f6d8a00ba5a8853963cd84"
+        }
+      ],
+      "runtimeVerified": false
+    }
+  ],
+  "runtimeVerified": false,
+  "collectionExecuted": false,
+  "commonBaseline": {
+    "sha256": "fa1d7f3e532ded7c12897819f0ae3a92fb165ccfecd2bd6825205c9d8d66912d",
+    "counts": {
+      "sameBytes": 252,
+      "inheritedCanonicalEquivalent": 15,
+      "versionResourceAdapter": 1
+    },
+    "nextFeatureBaselineReady": true
+  }
+}

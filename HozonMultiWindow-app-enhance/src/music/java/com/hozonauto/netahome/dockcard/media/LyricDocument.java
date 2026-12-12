@@ -114,7 +114,7 @@ public final class LyricDocument {
     /** Historical metadata search alone may display genuine untimed text as a static preview. */
     public static LyricDocument parseHistorical(String input) {
         LyricDocument timed = parse(input);
-        if (timed != null) return timed;
+        if (timed != null) return hasOriginalTimedContent(input) ? timed : null;
         if (input == null || input.length() > MAX_CHARS) return null;
         input = input.replace("\ufeff", "");
         String[] raw = input.split("\\r?\\n", -1);
@@ -128,7 +128,38 @@ public final class LyricDocument {
             if (value.isEmpty() || PLAIN_HEADER.matcher(value).matches()) continue;
             text.add(value);
         }
-        return text.isEmpty() ? null : new LyricDocument(text, null, true);
+        return hasContent(text) ? new LyricDocument(text, null, true) : null;
+    }
+
+    private static boolean hasOriginalTimedContent(String input) {
+        ArrayList<String> original = new ArrayList<String>();
+        for (String line : input.replace("\ufeff", "").split("\\r?\\n", -1)) {
+            Matcher stamps = STAMP.matcher(line);
+            int end = 0;
+            while (stamps.find()) {
+                if (stamps.start() != end) break;
+                end = stamps.end();
+            }
+            if (end > 0) {
+                String value = clean(line.substring(end));
+                if (value != null) original.add(value);
+            }
+        }
+        return hasContent(original);
+    }
+
+    private static boolean hasContent(List<String> lines) {
+        for (String line : lines) {
+            String value = line.toLowerCase(java.util.Locale.ROOT)
+                    .replaceAll("<[/]?[0-9]{1,3}:[0-9]{1,2}(?:[.:][0-9]{1,3})?>", "")
+                    .replaceAll("[\\p{Z}\\s\\p{P}\\p{Cf}]+", "");
+            if (!value.isEmpty() && !value.equals("暂无歌词") && !value.equals("暂时没有歌词")
+                    && !value.equals("暂无歌词请欣赏") && !value.equals("纯音乐")
+                    && !value.equals("纯音乐请欣赏") && !value.equals("纯音乐请您欣赏")
+                    && !value.equals("此歌曲为没有填词的纯音乐请您欣赏")
+                    && !value.equals("instrumental") && !value.equals("nolyric") && !value.equals("nolyrics")) return true;
+        }
+        return false;
     }
 
     /** A push index refers to the original list; do not filter/reindex blank rows. */

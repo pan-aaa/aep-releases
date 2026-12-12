@@ -29,6 +29,6 @@ public final class LyricDiagnostics {
         long now=SystemClock.elapsedRealtime();
         if (LAST[event]!=0 && now-LAST[event]<5000L) return;
         LAST[event]=now;
-        Log.i("McLyricFlow", "event="+NAMES[event]+" count="+COUNTS[event]);
+        try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(Log.INFO, "music", "McLyricFlow", "event="+NAMES[event]+" count="+COUNTS[event], null); } catch (Throwable ignored) { }
     }
 }

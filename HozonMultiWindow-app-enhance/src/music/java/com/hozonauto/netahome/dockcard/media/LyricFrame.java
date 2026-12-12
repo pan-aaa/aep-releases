@@ -29,6 +29,8 @@ final class LyricFrame {
     private Budget budget=new Budget();
     private long sequence;
     private boolean accepted,closed;
+    private boolean lyricSubmitted,lyricDrawn;
+    private int lyricHiddenCause=-1;
     private boolean readyClock;
     private final long[] lastRevision=new long[4];
     private final int[] lastCause=new int[4],lastKind=new int[4],lastIndex=new int[4];
@@ -84,6 +86,16 @@ final class LyricFrame {
                     valid?document.timeAt(index):-1,valid?document.timeAt(index-1):-1,valid?document.timeAt(index+1):-1,
                     valid && document.lines().get(index).isEmpty()?1:0,before,after,transition?1:0,budget.suppressed,sequence};
             OfflineMusicDiagnostics.lyricFrame(stage,trace,values);
+            boolean milestone=stage==DOCUMENT || stage==SUBMIT && cause==SUBMITTED && !lyricSubmitted
+                    || stage==DRAW && !lyricDrawn || stage==HOST && cause!=READY && cause!=lyricHiddenCause;
+            if(milestone) {
+                if(stage==SUBMIT) lyricSubmitted=true;
+                if(stage==DRAW) lyricDrawn=true;
+                if(stage==HOST) lyricHiddenCause=cause;
+                OfflineMusicDiagnostics.lyrics(trace,track==null?0:track.generation,trace==null?0:trace.lyricAttempt,
+                        trace==null?0:trace.lyricProvider,9,cause==FAILED?OfflineMusicDiagnostics.FAILED:OfflineMusicDiagnostics.OBSERVED,
+                        document==null?0:document.serial(),stage,cause,kind);
+            }
         } catch(Throwable ignored) { }
     }
     static final String[] FIELDS={"document_seq","view_revision","frame_kind","frame_cause","raw_position_ms",

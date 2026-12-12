@@ -79,7 +79,112 @@ public final class OfflineMusicDiagnostics {
     private static int neteaseFlagValue=4;
     private static long neteaseReadSequence, neteaseEventSequence;
     private OfflineMusicDiagnostics() { }
+    // v12 stays on the existing bounded writer and public music_diag export lane.
+    // The package builder stamps assets/lyrics-build.json for each actual build slot.
+    private static volatile String lyricBuild="unknown", lyricProfile="unknown", lyricPackageProfile="unknown";
+    private static boolean lyricIdentityQueued;
+    private static final AtomicLong LYRIC_SEQ=new AtomicLong(), LYRIC_DROP=new AtomicLong(),
+            LYRIC_API_ACCEPTED=new AtomicLong(), LYRIC_API_REJECTED=new AtomicLong();
+    private static long lyricReportedDrop;
+    private static final String[] LYRIC_PROVIDERS={"route","netease","lrclib","soda","qq","kugou","kuwo","session"};
+    private static final String[] LYRIC_PHASES={"start","terminal","candidates","http","cooldown","retry","cache","metadata","delivery","display","sink"};
+    /** The retained music packages predate two logger methods. Keep their host class intact. */
+    private static final class LyricSink {
+        static final java.lang.reflect.Method WRITE=method("ssSystemLog",int.class,String.class,String.class,String.class,Throwable.class);
+        static final java.lang.reflect.Method COUNTERS=method("ssLogcatCountersBeforeDispatch");
+        static long sequence,rateAt,rateBytes;
+        static int rateParts;
+        static java.lang.reflect.Method method(String name,Class<?>... types) {
+            try { return RoadTestLog.class.getMethod(name,types); } catch(Throwable unavailable) { return null; }
+        }
+        static String counters() {
+            if(COUNTERS!=null) try { Object value=COUNTERS.invoke(null);if(value instanceof String) return (String)value; }
+            catch(Throwable unavailable) { }
+            return ""; // Absent host counters are unavailable, never fabricated as zero.
+        }
+        // Called only on the existing single bounded Writer. Same MWEnhance/music_diag public lane.
+        static boolean write(String row) {
+            if(WRITE!=null) try { return Boolean.TRUE.equals(WRITE.invoke(null,android.util.Log.INFO,"music","music_diag",row,null)); }
+            catch(Throwable unavailable) { return false; }
+            try {
+                String line="module=music event=music_diag sink=logcat versionProfile="+lyricProfile+" buildId="+lyricBuild
+                        +" pid="+android.os.Process.myPid()+" session="+PROCESS.substring(PROCESS.indexOf('-')+1)
+                        +" seq="+(++sequence)+" encoding=backslash parts=1 part=1 offset=0 end="+row.length()
+                        +" chars="+row.length()+" escaped_chars="+row.length()+" | "+row;
+                // v12 accepts only printable ASCII tokens/numbers. Oversize rows fail whole, never truncate.
+                if(line.length()>2950) return false;
+                long now=SystemClock.elapsedRealtime();
+                if(now-rateAt>=1000L) {rateAt=now;rateBytes=0;rateParts=0;}
+                if(rateParts>=128 || rateBytes+line.length()>262144L) return false;
+                rateParts++;rateBytes+=line.length();
+                return android.util.Log.println(android.util.Log.INFO,"MWEnhance",line)>=0;
+            } catch(Throwable unavailable) { return false; }
+        }
+    }
+    static synchronized void lyricIdentity(final android.content.Context context) {
+        if(context==null || lyricIdentityQueued) return;
+        try { Writer.QUEUE.execute(new Runnable() { public void run() {
+            LyricDiagnosticStore.journalInitialize();
+            try(java.io.InputStream input=context.getAssets().open("lyrics-build.json")) {
+                java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();
+                byte[] bytes=new byte[1024];int n;
+                while((n=input.read(bytes))!=-1) { if(out.size()+n>4096) return;out.write(bytes,0,n); }
+                org.json.JSONObject value=new org.json.JSONObject(new String(out.toByteArray(),java.nio.charset.StandardCharsets.UTF_8));
+                String build=value.optString("buildId"),profile=value.optString("versionProfile"),kind=value.optString("packageProfile");
+                if(!build.matches("[A-Za-z0-9_.-]{1,128}") || !profile.matches("1[.]([23])[.]1")
+                        || !(kind.equals("full") || kind.equals("music"))) return;
+                lyricProfile=profile;lyricPackageProfile=kind;lyricBuild=build;
+            } catch(Throwable ignored) { LyricDiagnosticStore.captureFailure(); }
+        }});lyricIdentityQueued=true; } catch(Throwable ignored) { LyricDiagnosticStore.rejected(false); }
+    }
+    static int lyricPlatform(Trace trace) {
+        if(trace==null) return 1;
+        String pkg=PACKAGES[trace.slot];
+        if(trace.slot==11) return 3;
+        if(trace.slot==5 || "com.tencent.qqmusic".equals(pkg) || "com.tencent.qqmusiccar".equals(pkg)) return 4;
+        if("com.kugou.android".equals(pkg) || "com.kugou.android.auto".equals(pkg)) return 5;
+        if("cn.kuwo.player".equals(pkg) || "cn.kuwo.kwmusiccar".equals(pkg)) return 6;
+        return 1;
+    }
+    /** Fixed enums/numbers only. API acceptance is not durable delivery or visible pixels. */
+    static void lyrics(final Trace trace,final long epoch,final int attempt,final int provider,final int phase,
+                       final int reason,final long a,final long b,final long c,final long d) {
+        if(trace==null || epoch<0 || attempt<0 || provider<0 || provider>=LYRIC_PROVIDERS.length
+                || phase<0 || phase>=LYRIC_PHASES.length || reason<0 || reason>=REASONS.length) return;
+        try {
+            if(Writer.QUEUE.getQueue().remainingCapacity()<=8) { LyricDiagnosticStore.increment(LYRIC_DROP);LyricDiagnosticStore.rejected(false);return; }
+            final long seq=LYRIC_SEQ.incrementAndGet(),mono=SystemClock.elapsedRealtime(),wall=System.currentTimeMillis();
+            Writer.QUEUE.execute(new Runnable() { public void run() {
+                try {
+                    long drop=LYRIC_DROP.get(),recovered=Math.max(0L,drop-lyricReportedDrop);
+                    long[] logical=LyricDiagnosticStore.counters();
+                    String row="v=12 process="+PROCESS+" source="+KEYS[trace.slot]+" package="+PACKAGES[trace.slot]
+                            +" selection="+trace.selection+" connection="+trace.connection+" flow="+trace.flow+" request="+trace.request
+                            +" wall_ms="+wall+" mono_ms="+mono+" build="+lyricBuild+" profile="+lyricProfile+" package_profile="+lyricPackageProfile
+                            +" track_epoch="+epoch+" attempt="+attempt+" provider="+LYRIC_PROVIDERS[provider]+" phase="+LYRIC_PHASES[phase]
+                            +" reason="+REASONS[reason]+" event_seq="+seq+" detail_a="+a+" detail_b="+b+" detail_c="+c+" detail_d="+d
+                            +" queue_dropped="+drop+" recovered_drops="+recovered+" legacy_queue_dropped="+DROPPED.get()
+                            +" store_budget_dropped="+logical[3]+" store_queue_rejected="+logical[7]+" store_worker_failures="+logical[0]
+                            +" api_accepted_before="+LYRIC_API_ACCEPTED.get()+" api_rejected_before="+LYRIC_API_REJECTED.get()
+                            +" sink_api="+(LyricSink.WRITE==null?"compat":"host")+" durable=0"+LyricDiagnosticStore.journalCounters();
+                    LyricDiagnosticStore.journal(row);
+                    boolean accepted=LyricSink.write(row);
+                    LyricDiagnosticStore.increment(accepted?LYRIC_API_ACCEPTED:LYRIC_API_REJECTED);
+                    if(accepted) lyricReportedDrop=drop;
+                    // A terminal receipt observes the actual preceding API result. Its own delivery stays unknown.
+                    if(phase==1 || phase==8) {
+                        String receipt=row.replace("phase="+LYRIC_PHASES[phase],"phase=sink")
+                                .replace("detail_a="+a+" detail_b="+b+" detail_c="+c+" detail_d="+d,
+                                         "detail_a="+seq+" detail_b="+(accepted?1:0)+" detail_c="+LYRIC_API_ACCEPTED.get()+" detail_d="+LYRIC_API_REJECTED.get());
+                        boolean delivered=LyricSink.write(receipt);
+                        LyricDiagnosticStore.increment(delivered?LYRIC_API_ACCEPTED:LYRIC_API_REJECTED);
+                    }
+                } catch(Throwable ignored) { LyricDiagnosticStore.increment(LYRIC_DROP);LyricDiagnosticStore.workerFailure(); }
+            }});LyricDiagnosticStore.enqueued(false);
+        } catch(Throwable ignored) { LyricDiagnosticStore.increment(LYRIC_DROP);LyricDiagnosticStore.rejected(false); }
+    }
     public static final class Trace {
+        volatile int lyricProvider,lyricAttempt;
         final int slot;
         final long selection, connection, flow, request;
         final long desktop, card, observation, observedTrack;
@@ -213,8 +318,8 @@ public final class OfflineMusicDiagnostics {
             int[] v=snapshot.values;
             for(int i=0;i<12;i++) if(v[i]<0 || v[i]>512) return;
             for(int i=3;i<12;i++) if(v[i]>v[i%3]) return;
-            if(v[12]<-1 || v[12]>4 || v[13]<0 || v[13]>3 || v[18]<0 || v[18]>3) return;
-            if(v[12]<0 ? v[13]!=0 : v[13]>v[12]) return;
+            if(v[12]<-1 || v[12]>4 || v[13]<0 || v[13]>10 || v[18]<0 || v[18]>3) return;
+            if(v[12]<0 ? v[13]!=0 : v[12]<4 && v[13]>v[12]) return;
             for(int i=14;i<=17;i++) if(v[i]<0 || v[i]>v[i-1]) return;
             if((v[18]==2 || v[18]==3) && v[17]==0) return;
             enqueue(SEARCH_DIAGNOSTIC,OBSERVED,trace,null,snapshot);
@@ -319,21 +424,20 @@ public final class OfflineMusicDiagnostics {
             final String failure=failureFields(captured);
             Writer.QUEUE.execute(new Runnable() { public void run() {
                 try {
-                    long[] io=LyricDiagnosticStore.counters();
+                    long[] logical=LyricDiagnosticStore.counters();
                     String row="v=1 process="+PROCESS+" source="+KEYS[captured.slot]+" package="+PACKAGES[captured.slot]
                             +" selection="+captured.selection+" connection="+captured.connection+" flow="+captured.flow
                             +" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono+fields+failure
                             +" queue_dropped="+DROPPED.get()+" source_overflow="+overflow
-                            +" store_failures_before="+io[0]+" store_contentions_before="+io[1]
-                            +" store_rotations_before="+io[2]+" store_budget_dropped_before="+io[3]
-                            +" health_budget_dropped_before="+io[4]+" health_enqueued_before="+io[5]
-                            +" health_queue_rejected_before="+io[6]+" event_queue_rejected_before="+io[7]
-                            +" health_appended_before="+io[8]+" event_appended_before="+io[9]
-                            +" writer_enqueued_before="+io[10]+" health_attempts_before="+io[11]
-                            +" append_attempts_before="+io[12]+" io_backoff_skipped_before="+io[13]
+                            +" store_capture_or_worker_failures_before="+logical[0]+" store_budget_dropped_before="+logical[3]
+                            +" health_budget_dropped_before="+logical[4]+" health_enqueued_before="+logical[5]
+                            +" health_queue_rejected_before="+logical[6]+" event_queue_rejected_before="+logical[7]
+                            +" health_logical_admission_calls_before="+logical[8]+" event_logical_admission_calls_before="+logical[9]
+                            +" writer_enqueued_before="+logical[10]+" health_attempts_before="+logical[11]
+                            +" logical_admission_calls_before="+logical[12]
                             +" store_event_suppressed_before="+RETAINED_SUPPRESSED.get();
                     LyricDiagnosticStore.write("lyric_health",row);
-                    RoadTestLog.ssLog("lyric_health",row);
+                    RoadTestLog.ssLog("lyric_health",row+" sink=logcat store_counters_scope=logical_admission store_counters_at=before_write_call store_snapshot=non_atomic file_io=false old_io_metrics_applicable=false logcat_delivery=unknown");
                 } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }
             }});
             LyricDiagnosticStore.enqueued(true);
@@ -413,17 +517,17 @@ public final class OfflineMusicDiagnostics {
             final long dropped=DROPPED.get();
             Writer.QUEUE.execute(new Runnable() { public void run() {
                 try {
-                    long[] io=LyricDiagnosticStore.counters();
+                    long[] logical=LyricDiagnosticStore.counters();
                     String row="v=11 process="+PROCESS+" source="+KEYS[captured.slot]+" package="+PACKAGES[captured.slot]
                             +" selection="+captured.selection+" connection="+captured.connection+" flow="+captured.flow
                             +" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
                             +" stage=playback_follow reason="+(sample.gate==0?"ok":"refused")
                             +" queue_dropped="+dropped+" store_admitted="+(retained?1:0)
-                            +" store_failures_before="+io[0]+" store_contentions_before="+io[1]
-                            +" store_budget_dropped_before="+io[3]+" event_queue_rejected_before="+io[7]
+                            +" store_capture_or_worker_failures_before="+logical[0]
+                            +" store_budget_dropped_before="+logical[3]+" event_queue_rejected_before="+logical[7]
                             +sample.fields();
                     if(retained) LyricDiagnosticStore.write("music_diag",row);
-                    RoadTestLog.ssLog("music_diag",row);
+                    RoadTestLog.ssLog("music_diag",row+" sink=logcat store_counters_scope=logical_admission store_counters_at=before_write_call store_snapshot=non_atomic file_io=false old_io_metrics_applicable=false logcat_delivery=unknown");
                 } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }
             }});
             LyricDiagnosticStore.enqueued(false);
@@ -510,18 +614,18 @@ public final class OfflineMusicDiagnostics {
         final boolean retained=retain(stage,reason,captured,mono);
         try { Writer.QUEUE.execute(new Runnable() { public void run() {
             try {
-                long[] io=RoadTestLog.ssDiagnosticCounters();
+                String sinkCounters=LyricSink.counters();
                 String row="v="+(pause!=null?10:album!=null?9:frame!=null?8:owner!=null?7:candidates!=null?6:stage>=DESKTOP_OWNER_CREATED?5:search!=null?4:detail==null?2:3)+" process="+PROCESS+" source="+KEYS[captured.slot]
                         +" package="+PACKAGES[captured.slot]+" selection="+captured.selection+" connection="+captured.connection
                         +" flow="+captured.flow+" request="+captured.request+" wall_ms="+wall+" mono_ms="+mono
-                        +" io_failures_before="+io[0]+" lock_contentions_before="+io[1]+" rotations_before="+io[2]
+                        +sinkCounters
                         +" stage="+STAGES[stage]+" reason="+REASONS[reason]+" count="+count+" queue_dropped="+dropped
                         +" source_overflow="+overflow+(detail==null?"":detail.fields())+(search==null?"":search.fields())
                         +(candidates==null?"":candidates.fields())+(owner==null?"":owner.fields(captured))+(frame==null?"":frame.fields())+(album==null?"":album.fields())+(pause==null?"":pause.fields())
                         +(stage<DESKTOP_OWNER_CREATED || stage> CARD_OBSERVATION_HANDOFF?"":" desktop_epoch="+captured.desktop+" card_epoch="+captured.card
                         +" observation_epoch="+captured.observation+" observed_track_epoch="+captured.observedTrack+" intent_origin="+captured.origin);
                 if(retained) LyricDiagnosticStore.write("music_diag",row);
-                RoadTestLog.ssLog("music_diag",row);
+                RoadTestLog.ssLog("music_diag",row+" sink=logcat file_io=false logcat_delivery=unknown");
             } catch(Throwable ignored) { LyricDiagnosticStore.increment(DROPPED);LyricDiagnosticStore.workerFailure(); }
         }});
         LyricDiagnosticStore.enqueued(false);

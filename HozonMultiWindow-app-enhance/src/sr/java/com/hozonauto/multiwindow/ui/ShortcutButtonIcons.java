@@ -39,7 +39,7 @@ public final class ShortcutButtonIcons {
             long now = SystemClock.elapsedRealtime();
             if (now - lastFailureMs >= 5000L) {
                 lastFailureMs = now;
-                Log.w("ShortcutButtonIcons", "icon_update:" + error.getClass().getSimpleName());
+                try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(Log.WARN, "sr", "ShortcutButtonIcons", "icon_update", error); } catch (Throwable ignored) { }
             }
         }
     }

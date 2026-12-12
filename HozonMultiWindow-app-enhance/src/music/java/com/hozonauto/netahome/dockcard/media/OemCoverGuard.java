@@ -168,7 +168,7 @@ public final class OemCoverGuard {
             try { result = BitmapFactory.decodeByteArray(bytes, 0, bytes.length); }
             catch (RuntimeException | OutOfMemoryError failed) {
                 synchronized (LOCK) { if (ticket.work == this) ticket.work = null; }
-                Log.w("OemCoverOrder", "decode_failed source=" + ticket.source);
+                try { com.hozonauto.multiwindow.roadtest.RoadTestLog.ssSystemLog(Log.WARN, "music", "OemCoverOrder", "decode_failed source=" + ticket.source, failed); } catch (Throwable ignored) { }
                 return;
             }
             synchronized (LOCK) {
