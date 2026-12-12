@@ -1,16 +1,16 @@
 # 转弯与盲区诊断读取
 
-本说明对应V2.0.11的`turn_diag v1`，用于回答“信号和分支实际走到哪一步”。完整包通过与设备上实际运行是两项检查；分析前应核实运行APK摘要，并保留原始F10文件及自然场景时间。无需为取得日志制造告警场景。
+本说明对应`turn_diag v1`，用于回答“信号和分支实际走到哪一步”。完整包通过与设备上实际运行是两项检查；分析前应核实运行APK摘要，并保留原始F10或原始系统logcat及自然场景时间。无需为取得日志制造告警场景。
 
 ## 导出已有本地日志
 
 在电脑上使用固定Python及生产导出器，`--input`可以重复，`--output`必须为不存在的新文件。以下占位路径替换为已回收的文件，不会连接车辆：
 
 ```powershell
-& 'E:/WorkBuddy/resources/vendor/python/python.exe' -X utf8 -B 'E:/muwindown/HozonMultiWindow-app-enhance/scripts/offline_turn_export.py' --input '<已有F10文件>' --output '<新的JSONL文件>'
+& 'E:/WorkBuddy/resources/vendor/python/python.exe' -X utf8 -B 'E:/muwindown/HozonMultiWindow-app-enhance/scripts/offline_turn_export.py' --input '<已有F10或系统logcat文件>' --output '<新的JSONL文件>'
 ```
 
-输出包含边界声明、每条观察的输入文件编号与原行号、阶段计数及拒收原因；原日志保持。导出器不复制无关正文，不依据相邻时间自动连接事件，不推断成功显示。
+输出包含边界声明、每条观察的输入文件编号与原行号、阶段计数及拒收原因；原日志保持。`MWEnhance/module=sr/event=turn_diag`仅接受单片记录，多片日志必须先完整重组。导出器不复制无关正文，不依据相邻时间自动连接事件，不推断成功显示。
 
 ## 怎样判断分支执行情况
 
@@ -32,8 +32,8 @@ LCA切卡原条件包含property `0x26400826`、area=1或4、整数值=1，以�
 
 `mono_ms`和`wall_ms`为观察入队时刻，`write_mono_ms`为后台交给F10前的时刻；原车属性`source_time_raw`单位unknown，不能直接换算为毫秒延迟。`process`用于区分进程诊断实例，不能跨重启直接比较单调时钟。`property_tuple`不是唯一事件ID，也可能被原缓存重放；`identity=unknown`不补造身份。
 
-同状态5秒抑制、16项/秒预算和64队列会使记录不完整。先查看`suppressed/lock_dropped/rate_dropped/queue_dropped/capture_failures`及F10失败/竞争/轮转计数，再解释某阶段缺失。计数在写前取得，是进程累计值，不能强行归属当前一条事件。没有后续记录时，尾部丢失可能无法确认。
+同状态5秒抑制、16项/秒预算和64队列会使记录不完整。先查看`suppressed/lock_dropped/rate_dropped/queue_dropped/capture_failures`及对应出口的适用计数，再解释某阶段缺失。历史F10保留旧计数字段；主线logcat保留`ssLogcatCountersBeforeDispatch`的`before_dispatch/non_atomic`八字段，属于进程累计快照，不是当前事件送达或系统全局健康证明。隔离候选ABI不可读时使用`not_exposed_by_abi/not_available`九字段，两个system计数为`unknown`且`sink_counters_available=false`。导出分别保留两种语义，不以旧文件锁/轮转零值代表logcat无丢失。没有后续记录时，尾部丢失可能无法确认。
 
 `rendered/audio/side_view`始终unknown。没有记录可能是未发生、订阅缺失、门控、抑制、丢弃或回收窗口不覆盖，不能只凭缺行判定根因。F10沿既有系统诊断，导航采集开关关闭不会同时关闭F10；导航样本有效性、停止和持久化另按原采集合同检查。
 
-精确40阶段/27字段、数值解释及预算见[读取合同](../patches/turn-diagnostics-20261108/SCHEMA.md)，同包验收见[验收边界](../patches/diagnostics-next-20261108/ACCEPTANCE.md)。这些文档和静态检查不替代实车负载、消费者及画面证据。
+原F10精确40阶段/27字段、数值解释及预算见[读取合同](../patches/turn-diagnostics-20261108/SCHEMA.md)，同包验收见[验收边界](../patches/diagnostics-next-20261108/ACCEPTANCE.md)。OEM回调旁路新增5阶段、受限字段及双版宿主接收边界见[主线诊断接收记录](../../specs/l121-ego-light-sr-recovery/MAINLINE-DIAGNOSTICS.md)。这些文档和静态检查不替代实车负载、消费者及画面证据。

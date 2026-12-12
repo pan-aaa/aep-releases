@@ -97,6 +97,54 @@ public final class TurnDiagnostics {
         event(value, 15, (alert ? 1 : 0) | (pdc ? 2 : 0) | (listener != null ? 4 : 0));
     }
 
+    public static void oemEvent(int stage, CarPropertyValue value, int detail) {
+        try {
+            if (stage < 1 || stage > 5 || value == null || !oemProperty(value.getPropertyId())) return;
+            Object raw = value.getValue();
+            emitOem(39 + stage, value.getPropertyId(), value.getAreaId(), value.getStatus(),
+                    value.getTimestamp(), rawType(raw), rawValue(raw), detail);
+        } catch (Throwable ignored) { failed(); }
+    }
+
+    private static boolean oemProperty(int property) {
+        return propertySlot(property) >= 0 || property == 0x2140087d
+                || property == 0x21400590 || property == 0x2160087b
+                || property == 0x21400844 || property == 0x214008f4
+                || property == 0x2160064d;
+    }
+
+    private static String rawType(Object raw) {
+        if (raw == null) return "null";
+        if (raw instanceof Integer) return "integer";
+        if (raw instanceof Long) return "long";
+        if (raw instanceof Float) return "float";
+        if (raw instanceof Double) return "double";
+        if (raw instanceof Boolean) return "boolean";
+        if (raw instanceof String) return "string";
+        return "unsupported";
+    }
+
+    private static String rawValue(Object raw) {
+        if (raw instanceof Integer || raw instanceof Long || raw instanceof Float
+                || raw instanceof Double || raw instanceof Boolean) return String.valueOf(raw);
+        if (raw instanceof String) {
+            String value = (String) raw;
+            return numericText(value) ? value : "omitted";
+        }
+        return raw == null ? "null" : "omitted";
+    }
+
+    private static boolean numericText(String value) {
+        if (value.length() == 0 || value.length() > 12) return false;
+        int start = value.charAt(0) == '-' ? 1 : 0;
+        if (start == value.length()) return false;
+        for (int index = start; index < value.length(); index++) {
+            char character = value.charAt(index);
+            if (character < '0' || character > '9') return false;
+        }
+        return true;
+    }
+
     public static void bridge(int stage, String source, Object object) {
         try {
             if (!"SR".equals(source) || !(object instanceof CarMapData)) return;
@@ -155,6 +203,54 @@ public final class TurnDiagnostics {
         } finally { current.lock.unlock(); }
     }
 
+    private static void emitOem(int stage, int property, int area, int status, long timestamp,
+                                String rawType, String rawValue, int detail) {
+        State current = state();
+        current.observed.incrementAndGet();
+        if (!current.lock.tryLock()) {
+            current.lockDropped.incrementAndGet();
+            current.oemLockDropped.incrementAndGet();
+            return;
+        }
+        try {
+            long now = SystemClock.elapsedRealtime();
+            int areaSlot = area == 0 ? 0 : area == 1 ? 1 : area == 4 ? 2 : 3;
+            int propertySlot = Math.floorMod(property, 64);
+            int key = (propertySlot * current.stages.length + stage) * 4 + areaSlot;
+            Entry previous = current.oemLast[key];
+            if (previous != null && now - previous.mono < 1000L
+                    && previous.property == property && previous.area == area && previous.status == status
+                    && previous.timestamp == timestamp && previous.detail == detail
+                    && previous.rawType.equals(rawType) && previous.rawValue.equals(rawValue)) {
+                current.suppressed.incrementAndGet();
+                return;
+            }
+            long refill = Math.max(0, now - current.refilledAt);
+            current.credit = Math.min(64000L, current.credit + Math.min(refill, 4000L) * 16L);
+            current.refilledAt = now;
+            long oemRefill = Math.max(0, now - current.oemRefilledAt);
+            current.oemCredit = Math.min(8000L, current.oemCredit + Math.min(oemRefill, 4000L) * 8L);
+            current.oemRefilledAt = now;
+            if (current.credit < 1000L || current.oemCredit < 1000L) {
+                current.rateDropped.incrementAndGet();
+                current.oemRateDropped.incrementAndGet();
+                return;
+            }
+            current.credit -= 1000L;
+            current.oemCredit -= 1000L;
+            Entry entry = new Entry(current, stage, property, area, status, timestamp, false, 0,
+                    detail, true, now, System.currentTimeMillis(), Thread.currentThread().getId(),
+                    rawType, rawValue, true);
+            try {
+                current.writer.execute(entry);
+                current.oemLast[key] = entry;
+            } catch (Throwable ignored) {
+                current.queueDropped.incrementAndGet();
+                current.oemQueueDropped.incrementAndGet();
+            }
+        } finally { current.lock.unlock(); }
+    }
+
     private static final class State {
         final int[] properties = {0x26400826, 0x21400825, 0x21400827, 0x214008c0, 0x214009f2,
                 0x214008e1, 0x21400c14, 0x26400c15, 0x21400c0b, 0x21400c0c, 0x21400c58};
@@ -167,15 +263,20 @@ public final class TurnDiagnostics {
                 "queue_thread", "queue_add_return", "queue_poll", "unity_initialized",
                 "bridge_schedule_call", "bridge_schedule_return", "bridge_call", "bridge_return",
                 "registration_lambda_enter", "registration_lambda_return", "property_error",
-                "card_hide_return", "card_execute", "switch_map_presence", "switch_map_member"};
+                "card_hide_return", "card_execute", "switch_map_presence", "switch_map_member",
+                "oem_callback_map", "oem_callback_value_change", "oem_callback_rate_drop",
+                "oem_callback_executor_attempt", "oem_callback_executor_return"};
         final String process = android.os.Process.myPid() + "-" + SystemClock.elapsedRealtimeNanos();
         final ReentrantLock lock = new ReentrantLock();
         final AtomicLong observed = new AtomicLong(), suppressed = new AtomicLong(), lockDropped = new AtomicLong(),
-                rateDropped = new AtomicLong(), queueDropped = new AtomicLong(), captureFailures = new AtomicLong();
+                rateDropped = new AtomicLong(), queueDropped = new AtomicLong(), captureFailures = new AtomicLong(),
+                oemRateDropped = new AtomicLong(), oemLockDropped = new AtomicLong(), oemQueueDropped = new AtomicLong();
         final Entry[] last = new Entry[(properties.length + 1) * stages.length * 4];
+        final Entry[] oemLast = new Entry[64 * stages.length * 4];
         final SrStore sr = new SrStore();
         final ThreadPoolExecutor writer;
         long credit = 64000L, refilledAt = SystemClock.elapsedRealtime();
+        long oemCredit = 8000L, oemRefilledAt = SystemClock.elapsedRealtime();
         State() {
             writer = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
                     new ArrayBlockingQueue<Runnable>(64), new ThreadFactory() {
@@ -192,11 +293,20 @@ public final class TurnDiagnostics {
         final int stage, property, area, status, value, detail;
         final long timestamp, mono, wall, thread;
         final boolean known, tuple;
+        final String rawType, rawValue;
+        final boolean oem;
         Entry(State owner, int stage, int property, int area, int status, long timestamp, boolean known,
               int value, int detail, boolean tuple, long mono, long wall, long thread) {
+            this(owner, stage, property, area, status, timestamp, known, value, detail, tuple, mono, wall,
+                    thread, "unknown", "unknown", false);
+        }
+        Entry(State owner, int stage, int property, int area, int status, long timestamp, boolean known,
+              int value, int detail, boolean tuple, long mono, long wall, long thread,
+              String rawType, String rawValue, boolean oem) {
             this.owner = owner; this.stage = stage; this.property = property; this.area = area;
             this.status = status; this.timestamp = timestamp; this.known = known; this.value = value;
             this.detail = detail; this.tuple = tuple; this.mono = mono; this.wall = wall; this.thread = thread;
+            this.rawType = rawType; this.rawValue = rawValue; this.oem = oem;
         }
         public void run() {
             try {
@@ -211,7 +321,11 @@ public final class TurnDiagnostics {
                         + " observed=" + owner.observed.get() + " suppressed=" + owner.suppressed.get()
                         + " lock_dropped=" + owner.lockDropped.get() + " rate_dropped=" + owner.rateDropped.get()
                         + " queue_dropped=" + owner.queueDropped.get() + " capture_failures=" + owner.captureFailures.get()
-                        + sinkCounters + " rendered=unknown audio=unknown side_view=unknown");
+                        + sinkCounters + (oem ? " oem_raw_type=" + rawType
+                                + " oem_raw_value=" + rawValue + " oem_rate_dropped=" + owner.oemRateDropped.get()
+                                + " oem_lock_dropped=" + owner.oemLockDropped.get()
+                                + " oem_queue_dropped=" + owner.oemQueueDropped.get() : "")
+                        + " rendered=unknown audio=unknown side_view=unknown");
             } catch (Throwable ignored) { owner.captureFailures.incrementAndGet(); }
         }
     }
