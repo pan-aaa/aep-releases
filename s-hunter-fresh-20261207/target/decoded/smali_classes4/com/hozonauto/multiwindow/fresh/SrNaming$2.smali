@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .locals 0
 
-    .line 301
+    .line 403
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,8 +32,8 @@
 .method public run()V
     .locals 0
 
-    .line 301
-    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->access$700()V
+    .line 403
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->access$1000()V
 
     return-void
 .end method

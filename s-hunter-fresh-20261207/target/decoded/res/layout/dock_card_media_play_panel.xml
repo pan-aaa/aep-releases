@@ -22,5 +22,5 @@
         <ImageView android:id="@id/source_icon" android:layout_width="@dimen/px_16" android:layout_height="@dimen/px_16" android:scaleType="centerCrop" />
         <ImageView android:layout_gravity="center_vertical" android:layout_width="@dimen/px_3" android:layout_height="@dimen/px_6" android:src="@drawable/dock_card_source_select_icon" android:scaleType="centerCrop" android:layout_marginStart="@dimen/px_2" />
     </LinearLayout>
-    <view class="com.hozonauto.multiwindow.fresh.MusicDirectory$ManageButton" android:textSize="16.0sp" android:textColor="@color/neutral_color_text_primary" android:layout_width="112.0dip" android:layout_height="48.0dip" android:layout_marginTop="@dimen/px_6" android:layout_marginEnd="@dimen/px_6" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+    <view class="com.hozonauto.multiwindow.fresh.MusicDirectory$ManageButton" android:id="@id/fresh_music_manage_button" android:textSize="16.0sp" android:textColor="@color/neutral_color_text_primary" android:layout_width="112.0dip" android:layout_height="48.0dip" android:layout_marginTop="@dimen/px_6" android:layout_marginEnd="@dimen/px_6" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

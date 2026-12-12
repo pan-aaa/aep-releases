@@ -3,7 +3,7 @@
 .source "MusicDirectory.java"
 
 # interfaces
-.implements Landroid/content/DialogInterface$OnDismissListener;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,22 +20,13 @@
 # instance fields
 .field final synthetic this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-.field final synthetic val$opened:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
-
 
 # direct methods
-.method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;)V
+.method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()V"
-        }
-    .end annotation
 
-    .line 261
+    .line 299
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
-
-    iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->val$opened:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,15 +35,17 @@
 
 
 # virtual methods
-.method public onDismiss(Landroid/content/DialogInterface;)V
-    .locals 2
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 262
-    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
+    .line 300
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$2;->val$opened:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+    invoke-virtual {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->getContext()Landroid/content/Context;
 
-    invoke-static {v0, v1, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1200(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;Landroid/content/DialogInterface;)V
+    move-result-object p1
+
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->export(Landroid/content/Context;)V
 
     return-void
 .end method

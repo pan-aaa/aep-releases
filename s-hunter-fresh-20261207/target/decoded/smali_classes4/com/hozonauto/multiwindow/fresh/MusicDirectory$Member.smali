@@ -28,7 +28,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)V
     .locals 3
 
-    .line 58
+    .line 60
     iget-object v0, p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
 
     iget-object v1, p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->service:Ljava/lang/String;
@@ -45,10 +45,10 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)V
     .locals 0
 
-    .line 55
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 56
+    .line 58
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->packageName:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->service:Ljava/lang/String;
@@ -57,7 +57,7 @@
 
     iput-object p4, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Member;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    .line 57
+    .line 59
     return-void
 .end method
 
@@ -66,7 +66,7 @@
 .method key()Ljava/lang/String;
     .locals 2
 
-    .line 59
+    .line 61
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V

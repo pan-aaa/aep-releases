@@ -6,515 +6,219 @@
 # annotations
 .annotation system Ldalvik/annotation/MemberClasses;
     value = {
-        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;,
+        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;,
         Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;,
-        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;,
-        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;,
+        Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
     }
 .end annotation
 
 
 # static fields
-.field public static final MAX_CANDIDATES:I = 0x20
+.field private static final HELPER:Ljava/lang/String; = "com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewHelper"
 
-.field private static final MAX_QUERY_ITEMS:I = 0x80
+.field public static final MAX_CANDIDATES:I = 0x40
 
-.field public static final PACKAGE:Ljava/lang/String; = "io.neta.music"
+.field private static final OEM_SIGNER:Ljava/lang/String; = "oem"
 
-.field public static final RESEARCH_COMMIT:Ljava/lang/String; = "7cd0d4c0bfbbaf28c9d143a89d622dfde83bc1d5"
+.field public static final PACKAGE:Ljava/lang/String; = "oem"
 
-.field public static final SERVICE:Ljava/lang/String; = "io.neta.music.playback.PlaybackService"
+.field public static final RESEARCH_COMMIT:Ljava/lang/String; = "route-a-oem-media-chain"
+
+.field public static final SERVICE:Ljava/lang/String; = "com.hozonauto.netahome.dockcard.media.MediaManager"
+
+.field public static final SYSTEM_SESSION:Ljava/lang/String; = "@system-session"
 
 
 # direct methods
 .method private constructor <init>()V
     .locals 0
 
-    .line 52
+    .line 74
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 .method public static inspect(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-    .locals 12
+    .locals 11
 
-    .line 88
+    .line 146
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-ne p3, v0, :cond_2
+
+    const-string v0, "oem"
+
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_2
+
+    .line 147
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->scanOem(Landroid/content/Context;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    move-result-object p0
+
+    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
+
+    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :cond_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_1
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    .line 148
+    iget-object v0, p3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->service:Ljava/lang/String;
+
+    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-object p3
+
+    :cond_1
+    goto :goto_0
+
+    .line 149
+    :cond_2
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-eq p3, v0, :cond_4
+
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->system:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-ne p3, v0, :cond_3
+
+    goto :goto_1
+
+    .line 180
+    :cond_3
+    :goto_0
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    invoke-static {p1, p2, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 151
+    :cond_4
+    :goto_1
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
 
-    .line 89
-    const v3, 0x8000004
+    .line 152
+    const/high16 v1, 0x8000000
 
-    invoke-virtual {v0, p1, v3}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+    invoke-virtual {v0, p1, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
 
-    move-result-object v3
+    move-result-object v1
 
-    .line 91
-    iget-object v4, v3, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+    .line 153
+    invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->signers(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
-    .line 92
-    nop
+    move-result-object v6
 
-    .line 93
-    iget-object v5, v3, Landroid/content/pm/PackageInfo;->services:[Landroid/content/pm/ServiceInfo;
+    .line 154
+    iget-object v2, v1, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
 
-    const/4 v6, 0x0
-
-    const/4 v7, 0x0
-
-    if-eqz v5, :cond_1
-
-    iget-object v5, v3, Landroid/content/pm/PackageInfo;->services:[Landroid/content/pm/ServiceInfo;
-
-    array-length v8, v5
-
-    move v9, v6
-
-    :goto_0
-    if-ge v9, v8, :cond_1
-
-    aget-object v10, v5, v9
-
-    .line 94
-    iget-object v11, v10, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
-
-    invoke-virtual {p2, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_0
-
-    iget-object v11, v10, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
-
-    invoke-virtual {p1, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v11
-
-    if-eqz v11, :cond_0
-
-    move-object v7, v10
-
-    .line 93
-    :cond_0
-    add-int/lit8 v9, v9, 0x1
-
-    goto :goto_0
-
-    .line 95
-    :cond_1
-    invoke-virtual {v0, p1}, Landroid/content/pm/PackageManager;->getApplicationEnabledSetting(Ljava/lang/String;)I
-
-    move-result v5
-
-    .line 96
-    const/4 v8, 0x1
-
-    if-eq v5, v8, :cond_3
-
-    if-nez v5, :cond_2
-
-    if-eqz v4, :cond_2
-
-    iget-boolean v5, v4, Landroid/content/pm/ApplicationInfo;->enabled:Z
-
-    if-eqz v5, :cond_2
-
-    goto :goto_1
-
-    :cond_2
-    move v5, v6
-
-    goto :goto_2
-
-    :cond_3
-    :goto_1
-    move v5, v8
-
-    .line 98
-    :goto_2
-    nop
-
-    .line 99
-    if-eqz v7, :cond_6
-
-    .line 100
-    new-instance v9, Landroid/content/ComponentName;
-
-    invoke-direct {v9, p1, p2}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {v0, v9}, Landroid/content/pm/PackageManager;->getComponentEnabledSetting(Landroid/content/ComponentName;)I
-
-    move-result v9
-
-    .line 101
-    if-eq v9, v8, :cond_5
-
-    if-nez v9, :cond_4
-
-    iget-boolean v9, v7, Landroid/content/pm/ServiceInfo;->enabled:Z
-
-    if-eqz v9, :cond_4
-
-    goto :goto_3
-
-    :cond_4
-    move v9, v6
-
-    goto :goto_4
-
-    :cond_5
-    :goto_3
-    move v9, v8
-
-    goto :goto_4
-
-    .line 99
-    :cond_6
-    move v9, v6
-
-    .line 104
-    :goto_4
-    if-nez v4, :cond_7
-
-    move-object v0, p1
-
-    goto :goto_5
-
-    :cond_7
-    invoke-virtual {v0, v4}, Landroid/content/pm/PackageManager;->getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 105
-    :goto_5
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v4
-
-    const/16 v10, 0x50
-
-    if-le v4, v10, :cond_8
-
-    invoke-virtual {v0, v6, v10}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object v0
-
-    .line 106
-    :cond_8
-    if-nez v7, :cond_9
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    goto :goto_6
-
-    .line 107
-    :cond_9
-    if-eqz v5, :cond_a
-
-    if-eqz v9, :cond_a
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    goto :goto_6
-
-    :cond_a
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->disabled:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    .line 108
-    :goto_6
-    move-object v5, v3
-
-    move-object v3, v0
-
-    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    invoke-static {v5}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->signerSnapshot(Landroid/content/pm/PackageInfo;)Ljava/lang/String;
-
-    move-result-object v5
-
-    if-eqz v7, :cond_b
-
-    iget-boolean v9, v7, Landroid/content/pm/ServiceInfo;->exported:Z
-
-    if-eqz v9, :cond_b
-
-    move v9, v8
-
-    goto :goto_7
-
-    :cond_b
-    move v9, v6
-
-    :goto_7
-    if-eqz v7, :cond_c
-
-    iget-object v7, v7, Landroid/content/pm/ServiceInfo;->permission:Ljava/lang/String;
-
-    if-eqz v7, :cond_c
-
-    goto :goto_8
-
-    :cond_c
-    move v8, v6
-
-    :goto_8
-    move-object v1, p1
-
-    move-object v2, p2
-
-    move-object v6, v4
-
-    move-object v4, v5
-
-    move v7, v9
-
-    move-object v5, p3
-
-    invoke-direct/range {v0 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;ZZ)V
-    :try_end_0
-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_2
-    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
-
-    return-object v0
-
-    .line 114
-    :catch_0
-    move-exception v0
-
-    .line 115
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->failed:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-static {p1, p2, p3, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 112
-    :catch_1
-    move-exception v0
-
-    .line 113
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-static {p1, p2, p3, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    move-result-object v0
-
-    return-object v0
-
-    .line 110
-    :catch_2
-    move-exception v0
-
-    .line 111
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->absent_or_hidden:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    invoke-static {p1, p2, p3, v0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    move-result-object v0
-
-    return-object v0
-.end method
-
-.method private static missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-    .locals 9
-
-    .line 119
-    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    const/4 v7, 0x0
-
-    const/4 v8, 0x0
-
-    const-string v4, ""
-
-    move-object v3, p0
-
-    move-object v1, p0
-
-    move-object v2, p1
-
-    move-object v5, p2
-
-    move-object v6, p3
-
-    invoke-direct/range {v0 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;ZZ)V
-
-    return-object v0
-.end method
-
-.method public static scan(Landroid/content/Context;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
-    .locals 18
-
-    .line 54
-    move-object/from16 v1, p0
-
-    invoke-virtual {v1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+    invoke-virtual {v0, v2}, Landroid/content/pm/PackageManager;->getApplicationLabel(Landroid/content/pm/ApplicationInfo;)Ljava/lang/CharSequence;
 
     move-result-object v2
 
-    .line 55
-    new-instance v3, Ljava/util/LinkedHashMap;
+    invoke-static {v2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
-    invoke-direct {v3}, Ljava/util/LinkedHashMap;-><init>()V
+    move-result-object v2
 
-    .line 56
+    .line 155
     nop
 
-    .line 57
+    .line 156
+    iget-object v1, v1, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;
+
+    iget-boolean v1, v1, Landroid/content/pm/ApplicationInfo;->enabled:Z
+
+    if-eqz v1, :cond_5
+
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->visible:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    goto :goto_2
+
+    :cond_5
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->disabled:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    .line 157
+    :goto_2
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    const/4 v4, 0x1
+
+    const/4 v5, 0x0
+
+    if-ne p3, v3, :cond_d
+
+    .line 158
+    new-instance v3, Landroid/content/ComponentName;
+
+    invoke-direct {v3, p1, p2}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/16 v7, 0x200
+
+    invoke-virtual {v0, v3, v7}, Landroid/content/pm/PackageManager;->getServiceInfo(Landroid/content/ComponentName;I)Landroid/content/pm/ServiceInfo;
+
+    move-result-object v3
+
+    .line 159
     nop
 
-    .line 58
-    const-string v0, "io.neta.music.playback.PlaybackService"
-
-    sget-object v4, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->research:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
-
-    const-string v5, "io.neta.music"
-
-    invoke-static {v1, v5, v0, v4}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
-
-    move-result-object v0
-
-    .line 59
-    iget-object v4, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    const/4 v6, 0x1
-
-    const/4 v7, 0x0
-
-    if-ne v4, v5, :cond_0
-
-    move v5, v6
-
-    move v4, v7
-
-    move v8, v4
-
-    goto :goto_0
-
-    .line 60
-    :cond_0
-    iget-object v4, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->failed:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    if-ne v4, v5, :cond_1
-
-    move v8, v6
-
-    move v4, v7
-
-    move v5, v4
-
-    goto :goto_0
-
-    .line 61
-    :cond_1
-    move v4, v6
-
-    move v5, v7
-
-    move v8, v5
-
-    .line 62
-    :goto_0
-    iget-object v9, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    sget-object v10, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->absent_or_hidden:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
-
-    if-eq v9, v10, :cond_2
-
-    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
-
-    move-result-object v9
-
-    invoke-virtual {v3, v9, v0}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 63
-    :cond_2
-    const-string v0, "androidx.media3.session.MediaSessionService"
+    .line 160
+    new-instance v8, Landroid/content/Intent;
 
     const-string v9, "android.media.browse.MediaBrowserService"
 
-    filled-new-array {v0, v9}, [Ljava/lang/String;
+    invoke-direct {v8, v9}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
-    move-result-object v9
+    .line 161
+    invoke-virtual {v8, p1}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    .line 64
-    const/4 v10, 0x2
+    move-result-object v8
 
-    new-array v11, v10, [Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
-
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->media3:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
-
-    aput-object v0, v11, v7
-
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->browser:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
-
-    aput-object v0, v11, v6
-
-    .line 65
-    move v14, v4
-
-    move v15, v5
-
-    move v4, v7
-
-    move/from16 v17, v4
-
-    move/from16 v16, v8
-
-    :goto_1
-    if-ge v4, v10, :cond_a
-
-    .line 67
-    :try_start_0
-    new-instance v0, Landroid/content/Intent;
-
-    aget-object v5, v9, v4
-
-    invoke-direct {v0, v5}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2, v0, v7}, Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent;I)Ljava/util/List;
+    .line 160
+    invoke-virtual {v0, v8, v7}, Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent;I)Ljava/util/List;
 
     move-result-object v0
 
-    .line 68
-    add-int/lit8 v14, v14, 0x1
-
-    .line 69
-    if-nez v0, :cond_3
-
-    goto/16 :goto_5
-
-    .line 70
-    :cond_3
-    nop
-
-    .line 71
     invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
     move-result-object v0
 
-    move v5, v7
+    move v7, v5
 
-    :goto_2
+    :cond_6
+    :goto_3
     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v8
 
-    if-eqz v8, :cond_9
+    if-eqz v8, :cond_7
 
     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
@@ -522,200 +226,842 @@
 
     check-cast v8, Landroid/content/pm/ResolveInfo;
 
-    .line 72
-    add-int/lit8 v12, v5, 0x1
+    .line 162
+    iget-object v9, v8, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
 
-    const/16 v13, 0x80
+    if-eqz v9, :cond_6
 
-    if-lt v5, v13, :cond_4
+    iget-object v8, v8, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
 
-    move/from16 v17, v6
+    iget-object v8, v8, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
 
-    goto/16 :goto_4
+    invoke-virtual {p2, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 73
-    :cond_4
-    iget-object v5, v8, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
+    move-result v8
 
-    .line 74
-    if-eqz v5, :cond_8
+    if-eqz v8, :cond_6
 
-    invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+    move v7, v4
 
-    move-result-object v8
+    goto :goto_3
 
-    iget-object v13, v5, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+    .line 163
+    :cond_7
+    iget-boolean v0, v3, Landroid/content/pm/ServiceInfo;->exported:Z
 
-    invoke-virtual {v8, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 164
+    iget-object v8, v3, Landroid/content/pm/ServiceInfo;->permission:Ljava/lang/String;
+
+    if-eqz v8, :cond_8
+
+    iget-object v8, v3, Landroid/content/pm/ServiceInfo;->permission:Ljava/lang/String;
+
+    invoke-virtual {v8}, Ljava/lang/String;->isEmpty()Z
 
     move-result v8
 
     if-nez v8, :cond_8
 
-    iget-object v8, v5, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+    goto :goto_4
 
-    .line 75
-    const/16 v13, 0xff
+    :cond_8
+    move v4, v5
 
-    invoke-static {v8, v13}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->validName(Ljava/lang/String;I)Z
+    .line 165
+    :goto_4
+    if-eqz v7, :cond_b
 
-    move-result v8
+    if-nez v0, :cond_9
 
-    if-eqz v8, :cond_8
+    goto :goto_5
 
-    iget-object v8, v5, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
+    .line 166
+    :cond_9
+    iget-boolean v7, v3, Landroid/content/pm/ServiceInfo;->enabled:Z
 
-    const/16 v13, 0x200
+    if-nez v7, :cond_a
 
-    invoke-static {v8, v13}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->validName(Ljava/lang/String;I)Z
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->disabled:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    move-result v8
+    move-object v1, p0
 
-    if-nez v8, :cond_5
+    goto :goto_6
 
-    goto :goto_3
+    .line 167
+    :cond_a
+    if-eqz v4, :cond_c
 
-    .line 76
-    :cond_5
-    new-instance v8, Ljava/lang/StringBuilder;
+    iget-object v3, v3, Landroid/content/pm/ServiceInfo;->permission:Ljava/lang/String;
 
-    invoke-direct {v8}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {p0, v3}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
 
-    iget-object v13, v5, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+    move-result p0
 
-    invoke-virtual {v8, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    if-eqz p0, :cond_c
 
-    move-result-object v8
+    .line 168
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    const-string v13, "/"
+    move-object v1, p0
 
-    invoke-virtual {v8, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    goto :goto_6
 
-    move-result-object v8
+    .line 165
+    :cond_b
+    :goto_5
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    iget-object v13, v5, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
+    move-object v1, p0
 
-    invoke-virtual {v8, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 169
+    :cond_c
+    :goto_6
+    move v9, v0
 
-    move-result-object v8
+    move v10, v4
 
-    invoke-virtual {v8}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    goto :goto_7
 
-    move-result-object v8
+    :cond_d
+    const-string v0, "@system-session"
 
-    .line 77
-    invoke-virtual {v3, v8}, Ljava/util/LinkedHashMap;->containsKey(Ljava/lang/Object;)Z
+    invoke-virtual {v0, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v13
+    move-result v0
 
-    if-eqz v13, :cond_6
+    if-nez v0, :cond_e
 
-    goto :goto_3
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
-    .line 78
-    :cond_6
-    invoke-virtual {v3}, Ljava/util/LinkedHashMap;->size()I
+    move v9, v4
 
-    move-result v13
+    move v10, v5
 
-    const/16 v6, 0x20
+    goto :goto_7
 
-    if-lt v13, v6, :cond_7
+    .line 170
+    :cond_e
+    const-string v0, "android.permission.MEDIA_CONTENT_CONTROL"
 
-    move v5, v12
+    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
+
+    move-result p0
+
+    if-eqz p0, :cond_f
+
+    .line 171
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    move v9, v4
+
+    move v10, v5
+
+    goto :goto_7
+
+    .line 170
+    :cond_f
+    move v9, v4
+
+    move v10, v5
+
+    .line 172
+    :goto_7
+    invoke-virtual {v6}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_10
+
+    sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->unavailable:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    :cond_10
+    move-object v8, v1
+
+    .line 173
+    move-object p0, v2
+
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/16 v1, 0x78
+
+    if-le v0, v1, :cond_11
+
+    invoke-virtual {p0, v5, v1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_0
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_5
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_4
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_3
+
+    :cond_11
+    move-object v5, p0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    move-object v7, p3
+
+    :try_start_1
+    invoke-direct/range {v2 .. v10}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;ZZ)V
+    :try_end_1
+    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_1 .. :try_end_1} :catch_2
+    .catch Ljava/lang/SecurityException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_0
+
+    return-object v2
+
+    .line 178
+    :catch_0
+    move-exception v0
+
+    goto :goto_8
+
+    .line 177
+    :catch_1
+    move-exception v0
+
+    goto :goto_9
+
+    .line 175
+    :catch_2
+    move-exception v0
+
+    goto :goto_a
+
+    .line 178
+    :catch_3
+    move-exception v0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    :goto_8
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->failed:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    invoke-static {v3, v4, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 177
+    :catch_4
+    move-exception v0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    :goto_9
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->denied:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    invoke-static {v3, v4, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 175
+    :catch_5
+    move-exception v0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    .line 176
+    :goto_a
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->absent_or_hidden:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
+
+    invoke-static {v3, v4, p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static missing(Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+    .locals 9
+
+    .line 184
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    const-string v1, "oem"
+
+    move-object v2, v1
+
+    if-nez p0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    move-object v1, p0
+
+    :goto_0
+    if-nez p1, :cond_1
+
+    const-string p1, "com.hozonauto.netahome.dockcard.media.MediaManager"
+
+    .line 185
+    :cond_1
+    invoke-virtual {v2, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    const-string p0, "\u65e7\u97f3\u6e90\u8bb0\u5f55\uff08\u8bf7\u91cd\u65b0\u9009\u62e9\u5177\u4f53\u97f3\u6e90\uff09"
+
+    :cond_2
+    move-object v3, p0
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const-string v4, ""
+
+    move-object v2, p1
+
+    move-object v6, p2
+
+    invoke-direct/range {v0 .. v8}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;ZZ)V
+
+    .line 184
+    return-object v0
+.end method
+
+.method public static protocol(Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    .locals 0
+
+    .line 142
+    if-eqz p1, :cond_0
+
+    iget-object p0, p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    sget-object p1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-ne p0, p1, :cond_0
+
+    sget-object p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return-object p0
+.end method
+
+.method public static scan(Landroid/content/Context;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+    .locals 14
+
+    .line 107
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->scanOem(Landroid/content/Context;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    move-result-object v0
+
+    .line 108
+    new-instance v1, Ljava/util/LinkedHashMap;
+
+    invoke-direct {v1}, Ljava/util/LinkedHashMap;-><init>()V
+
+    .line 109
+    iget-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    invoke-virtual {v3}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v1, v4, v3}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    goto :goto_0
+
+    .line 110
+    :cond_0
+    iget v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsSucceeded:I
+
+    iget v3, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsDenied:I
+
+    iget v4, v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsFailed:I
+
+    .line 111
+    nop
+
+    .line 113
+    const/16 v5, 0x40
 
     const/4 v6, 0x1
 
-    const/16 v17, 0x1
+    const/4 v7, 0x0
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v0
+
+    new-instance v8, Landroid/content/Intent;
+
+    const-string v9, "android.media.browse.MediaBrowserService"
+
+    invoke-direct {v8, v9}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const/16 v9, 0x200
+
+    invoke-virtual {v0, v8, v9}, Landroid/content/pm/PackageManager;->queryIntentServices(Landroid/content/Intent;I)Ljava/util/List;
+
+    move-result-object v0
+
+    .line 115
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_1
+    :goto_1
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_4
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/content/pm/ResolveInfo;
+
+    .line 116
+    iget-object v8, v8, Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;
+
+    .line 117
+    if-eqz v8, :cond_1
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v9
+
+    iget-object v10, v8, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_2
+
+    goto :goto_1
+
+    .line 118
+    :cond_2
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->size()I
+
+    move-result v9
+
+    if-lt v9, v5, :cond_3
+
+    move v7, v6
 
     goto :goto_2
 
-    .line 79
-    :cond_7
-    iget-object v6, v5, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
+    .line 119
+    :cond_3
+    iget-object v9, v8, Landroid/content/pm/ServiceInfo;->packageName:Ljava/lang/String;
 
-    iget-object v5, v5, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
+    iget-object v8, v8, Landroid/content/pm/ServiceInfo;->name:Ljava/lang/String;
 
-    aget-object v13, v11, v4
+    sget-object v10, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    invoke-static {v1, v6, v5, v13}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+    invoke-static {p0, v9, v8, v10}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
-    move-result-object v5
+    move-result-object v8
 
-    invoke-virtual {v3, v8, v5}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .line 120
+    invoke-virtual {v8}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v1, v9, v8}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
     :try_end_0
     .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_1
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 80
-    nop
+    .line 121
+    goto :goto_1
 
-    .line 71
-    :cond_8
-    :goto_3
-    move v5, v12
+    .line 122
+    :cond_4
+    :goto_2
+    add-int/lit8 v2, v2, 0x1
 
-    const/4 v6, 0x1
+    goto :goto_3
 
-    goto :goto_2
-
-    .line 82
+    .line 124
     :catch_0
     move-exception v0
 
-    add-int/lit8 v16, v16, 0x1
+    add-int/lit8 v4, v4, 0x1
 
-    goto :goto_5
+    goto :goto_4
 
-    .line 81
+    .line 123
     :catch_1
     move-exception v0
 
-    add-int/lit8 v15, v15, 0x1
+    add-int/lit8 v3, v3, 0x1
 
-    .line 82
-    :cond_9
-    :goto_4
+    .line 124
+    :goto_3
     nop
 
-    .line 65
-    :goto_5
-    add-int/lit8 v4, v4, 0x1
+    .line 125
+    :goto_4
+    const-string v0, "android.permission.MEDIA_CONTENT_CONTROL"
 
-    const/4 v6, 0x1
+    invoke-virtual {p0, v0}, Landroid/content/Context;->checkSelfPermission(Ljava/lang/String;)I
 
-    goto/16 :goto_1
+    move-result v0
 
-    .line 84
-    :cond_a
-    new-instance v12, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+    if-nez v0, :cond_8
 
-    new-instance v13, Ljava/util/ArrayList;
+    .line 127
+    :try_start_1
+    const-string v0, "media_session"
 
-    invoke-virtual {v3}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v0
 
-    invoke-direct {v13, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    check-cast v0, Landroid/media/session/MediaSessionManager;
 
-    invoke-direct/range {v12 .. v17}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;-><init>(Ljava/util/List;IIIZ)V
+    .line 128
+    if-eqz v0, :cond_7
 
-    return-object v12
+    const/4 v8, 0x0
+
+    invoke-virtual {v0, v8}, Landroid/media/session/MediaSessionManager;->getActiveSessions(Landroid/content/ComponentName;)Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :goto_5
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_7
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Landroid/media/session/MediaController;
+
+    .line 129
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v8}, Landroid/media/session/MediaController;->getPackageName()Ljava/lang/String;
+
+    move-result-object v10
+
+    invoke-virtual {v9, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_5
+
+    goto :goto_5
+
+    .line 130
+    :cond_5
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->size()I
+
+    move-result v9
+
+    if-lt v9, v5, :cond_6
+
+    goto :goto_6
+
+    .line 131
+    :cond_6
+    invoke-virtual {v8}, Landroid/media/session/MediaController;->getPackageName()Ljava/lang/String;
+
+    move-result-object v8
+
+    const-string v9, "@system-session"
+
+    sget-object v10, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->system:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    invoke-static {p0, v8, v9, v10}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery;->inspect(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
+
+    move-result-object v8
+
+    .line 132
+    invoke-virtual {v8}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->key()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v1, v9, v8}, Ljava/util/LinkedHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    :try_end_1
+    .catch Ljava/lang/SecurityException; {:try_start_1 .. :try_end_1} :catch_3
+    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_2
+
+    .line 133
+    goto :goto_5
+
+    .line 134
+    :cond_7
+    move v6, v7
+
+    :goto_6
+    add-int/lit8 v2, v2, 0x1
+
+    .line 136
+    move v10, v2
+
+    move v11, v3
+
+    move v12, v4
+
+    move v13, v6
+
+    goto :goto_8
+
+    :catch_2
+    move-exception v0
+
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_7
+
+    .line 135
+    :catch_3
+    move-exception v0
+
+    add-int/lit8 v3, v3, 0x1
+
+    .line 136
+    nop
+
+    :goto_7
+    move v10, v2
+
+    move v11, v3
+
+    move v12, v4
+
+    move v13, v7
+
+    goto :goto_8
+
+    .line 137
+    :cond_8
+    add-int/lit8 v3, v3, 0x1
+
+    move v10, v2
+
+    move v11, v3
+
+    move v12, v4
+
+    move v13, v7
+
+    .line 138
+    :goto_8
+    new-instance v8, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    new-instance v9, Ljava/util/ArrayList;
+
+    invoke-virtual {v1}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
+
+    move-result-object p0
+
+    invoke-direct {v9, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-direct/range {v8 .. v13}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;-><init>(Ljava/util/List;IIIZ)V
+
+    return-object v8
 .end method
 
-.method private static signerSnapshot(Landroid/content/pm/PackageInfo;)Ljava/lang/String;
-    .locals 13
+.method private static scanOem(Landroid/content/Context;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+    .locals 8
 
-    .line 122
-    iget-object v0, p0, Landroid/content/pm/PackageInfo;->signingInfo:Landroid/content/pm/SigningInfo;
+    .line 77
+    new-instance p0, Ljava/util/concurrent/FutureTask;
 
-    const-string v1, ""
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$1;
 
-    if-nez v0, :cond_0
+    invoke-direct {v0}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$1;-><init>()V
+
+    invoke-direct {p0, v0}, Ljava/util/concurrent/FutureTask;-><init>(Ljava/util/concurrent/Callable;)V
+
+    .line 96
+    :try_start_0
+    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+
+    move-result-object v0
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    if-ne v0, v1, :cond_0
+
+    invoke-virtual {p0}, Ljava/util/concurrent/FutureTask;->run()V
+
+    goto :goto_0
+
+    .line 97
+    :cond_0
+    new-instance v0, Landroid/os/Handler;
+
+    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
+
+    invoke-virtual {v0, p0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 98
+    new-instance v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-direct/range {v1 .. v6}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;-><init>(Ljava/util/List;IIIZ)V
 
     return-object v1
 
-    .line 123
+    .line 99
+    :cond_1
+    :goto_0
+    new-instance v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    const-wide/16 v3, 0x2
+
+    invoke-virtual {p0, v3, v4, v0}, Ljava/util/concurrent/FutureTask;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v3, v0
+
+    check-cast v3, Ljava/util/List;
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    const/4 v4, 0x1
+
+    const/4 v5, 0x0
+
+    invoke-direct/range {v2 .. v7}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;-><init>(Ljava/util/List;IIIZ)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v2
+
+    .line 100
+    :catch_0
+    move-exception v0
+
+    .line 101
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0}, Ljava/util/concurrent/FutureTask;->cancel(Z)Z
+
+    .line 102
+    new-instance v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v5, 0x1
+
+    const/4 v6, 0x0
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x0
+
+    invoke-direct/range {v1 .. v6}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;-><init>(Ljava/util/List;IIIZ)V
+
+    return-object v1
+.end method
+
+.method public static signers(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+    .locals 11
+
+    .line 208
+    const-string v0, ""
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object p0
+
+    const/high16 v1, 0x8000000
+
+    invoke-virtual {p0, p1, v1}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+
+    move-result-object p0
+
+    .line 209
+    iget-object p1, p0, Landroid/content/pm/PackageInfo;->signingInfo:Landroid/content/pm/SigningInfo;
+
+    if-nez p1, :cond_0
+
+    return-object v0
+
+    .line 210
     :cond_0
     iget-object p0, p0, Landroid/content/pm/PackageInfo;->signingInfo:Landroid/content/pm/SigningInfo;
 
@@ -723,180 +1069,254 @@
 
     move-result-object p0
 
-    .line 124
+    .line 211
     if-eqz p0, :cond_6
 
-    array-length v0, p0
+    array-length p1, p0
 
-    if-eqz v0, :cond_6
-
-    array-length v0, p0
-
-    const/16 v2, 0x8
-
-    if-le v0, v2, :cond_1
+    if-nez p1, :cond_1
 
     goto/16 :goto_3
 
-    .line 125
+    .line 212
     :cond_1
-    new-instance v0, Ljava/util/TreeSet;
+    new-instance p1, Ljava/util/TreeSet;
 
-    invoke-direct {v0}, Ljava/util/TreeSet;-><init>()V
+    invoke-direct {p1}, Ljava/util/TreeSet;-><init>()V
 
-    .line 127
-    :try_start_0
-    const-string v2, "SHA-256"
+    .line 213
+    array-length v1, p0
 
-    invoke-static {v2}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
+    const/4 v2, 0x0
 
-    move-result-object v2
-
-    .line 128
-    array-length v3, p0
-
-    const/4 v4, 0x0
-
-    move v5, v4
+    move v3, v2
 
     :goto_0
-    if-ge v5, v3, :cond_3
+    if-ge v3, v1, :cond_3
 
-    aget-object v6, p0, v5
+    aget-object v4, p0, v3
 
-    .line 129
-    new-instance v7, Ljava/lang/StringBuilder;
+    .line 214
+    const-string v5, "SHA-256"
 
-    const/16 v8, 0x40
+    invoke-static {v5}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
 
-    invoke-direct {v7, v8}, Ljava/lang/StringBuilder;-><init>(I)V
+    move-result-object v5
 
-    .line 130
-    invoke-virtual {v6}, Landroid/content/pm/Signature;->toByteArray()[B
+    invoke-virtual {v4}, Landroid/content/pm/Signature;->toByteArray()[B
 
-    move-result-object v6
+    move-result-object v4
 
-    invoke-virtual {v2, v6}, Ljava/security/MessageDigest;->digest([B)[B
+    invoke-virtual {v5, v4}, Ljava/security/MessageDigest;->digest([B)[B
 
-    move-result-object v6
+    move-result-object v4
 
-    array-length v8, v6
+    .line 215
+    new-instance v5, Ljava/lang/StringBuilder;
 
-    move v9, v4
+    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 216
+    array-length v6, v4
+
+    move v7, v2
 
     :goto_1
-    if-ge v9, v8, :cond_2
+    if-ge v7, v6, :cond_2
 
-    aget-byte v10, v6, v9
+    aget-byte v8, v4, v7
 
-    .line 131
-    ushr-int/lit8 v11, v10, 0x4
+    sget-object v9, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    and-int/lit8 v11, v11, 0xf
+    const-string v10, "%02x"
 
-    const/16 v12, 0x10
+    and-int/lit16 v8, v8, 0xff
 
-    invoke-static {v11, v12}, Ljava/lang/Character;->forDigit(II)C
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result v11
+    move-result-object v8
 
-    invoke-virtual {v7, v11}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    filled-new-array {v8}, [Ljava/lang/Object;
 
-    .line 132
-    and-int/lit8 v10, v10, 0xf
+    move-result-object v8
 
-    invoke-static {v10, v12}, Ljava/lang/Character;->forDigit(II)C
+    invoke-static {v9, v10, v8}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
 
-    move-result v10
+    move-result-object v8
 
-    invoke-virtual {v7, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v5, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 130
-    add-int/lit8 v9, v9, 0x1
+    add-int/lit8 v7, v7, 0x1
 
     goto :goto_1
 
-    .line 134
+    .line 217
     :cond_2
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v6
+    move-result-object v4
 
-    invoke-virtual {v0, v6}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z
-    :try_end_0
-    .catch Ljava/security/NoSuchAlgorithmException; {:try_start_0 .. :try_end_0} :catch_0
+    invoke-virtual {p1, v4}, Ljava/util/TreeSet;->add(Ljava/lang/Object;)Z
 
-    .line 128
-    add-int/lit8 v5, v5, 0x1
+    .line 213
+    add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 136
+    .line 219
     :cond_3
-    nop
-
-    .line 137
     new-instance p0, Ljava/lang/StringBuilder;
 
     invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 138
-    invoke-virtual {v0}, Ljava/util/TreeSet;->iterator()Ljava/util/Iterator;
+    .line 220
+    invoke-virtual {p1}, Ljava/util/TreeSet;->iterator()Ljava/util/Iterator;
 
-    move-result-object v0
+    move-result-object p1
 
     :goto_2
-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v1
 
     if-eqz v1, :cond_5
 
-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
     move-result-object v1
 
     check-cast v1, Ljava/lang/String;
 
+    .line 221
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    if-eqz v2, :cond_4
+    if-lez v2, :cond_4
 
-    const/16 v2, 0x2c
+    const/16 v2, 0x3b
 
     invoke-virtual {p0, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
+    .line 222
     :cond_4
     invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
+    .line 223
     goto :goto_2
 
-    .line 139
+    .line 224
     :cond_5
     invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return-object p0
 
-    .line 136
+    .line 211
+    :cond_6
+    :goto_3
+    return-object v0
+
+    .line 225
     :catch_0
     move-exception p0
 
-    return-object v1
+    return-object v0
+.end method
 
-    .line 124
-    :cond_6
-    :goto_3
-    return-object v1
+.method public static source(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)I
+    .locals 3
+
+    .line 194
+    const/4 v0, -0x1
+
+    if-eqz p0, :cond_2
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->origin:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    if-ne v1, v2, :cond_2
+
+    const-string v1, "oem"
+
+    iget-object v2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->service:Ljava/lang/String;
+
+    .line 195
+    const-string v2, "com.hozonauto.netahome.dockcard.media.MediaManager#"
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto :goto_0
+
+    .line 197
+    :cond_0
+    :try_start_0
+    iget-object p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->service:Ljava/lang/String;
+
+    const-string v1, "com.hozonauto.netahome.dockcard.media.MediaManager"
+
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    const/4 v2, 0x1
+
+    add-int/2addr v1, v2
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 198
+    if-lt p0, v2, :cond_1
+
+    const/16 v1, 0x8
+
+    if-gt p0, v1, :cond_1
+
+    move v0, p0
+
+    :cond_1
+    return v0
+
+    .line 199
+    :catch_0
+    move-exception p0
+
+    return v0
+
+    .line 195
+    :cond_2
+    :goto_0
+    return v0
 .end method
 
 .method public static validName(Ljava/lang/String;I)Z
     .locals 1
 
-    .line 142
+    .line 190
     if-eqz p0, :cond_0
 
     invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
@@ -907,17 +1327,9 @@
 
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
-    move-result v0
-
-    if-gt v0, p1, :cond_0
-
-    const-string p1, "[A-Za-z0-9_.$]+"
-
-    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
     move-result p0
 
-    if-eqz p0, :cond_0
+    if-gt p0, p1, :cond_0
 
     const/4 p0, 0x1
 
@@ -933,10 +1345,18 @@
 .method public static validSigners(Ljava/lang/String;)Z
     .locals 1
 
-    .line 145
+    .line 203
+    const-string v0, "oem"
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
     if-eqz p0, :cond_0
 
-    const-string v0, "[0-9a-f]{64}(,[0-9a-f]{64}){0,7}"
+    const-string v0, "(?i)[0-9a-f]{64}([,;][0-9a-f]{64})*"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
 
@@ -944,13 +1364,17 @@
 
     if-eqz p0, :cond_0
 
-    const/4 p0, 0x1
-
     goto :goto_0
 
     :cond_0
     const/4 p0, 0x0
 
+    goto :goto_1
+
+    :cond_1
     :goto_0
+    const/4 p0, 0x1
+
+    :goto_1
     return p0
 .end method

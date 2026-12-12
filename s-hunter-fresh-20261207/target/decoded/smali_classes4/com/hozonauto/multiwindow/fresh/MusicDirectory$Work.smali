@@ -43,10 +43,10 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;Landroid/content/Context;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;J)V
     .locals 1
 
-    .line 187
+    .line 201
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 188
+    .line 202
     new-instance v0, Ljava/lang/ref/WeakReference;
 
     invoke-direct {v0, p1}, Ljava/lang/ref/WeakReference;-><init>(Ljava/lang/Object;)V
@@ -57,14 +57,14 @@
 
     iput-object p3, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->action:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Action;
 
-    .line 189
+    .line 203
     iput-object p4, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->choice:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;
 
     iput-object p5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     iput-wide p6, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->operation:J
 
-    .line 190
+    .line 204
     return-void
 .end method
 
@@ -73,10 +73,10 @@
 .method public run()V
     .locals 17
 
-    .line 192
+    .line 206
     move-object/from16 v1, p0
 
-    .line 193
+    .line 207
     iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
 
     iget-boolean v0, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
@@ -102,16 +102,16 @@
     :try_end_0
     .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 197
+    .line 211
     move-object/from16 v16, v2
 
     goto :goto_0
 
-    .line 194
+    .line 208
     :catch_0
     move-exception v0
 
-    .line 195
+    .line 209
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;
 
     invoke-direct {v0, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;-><init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;)V
@@ -124,7 +124,7 @@
 
     iput-object v2, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->message:Ljava/lang/String;
 
-    .line 196
+    .line 210
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->discovery_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -145,11 +145,11 @@
 
     goto :goto_0
 
-    .line 193
+    .line 207
     :cond_0
     move-object/from16 v16, v2
 
-    .line 198
+    .line 212
     :goto_0
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory;->access$200()Landroid/os/Handler;
 
@@ -167,6 +167,28 @@
 
     invoke-virtual {v0, v11}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 199
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 213
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->operation_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->output_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    iget-object v0, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->lease:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;
+
+    iget-wide v6, v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
+
+    iget-wide v8, v1, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Work;->operation:J
+
+    const/4 v5, 0x0
+
+    invoke-static/range {v2 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
+
+    .line 214
+    :cond_1
     return-void
 .end method

@@ -9,6 +9,8 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
+import android.graphics.Canvas;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -29,7 +31,7 @@ import org.json.JSONObject;
 import static com.hozonauto.multiwindow.fresh.Diagnostic.*;
 import static com.hozonauto.multiwindow.fresh.MusicDiscovery.*;
 
-/** Member intent only. No selected source, controller, launch, transport or OEM call. */
+/** Persisted membership is separate from the explicitly selected live controller. */
 public final class MusicDirectory {
     private static final int MAX_MEMBERS = 32;
     private static final int MAX_DIRECTORY_CHARS = 65536;
@@ -83,7 +85,9 @@ public final class MusicDirectory {
             if (!validName(pkg, 255) || !validName(service, 512) || !validSigners(signers)
                     || !"local_snapshot".equals(item.getString("identity"))) throw new JSONException("identity");
             Origin origin;
-            try { origin = Origin.valueOf(item.getString("origin")); }
+            String savedOrigin = item.getString("origin");
+            try { origin = "browser".equals(savedOrigin) || "research".equals(savedOrigin)
+                    ? Origin.legacy : Origin.valueOf(savedOrigin); }
             catch (IllegalArgumentException invalid) { throw new JSONException("origin"); }
             Member member = new Member(pkg, service, signers, origin);
             if (members.put(member.key(), member) != null) throw new JSONException("duplicate");
@@ -152,11 +156,21 @@ public final class MusicDirectory {
         if (!lease.valid) return model;
         directory(Event.discovery_start, Result.requested, Reason.none, 0, lease.generation, operation);
         model.scan = scan(context);
+        int oemCandidates = 0, legacyCandidates = 0, systemCandidates = 0, otherCandidates = 0;
+        for (Candidate candidate : model.scan.candidates) {
+            if (candidate.origin == Origin.oem) oemCandidates++;
+            else if (candidate.origin == Origin.legacy) legacyCandidates++;
+            else if (candidate.origin == Origin.system) systemCandidates++;
+            else otherCandidates++;
+        }
         Reason outcome = model.scan.truncated ? Reason.capacity_limit
                 : model.scan.channelsDenied != 0 || model.scan.channelsFailed != 0 ? Reason.partial_result
                 : model.scan.candidates.isEmpty() ? Reason.no_candidates : Reason.none;
-        directory(Event.discovery_end, model.scan.channelsSucceeded == 0 ? Result.failed : Result.observed,
-                outcome, model.scan.candidates.size(), lease.generation, operation);
+        directoryScan(model.scan.channelsSucceeded == 0 ? Result.failed : Result.observed,
+                outcome, model.scan.candidates.size(), lease.generation, operation,
+                new int[] { model.scan.channelsSucceeded, model.scan.channelsDenied,
+                        model.scan.channelsFailed, model.scan.truncated ? 1 : 0,
+                        oemCandidates, legacyCandidates, systemCandidates, otherCandidates });
         for (Candidate candidate : model.scan.candidates)
             directory(Event.candidate, candidate.availability == Availability.visible ? Result.observed : Result.unknown,
                     candidate.signers.isEmpty() ? Reason.identity_unknown : Reason.none, 1, lease.generation, operation);
@@ -195,7 +209,8 @@ public final class MusicDirectory {
                 result = new Model(); result.writable = false; result.message = "本次读取失败，请刷新重试。";
                 directory(Event.discovery_end, Result.failed, Reason.component_unavailable, 0, lease.generation, operation);
             }
-            MAIN.post(new Delivery(owner, lease, operation, result));
+            if (!MAIN.post(new Delivery(owner, lease, operation, result)))
+                directory(Event.operation_end, Result.failed, Reason.output_failure, 0, lease.generation, operation);
         }
     }
     private static final class Delivery implements Runnable {
@@ -209,36 +224,64 @@ public final class MusicDirectory {
         public void run() {
             ManageButton button = owner.get();
             if (button == null || !lease.valid || button.lease != lease || button.dialog == null || !button.visible()) {
-                directory(Event.stale_result, Result.skipped, Reason.stale_card, 0, lease.generation, operation); return;
+                directory(Event.stale_result, Result.skipped, Reason.stale_card, 0, lease.generation, operation);
+                directory(Event.operation_end, Result.skipped, Reason.stale_card, 0, lease.generation, operation); return;
             }
             button.busy = false; button.lastModel = model; button.render(model);
+            button.rows.operation = operation; button.rows.invalidate();
+            directory(Event.ui_submit, Result.observed, Reason.none, model == null ? 0 : model.members.size(), lease.generation, operation);
+            directory(Event.operation_end, model == null || !model.writable || model.uncertain ? Result.failed : Result.observed,
+                    model == null ? Reason.component_unavailable : !model.writable || model.uncertain ? Reason.storage_failure : Reason.none,
+                    model == null ? 0 : model.members.size(), lease.generation, operation);
         }
     }
 
     /** XML entry beside OEM sources. Its listener never enters OEM source selection. */
     public static final class ManageButton extends Button implements View.OnClickListener {
+        // Pinned public resource ID, shared by XML and programmatic construction.
+        public static final int VIEW_ID = 0x7f090357;
+        private boolean drawRecorded;
         private AlertDialog dialog;
-        private LinearLayout rows;
+        private Rows rows;
         private TextView status;
         private Lease lease;
         private long generation;
         private boolean busy;
         private Model lastModel;
         private View listenedRoot;
+        private MusicCardPanel panel;
+        private final class Rows extends LinearLayout {
+            long operation = -1;
+            Rows(Context context) { super(context); }
+            @Override protected void dispatchDraw(Canvas canvas) {
+                super.dispatchDraw(canvas);
+                if (operation >= 0 && lease != null && lease.valid && visible()) {
+                    long drawn = operation; operation = -1;
+                    directory(Event.ui_draw, Result.observed, Reason.none, getChildCount(), lease.generation, drawn);
+                }
+            }
+        }
         private final View.OnLayoutChangeListener rootLayout = new View.OnLayoutChangeListener() {
             public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
                 if (dialog != null && (r - l != or - ol || b - t != ob - ot)) close();
+                fitPanel();
             }
         };
         public ManageButton(Context context, android.util.AttributeSet attrs) {
-            super(context, attrs); setText("＋ 管理");
-            setContentDescription("管理第三方音乐音源"); setOnClickListener(this);
+            super(context, attrs);
+            if (getId() == View.NO_ID) setId(VIEW_ID);
+            Diagnostic.initialize(context);
+            directory(Event.button_create, getId() == VIEW_ID ? Result.observed : Result.failed,
+                    getId() == VIEW_ID ? Reason.none : Reason.missing_id, 1, 0, 0);
+            setText("＋ 管理");
+            setContentDescription("管理原厂与第三方音乐音源"); setOnClickListener(this);
         }
         private boolean visible() { return isAttachedToWindow() && isShown() && getWindowVisibility() == View.VISIBLE; }
         private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
         @Override public void onClick(View view) {
+            directory(Event.click, Result.requested, Reason.none, 0, generation, 0);
             if (!visible()) { directory(Event.manager_open, Result.skipped, Reason.stale_card, 0, generation, 0); return; }
-            if (dialog != null) return;
+            if (dialog != null) { directory(Event.manager_open, Result.skipped, Reason.unchanged, 0, generation, 0); return; }
             Activity activity = activity(getContext());
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 directory(Event.manager_open, Result.failed, Reason.no_activity, 0, generation, 0); return;
@@ -250,12 +293,16 @@ public final class MusicDirectory {
             content.setPadding(dp(16), dp(8), dp(16), dp(8));
             status = new TextView(getContext()); content.addView(status);
             TextView explanation = new TextView(getContext());
-            explanation.setText("添加只保存成员意图；不会启动、连接或播放。证书仅作本机连续性核对，未认证发布者。选择与控制暂不可用，原厂音源照常使用。");
+            explanation.setText("原厂音源沿原切源链；第三方连接所选应用的公开媒体服务，或已有读取授权的唯一播放会话。保存后仍需点“连接并使用”，播放需手动操作。连接失败可先打开应用播放后重试；不会自动授予权限。旧记录保留，证书仅作本机连续性核对。");
             content.addView(explanation);
+            Button export = new Button(getContext()); export.setText("导出诊断"); content.addView(export);
+            export.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View value) { Diagnostic.export(getContext()); }
+            });
             ScrollView scroll = new ScrollView(getContext());
-            rows = new LinearLayout(getContext()); rows.setOrientation(LinearLayout.VERTICAL); scroll.addView(rows);
+            rows = new Rows(getContext()); rows.setOrientation(LinearLayout.VERTICAL); scroll.addView(rows);
             content.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-            dialog = new AlertDialog.Builder(activity).setTitle("第三方音源管理").setView(content)
+            dialog = new AlertDialog.Builder(activity).setTitle("音乐音源管理 · 路线A").setView(content)
                     .setNegativeButton("关闭", null).setNeutralButton("刷新", null).create();
             final Lease opened = lease;
             dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
@@ -278,7 +325,10 @@ public final class MusicDirectory {
             }
         }
         private void submit(final Action action, final Candidate choice) {
-            if (busy || dialog == null || lease == null || !lease.valid || !visible()) return;
+            if (busy || dialog == null || lease == null || !lease.valid || !visible()) {
+                directory(Event.operation_end, Result.skipped, busy ? Reason.worker_busy : Reason.stale_card, 0, generation, 0);
+                return;
+            }
             final Lease current = lease; final long operation = OPERATIONS.incrementAndGet();
             final Context context = getContext().getApplicationContext(); busy = true;
             status.setText(action == Action.scan ? "正在读取可见候选与已保存成员…" : "正在核对并保存成员意图…");
@@ -293,6 +343,7 @@ public final class MusicDirectory {
             } catch (RejectedExecutionException full) {
                 busy = false; render(lastModel); status.setText("后台仍在处理上一操作，请稍后刷新。");
                 directory(Event.discovery_end, Result.skipped, Reason.worker_busy, 0, current.generation, operation);
+                directory(Event.operation_end, Result.skipped, Reason.worker_busy, 0, current.generation, operation);
             }
         }
         private void render(Model model) {
@@ -308,7 +359,7 @@ public final class MusicDirectory {
             if (model.uncertain) button("重试保存当前目录", model.writable).setOnClickListener(new View.OnClickListener() {
                 public void onClick(View value) { submit(Action.retry, null); }
             });
-            text("已添加成员");
+            text("已保存成员（保存不代表连接可用）");
             if (model.members.isEmpty()) text("暂无可显示的成员记录。");
             LinkedHashMap<String, Member> members = new LinkedHashMap<>();
             for (final Row row : model.members) {
@@ -317,8 +368,16 @@ public final class MusicDirectory {
                         : row.current.signers.equals(row.member.signers) ? "本机证书快照一致，未认证发布者"
                         : "身份已变化，禁止沿用；需移除后明确重加";
                 text(row.current.label + "\n" + row.member.packageName + "\n" + availability(row.current) + "；" + identity);
+                button(panel != null && panel.selected(row.member.key()) ? "重新连接此音源" : "连接并使用",
+                        model.writable && !model.uncertain && row.current.availability == Availability.visible
+                        && row.current.exported && row.current.signers.equals(row.member.signers)).setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View value) { select(row.current); }
+                });
                 button("移除", model.writable).setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View value) { submit(Action.remove, row.current); }
+                    public void onClick(View value) {
+                        if (panel != null) panel.removed(row.member.key());
+                        submit(Action.remove, row.current);
+                    }
                 });
             }
             text("发现的候选");
@@ -326,11 +385,35 @@ public final class MusicDirectory {
                 text(candidate.label + "\n" + candidate.packageName + "\n" + availability(candidate)
                         + "；来源 " + candidate.origin.name() + "；未连接/未验证控制能力");
                 boolean member = members.containsKey(candidate.key());
-                button(member ? "已添加" : "添加", !member && model.writable && validSigners(candidate.signers)
+                button(member ? "已保存，待连接" : "保存成员", !member && model.writable && validSigners(candidate.signers)
                         && candidate.availability != Availability.unavailable).setOnClickListener(new View.OnClickListener() {
                     public void onClick(View value) { submit(Action.add, candidate); }
                 });
             }
+        }
+        private void select(Candidate candidate) {
+            if (!(getParent() instanceof ViewGroup) || !visible()) return;
+            ViewGroup parent = (ViewGroup) getParent();
+            close();
+            if (panel == null || panel.disposed()) {
+                panel = new MusicCardPanel(getContext(), new Runnable() {
+                    public void run() { ManageButton.this.onClick(ManageButton.this); }
+                });
+                parent.addView(panel, new ViewGroup.LayoutParams(-1, -1));
+            }
+            fitPanel(); panel.bringToFront(); panel.select(candidate);
+        }
+        private void fitPanel() {
+            if (panel == null || panel.disposed() || !(getParent() instanceof ViewGroup)) return;
+            ViewGroup parent = (ViewGroup) getParent();
+            int header = getBottom() + dp(4);
+            if (parent.getHeight() <= header || header <= 0) {
+                panel.dispose(); return;
+            }
+            ViewGroup.LayoutParams params = panel.getLayoutParams();
+            int height = parent.getHeight() - header;
+            if (params.height != height) { params.height = height; panel.setLayoutParams(params); }
+            panel.setTranslationY(header);
         }
         private void text(String value) {
             TextView text = new TextView(getContext()); text.setText(value);
@@ -343,7 +426,8 @@ public final class MusicDirectory {
         private void invalidateLease(Lease expected, DialogInterface expectedDialog) {
             if (lease == null || lease != expected || dialog != expectedDialog) return;
             for (Runnable queued : WORKER.getQueue())
-                if (queued instanceof Work && ((Work) queued).lease == expected) WORKER.remove(queued);
+                if (queued instanceof Work && ((Work) queued).lease == expected && WORKER.remove(queued))
+                    directory(Event.operation_end, Result.skipped, Reason.stale_card, 0, expected.generation, ((Work) queued).operation);
             lease.valid = false; lease = null; generation++; busy = false; lastModel = null;
             dialog = null; rows = null; status = null; if (active.get() == this) active.clear();
             directory(Event.manager_close, Result.observed, Reason.none, 0, generation, 0);
@@ -358,9 +442,34 @@ public final class MusicDirectory {
         }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow(); listenedRoot = getRootView(); listenedRoot.addOnLayoutChangeListener(rootLayout);
+            drawRecorded = false;
+            // Observe the exact OEM clone precondition without changing forceId/clone/apply.
+            try {
+                int missing = 0, duplicate = 0;
+                java.util.HashSet<Integer> ids = new java.util.HashSet<>();
+                if (getParent() instanceof ViewGroup) {
+                    ViewGroup parent = (ViewGroup) getParent();
+                    for (int i = 0; i < parent.getChildCount(); i++) {
+                        int id = parent.getChildAt(i).getId();
+                        if (id == View.NO_ID) missing++;
+                        else if (!ids.add(id)) duplicate++;
+                    }
+                    directory(Event.identity_check, missing + duplicate == 0 ? Result.observed : Result.failed,
+                            missing != 0 ? Reason.missing_id : duplicate != 0 ? Reason.duplicate_id : Reason.none,
+                            parent.getChildCount(), generation, 0);
+                }
+            } catch (Throwable ignored) { /* Only diagnostic observation is isolated. */ }
             directory(Event.card_attach, Result.observed, Reason.none, 0, generation, 0);
         }
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if (!drawRecorded) {
+                drawRecorded = true;
+                directory(Event.ui_draw, Result.observed, Reason.none, 1, generation, 0);
+            }
+        }
         @Override protected void onDetachedFromWindow() {
+            if (panel != null) { panel.dispose(); panel = null; }
             close(); if (listenedRoot != null) listenedRoot.removeOnLayoutChangeListener(rootLayout); listenedRoot = null;
             directory(Event.card_detach, Result.observed, Reason.none, 0, generation, 0); super.onDetachedFromWindow();
         }
@@ -368,6 +477,7 @@ public final class MusicDirectory {
             super.onVisibilityChanged(view, value); if (dialog != null && !visible()) close();
         }
         @Override protected void onWindowVisibilityChanged(int value) {
+            if (value != View.VISIBLE && panel != null) { panel.dispose(); panel = null; }
             super.onWindowVisibilityChanged(value); if (dialog != null && !visible()) close();
         }
         @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {

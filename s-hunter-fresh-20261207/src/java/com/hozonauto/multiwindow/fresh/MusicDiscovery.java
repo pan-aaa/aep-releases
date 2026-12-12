@@ -1,147 +1,227 @@
 package com.hozonauto.multiwindow.fresh;
 
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
+import android.content.ComponentName;
 import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.ServiceInfo;
+import android.content.pm.ResolveInfo;
 import android.content.pm.Signature;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
+import android.media.session.MediaSessionManager;
+import android.media.session.MediaController;
+import android.os.Handler;
+import android.os.Looper;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
+import java.lang.reflect.Field;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.Callable;
+import java.security.MessageDigest;
 import java.util.TreeSet;
+import java.util.LinkedHashMap;
 
-/** Passive package facts. Signer continuity is not publisher authentication or control authority. */
+/** Read-only view of the OEM media chain used by route A. */
 public final class MusicDiscovery {
-    public static final String RESEARCH_COMMIT = "7cd0d4c0bfbbaf28c9d143a89d622dfde83bc1d5";
-    public static final String PACKAGE = "io.neta.music";
-    public static final String SERVICE = "io.neta.music.playback.PlaybackService";
-    public static final int MAX_CANDIDATES = 32;
-    private static final int MAX_QUERY_ITEMS = 128;
-    public enum Origin { research, media3, browser }
+    public static final String RESEARCH_COMMIT = "route-a-oem-media-chain";
+    public static final String PACKAGE = "oem";
+    public static final String SERVICE = "com.hozonauto.netahome.dockcard.media.MediaManager";
+    private static final String OEM_SIGNER = "oem";
+    public static final int MAX_CANDIDATES = 64;
+    public static final String SYSTEM_SESSION = "@system-session";
+    private static final String HELPER = "com.hozonauto.netahome.dockcard.media.voiceanim.SoundIconViewHelper";
+
+    public enum Origin { oem, media3, legacy, system }
     public enum Availability { visible, disabled, unavailable, absent_or_hidden, denied, failed }
+
     public static final class Candidate {
         public final String packageName, service, label, signers;
         public final Origin origin;
         public final Availability availability;
         public final boolean exported, permissionRequired;
+
         Candidate(String pkg, String service, String label, String signers, Origin origin,
                 Availability availability, boolean exported, boolean permissionRequired) {
-            this.packageName = pkg; this.service = service; this.label = label;
-            this.signers = signers; this.origin = origin; this.availability = availability;
-            this.exported = exported; this.permissionRequired = permissionRequired;
+            this.packageName = pkg;
+            this.service = service;
+            this.label = label;
+            this.signers = signers;
+            this.origin = origin;
+            this.availability = availability;
+            this.exported = exported;
+            this.permissionRequired = permissionRequired;
         }
+
         public String key() { return packageName + "/" + service; }
     }
+
     public static final class Scan {
         public final List<Candidate> candidates;
         public final int channelsSucceeded, channelsDenied, channelsFailed;
         public final boolean truncated;
+
         Scan(List<Candidate> candidates, int succeeded, int denied, int failed, boolean truncated) {
             this.candidates = Collections.unmodifiableList(candidates);
-            this.channelsSucceeded = succeeded; this.channelsDenied = denied;
-            this.channelsFailed = failed; this.truncated = truncated;
+            this.channelsSucceeded = succeeded;
+            this.channelsDenied = denied;
+            this.channelsFailed = failed;
+            this.truncated = truncated;
         }
     }
+
     private MusicDiscovery() {}
-    public static Scan scan(Context context) {
-        PackageManager manager = context.getPackageManager();
-        LinkedHashMap<String, Candidate> found = new LinkedHashMap<>();
-        int succeeded = 0, denied = 0, failed = 0;
-        boolean truncated = false;
-        Candidate research = inspect(context, PACKAGE, SERVICE, Origin.research);
-        if (research.availability == Availability.denied) denied++;
-        else if (research.availability == Availability.failed) failed++;
-        else succeeded++;
-        if (research.availability != Availability.absent_or_hidden) found.put(research.key(), research);
-        String[] actions = { "androidx.media3.session.MediaSessionService", "android.media.browse.MediaBrowserService" };
-        Origin[] origins = { Origin.media3, Origin.browser };
-        for (int channel = 0; channel < actions.length; channel++) {
-            try {
-                List<ResolveInfo> services = manager.queryIntentServices(new Intent(actions[channel]), 0);
-                succeeded++;
-                if (services == null) continue;
-                int read = 0;
-                for (ResolveInfo info : services) {
-                    if (read++ >= MAX_QUERY_ITEMS) { truncated = true; break; }
-                    ServiceInfo service = info.serviceInfo;
-                    if (service == null || context.getPackageName().equals(service.packageName)
-                            || !validName(service.packageName, 255) || !validName(service.name, 512)) continue;
-                    String key = service.packageName + "/" + service.name;
-                    if (found.containsKey(key)) continue;
-                    if (found.size() >= MAX_CANDIDATES) { truncated = true; continue; }
-                    found.put(key, inspect(context, service.packageName, service.name, origins[channel]));
-                }
-            } catch (SecurityException refusal) { denied++; }
-            catch (RuntimeException failure) { failed++; }
+
+    private static Scan scanOem(Context context) {
+        FutureTask<List<Candidate>> task = new FutureTask<>(new Callable<List<Candidate>>() {
+            public List<Candidate> call() throws Exception {
+            ArrayList<Candidate> candidates = new ArrayList<>();
+            Object helper = Class.forName(HELPER).getMethod("getInstance").invoke(null);
+            Field field = helper.getClass().getDeclaredField("iconList");
+            field.setAccessible(true);
+            Object value = field.get(helper);
+            if (!(value instanceof List)) throw new IllegalStateException("source list");
+            for (Object bean : (List<?>) value) {
+                int source = ((Number) bean.getClass().getMethod("getMediaSource").invoke(bean)).intValue();
+                if (source < 1 || source > 8) continue;
+                String label = String.valueOf(bean.getClass().getMethod("getSourceName").invoke(bean));
+                candidates.add(new Candidate(PACKAGE, SERVICE + "#" + source, label, OEM_SIGNER,
+                        Origin.oem, Availability.visible, true, false));
+            }
+            return candidates;
+            }
+        });
+        try {
+            if (Looper.myLooper() == Looper.getMainLooper()) task.run();
+            else if (!new Handler(Looper.getMainLooper()).post(task))
+                return new Scan(new ArrayList<>(), 0, 0, 1, false);
+            return new Scan(task.get(2, TimeUnit.SECONDS), 1, 0, 0, false);
+        } catch (Exception failure) {
+            task.cancel(false);
+            return new Scan(new ArrayList<>(), 0, 0, 1, false);
         }
+    }
+
+    public static Scan scan(Context context) {
+        Scan oem = scanOem(context);
+        LinkedHashMap<String, Candidate> found = new LinkedHashMap<>();
+        for (Candidate candidate : oem.candidates) found.put(candidate.key(), candidate);
+        int succeeded = oem.channelsSucceeded, denied = oem.channelsDenied, failed = oem.channelsFailed;
+        boolean truncated = false;
+        try {
+            List<ResolveInfo> services = context.getPackageManager().queryIntentServices(
+                    new Intent("android.media.browse.MediaBrowserService"), PackageManager.MATCH_DISABLED_COMPONENTS);
+            for (ResolveInfo value : services) {
+                ServiceInfo service = value.serviceInfo;
+                if (service == null || context.getPackageName().equals(service.packageName)) continue;
+                if (found.size() >= MAX_CANDIDATES) { truncated = true; break; }
+                Candidate candidate = inspect(context, service.packageName, service.name, Origin.legacy);
+                found.put(candidate.key(), candidate);
+            }
+            succeeded++;
+        } catch (SecurityException unavailable) { denied++; }
+        catch (RuntimeException unavailable) { failed++; }
+        if (context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") == PackageManager.PERMISSION_GRANTED) {
+            try {
+                MediaSessionManager manager = (MediaSessionManager) context.getSystemService(Context.MEDIA_SESSION_SERVICE);
+                if (manager != null) for (MediaController session : manager.getActiveSessions(null)) {
+                    if (context.getPackageName().equals(session.getPackageName())) continue;
+                    if (found.size() >= MAX_CANDIDATES) { truncated = true; break; }
+                    Candidate candidate = inspect(context, session.getPackageName(), SYSTEM_SESSION, Origin.system);
+                    found.put(candidate.key(), candidate);
+                }
+                succeeded++;
+            } catch (SecurityException unavailable) { denied++; }
+            catch (RuntimeException unavailable) { failed++; }
+        } else denied++;
         return new Scan(new ArrayList<>(found.values()), succeeded, denied, failed, truncated);
     }
+
+    public static Origin protocol(Context context, Candidate candidate) {
+        return candidate != null && candidate.origin == Origin.oem ? Origin.oem : null;
+    }
+
     public static Candidate inspect(Context context, String pkg, String service, Origin origin) {
-        try {
-            PackageManager manager = context.getPackageManager();
-            PackageInfo info = manager.getPackageInfo(pkg,
-                    PackageManager.GET_SERVICES | PackageManager.GET_SIGNING_CERTIFICATES);
-            ApplicationInfo app = info.applicationInfo;
-            ServiceInfo target = null;
-            if (info.services != null) for (ServiceInfo item : info.services)
-                if (service.equals(item.name) && pkg.equals(item.packageName)) target = item;
-            int appState = manager.getApplicationEnabledSetting(pkg);
-            boolean appEnabled = appState == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                    || (appState == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && app != null && app.enabled);
-            boolean serviceEnabled = false;
-            if (target != null) {
-                int state = manager.getComponentEnabledSetting(new ComponentName(pkg, service));
-                serviceEnabled = state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                        || (state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && target.enabled);
-            }
-            String label = app == null ? pkg : String.valueOf(manager.getApplicationLabel(app));
-            if (label.length() > 80) label = label.substring(0, 80);
-            Availability availability = target == null ? Availability.unavailable
-                    : appEnabled && serviceEnabled ? Availability.visible : Availability.disabled;
-            return new Candidate(pkg, service, label, signerSnapshot(info), origin,
-                    availability, target != null && target.exported, target != null && target.permission != null);
-        } catch (PackageManager.NameNotFoundException missing) {
-            return missing(pkg, service, origin, Availability.absent_or_hidden);
-        } catch (SecurityException refusal) {
-            return missing(pkg, service, origin, Availability.denied);
-        } catch (RuntimeException failure) {
-            return missing(pkg, service, origin, Availability.failed);
+        if (origin == Origin.oem && PACKAGE.equals(pkg)) {
+            for (Candidate candidate : scanOem(context).candidates)
+                if (candidate.service.equals(service)) return candidate;
+        } else if (origin == Origin.legacy || origin == Origin.system) {
+            try {
+                PackageManager manager = context.getPackageManager();
+                PackageInfo info = manager.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES);
+                String signers = signers(context, pkg);
+                String label = String.valueOf(manager.getApplicationLabel(info.applicationInfo));
+                boolean exported = true, permission = false;
+                Availability state = info.applicationInfo.enabled ? Availability.visible : Availability.disabled;
+                if (origin == Origin.legacy) {
+                    ServiceInfo declared = manager.getServiceInfo(new ComponentName(pkg, service), PackageManager.MATCH_DISABLED_COMPONENTS);
+                    boolean browser = false;
+                    for (ResolveInfo item : manager.queryIntentServices(new Intent("android.media.browse.MediaBrowserService")
+                            .setPackage(pkg), PackageManager.MATCH_DISABLED_COMPONENTS))
+                        if (item.serviceInfo != null && service.equals(item.serviceInfo.name)) browser = true;
+                    exported = declared.exported;
+                    permission = declared.permission != null && !declared.permission.isEmpty();
+                    if (!browser || !exported) state = Availability.unavailable;
+                    else if (!declared.enabled) state = Availability.disabled;
+                    else if (permission && context.checkSelfPermission(declared.permission) != PackageManager.PERMISSION_GRANTED)
+                        state = Availability.denied;
+                } else if (!SYSTEM_SESSION.equals(service)) state = Availability.unavailable;
+                else if (context.checkSelfPermission("android.permission.MEDIA_CONTENT_CONTROL") != PackageManager.PERMISSION_GRANTED)
+                    state = Availability.denied;
+                if (signers.isEmpty()) state = Availability.unavailable;
+                return new Candidate(pkg, service, label.length() > 120 ? label.substring(0, 120) : label,
+                        signers, origin, state, exported, permission);
+            } catch (PackageManager.NameNotFoundException absent) {
+                return missing(pkg, service, Availability.absent_or_hidden);
+            } catch (SecurityException denied) { return missing(pkg, service, Availability.denied); }
+            catch (RuntimeException failed) { return missing(pkg, service, Availability.failed); }
         }
+        return missing(pkg, service, Availability.unavailable);
     }
-    private static Candidate missing(String pkg, String service, Origin origin, Availability state) {
-        return new Candidate(pkg, service, pkg, "", origin, state, false, false);
+
+    private static Candidate missing(String pkg, String service, Availability state) {
+        return new Candidate(pkg == null ? PACKAGE : pkg, service == null ? SERVICE : service,
+                PACKAGE.equals(pkg) ? "旧音源记录（请重新选择具体音源）" : pkg,
+                "", Origin.oem, state, false, false);
     }
-    private static String signerSnapshot(PackageInfo info) {
-        if (info.signingInfo == null) return "";
-        Signature[] current = info.signingInfo.getApkContentsSigners();
-        if (current == null || current.length == 0 || current.length > 8) return "";
-        TreeSet<String> digests = new TreeSet<>();
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            for (Signature signature : current) {
-                StringBuilder hex = new StringBuilder(64);
-                for (byte value : digest.digest(signature.toByteArray())) {
-                    hex.append(Character.forDigit((value >>> 4) & 15, 16));
-                    hex.append(Character.forDigit(value & 15, 16));
-                }
-                digests.add(hex.toString());
-            }
-        } catch (NoSuchAlgorithmException unavailable) { return ""; }
-        StringBuilder snapshot = new StringBuilder();
-        for (String digest : digests) { if (snapshot.length() != 0) snapshot.append(','); snapshot.append(digest); }
-        return snapshot.toString();
-    }
+
     public static boolean validName(String value, int maximum) {
-        return value != null && !value.isEmpty() && value.length() <= maximum && value.matches("[A-Za-z0-9_.$]+");
+        return value != null && !value.isEmpty() && value.length() <= maximum;
     }
+
+    public static int source(Candidate candidate) {
+        if (candidate == null || candidate.origin != Origin.oem || !PACKAGE.equals(candidate.packageName)
+                || !candidate.service.startsWith(SERVICE + "#")) return -1;
+        try {
+            int source = Integer.parseInt(candidate.service.substring(SERVICE.length() + 1));
+            return source >= 1 && source <= 8 ? source : -1;
+        } catch (NumberFormatException invalid) { return -1; }
+    }
+
     public static boolean validSigners(String value) {
-        return value != null && value.matches("[0-9a-f]{64}(,[0-9a-f]{64}){0,7}");
+        return OEM_SIGNER.equals(value) || value != null && value.matches("(?i)[0-9a-f]{64}([,;][0-9a-f]{64})*");
+    }
+
+    public static String signers(Context context, String pkg) {
+        try {
+            PackageInfo info = context.getPackageManager().getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES);
+            if (info.signingInfo == null) return "";
+            Signature[] values = info.signingInfo.getApkContentsSigners();
+            if (values == null || values.length == 0) return "";
+            TreeSet<String> fingerprints = new TreeSet<>();
+            for (Signature signature : values) {
+                byte[] digest = MessageDigest.getInstance("SHA-256").digest(signature.toByteArray());
+                StringBuilder text = new StringBuilder();
+                for (byte value : digest) text.append(String.format(java.util.Locale.ROOT, "%02x", value & 255));
+                fingerprints.add(text.toString());
+            }
+            StringBuilder result = new StringBuilder();
+            for (String fingerprint : fingerprints) {
+                if (result.length() > 0) result.append(';');
+                result.append(fingerprint);
+            }
+            return result.toString();
+        } catch (Exception unavailable) { return ""; }
     }
 }

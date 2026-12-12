@@ -36,7 +36,7 @@
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
     .locals 3
 
-    .line 27
+    .line 29
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->UNKNOWN:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->PILOT:Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
@@ -53,7 +53,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 27
+    .line 29
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     const-string v1, "UNKNOWN"
@@ -101,7 +101,7 @@
         }
     .end annotation
 
-    .line 27
+    .line 29
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -110,7 +110,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
     .locals 1
 
-    .line 27
+    .line 29
     const-class v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -125,7 +125,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
     .locals 1
 
-    .line 27
+    .line 29
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/SrNaming$Branch;->clone()Ljava/lang/Object;

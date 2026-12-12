@@ -1,6 +1,7 @@
 package com.hozonauto.multiwindow.fresh;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -15,6 +16,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
+import android.view.MotionEvent;
 import android.widget.TextView;
 import android.widget.ImageView;
 import java.lang.ref.WeakReference;
@@ -34,6 +36,7 @@ public final class SrNaming {
     private static final int[] slots = new int[2];
     private static Branch effective = Branch.PILOT;
     private static Branch observed = Branch.UNKNOWN;
+    private static boolean observationRecorded;
     private static SharedPreferences preferences;
     private static boolean initialized;
     private static boolean startupRecorded;
@@ -59,6 +62,7 @@ public final class SrNaming {
     }
 
     private static synchronized void initialize(Context context) {
+        Diagnostic.initialize(context);
         if (initialized) return;
         initialized = true;
         // A new process starts PILOT, regardless of the previous process' branch.
@@ -90,7 +94,8 @@ public final class SrNaming {
     public static synchronized void observe(final Branch branch) {
         startup();
         Branch next = branch == null ? Branch.UNKNOWN : branch;
-        if (next == observed) return; // State changes, never a per-frame stream.
+        if (next == observed && observationRecorded) return; // State changes, never a per-frame stream.
+        observationRecorded = true;
         observed = next;
         log(Event.branch_input, next == Branch.UNKNOWN ? Result.unknown : Result.observed,
                 next == Branch.NNP ? Reason.explicit_nnp : next == Branch.PILOT
@@ -132,51 +137,113 @@ public final class SrNaming {
 
     private static final class NameDrawable extends Drawable {
         private final BitmapDrawable original;
+        private final Bitmap cleaned;
+        private final Paint artwork = new Paint(Paint.FILTER_BITMAP_FLAG);
         private final Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Rect captionRegion;
         private String caption;
+        private String drawnCaption;
         NameDrawable(BitmapDrawable original) {
             this.original = original;
             this.caption = name();
             text.setTextAlign(Paint.Align.CENTER);
             text.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
             Bitmap bitmap = original.getBitmap();
-            // The OEM state PNGs have a transparent background and a caption in this strip.
+            int width = bitmap.getWidth(), height = bitmap.getHeight();
+            captionRegion = new Rect(width * 22 / 96, height * 69 / 96,
+                    (width * 74 + 95) / 96, (height * 89 + 95) / 96);
+            cleaned = bitmap.copy(Bitmap.Config.ARGB_8888, true);
+            artwork.setAlpha(original.getAlpha());
+            artwork.setColorFilter(original.getColorFilter());
+            int backdrop = bitmap.getPixel(width / 2, height * 69 / 96);
+            boolean night = (backdrop >>> 24) > 0 && (backdrop & 0xffffff) == 0xffffff;
+            int changed = 0;
             int colour = 0xff888888;
             int alpha = 0;
-            for (int y = bitmap.getHeight() * 3 / 4; y < bitmap.getHeight(); y++) {
-                for (int x = 0; x < bitmap.getWidth(); x++) {
+            for (int y = captionRegion.top; y < captionRegion.bottom; y++) {
+                for (int x = captionRegion.left; x < captionRegion.right; x++) {
                     int pixel = bitmap.getPixel(x, y);
+                    if (night && (pixel & 0xffffff) == 0xffffff) continue;
                     if ((pixel >>> 24) > alpha) { colour = pixel; alpha = pixel >>> 24; }
+                    int replacement = night ? backdrop : 0;
+                    if (pixel != replacement) { cleaned.setPixel(x, y, replacement); changed++; }
                 }
             }
             text.setColor(colour);
+            java.util.zip.CRC32 digest = new java.util.zip.CRC32();
+            for (int y = 0; y < height; y++) for (int x = 0; x < width; x++) {
+                int pixel = bitmap.getPixel(x, y);
+                digest.update(pixel >>> 24); digest.update(pixel >>> 16);
+                digest.update(pixel >>> 8); digest.update(pixel);
+            }
+            Diagnostic.srGeometry(Event.indicator_clean, Result.observed, Reason.none, 0,
+                    new int[] { width, height, captionRegion.left, captionRegion.top,
+                            captionRegion.right, captionRegion.bottom, changed, night ? 1 : 0,
+                            (int) (digest.getValue() >>> 16), (int) (digest.getValue() & 65535), 1 });
         }
         @Override public void draw(Canvas canvas) {
             Rect bounds = getBounds();
-            int checkpoint = canvas.save();
-            canvas.clipRect(bounds.left, bounds.top, bounds.right, bounds.top + bounds.height() * 0.75f);
-            original.setBounds(bounds);
-            original.draw(canvas);
-            canvas.restoreToCount(checkpoint);
+            canvas.drawBitmap(cleaned, null, bounds, artwork);
             text.setTextSize(bounds.height() * 0.20f);
-            canvas.drawText(caption, bounds.exactCenterX(), bounds.top + bounds.height() * 0.96f, text);
+            float available = bounds.width() * 48f / 96f;
+            if (text.measureText(caption) > available)
+                text.setTextSize(text.getTextSize() * available / text.measureText(caption));
+            Paint.FontMetrics metrics = text.getFontMetrics();
+            float availableHeight = bounds.height() * 20f / 96f;
+            if (metrics.descent - metrics.ascent > availableHeight) {
+                text.setTextSize(text.getTextSize() * availableHeight / (metrics.descent - metrics.ascent));
+                metrics = text.getFontMetrics();
+            }
+            float center = bounds.top + bounds.height() * 79f / 96f;
+            canvas.drawText(caption, bounds.exactCenterX(), center - (metrics.ascent + metrics.descent) / 2f, text);
+            if (!caption.equals(drawnCaption)) {
+                drawnCaption = caption;
+                Diagnostic.naming(Event.ui_draw, Result.observed, Reason.none, observed.ordinal() - 1,
+                        effective.ordinal() - 1, -1, slots[index()], index(), writeVersions[index()]);
+            }
         }
         @Override public int getIntrinsicWidth() { return original.getIntrinsicWidth(); }
         @Override public int getIntrinsicHeight() { return original.getIntrinsicHeight(); }
-        @Override public void setAlpha(int alpha) { original.setAlpha(alpha); text.setAlpha(alpha); invalidateSelf(); }
-        @Override public void setColorFilter(ColorFilter filter) { original.setColorFilter(filter); text.setColorFilter(filter); invalidateSelf(); }
+        @Override public void setAlpha(int alpha) { artwork.setAlpha(alpha); text.setAlpha(alpha); invalidateSelf(); }
+        @Override public void setColorFilter(ColorFilter filter) { artwork.setColorFilter(filter); text.setColorFilter(filter); invalidateSelf(); }
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
     /** Inflated inside the fault card; parent visibility controls the button, never driving state. */
     public static final class NamingButton extends TextView implements View.OnClickListener {
+        private final Paint circle = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean visibilityKnown;
         private boolean lastVisible;
+        private int drawnBranch = -1, drawnSlot = -1;
+        private int outlineColor;
         public NamingButton(Context context, android.util.AttributeSet attrs) {
             super(context, attrs);
+            applyThemeColors(getResources().getConfiguration());
             setGravity(Gravity.CENTER);
             setOnClickListener(this);
             setFocusable(true);
+            setBackground(null);
+            setPadding(0, 0, 0, 0);
+            setSingleLine(true);
+            if (getId() == View.NO_ID) setId(View.generateViewId());
+        }
+        private void applyThemeColors(Configuration configuration) {
+            boolean night = (configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                    == Configuration.UI_MODE_NIGHT_YES;
+            String colorName = night ? "neutral_color_text_primary_comfort_night"
+                    : "neutral_color_text_primary";
+            int colorId = getResources().getIdentifier(colorName, "color", getContext().getPackageName());
+            outlineColor = colorId == 0 ? getCurrentTextColor()
+                    : getResources().getColor(colorId, getContext().getTheme());
+            setTextColor(outlineColor);
+            circle.setColor(outlineColor);
+            circle.setStyle(Paint.Style.STROKE);
+            circle.setStrokeWidth(Math.max(1f, getResources().getDisplayMetrics().density));
+            invalidate();
+        }
+        @Override protected void onConfigurationChanged(Configuration configuration) {
+            super.onConfigurationChanged(configuration);
+            applyThemeColors(configuration);
         }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
@@ -186,11 +253,42 @@ public final class SrNaming {
             recordVisibility();
         }
         @Override protected void onDetachedFromWindow() {
+            drawnBranch = drawnSlot = -1;
             visibilityKnown = false;
             setPressed(false);
             unregister(this);
             log(Event.card_detach, Result.observed, Reason.none, slots[index()], -1);
             super.onDetachedFromWindow();
+        }
+        @Override protected void onDraw(Canvas canvas) {
+            float stroke = circle.getStrokeWidth();
+            float radius = Math.max(0f, Math.min(getWidth(), getHeight()) / 2f - stroke / 2f);
+            circle.setAlpha(isPressed() ? 192 : 255);
+            canvas.drawCircle(getWidth() / 2f, getHeight() / 2f, radius, circle);
+            circle.setAlpha(255);
+            super.onDraw(canvas);
+            synchronized (SrNaming.class) {
+                if (drawnBranch != index() || drawnSlot != slots[index()]) {
+                    drawnBranch = index(); drawnSlot = slots[index()];
+                    Diagnostic.naming(Event.ui_draw, Result.observed, Reason.none, observed.ordinal() - 1,
+                            effective.ordinal() - 1, -1, drawnSlot, drawnBranch, writeVersions[drawnBranch]);
+                }
+            }
+        }
+        @Override protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+            super.onSizeChanged(width, height, oldWidth, oldHeight);
+            setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Math.min(width, height) * 0.24f);
+            Diagnostic.srGeometry(Event.layout_commit, width > 0 && height > 0 ? Result.observed : Result.skipped,
+                    width > 0 && height > 0 ? Reason.none : Reason.zero_size, 0,
+                    new int[] { "fault_naming".equals(getTag()) ? 1 : 0, width, height });
+        }
+        @Override public boolean onTouchEvent(MotionEvent event) {
+            float dx = event.getX() - getWidth() / 2f;
+            float dy = event.getY() - getHeight() / 2f;
+            float radius = Math.min(getWidth(), getHeight()) / 2f;
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN && dx * dx + dy * dy > radius * radius)
+                return false;
+            return super.onTouchEvent(event);
         }
         @Override protected void onWindowVisibilityChanged(int visibility) {
             super.onWindowVisibilityChanged(visibility);
@@ -220,7 +318,8 @@ public final class SrNaming {
             int branch = index();
             int before = slots[branch];
             slots[branch] = (before + 1) % 4;
-            log(Event.click, Result.observed, Reason.none, before, slots[branch]);
+            Diagnostic.naming(Event.click, Result.observed, Reason.none, observed.ordinal() - 1,
+                    effective.ordinal() - 1, before, slots[branch], branch, writeVersions[branch] + 1);
             render();
             queueWrite(branch, before);
             }
@@ -228,17 +327,20 @@ public final class SrNaming {
     }
 
     private static void writeLog(Result result, Reason reason, int branch, int before, int after) {
-        record(Module.sr_naming, Feature.naming, Event.preference_write, result, reason, Source.sr,
-                observed.ordinal() - 1, effective.ordinal() - 1, before, after, 0, branch);
+        writeLog(result, reason, branch, before, after, writeVersions[branch]);
+    }
+    private static void writeLog(Result result, Reason reason, int branch, int before, int after, long version) {
+        Diagnostic.naming(Event.preference_write, result, reason,
+                observed.ordinal() - 1, effective.ordinal() - 1, before, after, branch, version);
     }
 
     /** At most one worker and two coalesced pending slots. Never commit under the state/UI lock. */
     private static void queueWrite(int branch, int before) {
-        writeLog(Result.requested, Reason.none, branch, before, slots[branch]);
         if (pendingWrites[branch])
             writeLog(Result.skipped, Reason.superseded, branch, -1, slots[branch]);
         pendingWrites[branch] = true;
         writeVersions[branch]++;
+        writeLog(Result.requested, Reason.none, branch, before, slots[branch]);
         writeLog(Result.queued, Reason.none, branch, before, slots[branch]);
         if (persistenceRunning) return;
         persistenceRunning = true;
@@ -272,10 +374,10 @@ public final class SrNaming {
                 saved = saved && storage.getInt(KEYS[branch], -1) == slot;
             } catch (RuntimeException failed) { /* Retain visible choice; report actual failure. */ }
             synchronized (SrNaming.class) {
-                if (!saved) writeLog(Result.failed, Reason.storage_failure, branch, -1, slot);
+                if (!saved) writeLog(Result.failed, Reason.storage_failure, branch, -1, slot, version);
                 if (version != writeVersions[branch])
-                    writeLog(Result.skipped, Reason.superseded, branch, -1, slot);
-                else if (saved) writeLog(Result.saved, Reason.none, branch, -1, slot);
+                    writeLog(Result.skipped, Reason.superseded, branch, -1, slot, version);
+                else if (saved) writeLog(Result.saved, Reason.none, branch, -1, slot, version);
             }
         }
     }
@@ -318,10 +420,9 @@ public final class SrNaming {
             TextView label = iterator.next().get();
             if (label == null) iterator.remove();
             else {
-                label.setText("命名 · " + name());
+                label.setText(name());
                 label.setContentDescription("智驾显示命名：" + name() + "，点击切换名称");
                 label.setEnabled(true);
-                label.setVisibility(View.VISIBLE);
             }
         }
     }

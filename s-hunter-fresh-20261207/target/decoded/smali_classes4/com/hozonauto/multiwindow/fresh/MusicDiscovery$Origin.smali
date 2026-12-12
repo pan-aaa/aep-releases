@@ -25,25 +25,29 @@
 # static fields
 .field private static final synthetic $VALUES:[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-.field public static final enum browser:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+.field public static final enum legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
 .field public static final enum media3:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-.field public static final enum research:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+.field public static final enum oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+.field public static final enum system:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
-    .locals 3
+    .locals 4
 
-    .line 27
-    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->research:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    .line 36
+    sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->media3:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    sget-object v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->browser:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    filled-new-array {v0, v1, v2}, [Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->system:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    filled-new-array {v0, v1, v2, v3}, [Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     move-result-object v0
 
@@ -53,16 +57,16 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 27
+    .line 36
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    const-string v1, "research"
+    const-string v1, "oem"
 
     const/4 v2, 0x0
 
     invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;-><init>(Ljava/lang/String;I)V
 
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->research:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->oem:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
@@ -76,13 +80,23 @@
 
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
-    const-string v1, "browser"
+    const-string v1, "legacy"
 
     const/4 v2, 0x2
 
     invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;-><init>(Ljava/lang/String;I)V
 
-    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->browser:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->legacy:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
+
+    const-string v1, "system"
+
+    const/4 v2, 0x3
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->system:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->$values()[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
@@ -101,7 +115,7 @@
         }
     .end annotation
 
-    .line 27
+    .line 36
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -110,7 +124,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
     .locals 1
 
-    .line 27
+    .line 36
     const-class v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -125,7 +139,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
     .locals 1
 
-    .line 27
+    .line 36
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Origin;->clone()Ljava/lang/Object;

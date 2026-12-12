@@ -22,7 +22,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 386
+    .line 496
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;->values()[Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
 
     move-result-object v0

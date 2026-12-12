@@ -24,15 +24,15 @@
 .method constructor <init>(J)V
     .locals 1
 
-    .line 50
+    .line 52
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 49
+    .line 51
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->valid:Z
 
-    .line 50
+    .line 52
     iput-wide p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Lease;->generation:J
 
     return-void

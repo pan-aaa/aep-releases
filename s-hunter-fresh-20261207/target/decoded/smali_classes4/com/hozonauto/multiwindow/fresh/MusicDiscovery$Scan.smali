@@ -46,26 +46,28 @@
         }
     .end annotation
 
-    .line 46
+    .line 65
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 47
+    .line 66
     invoke-static {p1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
 
     move-result-object p1
 
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->candidates:Ljava/util/List;
 
-    .line 48
+    .line 67
     iput p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsSucceeded:I
 
+    .line 68
     iput p3, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsDenied:I
 
-    .line 49
+    .line 69
     iput p4, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->channelsFailed:I
 
+    .line 70
     iput-boolean p5, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Scan;->truncated:Z
 
-    .line 50
+    .line 71
     return-void
 .end method

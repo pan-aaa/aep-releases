@@ -38,7 +38,7 @@
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
     .locals 4
 
-    .line 35
+    .line 55
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->sr:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->music:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
@@ -57,7 +57,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 35
+    .line 55
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
     const-string v1, "sr"
@@ -115,7 +115,7 @@
         }
     .end annotation
 
-    .line 35
+    .line 55
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -124,7 +124,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
     .locals 1
 
-    .line 35
+    .line 55
     const-class v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -139,7 +139,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
     .locals 1
 
-    .line 35
+    .line 55
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->clone()Ljava/lang/Object;

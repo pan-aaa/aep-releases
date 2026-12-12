@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
     .locals 0
 
-    .line 228
+    .line 264
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .locals 0
 
-    .line 230
+    .line 266
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$400(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)Landroid/app/AlertDialog;
@@ -62,9 +62,14 @@
     :cond_0
     iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
 
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$900(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1000(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
 
-    .line 231
+    .line 267
     :cond_1
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;
+
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;->access$1100(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$ManageButton;)V
+
+    .line 268
     return-void
 .end method

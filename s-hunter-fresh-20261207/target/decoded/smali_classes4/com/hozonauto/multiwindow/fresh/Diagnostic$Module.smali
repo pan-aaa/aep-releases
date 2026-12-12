@@ -35,12 +35,14 @@
 
 .field public static final enum sr_naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
+.field public static final enum sr_ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
-    .locals 5
+    .locals 6
 
-    .line 17
+    .line 30
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_naming:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->music_source:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
@@ -51,7 +53,9 @@
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->lyrics:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
-    filled-new-array {v0, v1, v2, v3, v4}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
+    filled-new-array/range {v0 .. v5}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     move-result-object v0
 
@@ -61,7 +65,7 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    .line 17
+    .line 30
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     const-string v1, "sr_naming"
@@ -112,6 +116,16 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->lyrics:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
+    const-string v1, "sr_ribbon"
+
+    const/4 v2, 0x5
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->$values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     move-result-object v0
@@ -129,7 +143,7 @@
         }
     .end annotation
 
-    .line 17
+    .line 30
     invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
 
     return-void
@@ -138,7 +152,7 @@
 .method public static valueOf(Ljava/lang/String;)Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
     .locals 1
 
-    .line 17
+    .line 30
     const-class v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
@@ -153,7 +167,7 @@
 .method public static values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
     .locals 1
 
-    .line 17
+    .line 30
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->$VALUES:[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
     invoke-virtual {v0}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->clone()Ljava/lang/Object;

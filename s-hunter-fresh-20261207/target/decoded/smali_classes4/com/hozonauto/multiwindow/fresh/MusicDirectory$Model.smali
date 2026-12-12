@@ -38,22 +38,22 @@
 .method private constructor <init>()V
     .locals 1
 
-    .line 66
+    .line 68
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 67
+    .line 69
     new-instance v0, Ljava/util/ArrayList;
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->members:Ljava/util/List;
 
-    .line 69
+    .line 71
     const-string v0, ""
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->message:Ljava/lang/String;
 
-    .line 70
+    .line 72
     const/4 v0, 0x1
 
     iput-boolean v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;->writable:Z
@@ -64,7 +64,7 @@
 .method synthetic constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;)V
     .locals 0
 
-    .line 66
+    .line 68
     invoke-direct {p0}, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$Model;-><init>()V
 
     return-void
