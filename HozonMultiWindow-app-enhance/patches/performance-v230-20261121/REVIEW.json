@@ -1,0 +1,44 @@
+{
+  "reviewer": "/root/perf_review",
+  "recordedBy": "/root",
+  "at": "2026-11-21T15:07:28.352927+08:00",
+  "findings": [],
+  "approvedForLocalBuild": true,
+  "runtimeVerified": false,
+  "reviewedInputs": {
+    "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java": "6c8eecd06c11d52efd336348f3f3d3fa5ed4ee785c99e8bab797e81a0b744dc3",
+    "target/java/com/hozonauto/multiwindow/collection/NavCollector.java": "ca7781bcaed9c01613558d7b2c997a60a2b9dd16a5b3481b42dac7a688e0668e",
+    "target/decoded/smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali": "85c9540937f8392f6f37fdd5546f6e9b515a314944a7d16ecfda48c23cc25714",
+    "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali": "4e316b1071b5244e6007e1f9d2eaf0e143818736f8d75f08b9ff7498bb520850",
+    "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali": "bcdb8446c8092e40cf78e6bfdb7c22374f6c5a74fcd3c78c7b0c986cfd4142b6",
+    "patches/performance-v230-20261121/DESIGN.md": "374345ed5a59a1afd852a13a6042d4a2b43d3be1dca514a9eb67c18e6c542714",
+    "patches/performance-v230-20261121/generate_features.py": "fc972bf35331ed17c4adbe725a39537f648ffa8df5f675479498925486d27fe1",
+    "patches/performance-v230-20261121/prepare_release.py": "aceb5421a8fc6559081127484d1027aa7b053d93ee1b359d211cf8b7c935b987",
+    "patches/performance-v230-20261121/run_release.py": "9077378c868c602eb5484026d2b069e94061dc63b868beb80b23ce6eab120493",
+    "patches/performance-v230-20261121/compile-only/RoadTestLog.java": "cd7a6a8c461e87a05a1c1f5640a8de1c65c66f07ecd4767a652eebc3d67ed038",
+    "scripts/verify_release.py": "430db0b2d4935a8c2fd8e37ac4503407e699fb199c4964ac6277ad79e102f8e4",
+    "metadata/aep.json": "4beaec6ad8c8c675492bc6d870c44e88640dabe4240cbd02a125fe73952da37d",
+    "metadata/release-plan.json": "880c58d8746fb207cae9ad9698daa4a9462457479a7246da432bf5503db8e45d",
+    "metadata/feature-generation.json": "e08712b1f925701f29b5e31f74340fe3b9f02aafa68aaa70a6fa5b88a37ae8e7",
+    "metadata/logging-generation-dependencies.json": "7c96972153a17ebb217fd85b366c2d0d4a8b7e8e4297adcea4353d9f8eaad645",
+    "scripts/regenerate_features.py": "0e342581d339d355054b6d896626c75c0d16b9f590218dd24303fdfd603ae260",
+    "scripts/build_release.py": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49",
+    "scripts/release_contract.py": "88a7d4d9e9067305612d53057fed87dc5e1f7dc4560e8e7498fd55f6a7576653",
+    ".work/logging-generation-yuw2dbfn/report.json": "01c903ff2b49d8c3a57cbf7d6138b0578fc37f1322c98116a3b2f6cfdac9d21d",
+    ".work/feature-generation-dxj2s91q/report.json": "17880964805d9819521b82274eeb28c6035fb6ebd9babf3791b071e943d34c74",
+    "patches/performance-v230-20261121/INTEGRATION.json": "d42fffda1d8b475c5b928558d8683352adb335ac5a9e57be86b30654d76f789e"
+  },
+  "resolvedFindings": [
+    "P2 nested worker context: fixed four-depth owner stack and complete wrapper finally",
+    "P2 final reception artifact binding: verify each actual artifact against both build and final evidence before receiving"
+  ],
+  "conclusions": [
+    "Source and exact eight-file decoded integration reviewed; no remaining P1/P2",
+    "Feature 52 sources,229 classes,9 commands exit0,no stub in dex",
+    "Logger five classes reproduced byte equal; closure empty",
+    "Previous cumulative baseline and historical preimages preserved; no release gate weakened",
+    "run_release approved only for local build; device validation remains pending"
+  ],
+  "deviceOperations": 0,
+  "unitTestsRun": false
+}

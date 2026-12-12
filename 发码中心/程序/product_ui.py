@@ -17,6 +17,7 @@ class ToolWindow:
         self.destroyed=False;self.after_id=None;self.request_view=None;self.lookup_result=None
         self.authorization_cache=None;self.authorization_vin=''
         self.latest_authorization_file=None
+        self.existing_authorization=None
         window.title('发码中心 · 选包与首次授权')
         width=min(960,max(600,window.winfo_screenwidth()-80))
         height=min(820,max(420,window.winfo_screenheight()-100))
@@ -58,7 +59,7 @@ class ToolWindow:
         self.software_box=self.combo(select,'软件',self.software,self.select_software)
         self.version_box=self.combo(select,'车机系统版本',self.version,self.select_version)
         combos=ttk.LabelFrame(frame,text='② 已有组合与软件包',padding=8);combos.pack(fill='x',pady=5)
-        self.product_box=self.combo(combos,'功能组合',self.product,self.select_product)
+        self.product_box=self.combo(combos,'授权包型',self.product,self.select_product)
         self.build_box=self.combo(combos,'软件包',self.build,self.select_build)
         identity=ttk.LabelFrame(frame,text='③ VIN查询 / 首次授权资料（普通取包不用填）',padding=8);identity.pack(fill='x',pady=5)
         self.vin=tk.StringVar();self.alias=tk.StringVar();self.note=tk.StringVar()
@@ -109,7 +110,7 @@ class ToolWindow:
         self.feature_note=tk.StringVar(value='功能勾选用于查找，不会给现成软件包增删功能。公共采集尚未实现，后续新包才能加入。')
         note_label=ttk.Label(self.auxiliary_body,textvariable=self.feature_note,wraplength=800);note_label.pack(anchor='w',fill='x')
         self.auxiliary_body.bind('<Configure>',lambda e:note_label.configure(wraplength=max(180,e.width-24)))
-        self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.software.items()})
+        self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.selectable_software.items()})
         self.select_software()
         window.protocol('WM_DELETE_WINDOW',self.close)
         window.bind('<Destroy>',self.on_destroy,add='+')
@@ -168,6 +169,10 @@ class ToolWindow:
         elif self.auth:
             from app import preview_text
             self.show(preview_text(self.auth,technical=self.technical.get()))
+        elif self.existing_authorization:
+            r=self.existing_authorization
+            self.show(r['label']+'\n'+r['ledgerStatus']+'\n原码文件标注版本：'+(r['fileVersion'] or '未标注')+
+                '\n签名及稳定身份核验通过；不代表当前软件包已实车通过。\n文件：'+r['file']+'\n激活码：\n'+r['code'])
         elif self.results:
             return
         else:
@@ -194,6 +199,7 @@ class ToolWindow:
 
     def invalidate(self):
         self.state.invalidate();self.auth=None;self.results=[];self.request_view=None;self.lookup_result=None
+        self.existing_authorization=None;self.latest_authorization_file=None
         if self.vin.get().strip().upper()!=self.authorization_vin:
             self.authorization_cache=None;self.authorization_vin=''
         self.status.set('选择或输入已变化；旧预览失效，请重新预览。')
@@ -241,7 +247,12 @@ class ToolWindow:
         if not item or not self.authorization_cache or self.vin.get().strip().upper()!=self.authorization_vin:
             return None
         from authorization_lookup import decision
-        return decision(self.authorization_cache,item)
+        plan=decision(self.authorization_cache,item)
+        matches=[r for r in self.authorization_cache['records'] if r['enhancementId']==item['enhancementId'] and r['author']==item.get('author')]
+        plan['canRetrieve']=bool(len(matches)==1 and matches[0]['state']!='conflict' and matches[0]['fileCount'] and item.get('activationMode')=='vin')
+        if len(matches)==1 and not matches[0]['fileCount']:
+            plan['retrievalReason']='已有授权登记，但本机缺少原码文件；请恢复原文件，不会补发。'
+        return plan
 
     def sync_buttons(self):
         if not hasattr(self,'confirm_button'): return
@@ -250,17 +261,29 @@ class ToolWindow:
         self.open_button.configure(state='normal' if not self.busy and self.state.preview and not self.auth else 'disabled')
         plan=self.selected_authorization()
         action=plan['action'] if plan else None
+        retrieve=bool(plan and plan.get('canRetrieve'))
         vin=bool(self.vin.get().strip())
-        auth_text={'reuse':'原授权 / 恢复预览','new':'首次授权预览','blocked':'先处理授权关联'}.get(action,
-            '查询并预览授权' if vin else '先填写VIN')
-        self.auth_button.configure(text=auth_text,state='normal' if not self.busy and self.service and vin and item.get('signable') and action!='blocked' else 'disabled')
+        auth_text='预览已有原码（只读）' if retrieve else (
+            '测试签发预览' if action=='new' and item.get('testOnly') else
+            {'reuse':'原码文件缺失','new':'首次授权预览','blocked':'先处理授权关联'}.get(action,
+                '查询并预览授权' if vin else '先填写VIN'))
+        self.auth_button.configure(text=auth_text,state='normal' if not self.busy and self.service and vin and (retrieve or (item.get('signable') and action not in ('blocked','reuse'))) else 'disabled')
         hint={'reuse':'已授权，沿用原码','new':'未登记，需首次授权','blocked':'授权资料需核对，禁止签发'}.get(action,'')
+        if retrieve:hint='已有原码可只读取回；不新签、不改台账'
+        elif plan and plan.get('retrievalReason'):hint=plan['retrievalReason']
+        if item.get('testOnly') and item.get('signable'):
+            hint='测试包允许签发VIN激活码，但该构建仍未正式验收'+(('；'+hint) if hint else '')
+        if vin and item and not item.get('signable'):hint+=('；' if hint else '')+'当前软件包禁止首次签发；已有原码可独立查询取回'
+        if item.get('activationMode')=='none':hint='所选包免激活（none），无需VIN授权；不提供授权码取回或签发。'
         self.authorization_hint.set(('当前车机系统 '+self.version.get()+' / '+item['label']+'：'+hint) if hint else '')
         plans=self.auth.get('authorization',{}) if self.auth else {}
         blocked=any(p['action']=='blocked' for p in plans.values())
         reuse=bool(plans) and all(p['action']=='reuse' for p in plans.values())
         confirm_text=('先处理授权关联' if blocked else ('确认复用原授权' if reuse else '确认首次签发')) if self.auth else {
             'reuse':'等待原授权预览','new':'等待首次授权预览','blocked':'先处理授权关联'}.get(action,'请先查询并预览授权')
+        if self.auth and not reuse and any(i.get('testOnly') for i in self.auth.get('items',[])):
+            confirm_text='确认测试签发'
+        if self.existing_authorization:confirm_text='只读查看原码，无需签发'
         self.confirm_button.configure(text=confirm_text,
             state='normal' if not self.busy and self.auth and self.state.preview and not blocked else 'disabled')
         if not self.service:self.vin_lookup_button.configure(state='disabled')
@@ -281,6 +304,7 @@ class ToolWindow:
         if self.busy: return
         generation=self.state.generation
         self.state.preview=None;self.results=[];self.lookup_result=None;self.request_view=None;self.set_busy(True)
+        self.existing_authorization=None;self.latest_authorization_file=None
         self.status.set({'execute':'正在处理原授权事务…','lookup':'正在按VIN查询已有包型…','pending':'正在核对历史资料与台账的对应关系…'}.get(kind,'正在核对制品…'))
         def worker():
             if self.service: self.service.progress=lambda message:self.events.put((generation,'phase',message))
@@ -311,6 +335,13 @@ class ToolWindow:
     def preview_auth(self):
         if not self.service: return
         plan=self.selected_authorization()
+        if plan and plan.get('canRetrieve'):
+            vin,product,version=self.vin.get(),self.product.get(),self.version.get()
+            self.auth=None
+            self.start('existing',lambda:self.service.existing_authorization(vin,product,version))
+            return
+        if plan and plan['action']=='reuse':
+            self.status.set(plan.get('retrievalReason','请先恢复并核对原授权文件；本操作不会补发。'));return
         if plan and plan['action']=='blocked':
             self.status.set(plan['reason']);return
         product,version,build=self.product.get(),self.version.get(),self.build.get()
@@ -322,7 +353,10 @@ class ToolWindow:
         if self.busy or not self.auth or not self.state.preview: return
         if any(p['action']=='blocked' for p in self.auth.get('authorization',{}).values()):return
         from app import preview_text
-        if not messagebox.askyesno('确认首次授权 / 明确恢复',preview_text(self.auth)+'\n\n将按原身份处理并登记唯一台账，是否继续？',parent=self.window): return
+        test_only=any(i.get('testOnly') for i in self.auth.get('items',[])) and not all(
+            p.get('action')=='reuse' for p in self.auth.get('authorization',{}).values())
+        title='确认测试签发' if test_only else '确认首次授权 / 明确恢复'
+        if not messagebox.askyesno(title,preview_text(self.auth)+'\n\n将按原增强包身份处理并登记唯一台账，是否继续？',parent=self.window): return
         snapshot=self.auth
         self.start('execute',lambda:self.service.execute(snapshot))
 
@@ -332,10 +366,20 @@ class ToolWindow:
         self.start('open',lambda:Catalog(self.catalog.config,self.catalog.root).validate_preview(snapshot))
 
     def copy_result(self):
+        if self.busy:return
+        if self.existing_authorization:
+            snapshot=self.existing_authorization
+            self.start('copy-existing',lambda:self.service.validate_existing_authorization(snapshot))
+            return
         if self.results:
             self.window.clipboard_clear();self.window.clipboard_append('\n\n'.join(r['label']+'\n'+r['code'] for r in self.results))
 
     def open_authorization_directory(self):
+        if self.busy:return
+        if self.existing_authorization:
+            snapshot=self.existing_authorization
+            self.start('open-existing',lambda:self.service.validate_existing_authorization(snapshot))
+            return
         if self.busy or not self.latest_authorization_file:return
         path=Path(self.latest_authorization_file)
         if not path.is_file():
@@ -372,13 +416,14 @@ class ToolWindow:
         try:
             self.catalog=Catalog(self.catalog.config,self.catalog.root)
             self.authorization_cache=None;self.authorization_vin=''
-            self.invalidate();self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.software.items()})
+            self.invalidate();self.options(self.software_box,self.software,{k:s['label'] for k,s in self.catalog.selectable_software.items()})
             self.select_software()
         except Exception as error: self.fail(error)
 
     def fail(self,error):
         from app import safe_error
         self.auth=None;self.state.preview=None
+        self.results=[];self.existing_authorization=None;self.latest_authorization_file=None
         self.status.set(safe_error(error)+' 输入保留；如有原事务，请保留恢复资料。')
         self.sync_buttons()
 
@@ -407,6 +452,16 @@ class ToolWindow:
                     from app import preview_text
                     self.authorization_cache=value['vinLookup'];self.authorization_vin=self.vin.get().strip().upper()
                     self.auth=value;self.state.accept(generation,value);self.render();self.update_pending(value['vinLookup']['pending']);self.status.set('预览完成，请核对授权处理方式。')
+                elif kind in ('existing','copy-existing','open-existing'):
+                    self.auth=None;self.state.preview=None;self.existing_authorization=value
+                    self.results=[value];self.latest_authorization_file=value['file'];self.render()
+                    self.status.set('原码文件签名及身份核验通过，可复制或打开目录；未发码、未改台账。')
+                    if kind=='copy-existing':
+                        self.window.clipboard_clear();self.window.clipboard_append(value['label']+'\n'+value['code'])
+                        self.status.set('已复制核验后的原码；未签发、未改台账。')
+                    elif kind=='open-existing':
+                        try:os.startfile(str(Path(value['file']).parent))
+                        except OSError as error:self.fail(error)
                 elif kind=='execute':
                     self.authorization_cache=None;self.authorization_vin=''
                     self.auth=None;self.results=value

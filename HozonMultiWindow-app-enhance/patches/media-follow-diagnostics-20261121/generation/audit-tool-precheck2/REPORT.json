@@ -1,0 +1,29 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "--release",
+      "8",
+      "-encoding",
+      "UTF-8",
+      "-proc:none",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "-d",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\audit-tool-precheck2",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\HostHandlerAudit.java"
+    ],
+    "exitCode": 0
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-Xmx128m",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\audit-tool-precheck2",
+      "HostHandlerAudit",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r2-elevated2\\candidate.dex"
+    ],
+    "exitCode": 0
+  }
+]

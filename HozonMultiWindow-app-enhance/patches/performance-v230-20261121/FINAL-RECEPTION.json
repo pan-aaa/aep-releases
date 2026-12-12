@@ -1,0 +1,47 @@
+{
+  "status": "local-package-verified-runtime-pending",
+  "revision": "V2.0.30",
+  "buildId": "multiwindow-05.33.33-20261121-150920717",
+  "audit": ".work/release-20261121T150843075",
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261121-150920717.aep.json",
+      "sha256": "4d231fc5aebb491d5760ee3659d7f175b689abf87f5e55d7c5fd1ac2c2eb7626",
+      "size": 1228
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261121-150920717.apk",
+      "sha256": "998cbcfb511d38f2986598f82a3c25b3e4e978e8d9fa01c253a312a4cf2bc1b8",
+      "size": 207480838
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261121-150920717.json",
+      "sha256": "6cf958138e61977ea3c5516865b1e8c845d1bdac658a047ae83e8d05d9ee1848",
+      "size": 2180172
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-1509.aep",
+      "sha256": "7f66ae3c98c1aea653608b81d033cff909193d1249da77aa6cde082f100f691f",
+      "size": 207508776
+    }
+  ],
+  "finalVerification": {
+    "path": ".work/release-20261121T150843075/final-verification.json",
+    "sha256": "e1c93fd3dc59b6c3a22f8158daeb2ee02ed85e8509765cf2fd905d1fdf09f552",
+    "size": 246285
+  },
+  "freeze": {
+    "path": "patches/performance-v230-20261121/FREEZE.json",
+    "sha256": "ab1663ef91481f854caf906c036b97ba20977d2936448569fe135c9adbe7d512",
+    "size": 2328749
+  },
+  "adjacentComparison": {
+    "path": "patches/performance-v230-20261121/ADJACENT-COMPARISON.json",
+    "sha256": "417302d431f11f4c9ef256a219c8ea08eaaf765a00c779b3d1c96afdba284c10",
+    "size": 970
+  },
+  "unitTestsRun": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "published": false
+}

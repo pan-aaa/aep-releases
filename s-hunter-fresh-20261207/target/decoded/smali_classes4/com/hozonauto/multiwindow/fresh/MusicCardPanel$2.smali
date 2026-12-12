@@ -3,7 +3,7 @@
 .source "MusicCardPanel.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)V
     .locals 0
 
-    .line 36
+    .line 59
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -35,21 +35,29 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 4
+.method public onClick(Landroid/view/View;)V
+    .locals 1
 
-    .line 36
+    .line 61
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    const-string v0, "dock_card_media_type_expand"
+
+    invoke-static {p1, v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Ljava/lang/String;)Landroid/view/View;
+
+    move-result-object p1
+
+    .line 62
     iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$2;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->dispose()V
 
-    move-result-object v0
+    .line 63
+    if-eqz p1, :cond_0
 
-    const/4 v1, 0x0
+    invoke-virtual {p1}, Landroid/view/View;->performClick()Z
 
-    const-wide/16 v2, 0x0
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->command(IJ)V
-
+    .line 64
+    :cond_0
     return-void
 .end method

@@ -1,0 +1,212 @@
+
+METHOD run()V
+--- v213
++++ v216
+@@ -2,7 +2,7 @@
+ registers     : 8
+ ins           : 1
+ outs          : 3
+-insns size    : 230 16-bit code units
++insns size    : 255 16-bit code units
+ 0000: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+ 0002: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+ 0004: const/4 v1, #int 0 // #0
+@@ -26,95 +26,108 @@
+ 0027: iget-wide v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.deadline:J
+ 0029: cmp-long v0, v3, v5
+ 002b: const/4 v3, #int 6 // #6
+-002c: if-ltz v0, 0046 // +001a
+-002e: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0030: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0032: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+-0034: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+-0036: const-string v1, "检索超时，重新选择可重试"
+-0038: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+-003b: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-003d: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-003f: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-0041: const/4 v1, #int 2 // #2
+-0042: invoke-static {v3, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-0045: return-void
+-0046: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0048: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-004a: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+-004c: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.refresh:()V
+-004f: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0051: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0053: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.live:()Z
+-0056: move-result v0
+-0057: if-nez v0, 0063 // +000c
+-0059: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-005b: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-005d: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-005f: invoke-static {v2, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-0062: return-void
+-0063: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$answer:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
+-0065: if-nez v0, 008e // +0029
+-0067: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0069: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-006b: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+-006d: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+-006f: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$reason:Ljava/lang/String;
+-0071: if-nez v1, 0076 // +0005
+-0073: const-string v1, "未匹配，显示媒体信息"
+-0075: goto 0078 // +0003
+-0076: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$reason:Ljava/lang/String;
+-0078: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+-007b: iget v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$resultReason:I
+-007d: if-nez v0, 0082 // +0005
+-007f: const/16 v0, #int 15 // #f
++002c: const/4 v4, #int 2 // #2
++002d: if-ltz v0, 004c // +001f
++002f: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0031: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0033: iput v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.healthStatus:I
++0035: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0037: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0039: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++003b: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++003d: const-string v1, "检索超时，重新选择可重试"
++003f: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
++0042: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0044: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0046: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0048: invoke-static {v3, v4, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++004b: return-void
++004c: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++004e: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0050: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++0052: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.refresh:()V
++0055: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0057: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0059: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.live:()Z
++005c: move-result v0
++005d: if-nez v0, 0069 // +000c
++005f: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0061: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0063: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0065: invoke-static {v2, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++0068: return-void
++0069: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$answer:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
++006b: if-nez v0, 009a // +002f
++006d: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++006f: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0071: iput v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.healthStatus:I
++0073: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0075: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0077: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++0079: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++007b: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$reason:Ljava/lang/String;
++007d: if-nez v1, 0082 // +0005
++007f: const-string v1, "未匹配，显示媒体信息"
+ 0081: goto 0084 // +0003
+-0082: iget v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$resultReason:I
+-0084: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0086: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0088: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-008a: invoke-static {v3, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-008d: return-void
+-008e: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-0090: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0092: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$answer:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
+-0094: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;.lrc:Ljava/lang/String;
+-0096: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.parse:(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0099: move-result-object v1
+-009a: iput-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-009c: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-009e: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00a0: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-00a2: if-nez v0, 00bf // +001d
+-00a4: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-00a6: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00a8: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+-00aa: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+-00ac: const-string v1, "无有效时间轴歌词，显示媒体信息"
+-00ae: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+-00b1: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-00b3: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00b5: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-00b7: const/16 v1, #int 9 // #9
+-00b9: const/16 v2, #int 14 // #e
+-00bb: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-00be: return-void
+-00bf: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-00c1: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00c3: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
+-00c5: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+-00c7: const-string v1, "已匹配，等待卡内显示"
+-00c9: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
+-00cc: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-00ce: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00d0: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-00d2: const/4 v1, #int 7 // #7
+-00d3: const/4 v2, #int 1 // #1
+-00d4: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-00d7: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
+-00d9: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-00db: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-00dd: const/16 v1, #int 8 // #8
+-00df: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-00e2: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshExternal:()V
+-00e5: return-void+0082: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$reason:Ljava/lang/String;
++0084: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
++0087: iget v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$resultReason:I
++0089: if-nez v0, 008e // +0005
++008b: const/16 v0, #int 15 // #f
++008d: goto 0090 // +0003
++008e: iget v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$resultReason:I
++0090: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++0092: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0094: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0096: invoke-static {v3, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++0099: return-void
++009a: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++009c: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++009e: iget-object v1, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.val$answer:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
++00a0: iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;.lrc:Ljava/lang/String;
++00a2: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.parse:(Ljava/lang/String;)Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00a5: move-result-object v1
++00a6: iput-object v1, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00a8: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00aa: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00ac: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00ae: if-nez v0, 00d1 // +0023
++00b0: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00b2: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00b4: iput v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.healthStatus:I
++00b6: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00b8: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00ba: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++00bc: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++00be: const-string v1, "无有效时间轴歌词，显示媒体信息"
++00c0: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
++00c3: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00c5: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00c7: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++00c9: const/16 v1, #int 9 // #9
++00cb: const/16 v2, #int 14 // #e
++00cd: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++00d0: return-void
++00d1: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00d3: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00d5: const/4 v1, #int 3 // #3
++00d6: iput v1, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.healthStatus:I
++00d8: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00da: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00dc: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.binding:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++00de: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++00e0: const-string v1, "已匹配，等待卡内显示"
++00e2: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.lyrics:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Ljava/lang/String;)V
++00e5: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00e7: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00e9: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++00eb: const/4 v1, #int 7 // #7
++00ec: const/4 v2, #int 1 // #1
++00ed: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++00f0: iget-object v0, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.this$1:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;
++00f2: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++00f4: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++00f6: const/16 v1, #int 8 // #8
++00f8: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++00fb: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshExternal:()V
++00fe: return-void

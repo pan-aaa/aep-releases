@@ -1,0 +1,60 @@
+
+METHOD run()V
+--- v215
++++ v216
+@@ -2,7 +2,7 @@
+ registers     : 9
+ ins           : 1
+ outs          : 5
+-insns size    : 138 16-bit code units
++insns size    : 140 16-bit code units
+ 0000: const-class v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
+ 0002: monitor-enter v0
+ 0003: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$900:()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
+@@ -10,22 +10,22 @@
+ 0007: const/4 v2, #int 0 // #0
+ 0008: invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$902:(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;)Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
+ 000b: monitor-exit v0
+-000c: if-eqz v1, 0086 // +007a
++000c: if-eqz v1, 0088 // +007c
+ 000e: iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;.revision:J
+ 0010: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$300:()Ljava/util/concurrent/atomic/AtomicLong;
+ 0013: move-result-object v0
+ 0014: invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+ 0017: move-result-wide v4
+ 0018: cmp-long v0, v2, v4
+-001a: if-nez v0, 0086 // +006c
++001a: if-nez v0, 0088 // +006e
+ 001c: iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;.selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+ 001e: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.accepts:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
+ 0021: move-result v0
+-0022: if-eqz v0, 0086 // +0064
++0022: if-eqz v0, 0088 // +0066
+ 0024: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.permitsAnonymousOem:()Z
+ 0027: move-result v0
+ 0028: if-nez v0, 002b // +0003
+-002a: goto 0086 // +005c
++002a: goto 0088 // +005e
+ 002b: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$000:()Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+ 002e: move-result-object v0
+ 002f: if-eqz v0, 0034 // +0005
+@@ -69,11 +69,12 @@
+ 007a: move-exception v0
+ 007b: goto 007d // +0002
+ 007c: move-exception v0
+-007d: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$500:()V
+-0080: const-string v1, "playback_track"
+-0082: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-0085: return-void
+-0086: return-void
+-0087: move-exception v1
+-0088: monitor-exit v0
+-0089: throw v1+007d: const/16 v1, #int 9 // #9
++007f: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$500:(I)V
++0082: const-string v1, "playback_track"
++0084: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0087: return-void
++0088: return-void
++0089: move-exception v1
++008a: monitor-exit v0
++008b: throw v1

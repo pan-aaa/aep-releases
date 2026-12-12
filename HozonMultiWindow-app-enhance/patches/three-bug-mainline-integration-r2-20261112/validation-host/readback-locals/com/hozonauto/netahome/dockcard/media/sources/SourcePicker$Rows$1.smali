@@ -1,0 +1,102 @@
+.class Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;
+.super Ljava/lang/Object;
+.source "SourcePicker.java"
+
+# interfaces
+.implements Landroid/view/View$OnClickListener;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+
+.field final synthetic val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+
+# direct methods
+.method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 109
+    iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+
+    iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public onClick(Landroid/view/View;)V
+    .locals 2
+
+    .line 110
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+
+    iget-object p1, p1, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
+
+    invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$1100(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Ljava/lang/ref/WeakReference;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/ref/WeakReference;->get()Ljava/lang/Object;
+
+    move-result-object p1
+
+    if-eqz p1, :cond_2c
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+
+    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->this$0:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;
+
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;->access$400(Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_19
+
+    goto :goto_2c
+
+    .line 111
+    :cond_19
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->val$entry:Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;
+
+    invoke-static {p1, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->joined(Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;)Z
+
+    move-result v1
+
+    xor-int/lit8 v1, v1, 0x1
+
+    invoke-static {p1, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;->membership(Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry;Z)V
+
+    iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;
+
+    invoke-virtual {p1}, Lcom/hozonauto/netahome/dockcard/media/sources/SourcePicker$Rows;->notifyDataSetChanged()V
+
+    .line 112
+    return-void
+
+    .line 110
+    :cond_2c
+    :goto_2c
+    return-void
+.end method

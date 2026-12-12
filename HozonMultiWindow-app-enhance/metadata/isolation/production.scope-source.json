@@ -27,7 +27,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+      "sha256": "d7cf8725ef62bd5377a706933158ec8cdfa6774bae8bb2c14137399d11e805d4"
     },
     {
       "action": "copy",
@@ -38,7 +38,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "361d70f90bd01e7dbbdce030faae7dafc0a8216515a86b2a2ded0a4be0f68302"
+      "sha256": "17bc46e62495f16ecf75b684c1c29ec8b29c364c7e41b5f0eb3c3d43dfe8c7c0"
     },
     {
       "action": "copy",
@@ -49,7 +49,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "a7c0e78a08746a46504f6ec3de6c819c90c481ef7f7965fb3149ef8c33a47d24"
+      "sha256": "7eae381062f52680e59a0f1352ef2803496579c7d7d4321a7e60e291d7e979ad"
     },
     {
       "action": "copy",
@@ -60,7 +60,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36"
+      "sha256": "f0c5e772fc8c3e4db2da99009581ca9bd8d4641a0c6b04068837bef121014946"
     },
     {
       "action": "copy",
@@ -82,7 +82,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "1faed6d073fb81e5d5fb55e2f30bcdcbc304fcc9e76b884dcf39dc6b2b6ae66b"
+      "sha256": "1b19fdc041e821e796d1f75b55f3225aa7118c9279f02a2ba69b6084ec3db96f"
     },
     {
       "action": "copy",
@@ -93,7 +93,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+      "sha256": "8aca48754c4d7f0aba4f104d4861b177d6f597a8baa4591cf584465da12f2dc0"
     },
     {
       "action": "copy",
@@ -104,7 +104,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7"
+      "sha256": "6cfb581fd89d56fede79a8500c90c8bb6c1d46c634fea075c5840a092dd3bb3e"
     },
     {
       "action": "copy",
@@ -115,7 +115,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "c5644f34f841722eb0c326ab7104c6f831a04f59353e0bf459aaefb09f773f6d"
+      "sha256": "b0e508e186662389fe729b67af9ebd59c26d2e53e31c04702ec0580be306ece1"
     },
     {
       "action": "copy",
@@ -127,6 +127,17 @@
       "role": "source",
       "root": "project",
       "sha256": "3b587d0f640dad0fe9aff87308f2b2415be022276368da01b179e840010ddead"
+    },
+    {
+      "action": "copy",
+      "destination": "src/music/java/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.java",
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.java",
+      "phases": [
+        "generation"
+      ],
+      "role": "source",
+      "root": "project",
+      "sha256": "55fe18ea477ddc50c909c39c845226c8336e8d903d3e77d85d161b5b3f983558"
     },
     {
       "action": "copy",
@@ -159,7 +170,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "c87790373dd4ae01c30f33802aa864fd1bacdea50e23753935b6f4f20738a809"
+      "sha256": "24785755da5b3a6d70208c6ef80bf9f509b3007e17c9f0592806fe2e4654003f"
     },
     {
       "action": "copy",
@@ -170,7 +181,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+      "sha256": "af7d52047a3ef69dae9b8df7eedbbb9a7132f74533ac1cab54b0225a3087b201"
     },
     {
       "action": "copy",
@@ -181,7 +192,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "8810527e899ed8af199fa75e64c1455016579a405ef707c49ba88905c682c959"
+      "sha256": "20cd517f06d79cb989e23bffd622a9a8db9f1ae5c60e22accae07422ba1e944a"
     },
     {
       "action": "copy",
@@ -247,7 +258,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "e5da0da6db9c591bcad14e42004dd8b0e1af44991017ccda71b64c5dd04921a7"
+      "sha256": "1a755f3ffcff8208d6deb53e0ddc737ae441451e8f44584582b079ec71ebb5f7"
     },
     {
       "action": "copy",
@@ -291,7 +302,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "91ccff9528cd80b7e907f6b02a94f579e9760d09e4c11ff0627360feceeb4c2a"
+      "sha256": "9a001fc0e71a2d41c6751234c075d014572d18906c9737287cc493fe8360424d"
     },
     {
       "action": "copy",
@@ -302,7 +313,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "9617e3feb3f918c4ec3990730d7f67db784c2e53397bf4326dcdcc8ef78504d0"
+      "sha256": "37cce2c20ec3cb22e5e26b0fae96ac1c5548595db980dfc47965bf82ae2cae89"
     },
     {
       "action": "copy",
@@ -449,6 +460,17 @@
     },
     {
       "action": "copy",
+      "destination": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.java",
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.java",
+      "phases": [
+        "generation"
+      ],
+      "role": "source",
+      "root": "project",
+      "sha256": "df911ae0039afaee7133ed381980caeb1a80f86a06e8749e0638ade4b6f64977"
+    },
+    {
+      "action": "copy",
       "destination": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
       "path": "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
       "phases": [
@@ -566,7 +588,7 @@
       ],
       "role": "source",
       "root": "project",
-      "sha256": "1e57851f43d825267004f455c79696582477feabeea0e663c6a99779bdcf6079"
+      "sha256": "8468e198cc343dd8d302438a8189773d61bb38cf1fe4dc884f24e4df5a520a8a"
     },
     {
       "action": "copy",
@@ -698,7 +720,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "ebb005c939ad37cb6bdef798fb95df0eb999be1b521576dfb3c94989cbbd2202"
+      "sha256": "64ecbecb4cad6e68be181ef94071a9464fda21c6335f82c27e44f4ad0eacc2d3"
     },
     {
       "action": "copy",
@@ -786,7 +808,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52"
+      "sha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300"
     },
     {
       "action": "copy",
@@ -2238,7 +2260,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+      "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5"
     },
     {
       "action": "copy",
@@ -2293,29 +2315,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
-      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
-      "phases": [
-        "generation"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
-      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
-      "phases": [
-        "generation"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805"
+      "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7"
     },
     {
       "action": "copy",
@@ -2326,7 +2326,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76"
+      "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2"
     },
     {
       "action": "copy",
@@ -2337,7 +2337,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+      "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227"
     },
     {
       "action": "copy",
@@ -2480,7 +2480,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+      "sha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2"
     },
     {
       "action": "copy",
@@ -2491,7 +2491,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+      "sha256": "d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7"
     },
     {
       "action": "copy",
@@ -2502,7 +2502,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+      "sha256": "1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99"
     },
     {
       "action": "copy",
@@ -2513,7 +2513,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+      "sha256": "18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b"
     },
     {
       "action": "copy",
@@ -2579,7 +2579,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+      "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83"
     },
     {
       "action": "copy",
@@ -2777,7 +2777,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6455e15c843e1129c9eb2b9d90c475440e8bf0f7be807673e5145be6f6622d3c"
+      "sha256": "4a6ac1e9f911be453b10e631d6f420fd2d1ab2dd106227dc0eaf69365dc018f5"
     },
     {
       "action": "copy",
@@ -2788,7 +2788,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5e9629e850025ae66aab100aa7a0fc558c6503dc500650ef8056feba97992679"
+      "sha256": "478e1c4b7e0ee55b5a4eb5f8da28226ae5f80843324b128d190192e38d3707bb"
     },
     {
       "action": "copy",
@@ -2799,7 +2799,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "ef29ff8379f2994ee49db8455a3073381669a76e8f4b8a96cdcb5aea6fd00e5f"
+      "sha256": "9e94761eadadc670b3558ceafb94a7e08052ff08523227f49b60cdd53dcb67d4"
     },
     {
       "action": "copy",
@@ -2810,7 +2810,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "885a106c1b64c9b56fbcc75bac8d611789d2244fbef86c559a899083708c2b3f"
+      "sha256": "7a74d481b0f992a1bee353e2170768275d61f06959603fbe8c40ee3f8b267efe"
     },
     {
       "action": "copy",
@@ -2821,7 +2821,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "67a55d509fa277e707583f0ac3ba322143faf2ffee194faac4b898904d38dc0d"
+      "sha256": "f147330cc594c9ab476a181d33db7b564dca51f472ffc38d09cab21b7a1953c6"
     },
     {
       "action": "copy",
@@ -2832,7 +2832,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5ff0766e81d6face051aef63792b92578f0484d8f1dcb7c8d8bc7d4237491830"
+      "sha256": "47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4"
     },
     {
       "action": "copy",
@@ -2854,7 +2854,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14"
+      "sha256": "2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e"
     },
     {
       "action": "copy",
@@ -2865,7 +2865,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+      "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930"
     },
     {
       "action": "copy",
@@ -3030,7 +3030,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "f13d989973f727846d54fecf31b34da3e952c2fb73b14249474a593f3d7226ab"
+      "sha256": "b8981775038abf65f899a3e9392e6f06eb9c324d7b03832cb3ed15442f51dab0"
     },
     {
       "action": "copy",
@@ -3041,7 +3041,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5b217095c4d7bfc4c3014388297c54f0e4e9dcb19e56865909e8a4a07f5a1457"
+      "sha256": "e022915309ebbd7891343894bca32dcbece139ae2b014845c4a51f840e80e2e9"
     },
     {
       "action": "copy",
@@ -3052,7 +3052,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "573e9ba533b46f1b2dcaebbd825901a28e84db06542caeec237e0b81b3329620"
+      "sha256": "26e9beb55f15c0043b9d592856aefa65ec7a3deb4a8fef1af83f9b998f91bb96"
     },
     {
       "action": "copy",
@@ -3063,7 +3063,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5e4b77937a97e64b3aef4a78d0fd87184b05f24b63dbad1b6279356e9d070a6d"
+      "sha256": "529fb0bc8efa486516a016a1b4cd162b6255067bf9f1e29bfa02630d1a86f2c7"
     },
     {
       "action": "copy",
@@ -3074,7 +3074,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "1725a203dad7822400d40572619dc23fc4abc2926d17c1d0a9307ee436e3ef88"
+      "sha256": "6c42a88dfc16a333f35f52179bd73283f923a9330139a34655fb7c28fba0929c"
     },
     {
       "action": "copy",
@@ -3085,7 +3085,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2c7c62c3a40341f82a49384fbace240588b0fdd2e5b552e9b6b3a78c83f66991"
+      "sha256": "6f4e2aac9a4f8dfdb8fc7dc85e51856e883771797c2bfac9ec665944ff9f8fd2"
     },
     {
       "action": "copy",
@@ -3096,7 +3096,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "175c2c13eb40be8200665b3aa233dea8d2f28e7eaf90779e812a100168c6fcd5"
+      "sha256": "7f5151ce8eb20f0e647c5cb3d9c932a22ef36ce31157603b4eff983eed10f3e1"
     },
     {
       "action": "copy",
@@ -3107,7 +3107,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "9b348c2520b6b9083ee6324bed6e254d03a7304b6a2f931ce39b1eace91b84f7"
+      "sha256": "5eb484ff201a4019c959a57f9a925ec1db7d8d748dc1b35ce1cea5bde29d580a"
     },
     {
       "action": "copy",
@@ -3118,7 +3118,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "8c6ae645b485ccd4ed0e12d3b179e343746beffe519b6e1cd36a962d9b898291"
+      "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178"
     },
     {
       "action": "copy",
@@ -3217,7 +3217,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde"
+      "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8"
     },
     {
       "action": "copy",
@@ -3239,7 +3239,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f"
+      "sha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa"
     },
     {
       "action": "copy",
@@ -3250,7 +3250,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919"
+      "sha256": "6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa"
     },
     {
       "action": "copy",
@@ -3261,7 +3261,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00"
+      "sha256": "ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7"
     },
     {
       "action": "copy",
@@ -4592,7 +4592,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6fa67cde62f75cd2663c48608da75ae10abdc315330868cd351dfabc835c02d4"
+      "sha256": "40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b"
     },
     {
       "action": "copy",
@@ -5076,18 +5076,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-      "phases": [
-        "generation"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
+      "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048"
     },
     {
       "action": "copy",
@@ -101502,7 +101491,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "949fd25a23da133d6a9fe1457d20bf5d67f6b9d1157d5f01327a3442b3c9b873"
+      "sha256": "7fb4552db65dea1493ad606e38eddbb0f70accc2000170925db031025e7a2fa3"
     },
     {
       "action": "copy",
@@ -108729,7 +108718,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "542a481c28352b59b6338d17a69d7ede61e84c467a448761c68ddf2403fc1802"
+      "sha256": "5fd519c114c7134e9273341f0a429135201aa6315f2932895b69c6b8a464b0f5"
     },
     {
       "action": "copy",
@@ -108762,7 +108751,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52"
+      "sha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300"
     },
     {
       "action": "copy",
@@ -108773,18 +108762,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "298f6d3d70586ab79fac7866289e80c4aee440b1442bdce8c91958c07367e144"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-      "phases": [
-        "assembly"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
+      "sha256": "b084814184a7a921174b65331a1ee940b1950cdf3c8460fca85047f1c4427f80"
     },
     {
       "action": "copy",
@@ -108795,7 +108773,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
+      "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048"
     },
     {
       "action": "copy",
@@ -108894,7 +108872,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+      "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5"
     },
     {
       "action": "copy",
@@ -108949,29 +108927,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
-      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
-      "phases": [
-        "assembly"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a"
-    },
-    {
-      "action": "copy",
-      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
-      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
-      "phases": [
-        "assembly"
-      ],
-      "role": "host",
-      "root": "project",
-      "sha256": "05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805"
+      "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7"
     },
     {
       "action": "copy",
@@ -108982,7 +108938,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76"
+      "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2"
     },
     {
       "action": "copy",
@@ -108993,7 +108949,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+      "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227"
     },
     {
       "action": "copy",
@@ -109136,7 +109092,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+      "sha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2"
     },
     {
       "action": "copy",
@@ -109147,7 +109103,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+      "sha256": "d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7"
     },
     {
       "action": "copy",
@@ -109158,7 +109114,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+      "sha256": "1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99"
     },
     {
       "action": "copy",
@@ -109169,7 +109125,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+      "sha256": "18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b"
     },
     {
       "action": "copy",
@@ -109235,7 +109191,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+      "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83"
     },
     {
       "action": "copy",
@@ -110170,7 +110126,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6455e15c843e1129c9eb2b9d90c475440e8bf0f7be807673e5145be6f6622d3c"
+      "sha256": "4a6ac1e9f911be453b10e631d6f420fd2d1ab2dd106227dc0eaf69365dc018f5"
     },
     {
       "action": "copy",
@@ -110181,7 +110137,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5e9629e850025ae66aab100aa7a0fc558c6503dc500650ef8056feba97992679"
+      "sha256": "478e1c4b7e0ee55b5a4eb5f8da28226ae5f80843324b128d190192e38d3707bb"
     },
     {
       "action": "copy",
@@ -110192,7 +110148,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "ef29ff8379f2994ee49db8455a3073381669a76e8f4b8a96cdcb5aea6fd00e5f"
+      "sha256": "9e94761eadadc670b3558ceafb94a7e08052ff08523227f49b60cdd53dcb67d4"
     },
     {
       "action": "copy",
@@ -110203,7 +110159,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "885a106c1b64c9b56fbcc75bac8d611789d2244fbef86c559a899083708c2b3f"
+      "sha256": "7a74d481b0f992a1bee353e2170768275d61f06959603fbe8c40ee3f8b267efe"
     },
     {
       "action": "copy",
@@ -110214,7 +110170,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "67a55d509fa277e707583f0ac3ba322143faf2ffee194faac4b898904d38dc0d"
+      "sha256": "f147330cc594c9ab476a181d33db7b564dca51f472ffc38d09cab21b7a1953c6"
     },
     {
       "action": "copy",
@@ -110225,7 +110181,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5ff0766e81d6face051aef63792b92578f0484d8f1dcb7c8d8bc7d4237491830"
+      "sha256": "47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4"
     },
     {
       "action": "copy",
@@ -110236,7 +110192,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+      "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930"
     },
     {
       "action": "copy",
@@ -110258,7 +110214,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14"
+      "sha256": "2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e"
     },
     {
       "action": "copy",
@@ -110423,7 +110379,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "f13d989973f727846d54fecf31b34da3e952c2fb73b14249474a593f3d7226ab"
+      "sha256": "b8981775038abf65f899a3e9392e6f06eb9c324d7b03832cb3ed15442f51dab0"
     },
     {
       "action": "copy",
@@ -110434,7 +110390,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5b217095c4d7bfc4c3014388297c54f0e4e9dcb19e56865909e8a4a07f5a1457"
+      "sha256": "e022915309ebbd7891343894bca32dcbece139ae2b014845c4a51f840e80e2e9"
     },
     {
       "action": "copy",
@@ -110445,7 +110401,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "573e9ba533b46f1b2dcaebbd825901a28e84db06542caeec237e0b81b3329620"
+      "sha256": "26e9beb55f15c0043b9d592856aefa65ec7a3deb4a8fef1af83f9b998f91bb96"
     },
     {
       "action": "copy",
@@ -110456,7 +110412,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "5e4b77937a97e64b3aef4a78d0fd87184b05f24b63dbad1b6279356e9d070a6d"
+      "sha256": "529fb0bc8efa486516a016a1b4cd162b6255067bf9f1e29bfa02630d1a86f2c7"
     },
     {
       "action": "copy",
@@ -110467,7 +110423,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "1725a203dad7822400d40572619dc23fc4abc2926d17c1d0a9307ee436e3ef88"
+      "sha256": "6c42a88dfc16a333f35f52179bd73283f923a9330139a34655fb7c28fba0929c"
     },
     {
       "action": "copy",
@@ -110478,7 +110434,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2c7c62c3a40341f82a49384fbace240588b0fdd2e5b552e9b6b3a78c83f66991"
+      "sha256": "6f4e2aac9a4f8dfdb8fc7dc85e51856e883771797c2bfac9ec665944ff9f8fd2"
     },
     {
       "action": "copy",
@@ -110489,7 +110445,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "175c2c13eb40be8200665b3aa233dea8d2f28e7eaf90779e812a100168c6fcd5"
+      "sha256": "7f5151ce8eb20f0e647c5cb3d9c932a22ef36ce31157603b4eff983eed10f3e1"
     },
     {
       "action": "copy",
@@ -110500,7 +110456,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "9b348c2520b6b9083ee6324bed6e254d03a7304b6a2f931ce39b1eace91b84f7"
+      "sha256": "5eb484ff201a4019c959a57f9a925ec1db7d8d748dc1b35ce1cea5bde29d580a"
     },
     {
       "action": "copy",
@@ -110511,7 +110467,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "8c6ae645b485ccd4ed0e12d3b179e343746beffe519b6e1cd36a962d9b898291"
+      "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178"
     },
     {
       "action": "copy",
@@ -110742,7 +110698,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde"
+      "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8"
     },
     {
       "action": "copy",
@@ -110764,7 +110720,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f"
+      "sha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa"
     },
     {
       "action": "copy",
@@ -110775,7 +110731,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919"
+      "sha256": "6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa"
     },
     {
       "action": "copy",
@@ -110786,7 +110742,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00"
+      "sha256": "ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7"
     },
     {
       "action": "copy",
@@ -112117,7 +112073,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "6fa67cde62f75cd2663c48608da75ae10abdc315330868cd351dfabc835c02d4"
+      "sha256": "40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b"
     },
     {
       "action": "copy",
@@ -113415,7 +113371,7 @@
       ],
       "role": "host",
       "root": "project",
-      "sha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d"
+      "sha256": "dc3a93221d81812ba7fe1cfd99251c787a84ffc0ced67af2844512824be70b28"
     },
     {
       "action": "copy",
@@ -166802,7 +166758,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "ee1140660ce3cef8f5b8dc09527bca3a373e1ddeeabc7d1f9630f88551547c76"
+      "sha256": "ac21a407b45936e973d7142551fa8b6193cdb7b914a19d95c9d757b648e5be15"
     },
     {
       "action": "copy",
@@ -166826,7 +166782,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "d429d644bb68237bf895aafa3119569dfaff36be9c1aeec03e1ecf6e41fb609c"
+      "sha256": "f48e462516ff7e065cf33c6e4139d1afc1b00383fbe8f538314e9106bdc760fa"
     },
     {
       "action": "copy",
@@ -166862,7 +166818,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "88b64bfd53cdbfb138992d9da0760336af4b88ea2a0351b4a7f4fc3a5dc675d0"
+      "sha256": "57ad0708eda6529b27bb51fecd91a6832edc62472149b30f97ec6f64178798f5"
     },
     {
       "action": "copy",
@@ -166874,7 +166830,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "ebb005c939ad37cb6bdef798fb95df0eb999be1b521576dfb3c94989cbbd2202"
+      "sha256": "64ecbecb4cad6e68be181ef94071a9464fda21c6335f82c27e44f4ad0eacc2d3"
     },
     {
       "action": "copy",
@@ -167740,7 +167696,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "87af6dcea109180971955a5fbbbea99d7f7e0347b06ee970ba85d27afc0d85cf"
+      "sha256": "8ee2f9ddaa40fc14407a14b65026600f574a8b0105c77b7da3545b78fa358a6b"
     },
     {
       "action": "copy",
@@ -167754,7 +167710,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "8d45dca0e168a55cf0e7fb32056ec60a8f89a52cb8ff4940f27fd10193e8e323"
+      "sha256": "47aa7e832ee610afb9c9d8a61003db457cda1a1c3fee36ecd4a38d3b9a1be283"
     },
     {
       "action": "copy",
@@ -167768,7 +167724,7 @@
       ],
       "role": "tool",
       "root": "project",
-      "sha256": "9795762eed2296605ab75254eaa5e09adea4480c3fb92452df54de0892972c30"
+      "sha256": "3c9f6fe671a8a2bb976d2409d64a4b1a2250b93e384639d5f6c5570f0ee1ffe8"
     },
     {
       "action": "copy",
@@ -172318,7 +172274,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "875d9c87e405a050ad0846f3b31b853b203a356e5e0d2af34eed2bf0be2a2367"
+      "sha256": "15c9ff30c0e0476e880032395be3409706c35b0c6fcb5bf0d87bcf249c31c031"
     },
     {
       "action": "copy",
@@ -172374,7 +172330,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "d35af04fb9350d748cf279e42c71994f7cb316aa5188689f201397394efcedf4"
+      "sha256": "c0842eb4478f4ef2fcfeb0e78578d2da1f2b32553f04cd1b261149334288ba29"
     },
     {
       "action": "copy",
@@ -172402,7 +172358,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "28344545e22b875883f5f1b645135b93874b56a330c541edfc903414ccb871c8"
+      "sha256": "14d3e010eb231d41b9e878a301b3b4d24864168ab34c5d9ae091f182af2e5e51"
     },
     {
       "action": "copy",
@@ -172430,7 +172386,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "fdc2bf69e2feebc99bb991d949cd8b346ae52580c021c4f7c71b8b77a9140a72"
+      "sha256": "e60c5a272d120819113fab2ff0efa2bf72edeb6e16cf988ddb290d5436189b41"
     },
     {
       "action": "copy",
@@ -172500,7 +172456,7 @@
       ],
       "role": "configuration",
       "root": "project",
-      "sha256": "ad0ce4fced8f9ba9bd814454cfb5b4e3b08ff85ec530d3fc282672e4eedea0e9"
+      "sha256": "1866f93cb0f60e00752d9336f89c0af5039eb27d1c2265db58e6a412d6440d1a"
     },
     {
       "action": "copy",
@@ -172603,7 +172559,7 @@
     {
       "root": "project",
       "path": "scripts/package_lifecycle.py",
-      "sha256": "80102bc6a1581912ef6756b5ed6fd228f35c6a1bc8309affca6d3536ec05d418",
+      "sha256": "0da780620c20b2d1675fa8c812121832f0c6ee1aa92bc9637e3bcbddcf4e2e58",
       "role": "tool",
       "action": "copy",
       "destination": "scripts/package_lifecycle.py",
@@ -172617,7 +172573,7 @@
     {
       "root": "project",
       "path": "metadata/package-lifecycle.json",
-      "sha256": "114e7acd6bcd50a636021a91251ba812fd6d45eee9f54dd3329c210686dd0581",
+      "sha256": "5f39f567df9865f1cefd96764f9ddeac76989c0514338f65242a57be2ffe626c",
       "role": "configuration",
       "action": "copy",
       "destination": "metadata/package-lifecycle.json",
@@ -172767,7 +172723,7 @@
         "verification"
       ],
       "role": "tool",
-      "sha256": "3987054110e5bcf339891adcfc07ecd6c3a71db8463444ebf10812487bc1dd4c",
+      "sha256": "2ca648c8c925e68391a0481448a3ab38423559d9880e4c954ed1a3867ce25534",
       "destination": "scripts/package_inputs_legacy121.py",
       "path": "scripts/package_inputs_legacy121.py",
       "root": "project"
@@ -172778,7 +172734,7 @@
         "assembly"
       ],
       "role": "configuration",
-      "sha256": "117e6ecae35bde762c7eec8f21a31f0523741c9ddb07a3f4c30d06231e7a359b",
+      "sha256": "5f573d636933b45ddedc77d2d8d9f07eb568ff2a4683a5fb86a7da00c9d94f52",
       "destination": null,
       "path": "metadata/profiles/shared/legacy121/current.json",
       "root": "project"
@@ -172786,7 +172742,7 @@
     {
       "root": "project",
       "path": "scripts/resource_inputs_legacy121.py",
-      "sha256": "b59fcacefb9703d23bdb13b3c4ca4e8e6c7f01221a2132f03d4ee99e5d3c587d",
+      "sha256": "fba9fdc75f538d5de662c6b8798ecd76b32e96313b3f6a458912a6daea709be5",
       "role": "tool",
       "phases": [
         "generation",
@@ -172804,6 +172760,1316 @@
       "role": "configuration",
       "phases": [
         "assembly",
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.smali",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.smali",
+      "phases": [
+        "generation",
+        "assembly"
+      ],
+      "role": "host",
+      "root": "project",
+      "sha256": "d10ecaafd7e41076a4e4df7d76c95dd8c41ac26d6beedb84bc73b5ed4f86544e"
+    },
+    {
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.smali",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.smali",
+      "phases": [
+        "generation",
+        "assembly"
+      ],
+      "role": "host",
+      "root": "project",
+      "sha256": "840dd923d160e7d9f346ca6d56d76e277550c2e7a7a711f35241440421a7b455"
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/source-delta.json",
+      "sha256": "f9fa6934591f23403d33e2fc9559a873c67e71c6b3de7911983513e01a6f0c73",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-optimization-20261203/changes.json",
+      "sha256": "7cef58ca183f9cd02e2b40d40eed92fedf83a8b9c1bf353e226802a8a36205bf",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-optimization-20261203/COMPONENTS.json",
+      "sha256": "e8fd6bfe45d2e569a1dc8fbe2c81c3728e3b5818ae9e7b1ef04beed2948ef04b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-optimization-20261203/generated-target-map.json",
+      "sha256": "714f3d401fb5b81315c9e979c6ffc5a4f582c814b66a39c2967aec028ad9c0e3",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-optimization-20261203/plan.json",
+      "sha256": "f4e955aabcaf60c2502426a67d8fe0f57819efdb584557bb1be771fe76936d89",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "scripts/direct121_inputs.py",
+      "sha256": "3142045fbfecf3a9d9208ab1c8a839f83eeac52f64ecdce05554b079a6e58599",
+      "role": "tool",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "scripts/direct131_inputs.py",
+      "sha256": "6b8e0876f953d06dcbb497e79de3462ec47e1810385ac2f2ee3d55f9a4ea0e1d",
+      "role": "tool",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/4f12fb8d6d5e150a47895b03da1b4aa949f7b29e7763fc120266a283538559a2.smali",
+      "sha256": "4f12fb8d6d5e150a47895b03da1b4aa949f7b29e7763fc120266a283538559a2",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048.smali",
+      "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5.smali",
+      "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/1f039ce33ff28b96235a8a154d0cbd5e62c8ee3e3b82dce469571f7d9cd20e40.smali",
+      "sha256": "1f039ce33ff28b96235a8a154d0cbd5e62c8ee3e3b82dce469571f7d9cd20e40",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2.smali",
+      "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/4522734ec12e5fe4ee7edf7c44aae189a6c425a3e9e415ba6e9ec8a0fb7d23ca.smali",
+      "sha256": "4522734ec12e5fe4ee7edf7c44aae189a6c425a3e9e415ba6e9ec8a0fb7d23ca",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83.smali",
+      "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4.smali",
+      "sha256": "47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5.smali",
+      "sha256": "da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930.smali",
+      "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178.smali",
+      "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8.smali",
+      "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91.smali",
+      "sha256": "964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7.smali",
+      "sha256": "8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19.smali",
+      "sha256": "63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b.smali",
+      "sha256": "40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/1f9f77c182a7620a6cb9e567fcf69fbcba96a555f2471d95d93b5bbf9007344b.smali",
+      "sha256": "1f9f77c182a7620a6cb9e567fcf69fbcba96a555f2471d95d93b5bbf9007344b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "sha256": "5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "sha256": "4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
+      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "sha256": "ab295335348bd1b03b4bedc4973bcb4e1c6c45ecf7b11c12cb8d10afced64460",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "sha256": "1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "sha256": "92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "sha256": "2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "sha256": "5ff0766e81d6face051aef63792b92578f0484d8f1dcb7c8d8bc7d4237491830",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+      "sha256": "dc3d30a14545fde655a93c5e4a461eef09932c57fb5520db00aa11cc9af5c0b8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "sha256": "065f8962047c7e70c52e2f143511e69900cfeee97bccfa623b73980f7d589d27",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
+      "sha256": "05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
+      "sha256": "05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/121/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
+      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "sha256": "5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "sha256": "4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
+      "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+      "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "sha256": "9032a6afa699aa17550726a5bbdb53ab7f02f6b103e11848bfd1d6a4b03a4c99",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+      "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "sha256": "1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "sha256": "92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "sha256": "2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
+      "sha256": "05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
+      "sha256": "05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-optimization-20261203/before/131/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
+      "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-selection-diagnostic-preparation/source-delta.json",
+      "sha256": "d7e84c5ff345ddb8994c20a74feb49227a3ec873e3205c9d9a32c8a1e48f2f3b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-selection-diagnostic-preparation/changes.json",
+      "sha256": "80342dc4af95e2df9c7efca48b83b757d0027bd008ea5aca63e874d8f1040043",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-selection-diagnostic-preparation/COMPONENTS.json",
+      "sha256": "ffa3ddd7d44b1f796016a320fc4e7375f200f66ed97633ecaec9c1d713200ed8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-selection-diagnostic-preparation/generated-target-map.json",
+      "sha256": "41c91ae95f2ffc8ed163e02fec62542316e2c4a768409fe7b09a9d83219e69e9",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-selection-diagnostic-preparation/plan.json",
+      "sha256": "4b963b81ca7e6eb67c3e299985851c167775a75abf9715bbc53fa18fca86fcfd",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "src/collection/java/com/hozonauto/multiwindow/sr/LaneRibbonShadow.java",
+      "sha256": "a052cb2be878809c3083cd7c8b0bdcb8d22a61bbb074f85f85c02263abb9ecda",
+      "role": "source",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "src/collection/java/com/hozonauto/multiwindow/sr/LaneRibbonShadow.java"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali",
+      "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+      "role": "host",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali",
+      "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+      "role": "host",
+      "phases": [
+        "assembly"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali",
+      "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+      "role": "host",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali",
+      "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+      "role": "host",
+      "phases": [
+        "assembly"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali",
+      "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+      "role": "host",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali",
+      "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+      "role": "host",
+      "phases": [
+        "assembly"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali",
+      "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+      "role": "host",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali"
+    },
+    {
+      "root": "project",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali",
+      "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+      "role": "host",
+      "phases": [
+        "assembly"
+      ],
+      "action": "copy",
+      "destination": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali"
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-ribbon-shadow-preparation/source-delta.json",
+      "sha256": "68db3268716d81a6d6122b39adc4130eddedceb2d0887894ac59606deb57de58",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-ribbon-shadow-preparation/changes.json",
+      "sha256": "018bdd8893bf33db135b984baf31437fae2dd8bd8cd4b4207fe8b3e3839be66c",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-ribbon-shadow-preparation/COMPONENTS.json",
+      "sha256": "23da371f3c7661b4c71346e1946ace6eea98add9d324ae0f933c5687d575fd48",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-ribbon-shadow-preparation/generated-target-map.json",
+      "sha256": "faef6f5de89a9b44fcdf050ee114deebdfd7a583bac5dc98062e4e7e23ed99f4",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-ribbon-shadow-preparation/plan.json",
+      "sha256": "410fb209b97d66a20a36c891fc3b40bef59a72e87deefad7ccca97b2502a6ab8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+      "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f",
+      "role": "source",
+      "phases": [
+        "generation"
+      ],
+      "action": "copy",
+      "destination": "src/legacy121-full/java/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java"
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead.smali",
+      "sha256": "71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13.smali",
+      "sha256": "08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8.smali",
+      "sha256": "26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b.smali",
+      "sha256": "35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006.smali",
+      "sha256": "06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4.smali",
+      "sha256": "a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8.smali",
+      "sha256": "aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c.smali",
+      "sha256": "132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a.smali",
+      "sha256": "f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec.smali",
+      "sha256": "4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6.smali",
+      "sha256": "70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687.smali",
+      "sha256": "ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d.smali",
+      "sha256": "ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad.smali",
+      "sha256": "24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de.smali",
+      "sha256": "bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1.smali",
+      "sha256": "2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/shared/legacy121/providers/7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167.smali",
+      "sha256": "7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-delivery-diagnostic-preparation/source-delta.json",
+      "sha256": "f9489d73131d865a62b15c24819436a060ea3e286f6a878f7eddf726d73477d9",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/changes.json",
+      "sha256": "483553a97bbafe08bc549bc1e3b1f848fe6ee700cf49a355152d99c4ea69af26",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/COMPONENTS.json",
+      "sha256": "1f66a0ed0209119a8157ee5e519da8b4fc4f569bb3101b4c62218e4e5d5a7934",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/generated-target-map.json",
+      "sha256": "e5411ce880946726c2bfb881ad440db283346d5c77a232a4b8b00156d311a2c8",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/plan.json",
+      "sha256": "1185ce77011747a38be88aa306c25e8bdcf6924917a0c629e6dd6ba44db51fcb",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/feature-increments/l-logcat-counter-semantics-preparation/source-delta.json",
+      "sha256": "73a82889dc3c006ce99621419afb437201246601afc7fc3bc45119d2759264d5",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/changes.json",
+      "sha256": "4f315e5bdc7cb0324f94baba1391a22388f4b40d3b63d2e409ac5f3fd6cdf42b",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/COMPONENTS.json",
+      "sha256": "80f374b0778f922d621abd23387a5983357e8059f8ac38ae1e06fd1b57b02c2c",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/generated-target-map.json",
+      "sha256": "1a9ff896d1e115121c6031fe6341591a609478a12dbc4c9967e5a71eed4f2705",
+      "role": "evidence",
+      "phases": [
+        "release",
+        "verification"
+      ],
+      "action": "read",
+      "destination": null
+    },
+    {
+      "root": "project",
+      "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/plan.json",
+      "sha256": "6d69957c6c7dcb87e1f3432b43151418c8c7b66b92ea168939099e584c4c4363",
+      "role": "evidence",
+      "phases": [
         "release",
         "verification"
       ],

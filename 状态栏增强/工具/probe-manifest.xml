@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.srdiag.statusbarprobe" android:versionCode="2" android:versionName="display-probe-2">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="30"/>
+ <queries><package android:name="com.hozonauto.systemui"/></queries>
+ <application android:label="SR visibility probe" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:allowBackup="false">
+  <activity android:name=".ProbeActivity" android:exported="true" android:excludeFromRecents="true"/>
+ </application>
+</manifest>

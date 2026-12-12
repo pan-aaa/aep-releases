@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;)V
     .registers 2
 
-    .line 107
+    .line 109
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -36,14 +36,14 @@
 
 # virtual methods
 .method public run()V
-    .registers 4
+    .registers 5
 
-    .line 109
+    .line 111
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
     iget-boolean v0, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;->busy:Z
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_2d
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
@@ -51,7 +51,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_26
+    if-eqz v0, :cond_2d
+
+    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
+
+    const-wide/16 v1, 0x0
+
+    const/4 v3, 0x2
+
+    invoke-virtual {v0, v3, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;->diagnosticDelivery(IJ)V
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
@@ -59,9 +67,7 @@
 
     const/4 v1, 0x6
 
-    const/4 v2, 0x2
-
-    invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+    invoke-static {v1, v3, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->record(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
 
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1;->this$1:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
 
@@ -77,7 +83,7 @@
 
     invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;->close()V
 
-    .line 110
-    :cond_26
+    .line 112
+    :cond_2d
     return-void
 .end method

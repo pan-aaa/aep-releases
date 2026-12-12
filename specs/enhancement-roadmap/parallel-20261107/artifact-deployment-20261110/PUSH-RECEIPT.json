@@ -1,0 +1,18 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.interactive=never",
+    "-c",
+    "http.version=HTTP/1.1",
+    "push",
+    "origin",
+    "HEAD:refs/heads/master"
+  ],
+  "exitCode": 128,
+  "stdout": "",
+  "stderr": "fatal: Cannot prompt because user interactivity has been disabled.\nfatal: unable to get password from user\n",
+  "remoteCommitAfterAttempt": "6219a0a0acf47c960683810fc2e106eb6e03c811",
+  "at": "2026-11-10T11:47:45.442762+08:00",
+  "sourceOriginModified": false
+}

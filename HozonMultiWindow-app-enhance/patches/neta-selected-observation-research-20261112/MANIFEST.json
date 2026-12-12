@@ -1,0 +1,832 @@
+{
+  "schema": "research-manifest-v1",
+  "scope": "completed-stage-only",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 31559,
+      "sha256": "1b7cafc1b43d2d66ca7101aa153c9d0d9541e0bb2330e8817094d80949cc5e29"
+    },
+    {
+      "path": "PLAN.md",
+      "bytes": 1279,
+      "sha256": "5edab2e4c50aa199c683136ad64a14eeb02ba67746efb45925a8616d3a32fcc4"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 18696,
+      "sha256": "6899a9fea511143bee6715f568caf44c3b75f3bae781bc8dc36384f553039311"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1593,
+      "sha256": "45ee548c108c2578689e9b9634f80d872337b9de98aacf475713a4737d994c9e"
+    },
+    {
+      "path": "evidence/DEX-ORIGINS.json",
+      "bytes": 2599,
+      "sha256": "5fc07833d854b28c3ba282f8fc3b4ed0e02ccd029039f485d142e5cf6ff6d25c"
+    },
+    {
+      "path": "evidence/DEX-READ-COMMANDS.json",
+      "bytes": 5016,
+      "sha256": "2791aa0344721b37b2409498a4e3464a21e18aba28270cfddff4d5ead52a4745"
+    },
+    {
+      "path": "evidence/NETA-DEX-INDEX.json",
+      "bytes": 10581,
+      "sha256": "db31cf559fb522aa2b3f1f7b49e4b4671543934243f9234a2903b7a7d387e39c"
+    },
+    {
+      "path": "evidence/RETAINED-LOG-ANALYSIS.json",
+      "bytes": 45109,
+      "sha256": "2785672b2a7cf84c06503fe5513837b1e1d37aab03984991cf20a48c26c5a2f5"
+    },
+    {
+      "path": "evidence/VERIFICATION-NOTES.md",
+      "bytes": 948,
+      "sha256": "fc66bde16c113d60b1824ebf66fa1a80983ad4eebe9647c27eabfa1a3cc62988"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/io/neta/music/MyMusicApp.txt",
+      "bytes": 26912,
+      "sha256": "fbd4b2d4d2c7773e7671ac275d32c539ecd2afdd9d8ef4712450aa48545f4dce"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/io/neta/music/playback/PlaybackService.txt",
+      "bytes": 38702,
+      "sha256": "d957ba0e50d9abbbf07d084e2f271a1e32cb2d539cd8ef606e79e8299bee16e6"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/m44.txt",
+      "bytes": 70628,
+      "sha256": "b6b7d7261f761322631b5f8e125a7098efc0fbe3b0fc7fa861bec8fd4dd9183f"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/mu6.txt",
+      "bytes": 30624,
+      "sha256": "00a1f89e82a28539742d16596e656be129171b96d380c935aaf1aa145c4ab77d"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/rn.txt",
+      "bytes": 53860,
+      "sha256": "17b0a4b6c5f813033d77d8091db77d8b3698da20dc52b47cfcc5c4e47a370baa"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/s0.txt",
+      "bytes": 16942,
+      "sha256": "bc17093482deb001176e6bf3506d5a1c802f6c8f021ad9281ed4629a8c2ba50b"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/ur5.txt",
+      "bytes": 363783,
+      "sha256": "ff01e5be153af9cb2d6f3fe92739050d6c0db593d083113f668fc9961732f9eb"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/vh6.txt",
+      "bytes": 10948,
+      "sha256": "bc805d99518e17375f6a0f4e48e2da22d31e2c0889e593ec0581240e61a309af"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes-all-dexdump/xf5.txt",
+      "bytes": 104620,
+      "sha256": "357a8957bf7739959204756ef109eafe288f48d40d0e2047865da17fe828d711"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/a05.txt",
+      "bytes": 24694,
+      "sha256": "c4cfa9be07a081529b2088821a3e3edc27b75cba06948f97efd5be9a45811cf0"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/c32.txt",
+      "bytes": 59417,
+      "sha256": "cb810ace1ee90329bdc183fdc586c633362bb1cb3cc30ed03d640c5c10a38aa8"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/fp4.txt",
+      "bytes": 8156,
+      "sha256": "cd291513d955f4ab54bdba3ba35e374976a50685a841bec68ee627d2fd4eb3cd"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/gu5.txt",
+      "bytes": 169962,
+      "sha256": "f770c465a79da01ae81d6721582616c2a873436dab57fe6235f8874f9f4e4559"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/jp4.txt",
+      "bytes": 1608,
+      "sha256": "1baf8e1f8bf587fa79c76cbae134b8aae3dfd77d736ca09c8c4ffd69cf78d150"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/kp4.txt",
+      "bytes": 69013,
+      "sha256": "0baf17dd7c4ab48671e9dac6a53ebee9531595948de0a63f8bc8986f15b5a5e7"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/me.txt",
+      "bytes": 20320,
+      "sha256": "29b72ae08e8cc7405209fd94a1e81471caea6299a4f101b0725c01ad7bca2812"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/nf1.txt",
+      "bytes": 63837,
+      "sha256": "2e64f8934df48f11636bf13b1726fbde04acf348956815be5b2054d935bbf0f1"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/oc6.txt",
+      "bytes": 177979,
+      "sha256": "f8c77496b9975e52327d46363da67fd039158e3a569673160acfa3c81dc71115"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/oj2.txt",
+      "bytes": 36986,
+      "sha256": "73d0b5717eabfd808640499568397f97206e649f3aefc50325e37f6dffa861d5"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/rn8.txt",
+      "bytes": 10368,
+      "sha256": "8c14d6b87b87f3cd13a34f3235a3efa35eb5631b72c99fe69cc7a919a0b2949e"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/so.txt",
+      "bytes": 13899,
+      "sha256": "cc50b54e5cf338c616ea3bb110327076813e754baa5b47c64903a038c5e07b55"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/ty4.txt",
+      "bytes": 173764,
+      "sha256": "764ddbfcb641c861c6946609d1b3d57cce79058f846c4188e996bc6cacdcc528"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/ur.txt",
+      "bytes": 6459,
+      "sha256": "8346b41fe71da6ecfea5592a508f580d3e75463109f6e5bfacb9f6d0f0cca8af"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/vu0.txt",
+      "bytes": 8394,
+      "sha256": "5f128222061402a7514f2c06f8808dc43b9c468c4eec1f12818f25fb31cd8d9b"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/xa6.txt",
+      "bytes": 4722,
+      "sha256": "5b044442578522acacdcd0f6f0c35e0b92d5bacd6b123ac88012e506fbca2f63"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/xh6.txt",
+      "bytes": 19011,
+      "sha256": "5c83b4047d75500423351727ca0eeb144f8ba49519635f4b05bc516ebeb8b698"
+    },
+    {
+      "path": "evidence/neta-compact/zhayou-classes2-all-dexdump/zr5.txt",
+      "bytes": 13678,
+      "sha256": "5cb38732851569026a6b57f4a593a3e35d14f6763a301daf35cda5b4752f74f5"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/io/neta/music/MyMusicApp.txt",
+      "bytes": 78872,
+      "sha256": "1058d9575b22a72265487e0d0d85c81c2a838a97a4758dcc5b423b1d45fee2a6"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/io/neta/music/playback/PlaybackService.txt",
+      "bytes": 102621,
+      "sha256": "4af5c8af8f721808856a29560edceb72894cd7c0e3a60748db125f587f8e9868"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/m44.txt",
+      "bytes": 192865,
+      "sha256": "3536aee23f2a992e277b1ce7656bbad6228cbd690d1b1aa006f84d353236638c"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/mu6.txt",
+      "bytes": 85739,
+      "sha256": "0d2acb92437a5034bc324da5b9108ba8f74bc6026601daf55937ce0165345660"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/rn.txt",
+      "bytes": 141560,
+      "sha256": "d41afd763eb6e0d7fbc8d459cdbc83c90e451193ad4960b4cd2fbb9872fc8106"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/s0.txt",
+      "bytes": 48454,
+      "sha256": "b78c49ee35897c582ee133adf740586a857c2aa50628a5908ca9be7fce0ea18f"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/ur5.txt",
+      "bytes": 953830,
+      "sha256": "957d324cedbab2a78809133732e1257094908e2a7a140b1fc5d5ecac48892a45"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/vh6.txt",
+      "bytes": 28406,
+      "sha256": "70de5cf49a8bae486fedd4491c5b0df5cfdb6923718925a76b367f4f87c38a1a"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes-all-dexdump/xf5.txt",
+      "bytes": 254369,
+      "sha256": "7155738e2a1a7ee6ed0475daafb32159738c602b8b6da7e783bcc38ad3575899"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/a05.txt",
+      "bytes": 62945,
+      "sha256": "b4cde443a716eeabbe8ef3c94332a048a0bfa2c7fb9e7aa13ba38ab0c3d73b6d"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/c32.txt",
+      "bytes": 165285,
+      "sha256": "126eaaa6b92aa7db4d77b0df0dcf80e8cf552ea71836a26b735008e834478d4b"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/fp4.txt",
+      "bytes": 23519,
+      "sha256": "673bba614be2ba22c3fdfcd9e2e8ec0f5cb33b4d90040d77a96434a050f1ba3a"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/gu5.txt",
+      "bytes": 461550,
+      "sha256": "f055ee75f7664d07165aefd00f5372469e2e7a7d2413dcc19742d6595b1ffdc0"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/jp4.txt",
+      "bytes": 5324,
+      "sha256": "922649956c25b3b22fd612f7701f4c3c7dd39daa7c8d8939e2a27c299126ee71"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/kp4.txt",
+      "bytes": 187891,
+      "sha256": "3f69d5aba65d01b13882a5c4f0a83ddbc6212d92330d842debf2336732009b37"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/me.txt",
+      "bytes": 54850,
+      "sha256": "42792b222f04c962b821f1d8b56b00b07f1d75624fc7d8f572f0dba1e18db380"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/nf1.txt",
+      "bytes": 182454,
+      "sha256": "03d398d15dc6c7c91695e0b3b4186e0c39ec8a3e0468c778a51c3d654c3107c5"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/oc6.txt",
+      "bytes": 492012,
+      "sha256": "8c89b5d9764c44b182774dc308d791d8178261f26551464102fa26f563efe3b8"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/oj2.txt",
+      "bytes": 100349,
+      "sha256": "cdeef6385816c7f163fa175e60571e2548d70a794218d8ca9b8323b7650ec20c"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/rn8.txt",
+      "bytes": 31769,
+      "sha256": "0b54c5840e69f9075e4e28ea59bc245a4bd247bcd2530ee6e502063e74bec194"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/so.txt",
+      "bytes": 38517,
+      "sha256": "6d81a0b8a8459a1eeaab74fa4b18eae8bec476ba06ef92a12d4bd685a03ac6a9"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/ty4.txt",
+      "bytes": 488959,
+      "sha256": "ac22ff129e00a353e1821485379b8556a0712a0c45ea73850d6a842221086596"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/ur.txt",
+      "bytes": 19444,
+      "sha256": "b0603da3a3ec913a2af344fe3e61ee9e0103957ed466602e046bd42493e8663c"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/vu0.txt",
+      "bytes": 27796,
+      "sha256": "844a7da415047545a5eedde0803736442cb7edf334905a9d477264726ad8e645"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/xa6.txt",
+      "bytes": 14073,
+      "sha256": "36900c67bae7ca6b984ecfe7a2149fd63de6b52e5b9e3c9ea1fec8e9ff0203e4"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/xh6.txt",
+      "bytes": 54721,
+      "sha256": "4444f93218250304c541c79483b97c75d5c4aea4cd727dec02e26664e683b2da"
+    },
+    {
+      "path": "evidence/neta-dex/zhayou-classes2-all-dexdump/zr5.txt",
+      "bytes": 40694,
+      "sha256": "616e3f4906a6bc168468132cc41c260bffdca8c916a53346603cb556e11838c2"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/CardMediaInfo.smali",
+      "bytes": 17148,
+      "sha256": "d9d17e1a5bd8463afa985a86aa8070ce4e760e3ae29b53c1fae2f493e33d17ea"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.smali",
+      "bytes": 165998,
+      "sha256": "a19061a4fbd5610862ad9ab87d013b46cc7dc603a79baf66bcc1cef806626fa5"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaManager.smali",
+      "bytes": 22067,
+      "sha256": "e268f15f47097c46ad2caaa938b4765b4da1cc31087262b727b0c2ec6eaefc2c"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.smali",
+      "bytes": 12070,
+      "sha256": "5f2d08fd211d52bb3da5169a27f6d66b720a2eece596aac5e82fcae452f78837"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "bytes": 6121,
+      "sha256": "334c0964a586640149baf0d026052a2fff0acaf0e5cc708716b945c12e475f26"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.smali",
+      "bytes": 6597,
+      "sha256": "0169a632db74d2407321a482e64246d7472fbf45e9c67b7303f3123d9973ef76"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.smali",
+      "bytes": 4690,
+      "sha256": "9da2d4be6648b3325671731aabd6bc730914a309005cc6a5786d0c39aeacd6bc"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "bytes": 27611,
+      "sha256": "47bdcce66f3a417a4b78b2ddc51e54ad70497dc79b9bc3dfc383dbc681d727ee"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.smali",
+      "bytes": 12678,
+      "sha256": "31898b7e4cbdeac8b6f3f4f86a48c5a9cd39d0f3cb4a1638a7c96afaa835f4ec"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager.smali",
+      "bytes": 78998,
+      "sha256": "ca4896fdaa66751ab65bdb2730dad84ae8345dd06c5bd5587cd0ccea98a587c6"
+    },
+    {
+      "path": "evidence/oem-smali/classes3/com/hozonauto/netahome/dockcard/media/voiceanim/SoundIconViewHelper.smali",
+      "bytes": 51766,
+      "sha256": "7e0e7818d1f64557d4c4580373b4e208bf6548941882d80d4dd34d6f6709cbf9"
+    },
+    {
+      "path": "evidence/zhayou-classes-all-dexdump-lyric-index.json",
+      "bytes": 16368,
+      "sha256": "49bc0270b15042fe0ff755ce29f004719efb1f0cf1bd96a88751747952b38898"
+    },
+    {
+      "path": "evidence/zhayou-classes2-all-dexdump-lyric-index.json",
+      "bytes": 39432,
+      "sha256": "d980bdc7f0db7bace2571c42515a2b07033dc76afedbbcd30c775546c2bf5234"
+    },
+    {
+      "path": "evidence/zhayou-classes3-all-dexdump-lyric-index.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes/io/neta/music/playback/PlaybackService.smali",
+      "bytes": 48519,
+      "sha256": "a87416c01b74cf72de6c0629a8251330a2010eb25758235b1cafc8ade50b055b"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes/m44.smali",
+      "bytes": 92294,
+      "sha256": "dae63e118056dc924d6bf6c9291f03a219ab8297129fa90a003961fc8976ee67"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes/ur5.smali",
+      "bytes": 457514,
+      "sha256": "344b311abee49c97e092478331e3e45517f90c57938d55a73002b825d5346708"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes/xf5.smali",
+      "bytes": 116492,
+      "sha256": "8b89b64f1f12b0a2d28056e02e16f6b46417dcd738e3f5f787835b9434d3515a"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/c32.smali",
+      "bytes": 82483,
+      "sha256": "1745f62934e8bc017b7f974c70872e295e37c1e19b4d358b5b83ff9d7f2412ca"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/fp4.smali",
+      "bytes": 9798,
+      "sha256": "d3870c9292904bfb058fb39648ef1112d0d1f5e0811928264cae929749ec3fb9"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/gu5.smali",
+      "bytes": 220250,
+      "sha256": "5cb7e5b629aef242cf8047ceb72451d66add8580e90294398fc7c762a65c1198"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/xa6.smali",
+      "bytes": 5899,
+      "sha256": "9425de89cd59596514a13ea109d7713cd374091545fd7d4d7e2fbd6147ec577c"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/xh6.smali",
+      "bytes": 24157,
+      "sha256": "6a8c461575a3a065b41aec1dbec28d0ad3e89f536719c21bfb3c1a01de6b7538"
+    },
+    {
+      "path": "evidence/zhayou-smali/classes2/zv0.smali",
+      "bytes": 19404,
+      "sha256": "13bccf15e4d9726027d03de4a1682128e5f0cfdc867f482913f23ca2e59ca5e9"
+    },
+    {
+      "path": "inputs/01-spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d"
+    },
+    {
+      "path": "inputs/02-map.md",
+      "bytes": 86203,
+      "sha256": "48855f0ee15090a8f6041afc2e80a6867e01fb46365a470c580c5e09e0ea2e87"
+    },
+    {
+      "path": "inputs/03-selected-source-observation-20261112.md",
+      "bytes": 5188,
+      "sha256": "9f175c37e929af2b2ba14195dea0515f7a61e2fda0afa3b85c77c330a7cc459b"
+    },
+    {
+      "path": "inputs/04-歌词增强引擎迁移交接材料.md",
+      "bytes": 206663,
+      "sha256": "81f3fba1148daca5bf4ccff06b901e7b096140cd7287519a23333028f832611f"
+    },
+    {
+      "path": "inputs/05-ROOT-CAUSE.md",
+      "bytes": 5745,
+      "sha256": "527535644f7189dc5be10daaa2f85ce3a93f5002a87d1b25bf2220f35d34ab5d"
+    },
+    {
+      "path": "inputs/CURRENT-CAR1-OBSERVATION-20261112.json",
+      "bytes": 4259,
+      "sha256": "4c23d521383cb9efe66991f0c34972c73c994cedb2ef010eda479e041bebb2a1"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/collection/NavCollectionButton.java",
+      "bytes": 7592,
+      "sha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/collection/NavCollector.java",
+      "bytes": 32462,
+      "sha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/collection/NavLogStore.java",
+      "bytes": 5119,
+      "sha256": "e9b34ddec4c9515d7a5a8009cb0516fafe31d8e44210263098520b7b80dfbefb"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+      "bytes": 9040,
+      "sha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "bytes": 19102,
+      "sha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/roadtest/SrLogStore.java",
+      "bytes": 7626,
+      "sha256": "076f1e31e3153ade5bc19d53661e923d18f6131f4704f75d189976849ff6b170"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "bytes": 33551,
+      "sha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java",
+      "bytes": 2373,
+      "sha256": "c5644f34f841722eb0c326ab7104c6f831a04f59353e0bf459aaefb09f773f6d"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 21438,
+      "sha256": "8d11a3f172a5467a12879cbd9a13881154fe337b7b3eff698a21fa588a9300e4"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
+      "bytes": 15670,
+      "sha256": "bcfd3b13a2ec9f84faca998a9f324c9ba3b35698024f0c9a935b80040f94720a"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "bytes": 12167,
+      "sha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "bytes": 9488,
+      "sha256": "8810527e899ed8af199fa75e64c1455016579a405ef707c49ba88905c682c959"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java",
+      "bytes": 1961,
+      "sha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 6109,
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricHealth.java",
+      "bytes": 6879,
+      "sha256": "b5e20e16625f43d90300f1bfa0eef46242430aaa3adcc80839cbca3cd705d982"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricHost.java",
+      "bytes": 16911,
+      "sha256": "2679b56f73e57d537ce6032dedf46c1576110076734275bd79d6d7687e6b49e2"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/LyricProtocol.java",
+      "bytes": 3782,
+      "sha256": "573bc71fbf8a164eaa162124055bd0269b006bd932e101c94679b2381c201d30"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "bytes": 35696,
+      "sha256": "f268df1dd18f56855f26fdd5e1c124adc2d185f131687f5764dc6dd8c13bdaf8"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.java",
+      "bytes": 501,
+      "sha256": "71afee7817f268b9a07ac2733f4f09c9a204c02d427ec0f83e08f829e8a3c3c6"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/OemCoverGuard.java",
+      "bytes": 10038,
+      "sha256": "91ccff9528cd80b7e907f6b02a94f579e9760d09e4c11ff0627360feceeb4c2a"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "bytes": 23621,
+      "sha256": "579ff089d9461a23cd6573a63a410ff11687e16438d5fcc9a78110e723ebeb28"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "bytes": 8331,
+      "sha256": "12e34c741226c6b94730018ee68570d2a25774eb8111aa1964a8750b1ff506b0"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java",
+      "bytes": 17526,
+      "sha256": "5eb8a8e204e11deddad872b22d3d152ec7f7cab57fc682e0eef721f9e5a655e5"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "bytes": 2726,
+      "sha256": "60b2952e15fafa0073c5c0a77268f7b8fb76d5f198cf17f4a8a61f5f94ab2dfc"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "bytes": 12402,
+      "sha256": "f28eb3dc6b0c10cf1f933e04a1267bf607c33294d61224bc5024d76fa94f5b50"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
+      "bytes": 18538,
+      "sha256": "eb2414ff353bdd5c832f3443659a978088e39f0d0d6132bd18bc8b6bc93752ff"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SelectionGuard.java",
+      "bytes": 3380,
+      "sha256": "7680647f1cd8c2a452a46828b3372b3e7d26ea036128041f57e4048419676336"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceAvailability.java",
+      "bytes": 6446,
+      "sha256": "f2676c3c0a83e71314cf22e24f9a9f238a962bc37d66bcfe407c957d5f73559f"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceBar.java",
+      "bytes": 10151,
+      "sha256": "9fab1a61d3edce80dbe04d8b9a34b6d67faded9a1a46ed0b0f42288b9c0df01a"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "bytes": 5459,
+      "sha256": "d9fb8c1cd766bcbb9b061723b5a0304ad43055505e1ba7f01908bf15349e954e"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceCard.java",
+      "bytes": 7454,
+      "sha256": "337f1c6112e03b6f328b0724cc8f3b5f09b9ee3e71744ef2bb47015bd0a8bc46"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.java",
+      "bytes": 4078,
+      "sha256": "b437a6211a1d45d5aa95b290e2e2698988ef85fd7839bd81f2689835a0de2f72"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.java",
+      "bytes": 13834,
+      "sha256": "4bfe6b0354e3570be489b44f1b3fa1d1291a06ab24d0c4899969fa7d26b92d00"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.java",
+      "bytes": 7893,
+      "sha256": "16930c112b85f255f5dbc877642be67a587ff889bc205d7492e8abe565be6162"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourcePicker.java",
+      "bytes": 8407,
+      "sha256": "1cf4490dde0d9ea38adb742acebdebec3f1365b2293148c2a24f925164694390"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "bytes": 36090,
+      "sha256": "34b40dede01b589a1d2ad567ecbe203a457a7634f3a85939dc0f624d7e9df7bb"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
+      "bytes": 16022,
+      "sha256": "5e5eeed5d88f6d644ccf8803d6e96a21d789df50a69129a05f49f6fc309dcb8d"
+    },
+    {
+      "path": "inputs/accepted-java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java",
+      "bytes": 14609,
+      "sha256": "4a7088675bb841cb0bf05d9d0a7b5057f1a3f92d0f38fad3aeae398f4584d254"
+    },
+    {
+      "path": "inputs/car1-0731/CAPTURE.json",
+      "bytes": 2650,
+      "sha256": "1fe192f70c9f7984f0ee3e5efec3f0b791400325b0b0f36e34455a5a50c44abb"
+    },
+    {
+      "path": "inputs/car1-0731/clock.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/clock.stdout.txt",
+      "bytes": 30,
+      "sha256": "a70945dfd316bc97aecb2a38ee3d890b271f2bd0f669abab0ab9d4252dbddb91"
+    },
+    {
+      "path": "inputs/car1-0731/events-current.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/events-current.stdout.txt",
+      "bytes": 231556,
+      "sha256": "84c84f63d67359e4d794cab079d7eeddd9f73b0d1b8db2f173a46747ffcfeefd"
+    },
+    {
+      "path": "inputs/car1-0731/health-current.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/health-current.stdout.txt",
+      "bytes": 226935,
+      "sha256": "138a47c86badb227a9832c1dcf731b10ee1aa7663ed28baeade3b16198525258"
+    },
+    {
+      "path": "inputs/car1-0731/music-current.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/music-current.stdout.txt",
+      "bytes": 305481,
+      "sha256": "713b4e612479edd556b7efea6b30a42a0a778171ae68cdebbb49458cc490659d"
+    },
+    {
+      "path": "inputs/car1-0731/other-desktop-pid.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/other-desktop-pid.stdout.txt",
+      "bytes": 6,
+      "sha256": "8dd271fce3377b47f3bcee44079867f407a5228d87bd9d1c571727c281d998e1"
+    },
+    {
+      "path": "inputs/car1-0731/target-apk-path.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/target-apk-path.stdout.txt",
+      "bytes": 64,
+      "sha256": "9bb1c85f07eb0a0ff0ddfd3aa2508261dce57eeb38a64f89985aa3de16aad003"
+    },
+    {
+      "path": "inputs/car1-0731/target-pid.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/car1-0731/target-pid.stdout.txt",
+      "bytes": 7,
+      "sha256": "903facb22116d7ac9d5302ab75c57d643607f777157a07f38b4f03d6ade7fade"
+    },
+    {
+      "path": "inputs/current-java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "bytes": 21438,
+      "sha256": "8d11a3f172a5467a12879cbd9a13881154fe337b7b3eff698a21fa588a9300e4"
+    },
+    {
+      "path": "inputs/current-java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "bytes": 12167,
+      "sha256": "c98a4026e5a781908d93dd2bbeba219eb7639a1ab9ff55a1dc51cc5cd878b235"
+    },
+    {
+      "path": "inputs/current-java/com/hozonauto/netahome/dockcard/media/LyricDocument.java",
+      "bytes": 6109,
+      "sha256": "9b990febeb602c376a33e05276b3180bd15fed2cf11c3327cadf9e577ccee9c9"
+    },
+    {
+      "path": "inputs/oem-dex/classes.dex",
+      "bytes": 6978400,
+      "sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27"
+    },
+    {
+      "path": "inputs/oem-dex/classes2.dex",
+      "bytes": 2016460,
+      "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c"
+    },
+    {
+      "path": "inputs/oem-dex/classes3.dex",
+      "bytes": 5138488,
+      "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592"
+    },
+    {
+      "path": "inputs/tools/RuntimeDex.class",
+      "bytes": 2548,
+      "sha256": "c07195ff130d73a43718ba3725ebe1e7a1d10a7f0929bc973fc6ebee6e93a4d5"
+    },
+    {
+      "path": "inputs/tools/RuntimeDex.java",
+      "bytes": 1503,
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48"
+    },
+    {
+      "path": "inputs/zhayou-dex/classes.dex",
+      "bytes": 3956912,
+      "sha256": "b1a4111c81e168e76fa4747b35c742f205894f69e60bb5606a86ad616e5addb1"
+    },
+    {
+      "path": "inputs/zhayou-dex/classes2.dex",
+      "bytes": 7118948,
+      "sha256": "08fdf5e8ec16969f6d08eb607378aca1d295b9770f702baa31167d8b6b78626c"
+    },
+    {
+      "path": "inputs/zhayou-dex/classes3.dex",
+      "bytes": 615284,
+      "sha256": "e93dcb0adf28a9d0386d5dea1c703ed1cdf3bccbe7ba520ed83eee119196800f"
+    },
+    {
+      "path": "inputs/zhayou/DEX-COMMANDS.json",
+      "bytes": 3097,
+      "sha256": "59cc5548b2f9c55e037eb85153831502d80e29b8fa0e19dc696cd0fa8d8c8a43"
+    },
+    {
+      "path": "inputs/zhayou/io.neta.music-badging.txt",
+      "bytes": 6030,
+      "sha256": "4ced546368b99b7c4355c4ef6928bd32124480608fca92e3857009a4f44eb6e7"
+    },
+    {
+      "path": "inputs/zhayou/io.neta.music-manifest.txt",
+      "bytes": 37012,
+      "sha256": "246c97b95bc3ef7f0b501bcfbbcbea9a17d66c52628475e686aca4e7a4ad08f8"
+    },
+    {
+      "path": "inputs/zhayou/media-session.txt",
+      "bytes": 10407,
+      "sha256": "fba2e1864fd61a72821354c67abf735bc48c363f7bea464633f9a8c9a9af6b23"
+    },
+    {
+      "path": "tools/analyze_retained_logs.py",
+      "bytes": 2846,
+      "sha256": "1e56e4d207e5d775e2ce8ae5fb30e314aa4e851b8da46529541620c1b376aa39"
+    },
+    {
+      "path": "tools/freeze_inputs.py",
+      "bytes": 4745,
+      "sha256": "821896502b2a8788513202c09cf01b751b87a8c5bcb2b80407ee36d03e8efcf8"
+    },
+    {
+      "path": "tools/read_apk_dex.py",
+      "bytes": 1183,
+      "sha256": "edce6cdf4b8ff8a71a2b2f2bacc1bcfea9bbf64943e6228dac1fd3f0dde71c9b"
+    },
+    {
+      "path": "tools/seal_research.py",
+      "bytes": 7328,
+      "sha256": "692391f9ceaf7c27b6aeaa024e15cae3e60a81f11108d4e09d4c53079b59eb32"
+    }
+  ],
+  "excluded_derived_outputs": "Unlisted oem-smali/zhayou-smali classes are retained supplementary outputs, not sealed research conclusions. Original APK/DEX identities are pinned."
+}

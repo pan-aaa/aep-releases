@@ -1,0 +1,34 @@
+{
+  "activationMode": "vin",
+  "compatibility": {
+    "allOf": [
+      {
+        "equals": "5",
+        "property": "ro.hozon.car.code"
+      }
+    ],
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+    "stockPackageVersionName": "3.08.14.1910.9231940.P"
+  },
+  "description": "V1.2.1\n【增强修订】l-logcat-navsnapshot-music-20261203\n【套餐一更新】合入已审导航快照局部构造优化；1.2.1补齐已收音乐更新并保留旧版适配。自有诊断文件改为Android系统logcat，统一MWEnhance标签，消息含模块、事件、会话、序号与分段信息；保留诊断开关、采样、预算和有界后台队列。\n【记录与验证】系统日志为易失循环缓冲，需及时导出；不再由本增强轮转诊断文件，以下历史文件路径、卷数、保留时间和文件成功表述不适用于本次。业务缓存、偏好和OEM日志保持既有行为。离线分片核验不能代替ART、实车或性能测量，优化收益尚未实测。\n【历史版本说明】\n套餐一（色带+三方音源及歌词）\n【增强修订】r121-full-music050000-sr220100-20261130\n【诊断测试】新增121车模输入/车型分支/Java→Unity桥前后有界MWEnhance/module=sr采集；日志默认启用。青蓝灯效未接通，RGB未配置，不控制车辆灯光。",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "name": "套餐一（色带+三方音源及歌词）（诊断测试）",
+  "offlineAepLabel": {
+    "application": "多窗口桌面诊断测试",
+    "model": "哪吒 L（EP32）",
+    "productVersion": "V1.2.1"
+  },
+  "package": "com.hozonauto.multiwindow",
+  "purpose": "reviewed-release-input",
+  "releaseReady": true,
+  "schemaVersion": 2,
+  "vehicleSystemContract": {
+    "approved": false,
+    "carCode": "5",
+    "firmware": [
+      "05.30.53",
+      "05.30.47"
+    ],
+    "systemTarget": "ep32-1.2.1"
+  }
+}

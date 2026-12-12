@@ -1,0 +1,89 @@
+[
+  {
+    "id": "gitee-release-create",
+    "url": "https://help.gitee.com/repository/release/create",
+    "checkedAt": "2026-11-09T07:09:29.050+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.gitee.com/repository/release/create",
+    "bodySha256": "a3d3401acdc7fbdb433d48bbdff0b08ba2540bd1d4fa8f3da734a54842ea0fc4",
+    "bytes": 27303,
+    "excerpts": [
+      " Gitee 上创建发行版用于打包软件、发行说明和附件，以供他人下载。 通过创建发行版，你可以将项目的迭代交付给用户。 仓库协作者以及对仓库具有写入权限的人员都可以创建、编辑和删除发行",
+      "以在描述中插入链接和图片。 如果你的发行版需要添加附件，请在文件框中 拖放 或 手动选择 文件。 单个附件不能超过 100M（GVP 项目 200M） 每个仓库总附件不可超过 1G（推",
+      "件，请在文件框中 拖放 或 手动选择 文件。 单个附件不能超过 100M（GVP 项目 200M） 每个仓库总附件不可超过 1G（推荐项目不可超过 5G；GVP 项目不可超过 20G）",
+      "中 拖放 或 手动选择 文件。 单个附件不能超过 100M（GVP 项目 200M） 每个仓库总附件不可超过 1G（推荐项目不可超过 5G；GVP 项目不可超过 20G） 附件总容量统计包",
+      "文件。 单个附件不能超过 100M（GVP 项目 200M） 每个仓库总附件不可超过 1G（推荐项目不可超过 5G；GVP 项目不可超过 20G） 附件总容量统计包括仓库附件和发行版附件。",
+      "过 100M（GVP 项目 200M） 每个仓库总附件不可超过 1G（推荐项目不可超过 5G；GVP 项目不可超过 20G） 附件总容量统计包括仓库附件和发行版附件。 如果需要告诉用户"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://help.gitee.com/repository/release/create",
+      "https://help.gitee.com/repository/release/create",
+      "https://help.gitee.com/repository/release/create",
+      "/repository/release",
+      "/repository/release/what-is-release",
+      "/repository/release/create",
+      "/repository/release/update-and-delete",
+      "/repository/release",
+      "/repository/release/what-is-release",
+      "/repository/release/update-and-delete"
+    ]
+  },
+  {
+    "id": "gitee-release-intro",
+    "url": "https://help.gitee.com/repository/release/what-is-release",
+    "checkedAt": "2026-11-09T07:09:29.634+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.gitee.com/repository/release/what-is-release",
+    "bodySha256": "6cfe075eb5172cdc7424f7715d6aaf734de72f4e20f209daeb696cae94f253c1",
+    "bytes": 26268,
+    "excerpts": [
+      "检出）和 开发者创建发行版时上传的二进制文件 （即附件）。 开发者创建发行版时上传的二进制文件 （即附件）由开发者在发布 release 时决定是否上传。一般情况下，开发者可以通过发行",
+      "附件）。 开发者创建发行版时上传的二进制文件 （即附件）由开发者在发布 release 时决定是否上传。一般情况下，开发者可以通过发行版附件功能提供 制作好的安装包/可执行程序 、 补",
+      " 时决定是否上传。一般情况下，开发者可以通过发行版附件功能提供 制作好的安装包/可执行程序 、 补丁 以及 对应版本的使用文档或开发文档 等等。 上一页 标签/发行版（Release）"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://help.gitee.com/repository/release/what-is-release",
+      "https://help.gitee.com/repository/release/what-is-release",
+      "https://help.gitee.com/repository/release/what-is-release",
+      "/repository/release",
+      "/repository/release/what-is-release",
+      "/repository/release/create",
+      "/repository/release/update-and-delete",
+      "/repository/release",
+      "#release发行版的作用",
+      "/repository/release",
+      "/repository/release/create",
+      "#release发行版的作用"
+    ]
+  },
+  {
+    "id": "cos-overview",
+    "url": "https://cloud.tencent.com/document/product/436/6239",
+    "checkedAt": "2026-11-09T07:09:30.019+08:00",
+    "status": "failed",
+    "errorType": "ValueError",
+    "error": "Redirect outside official hosts"
+  },
+  {
+    "id": "oss-presign",
+    "url": "https://help.aliyun.com/zh/oss/user-guide/download-an-object-by-using-a-signed-url",
+    "checkedAt": "2026-11-09T07:09:30.318+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/user-guide/download-an-object-by-using-a-signed-url",
+    "bodySha256": "007cfd82dc55b85c746edaf144bbe36b7f879c61005edd657b1067d506675d9d",
+    "bytes": 24666,
+    "excerpts": [],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  }
+]

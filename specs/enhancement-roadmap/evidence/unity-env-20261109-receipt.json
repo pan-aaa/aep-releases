@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T07:42:04.685996+08:00",
+  "audit": {
+    "argv": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-env-consumer-20261108\\audit_seal.py"
+    ],
+    "exitCode": 0,
+    "result": {
+      "status": "PASS",
+      "readOnly": true,
+      "sealedFiles": 139,
+      "manifestSha256": "b9ccd722787eb4f3317042cbedf2ed75e84933735f08590b18bf004045b44310"
+    }
+  },
+  "staticVerificationSha256": "6683f4fc78b666ba2239bfe9caba129418a29be99658dbaeb332fcfe2b1c3a21",
+  "fields": 35,
+  "coordinates": {
+    "x": "-n_y",
+    "y": "n_z",
+    "z": "n_x"
+  },
+  "currentSourceMatches": 36,
+  "contextOnlyDrift": [],
+  "productionDiffRequiredForFieldsAndTransport": 0,
+  "conditionalRendererBoundaries": [
+    "all zero points reach empty-list first-item access",
+    "ACC retains 15 points then can access index15"
+  ],
+  "runtimeVerified": false,
+  "productionWritten": false,
+  "deviceOperated": false,
+  "unitTestsRun": false,
+  "boundary": "Static chain and sealed contracts received; exception coverage, live scene, physical units, hiding and pixels remain unproved."
+}

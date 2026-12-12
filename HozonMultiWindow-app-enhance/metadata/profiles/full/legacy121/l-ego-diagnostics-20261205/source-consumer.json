@@ -1,0 +1,89 @@
+{
+  "source": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\java\\com\\hozonauto\\multiwindow\\roadtest\\EgoLightProbe.java",
+    "sha256": "837195bb41e8d203e7a5cff6dc3d1846cccf4d73b4945fbea62771c87ab7c521"
+  },
+  "generated": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\EgoLightProbe.smali",
+    "sha256": "c024d31fb010563a1550b1798d4a2a25c3a15c5239e4fb61d3649cf954ea97a5"
+  },
+  "generation": {
+    "path": "E:\\muwindown\\日志\\分析\\车模灯效\\实施准备\\121诊断出包-20261205\\validation\\result.json",
+    "sha256": "c5c63dec6a9ddaac747ff218503f54c8ce6e696f1586d240bd07240cb98e856a"
+  },
+  "consumers": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+      "selectedBeforeSha256": "c0af2920fd27017b98e695c451b2120ecc4a64961cbec43349c0c0808c5229f0",
+      "afterSha256": "826b7f3ce41e7d08cfe1bd5f6142dfb6bfe4f8a546735352c2870228175868e9",
+      "provider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\SrUnityHelper.smali",
+        "sha256": "826b7f3ce41e7d08cfe1bd5f6142dfb6bfe4f8a546735352c2870228175868e9"
+      },
+      "generated": false,
+      "calls": [
+        "selected121(I)V",
+        "variant121(III)V",
+        "start121(Ljava/lang/Object;)V",
+        "destroy121(Ljava/lang/Object;)V",
+        "ingress121(Landroid/car/hardware/CarPropertyValue;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali/com/hozonauto/adas/IntelligenceDrivingManager.smali",
+      "selectedBeforeSha256": "ba4f92e596888d7eda4e2d401e211d3f917304e16f5947193659bb43706cd733",
+      "afterSha256": "14ffdaa6afd46a889d49b01726cdb2bcfabb281f2c8c329829fbf4701c758695",
+      "provider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\IntelligenceDrivingManager.smali",
+        "sha256": "14ffdaa6afd46a889d49b01726cdb2bcfabb281f2c8c329829fbf4701c758695"
+      },
+      "generated": false,
+      "calls": [
+        "manager121(Landroid/car/hardware/CarPropertyValue;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/commonbase/utils/CarConfig.smali",
+      "selectedBeforeSha256": "70e7388897e4a6d1681be68cb823f3eb1260d0c2a397c3f4d1e4c1f3a5339808",
+      "afterSha256": "4c227b992967cb2dd3769f523dc938b56e68d68eaca89b164bd51aa5b1b244d1",
+      "provider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\CarConfig.smali",
+        "sha256": "4c227b992967cb2dd3769f523dc938b56e68d68eaca89b164bd51aa5b1b244d1"
+      },
+      "generated": false,
+      "calls": [
+        "code121(II)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/unitymessage/AndroidToUnity.smali",
+      "selectedBeforeSha256": "a13a1fc9b4f0212e877cc41e06b1f35d9b7db7a1c4d59a25f4aa19ae0d6db254",
+      "afterSha256": "1641292661549881a13f3f39e554a29011ad3a17ff475df24374817cb78dc7e5",
+      "provider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\AndroidToUnity.smali",
+        "sha256": "1641292661549881a13f3f39e554a29011ad3a17ff475df24374817cb78dc7e5"
+      },
+      "generated": false,
+      "calls": [
+        "bridgeReturn121(Ljava/lang/String;Ljava/lang/Object;)V",
+        "bridgeCall121(Ljava/lang/String;Ljava/lang/Object;)V",
+        "bridgeMissing121(Ljava/lang/String;Ljava/lang/Object;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/EgoLightProbe.smali",
+      "selectedBeforeSha256": null,
+      "afterSha256": "c024d31fb010563a1550b1798d4a2a25c3a15c5239e4fb61d3649cf954ea97a5",
+      "provider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\full\\legacy121\\l-ego-diagnostics-20261205\\providers\\EgoLightProbe.smali",
+        "sha256": "c024d31fb010563a1550b1798d4a2a25c3a15c5239e4fb61d3649cf954ea97a5"
+      },
+      "generated": true,
+      "calls": []
+    }
+  ],
+  "profile": "121-only",
+  "loggingDefaultEnabled": true,
+  "rgb": null,
+  "renderControl": false
+}

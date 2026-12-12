@@ -1,4 +1,11 @@
 # APK 增强工作记录
+
+## 2026-12-12 工作区整理与唯一记录
+
+用户授权按工作区整理计划实施。fresh四个历史生成目标的可再生大展开已清退，原r1/r3差异及额外定点比对的r2/r1 builder差异分别保在原批retained目录；当前r4及r2.2实际装配、最新四件、framework和首次失败/恢复日志保留。五件本轮小记录同卷归`docs/builds/261212-01`，两历史模板/driver归`scripts/recipes`，旧冻结路径均为同文件硬链接，SHA/pin保持。历史模板依赖原__file__，不能从新保存位置直接执行；当前r2.2按自身freeze调用原完整入口。
+
+旧猎装物理根归工作区`隔离/旧资料/猎装`，旧路径为兼容联接且退出当前产品发现。其原APK/ZIP与本工程输入逐对摘要相同后共享同文件硬链接，不复制/读取旧产品实现或凭据、不改变新基线输入边界或作者/签名/稳定ID。新收资料与设备日志遵循工作区短路径入口。未新构建、签名、发码、安装、发布或车验，r2.2仍为VIN测试包。实际回执见工作区`.work/e-disk-space-audit-20261124/cleanup-1212-report.md`，各批退出0、清理锁释放；原失败仍在原记录。
+
 ## 2026-12-12 路线 A r2.2 VIN 测试包
 
 - **最终 APK**：`out/1.0.0/sr-route-a-r2.2-test/s-hunter-route-a-r2.2-20261212-095422.apk`，191858344 bytes，SHA-256 `B4F3DB94449D67AE730D60F7575741A173751154729405A2BE6E926AFF4261C5`。最终检查结果 ` .work/vehicle-fix-1212-r1/aep-r1/resume-r1/final-apk-check.json` 确认签名、ARM64运行库、4个DEX与指定入口通过；`runtimeVerified=false`、`allOriginalComponentsReviewed=false`，不是设备验收。

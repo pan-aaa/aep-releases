@@ -1,0 +1,867 @@
+[
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.txt",
+    "methodsCompared": 32,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.txt",
+    "methodsCompared": 6,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.txt",
+    "methodsCompared": 3,
+    "changed": [
+      "call()Ljava/lang/Void;"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.txt",
+    "methodsCompared": 4,
+    "changed": [
+      "<init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V",
+      "close()V",
+      "start()V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics.txt",
+    "methodsCompared": 25,
+    "changed": [
+      "access$700()Ljava/util/concurrent/ThreadPoolExecutor;",
+      "access$700(Ljava/lang/Exception;)I",
+      "access$800()Ljava/util/concurrent/ThreadPoolExecutor;",
+      "failureReason(Ljava/lang/Exception;)I",
+      "healthGate(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;J)I",
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V",
+      "present(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.txt",
+    "methodsCompared": 3,
+    "changed": [
+      "call()Ljava/lang/Void;"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.txt",
+    "methodsCompared": 9,
+    "changed": [
+      "request()V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.txt",
+    "methodsCompared": 24,
+    "changed": [
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricHost.txt",
+    "methodsCompared": 26,
+    "changed": [
+      "<init>(Ljava/lang/Object;)V",
+      "dispose(Z)V",
+      "geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V",
+      "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$2.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$4.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$5.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$6.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine.txt",
+    "methodsCompared": 54,
+    "changed": [
+      "access$500()V",
+      "access$500(I)V",
+      "afterHostUpdate(Ljava/lang/Object;)V",
+      "bind(Ljava/lang/Object;)V",
+      "clearTrack()V",
+      "clearTrack(I)V",
+      "healthChanged()V",
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V",
+      "onMetadataChanged(I)V",
+      "onMetadataRemoved(I)V",
+      "onSeek(II)V",
+      "onSourceChanged(I)V",
+      "refreshTrack()V",
+      "release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;Z)V",
+      "render()V",
+      "restorePlayback()V",
+      "submit(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;JIIJLjava/lang/String;)Z"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager$1.txt",
+    "methodsCompared": 0,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager$Holder.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager.txt",
+    "methodsCompared": 19,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.txt",
+    "methodsCompared": 15,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager.txt",
+    "methodsCompared": 84,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/SmallLyricView.txt",
+    "methodsCompared": 15,
+    "changed": [
+      "<init>(Landroid/content/Context;)V",
+      "clear()V",
+      "healthRevision()J",
+      "onDraw(Landroid/graphics/Canvas;)V",
+      "onWindowVisibilityChanged(I)V",
+      "setFrame(Ljava/util/List;IJJZJZ)V",
+      "setHealthOwner(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V",
+      "setStatus(Ljava/lang/String;)V",
+      "setStatus(Ljava/lang/String;Ljava/lang/String;)V"
+    ]
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession.txt",
+    "methodsCompared": 32,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCard.txt",
+    "methodsCompared": 12,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.txt",
+    "methodsCompared": 9,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v213",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.txt",
+    "methodsCompared": 5,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$2.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$4.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder$5.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/DockCardMediaHolder.txt",
+    "methodsCompared": 32,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding.txt",
+    "methodsCompared": 6,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1.txt",
+    "methodsCompared": 3,
+    "changed": [
+      "call()Ljava/lang/Void;"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Request.txt",
+    "methodsCompared": 4,
+    "changed": [
+      "<init>(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V",
+      "close()V",
+      "start()V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics$Song.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/ExternalLyrics.txt",
+    "methodsCompared": 22,
+    "changed": [
+      "healthGate(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;J)I",
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Cached.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$PlaybackReader.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run$2.txt",
+    "methodsCompared": 3,
+    "changed": [
+      "call()Ljava/lang/Void;"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run.txt",
+    "methodsCompared": 9,
+    "changed": [
+      "request()V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.txt",
+    "methodsCompared": 24,
+    "changed": [
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricHost$Rebind.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricHost.txt",
+    "methodsCompared": 26,
+    "changed": [
+      "<init>(Ljava/lang/Object;)V",
+      "dispose(Z)V",
+      "geometry(ILcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)V",
+      "present(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Ljava/lang/String;)Z"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol$Session.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol$Track.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/LyricProtocol.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$2.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$4.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$5.txt",
+    "methodsCompared": 2,
+    "changed": [
+      "run()V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$6.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/McLyricEngine.txt",
+    "methodsCompared": 54,
+    "changed": [
+      "access$500()V",
+      "access$500(I)V",
+      "afterHostUpdate(Ljava/lang/Object;)V",
+      "bind(Ljava/lang/Object;)V",
+      "clearTrack()V",
+      "clearTrack(I)V",
+      "healthChanged()V",
+      "healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V",
+      "onMetadataChanged(I)V",
+      "onMetadataRemoved(I)V",
+      "onSeek(II)V",
+      "onSourceChanged(I)V",
+      "refreshTrack()V",
+      "release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;Z)V",
+      "render()V",
+      "restorePlayback()V",
+      "submit(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;JIIJLjava/lang/String;)Z"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager$1.txt",
+    "methodsCompared": 0,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager$Holder.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaManager.txt",
+    "methodsCompared": 19,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$3.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$4.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.txt",
+    "methodsCompared": 15,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$6.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$BindServerBroadcastReceiver.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager$Holder.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/MediaStatusManager.txt",
+    "methodsCompared": 84,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/NativeLyricAdapter.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/SmallLyricView.txt",
+    "methodsCompared": 15,
+    "changed": [
+      "healthRevision()J",
+      "onDraw(Landroid/graphics/Canvas;)V",
+      "onWindowVisibilityChanged(I)V",
+      "setFrame(Ljava/util/List;IJJZJZ)V",
+      "setHealthOwner(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V"
+    ]
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$1.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$2.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$3.txt",
+    "methodsCompared": 2,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$4.txt",
+    "methodsCompared": 4,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession$Sink.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/BrowserSession.txt",
+    "methodsCompared": 32,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCard.txt",
+    "methodsCompared": 12,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCatalog$Entry.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceCatalog.txt",
+    "methodsCompared": 9,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$1.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Found.txt",
+    "methodsCompared": 3,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery$Result.txt",
+    "methodsCompared": 1,
+    "changed": []
+  },
+  {
+    "baseline": "v215",
+    "class": "com/hozonauto/netahome/dockcard/media/sources/SourceDiscovery.txt",
+    "methodsCompared": 5,
+    "changed": []
+  }
+]

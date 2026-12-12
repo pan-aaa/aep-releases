@@ -1,0 +1,15 @@
+{
+  "manifestApplication": "com.hozonauto.systemui.HzSystemUIApplication",
+  "superclass": "Lc/f/a/c/a;",
+  "frameworkSuperclass": "Landroid/app/Application;",
+  "runtimeEntry": "Lc/f/a/c/a;->attachBaseContext(Landroid/content/Context;)V",
+  "coverage": "Application attach runs for every registered component/process; manifest application process com.android.systemui, no component process override",
+  "abi": "original libraries only arm64-v8a; PackageManager primaryCpuAbi arm64-v8a",
+  "change": "Kotlin base non-null assertion retained, moved after framework super and runtime initialization; valid framework Context unchanged, no business setup before runtime",
+  "hostMethods": [
+    "c/f/a/c/a.attachBaseContext",
+    "StatusBarWindowView.onFinishInflate"
+  ],
+  "newOwners": "com/hozonauto/systemui/sr/SrStatusBarViews and generated nested/lambda classes",
+  "vehicleControls": "none"
+}

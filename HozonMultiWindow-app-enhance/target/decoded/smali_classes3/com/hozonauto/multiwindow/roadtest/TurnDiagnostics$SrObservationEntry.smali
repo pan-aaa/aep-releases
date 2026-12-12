@@ -62,29 +62,29 @@
 
 # virtual methods
 .method public run()V
-    .registers 11
+    .registers 9
 
-    .line 545
+    .line 542
     iget-object v0, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->owner:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;
 
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;->sr:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;
 
-    .line 547
+    .line 544
     const/4 v1, 0x1
 
     :try_start_5
-    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssDiagnosticCounters()[J
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogcatCountersBeforeDispatch()Ljava/lang/String;
 
     move-result-object v2
 
-    .line 548
+    .line 545
     new-instance v3, Ljava/lang/StringBuilder;
 
     const/16 v4, 0x4650
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 549
+    .line 546
     const-string v4, "v=1 process="
 
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -113,7 +113,7 @@
 
     const-string v5, " mono_ns="
 
-    .line 550
+    .line 547
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -138,7 +138,7 @@
 
     const-string v5, " kind="
 
-    .line 551
+    .line 548
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v4
@@ -167,7 +167,7 @@
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 552
+    .line 549
     const/4 v4, 0x0
 
     move v5, v4
@@ -196,7 +196,7 @@
 
     goto :goto_62
 
-    .line 553
+    .line 550
     :cond_78
     const-string v5, " request_dropped="
 
@@ -210,261 +210,228 @@
 
     invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " event_dropped="
+    const-string v5, " event_dropped="
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    iget-object v6, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
+    iget-object v5, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
 
-    aget-wide v6, v6, v1
+    aget-wide v5, v5, v1
 
-    invoke-virtual {v5, v6, v7}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " scope_dropped="
+    const-string v5, " scope_dropped="
 
-    .line 554
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 551
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    iget-object v6, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
+    iget-object v5, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
 
-    const/4 v7, 0x2
+    const/4 v6, 0x2
 
-    aget-wide v8, v6, v7
+    aget-wide v5, v5, v6
 
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " capture_dropped="
+    const-string v5, " capture_dropped="
 
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    iget-object v6, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
+    iget-object v5, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
 
-    const/4 v8, 0x3
+    const/4 v6, 0x3
 
-    aget-wide v8, v6, v8
+    aget-wide v5, v5, v6
 
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " capture_failed="
+    const-string v5, " capture_failed="
 
-    .line 555
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 552
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    iget-object v6, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
+    iget-object v5, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;->loss:[J
 
-    const/4 v8, 0x4
+    const/4 v6, 0x4
 
-    aget-wide v8, v6, v8
+    aget-wide v5, v5, v6
 
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " write_mono_ns="
+    const-string v5, " write_mono_ns="
 
-    .line 556
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    .line 553
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtimeNanos()J
 
-    move-result-wide v8
+    move-result-wide v5
 
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    const-string v6, " observed="
+    const-string v5, " observed="
+
+    .line 554
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observed:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " lock_dropped="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lockDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " rate_dropped="
+
+    .line 555
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->rateDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " queue_dropped="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->queueDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " slot_dropped="
+
+    .line 556
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slotDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " cap_dropped="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->capDropped:Ljava/util/concurrent/atomic/AtomicLong;
+
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+
+    move-result-wide v5
+
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, " capture_failures="
 
     .line 557
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v5
+    move-result-object v4
 
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observed:Ljava/util/concurrent/atomic/AtomicLong;
+    iget-object v5, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
 
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
+    invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
 
-    move-result-wide v8
+    move-result-wide v5
 
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
 
-    move-result-object v5
-
-    const-string v6, " lock_dropped="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lockDropped:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " rate_dropped="
+    move-result-object v4
 
     .line 558
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->rateDropped:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " queue_dropped="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->queueDropped:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " slot_dropped="
-
-    .line 559
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->slotDropped:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " cap_dropped="
-
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->capDropped:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " capture_failures="
-
-    .line 560
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    iget-object v6, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
-
-    invoke-virtual {v6}, Ljava/util/concurrent/atomic/AtomicLong;->get()J
-
-    move-result-wide v8
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    const-string v6, " io_failures_before="
-
-    .line 561
-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v5
-
-    aget-wide v8, v2, v4
-
-    invoke-virtual {v5, v8, v9}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, " lock_contentions_before="
-
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    aget-wide v5, v2, v1
-
-    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const-string v5, " rotations_before="
-
-    .line 562
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    aget-wide v5, v2, v7
-
-    invoke-virtual {v4, v5, v6}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
     const-string v4, " counters_at=write local_losses_at=commit budget=shared_sr snapshot=sequential"
 
-    .line 563
+    .line 559
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
     const-string v4, " vehicle_event=unknown dispatch_acceptance=unknown rt_events=unknown rendered=unknown"
 
-    .line 564
+    .line 560
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 565
+    .line 561
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
     const/16 v4, 0x5000
 
-    if-gt v2, v4, :cond_180
+    if-gt v2, v4, :cond_160
 
     const-string v2, "sr_observation"
 
@@ -474,34 +441,34 @@
 
     invoke-static {v2, v3}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
 
-    goto :goto_185
+    goto :goto_165
 
-    .line 566
-    :cond_180
+    .line 562
+    :cond_160
     iget-object v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
-    :try_end_185
-    .catchall {:try_start_5 .. :try_end_185} :catchall_197
+    :try_end_165
+    .catchall {:try_start_5 .. :try_end_165} :catchall_177
 
-    .line 568
-    :goto_185
+    .line 564
+    :goto_165
     iget-object v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    :try_start_18a
+    :try_start_16a
     iget v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
 
     sub-int/2addr v2, v1
 
     iput v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
-    :try_end_18f
-    .catchall {:try_start_18a .. :try_end_18f} :catchall_190
+    :try_end_16f
+    .catchall {:try_start_16a .. :try_end_16f} :catchall_170
 
-    goto :goto_1a7
+    goto :goto_187
 
-    :catchall_190
+    :catchall_170
     move-exception v1
 
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
@@ -510,41 +477,41 @@
 
     throw v1
 
-    .line 567
-    :catchall_197
+    .line 563
+    :catchall_177
     move-exception v2
 
-    :try_start_198
+    :try_start_178
     iget-object v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->failures:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
-    :try_end_19d
-    .catchall {:try_start_198 .. :try_end_19d} :catchall_1b4
+    :try_end_17d
+    .catchall {:try_start_178 .. :try_end_17d} :catchall_194
 
-    .line 568
+    .line 564
     iget-object v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v2}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    :try_start_1a2
+    :try_start_182
     iget v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
 
     sub-int/2addr v2, v1
 
     iput v2, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
-    :try_end_1a7
-    .catchall {:try_start_1a2 .. :try_end_1a7} :catchall_1ad
+    :try_end_187
+    .catchall {:try_start_182 .. :try_end_187} :catchall_18d
 
-    :goto_1a7
+    :goto_187
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v0}, Ljava/util/concurrent/locks/ReentrantLock;->unlock()V
 
-    .line 569
+    .line 565
     return-void
 
-    .line 568
-    :catchall_1ad
+    .line 564
+    :catchall_18d
     move-exception v1
 
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
@@ -553,21 +520,21 @@
 
     throw v1
 
-    :catchall_1b4
+    :catchall_194
     move-exception v2
 
     iget-object v3, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
     invoke-virtual {v3}, Ljava/util/concurrent/locks/ReentrantLock;->lock()V
 
-    :try_start_1ba
+    :try_start_19a
     iget v3, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
 
     sub-int/2addr v3, v1
 
     iput v3, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->observationOutstanding:I
-    :try_end_1bf
-    .catchall {:try_start_1ba .. :try_end_1bf} :catchall_1c5
+    :try_end_19f
+    .catchall {:try_start_19a .. :try_end_19f} :catchall_1a5
 
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;
 
@@ -575,7 +542,7 @@
 
     throw v2
 
-    :catchall_1c5
+    :catchall_1a5
     move-exception v1
 
     iget-object v0, v0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;->lock:Ljava/util/concurrent/locks/ReentrantLock;

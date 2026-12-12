@@ -1,0 +1,1334 @@
+[
+  {
+    "line": 1392,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "000d: const-string v3, \"android.media.metadata.TITLE\" // string@526e"
+  },
+  {
+    "line": 1394,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "0012: const-string v3, \"android.media.metadata.ARTIST\" // string@525a"
+  },
+  {
+    "line": 1398,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "001b: const-string v3, \"android.media.metadata.DURATION\" // string@5268"
+  },
+  {
+    "line": 1400,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "0020: const-string v3, \"android.media.metadata.ALBUM\" // string@5255"
+  },
+  {
+    "line": 1422,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "0057: const-string v3, \"android.media.metadata.ALBUM_ARTIST\" // string@5257"
+  },
+  {
+    "line": 1431,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "006b: const-string v4, \"android.media.metadata.ALBUM_ART\" // string@5256"
+  },
+  {
+    "line": 1433,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "0070: const-string v4, \"android.media.metadata.ALBUM_ART_URI\" // string@5258"
+  },
+  {
+    "line": 1452,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "009d: const-string v3, \"android.media.metadata.MEDIA_ID\" // string@526a"
+  },
+  {
+    "line": 1464,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "00ba: const-string v3, \"android.media.metadata.TITLE\" // string@526e"
+  },
+  {
+    "line": 1465,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "00bc: const-string v4, \"android.media.metadata.ARTIST\" // string@525a"
+  },
+  {
+    "line": 1466,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "00be: const-string v5, \"android.media.metadata.ALBUM\" // string@5255"
+  },
+  {
+    "line": 1467,
+    "owner": "La05;",
+    "method": "<clinit>",
+    "text": "00c0: const-string v6, \"android.media.metadata.ALBUM_ARTIST\" // string@5257"
+  },
+  {
+    "line": 2190,
+    "owner": "La05;",
+    "method": "f",
+    "text": "0000: const-string v0, \"android.media.metadata.ALBUM_ART\" // string@5256"
+  },
+  {
+    "line": 2388,
+    "owner": "La05;",
+    "method": "h",
+    "text": "0000: const-string v0, \"android.media.metadata.ALBUM_ART_URI\" // string@5258"
+  },
+  {
+    "line": 22877,
+    "owner": "La30;",
+    "method": "<clinit>",
+    "text": "0032: const-string v2, \"PhoneLyrics\" // string@4151"
+  },
+  {
+    "line": 80160,
+    "owner": "Lah8;",
+    "method": "k",
+    "text": "0081: const-string v1, \"is_lyrics_move\" // string@5f7f"
+  },
+  {
+    "line": 101328,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "000b: const-string v3, \"android.media.metadata.TITLE\" // string@526e"
+  },
+  {
+    "line": 101330,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "0010: const-string v3, \"android.media.metadata.ARTIST\" // string@525a"
+  },
+  {
+    "line": 101334,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "0019: const-string v3, \"android.media.metadata.DURATION\" // string@5268"
+  },
+  {
+    "line": 101336,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "001e: const-string v3, \"android.media.metadata.ALBUM\" // string@5255"
+  },
+  {
+    "line": 101358,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "0055: const-string v3, \"android.media.metadata.ALBUM_ARTIST\" // string@5257"
+  },
+  {
+    "line": 101367,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "0069: const-string v4, \"android.media.metadata.ALBUM_ART\" // string@5256"
+  },
+  {
+    "line": 101369,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "006e: const-string v4, \"android.media.metadata.ALBUM_ART_URI\" // string@5258"
+  },
+  {
+    "line": 101388,
+    "owner": "Landroid/support/v4/media/MediaMetadataCompat;",
+    "method": "<clinit>",
+    "text": "009b: const-string v3, \"android.media.metadata.MEDIA_ID\" // string@526a"
+  },
+  {
+    "line": 124055,
+    "owner": "Laq4;",
+    "method": "b",
+    "text": "020f: const-string v1, \"歌词\" // string@71c9"
+  },
+  {
+    "line": 138152,
+    "owner": "Las4;",
+    "method": "b",
+    "text": "013a: const-string v1, \"歌词，打开歌词视图\" // string@71d1"
+  },
+  {
+    "line": 138957,
+    "owner": "Las;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"AppleLyricData(attributes=\" // string@0c14"
+  },
+  {
+    "line": 147914,
+    "owner": "Law5;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.NeteaseLyricResponse\" // string@5e11"
+  },
+  {
+    "line": 147924,
+    "owner": "Law5;",
+    "method": "<clinit>",
+    "text": "001f: const-string v2, \"tlyric\" // string@6ab5"
+  },
+  {
+    "line": 199624,
+    "owner": "Lbc7;",
+    "method": "toString",
+    "text": "001e: const-string v1, \", lyric=\" // string@05a5"
+  },
+  {
+    "line": 292431,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "068d: const-string v8, \"setThirdPartyLyrics\" // string@68ad"
+  },
+  {
+    "line": 292432,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "068f: const-string v9, \"setThirdPartyLyrics(Z)Lkotlinx/coroutines/Job;\" // string@68ae"
+  },
+  {
+    "line": 292439,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "06a0: const-string v18, \"使用第三方歌词中转\" // string@6e25"
+  },
+  {
+    "line": 292443,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "06a8: const-string v24, \"Apple Music 已不再向未登录用户提供歌词。开启后由 zarz.moe、paxsenix、AMLL 等社区服务代为取回逐词歌词；请求会把 Apple Music 歌曲 ID 发给这些服务。关掉后只走 Apple 官方接口，未登录时将没有歌词。\" // string@0c05"
+  },
+  {
+    "line": 292484,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "06f7: const-string v8, \"setNotificationLyrics\" // string@6808"
+  },
+  {
+    "line": 292485,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "06f9: const-string v9, \"setNotificationLyrics(Z)Lkotlinx/coroutines/Job;\" // string@6809"
+  },
+  {
+    "line": 292492,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "070a: const-string v18, \"显示当前歌词\" // string@711d"
+  },
+  {
+    "line": 292496,
+    "owner": "Lc32;",
+    "method": "f",
+    "text": "0712: const-string v24, \"把当前这句歌词放到系统通知、锁屏等媒体播放条的第二行，歌手名会被替换；歌词不同步时仍显示歌手。\" // string@7077"
+  },
+  {
+    "line": 336660,
+    "owner": "Lc9;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.AmllLyricsResponse\" // string@5d06"
+  },
+  {
+    "line": 367577,
+    "owner": "Lcf6;",
+    "method": "i",
+    "text": "030d: const-string v2, \"phoneLyrics\" // string@6400"
+  },
+  {
+    "line": 380585,
+    "owner": "Lci4;",
+    "method": "f",
+    "text": "0253: const-string v17, \"歌曲旁边有同名歌词文件时用它\" // string@71c7"
+  },
+  {
+    "line": 394221,
+    "owner": "Lcl4;",
+    "method": "f",
+    "text": "0889: const-string v7, \"这台设备上没有这个文件：选好的匹配会同步到其他设备，有文件的那台也会用它的封面和歌词。\" // string@73c6"
+  },
+  {
+    "line": 413366,
+    "owner": "Lcp4;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"LyricEdge(center=\" // string@3d5b"
+  },
+  {
+    "line": 436211,
+    "owner": "Lcw5;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"NeteaseLyricResponse(code=\" // string@401a"
+  },
+  {
+    "line": 436223,
+    "owner": "Lcw5;",
+    "method": "toString",
+    "text": "0020: const-string v1, \", tlyric=\" // string@07ef"
+  },
+  {
+    "line": 455708,
+    "owner": "Ld49;",
+    "method": "<clinit>",
+    "text": "0002: const-string v1, \"Lyrics\" // string@3d62"
+  },
+  {
+    "line": 470338,
+    "owner": "Ld9a;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.ZarzLyricsResponse\" // string@5edb"
+  },
+  {
+    "line": 519506,
+    "owner": "Lyq0;",
+    "method": "l",
+    "text": "02ed: const-string v2, \"只改应用里显示的封面、歌词和标题，文件不动\" // string@6ed4"
+  },
+  {
+    "line": 542330,
+    "owner": "Lds;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.AppleLyricsRelationship\" // string@5d19"
+  },
+  {
+    "line": 546761,
+    "owner": "Ldu9;",
+    "method": "<clinit>",
+    "text": "violin)\" // string@02c2"
+  },
+  {
+    "line": 592587,
+    "owner": "Le54;",
+    "method": "m",
+    "text": "0313: const-string v0, \"粘贴 Apple Music 网页版的 Cookie，必须包含 media-user-token，否则拿不到歌词。多个字段用分号隔开；账号是中国区的话再加 storefront=cn，否则按美区目录检索和取歌词。\" // string@72f1"
+  },
+  {
+    "line": 614467,
+    "owner": "Le9;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"AmllLyricsResponse(data=\" // string@0be7"
+  },
+  {
+    "line": 658671,
+    "owner": "Lej5;",
+    "method": "s",
+    "text": "00ed: const-string v12, \"已开启 Apple Music 歌词中转\" // string@6fd2"
+  },
+  {
+    "line": 658673,
+    "owner": "Lej5;",
+    "method": "s",
+    "text": "00f0: const-string v12, \"已关闭 Apple Music 歌词中转\" // string@6fae"
+  },
+  {
+    "line": 682504,
+    "owner": "Leq4;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"LyricStagePrefs(visualizer=\" // string@3d5e"
+  },
+  {
+    "line": 804278,
+    "owner": "Lf8;",
+    "method": "o",
+    "text": "008a: const-string v7, \"setLyricsBackground\" // string@67f2"
+  },
+  {
+    "line": 804279,
+    "owner": "Lf8;",
+    "method": "o",
+    "text": "008c: const-string v8, \"setLyricsBackground(Lio/neta/music/data/LyricsBackgroundMode;)Lkotlinx/coroutines/Job;\" // string@67f3"
+  },
+  {
+    "line": 804320,
+    "owner": "Lf8;",
+    "method": "o",
+    "text": "00d8: const-string v12, \"播放页使用纯色背景，封面和歌词内容不受影响。\" // string@70cd"
+  },
+  {
+    "line": 813466,
+    "owner": "Lf9;",
+    "method": "<clinit>",
+    "text": "000f: const-string v0, \"lyrics\" // string@60ca"
+  },
+  {
+    "line": 813902,
+    "owner": "Lf9a;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"ZarzLyricsResponse(ttmlContent=\" // string@4f73"
+  },
+  {
+    "line": 843134,
+    "owner": "Lfg8;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.SodaLyric\" // string@5eb0"
+  },
+  {
+    "line": 872255,
+    "owner": "Lfp4;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"LyricLine(timeMs=\" // string@3d5c"
+  },
+  {
+    "line": 874262,
+    "owner": "Lfp7;",
+    "method": "b",
+    "text": "00fb: const-string v3, \"离当前句越远越模糊，拖动歌词时取消；Android 12 起\" // string@72cc"
+  },
+  {
+    "line": 900145,
+    "owner": "Lfs;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"AppleLyricsRelationship(data=\" // string@0c15"
+  },
+  {
+    "line": 962198,
+    "owner": "Lg75;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.MiguLyricResource\" // string@5df0"
+  },
+  {
+    "line": 962204,
+    "owner": "Lg75;",
+    "method": "<clinit>",
+    "text": "0015: const-string v2, \"lyricUrl\" // string@60c9"
+  },
+  {
+    "line": 1029416,
+    "owner": "Lgn4;",
+    "method": "t",
+    "text": "0006: const-string v1, \" 暂不支持歌词\" // string@01a6"
+  },
+  {
+    "line": 1043923,
+    "owner": "Lgp4;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.LyricMemoryEntry\" // string@5cf8"
+  },
+  {
+    "line": 1052154,
+    "owner": "Lgq4;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"LyricTextPrefs(splitBilingual=\" // string@3d5f"
+  },
+  {
+    "line": 1071966,
+    "owner": "Lgu5;",
+    "method": "g",
+    "text": "0081: const-string v1, \"/api/cloud/lyric/get\" // string@08ec"
+  },
+  {
+    "line": 1071997,
+    "owner": "Lgu5;",
+    "method": "g",
+    "text": "00bc: const-string v4, \"lyric\" // string@60be"
+  },
+  {
+    "line": 1073176,
+    "owner": "Lgu5;",
+    "method": "k",
+    "text": "00bb: const-string v5, \"这首没有找到歌词\" // string@73d8"
+  },
+  {
+    "line": 1084679,
+    "owner": "Lgx3;",
+    "method": "f",
+    "text": "0a32: const-string v42, \"全屏歌词页左下角显示 48 段频谱、响度和峰值频率；经典模式不显示\" // string@6e4b"
+  },
+  {
+    "line": 1134270,
+    "owner": "Lh9;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"AmllSongItem(lyrics=\" // string@0be8"
+  },
+  {
+    "line": 1155513,
+    "owner": "Lhg8;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"SodaLyric(content=\" // string@4476"
+  },
+  {
+    "line": 1196854,
+    "owner": "Lhn;",
+    "method": "m",
+    "text": "00e3: const-string v20, \"consumeLyricsView\" // string@55ac"
+  },
+  {
+    "line": 1196855,
+    "owner": "Lhn;",
+    "method": "m",
+    "text": "00e5: const-string v21, \"consumeLyricsView()V\" // string@55ad"
+  },
+  {
+    "line": 1212979,
+    "owner": "Lht3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KuwoLyricData\" // string@5dd1"
+  },
+  {
+    "line": 1258019,
+    "owner": "Li48;",
+    "method": "A",
+    "text": "0032: const-string v1, \"歌词\" // string@71c9"
+  },
+  {
+    "line": 1265932,
+    "owner": "Li48;",
+    "method": "k",
+    "text": "0082: const-string v7, \"歌词背景“律动”的分频段自适应增益与频谱通量鼓点检测参考其 MIT 实现；音频分析改由本机 ExoPlayer PCM 完成。\" // string@71cf"
+  },
+  {
+    "line": 1265942,
+    "owner": "Li48;",
+    "method": "k",
+    "text": "0098: const-string v9, \"全屏歌词动画的模式接口照 Folium v1.x 文档设计；虹光、52Hz 移植自它的官方样例模组；队列和歌单的海报墙参考它的 Lattice 版块布局。均为 AGPL-3.0。\" // string@6e48"
+  },
+  {
+    "line": 1265945,
+    "owner": "Li48;",
+    "method": "k",
+    "text": "009f: const-string v15, \"Folia 社区歌词动画模组\" // string@11bf"
+  },
+  {
+    "line": 1265952,
+    "owner": "Li48;",
+    "method": "k",
+    "text": "00ae: const-string v2, \"歌词动画“Rush”照 Rush 7.2.1 的歌词页用 Kotlin 改写：封面取色底、左对齐大字、景深模糊、逐字羽化扫光、间奏三点和六种背景。GPL-3.0-or-later，与本应用的 AGPL-3.0 代码按两份许可的第 13 条组合分发。不打包它的字体和图标。\" // string@71cc"
+  },
+  {
+    "line": 1266965,
+    "owner": "Li48;",
+    "method": "m",
+    "text": "0050: const-string v11, \"扫描只读音频文件，不读图片和视频，也不改动文件本身；封面缓存和扫描记录只存在本机，匹配结果也只存在本机，除非这首歌加进了已同步的歌单或喜欢（见下）。自动匹配时，有标签的歌把歌名和歌手发给已启用平台的搜索；没有标签的截取 3 秒、降到 8 kHz 单声道算成指纹，只把指纹发给网易云音乐的听歌识曲，音频本身不离开设备。加进已同步歌单或喜欢的本地歌，同步文件里只有这些：歌名、歌手、专辑、时长、文件名、文件指纹、文件所在设备的名字、云端副本的位置和匹配结果（匹配到哪个平台的哪首歌）。不包含文件路径、音频、歌词和封面图片，也不包含播放地址和 WebDAV 密码。音频文件只在你点了上传时才会传出去：选网易云盘就传到你自己的网易云盘，选 WebDAV 就传到你自己的服务器；传的是原文件，默认只在 Wi-Fi 下传。把只在本机的歌加进已同步的歌单时只会提醒一句，从不自动上传。QQ 音乐云盘只读取列表、播放已匹配的歌，不会往里上传。\" // string@7066"
+  },
+  {
+    "line": 1266968,
+    "owner": "Li48;",
+    "method": "m",
+    "text": "0057: const-string v11, \"歌词背景音频分析\" // string@71d0"
+  },
+  {
+    "line": 1289281,
+    "owner": "Li75;",
+    "method": "toString",
+    "text": "0000: const-string v0, \", lyricUrl=\" // string@05a8"
+  },
+  {
+    "line": 1289283,
+    "owner": "Li75;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"MiguLyricResource(lrcUrl=\" // string@3f8c"
+  },
+  {
+    "line": 1363673,
+    "owner": "Lip4;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"LyricMemoryEntry(mode=\" // string@3d5d"
+  },
+  {
+    "line": 1453856,
+    "owner": "Lj75;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.MiguLyricResponse\" // string@5df1"
+  },
+  {
+    "line": 1462018,
+    "owner": "Lja3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.JooxLyricResponse\" // string@5d6c"
+  },
+  {
+    "line": 1462021,
+    "owner": "Lja3;",
+    "method": "<clinit>",
+    "text": "000f: const-string v0, \"lyric\" // string@60be"
+  },
+  {
+    "line": 1515094,
+    "owner": "Ljk;",
+    "method": "a",
+    "text": "0133: const-string v1, \"歌词动画\" // string@71cb"
+  },
+  {
+    "line": 1515095,
+    "owner": "Ljk;",
+    "method": "a",
+    "text": "0135: const-string v2, \"只在全屏歌词页生效\" // string@6ecd"
+  },
+  {
+    "line": 1518884,
+    "owner": "Ljk;",
+    "method": "f",
+    "text": "0122: const-string v0, \"经典就是原来的整页歌词列表，点一句跳过去，没有可调的项。\" // string@72fe"
+  },
+  {
+    "line": 1521020,
+    "owner": "Ljk;",
+    "method": "j",
+    "text": "0030: const-string v4, \"歌词动画\" // string@71cb"
+  },
+  {
+    "line": 1532233,
+    "owner": "Ljo0;",
+    "method": "f",
+    "text": "04be: const-string v7, \"显示歌词翻译\" // string@711e"
+  },
+  {
+    "line": 1560570,
+    "owner": "Ljt3;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"KuwoLyricData(lrclist=\" // string@153e"
+  },
+  {
+    "line": 1563776,
+    "owner": "Lju;",
+    "method": "<clinit>",
+    "text": "0015: const-string v2, \"lyrics\" // string@60ca"
+  },
+  {
+    "line": 1601389,
+    "owner": "Lk41;",
+    "method": "f",
+    "text": "0508: const-string v1, \"封面和歌词\" // string@6f91"
+  },
+  {
+    "line": 1650980,
+    "owner": "Lkc1;",
+    "method": "b",
+    "text": "0096: const-string v10, \"lyricsFontHead\" // string@60cb"
+  },
+  {
+    "line": 1650988,
+    "owner": "Lkc1;",
+    "method": "b",
+    "text": "00aa: const-string v10, \"lyricsFontMode\" // string@60cc"
+  },
+  {
+    "line": 1650999,
+    "owner": "Lkc1;",
+    "method": "b",
+    "text": "00c3: const-string v10, \"lyricsFontScale\" // string@60ce"
+  },
+  {
+    "line": 1651003,
+    "owner": "Lkc1;",
+    "method": "b",
+    "text": "00cc: const-string v13, \"lyricsFontPreview\" // string@60cd"
+  },
+  {
+    "line": 1676764,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "026d: const-string v19, \"lyricBase\" // string@60c0"
+  },
+  {
+    "line": 1676770,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "0279: const-string v19, \"lyricGrow\" // string@60c4"
+  },
+  {
+    "line": 1676775,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "0283: const-string v19, \"lyricGap\" // string@60c3"
+  },
+  {
+    "line": 1676781,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "028f: const-string v19, \"lyricAnchor\" // string@60bf"
+  },
+  {
+    "line": 1676903,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "038b: const-string v17, \"正在加载歌词…\" // string@71d9"
+  },
+  {
+    "line": 1676973,
+    "owner": "Lkj6;",
+    "method": "m",
+    "text": "0424: const-string v17, \"这首歌没有歌词\" // string@73d6"
+  },
+  {
+    "line": 1707189,
+    "owner": "Lkp4;",
+    "method": "<clinit>",
+    "text": "Producer)\\\\s*[:：]\" // string@5165"
+  },
+  {
+    "line": 1711633,
+    "owner": "Lkq4;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"LyricWindow(prev=\" // string@3d60"
+  },
+  {
+    "line": 1714493,
+    "owner": "Lkr4;",
+    "method": "f",
+    "text": "0060: const-string v8, \"全屏歌词动画\" // string@6e47"
+  },
+  {
+    "line": 1714499,
+    "owner": "Lkr4;",
+    "method": "f",
+    "text": "0067: const-string v15, \"只在全屏歌词页生效\" // string@6ecd"
+  },
+  {
+    "line": 1714559,
+    "owner": "Lkr4;",
+    "method": "f",
+    "text": "00dc: const-string v14, \"全屏歌词页左下角\" // string@6e4a"
+  },
+  {
+    "line": 1718745,
+    "owner": "Lkt3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KuwoLyricLine\" // string@5dd2"
+  },
+  {
+    "line": 1718751,
+    "owner": "Lkt3;",
+    "method": "<clinit>",
+    "text": "0015: const-string v2, \"lineLyric\" // string@604a"
+  },
+  {
+    "line": 1734915,
+    "owner": "Lku0;",
+    "method": "e",
+    "text": "008e: const-string v3, \"只读取音乐文件的信息和标签，不改文件，也不会自己上传。封面和歌词会自动补上。\" // string@6edc"
+  },
+  {
+    "line": 1742683,
+    "owner": "Lku6;",
+    "method": "<clinit>",
+    "text": "0025: const-string v2, \"Lyrics\" // string@3d62"
+  },
+  {
+    "line": 1809498,
+    "owner": "Ll75;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"MiguLyricResponse(resource=\" // string@3f8d"
+  },
+  {
+    "line": 1815506,
+    "owner": "Lla3;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"JooxLyricResponse(lyric=\" // string@14ac"
+  },
+  {
+    "line": 1842095,
+    "owner": "Llc6;",
+    "method": "m",
+    "text": "009d: const-string v1, \"歌词\" // string@71c9"
+  },
+  {
+    "line": 1853094,
+    "owner": "Lld9;",
+    "method": "<clinit>",
+    "text": "现场版\" // string@02a1"
+  },
+  {
+    "line": 1930218,
+    "owner": "Llq4;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"LyricWord(startMs=\" // string@3d61"
+  },
+  {
+    "line": 1931579,
+    "owner": "Llr4;",
+    "method": "f",
+    "text": "005a: const-string v13, \"“原文 / 译文”写在同一行的歌词，拆成原文和翻译\" // string@6d4b"
+  },
+  {
+    "line": 1937694,
+    "owner": "Llu;",
+    "method": "toString",
+    "text": "000c: const-string v1, \", lyrics=\" // string@05a9"
+  },
+  {
+    "line": 2072600,
+    "owner": "Lmh9;",
+    "method": "d",
+    "text": "04ce: const-string v3, \"歌词动画\" // string@71cb"
+  },
+  {
+    "line": 2121345,
+    "owner": "Lmt3;",
+    "method": "toString",
+    "text": "0000: const-string v0, \", lineLyric=\" // string@0583"
+  },
+  {
+    "line": 2121347,
+    "owner": "Lmt3;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"KuwoLyricLine(time=\" // string@153f"
+  },
+  {
+    "line": 2157698,
+    "owner": "Ln15;",
+    "method": "y",
+    "text": "0045: const-string v6, \"退出全屏歌词\" // string@73e6"
+  },
+  {
+    "line": 2157700,
+    "owner": "Ln15;",
+    "method": "y",
+    "text": "0048: const-string v6, \"全屏歌词\" // string@6e46"
+  },
+  {
+    "line": 2165505,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "008a: const-string v8, \"Apple Music 歌词\" // string@0c06"
+  },
+  {
+    "line": 2165553,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "00e4: const-string v0, \"前三项对全屏歌词页、系统媒体播放条、桌面小组件和海报墙都生效；最后一项只影响播放页。歌词没有罗马音时，选“罗马音”显示翻译。\" // string@6e8e"
+  },
+  {
+    "line": 2165576,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "0110: const-string v8, \"歌词下面那一行\" // string@71ca"
+  },
+  {
+    "line": 2165601,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "013e: const-string v8, \"歌词文字\" // string@71cd"
+  },
+  {
+    "line": 2165624,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "016a: const-string v0, \"三个来源按顺序尝试，全部失败时该首歌曲不显示歌词。这些是社区运营的公共服务，可能随时过载或下线。\" // string@6d8b"
+  },
+  {
+    "line": 2165645,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "0194: const-string v0, \"全屏歌词页右上角的 ✦ 打开的是同一个面板。\" // string@6e49"
+  },
+  {
+    "line": 2165668,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "01c0: const-string v8, \"歌词动画\" // string@71cb"
+  },
+  {
+    "line": 2165693,
+    "owner": "Ln41;",
+    "method": "f",
+    "text": "01ee: const-string v8, \"显示歌词背景\" // string@711f"
+  },
+  {
+    "line": 2231995,
+    "owner": "Lnk3;",
+    "method": "<clinit>",
+    "text": "0015: const-string v2, \"lyricContent\" // string@60c1"
+  },
+  {
+    "line": 2255313,
+    "owner": "Lnt3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KuwoLyricResponse\" // string@5dd3"
+  },
+  {
+    "line": 2282122,
+    "owner": "Lo41;",
+    "method": "m",
+    "text": "055d: const-string v9, \"全屏歌词\" // string@6e46"
+  },
+  {
+    "line": 2329564,
+    "owner": "Loc6;",
+    "method": "B",
+    "text": "00c6: const-string v5, \"lyrics\" // string@60ca"
+  },
+  {
+    "line": 2338810,
+    "owner": "Loc6;",
+    "method": "w",
+    "text": "0027: const-string v4, \"lyrics\" // string@60ca"
+  },
+  {
+    "line": 2386150,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "004c: const-string v9, \"lyricsOptions\" // string@60cf"
+  },
+  {
+    "line": 2386164,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "006c: const-string v11, \"lyricStage\" // string@60c6"
+  },
+  {
+    "line": 2386179,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "0090: const-string v10, \"lyricText\" // string@60c8"
+  },
+  {
+    "line": 2386208,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "00d5: const-string v0, \"appleLyricHead\" // string@5320"
+  },
+  {
+    "line": 2386217,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "00ea: const-string v0, \"appleLyricProxy\" // string@5322"
+  },
+  {
+    "line": 2386219,
+    "owner": "Lor4;",
+    "method": "b",
+    "text": "00ef: const-string v0, \"appleLyricNote\" // string@5321"
+  },
+  {
+    "line": 2492196,
+    "owner": "Lpk3;",
+    "method": "toString",
+    "text": "000c: const-string v1, \", lyricContent=\" // string@05a6"
+  },
+  {
+    "line": 2502994,
+    "owner": "Lpn8;",
+    "method": "<clinit>",
+    "text": "0029: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 2517467,
+    "owner": "Lpt3;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"KuwoLyricResponse(data=\" // string@1540"
+  },
+  {
+    "line": 2533197,
+    "owner": "Lpy6;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.QQLyricData\" // string@5e3d"
+  },
+  {
+    "line": 2533201,
+    "owner": "Lpy6;",
+    "method": "<clinit>",
+    "text": "0010: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 2600798,
+    "owner": "Lqk3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KugouLyricCandidate\" // string@5d97"
+  },
+  {
+    "line": 2613283,
+    "owner": "Lqm8;",
+    "method": "<clinit>",
+    "text": "0015: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 2698256,
+    "owner": "Lr41;",
+    "method": "f",
+    "text": "0082: const-string v8, \"歌词文字大小\" // string@71ce"
+  },
+  {
+    "line": 2757154,
+    "owner": "Lrh4;",
+    "method": "d",
+    "text": "00ed: const-string v16, \"封面和歌词\" // string@6f91"
+  },
+  {
+    "line": 2757294,
+    "owner": "Lrh4;",
+    "method": "d",
+    "text": "01fe: const-string v9, \"的歌词；文件旁有同名 .lrc\" // string@72ba"
+  },
+  {
+    "line": 2757301,
+    "owner": "Lrh4;",
+    "method": "d",
+    "text": "020b: const-string v9, \"的歌词\" // string@72b9"
+  },
+  {
+    "line": 2757310,
+    "owner": "Lrh4;",
+    "method": "d",
+    "text": "021b: const-string v12, \"没有歌词：匹配上或在文件旁放同名 .lrc 就有\" // string@7244"
+  },
+  {
+    "line": 2757314,
+    "owner": "Lrh4;",
+    "method": "d",
+    "text": "0222: const-string v30, \"歌词\" // string@71c9"
+  },
+  {
+    "line": 2796725,
+    "owner": "Lrn8;",
+    "method": "toString",
+    "text": "0034: const-string v1, \", lyric=\" // string@05a5"
+  },
+  {
+    "line": 2810478,
+    "owner": "Lrp2;",
+    "method": "g",
+    "text": "0144: const-string v4, \"暂无歌词\" // string@712c"
+  },
+  {
+    "line": 2859370,
+    "owner": "Lry6;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"QQLyricData(lyric=\" // string@41f8"
+  },
+  {
+    "line": 2871231,
+    "owner": "Ls41;",
+    "method": "f",
+    "text": "05ba: const-string v0, \"开关只影响播放上报；搜索、取流、歌词和下载不受影响。关掉后已经发出去的记录不会撤回。\" // string@7012"
+  },
+  {
+    "line": 2890580,
+    "owner": "Ls;",
+    "method": "e",
+    "text": "012a: const-string v0, \"暂时没有歌词\" // string@7134"
+  },
+  {
+    "line": 2890586,
+    "owner": "Ls;",
+    "method": "e",
+    "text": "0135: const-string v0, \"开始播放后显示歌词\" // string@701b"
+  },
+  {
+    "line": 2890588,
+    "owner": "Ls;",
+    "method": "e",
+    "text": "0138: const-string v0, \"正在取歌词…\" // string@71dc"
+  },
+  {
+    "line": 2935188,
+    "owner": "Lsk3;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"KugouLyricCandidate(id=\" // string@1502"
+  },
+  {
+    "line": 2966864,
+    "owner": "Lsm8;",
+    "method": "toString",
+    "text": "000c: const-string v1, \", lyric=\" // string@05a5"
+  },
+  {
+    "line": 2972317,
+    "owner": "Lso;",
+    "method": "b",
+    "text": "00d2: const-string v5, \"lyric\" // string@60be"
+  },
+  {
+    "line": 3025572,
+    "owner": "Lsy6;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.QQLyricRequest\" // string@5e3e"
+  },
+  {
+    "line": 3039334,
+    "owner": "Lt38;",
+    "method": "f",
+    "text": "0085: const-string v6, \"GNU General Public License v3.0（Rush 歌词样式）\" // string@11fd"
+  },
+  {
+    "line": 3089988,
+    "owner": "Ltk3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KugouLyricDownloadResponse\" // string@5d98"
+  },
+  {
+    "line": 3098356,
+    "owner": "Ltm8;",
+    "method": "<clinit>",
+    "text": "0024: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 3119685,
+    "owner": "Ltr4;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"LyricsSizing(baseSp=\" // string@3d63"
+  },
+  {
+    "line": 3160908,
+    "owner": "Lty4;",
+    "method": "q0",
+    "text": "028b: const-string v0, \"android.media.metadata.MEDIA_ID\" // string@526a"
+  },
+  {
+    "line": 3169438,
+    "owner": "Ltz9;",
+    "method": "<clinit>",
+    "text": "0018: const-string v4, \"Lyrics\" // string@3d62"
+  },
+  {
+    "line": 3227112,
+    "owner": "Luh4;",
+    "method": "m",
+    "text": "02d2: const-string v9, \"封面和歌词自动匹配，原文件不改。\" // string@6f92"
+  },
+  {
+    "line": 3278342,
+    "owner": "Lur4;",
+    "method": "m",
+    "text": "005b: const-string v1, \"暂时没有歌词\" // string@7134"
+  },
+  {
+    "line": 3278348,
+    "owner": "Lur4;",
+    "method": "m",
+    "text": "0066: const-string v1, \"开始播放后显示歌词\" // string@701b"
+  },
+  {
+    "line": 3278350,
+    "owner": "Lur4;",
+    "method": "m",
+    "text": "0069: const-string v1, \"正在取歌词…\" // string@71dc"
+  },
+  {
+    "line": 3286589,
+    "owner": "Lut0;",
+    "method": "E",
+    "text": "0015: const-string v2, \"Filled.Lyrics\" // string@1172"
+  },
+  {
+    "line": 3288192,
+    "owner": "Lut0;",
+    "method": "P",
+    "text": "00b0: const-string v5, \"扫描手机里的歌，自动补封面和歌词\" // string@706a"
+  },
+  {
+    "line": 3329308,
+    "owner": "Luy6;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"QQLyricRequest(code=\" // string@41f9"
+  },
+  {
+    "line": 3333847,
+    "owner": "Lv0a;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"Lyrics\" // string@3d62"
+  },
+  {
+    "line": 3381487,
+    "owner": "Lvj6;",
+    "method": "c",
+    "text": "01a9: const-string v16, \"lyricEmphasis\" // string@60c2"
+  },
+  {
+    "line": 3381506,
+    "owner": "Lvj6;",
+    "method": "c",
+    "text": "01ca: const-string v16, \"lyricLift\" // string@60c5"
+  },
+  {
+    "line": 3386601,
+    "owner": "Lvk3;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"KugouLyricDownloadResponse(status=\" // string@1503"
+  },
+  {
+    "line": 3395652,
+    "owner": "Lvm8;",
+    "method": "toString",
+    "text": "002a: const-string v1, \", lyric=\" // string@05a5"
+  },
+  {
+    "line": 3407452,
+    "owner": "Lvp4;",
+    "method": "f",
+    "text": "00f0: const-string v5, \"lyricStageMode\" // string@60c7"
+  },
+  {
+    "line": 3414556,
+    "owner": "Lvr;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.AppleLyricAttributes\" // string@5d17"
+  },
+  {
+    "line": 3419651,
+    "owner": "Lvu0;",
+    "method": "<clinit>",
+    "text": "0076: const-string v13, \"NoLyrics\" // string@4067"
+  },
+  {
+    "line": 3434016,
+    "owner": "Lvy6;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.QQLyricResponse\" // string@5e3f"
+  },
+  {
+    "line": 3444853,
+    "owner": "Lw38;",
+    "method": "f",
+    "text": "0114: const-string v20, \"setLyricsFontScale\" // string@67f6"
+  },
+  {
+    "line": 3444854,
+    "owner": "Lw38;",
+    "method": "f",
+    "text": "0116: const-string v21, \"setLyricsFontScale(Lio/neta/music/ui/theme/FontScale;)Lkotlinx/coroutines/Job;\" // string@67f7"
+  },
+  {
+    "line": 3445037,
+    "owner": "Lw38;",
+    "method": "f",
+    "text": "028f: const-string v0, \"默认更大（130%），首页顶部 Tab 同步放大。歌词可在下方单独调整。\" // string@7465"
+  },
+  {
+    "line": 3472717,
+    "owner": "Lwb7;",
+    "method": "<clinit>",
+    "text": "002f: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 3503966,
+    "owner": "Lwj;",
+    "method": "m",
+    "text": "0049: const-string v3, \"歌词动画\" // string@71cb"
+  },
+  {
+    "line": 3504109,
+    "owner": "Lwk3;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.KugouLyricSearchResponse\" // string@5d99"
+  },
+  {
+    "line": 3512454,
+    "owner": "Lwo0;",
+    "method": "f",
+    "text": "00c5: const-string v4, \"歌词，打开歌词视图\" // string@71d1"
+  },
+  {
+    "line": 3556303,
+    "owner": "Lx38;",
+    "method": "f",
+    "text": "00db: const-string v20, \"setLyricsFollowAppText\" // string@67f4"
+  },
+  {
+    "line": 3556304,
+    "owner": "Lx38;",
+    "method": "f",
+    "text": "00dd: const-string v21, \"setLyricsFollowAppText(Z)Lkotlinx/coroutines/Job;\" // string@67f5"
+  },
+  {
+    "line": 3589230,
+    "owner": "Lxa6;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"ParsedLyrics(lines=\" // string@4133"
+  },
+  {
+    "line": 3609440,
+    "owner": "Lxh6;",
+    "method": "toString",
+    "text": "0047: const-string v1, \", lyrics=\" // string@05a9"
+  },
+  {
+    "line": 3609444,
+    "owner": "Lxh6;",
+    "method": "toString",
+    "text": "0050: const-string v1, \", lyricsReady=\" // string@05aa"
+  },
+  {
+    "line": 3609469,
+    "owner": "Lxh6;",
+    "method": "toString",
+    "text": "008d: const-string v1, \", lyricText=\" // string@05a7"
+  },
+  {
+    "line": 3640400,
+    "owner": "Lxr;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"AppleLyricAttributes(ttml=\" // string@0c13"
+  },
+  {
+    "line": 3648877,
+    "owner": "Lxv5;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.NeteaseLyric\" // string@5e10"
+  },
+  {
+    "line": 3648880,
+    "owner": "Lxv5;",
+    "method": "<clinit>",
+    "text": "000f: const-string v0, \"lyric\" // string@60be"
+  },
+  {
+    "line": 3654586,
+    "owner": "Lxy6;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"QQLyricResponse(code=\" // string@41fa"
+  },
+  {
+    "line": 3685911,
+    "owner": "Lyb7;",
+    "method": "toString",
+    "text": "001b: const-string v2, \", lyric=\" // string@05a5"
+  },
+  {
+    "line": 3692483,
+    "owner": "Lye6;",
+    "method": "m",
+    "text": "03fe: const-string v6, \"打开全屏歌词\" // string@705f"
+  },
+  {
+    "line": 3712980,
+    "owner": "Lyk3;",
+    "method": "toString",
+    "text": "0002: const-string v1, \"KugouLyricSearchResponse(status=\" // string@1504"
+  },
+  {
+    "line": 3739929,
+    "owner": "Lyr;",
+    "method": "<clinit>",
+    "text": "0009: const-string v2, \"io.neta.music.data.native.AppleLyricData\" // string@5d18"
+  },
+  {
+    "line": 3812860,
+    "owner": "Lzb7;",
+    "method": "<clinit>",
+    "text": "002a: const-string v2, \"lyric\" // string@60be"
+  },
+  {
+    "line": 3852908,
+    "owner": "Lzn6;",
+    "method": "toString",
+    "text": "0004: const-string v2, \"PosterLyricSize(bodySp=\" // string@4193"
+  },
+  {
+    "line": 3857946,
+    "owner": "Lzp0;",
+    "method": "f",
+    "text": "002e: const-string v5, \"导航栏顶上的“正在播放”打开哪一页。海报墙把播放队列铺成一面封面墙，正在放的歌放大显示歌词；墙上的“打开播放页”随时可以切过去。\" // string@6f8e"
+  },
+  {
+    "line": 3857951,
+    "owner": "Lzp0;",
+    "method": "f",
+    "text": "0037: const-string v5, \"海报墙把播放队列铺成一面封面墙，正在放的歌放大显示歌词。选了海报墙，上滑迷你播放器仍然打开播放页。\" // string@7264"
+  },
+  {
+    "line": 3857953,
+    "owner": "Lzp0;",
+    "method": "f",
+    "text": "003a: const-string v5, \"点按底部播放条的封面和歌名、播放窗格的封面时打开哪一页。海报墙把播放队列铺成一面封面墙，正在放的歌放大显示歌词；“打开播放页”“全屏播放”按钮不受影响。\" // string@727e"
+  },
+  {
+    "line": 3882032,
+    "owner": "Lzv5;",
+    "method": "toString",
+    "text": "0000: const-string v0, \"NeteaseLyric(lyric=\" // string@4019"
+  }
+]

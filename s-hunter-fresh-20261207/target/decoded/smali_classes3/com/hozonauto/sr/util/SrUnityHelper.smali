@@ -1235,6 +1235,12 @@
 
     iput p1, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mStatus:I
 
+    iget v0, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mPropertyId:I
+    iget-object p1, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+    invoke-static {v0, p1}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->project(ILjava/lang/String;)Ljava/lang/String;
+    move-result-object p1
+    iput-object p1, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+
     .line 335
     new-instance p1, Lcom/hozonauto/bridge/bean/CarMapData;
 
@@ -1370,6 +1376,8 @@
 
     .line 491
     :cond_1
+    invoke-direct {p0}, Lcom/hozonauto/sr/util/SrUnityHelper;->sendRibbonDisplay()V
+
     iget-object v1, p0, Lcom/hozonauto/sr/util/SrUnityHelper;->mEnvironmentData:Lcom/hozonauto/sr/unity/data/EnvironmentData;
 
     new-instance v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;
@@ -1459,6 +1467,47 @@
     monitor-exit p0
 
     throw v0
+.end method
+
+.method private sendRibbonDisplay()V
+    .locals 5
+
+    :display_start
+    invoke-static {}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->pending()I
+    move-result v0
+    if-ltz v0, :display_done
+    new-instance v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;
+    invoke-direct {v1}, Lcom/hozonauto/sr/unity/data/CarAdasValue;-><init>()V
+    const v2, 0x21400844
+    iput v2, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mPropertyId:I
+    invoke-static {v0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+    move-result-object v2
+    iput-object v2, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mValue:Ljava/lang/String;
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+    move-result-wide v2
+    iput-wide v2, v1, Lcom/hozonauto/sr/unity/data/CarAdasValue;->mTimestamp:J
+    new-instance v4, Lcom/hozonauto/bridge/bean/CarMapData;
+    invoke-direct {v4}, Lcom/hozonauto/bridge/bean/CarMapData;-><init>()V
+    const-string v2, "ADAS_SIGNAL"
+    iput-object v2, v4, Lcom/hozonauto/bridge/bean/CarMapData;->action:Ljava/lang/String;
+    iput-object v1, v4, Lcom/hozonauto/bridge/bean/CarMapData;->canData:Lcom/hozonauto/sr/unity/data/CarAdasValue;
+    invoke-static {}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->getInstance()Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;
+    move-result-object v1
+    const-string v2, "SR"
+    invoke-virtual {v1, v2, v4}, Lcom/hozonauto/bridge/bean/manager/MultiWindowDataManager;->sendData2Unity(Ljava/lang/String;Ljava/lang/Object;)V
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->submitted(I)V
+    :display_end
+    goto :display_done
+    .catch Ljava/lang/RuntimeException; {:display_start .. :display_end} :display_failure
+    .catch Ljava/lang/LinkageError; {:display_start .. :display_end} :display_failure
+    :display_failure
+    move-exception v0
+    const/4 v0, 0x5
+    const-wide/16 v1, -0x1
+    const/4 v3, 0x0
+    invoke-static {v0, v1, v2, v3}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbon(IJ[F)V
+    :display_done
+    return-void
 .end method
 
 .method public sendTouchEnableState(Ljava/lang/String;)V

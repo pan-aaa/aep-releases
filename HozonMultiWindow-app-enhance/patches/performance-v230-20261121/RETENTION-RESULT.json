@@ -1,0 +1,41 @@
+{
+  "protectedFiles": 34,
+  "freeAfterBytes": 21652418560,
+  "logicalBytes": 12382455220.0,
+  "targetCount": 69,
+  "protectedHashesUnchanged": true,
+  "batches": [
+    {
+      "receipt": "patches/v227-local-release-20261120/FINAL-RECEPTION.json",
+      "revision": "V2.0.27",
+      "buildId": "multiwindow-05.33.33-20261120-155941598"
+    },
+    {
+      "receipt": "patches/v228-local-release-20261120/FINAL-RECEPTION.json",
+      "revision": "V2.0.28",
+      "buildId": "multiwindow-05.33.33-20261120-213349608"
+    },
+    {
+      "receipt": "patches/v229-local-release-20261120/FINAL-RECEPTION.json",
+      "revision": "V2.0.29",
+      "buildId": "multiwindow-05.33.33-20261121-002804813"
+    },
+    {
+      "receipt": "patches/performance-v230-20261121/FINAL-RECEPTION.json",
+      "revision": "V2.0.30",
+      "buildId": "multiwindow-05.33.33-20261121-150920717"
+    }
+  ],
+  "freeBeforeBytes": 17653293056,
+  "at": "2026-11-21T16:09:44.7963528+08:00",
+  "physicalReclaimedClaimed": false,
+  "retainedReasons": [
+    "V227-V230 formal batches and acceptance evidence",
+    "Active Nov6 baseline batch used by final verification",
+    "Small historical release records for provenance",
+    "24 explicitly pinned historical intermediates",
+    "Active logger/feature generation evidence and source/preimages",
+    "Active car2 trace ZIP and analysis; runtime acceptance pending"
+  ],
+  "files": 51307.0
+}

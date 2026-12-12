@@ -1,0 +1,20 @@
+{
+  "file": "多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+  "bytes": 207247588,
+  "sha256": "755936ce629ef7049a2686445f83de1ca15126ae34ed5aa01081d3469d2e300a",
+  "command": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep.py",
+    "verify",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+    "--mode",
+    "structure",
+    "--include-header"
+  ],
+  "exitCode": 1,
+  "binaryUploaded": false,
+  "runtimeVerified": false
+}

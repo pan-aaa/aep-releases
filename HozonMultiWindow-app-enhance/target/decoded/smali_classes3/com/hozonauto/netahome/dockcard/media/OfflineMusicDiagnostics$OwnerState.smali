@@ -32,24 +32,24 @@
 .method constructor <init>(JJIIII)V
     .registers 9
 
-    .line 269
+    .line 372
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 270
+    .line 373
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->revision:J
 
     iput-wide p3, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->ticket:J
 
     iput p5, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->cause:I
 
-    .line 271
+    .line 374
     iput p6, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->route:I
 
     iput p7, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->record:I
 
     iput p8, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$OwnerState;->pending:I
 
-    .line 272
+    .line 375
     return-void
 .end method
 
@@ -58,7 +58,7 @@
 .method fields(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Ljava/lang/String;
     .registers 5
 
-    .line 274
+    .line 377
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V

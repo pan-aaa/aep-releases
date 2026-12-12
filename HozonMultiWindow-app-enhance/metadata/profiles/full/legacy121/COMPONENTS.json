@@ -138,9 +138,9 @@
     "BaseApplicationAlreadyInFeatureOperations": 1,
     "newEntryDecodedOperations": 0,
     "finiteDecodedPermit": 343,
-    "OEMEdits": 35,
+    "OEMEdits": 36,
     "newDecodedPaths": 308,
-    "declaredStockUntouched": 15614,
+    "declaredStockUntouched": 15613,
     "expectedDecodedUnion": 15957,
     "generationOutputs": 635,
     "inheritedResolutionNotes": 88,
@@ -1375,7 +1375,7 @@
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "b265fb7f5bcc0bc3aadaeab6722eeba148b50896a1a063040d7d087903515686",
+      "afterSha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a",
       "operation": {
         "file": {
           "path": "E:\\muwindown\\.work\\version-portability\\metadata\\full-package-managed-inputs\\r121\\changes.json",
@@ -1399,7 +1399,7 @@
       "path": "target/decoded/smali/com/hozonauto/adas/AdasToSysUIDispatcher.smali",
       "action": "edit",
       "beforeSha256": "8310fcf9d2aa68ca5087e5e24379998bf308f76b4fa0eee1aefe5d70321192f1",
-      "afterSha256": "cee964ee870773c900bd67a94ebdb8b567e17b9a07760288e03f0d8bbff4004f",
+      "afterSha256": "cf61dc53be8d3128936fd991431480d8c39b13170da7549041d0f2edbf885cfc",
       "operation": {
         "file": {
           "path": "E:\\muwindown\\.work\\version-portability\\metadata\\full-package-managed-inputs\\r121\\changes.json",
@@ -1424,7 +1424,7 @@
       "path": "target/decoded/smali/com/hozonauto/adas/view/AdasNnpView.smali",
       "action": "edit",
       "beforeSha256": "07bff969bdf7b909d1d3972b7c9d475b050bd5e2ddab9aa8f89441e60e81fd65",
-      "afterSha256": "f72de529f1c6a513026867b7d3fa042ddb41604670d84a6a381edf584a2dc34d",
+      "afterSha256": "d844f7454034b8f473a302f0d2351b8efc8b7a7cfec67d71530864aa1e6e2fc7",
       "operation": {
         "file": {
           "path": "E:/muwindown/.work/version-portability/metadata/feature-managed-inputs/full/changes.json",
@@ -2105,7 +2105,7 @@
       "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01",
+      "afterSha256": "952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8",
       "operation": {
         "file": {
           "path": "E:/muwindown/.work/version-portability/metadata/feature-managed-inputs/full/changes.json",
@@ -3811,6 +3811,110 @@
       "parentSelection": null,
       "receivedCurrentMaterialization": null,
       "payloadRehashed": true
+    },
+    {
+      "path": "target/decoded/smali/com/hozonauto/adas/view/NavRoadSpeedLimitView.smali",
+      "owner": "Lcom/hozonauto/adas/view/NavRoadSpeedLimitView;",
+      "action": "edit",
+      "beforeSha256": "2c80a3d619b4b31845d0516da44172ed4f74a5c3d3fac761712eb3979a32d344",
+      "afterSha256": "d1db34e0778d3a17c8746bf98a5fa42bb00c129346994b52b5d202268209c4c4",
+      "operation": {
+        "file": {
+          "path": "metadata/profiles/full/legacy121/host-patches.json",
+          "sha256": "91f15182ff2d26af6723f134ee5ffe80a1f23bea0b06f4f2061466e74a2c08c0",
+          "bytes": 124943
+        },
+        "jsonPointer": "/rows/6"
+      },
+      "receivedSource": {
+        "path": "E:/muwindown/.work/version-portability/decoded/smali/com/hozonauto/adas/view/NavRoadSpeedLimitView.smali",
+        "sha256": "2c80a3d619b4b31845d0516da44172ed4f74a5c3d3fac761712eb3979a32d344",
+        "name": "NavRoadSpeedLimitView",
+        "methodCount": 1
+      },
+      "afterProvider": {
+        "path": "metadata/profiles/full/legacy121/hosts/NavRoadSpeedLimitView.smali",
+        "sha256": "d1db34e0778d3a17c8746bf98a5fa42bb00c129346994b52b5d202268209c4c4",
+        "bytes": 19808
+      }
+    },
+    {
+      "path": "target/decoded/smali/com/hozonauto/adas/view/AdasAccView.smali",
+      "owner": "Lcom/hozonauto/adas/view/AdasAccView;",
+      "action": "edit",
+      "beforeSha256": "0373b6a61ef62272eee692d9b1b763ddcc29cb6ef3846cbd6a05203ef60352bb",
+      "afterSha256": "0a0b13365e40f17f60d122f8b59b6f0a800510246fde0cc95e9839c54070c46b",
+      "operation": {
+        "file": {
+          "path": "metadata/profiles/full/legacy121/host-patches.json",
+          "sha256": "91f15182ff2d26af6723f134ee5ffe80a1f23bea0b06f4f2061466e74a2c08c0",
+          "bytes": 124943
+        },
+        "jsonPointer": "/rows/7"
+      },
+      "receivedSource": {
+        "path": "E:/muwindown/.work/version-portability/decoded/smali/com/hozonauto/adas/view/AdasAccView.smali",
+        "sha256": "0373b6a61ef62272eee692d9b1b763ddcc29cb6ef3846cbd6a05203ef60352bb",
+        "name": "AdasAccView",
+        "methodCount": 2
+      },
+      "afterProvider": {
+        "path": "metadata/profiles/full/legacy121/hosts/AdasAccView.smali",
+        "sha256": "0a0b13365e40f17f60d122f8b59b6f0a800510246fde0cc95e9839c54070c46b",
+        "bytes": 31997
+      }
+    },
+    {
+      "path": "target/decoded/smali/com/hozonauto/adas/view/AdasAccView$1.smali",
+      "owner": "Lcom/hozonauto/adas/view/AdasAccView$1;",
+      "action": "edit",
+      "beforeSha256": "716c632e264cf0293e8e269d3f54de0387687e047fb031c47112cd45961b2d3e",
+      "afterSha256": "8e03455627bd3efa8195a815c8be28cc986c8aa3c9c67ca80fabd89135ae853a",
+      "operation": {
+        "file": {
+          "path": "metadata/profiles/full/legacy121/host-patches.json",
+          "sha256": "91f15182ff2d26af6723f134ee5ffe80a1f23bea0b06f4f2061466e74a2c08c0",
+          "bytes": 124943
+        },
+        "jsonPointer": "/rows/8"
+      },
+      "receivedSource": {
+        "path": "E:/muwindown/.work/version-portability/decoded/smali/com/hozonauto/adas/view/AdasAccView$1.smali",
+        "sha256": "716c632e264cf0293e8e269d3f54de0387687e047fb031c47112cd45961b2d3e",
+        "name": "AdasAccView$1",
+        "methodCount": 1
+      },
+      "afterProvider": {
+        "path": "metadata/profiles/full/legacy121/hosts/AdasAccView$1.smali",
+        "sha256": "8e03455627bd3efa8195a815c8be28cc986c8aa3c9c67ca80fabd89135ae853a",
+        "bytes": 2408
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/FullScreenManager.smali",
+      "owner": "Lcom/hozonauto/multiwindow/map/nav/fault/FullScreenManager;",
+      "action": "edit",
+      "beforeSha256": "bbaececafb12470bc039d1daf9899f3c0ec3483eda796d7a737e3abe7ba0d34d",
+      "afterSha256": "0b9591c78c24e675342f81415ecb9f76d9d23ad28c90e33e7c73597a226fbeff",
+      "operation": {
+        "file": {
+          "path": "metadata/profiles/full/legacy121/host-patches.json",
+          "sha256": "9a3643779ce20584769b60028b11d0f128a39c2f231e07e7d16f0fead4d5abff",
+          "bytes": 134750
+        },
+        "jsonPointer": "/rows/9"
+      },
+      "receivedSource": {
+        "path": "E:/muwindown/.work/version-portability/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/FullScreenManager.smali",
+        "sha256": "bbaececafb12470bc039d1daf9899f3c0ec3483eda796d7a737e3abe7ba0d34d",
+        "name": "FullScreenManager",
+        "methodCount": 1
+      },
+      "afterProvider": {
+        "path": "metadata/profiles/full/legacy121/hosts/FullScreenManager.smali",
+        "sha256": "0b9591c78c24e675342f81415ecb9f76d9d23ad28c90e33e7c73597a226fbeff",
+        "bytes": 39909
+      }
     }
   ],
   "sourceOnlyOperations": [
@@ -7278,13 +7382,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "7bb46c1dfa43089de3493daa6b418313008a1ee0105aa3fe2950b9071c880b9e",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection.smali",
+      "afterSha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e",
+      "source": "metadata/profiles/shared/legacy121/providers/9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/0"
       },
@@ -7296,13 +7400,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "fbafad11eb51bc5aaea53ed676dfa0c734f5f6bc521b24d25b5df343d471796e",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$1.smali",
+      "afterSha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec",
+      "source": "metadata/profiles/shared/legacy121/providers/f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/1"
       },
@@ -7314,13 +7418,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "b5702f3d552b7e79e8e5c0fc59da343a757c11391a83705b12e5a01f8c53b452",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$10.smali",
+      "afterSha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760",
+      "source": "metadata/profiles/shared/legacy121/providers/dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/2"
       },
@@ -7332,13 +7436,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "36c282635b933152029fae6b3265f352baf557fb8d2bd4d8a16c439bd1b1c19e",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$11.smali",
+      "afterSha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11",
+      "source": "metadata/profiles/shared/legacy121/providers/16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/3"
       },
@@ -7350,13 +7454,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "e6cdb4f64fc6afe58f8f19567f3fbae4430a9e0c65b4434ec84e2fde4fdd7375",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$2.smali",
+      "afterSha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a",
+      "source": "metadata/profiles/shared/legacy121/providers/f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/4"
       },
@@ -7368,13 +7472,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "11817d1e7880460b8461ef80e4d77d8e4b47f180638eeee9fd18aba210b55ce6",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$3.smali",
+      "afterSha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58",
+      "source": "metadata/profiles/shared/legacy121/providers/1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/5"
       },
@@ -7386,13 +7490,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "bd51f214081561fe9b0f39635a476b4a9d4e5864eae25942b435169020b90599",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$4.smali",
+      "afterSha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063",
+      "source": "metadata/profiles/shared/legacy121/providers/3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/6"
       },
@@ -7404,13 +7508,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "901b20db1dc60eb9b5c2a528bc4ed1cff33b4c91ec0c86613908c5657b71de8a",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$5.smali",
+      "afterSha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792",
+      "source": "metadata/profiles/shared/legacy121/providers/10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/7"
       },
@@ -7422,13 +7526,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "4cb29333502486013e73a7a3364381ddcd49f9019bbe74d019b22e866f43286f",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$6.smali",
+      "afterSha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33",
+      "source": "metadata/profiles/shared/legacy121/providers/9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/8"
       },
@@ -7440,13 +7544,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "b3b7952bc4d8dd088163c3852d1b3750cf343ed18c288dd39919d5e757046ac8",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$7.smali",
+      "afterSha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02",
+      "source": "metadata/profiles/shared/legacy121/providers/438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/9"
       },
@@ -7458,13 +7562,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "3b7e55878c922be33f8a06cd7d8bc4189066d910f2085bba5d57d17127863bc9",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$8.smali",
+      "afterSha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f",
+      "source": "metadata/profiles/shared/legacy121/providers/b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/10"
       },
@@ -7476,13 +7580,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "0549d5f9fb917fb0675d9f87771da0d039e45c733f31b3b4340eb696b53ff5c5",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$9.smali",
+      "afterSha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3",
+      "source": "metadata/profiles/shared/legacy121/providers/d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/11"
       },
@@ -7494,13 +7598,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "d5fab591a1212048eede1e4eccc11fcd7c2b4aab331609071c9dd4f819196238",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link.smali",
+      "afterSha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07",
+      "source": "metadata/profiles/shared/legacy121/providers/049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/12"
       },
@@ -7512,13 +7616,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "e5c5b5d9e7e2b5e6098953abea9bfdc924ce6aa3eb237fbe8d82e3ad0b85fa9c",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$1.smali",
+      "afterSha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011",
+      "source": "metadata/profiles/shared/legacy121/providers/3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/13"
       },
@@ -7530,13 +7634,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "150329019bba81a1ec01e1cd6af83a720b0c1ddeda3d47e6148b5a6248b5c9f7",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$1$1.smali",
+      "afterSha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf",
+      "source": "metadata/profiles/shared/legacy121/providers/77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/14"
       },
@@ -7548,13 +7652,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "5cbc4e71d7dec9fc007b3fae14421be17bb2b325526acb369c1301bf0e2055ad",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$2.smali",
+      "afterSha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41",
+      "source": "metadata/profiles/shared/legacy121/providers/c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/15"
       },
@@ -7566,13 +7670,13 @@
       "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request;",
       "action": "add",
       "beforeSha256": null,
-      "afterSha256": "9b1e52b3c465d737c13e3f84436f3279ae7060ef8c1f36b0c279d2d6d89344e3",
-      "source": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Request.smali",
+      "afterSha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a",
+      "source": "metadata/profiles/shared/legacy121/providers/d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
       "generation": {
         "file": {
-          "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\available\\family-generation\\generation.json",
-          "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06",
-          "bytes": 11762
+          "path": "metadata/profiles/shared/legacy121/connection-family-generation-desktop-statusbar-20261202.json",
+          "sha256": "6d04ef6ca8529dddc2a0fa3250a87a515b974969a3f8099004a0092a9b011b49",
+          "bytes": 13453
         },
         "jsonPointer": "/outputs/16"
       },
@@ -7858,7 +7962,7 @@
         "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
         "action": "add",
         "beforeSha256": null,
-        "afterSha256": "b265fb7f5bcc0bc3aadaeab6722eeba148b50896a1a063040d7d087903515686"
+        "afterSha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a"
       },
       {
         "path": "target/decoded/smali/com/hozonauto/adas/AdasToSysUIDispatcher.smali",
@@ -7870,7 +7974,7 @@
         "path": "target/decoded/smali/com/hozonauto/adas/view/AdasNnpView.smali",
         "action": "edit",
         "beforeSha256": "07bff969bdf7b909d1d3972b7c9d475b050bd5e2ddab9aa8f89441e60e81fd65",
-        "afterSha256": "f72de529f1c6a513026867b7d3fa042ddb41604670d84a6a381edf584a2dc34d"
+        "afterSha256": "d844f7454034b8f473a302f0d2351b8efc8b7a7cfec67d71530864aa1e6e2fc7"
       },
       {
         "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/view/CardScrollLayout.smali",
@@ -7930,7 +8034,7 @@
         "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
         "action": "add",
         "beforeSha256": null,
-        "afterSha256": "1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01"
+        "afterSha256": "952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8"
       },
       {
         "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LccBandClickListener.smali",
@@ -14886,7 +14990,7 @@
         "action": "add",
         "stockBeforeSha256": null,
         "enhancedParentSha256": "095bc265507f2e920eed677a8babe76a76b6b7f3406038256db00e281d5cffe8",
-        "afterSha256": "b265fb7f5bcc0bc3aadaeab6722eeba148b50896a1a063040d7d087903515686",
+        "afterSha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a",
         "methods": 3,
         "nonTargetMethodsExact": true,
         "gapsExact": true,

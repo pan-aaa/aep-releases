@@ -1,0 +1,10 @@
+{
+  "referencePath": "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\decoded",
+  "targetPath": "E:\\muwindown\\s-hunter-fresh-20261207\\target\\decoded",
+  "referenceFiles": 15406,
+  "targetFiles": 15406,
+  "referenceBytes": 347442581.0,
+  "targetBytes": 347442581.0,
+  "copyMethod": "PowerShell Copy-Item recursive; empty target precondition",
+  "contentVerification": "file-count and aggregate-byte match; per-file SHA manifest next"
+}

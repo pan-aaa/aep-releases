@@ -97,6 +97,8 @@
 
 .field public static final enum remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
+.field public static final enum ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
 .field public static final enum ribbon_endpoint:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
 .field public static final enum ribbon_environment:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -120,7 +122,7 @@
 
 # direct methods
 .method private static synthetic $values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
-    .locals 47
+    .locals 48
 
     .line 32
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->startup:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -215,7 +217,9 @@
 
     sget-object v46, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
-    filled-new-array/range {v1 .. v46}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+    sget-object v47, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    filled-new-array/range {v1 .. v47}, [Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     move-result-object v0
 
@@ -692,6 +696,16 @@
     invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_failure:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    const-string v1, "ribbon_display"
+
+    const/16 v2, 0x2e
+
+    invoke-direct {v0, v1, v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     .line 32
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->$values()[Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;

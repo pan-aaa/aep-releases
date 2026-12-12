@@ -1,0 +1,19 @@
+{
+  "at": "2026-11-10T11:51:03.465899+08:00",
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "git@github.com"
+  ],
+  "exitCode": 255,
+  "stdout": "",
+  "stderr": "Bad permissions. Try removing permissions for user: UNKNOWN\\\\UNKNOWN (S-1-5-21-4062247299-318717318-329911575-1001) on file C:/Users/W/.ssh/config.\nBad owner or permissions on C:\\\\Users\\\\W/.ssh/config\n",
+  "hostTrustChanged": false,
+  "keyChanged": false
+}

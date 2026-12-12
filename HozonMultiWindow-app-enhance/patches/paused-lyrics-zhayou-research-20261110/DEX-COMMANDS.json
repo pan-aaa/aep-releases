@@ -1,0 +1,80 @@
+[
+  {
+    "label": "v213",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\v213\\classes3.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 63,
+    "dexSha256": "156a7fc6ff6ef9155600438d3b377631c079b0c34f85b44dc34eb40eb0e14df2",
+    "allDumpSha256": "887b68c148be2d0612198d9172343f63d97d9e439ae5ec50e4e352a1baee99fc"
+  },
+  {
+    "label": "v215",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\v215\\classes3.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 63,
+    "dexSha256": "4ab0d890c888c3b8ca57c2e0b96e86428a6d3352f20faaa0f50dbc7c603f7e7d",
+    "allDumpSha256": "fb3d5c120c226a0cd284a0efb2380b18f0414ca219a643f152f42f225b793908"
+  },
+  {
+    "label": "v216",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\v216\\classes3.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 63,
+    "dexSha256": "c6e6095de81c50d7feca861c67e2ec0f9b3504dd1a09d8e9fcc6ccea14bfa6a8",
+    "allDumpSha256": "e9c39cfde877000ac50c3f978cd46d27362f3f6ed1afbe28b5a41d7db3a35b3e"
+  },
+  {
+    "label": "zhayou-classes",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 1,
+    "dexSha256": "b1a4111c81e168e76fa4747b35c742f205894f69e60bb5606a86ad616e5addb1",
+    "allDumpSha256": "96e8e598fb86c64a374e1a073b9a4bfd9dabb2e0db68f1dccfdde83d2519e10c"
+  },
+  {
+    "label": "zhayou-classes2",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes2.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 2,
+    "dexSha256": "08fdf5e8ec16969f6d08eb607378aca1d295b9770f702baa31167d8b6b78626c",
+    "allDumpSha256": "de066b45663a025cd846879ea9f6a4ebdb0ced1e27e2d8c24b0fc972e49eeb25"
+  },
+  {
+    "label": "zhayou-classes3",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/dexdump.exe",
+      "-d",
+      "-f",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes3.dex"
+    ],
+    "exit": 0,
+    "classesExtracted": 0,
+    "dexSha256": "e93dcb0adf28a9d0386d5dea1c703ed1cdf3bccbe7ba520ed83eee119196800f",
+    "allDumpSha256": "e9d23dcf1f934f335b9b9ffd2666091d682b033094fe1e5d20715d5740f64571"
+  }
+]

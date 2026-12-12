@@ -1,0 +1,288 @@
+{
+  "schema": "l-logcat-and-navsnapshot-source-delta-20261203",
+  "status": "not-release-authority",
+  "baseFeatureReport": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-endoyjli\\report.json",
+    "sha256": "6cb46c4afe33b12a476c5c749b6e4bc4414c4695ad84ead317e8ae340e81ad06"
+  },
+  "changedSources": [
+    {
+      "path": "src/collection/java/com/hozonauto/multiwindow/collection/NavLogStore.java",
+      "sha256": "7eae381062f52680e59a0f1352ef2803496579c7d7d4321a7e60e291d7e979ad",
+      "beforeSha256": "a7c0e78a08746a46504f6ec3de6c819c90c481ef7f7965fb3149ef8c33a47d24"
+    },
+    {
+      "path": "src/collection/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+      "sha256": "6edf9ca6b2d2a97dcb2713b88deca2fbee87a3fbd876f39ffd0ffb3275df8fbf",
+      "beforeSha256": "361d70f90bd01e7dbbdce030faae7dafc0a8216515a86b2a2ded0a4be0f68302"
+    },
+    {
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.java",
+      "sha256": "2f68054932e4566ae03d8e8932424caa92112fdd820f4a479a6245f4da9366c3",
+      "beforeSha256": "8810527e899ed8af199fa75e64c1455016579a405ef707c49ba88905c682c959"
+    },
+    {
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics.java",
+      "sha256": "5b32dfd80a605a77dd6f8485066b1db7a62e69b8718e3de23a11323f0f1af846",
+      "beforeSha256": "9617e3feb3f918c4ec3990730d7f67db784c2e53397bf4326dcdcc8ef78504d0"
+    },
+    {
+      "path": "src/collection/java/com/hozonauto/multiwindow/collection/NavCollectionButton.java",
+      "sha256": "d7cf8725ef62bd5377a706933158ec8cdfa6774bae8bb2c14137399d11e805d4",
+      "beforeSha256": "799ad0b110f37ca5fafdd72a8d7a068d669064aea42c2c51923f8ef81cf1013e"
+    },
+    {
+      "path": "src/sr/java/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java",
+      "sha256": "b0e508e186662389fe729b67af9ebd59c26d2e53e31c04702ec0580be306ece1",
+      "beforeSha256": "c5644f34f841722eb0c326ab7104c6f831a04f59353e0bf459aaefb09f773f6d"
+    },
+    {
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.java",
+      "sha256": "af7d52047a3ef69dae9b8df7eedbbb9a7132f74533ac1cab54b0225a3087b201",
+      "beforeSha256": "3804980b65b6e910c245189550fec0e6483a8545c062c1e76bfda7d9e1cb9469"
+    },
+    {
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/OemCoverGuard.java",
+      "sha256": "9a001fc0e71a2d41c6751234c075d014572d18906c9737287cc493fe8360424d",
+      "beforeSha256": "91ccff9528cd80b7e907f6b02a94f579e9760d09e4c11ff0627360feceeb4c2a"
+    },
+    {
+      "path": "src/music/java/com/hozonauto/netahome/dockcard/media/McLyricEngine.java",
+      "sha256": "1a755f3ffcff8208d6deb53e0ddc737ae441451e8f44584582b079ec71ebb5f7",
+      "beforeSha256": "7e3e38d828ebab10777da7be7ed40c71b20ee77feb4ec15129dfa19a7daf6c2c"
+    },
+    {
+      "path": "src/collection/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+      "sha256": "c984d5472492eec646da32a6ee0737ccb8ec27ce2099be7c1c0e26814f35ba85",
+      "beforeSha256": "c725636290239ccd143598df0b3d80b38f24c43943dfc4b3433a3b868c2fab36"
+    }
+  ],
+  "outputs131": [
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton.smali",
+      "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "sha256": "1f039ce33ff28b96235a8a154d0cbd5e62c8ee3e3b82dce469571f7d9cd20e40"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavLogStore.smali",
+      "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "sha256": "4f12fb8d6d5e150a47895b03da1b4aa949f7b29e7763fc120266a283538559a2",
+      "priorDefaultOptionsOutput": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali",
+      "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048",
+      "priorDefaultOptionsOutput": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\ui\\ShortcutButtonIcons.smali",
+      "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.smali",
+      "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "sha256": "da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.smali",
+      "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work.smali",
+      "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "sha256": "964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "sha256": "8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "sha256": "63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\内存接续\\l-navsnapshot-source-20261203\\single-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "sha256": "4522734ec12e5fe4ee7edf7c44aae189a6c425a3e9e415ba6e9ec8a0fb7d23ca"
+    }
+  ],
+  "outputs121": [
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollectionButton;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollectionButton.smali",
+      "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "sha256": "1f039ce33ff28b96235a8a154d0cbd5e62c8ee3e3b82dce469571f7d9cd20e40"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavLogStore;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavLogStore.smali",
+      "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "sha256": "4f12fb8d6d5e150a47895b03da1b4aa949f7b29e7763fc120266a283538559a2",
+      "priorDefaultOptionsOutput": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/roadtest/SrLogStore;",
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali",
+      "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048",
+      "priorDefaultOptionsOutput": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\SrLogStore.smali"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\multiwindow\\ui\\ShortcutButtonIcons.smali",
+      "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnostics.smali",
+      "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/LyricDiagnosticStore;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "sha256": "da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\McLyricEngine.smali",
+      "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OemCoverGuard$Work.smali",
+      "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "sha256": "964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "sha256": "8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "sha256": "63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19"
+    },
+    {
+      "class": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\内存接续\\l-navsnapshot-source-20261203\\single-generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "sha256": "4522734ec12e5fe4ee7edf7c44aae189a6c425a3e9e415ba6e9ec8a0fb7d23ca"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
+      "generatedPath": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\music-sync-121\\execution-candidate-20261203\\owners\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.smali",
+      "sha256": "47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceDirectory;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
+      "generatedPath": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\music-sync-121\\execution-candidate-20261203\\owners\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDirectory.smali",
+      "sha256": "40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b"
+    },
+    {
+      "class": "Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;",
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
+      "generatedPath": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\music-sync-121\\execution-candidate-20261203\\owners\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.smali",
+      "sha256": "1f9f77c182a7620a6cb9e567fcf69fbcba96a555f2471d95d93b5bbf9007344b"
+    }
+  ],
+  "removedPaths": [
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
+    "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
+    "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali"
+  ],
+  "generation": {
+    "path": "E:\\muwindown\\日志\\分析\\L双版优化接续\\changed-generation.json",
+    "sha256": "173056037a8610aee93c8f66576615efd6cb61c8064e1b9be54ad280ecd7aecb"
+  },
+  "generationReview": {
+    "path": "E:\\muwindown\\日志\\分析\\L双版优化接续\\increment-review.json",
+    "sha256": "1d33bae1b0fd83182be548d425794308b43319a35e9f96f100fed3c5762272be"
+  },
+  "fragmentAudit": {
+    "path": "E:\\muwindown\\日志\\分析\\L双版优化接续\\runtime-fragment-audit.json",
+    "sha256": "e463120365f4d65bd594b747db84ab6ad8c1559efde9d7dca902b108a37517eb"
+  },
+  "navGeneration": {
+    "path": "E:\\muwindown\\日志\\分析\\内存接续\\l-navsnapshot-source-20261203\\single-generation-result.json",
+    "sha256": "f0a9f020a102f22344b24182e11520178f2b068f15c17cfc96a139b9ea7c4144"
+  },
+  "navReview": {
+    "path": "E:\\muwindown\\日志\\分析\\内存接续\\l-navsnapshot-source-20261203\\generated-review.json",
+    "sha256": "84b3f293976aa8410cc27e5191491e58dd0cda48fbc18cf2dc81aad1153301f8"
+  },
+  "musicCandidate": {
+    "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\music-sync-121\\execution-candidate-20261203\\corrected-candidate-manifest.json",
+    "sha256": "77b74459d7a64ce5883e3d65cb668ce33d1313cadfb65d02ded35a5bcc370488"
+  },
+  "baseScope": "historical full-profile generation only",
+  "incrementScope": "11 newly compiled sources plus retained single NavSnapshot class and accepted 121 music merge",
+  "fullProfileGenerationRerun": false,
+  "ARTVerified": false,
+  "performanceMeasured": false
+}

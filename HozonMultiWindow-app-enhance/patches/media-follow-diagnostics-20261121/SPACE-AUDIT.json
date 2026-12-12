@@ -1,0 +1,73 @@
+{
+  "generationChildren": [
+    {
+      "path": "audit-tool-precheck",
+      "bytes": 2486
+    },
+    {
+      "path": "audit-tool-precheck2",
+      "bytes": 8462
+    },
+    {
+      "path": "f-0ha5ijc9",
+      "bytes": 7434476
+    },
+    {
+      "path": "f-66u267ae",
+      "bytes": 7434726
+    },
+    {
+      "path": "f-98f3kdli",
+      "bytes": 7337107
+    },
+    {
+      "path": "f-fpbdswct",
+      "bytes": 7413102
+    },
+    {
+      "path": "f-i7qo5frq",
+      "bytes": 0
+    },
+    {
+      "path": "f-o78h37qo",
+      "bytes": 0
+    },
+    {
+      "path": "f-zkuccv7a",
+      "bytes": 7331479
+    },
+    {
+      "path": "topology-precheck",
+      "bytes": 282
+    },
+    {
+      "path": "validation-r2",
+      "bytes": 276
+    },
+    {
+      "path": "validation-r2-elevated1",
+      "bytes": 252
+    },
+    {
+      "path": "validation-r2-elevated2",
+      "bytes": 10735521
+    },
+    {
+      "path": "validation-r3-final",
+      "bytes": 6080637
+    },
+    {
+      "path": "validation-r3a-final",
+      "bytes": 6082619
+    },
+    {
+      "path": "validation-r3a-final2",
+      "bytes": 10778633
+    }
+  ],
+  "totalBytes": 70640058,
+  "freeEBytes": 21529972736,
+  "physicalRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121",
+  "largeApkCopied": false,
+  "fullDecodeCreated": false
+}

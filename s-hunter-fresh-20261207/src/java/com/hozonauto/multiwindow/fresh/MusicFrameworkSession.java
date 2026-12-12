@@ -155,11 +155,16 @@ public final class MusicFrameworkSession {
             String id = metadata == null ? "" : text(metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID));
             long duration = metadata == null ? 0 : Math.max(0, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION));
             long position = state == null ? 0 : Math.max(0, state.getPosition());
-            observer.changed(new MusicPlayback.Snapshot(state == null ? "会话已连接，等待播放状态" : "已连接所选应用媒体会话",
+            MusicPlayback.Snapshot snapshot = new MusicPlayback.Snapshot(state == null ? "会话已连接，等待播放状态" : "已连接所选应用媒体会话",
                     title, artist, true, playing, supported(actions, playing ? PlaybackState.ACTION_PAUSE : PlaybackState.ACTION_PLAY)
                     || supported(actions, PlaybackState.ACTION_PLAY_PAUSE), supported(actions, PlaybackState.ACTION_SKIP_TO_PREVIOUS),
                     supported(actions, PlaybackState.ACTION_SKIP_TO_NEXT), duration > 0 && supported(actions, PlaybackState.ACTION_SEEK_TO),
-                    position, duration));
+                    position, duration);
+            if (metadata != null) {
+                snapshot.artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+                if (snapshot.artwork == null) snapshot.artwork = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            }
+            observer.changed(snapshot);
             String track = id + "\n" + title + "\n" + artist;
             if (pending >= 0 && (pending == 0 && state != null
                     && (requestedPlaying ? state.getState() == PlaybackState.STATE_PLAYING : state.getState() == PlaybackState.STATE_PAUSED)

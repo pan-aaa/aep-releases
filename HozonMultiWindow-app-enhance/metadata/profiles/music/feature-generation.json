@@ -553,7 +553,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
       "class": "Lcom/hozonauto/sr/util/SrUnityHelper$2;",
-      "sha256": "082d76bd48c93d5f66b1a84a2c0321ff235258c9be39b13a2c2e5a1cb16700fa"
+      "sha256": "bcdb8446c8092e40cf78e6bfdb7c22374f6c5a74fcd3c78c7b0c986cfd4142b6"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper$3.smali",
@@ -573,7 +573,7 @@
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
       "class": "Lcom/hozonauto/sr/util/SrUnityHelper;",
-      "sha256": "5dcf58c1898cee50d3aec40c0c3e9fad8ff4879307ed4e7457b1dca0e9b12805"
+      "sha256": "4e316b1071b5244e6007e1f9d2eaf0e143818736f8d75f08b9ff7498bb520850"
     },
     {
       "path": "target/decoded/smali_classes3/com/hozonauto/sr/util/UnityBroadcastReceiver.smali",

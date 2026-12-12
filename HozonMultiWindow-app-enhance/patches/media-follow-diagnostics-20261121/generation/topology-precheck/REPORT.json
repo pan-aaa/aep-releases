@@ -1,0 +1,12 @@
+[
+  {
+    "host": "MediaStatusManager$2.smali",
+    "rawEqual": false,
+    "allInstructionsAndOrderedExceptionTopologyEqual": true
+  },
+  {
+    "host": "MediaStatusManager$5.smali",
+    "rawEqual": true,
+    "allInstructionsAndOrderedExceptionTopologyEqual": true
+  }
+]

@@ -1,0 +1,11 @@
+--- smali_classes2/com/hozonauto/systemui/statusbar/AccView.smali
++++ smali_classes2/com/hozonauto/systemui/statusbar/AccView.smali
+@@ -181,7 +181,7 @@
+ 
+     const/high16 v3, 0x42580000    # 54.0f
+ 
+-    invoke-virtual {p1, v0, v2, v3, v1}, Landroid/graphics/Canvas;->drawText(Ljava/lang/String;FFLandroid/graphics/Paint;)V
++    invoke-static {p0, p1, v0, v1}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->drawAccText(Landroid/view/View;Landroid/graphics/Canvas;Ljava/lang/String;Landroid/graphics/Paint;)V
+ 
+     return-void
+ .end method

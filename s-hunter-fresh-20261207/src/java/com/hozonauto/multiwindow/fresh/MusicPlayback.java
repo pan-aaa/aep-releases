@@ -11,6 +11,7 @@ public final class MusicPlayback {
     public interface Observer { void changed(Snapshot snapshot); }
 
     public static final class Snapshot {
+        public android.graphics.Bitmap artwork;
         public final String state, title, artist;
         public final boolean connected, playing, playPause, previous, next, seek;
         public final long position, duration;

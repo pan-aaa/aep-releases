@@ -40,10 +40,10 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;J)V
     .registers 6
 
-    .line 775
+    .line 782
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 776
+    .line 783
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->owner:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
 
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$100()Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -58,7 +58,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
 
-    .line 777
+    .line 784
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$2900()Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     move-result-object p1
@@ -69,7 +69,7 @@
 
     iput-object p3, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 778
+    .line 785
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     invoke-static {p1}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->track(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -78,7 +78,7 @@
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->diagnosticTrace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 779
+    .line 786
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$200()J
 
     move-result-wide p1
@@ -93,6 +93,6 @@
 
     iput-wide p4, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;->positionMs:J
 
-    .line 780
+    .line 787
     return-void
 .end method

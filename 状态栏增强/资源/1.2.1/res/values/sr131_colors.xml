@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <color name="sr131_acc_normal">#ffadb1c2</color>
+    <color name="sr131_function_color_link_default">#ff006cff</color>
+    <color name="sr131_function_color_warning_default">#ffe77e33</color>
+</resources>

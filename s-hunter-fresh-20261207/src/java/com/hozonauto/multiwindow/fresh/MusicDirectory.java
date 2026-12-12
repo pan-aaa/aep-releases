@@ -406,14 +406,13 @@ public final class MusicDirectory {
         private void fitPanel() {
             if (panel == null || panel.disposed() || !(getParent() instanceof ViewGroup)) return;
             ViewGroup parent = (ViewGroup) getParent();
-            int header = getBottom() + dp(4);
-            if (parent.getHeight() <= header || header <= 0) {
+            if (parent.getHeight() <= 0) {
                 panel.dispose(); return;
             }
             ViewGroup.LayoutParams params = panel.getLayoutParams();
-            int height = parent.getHeight() - header;
+            int height = parent.getHeight();
             if (params.height != height) { params.height = height; panel.setLayoutParams(params); }
-            panel.setTranslationY(header);
+            panel.setTranslationY(0);
         }
         private void text(String value) {
             TextView text = new TextView(getContext()); text.setText(value);

@@ -12,7 +12,7 @@
   "reviewed": false,
   "releaseReady": false,
   "runtimeVerified": false,
-  "previousRecord": "metadata/baselines/stock-30814-2bed85df-oem.json",
+  "previousRecord": null,
   "previousEnhancedRelease": null,
   "oemComparisonRecord": {
     "path": "metadata/baselines/stock-30814-2bed85df-oem.json",

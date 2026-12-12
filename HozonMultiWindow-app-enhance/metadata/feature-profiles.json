@@ -14,7 +14,7 @@
         "collection"
       ],
       "excludedFeatureModules": [],
-      "maintenanceFeatureSources": 54,
+      "maintenanceFeatureSources": 56,
       "extraSourcePolicy": "exact-reviewed-inventory-only",
       "hostPolicy": "V234-equivalence",
       "identityPolicy": "preserve-accepted-V234",
@@ -23,7 +23,7 @@
         "new-generation-freeze-and-independent-full-equivalence"
       ],
       "retainedSourceExceptions": [],
-      "selectedMaintainedFeatureSources": 54,
+      "selectedMaintainedFeatureSources": 56,
       "loggingSourceCount": 2,
       "retainedSourceGeneration": "feature"
     },
@@ -65,7 +65,7 @@
         "sr",
         "collection"
       ],
-      "maintenanceFeatureSources": 45,
+      "maintenanceFeatureSources": 47,
       "extraSourcePolicy": "exact-reviewed-inventory-only",
       "hostPolicy": "music-line-owned-seams",
       "identityPolicy": "approved-stable-music-identity-binding",
@@ -79,13 +79,13 @@
         "src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",
         "src/sr/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java"
       ],
-      "selectedMaintainedFeatureSources": 48,
+      "selectedMaintainedFeatureSources": 50,
       "loggingSourceCount": 2,
       "retainedSourceGeneration": "feature"
     }
   },
   "sourceInventory": {
     "path": "metadata/profile-source-inventory.json",
-    "sha256": "8d45dca0e168a55cf0e7fb32056ec60a8f89a52cb8ff4940f27fd10193e8e323"
+    "sha256": "47aa7e832ee610afb9c9d8a61003db457cda1a1c3fee36ecd4a38d3b9a1be283"
   }
 }

@@ -1,0 +1,70 @@
+{
+  "readOnly": true,
+  "serial": "10.66.40.10:35555",
+  "atomic": false,
+  "commands": [
+    {
+      "name": "clock",
+      "command": "date",
+      "started": "2026-11-12T07:31:24.860813+08:00",
+      "finished": "2026-11-12T07:31:25.227993+08:00",
+      "exitCode": 0,
+      "bytes": 30,
+      "sha256": "a70945dfd316bc97aecb2a38ee3d890b271f2bd0f669abab0ab9d4252dbddb91"
+    },
+    {
+      "name": "target-pid",
+      "command": "pidof com.hozonauto.multiwindow",
+      "started": "2026-11-12T07:31:25.228095+08:00",
+      "finished": "2026-11-12T07:31:25.505921+08:00",
+      "exitCode": 0,
+      "bytes": 7,
+      "sha256": "903facb22116d7ac9d5302ab75c57d643607f777157a07f38b4f03d6ade7fade"
+    },
+    {
+      "name": "other-desktop-pid",
+      "command": "pidof com.hozonauto.netahome",
+      "started": "2026-11-12T07:31:25.505979+08:00",
+      "finished": "2026-11-12T07:31:25.894912+08:00",
+      "exitCode": 0,
+      "bytes": 6,
+      "sha256": "8dd271fce3377b47f3bcee44079867f407a5228d87bd9d1c571727c281d998e1"
+    },
+    {
+      "name": "target-apk-path",
+      "command": "pm path com.hozonauto.multiwindow",
+      "started": "2026-11-12T07:31:25.894958+08:00",
+      "finished": "2026-11-12T07:31:26.175592+08:00",
+      "exitCode": 0,
+      "bytes": 64,
+      "sha256": "9bb1c85f07eb0a0ff0ddfd3aa2508261dce57eeb38a64f89985aa3de16aad003"
+    },
+    {
+      "name": "music-current",
+      "command": "grep -E 'music_follow|music_diag|lyric_health|lyric_event|Lyric|lyric_clear' /storage/emulated/0/Download/zq-log/Mutwindown/mutwindown-20261111-2112.log | tail -n 1600",
+      "started": "2026-11-12T07:31:26.175708+08:00",
+      "finished": "2026-11-12T07:31:32.119925+08:00",
+      "exitCode": 0,
+      "bytes": 305481,
+      "sha256": "713b4e612479edd556b7efea6b30a42a0a778171ae68cdebbb49458cc490659d"
+    },
+    {
+      "name": "health-current",
+      "command": "cat /storage/emulated/0/Download/zq-log/Mutwindown/lyrics/lyric-health-0.log",
+      "started": "2026-11-12T07:31:32.120469+08:00",
+      "finished": "2026-11-12T07:31:33.633994+08:00",
+      "exitCode": 0,
+      "bytes": 226935,
+      "sha256": "138a47c86badb227a9832c1dcf731b10ee1aa7663ed28baeade3b16198525258"
+    },
+    {
+      "name": "events-current",
+      "command": "cat /storage/emulated/0/Download/zq-log/Mutwindown/lyrics/lyric-events-0.log",
+      "started": "2026-11-12T07:31:33.634322+08:00",
+      "finished": "2026-11-12T07:31:35.248322+08:00",
+      "exitCode": 0,
+      "bytes": 231556,
+      "sha256": "84c84f63d67359e4d794cab079d7eeddd9f73b0d1b8db2f173a46747ffcfeefd"
+    }
+  ]
+}

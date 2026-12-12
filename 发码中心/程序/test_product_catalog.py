@@ -76,7 +76,7 @@ class CatalogTests(unittest.TestCase):
     def test_limited_and_experimental_never_signable(self):
         limited=self.release('limited', 'base-old', '1'*64)
         limited.pop('accepted')
-        limited.update(status='offline-full-verification-incomplete', localOfflineVerified=False)
+        limited.update(status='offline-full-verification-incomplete', localOfflineVerified=False, testOnly=True)
         self.write('PHYSICAL.json', {'schemaVersion':1, 'physicalClassifications':[limited]})
         c=self.catalog()
         records=c.records('music', '1.2.1', include_other=True)
@@ -86,6 +86,38 @@ class CatalogTests(unittest.TestCase):
         self.cfg['products']['music']['stableIdentity']=False
         self.write('products.json', self.cfg)
         with self.assertRaises(ValueError): self.catalog().resolve('music', '1.2.1', signing=True)
+
+    def test_explicit_test_only_vin_build_is_issuable_without_formal_acceptance(self):
+        current=json.loads((self.root/'CURRENT.json').read_text())
+        current['successfulBuilds'][0].update(accepted=False,testOnly=True)
+        self.write('CURRENT.json',current)
+        item=self.catalog().resolve('music','1.2.1','old',signing=True)
+        self.assertTrue(item['signable'])
+        self.assertTrue(item['testOnly'])
+        self.assertFalse(item['accepted'])
+        self.assertEqual(item['signingMode'],'test')
+        self.assertIn('测试',item['status'])
+
+    def test_unaccepted_build_without_explicit_test_only_marker_stays_blocked(self):
+        current=json.loads((self.root/'CURRENT.json').read_text())
+        current['successfulBuilds'][0]['accepted']=False
+        current['successfulBuilds'][0].pop('testOnly',None)
+        self.write('CURRENT.json',current)
+        item=next(r for r in self.catalog().records('music','1.2.1') if r['buildId']=='old')
+        self.assertFalse(item['signable'])
+        with self.assertRaisesRegex(ValueError,'未正式VIN发行'):
+            self.catalog().resolve('music','1.2.1','old',signing=True)
+
+    def test_test_only_flag_does_not_override_unstable_identity(self):
+        current=json.loads((self.root/'CURRENT.json').read_text())
+        current['successfulBuilds'][0].update(accepted=False,testOnly=True)
+        self.write('CURRENT.json',current)
+        self.cfg['products']['music']['stableIdentity']=False
+        self.write('products.json',self.cfg)
+        item=next(r for r in self.catalog().records('music','1.2.1') if r['buildId']=='old')
+        self.assertFalse(item['signable'])
+        self.assertIn('仍未正式验收',item['status'])
+        self.assertNotIn('可签发',item['status'])
 
     def test_missing_combination_and_dependency_conflict(self):
         c=self.catalog()

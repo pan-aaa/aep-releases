@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-11-09T07:14:35.471+08:00",
+  "status": "passed",
+  "checks": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\aep.json",
+      "expected": "3f15cfc230c9680c7c72e8c111d1811d9e3394fe41837e1e835636fc20c4d841",
+      "current": "3f15cfc230c9680c7c72e8c111d1811d9e3394fe41837e1e835636fc20c4d841"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-210319721.aep.json",
+      "expected": "a3e5606dbc7eeeeb4246648ad7b9a7c7840f8ec93faf279436be5b08cc75c294",
+      "current": "a3e5606dbc7eeeeb4246648ad7b9a7c7840f8ec93faf279436be5b08cc75c294"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\diagnostics-v211-package.md",
+      "expected": "5f458ec8224e74f3f325b079e4754178531facebbe6a0fb49fa2590707f9867b",
+      "current": "5f458ec8224e74f3f325b079e4754178531facebbe6a0fb49fa2590707f9867b"
+    },
+    {
+      "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\aep.md",
+      "expected": "62d90ed99195f466c75b0ac5368cea48f5a3445d8b8b7f1b18ad68758176bc4a",
+      "current": "62d90ed99195f466c75b0ac5368cea48f5a3445d8b8b7f1b18ad68758176bc4a"
+    },
+    {
+      "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\aep.py",
+      "expected": "ea29e002f585cf6ce4fe80b5d850bed56ff5caaae9669d805de10826fe5e19e4",
+      "current": "ea29e002f585cf6ce4fe80b5d850bed56ff5caaae9669d805de10826fe5e19e4"
+    },
+    {
+      "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\aep_protocol.py",
+      "expected": "3f9852dbc79ad8cc7516d1a7e6217fd05b817b29225e4f5d134c64530f662652",
+      "current": "3f9852dbc79ad8cc7516d1a7e6217fd05b817b29225e4f5d134c64530f662652"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-2103.aep",
+      "expected": "3648ddb747a7c9e70051a83c5ddbbbd72337b122442114700f61f036ade49f6e",
+      "current": "3648ddb747a7c9e70051a83c5ddbbbd72337b122442114700f61f036ade49f6e"
+    }
+  ],
+  "candidateSourceChangesExpectedElsewhere": true,
+  "productionWrittenByThisStudy": false
+}

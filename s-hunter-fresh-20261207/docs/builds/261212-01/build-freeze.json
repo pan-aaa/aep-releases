@@ -1,0 +1,155 @@
+{
+    "schemaVersion":  1,
+    "task":  "s-route-a-r2.2-test-aep",
+    "buildId":  "s-hunter-route-a-r2.2-20261212-095422",
+    "target":  "s-hunter-fresh-r1",
+    "buildTimeChina":  "2026-12-12 09:54:22",
+    "activationMode":  "vin",
+    "enhancementId":  "com.hozonauto.multiwindow.s-shootingbrake",
+    "root":  "E:\\muwindown\\s-hunter-fresh-20261207",
+    "decoded":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\decoded",
+    "originalApk":  "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "metadata":  "E:\\muwindown\\s-hunter-fresh-20261207\\metadata\\aep.json",
+    "metadataSha256":  "1526141EF00F533DBBF3B88955CDB34C49EF7FA5BFB2CBB2D01847FAD8AE7AAE",
+    "apktoolJar":  "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+    "apktoolJarSha256":  "66CF4524A4A45A7F56567D08B2C9B6EC237BCDD78CEE69FD4A59C8A0243AEAFA",
+    "outputDir":  "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-route-a-r2.2-test",
+    "outputDirExistedBefore":  false,
+    "workDir":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work",
+    "lockPath":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\aep-build.lock",
+    "argvPath":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\build.argv.txt",
+    "argvCount":  44,
+    "runtimeEntries":  [
+                           "Lcom/hozonauto/commonbase/base/BaseApplication;-\u003eattachBaseContext(Landroid/content/Context;)V"
+                       ],
+    "smaliDir":  "smali_classes2",
+    "abi":  [
+                "arm64-v8a"
+            ],
+    "exclusions":  [
+                       "smali_classes4/androidx",
+                       "smali_classes4/com/google"
+                   ],
+    "stageIntegrityReceipt":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\stage-integrity.json",
+    "stageIntegrityWrapperExit":  "unobserved_after_interruption",
+    "stageIntegrityChildResult":  "file shows 15472 files/348268209 bytes, 0 mismatch, matching EnvironmentData D88D...",
+    "environmentDataSha256":  "D88D647D7A77F6DCB87B5281B1DB6E5DA63AD5315BE479339AFE47C391E460FB",
+    "generatedFreshClassCount":  64,
+    "dexSha256":  "C11CCD8F79AE91DB1FD5B0573BF2D53804125FD56DC2BC90250BCA18A2B14127",
+    "javaRunReceipt":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\java-r3-run.status.json",
+    "dexRunReceipt":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\dex-r1-run.status.json",
+    "tempVariables":  {
+                          "TEMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                          "TMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                          "TMPDIR":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp"
+                      },
+    "credentialFilesPresent":  true,
+    "credentialContentsRead":  false,
+    "buildTools":  {
+                       "python":  {
+                                      "sha256":  "5F7B89A612C9B8AF1D6456CDFCD1DBE5CA630849E79AEBCED9BEE9A6694952EC",
+                                      "path":  "C:\\Users\\W\\scoop\\apps\\python\\3.11.9\\python.exe"
+                                  },
+                       "java":  {
+                                    "sha256":  "6C249239DE543FA6BF52F2236B776CC6B978234C743AD179318A7E7BF7FB635F",
+                                    "path":  "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe"
+                                },
+                       "javac":  {
+                                     "sha256":  "7CE946E4D52B12BCBE952E1E16622254B6DF19ECBE80DD23CF13282E90DDDCDB",
+                                     "path":  "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe"
+                                 },
+                       "aapt":  {
+                                    "sha256":  "1DD5DDD47B124514A2F3921EDFDD6C9888BCBDB0A15FC0A6E425983B1D41ADDF",
+                                    "path":  "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe"
+                                },
+                       "zipalign":  {
+                                        "sha256":  "E067E7333FFBB305EEFA510E42CCDA8589FEFD66A040E95E43A216F1E558C2D2",
+                                        "path":  "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\zipalign.exe"
+                                    },
+                       "apksigner":  {
+                                         "buildToolsVersion":  "36.1.0",
+                                         "path":  "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat"
+                                     },
+                       "apktool":  {
+                                       "sha256":  "66CF4524A4A45A7F56567D08B2C9B6EC237BCDD78CEE69FD4A59C8A0243AEAFA",
+                                       "path":  "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar"
+                                   },
+                       "buildAep":  {
+                                        "sha256":  "7E7D9A73D785DE4C1CB553207123767B803BAC18981F71266879743C62FB0393",
+                                        "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\build_aep.py"
+                                    },
+                       "aep":  {
+                                   "sha256":  "EA29E002F585CF6CE4FE80B5D850BED56FF5CAAAE9669D805DE10826FE5E19E4",
+                                   "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\aep.py"
+                               },
+                       "aepProtocol":  {
+                                           "sha256":  "3F9852DBC79AD8CC7516D1A7E6217FD05B817B29225E4F5D134C64530F662652",
+                                           "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\aep_protocol.py"
+                                       },
+                       "checkApk":  {
+                                        "sha256":  "5BD94A9FECB9A600FE84BC95E825E92D03437A2ADAED65A396406C2078D25C63",
+                                        "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\check_apk.py"
+                                    },
+                       "aepRuntime":  {
+                                          "sha256":  "ACE956DA64111AF345E42805B9771175896C956FAA7F0D8DF1ED7E0097385C7B",
+                                          "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\aep_runtime.py"
+                                      },
+                       "signApk":  {
+                                       "sha256":  "1ECE438B020C4BE875F91B0C636B14F20A2BA166567B68A9DAE3AC3B2C36442B",
+                                       "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\sign_apk.py"
+                                   },
+                       "installRuntime":  {
+                                              "sha256":  "C9E8B6D27CEADBFB9DB449440136DBAC2DDF3BEDC9C297A4448D4142311AB475",
+                                              "path":  "C:\\Users\\W\\.agents\\skills\\app-enhance\\scripts\\install_runtime.py"
+                                          }
+                   },
+    "argv":  [
+                 "--decoded",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\decoded",
+                 "--original-apk",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+                 "--metadata",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\metadata\\aep.json",
+                 "--apktool-jar",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+                 "--build-id",
+                 "s-hunter-route-a-r2.2-20261212-095422",
+                 "--target",
+                 "s-hunter-fresh-r1",
+                 "--activation-mode",
+                 "vin",
+                 "--runtime-entry",
+                 "Lcom/hozonauto/commonbase/base/BaseApplication;-\u003eattachBaseContext(Landroid/content/Context;)V",
+                 "--build-time",
+                 "2026-12-12 09:54:22",
+                 "--smali-dir",
+                 "smali_classes2",
+                 "--abi",
+                 "arm64-v8a",
+                 "--output-dir",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\out\\1.0.0\\sr-route-a-r2.2-test",
+                 "--work-dir",
+                 "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work",
+                 "--author-key",
+                 "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\aep\\author-private.pem",
+                 "--author-profile",
+                 "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\aep\\author-profile.json",
+                 "--platform-config",
+                 "C:\\Users\\W\\.agents\\skills\\app-enhance\\assets\\platform-config.json",
+                 "--enhancement-id",
+                 "com.hozonauto.multiwindow.s-shootingbrake",
+                 "--java",
+                 "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+                 "--javac",
+                 "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+                 "--aapt",
+                 "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+                 "--apksigner",
+                 "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+                 "--zipalign",
+                 "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\zipalign.exe"
+             ],
+    "publishAuthorized":  false,
+    "licenseIssueAuthorized":  false,
+    "deviceOperationsAuthorized":  false
+}

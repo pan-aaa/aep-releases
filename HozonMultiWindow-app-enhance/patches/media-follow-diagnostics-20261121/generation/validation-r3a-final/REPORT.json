@@ -1,0 +1,36 @@
+{
+  "status": "failed",
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "productionWrites": false,
+  "runtimeVerified": false,
+  "commands": [
+    {
+      "label": "compile-drivers",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\support\\CandidateAssembler.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\HostHandlerAudit.java"
+      ],
+      "exitCode": 1
+    }
+  ],
+  "actualTargetDefinitions": 11334,
+  "sdkDefinitions": 6270,
+  "canonicalSourceSha256": "430db0b2d4935a8c2fd8e37ac4503407e699fb199c4964ac6277ad79e102f8e4",
+  "historicalNormalizerBaselineSha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+  "canonicalScope": "Unchanged production strict canonical_class/normalized; debug-only and exact const numeric spelling normalization.",
+  "failure": "AssertionError('compile-drivers')"
+}

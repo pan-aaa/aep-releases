@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "productionWrites": false,
+  "runtimeVerified": false,
+  "commands": [
+    {
+      "label": "compile-drivers",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "8",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+        "-d",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\driver",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\selected-observation-lifecycle-candidate-20261112-r2\\support\\CandidateAssembler.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\HostHandlerAudit.java"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "assemble-generated-api28",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\driver",
+        "CandidateAssembler",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\smali",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\candidate.dex"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "readback-generated",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\driver",
+        "RuntimeDex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\candidate.dex",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\readback"
+      ],
+      "exitCode": 0
+    },
+    {
+      "label": "actual-host-handler-audit",
+      "argv": [
+        "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar;E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\driver",
+        "HostHandlerAudit",
+        "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\media-follow-diagnostics-20261121\\generation\\validation-r3a-final2\\candidate.dex"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "actualTargetDefinitions": 11334,
+  "sdkDefinitions": 6270,
+  "canonicalSourceSha256": "430db0b2d4935a8c2fd8e37ac4503407e699fb199c4964ac6277ad79e102f8e4",
+  "historicalNormalizerBaselineSha256": "34c0d15d6834e9f561ac93b6478a8b0c988d2fceed96d3925b4bf9bd0da83629",
+  "canonicalScope": "Unchanged production strict canonical_class/normalized; debug-only and exact const numeric spelling normalization.",
+  "sourceGeneration": "patches/media-follow-diagnostics-20261121/generation/f-66u267ae/report.json",
+  "sourceGenerationSha256": "276d6d3468c28f28ca44f96262a158d492d9f6318b1f60f15fa643acabb2d0a5",
+  "generatedClasses": 238,
+  "methodPatchedHostClasses": 2,
+  "parameterWordChecks": true,
+  "strictDebugOnlyReadbackEqual": false,
+  "strictGeneratedDebugOnlyReadbackEqual": true,
+  "hostHandlerAuditSha256": "6f1d467dab7b9d6a96237adb99f57365cb0ea1c8956154748989f86f6a8822b1",
+  "hostDiagnosticFirstHandlerChecks": true,
+  "hostExceptionTopologySha256": "6535f97645896a09e3bd16d0dbdc961fa0f0628cbbae0a4452502ec547c6dfaa",
+  "hostAllInstructionsAndOrderedExceptionCoverageEqual": true,
+  "hostCandidateSha256": {
+    "candidate\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$2.smali": "b4cc0ce15c88ab841f2b1095b11c4f5aafcf490cd6a3cf276eedcb79b2a381be",
+    "candidate\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager$5.smali": "351ce18edb9cb1bc3d98bbaf10a1659628dcf2862fc8f68cc02fa86069e148b9"
+  },
+  "assembledDexSha256": "57cae2bc143099ccf855c7dac6eef2faaa7560b6007ebfb465b0aca8ce69b815",
+  "actualTargetUnchangedDuringValidation": true,
+  "boundary": "Complete generated closure only; actual host/SDK resolution and strict DEX roundtrip do not establish device behavior or full APK/AEP acceptance."
+}

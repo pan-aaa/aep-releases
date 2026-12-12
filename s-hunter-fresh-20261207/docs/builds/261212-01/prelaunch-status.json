@@ -1,0 +1,15 @@
+{
+    "timestampUtc":  "2026-12-12T01:57:34.9654270+00:00",
+    "outputDirExisted":  false,
+    "lockLeafExisted":  false,
+    "scopedMatchingProcesses":  0,
+    "tempVariables":  {
+                          "TEMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                          "TMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                          "TMPDIR":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp"
+                      },
+    "metadataSha256":  "1526141EF00F533DBBF3B88955CDB34C49EF7FA5BFB2CBB2D01847FAD8AE7AAE",
+    "environmentDataSha256":  "D88D647D7A77F6DCB87B5281B1DB6E5DA63AD5315BE479339AFE47C391E460FB",
+    "fullArgvProbePath":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\build-argv-full-probe.json",
+    "launchReady":  true
+}

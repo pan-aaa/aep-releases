@@ -1807,7 +1807,7 @@
 .method public static captureOutput(Ljava/lang/Object;)V
     .registers 10
 
-    .line 380
+    .line 458
     sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
 
     invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
@@ -1818,12 +1818,12 @@
 
     check-cast v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
 
-    .line 381
+    .line 459
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
 
     move-result-wide v2
 
-    .line 382
+    .line 460
     const-wide/16 v5, 0x0
 
     const-wide/16 v7, 0x0
@@ -1832,7 +1832,7 @@
 
     invoke-static/range {v2 .. v8}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticPhase(JIJJ)V
 
-    .line 383
+    .line 461
     invoke-static {v1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->beginCopy(Lcom/hozonauto/multiwindow/collection/NavSnapshot;)Z
 
     move-result v0
@@ -1849,15 +1849,52 @@
 
     return-void
 
-    .line 384
+    .line 463
     :cond_26
-    :try_start_26
-    invoke-virtual {v1, p0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->output(Ljava/lang/Object;)V
-    :try_end_29
-    .catchall {:try_start_26 .. :try_end_29} :catchall_36
+    const/4 v4, 0x0
 
-    .line 386
-    :goto_29
+    const/4 v0, 0x1
+
+    :try_start_28
+    iput-boolean v0, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionOutputObserved:Z
+
+    .line 464
+    iget v5, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    if-ne v5, v0, :cond_33
+
+    iget-object v5, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    if-ne v5, p0, :cond_33
+
+    goto :goto_34
+
+    :cond_33
+    move v0, v4
+
+    :goto_34
+    iput-boolean v0, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionOutputMatches:Z
+
+    .line 465
+    invoke-virtual {v1, p0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->output(Ljava/lang/Object;)V
+    :try_end_39
+    .catchall {:try_start_28 .. :try_end_39} :catchall_3a
+
+    goto :goto_40
+
+    .line 467
+    :catchall_3a
+    move-exception v0
+
+    :try_start_3b
+    iput-boolean v4, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
+
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->captureFailure()V
+    :try_end_40
+    .catchall {:try_start_3b .. :try_end_40} :catchall_4d
+
+    .line 468
+    :goto_40
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->endCopy()V
 
     const-wide/16 v5, 0x1
@@ -1868,29 +1905,11 @@
 
     invoke-static/range {v2 .. v8}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticPhase(JIJJ)V
 
-    goto :goto_3e
-
-    .line 385
-    :catchall_36
-    move-exception v0
-
-    const/4 p0, 0x0
-
-    :try_start_38
-    iput-boolean p0, v1, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
-
-    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->captureFailure()V
-    :try_end_3d
-    .catchall {:try_start_38 .. :try_end_3d} :catchall_3f
-
-    goto :goto_29
-
-    .line 387
-    :goto_3e
+    .line 469
     return-void
 
-    .line 386
-    :catchall_3f
+    .line 468
+    :catchall_4d
     move-exception v0
 
     move-object p0, v0
@@ -4869,7 +4888,7 @@
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v3, "\u5df2\u5199\u5165\u65f6\u95f4(ms): "
+    const-string v3, "\u6700\u8fd1\u7cfb\u7edf\u65e5\u5fd7\u63d0\u4ea4\u65f6\u95f4(ms): "
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4911,7 +4930,7 @@
 
     move-result-object v2
 
-    const-string v3, "/storage/emulated/0/Download/zq-log/Mutwindown/nav-collection"
+    const-string v3, "\u7cfb\u7edf\u65e5\u5fd7 MWEnhance\uff08module=nav\uff1b\u5faa\u73af\u7f13\u51b2\uff0c\u4e0d\u4fdd\u8bc1\u957f\u671f\u4fdd\u5b58\uff09"
 
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -6166,7 +6185,7 @@
     :goto_b4
     monitor-exit v4
     :try_end_b5
-    .catchall {:try_start_5b .. :try_end_b5} :catchall_243
+    .catchall {:try_start_5b .. :try_end_b5} :catchall_234
 
     .line 178
     const-wide/16 v13, 0x0
@@ -6382,7 +6401,7 @@
 
     monitor-enter v4
     :try_end_144
-    .catchall {:try_start_141 .. :try_end_144} :catchall_240
+    .catchall {:try_start_141 .. :try_end_144} :catchall_231
 
     :try_start_144
     sput-wide v5, Lcom/hozonauto/multiwindow/collection/NavCollector;->probePendingGeneration:J
@@ -6394,7 +6413,7 @@
     :try_start_147
     monitor-exit v7
     :try_end_148
-    .catchall {:try_start_147 .. :try_end_148} :catchall_240
+    .catchall {:try_start_147 .. :try_end_148} :catchall_231
 
     goto/16 :goto_54
 
@@ -6429,21 +6448,21 @@
 
     cmp-long v0, v4, v10
 
-    if-nez v0, :cond_235
+    if-nez v0, :cond_226
 
     sget-boolean v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
 
-    if-eqz v0, :cond_235
+    if-eqz v0, :cond_226
 
     sget-boolean v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
 
-    if-eqz v0, :cond_235
+    if-eqz v0, :cond_226
 
     sget-boolean v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
 
     if-eqz v0, :cond_16d
 
-    goto/16 :goto_235
+    goto/16 :goto_226
 
     .line 207
     :cond_16d
@@ -6479,7 +6498,7 @@
     :cond_187
     monitor-exit v7
     :try_end_188
-    .catchall {:try_start_14c .. :try_end_188} :catchall_240
+    .catchall {:try_start_14c .. :try_end_188} :catchall_231
 
     .line 210
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -6502,34 +6521,17 @@
     .line 215
     move-object v0, v2
 
-    goto :goto_1a8
+    goto :goto_199
 
     .line 213
     :catchall_196
     move-exception v0
 
     .line 214
-    const-string v4, "low_space"
-
-    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v4, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1a6
-
-    const-string v0, "\u7a7a\u95f4\u4e0d\u8db3\uff0c\u91c7\u96c6\u6682\u505c"
-
-    goto :goto_1a8
-
-    :cond_1a6
-    const-string v0, "\u65e0\u6cd5\u5199\u5165\uff0c\u7b49\u5f85\u91cd\u8bd5"
+    const-string v0, "\u7cfb\u7edf\u65e5\u5fd7\u672a\u63a5\u6536\uff0c\u7b49\u5f85\u91cd\u8bd5"
 
     .line 216
-    :goto_1a8
+    :goto_199
     move-wide v4, v13
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
@@ -6542,35 +6544,35 @@
     monitor-enter v6
 
     .line 219
-    :try_start_1b0
+    :try_start_1a1
     iget-wide v7, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->generation:J
 
     sget-wide v17, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
 
     cmp-long v7, v7, v17
 
-    if-nez v7, :cond_22b
+    if-nez v7, :cond_21c
 
     sget-boolean v7, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
 
-    if-eqz v7, :cond_22b
+    if-eqz v7, :cond_21c
 
     sget-boolean v7, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
 
-    if-eqz v7, :cond_22b
+    if-eqz v7, :cond_21c
 
     sget-boolean v7, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
 
-    if-eqz v7, :cond_1c5
+    if-eqz v7, :cond_1b6
 
-    goto :goto_22b
+    goto :goto_21c
 
     .line 222
-    :cond_1c5
+    :cond_1b6
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticWriteBefore()V
 
     .line 223
-    if-eqz v0, :cond_1e4
+    if-eqz v0, :cond_1d5
 
     .line 224
     sget-wide v7, Lcom/hozonauto/multiwindow/collection/NavCollector;->failures:J
@@ -6601,10 +6603,10 @@
 
     invoke-static/range {v9 .. v14}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticWrite(Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;JJI)V
 
-    goto :goto_228
+    goto :goto_219
 
     .line 228
-    :cond_1e4
+    :cond_1d5
     sput-object v2, Lcom/hozonauto/multiwindow/collection/NavCollector;->error:Ljava/lang/String;
 
     sput-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->retryAt:J
@@ -6612,7 +6614,7 @@
     .line 229
     iget-boolean v0, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->healthOnly:Z
 
-    if-eqz v0, :cond_1f3
+    if-eqz v0, :cond_1e4
 
     const/4 v14, 0x5
 
@@ -6623,7 +6625,7 @@
     goto/16 :goto_54
 
     .line 230
-    :cond_1f3
+    :cond_1e4
     sput-wide v12, Lcom/hozonauto/multiwindow/collection/NavCollector;->lastWrite:J
 
     iget-wide v7, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->sequence:J
@@ -6635,11 +6637,11 @@
     .line 231
     iget-boolean v0, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->valid:Z
 
-    if-eqz v0, :cond_21e
+    if-eqz v0, :cond_20f
 
     sget-boolean v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->latestGate:Z
 
-    if-eqz v0, :cond_21e
+    if-eqz v0, :cond_20f
 
     iget-wide v7, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->gateEpoch:J
 
@@ -6647,7 +6649,7 @@
 
     cmp-long v0, v7, v14
 
-    if-nez v0, :cond_21e
+    if-nez v0, :cond_20f
 
     iget-wide v7, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->callbackMs:J
 
@@ -6657,7 +6659,7 @@
 
     cmp-long v0, v7, v14
 
-    if-gtz v0, :cond_21e
+    if-gtz v0, :cond_20f
 
     .line 232
     iget-wide v4, v9, Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;->callbackMs:J
@@ -6668,10 +6670,10 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->detail:Ljava/lang/String;
 
-    goto :goto_224
+    goto :goto_215
 
     .line 233
-    :cond_21e
+    :cond_20f
     sput-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->lastValidSample:J
 
     const-string v0, "\u6570\u636e\u8d28\u91cf\u4e0d\u8db3\u6216\u5df2\u8fc7\u671f"
@@ -6679,21 +6681,21 @@
     sput-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->detail:Ljava/lang/String;
 
     .line 234
-    :goto_224
+    :goto_215
     const/4 v14, 0x6
 
     invoke-static/range {v9 .. v14}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticWrite(Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;JJI)V
 
     .line 236
-    :goto_228
+    :goto_219
     monitor-exit v6
 
     .line 237
     goto/16 :goto_54
 
     .line 220
-    :cond_22b
-    :goto_22b
+    :cond_21c
+    :goto_21c
     const/4 v14, 0x3
 
     invoke-static/range {v9 .. v14}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticWrite(Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;JJI)V
@@ -6703,25 +6705,25 @@
     goto/16 :goto_54
 
     .line 236
-    :catchall_232
+    :catchall_223
     move-exception v0
 
     monitor-exit v6
-    :try_end_234
-    .catchall {:try_start_1b0 .. :try_end_234} :catchall_232
+    :try_end_225
+    .catchall {:try_start_1a1 .. :try_end_225} :catchall_223
 
     throw v0
 
     .line 205
-    :cond_235
-    :goto_235
+    :cond_226
+    :goto_226
     const-wide/16 v12, 0x0
 
     const/4 v14, 0x1
 
     const-wide/16 v10, 0x0
 
-    :try_start_23a
+    :try_start_22b
     invoke-static/range {v9 .. v14}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticWrite(Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;JJI)V
 
     monitor-exit v7
@@ -6729,23 +6731,759 @@
     goto/16 :goto_54
 
     .line 208
-    :catchall_240
+    :catchall_231
     move-exception v0
 
     monitor-exit v7
-    :try_end_242
-    .catchall {:try_start_23a .. :try_end_242} :catchall_240
+    :try_end_233
+    .catchall {:try_start_22b .. :try_end_233} :catchall_231
 
     throw v0
 
     .line 177
-    :catchall_243
+    :catchall_234
     move-exception v0
 
-    :try_start_244
+    :try_start_235
     monitor-exit v4
-    :try_end_245
-    .catchall {:try_start_244 .. :try_end_245} :catchall_243
+    :try_end_236
+    .catchall {:try_start_235 .. :try_end_236} :catchall_234
 
     throw v0
+.end method
+
+.method public static appendDecisionSummary(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
+    .registers 10
+
+    .line 441
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
+
+    .line 442
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
+
+    move-result-wide v1
+
+    .line 443
+    sget-object v3, Lcom/hozonauto/multiwindow/collection/NavCollector;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_8b
+
+    .line 444
+    if-eqz v0, :cond_86
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v1, v4
+
+    if-eqz v4, :cond_86
+
+    :try_start_17
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
+
+    cmp-long v4, v1, v4
+
+    if-nez v4, :cond_86
+
+    sget-boolean v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
+
+    if-eqz v4, :cond_86
+
+    sget-boolean v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
+
+    if-eqz v4, :cond_86
+
+    sget-boolean v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
+
+    if-nez v4, :cond_86
+
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    sget-wide v6, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
+
+    cmp-long v4, v4, v6
+
+    if-nez v4, :cond_86
+
+    iget v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v5, 0x1
+
+    if-ne v4, v5, :cond_86
+
+    iget-object v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    if-eq v4, p1, :cond_3b
+
+    goto :goto_86
+
+    .line 447
+    :cond_3b
+    invoke-virtual {v0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionJson()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 448
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v4
+
+    const/16 v5, 0x300
+
+    if-le v4, v5, :cond_49
+
+    monitor-exit v3
+
+    return-void
+
+    .line 449
+    :cond_49
+    const-string v4, " collection_session="
+
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    sget-object v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->STORE:Lcom/hozonauto/multiwindow/collection/NavLogStore;
+
+    invoke-virtual {v4}, Lcom/hozonauto/multiwindow/collection/NavLogStore;->sessionId()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v4, " collection_generation="
+
+    .line 450
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    invoke-virtual {p0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v4, " collection_seq="
+
+    .line 451
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->sequence:J
+
+    invoke-virtual {p0, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, " worker="
+
+    .line 452
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    const-string v0, " selection="
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 453
+    monitor-exit v3
+
+    goto :goto_8c
+
+    .line 446
+    :cond_86
+    :goto_86
+    monitor-exit v3
+
+    return-void
+
+    .line 453
+    :catchall_88
+    move-exception p0
+
+    monitor-exit v3
+    :try_end_8a
+    .catchall {:try_start_17 .. :try_end_8a} :catchall_88
+
+    :try_start_8a
+    throw p0
+    :try_end_8b
+    .catchall {:try_start_8a .. :try_end_8b} :catchall_8b
+
+    .line 454
+    :catchall_8b
+    move-exception p0
+
+    :goto_8c
+    nop
+
+    .line 455
+    return-void
+.end method
+
+.method public static observeDecisionBegin(Ljava/lang/Object;)V
+    .registers 7
+
+    .line 382
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
+
+    .line 383
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
+
+    move-result-wide v1
+
+    .line 384
+    sget-object v3, Lcom/hozonauto/multiwindow/collection/NavCollector;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_4c
+
+    .line 385
+    if-eqz v0, :cond_47
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v1, v4
+
+    if-eqz v4, :cond_47
+
+    :try_start_17
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_47
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
+
+    if-eqz v1, :cond_47
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
+
+    if-eqz v1, :cond_47
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
+
+    if-nez v1, :cond_47
+
+    iget-wide v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    sget-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
+
+    cmp-long v1, v1, v4
+
+    if-eqz v1, :cond_32
+
+    goto :goto_47
+
+    .line 387
+    :cond_32
+    iget v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v2, 0x1
+
+    add-int/2addr v1, v2
+
+    const/4 v4, 0x2
+
+    invoke-static {v4, v1}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    iput v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    .line 388
+    iget v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    if-ne v1, v2, :cond_42
+
+    goto :goto_43
+
+    :cond_42
+    const/4 p0, 0x0
+
+    :goto_43
+    iput-object p0, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    .line 389
+    monitor-exit v3
+
+    goto :goto_4d
+
+    .line 386
+    :cond_47
+    :goto_47
+    monitor-exit v3
+
+    return-void
+
+    .line 389
+    :catchall_49
+    move-exception p0
+
+    monitor-exit v3
+    :try_end_4b
+    .catchall {:try_start_17 .. :try_end_4b} :catchall_49
+
+    :try_start_4b
+    throw p0
+    :try_end_4c
+    .catchall {:try_start_4b .. :try_end_4c} :catchall_4c
+
+    .line 390
+    :catchall_4c
+    move-exception p0
+
+    :goto_4d
+    nop
+
+    .line 391
+    return-void
+.end method
+
+.method public static observeDecisionCoefficients(I)V
+    .registers 7
+
+    .line 411
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
+
+    .line 412
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
+
+    move-result-wide v1
+
+    .line 413
+    sget-object v3, Lcom/hozonauto/multiwindow/collection/NavCollector;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_4b
+
+    .line 414
+    if-eqz v0, :cond_46
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v1, v4
+
+    if-eqz v4, :cond_46
+
+    :try_start_17
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_46
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
+
+    if-eqz v1, :cond_46
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
+
+    if-eqz v1, :cond_46
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
+
+    if-nez v1, :cond_46
+
+    iget-wide v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    sget-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_46
+
+    iget v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_46
+
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    if-nez v1, :cond_3b
+
+    goto :goto_46
+
+    .line 417
+    :cond_3b
+    if-ne p0, v2, :cond_40
+
+    const-string p0, "selected_lane"
+
+    goto :goto_42
+
+    :cond_40
+    const-string p0, "fallback_zero"
+
+    :goto_42
+    iput-object p0, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCoefficientPath:Ljava/lang/String;
+
+    .line 418
+    monitor-exit v3
+
+    goto :goto_4c
+
+    .line 416
+    :cond_46
+    :goto_46
+    monitor-exit v3
+
+    return-void
+
+    .line 418
+    :catchall_48
+    move-exception p0
+
+    monitor-exit v3
+    :try_end_4a
+    .catchall {:try_start_17 .. :try_end_4a} :catchall_48
+
+    :try_start_4a
+    throw p0
+    :try_end_4b
+    .catchall {:try_start_4a .. :try_end_4b} :catchall_4b
+
+    .line 419
+    :catchall_4b
+    move-exception p0
+
+    :goto_4c
+    nop
+
+    .line 420
+    return-void
+.end method
+
+.method public static observeDecisionResult(Ljava/lang/Object;Ljava/lang/String;)V
+    .registers 8
+
+    .line 424
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
+
+    .line 425
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
+
+    move-result-wide v1
+
+    .line 426
+    sget-object v3, Lcom/hozonauto/multiwindow/collection/NavCollector;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_72
+
+    .line 427
+    if-eqz v0, :cond_6d
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v1, v4
+
+    if-eqz v4, :cond_6d
+
+    :try_start_17
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_6d
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
+
+    if-eqz v1, :cond_6d
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
+
+    if-eqz v1, :cond_6d
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
+
+    if-nez v1, :cond_6d
+
+    iget-wide v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    sget-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_6d
+
+    iget v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_6d
+
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    if-eq v1, p0, :cond_3b
+
+    goto :goto_6d
+
+    .line 430
+    :cond_3b
+    const-string p0, "generated"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_69
+
+    const-string p0, "gate_off"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_69
+
+    const-string p0, "laneEquationC0_null"
+
+    .line 431
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_69
+
+    const-string p0, "laneState_null"
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_69
+
+    const-string p0, "laneEquationC0_empty"
+
+    .line 432
+    invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_64
+
+    goto :goto_69
+
+    .line 433
+    :cond_64
+    const-string p0, "other"
+
+    iput-object p0, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionResult:Ljava/lang/String;
+
+    goto :goto_6b
+
+    .line 432
+    :cond_69
+    :goto_69
+    iput-object p1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionResult:Ljava/lang/String;
+
+    .line 434
+    :goto_6b
+    monitor-exit v3
+
+    goto :goto_73
+
+    .line 429
+    :cond_6d
+    :goto_6d
+    monitor-exit v3
+
+    return-void
+
+    .line 434
+    :catchall_6f
+    move-exception p0
+
+    monitor-exit v3
+    :try_end_71
+    .catchall {:try_start_17 .. :try_end_71} :catchall_6f
+
+    :try_start_71
+    throw p0
+    :try_end_72
+    .catchall {:try_start_71 .. :try_end_72} :catchall_72
+
+    .line 435
+    :catchall_72
+    move-exception p0
+
+    :goto_73
+    nop
+
+    .line 436
+    return-void
+.end method
+
+.method public static observeDecisionSelection(Ljava/lang/Object;IIFII)V
+    .registers 12
+
+    .line 396
+    :try_start_0
+    sget-object v0, Lcom/hozonauto/multiwindow/collection/NavCollector;->CURRENT:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;
+
+    .line 397
+    invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->diagnosticCurrent()J
+
+    move-result-wide v1
+
+    .line 398
+    sget-object v3, Lcom/hozonauto/multiwindow/collection/NavCollector;->LOCK:Ljava/lang/Object;
+
+    monitor-enter v3
+    :try_end_f
+    .catchall {:try_start_0 .. :try_end_f} :catchall_4e
+
+    .line 399
+    if-eqz v0, :cond_49
+
+    const-wide/16 v4, 0x0
+
+    cmp-long v4, v1, v4
+
+    if-eqz v4, :cond_49
+
+    :try_start_17
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_49
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->accepting:Z
+
+    if-eqz v1, :cond_49
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->entryReady:Z
+
+    if-eqz v1, :cond_49
+
+    sget-boolean v1, Lcom/hozonauto/multiwindow/collection/NavCollector;->savePending:Z
+
+    if-nez v1, :cond_49
+
+    iget-wide v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
+
+    sget-wide v4, Lcom/hozonauto/multiwindow/collection/NavCollector;->generation:J
+
+    cmp-long v1, v1, v4
+
+    if-nez v1, :cond_49
+
+    iget v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v2, 0x1
+
+    if-ne v1, v2, :cond_49
+
+    iget-object v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionEnvironment:Ljava/lang/Object;
+
+    if-eq v1, p0, :cond_3b
+
+    goto :goto_49
+
+    .line 402
+    :cond_3b
+    iput-boolean v2, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSelectionObserved:Z
+
+    .line 403
+    iput p1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSlot:I
+
+    iput p2, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionState:I
+
+    iput p3, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionC0:F
+
+    .line 404
+    iput p4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionId:I
+
+    iput p5, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionIdStatus:I
+
+    .line 405
+    monitor-exit v3
+
+    goto :goto_4f
+
+    .line 401
+    :cond_49
+    :goto_49
+    monitor-exit v3
+
+    return-void
+
+    .line 405
+    :catchall_4b
+    move-exception p0
+
+    monitor-exit v3
+    :try_end_4d
+    .catchall {:try_start_17 .. :try_end_4d} :catchall_4b
+
+    :try_start_4d
+    throw p0
+    :try_end_4e
+    .catchall {:try_start_4d .. :try_end_4e} :catchall_4e
+
+    .line 406
+    :catchall_4e
+    move-exception p0
+
+    :goto_4f
+    nop
+
+    .line 407
+    return-void
 .end method

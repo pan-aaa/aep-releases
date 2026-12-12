@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "status": "default-off-source-preparation-maintained-not-release-approved",
+  "parentSourceDelta": {
+    "path": "metadata/feature-increments/l-selection-diagnostic-preparation/source-delta.json",
+    "sha256": "d7e84c5ff345ddb8994c20a74feb49227a3ec873e3205c9d9a32c8a1e48f2f3b"
+  },
+  "inheritance": "C l-selection-diagnostic-preparation retained unchanged; four new generated owners and two host hunk bindings only.",
+  "newSource": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow.java",
+    "sha256": "a052cb2be878809c3083cd7c8b0bdcb8d22a61bbb074f85f85c02263abb9ecda",
+    "bytes": 10504
+  },
+  "sourceInstall": {
+    "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\integration\\source-install.json",
+    "sha256": "b6f08fb60f8233b572a73d031db7633ae524fe9d57303d02f166f1a8632c88b9",
+    "bytes": 8927
+  },
+  "acceptedCandidate": {
+    "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\主线候选接收与合入授权.json",
+    "sha256": "a5697c931cb82c1dab4eed687d7b3d680c765ad1ce9333ca66310433145d686d",
+    "bytes": 13045
+  },
+  "localValidation": {
+    "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\local-validation.json",
+    "sha256": "28a33a5eebf426e4075d18ef04bf3aaa54e4db7d0c1f5e77b097ad166bbb120f",
+    "bytes": 18785
+  },
+  "generation": "reuse accepted 9-command output; no compilation, D8 or assembly rerun",
+  "outputs121and131": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali",
+      "owner": "Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow$1;",
+      "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+      "generated": {
+        "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\generation\\smali\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$1.smali",
+        "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+        "bytes": 393
+      },
+      "consumer121": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$1.smali",
+        "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+        "bytes": 393
+      },
+      "consumer131": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$1.smali",
+        "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d",
+        "bytes": 393
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d.smali",
+        "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d"
+      },
+      "generationReused": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali",
+      "owner": "Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve;",
+      "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+      "generated": {
+        "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\generation\\smali\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Curve.smali",
+        "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+        "bytes": 2219
+      },
+      "consumer121": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Curve.smali",
+        "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+        "bytes": 2219
+      },
+      "consumer131": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Curve.smali",
+        "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5",
+        "bytes": 2219
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5.smali",
+        "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5"
+      },
+      "generationReused": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali",
+      "owner": "Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame;",
+      "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+      "generated": {
+        "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\generation\\smali\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Frame.smali",
+        "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+        "bytes": 5365
+      },
+      "consumer121": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Frame.smali",
+        "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+        "bytes": 5365
+      },
+      "consumer131": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow$Frame.smali",
+        "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69",
+        "bytes": 5365
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69.smali",
+        "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69"
+      },
+      "generationReused": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali",
+      "owner": "Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;",
+      "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+      "generated": {
+        "path": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\generation\\smali\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow.smali",
+        "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+        "bytes": 40704
+      },
+      "consumer121": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow.smali",
+        "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+        "bytes": 40704
+      },
+      "consumer131": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\sr\\LaneRibbonShadow.smali",
+        "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc",
+        "bytes": 40704
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc.smali",
+        "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc"
+      },
+      "generationReused": true
+    }
+  ],
+  "hosts": [
+    {
+      "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "kind": "host-hunks",
+      "version": "121",
+      "diff": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\diff\\121-EnvironmentData.diff",
+      "hunks": 4,
+      "oldMethodsUnchangedExcept": [
+        "method:ssLogDecisionPts(Ljava/lang/String;)V"
+      ],
+      "oldMethodsRetained": 23,
+      "unchangedLineBytesSha256": "e56c03818e4a061a91c93790d4b3119e967510fe77a83d5ec14c741218e6db27",
+      "beforeSha256": "e56c03818e4a061a91c93790d4b3119e967510fe77a83d5ec14c741218e6db27",
+      "afterSha256": "2329fd7c7f71ed0f9fdaf7062ceda8fab3b4f99e0d9790c1e26b4cab8e4e2b9f",
+      "before": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\integration\\before\\00-EnvironmentData.smali",
+      "after": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\integration\\after\\00-EnvironmentData.smali",
+      "bytes": 117975
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "kind": "host-hunks",
+      "version": "131",
+      "diff": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\diff\\131-EnvironmentData.diff",
+      "hunks": 4,
+      "oldMethodsUnchangedExcept": [
+        "method:ssLogDecisionPts(Ljava/lang/String;)V"
+      ],
+      "oldMethodsRetained": 34,
+      "unchangedLineBytesSha256": "76a81417add5bcd75f6c9db042f8ba47424cb7b791fb19d7cb645d8f2f617aca",
+      "beforeSha256": "76a81417add5bcd75f6c9db042f8ba47424cb7b791fb19d7cb645d8f2f617aca",
+      "afterSha256": "dc3a93221d81812ba7fe1cfd99251c787a84ffc0ced67af2844512824be70b28",
+      "before": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\integration\\before\\01-EnvironmentData.smali",
+      "after": "E:\\muwindown\\日志\\分析\\色带调研\\L实施准备\\integration\\after\\01-EnvironmentData.smali",
+      "bytes": 158097
+    }
+  ],
+  "defaultEnabled": false,
+  "liveIdentityConfiguration": false,
+  "OEMAlgorithmReplaced": false,
+  "geometricOutputSubmitted": false,
+  "unknown": [
+    "ID lifetime/epoch/target/adjacency",
+    "coordinate units/domain",
+    "atomic same frame/necessary pose",
+    "downstream object callback serialization",
+    "region renderer/clear/ACK"
+  ],
+  "ARTVerified": false,
+  "runtimeVerified": false,
+  "numericPlaybackVerified": false,
+  "performanceMeasured": false,
+  "fullBuild": false,
+  "releaseApproved": false
+}

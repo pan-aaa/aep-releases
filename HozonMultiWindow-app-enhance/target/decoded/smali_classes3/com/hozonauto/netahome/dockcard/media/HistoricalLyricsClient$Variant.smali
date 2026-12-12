@@ -24,7 +24,7 @@
 .method constructor <init>(Ljava/lang/String;Z)V
     .registers 3
 
-    .line 166
+    .line 750
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Variant;->text:Ljava/lang/String;

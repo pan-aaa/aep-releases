@@ -1,0 +1,30 @@
+--- smali_classes2/com/hozonauto/systemui/service/SystemUILibService$a.smali
++++ smali_classes2/com/hozonauto/systemui/service/SystemUILibService$a.smali
+@@ -29,3 +29,27 @@
+ 
+     return-void
+ .end method
++
++.method public onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
++    .locals 1
++
++    const v0, 0x4d5701
++
++    if-ne p1, v0, :sr_original_transaction
++
++    iget-object v0, p0, Lcom/hozonauto/systemui/service/SystemUILibService$a;->a:Lcom/hozonauto/systemui/service/SystemUILibService;
++
++    invoke-static {v0, p2, p3, p4}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->onDisplayControlTransact(Ljava/lang/Object;Landroid/os/Parcel;Landroid/os/Parcel;I)V
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :sr_original_transaction
++
++    invoke-super {p0, p1, p2, p3, p4}, Lc/g/e/a;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
++
++    move-result v0
++
++    return v0
++.end method

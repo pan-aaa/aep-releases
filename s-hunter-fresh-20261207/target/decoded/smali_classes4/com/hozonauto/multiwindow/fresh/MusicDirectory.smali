@@ -196,7 +196,7 @@
 .method private static activity(Landroid/content/Context;)Landroid/app/Activity;
     .locals 3
 
-    .line 488
+    .line 487
     const/4 v0, 0x0
 
     :goto_0
@@ -206,7 +206,7 @@
 
     if-ge v0, v1, :cond_3
 
-    .line 489
+    .line 488
     instance-of v1, p0, Landroid/app/Activity;
 
     if-eqz v1, :cond_0
@@ -215,7 +215,7 @@
 
     return-object p0
 
-    .line 490
+    .line 489
     :cond_0
     instance-of v1, p0, Landroid/content/ContextWrapper;
 
@@ -223,7 +223,7 @@
 
     return-object v2
 
-    .line 491
+    .line 490
     :cond_1
     move-object v1, p0
 
@@ -237,7 +237,7 @@
 
     return-object v2
 
-    .line 488
+    .line 487
     :cond_2
     add-int/lit8 v0, v0, 0x1
 
@@ -245,7 +245,7 @@
 
     goto :goto_0
 
-    .line 493
+    .line 492
     :cond_3
     return-object v2
 .end method
@@ -253,7 +253,7 @@
 .method private static availability(Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;)Ljava/lang/String;
     .locals 2
 
-    .line 496
+    .line 495
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/MusicDirectory$1;->$SwitchMap$com$hozonauto$multiwindow$fresh$MusicDiscovery$Availability:[I
 
     iget-object v1, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->availability:Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Availability;
@@ -266,36 +266,36 @@
 
     packed-switch v0, :pswitch_data_0
 
-    .line 503
+    .line 502
     const-string p0, "\u672c\u6b21\u67e5\u8be2\u5931\u8d25"
 
     return-object p0
 
-    .line 502
+    .line 501
     :pswitch_0
     const-string p0, "\u67e5\u8be2\u6743\u9650\u88ab\u62d2\u7edd"
 
     return-object p0
 
-    .line 501
+    .line 500
     :pswitch_1
     const-string p0, "\u6682\u4e0d\u53ef\u89c1\u6216\u672a\u5b89\u88c5"
 
     return-object p0
 
-    .line 500
+    .line 499
     :pswitch_2
     const-string p0, "\u76ee\u6807\u670d\u52a1\u672a\u58f0\u660e"
 
     return-object p0
 
-    .line 499
+    .line 498
     :pswitch_3
     const-string p0, "\u5e94\u7528\u6216\u670d\u52a1\u5df2\u505c\u7528"
 
     return-object p0
 
-    .line 497
+    .line 496
     :pswitch_4
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -323,7 +323,7 @@
 
     move-result-object v0
 
-    .line 498
+    .line 497
     iget-boolean p0, p0, Lcom/hozonauto/multiwindow/fresh/MusicDiscovery$Candidate;->permissionRequired:Z
 
     if-eqz p0, :cond_1
@@ -344,7 +344,7 @@
 
     move-result-object p0
 
-    .line 497
+    .line 496
     return-object p0
 
     :pswitch_data_0

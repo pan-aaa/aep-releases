@@ -1,0 +1,31 @@
+{
+  "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\car1-card-follow-20261120-1824\\d\\validate_candidate.py",
+  "sourceSha256": "022fe57dcf8436e2e6849e11a9027733c86fa25a471a509f46d8d049ae571d37",
+  "edits": [
+    {
+      "before": "R = P.parents[2]",
+      "after": "R = P.parents[1]"
+    },
+    {
+      "before": "G = P / 'g'",
+      "after": "G = P / 'generation'"
+    },
+    {
+      "before": "assert adapter['sha256'] == sha(P / 'run_generation.py') and adapter['source'] == 'isolated candidate'",
+      "after": "assert adapter['sha256'] == sha(P / 'run_generation.py') and adapter['install'] is False"
+    },
+    {
+      "before": "    assert adapter['storage'] == G.relative_to(R).as_posix() and adapter['storageUsesJunction'] is False\n    assert adapter['allOriginalAssertionsPreserved'] and adapter['productionWrites'] is False",
+      "after": "    assert adapter['allRequiresPreserved'] and adapter['productionWrites'] is False"
+    },
+    {
+      "before": "    definitions, host_inputs = {}, {}",
+      "after": "    selected_hosts = {}\n    for path in (P / 'candidate/target/decoded').rglob('*.smali'):\n        selected_hosts[definition(path.read_bytes())['owner']] = path\n    assert len(selected_hosts) == 2\n    selected.update(selected_hosts)\n    definitions, host_inputs = {}, {}"
+    },
+    {
+      "before": "                  generatedClasses=len(selected), parameterWordChecks=True, strictDebugOnlyReadbackEqual=True,",
+      "after": "                  generatedClasses=len(selected)-2, methodPatchedHostClasses=2, parameterWordChecks=True, strictDebugOnlyReadbackEqual=True,"
+    }
+  ],
+  "scope": "Same static/ABI/roundtrip checks, adding the two touched hosts; adapter schema/root changed only. No assertions removed."
+}

@@ -69,7 +69,15 @@ def process_token(pid):
     except ProcessLookupError:return None
 def slot_paths(root,value,build_id):
     c=settings(root);key,slot,identity=profile(value);token(build_id,key)
-    parent=absolute(c['stagingRoot']);stage=plain(parent/(key+'-'+build_id))
+    parent=absolute(c['stagingRoot']);layout=c.get('stagingLayout','legacy')
+    require(layout in ('legacy','package-batch-v1'),'Unknown staging layout')
+    if layout=='package-batch-v1':
+        package_key=c['stagingPackages'][key]
+        require(isinstance(package_key,str) and re.fullmatch('[a-z][a-z0-9-]{1,31}',package_key),'Invalid staging package key')
+        date_key,time_key=build_id.rsplit('-',2)[-2:]
+        stage=plain(parent/package_key/(date_key[2:]+'-'+time_key))
+    else:
+        stage=plain(parent/(key+'-'+build_id))
     return c,{'profile':key,'slot':slot,'enhancementId':identity,'buildId':build_id,
              'stage':str(stage),'control':str(stage/'control'),'evidence':str(stage/'evidence'),
              'outputParent':str(stage/'output'),'workspace':str(stage/'output'/(key+'-workspace')),'active':str(parent/'ACTIVE.json')}
@@ -86,7 +94,10 @@ def claim_slot(root,value,build_id,reference_root,recover=False):
         require(read(stage/'STATE.json')['buildId']==build_id,'Checkpoint differs')
     else:
         require(not recover and not stage.exists(),'Slot must be new; inspect orphan checkpoint explicitly')
-        stage.parent.mkdir(exist_ok=True);stage.mkdir();(stage/'evidence').mkdir();(stage/'output').mkdir()
+        budget=int(c.get('minimumFreeBytes',0));existing_parent=stage.parent
+        while not existing_parent.exists():existing_parent=existing_parent.parent
+        require(shutil.disk_usage(existing_parent).free>=budget,'Staging free-space budget not met')
+        stage.parent.mkdir(parents=True,exist_ok=True);stage.mkdir();(stage/'evidence').mkdir();(stage/'output').mkdir()
         save(stage/'STATE.json',{**s,'phase':'preparing','referenceRoot':str(reference),'cleanupApproved':False})
     save(active,{**s,'pid':os.getpid(),'processToken':process_token(os.getpid())})
     return s
@@ -895,17 +906,21 @@ def release_staging(root,value,build_id,receipt_path,receipt_sha):
 
 def retention_dry_run(root):
     """Two successful builds per actual target/profile/ID; never delete or retire baselines."""
-    index=read(absolute(root)/'out/CURRENT.json');groups={}
+    index=read(absolute(root)/'out/CURRENT.json');groups={};rows=[]
     require(index['schemaVersion']==1,'Current index schema differs')
+    explicit_current=set(index.get('currentByTargetProfile',{}).values())
     for row in index['successfulBuilds']:
-        require(row['accepted'] is True,'Index contains unaccepted build')
+        if row.get('accepted') is False and row.get('testOnly') is True:
+            rows.append({'baseTarget':row['baseTarget'],'profile':row['profile'],'enhancementId':row['enhancementId'],'buildId':row['buildId'],
+                         'decision':'hold-test-only','files':[artifact['path'] for artifact in row['artifacts']],'deleteApproved':False})
+            continue
+        require(row.get('accepted') is True and row.get('testOnly') is not True,'Index contains unknown or conflicting acceptance state')
         key=(row['baseTarget']['target'],row['baseTarget']['stockApkSha256'],row['profile'],row['enhancementId'])
         groups.setdefault(key,[]).append(row)
-    rows=[]
     for key,items in groups.items():
         for n,row in enumerate(sorted(items,key=lambda r:datetime.fromisoformat(r['successfulAt']),reverse=True)):
             baseline=row.get('activeBaseline') or row.get('activeConsumers')
-            decision='keep-latest-two' if n<2 else ('keep-baseline-or-active-consumer' if baseline else ('hold-baseline-assessment-pending' if not row.get('baselineAssessed') else ('eligible-for-cleanup-review' if row.get('archiveRestoreVerified') else 'hold-missing-archive-restore')))
+            decision='keep-explicit-current' if row['buildId'] in explicit_current else ('keep-latest-two' if n<2 else ('keep-baseline-or-active-consumer' if baseline else ('hold-baseline-assessment-pending' if not row.get('baselineAssessed') else ('eligible-for-cleanup-review' if row.get('archiveRestoreVerified') else 'hold-missing-archive-restore'))))
             rows.append({'baseTarget':row['baseTarget'],'profile':row['profile'],'enhancementId':row['enhancementId'],'buildId':row['buildId'],'decision':decision,
                          'files':[x['path'] for x in row['artifacts']],'deleteApproved':False})
     return {'status':'dry-run-no-deletion','successWindow':2,'groups':len(groups),'builds':rows,'boundary':'Remote restore and actual consumers must be independently reconfirmed by original cleanup writer. Unknown baselines remain held.'}

@@ -1,0 +1,10 @@
+{
+  "target": "10.66.40.10:35555",
+  "package": "com.hozonauto.systemui",
+  "originalApk": "E:\\muwindown\\状态栏增强\\基线\\1.2.1\\original.apk",
+  "sha256": "e9ef9f651804c05c1a3d2e24575c15e6eed2f8ce18abe719f0e9eade7b0208a7",
+  "devicePath": "/system/priv-app/HozonSystemUI/HozonSystemUI.apk",
+  "method": "Use original enhancement controller to remove only this test enhancement, verify original hash and statusbar. No raw system overwrite or manual mount.",
+  "installed": false,
+  "restartScope": "Only target SystemUI process when stationary and required after accepted enhancement; no vehicle/whole-device restart."
+}

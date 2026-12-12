@@ -1,0 +1,13 @@
+--- smali_classes2/c/g/e/a.smali
++++ smali_classes2/c/g/e/a.smali
+@@ -111,6 +111,10 @@
+     .line 11
+     :cond_1
+     iget-object p1, p1, Lcom/hozonauto/systemui/service/SystemUILibService$a;->a:Lcom/hozonauto/systemui/service/SystemUILibService;
++
++    invoke-static {p1, v4}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->onLegacyDisplayRequest(Ljava/lang/Object;Z)V
++
++    nop
+ 
+     .line 12
+     iget-object p1, p1, Lcom/hozonauto/systemui/service/SystemUILibService;->a:Lcom/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl;

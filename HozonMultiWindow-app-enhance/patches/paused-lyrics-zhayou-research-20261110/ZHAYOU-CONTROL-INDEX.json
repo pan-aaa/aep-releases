@@ -1,0 +1,564 @@
+[
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lin;",
+    "methods": [
+      {
+        "method": "s(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "021c: const-string v1, \"favorites\" // string@3b6a"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lii1;",
+    "methods": [
+      {
+        "method": "s(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "0085: const-string v14, \"favorite\" // string@3b68"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lu35;",
+    "methods": [
+      {
+        "method": "onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z",
+        "hits": [
+          "0479: const-string v0, \"setRatingWithMediaId(): Ignoring empty mediaId\" // string@492a"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lhx4;",
+    "methods": [
+      {
+        "method": "G(I)V",
+        "hits": [
+          "000d: const-string v2, \"The controller is not connected. Ignoring setRepeatMode().\" // string@2fb2"
+        ]
+      },
+      {
+        "method": "l(Z)V",
+        "hits": [
+          "000d: const-string v2, \"The controller is not connected. Ignoring setShuffleMode().\" // string@2fb3"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lp72;",
+    "methods": [
+      {
+        "method": "o(Luz4;)V",
+        "hits": [
+          "0012: invoke-virtual {v2, v0}, Landroid/media/session/MediaSession;.setRatingType:(I)V // method@0595",
+          "0024: invoke-virtual {v0, v2}, Landroid/media/session/MediaSession;.setRatingType:(I)V // method@0595"
+        ]
+      },
+      {
+        "method": "r(I)V",
+        "hits": [
+          "0034: const-string v4, \"Dead object in setRepeatMode.\" // string@0af2"
+        ]
+      },
+      {
+        "method": "s(Z)V",
+        "hits": [
+          "0032: const-string v4, \"Dead object in setShuffleMode.\" // string@0af3"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Ld15;",
+    "methods": [
+      {
+        "method": "onSetRating(Landroid/media/Rating;)V",
+        "hits": [
+          "name          : 'onSetRating'",
+          "[279114] d15.onSetRating:(Landroid/media/Rating;)V"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lr27;",
+    "methods": [
+      {
+        "method": "N(Ljava/lang/String;Ljava/lang/String;Lxb1;)Ljava/lang/Object;",
+        "hits": [
+          "0079: const-string v4, \"favorite_songs\" // string@3b69",
+          "008c: const-string v14, \"profile:favorites\" // string@4658"
+        ]
+      },
+      {
+        "method": "s(Ljava/lang/String;Ljava/lang/String;Lxb1;)Ljava/lang/Object;",
+        "hits": [
+          "0040: const-string v10, \"profile:favorites\" // string@4658",
+          "0068: const-string v7, \"qq favorite songs require uin cookie\" // string@46b7"
+        ]
+      },
+      {
+        "method": "t(Ljava/lang/String;Ljava/lang/String;Lwb1;)Ljava/lang/Object;",
+        "hits": [
+          "0062: const-string v11, \"profile:favorites\" // string@4658"
+        ]
+      },
+      {
+        "method": "x0(Ljava/lang/String;Ljava/lang/String;Lxb1;)Ljava/io/Serializable;",
+        "hits": [
+          "005d: const-string v10, \"profile:favorites\" // string@4658"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Ljk8;",
+    "methods": [
+      {
+        "method": "e0(Ljava/lang/String;Ljava/lang/String;Lxb1;)Ljava/lang/Object;",
+        "hits": [
+          "007a: const-string v7, \",\\\"media_type\\\":\\\"track\\\",\\\"queue_type\\\":\\\"favorite_track_playlist\\\",\\\"scene_name\\\":\\\"library\\\"}\" // string@0584"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Ld13;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "001b: const-string v2, \", localFavorites=\" // string@043a",
+          "0024: const-string v1, \", remoteFavorites=\" // string@04c7"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Loz8;",
+    "methods": [
+      {
+        "method": "b(Lxb1;Ljava/util/List;Z)Ljava/lang/Object;",
+        "hits": [
+          "0028: const-string v9, \"favorite\" // string@3b68",
+          "0289: const-string v19, \"favorite\" // string@3b68"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lgy8;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "001d: const-string v2, \", favoritesCount=\" // string@03c0"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Lv19;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "004e: const-string v1, \", favoritesCount=\" // string@03c0"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes-all-dexdump.txt",
+    "class": "Ldk5;",
+    "methods": [
+      {
+        "method": "<init>(Landroid/app/Application;)V",
+        "hits": [
+          "025b: const-string v3, \"favorite\" // string@3b68"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "La55;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "000c: const-string v1, \", favorites=\" // string@0489"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lai7;",
+    "methods": [
+      {
+        "method": "d(Lxz9;)Ljava/lang/String;",
+        "hits": [
+          "0008: const-string v1, \"favorites\" // string@57fa"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lma6;",
+    "methods": [
+      {
+        "method": "E(Landroid/content/Context;Landroid/content/res/Resources;Landroid/content/res/Resources$Theme;Landroid/util/AttributeSet;Landroid/animation/ObjectAnimator;Lorg/xmlpull/v1/XmlPullParser;)Landroid/animation/ValueAnimator;",
+        "hits": [
+          "00d1: invoke-virtual {v1, v7}, Landroid/animation/ValueAnimator;.setRepeatMode:(I)V // method@03f5"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Len;",
+    "methods": [
+      {
+        "method": "b(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "011a: const-string v0, \"favorites\" // string@57fa"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lgf5;",
+    "methods": [
+      {
+        "method": "b(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "0006: const-string v2, \"favorite\" // string@57f9"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lit0;",
+    "methods": [
+      {
+        "method": "D()Lay2;",
+        "hits": [
+          "000a: const-string v2, \"Filled.Favorite\" // string@1160"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lh09;",
+    "methods": [
+      {
+        "method": "g(Lo19;)Ljava/lang/String;",
+        "hits": [
+          "0026: const-string v2, \"\\n--favorites--\\n\" // string@002b"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lig4;",
+    "methods": [
+      {
+        "method": "s(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "04cb: const-string v3, \"favorite\" // string@57f9"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lio/neta/music/widget/FavoriteCallback;",
+    "methods": [
+      {
+        "method": "a(Landroid/content/Context;Ljk5;Lwb1;)Ljava/lang/Object;",
+        "hits": [
+          "#0              : (in Lio/neta/music/widget/FavoriteCallback;)",
+          "[5c4244] io.neta.music.widget.FavoriteCallback.a:(Landroid/content/Context;Ljk5;Lwb1;)Ljava/lang/Object;",
+          "0017: invoke-direct {v5, v3, v6}, Lu72;.<init>:(Lio/neta/music/widget/FavoriteCallback;Lxb1;)V // method@8306",
+          "0x0000 - 0x004d reg=3 this Lio/neta/music/widget/FavoriteCallback;"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lm19;",
+    "methods": [
+      {
+        "method": "<clinit>()V",
+        "hits": [
+          "0029: const-string v2, \"favorites\" // string@57fa"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lmv4;",
+    "methods": [
+      {
+        "method": "onConnected()V",
+        "hits": [
+          "name          : 'onConnected'",
+          "[3a228c] mv4.onConnected:()V"
+        ]
+      },
+      {
+        "method": "onConnectionFailed()V",
+        "hits": [
+          "name          : 'onConnectionFailed'",
+          "[3a2480] mv4.onConnectionFailed:()V"
+        ]
+      },
+      {
+        "method": "onConnectionSuspended()V",
+        "hits": [
+          "name          : 'onConnectionSuspended'",
+          "[3a24a8] mv4.onConnectionSuspended:()V"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lmz9;",
+    "methods": [
+      {
+        "method": "<init>(Lio/neta/music/MyMusicApp;)V",
+        "hits": [
+          "0066: const-string v11, \"favorite\" // string@57f9"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lo19;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "001e: const-string v1, \", favorites=\" // string@0489"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Loc6;",
+    "methods": [
+      {
+        "method": "B(Landroid/content/Intent;)Lb1a;",
+        "hits": [
+          "00de: const-string v5, \"favorites\" // string@57fa"
+        ]
+      },
+      {
+        "method": "w(Landroid/content/Context;Lb1a;)Landroid/content/Intent;",
+        "hits": [
+          "0062: const-string v4, \"favorites\" // string@57fa"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lq0a;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "0000: const-string v0, \"Favorites\" // string@112e"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lts0;",
+    "methods": [
+      {
+        "method": "G()Lay2;",
+        "hits": [
+          "0015: const-string v2, \"Filled.FavoriteBorder\" // string@1161"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lu72;",
+    "methods": [
+      {
+        "method": "tLio/neta/music/widget/FavoriteCallback;",
+        "hits": [
+          "type          : 'Lio/neta/music/widget/FavoriteCallback;'"
+        ]
+      },
+      {
+        "method": "<init>(Lio/neta/music/widget/FavoriteCallback;Lxb1;)V",
+        "hits": [
+          "type          : '(Lio/neta/music/widget/FavoriteCallback;Lxb1;)V'",
+          "[28dd50] u72.<init>:(Lio/neta/music/widget/FavoriteCallback;Lxb1;)V",
+          "0000: iput-object v1, v0, Lu72;.t:Lio/neta/music/widget/FavoriteCallback; // field@690d",
+          "0x0000 - 0x0006 reg=1 (null) Lio/neta/music/widget/FavoriteCallback;"
+        ]
+      },
+      {
+        "method": "s(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "0009: iget-object v2, v1, Lu72;.t:Lio/neta/music/widget/FavoriteCallback; // field@690d",
+          "000c: invoke-virtual {v2, v0, v0, v1}, Lio/neta/music/widget/FavoriteCallback;.a:(Landroid/content/Context;Ljk5;Lwb1;)Ljava/lang/Object; // method@3a2d"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Luz8;",
+    "methods": [
+      {
+        "method": "<clinit>()V",
+        "hits": [
+          "0009: const-string v2, \"io.neta.music.data.sync.SyncFavorite\" // string@5ede"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Luz9;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "0000: const-string v0, \"Favorites\" // string@112e"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lvv4;",
+    "methods": [
+      {
+        "method": "b(Ljava/lang/String;ILandroid/os/Bundle;)Lt25;",
+        "hits": [
+          "00e0: const-string v4, \"Couldn't get a result from onConnect\" // string@0ebd"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lwz8;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "0004: const-string v2, \"SyncFavorite(key=\" // string@451b"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lx16;",
+    "methods": [
+      {
+        "method": "a(Lz16;Lyz9;FLkl2;II)V",
+        "hits": [
+          "0063: const-class v5, Lio/neta/music/widget/FavoriteCallback; // type@0e8b"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lxr1;",
+    "methods": [
+      {
+        "method": "a()Ljava/lang/Object;",
+        "hits": [
+          "0083: const-string v0, \"favorites\" // string@57fa"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Ly16;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "0016: const-string v1, \", favorite=\" // string@0488"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lz16;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "0016: const-string v1, \", favorite=\" // string@0488"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lz;",
+    "methods": [
+      {
+        "method": "s(Ljava/lang/Object;)Ljava/lang/Object;",
+        "hits": [
+          "030d: const-string v15, \"favorite\" // string@57f9"
+        ]
+      }
+    ]
+  },
+  {
+    "dex": "zhayou-classes2-all-dexdump.txt",
+    "class": "Lzx8;",
+    "methods": [
+      {
+        "method": "toString()Ljava/lang/String;",
+        "hits": [
+          "000c: const-string v1, \", favorites=\" // string@0489"
+        ]
+      }
+    ]
+  }
+]

@@ -23,6 +23,10 @@
 
 .field final flow:J
 
+.field volatile lyricAttempt:I
+
+.field volatile lyricProvider:I
+
 .field final observation:J
 
 .field final observedTrack:J
@@ -40,7 +44,7 @@
 .method private constructor <init>(IJJJJ)V
     .registers 29
 
-    .line 88
+    .line 191
     const-wide/16 v16, 0x0
 
     const/16 v18, 0x0
@@ -65,17 +69,17 @@
 
     invoke-direct/range {v0 .. v18}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJJJJJI)V
 
-    .line 89
+    .line 192
     return-void
 .end method
 
 .method private constructor <init>(IJJJJJJJJI)V
     .registers 19
 
-    .line 91
+    .line 194
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 92
+    .line 195
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->slot:I
 
     iput-wide p2, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->selection:J
@@ -86,7 +90,7 @@
 
     iput-wide p8, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->request:J
 
-    .line 93
+    .line 196
     iput-wide p10, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->desktop:J
 
     iput-wide p12, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->card:J
@@ -101,14 +105,14 @@
 
     iput p1, p0, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->origin:I
 
-    .line 94
+    .line 197
     return-void
 .end method
 
 .method synthetic constructor <init>(IJJJJJJJJILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
     .registers 20
 
-    .line 82
+    .line 184
     invoke-direct/range {p0 .. p18}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJJJJJI)V
 
     return-void
@@ -117,7 +121,7 @@
 .method synthetic constructor <init>(IJJJJLcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1;)V
     .registers 11
 
-    .line 82
+    .line 184
     invoke-direct/range {p0 .. p9}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;-><init>(IJJJJ)V
 
     return-void

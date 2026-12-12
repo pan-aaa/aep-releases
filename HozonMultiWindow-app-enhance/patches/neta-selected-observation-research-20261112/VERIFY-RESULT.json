@@ -1,0 +1,19 @@
+{
+  "mode": "read-only-verify",
+  "ok": true,
+  "exit_code": 0,
+  "terminal_chunk": "feeec0",
+  "seal_sha256": "a5f26c7ebb8665a7e56b6073efe2e2b3f392cac9f90f73d478a040c62dc1c901",
+  "files": 165,
+  "bytes": 35100362,
+  "errors": [],
+  "pinned_inputs": 76,
+  "apk_dex_entries": 6,
+  "reader_commands": 6,
+  "dexdump_class_blocks": 27,
+  "compact_instruction_anchors": 28523,
+  "retained_music_diag_target": 666,
+  "retained_follow_all": 274,
+  "verification_command": "E:/WorkBuddy/resources/vendor/python/python.exe -X utf8 -B E:/muwindown/HozonMultiWindow-app-enhance/patches/neta-selected-observation-research-20261112/tools/seal_research.py verify",
+  "note": "Receipt transcribed from the successful tool output; this receipt is explicitly excluded from the sealed content manifest."
+}

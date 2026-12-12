@@ -1,0 +1,29 @@
+
+METHOD run()V
+--- v213
++++ v216
+@@ -2,10 +2,10 @@
+ registers     : 5
+ ins           : 1
+ outs          : 1
+-insns size    : 29 16-bit code units
++insns size    : 30 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$100:()Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+ 0003: move-result-object v0
+-0004: if-eqz v0, 0019 // +0015
++0004: if-eqz v0, 001a // +0016
+ 0006: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$200:()J
+ 0009: move-result-wide v0
+ 000a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$300:()Ljava/util/concurrent/atomic/AtomicLong;
+@@ -13,7 +13,8 @@
+ 000e: invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+ 0011: move-result-wide v2
+ 0012: cmp-long v0, v0, v2
+-0014: if-eqz v0, 0019 // +0005
+-0016: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$500:()V
+-0019: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-001c: return-void+0014: if-eqz v0, 001a // +0006
++0016: const/4 v0, #int 1 // #1
++0017: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.access$500:(I)V
++001a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
++001d: return-void

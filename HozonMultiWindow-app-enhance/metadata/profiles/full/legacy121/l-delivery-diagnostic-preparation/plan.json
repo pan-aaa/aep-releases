@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "purpose": "package-assembly",
+  "targetBase": "stock-30814-2bed85df",
+  "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+  "featureProfile": "full",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "target": "stock-30814-full",
+  "productVersion": "套餐一（色带+三方音源及歌词）",
+  "enhancementRevision": "r121-full-music050000-sr220100-20261130",
+  "reviewed": false,
+  "releaseReady": false,
+  "runtimeVerified": false,
+  "previousRecord": null,
+  "previousEnhancedRelease": null,
+  "oemComparisonRecord": {
+    "path": "metadata/baselines/stock-30814-2bed85df-oem.json",
+    "sha256": "c1d1a4cf0d3e5d89003caf926fbc2c956bdaef6780c67a14ef1822a25c4c8cc3"
+  },
+  "featureGeneration": {
+    "directory": "E:/muwindown/.work/oldfull/output/full-collection-workspace/.work/feature-generation-bzs7uz25",
+    "report": "E:/muwindown/.work/oldfull/output/full-collection-workspace/.work/feature-generation-bzs7uz25/report.json",
+    "reportSha256": "ed28eecb4875029158cd5a99303d34d9fef3710c0318d47492976c7a8904edc2"
+  },
+  "featureGenerationConfiguration": {
+    "path": "E:/muwindown/.work/oldfull/output/full-collection-workspace/metadata/feature-generation.json",
+    "sha256": "3f463fed5681e685d46a7459b8f0562e8be58a598798f2724e2e61747e96866c"
+  },
+  "featureReception": {
+    "path": "E:/muwindown/.work/oldfull/control/FEATURE-RECEPTION.json",
+    "sha256": "35455be0c03c869159d691da347d432f18f58be3463c163d4dadb21406ca73ed",
+    "bytes": 1551
+  },
+  "generatedMap": {
+    "path": "E:/muwindown/.work/oldfull/control/feature-installed-targets.json",
+    "sha256": "5fd0612e0747722d166007b41b69ab43d5b54d647fe3665eaca0159fc92eed66",
+    "bytes": 46111
+  },
+  "packageFeatureAcceptance": null,
+  "packageLoggingAcceptance": null,
+  "vehicleSystemContract": {
+    "approved": false,
+    "carCode": "5",
+    "firmware": null,
+    "systemTarget": "ep32-1.2.1"
+  },
+  "selectedGeneratedMap": {
+    "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/generated-target-map.json",
+    "sha256": "e5411ce880946726c2bfb881ad440db283346d5c77a232a4b8b00156d311a2c8",
+    "count": 288,
+    "meaning": "17-owner delivery observation over accepted C and disabled ribbon shadow"
+  },
+  "maintenanceGenerationDelta": {
+    "path": "metadata/feature-increments/l-delivery-diagnostic-preparation/source-delta.json",
+    "sha256": "f9489d73131d865a62b15c24819436a060ea3e286f6a878f7eddf726d73477d9"
+  },
+  "parentPlan": {
+    "path": "metadata/profiles/full/legacy121/l-ribbon-shadow-preparation/plan.json",
+    "sha256": "410fb209b97d66a20a36c891fc3b40bef59a72e87deefad7ccca97b2502a6ab8"
+  },
+  "parentMaintenanceGenerationDelta": {
+    "path": "metadata/feature-increments/l-ribbon-shadow-preparation/source-delta.json",
+    "sha256": "68db3268716d81a6d6122b39adc4130eddedceb2d0887894ac59606deb57de58"
+  },
+  "inheritedHistoricalReleaseIdentity": {
+    "buildId": "multiwindow-full-stock30814-20261130-153600",
+    "declaredBuildTime": "2026-11-30 15:36:00"
+  },
+  "sourcePreparationOnly": true,
+  "shadowDefaultEnabled": false,
+  "geometricOutputReady": false,
+  "ADASRootCause": "unknown",
+  "diagnosticSource": {
+    "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+    "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+  }
+}

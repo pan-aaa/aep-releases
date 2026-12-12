@@ -3,7 +3,7 @@
 .source "MusicCardPanel.java"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/view/View$OnClickListener;
 
 
 # annotations
@@ -20,13 +20,22 @@
 # instance fields
 .field final synthetic this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
 
+.field final synthetic val$manage:Ljava/lang/Runnable;
+
 
 # direct methods
-.method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)V
+.method constructor <init>(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;Ljava/lang/Runnable;)V
     .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
 
-    .line 35
+    .line 55
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+
+    iput-object p2, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$1;->val$manage:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -35,21 +44,13 @@
 
 
 # virtual methods
-.method public run()V
-    .locals 4
+.method public onClick(Landroid/view/View;)V
+    .locals 0
 
-    .line 35
-    iget-object v0, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$1;->this$0:Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;
+    .line 56
+    iget-object p1, p0, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel$1;->val$manage:Ljava/lang/Runnable;
 
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;->access$000(Lcom/hozonauto/multiwindow/fresh/MusicCardPanel;)Lcom/hozonauto/multiwindow/fresh/MusicPlayback;
-
-    move-result-object v0
-
-    const/4 v1, 0x1
-
-    const-wide/16 v2, 0x0
-
-    invoke-virtual {v0, v1, v2, v3}, Lcom/hozonauto/multiwindow/fresh/MusicPlayback;->command(IJ)V
+    invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
     return-void
 .end method

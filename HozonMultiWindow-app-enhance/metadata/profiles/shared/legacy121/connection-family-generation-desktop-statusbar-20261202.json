@@ -1,0 +1,198 @@
+{
+  "kind": "legacy-sr-ui-connection-family-generation",
+  "finishedAt": "2026-12-02T02:43:09.876+08:00",
+  "attemptFacts": [
+    "Java compile exit 0; D8 exit 0 (classes.dex 20,912 bytes); RuntimeDex readback exit 0 (17 expected owners, compile-only CarConfig stub absent)."
+  ],
+  "minApi": 28,
+  "inputs": [
+    {
+      "path": "metadata/profiles/shared/legacy121/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+      "sha256": "ae44e767ec022da0fc484f547bd5bcb0021da586bfe57b6a66e6e191b4fd278c"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\sr-first-button-source-r2-20261128\\connection-fix\\test\\com\\hozonauto\\commonbase\\utils\\CarConfig.java",
+      "sha256": "e82be95e94d785d1807ea09a3f0ee1e111f68ca03c181764355f42ee93b2803a"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\version-portability\\decoded\\smali_classes2\\com\\hozonauto\\commonbase\\utils\\CarConfig.smali",
+      "sha256": "70e7388897e4a6d1681be68cb823f3eb1260d0c2a397c3f4d1e4c1f3a5339808"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\RuntimeDex.java",
+      "sha256": "24f62540de6dd3e46938dfa20ed7bc2fb6c13c1efc21f3e0972c9df93c315c48"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    }
+  ],
+  "classCount": 17,
+  "outputOwnerCount": 17,
+  "compiledDexOwnerClosureEqual": true,
+  "compileOnlyStubInDex": false,
+  "outputs": [
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
+      "sha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e",
+      "bytes": 74956
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
+      "sha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec",
+      "bytes": 980
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
+      "sha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760",
+      "bytes": 6210
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
+      "sha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11",
+      "bytes": 855
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
+      "sha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a",
+      "bytes": 4977
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
+      "sha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58",
+      "bytes": 1963
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
+      "sha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063",
+      "bytes": 1981
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
+      "sha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792",
+      "bytes": 3409
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
+      "sha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33",
+      "bytes": 2251
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
+      "sha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02",
+      "bytes": 1073
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
+      "sha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f",
+      "bytes": 7268
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
+      "sha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3",
+      "bytes": 12486
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
+      "sha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07",
+      "bytes": 3059
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
+      "sha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011",
+      "bytes": 10626
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
+      "sha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf",
+      "bytes": 4178
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
+      "sha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41",
+      "bytes": 1428
+    },
+    {
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request;",
+      "sourcePath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
+      "providerPath": "metadata/profiles/shared/legacy121/providers/d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
+      "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
+      "sha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a",
+      "bytes": 2660
+    }
+  ],
+  "dex": {
+    "path": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-d8/classes.dex",
+    "sha256": "66628b2bef434e8c080a0b712b31b04c317f28c6f87e993a1296b83545f7ebc3"
+  },
+  "productionInstalled": false,
+  "deviceVerified": false,
+  "previousGeneration": {
+    "path": "metadata/profiles/shared/legacy121/connection-family-generation.json",
+    "sha256": "2b4e9634edfa1064c439a30ba6264e82b17d613b67a8c8384fa9c1a73bf70f06"
+  }
+}

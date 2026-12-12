@@ -19,7 +19,7 @@ import java.util.UUID;
 /** Enum/numeric diagnostics only; bounded logcat and asynchronous local retention. */
 public final class Diagnostic {
     public static final String TAG = "SFeatureDiag";
-    public static final String BUILD = "s-hunter-route-a-r2.2-20261212";
+    public static final String BUILD = "s-hunter-route-a-r2.3-20261212";
     public static final int MAX_BYTES = 768;
     public static final long WINDOW_MS = 1000;
     public static final int GLOBAL_BURST = 32;
@@ -37,7 +37,7 @@ public final class Diagnostic {
         manager_open, manager_close, stale_result, button_create, ui_submit, ui_draw,
         operation_end, export_start, export_end, remote_gate, remote_request, remote_result, remote_observation,
         indicator_clean, layout_measure, layout_commit, layout_draw, layout_visibility,
-        ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure
+        ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure, ribbon_display
     }
     public enum Result { requested, queued, observed, saved, failed, skipped, unknown, unsupported }
     public enum Reason {
@@ -149,6 +149,14 @@ public final class Diagnostic {
     }
 
     private static long ribbonFrame;
+
+    public static synchronized void ribbonDisplay(int pilot, int nnp, int projected) {
+        try {
+            emit(Module.sr_ribbon, Feature.ribbon, Event.ribbon_display, Result.requested,
+                    Reason.submitted_unobserved, Source.sr, -1, -1, -1, -1, 0, -1,
+                    ribbonFrame, -1, new int[] { pilot, nnp, projected });
+        } catch (Throwable ignored) { }
+    }
 
     public static synchronized long ribbonBegin(boolean initialized, boolean present) {
         try {

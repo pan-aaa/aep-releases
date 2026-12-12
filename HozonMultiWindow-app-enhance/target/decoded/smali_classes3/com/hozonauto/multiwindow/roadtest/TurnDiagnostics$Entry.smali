@@ -94,7 +94,7 @@
 
     .line 203
     :try_start_0
-    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssDiagnosticCounters()[J
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLogcatCountersBeforeDispatch()Ljava/lang/String;
 
     move-result-object v0
 
@@ -170,7 +170,7 @@
     .line 206
     iget-boolean v3, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;->tuple:Z
     :try_end_4b
-    .catchall {:try_start_0 .. :try_end_4b} :catchall_176
+    .catchall {:try_start_0 .. :try_end_4b} :catchall_153
 
     const-string v4, "unknown"
 
@@ -439,45 +439,7 @@
 
     move-result-object v2
 
-    const-string v3, " io_failures_before="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const/4 v3, 0x0
-
-    aget-wide v3, v0, v3
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " lock_contentions_before="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const/4 v3, 0x1
-
-    aget-wide v3, v0, v3
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, " rotations_before="
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const/4 v3, 0x2
-
-    aget-wide v3, v0, v3
-
-    invoke-virtual {v2, v3, v4}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v0
 
@@ -493,13 +455,13 @@
 
     .line 204
     invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssLog(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_175
-    .catchall {:try_start_4f .. :try_end_175} :catchall_176
+    :try_end_152
+    .catchall {:try_start_4f .. :try_end_152} :catchall_153
 
-    .line 216
-    goto :goto_17e
+    .line 215
+    goto :goto_15b
 
-    :catchall_176
+    :catchall_153
     move-exception v0
 
     iget-object v0, p0, Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;->owner:Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;
@@ -508,7 +470,7 @@
 
     invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;->incrementAndGet()J
 
-    .line 217
-    :goto_17e
+    .line 216
+    :goto_15b
     return-void
 .end method

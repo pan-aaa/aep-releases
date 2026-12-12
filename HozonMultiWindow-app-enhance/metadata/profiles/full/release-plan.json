@@ -4164,11 +4164,11 @@
     },
     {
       "path": "scripts/package_lifecycle.py",
-      "sha256": "4d9e22e7a97f5ef49a6b3ca59aee9c0908627297ceed166ba064b08c5820c0eb"
+      "sha256": "0da780620c20b2d1675fa8c812121832f0c6ee1aa92bc9637e3bcbddcf4e2e58"
     },
     {
       "path": "metadata/package-lifecycle.json",
-      "sha256": "8232b1e3175352c93e783530adc6a9c4b28b35ec66dbbe9a8590b1f427bb9410"
+      "sha256": "5f39f567df9865f1cefd96764f9ddeac76989c0514338f65242a57be2ffe626c"
     }
   ],
   "sourceLayoutMigration": {

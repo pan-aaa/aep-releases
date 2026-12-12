@@ -1,0 +1,56 @@
+[
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "entry": "classes.dex",
+    "snapshot": "inputs/oem-dex/classes.dex",
+    "sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27",
+    "bytes": 6978400,
+    "retained": "E:\\muwindown\\.tmp_ep40\\classes.dex",
+    "retained_equal": false
+  },
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "entry": "classes2.dex",
+    "snapshot": "inputs/oem-dex/classes2.dex",
+    "sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c",
+    "bytes": 2016460,
+    "retained": "E:\\muwindown\\.tmp_ep40\\classes2.dex",
+    "retained_equal": false
+  },
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "entry": "classes3.dex",
+    "snapshot": "inputs/oem-dex/classes3.dex",
+    "sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592",
+    "bytes": 5138488,
+    "retained": "E:\\muwindown\\.tmp_ep40\\classes3.dex",
+    "retained_equal": false
+  },
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk",
+    "entry": "classes.dex",
+    "snapshot": "inputs/zhayou-dex/classes.dex",
+    "sha256": "b1a4111c81e168e76fa4747b35c742f205894f69e60bb5606a86ad616e5addb1",
+    "bytes": 3956912,
+    "retained": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes.dex",
+    "retained_equal": true
+  },
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk",
+    "entry": "classes2.dex",
+    "snapshot": "inputs/zhayou-dex/classes2.dex",
+    "sha256": "08fdf5e8ec16969f6d08eb607378aca1d295b9770f702baa31167d8b6b78626c",
+    "bytes": 7118948,
+    "retained": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes2.dex",
+    "retained_equal": true
+  },
+  {
+    "apk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk",
+    "entry": "classes3.dex",
+    "snapshot": "inputs/zhayou-dex/classes3.dex",
+    "sha256": "e93dcb0adf28a9d0386d5dea1c703ed1cdf3bccbe7ba520ed83eee119196800f",
+    "bytes": 615284,
+    "retained": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou\\classes3.dex",
+    "retained_equal": true
+  }
+]

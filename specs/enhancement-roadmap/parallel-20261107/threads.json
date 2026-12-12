@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-07",
+  "timezone": "Asia/Shanghai",
+  "coordinatorThreadId": "01a1b3c4-239e-7ee1-9341-14ede327f2ed",
+  "integrationThreadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+  "integrationHostId": "local",
+  "projectId": "fb5bfc16-45c6-4e2d-af51-bea491347013",
+  "plan": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/plan.md",
+  "threads": [
+    {
+      "key": "lyrics",
+      "title": "歌词模块并行开发",
+      "threadId": "01a1b3d0-c0ca-78b0-9173-cc1e631579d6",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/lyrics",
+      "dispatchState": "completed_qq_candidate_offline_verified_runtime_identity_and_authorization_open"
+    },
+    {
+      "key": "broadcast-ui",
+      "title": "广播与原厂开关核验",
+      "threadId": "01a1b3d0-c86f-7142-a37a-e6c906a382ff",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/broadcast-ui",
+      "dispatchState": "idle_two_date_only_replies_task_reassigned_to_verification"
+    },
+    {
+      "key": "geometry-lcc",
+      "title": "几何与 LCC 显示链核验",
+      "threadId": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/geometry-lcc",
+      "dispatchState": "completed_consumer_short_slice_report_read_missing_materials_open",
+      "latestTurnId": "01a1b9d8-3d93-7961-875a-d0f398c7970d",
+      "latestCursor": "5634b78c-943f-4bc4-a200-cd450e1f4936:8",
+      "latestConfirmedAt": "2026-11-08T14:49:26+08:00",
+      "currentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\consumer-short-20261108"
+    },
+    {
+      "key": "verification",
+      "title": "采集包独立验收",
+      "threadId": "01a1b3d0-da86-7840-a753-934f8b12edea",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/verification",
+      "dispatchState": "active_execution_confirmed",
+      "incidentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\independent-review",
+      "reviewReceipt": "lyrics-incident-20261108/COORDINATOR-REVIEW.md",
+      "latestTurnId": "01a1b9c4-8bee-7011-bc84-8188dc63b652",
+      "latestCursor": "a5eb3432-d4f4-4b3b-b4db-9f30446b50f7:15",
+      "latestConfirmedAt": "2026-11-08T15:08:42+08:00",
+      "currentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\verification\\staged-car1-20261108"
+    },
+    {
+      "key": "third-party-lyrics",
+      "title": "第三方音乐歌词接入调研",
+      "threadId": "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/third-party-lyrics",
+      "dispatchState": "active_execution_confirmed",
+      "latestTurnId": "01a1b9c5-213a-7a23-ae45-c9dc4452c9aa",
+      "latestCursor": "535f014e-4466-45d4-8f69-173837cc2e7b:10",
+      "latestConfirmedAt": "2026-11-08T15:08:42+08:00",
+      "currentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\third-party-lyrics\\implementation-20261108\\picker-delta-20261108"
+    },
+    {
+      "key": "historical-lyrics-package",
+      "title": "原经验歌词试用包",
+      "threadId": "01a1b52c-b023-7ea1-a393-445e36c96569",
+      "hostId": "local",
+      "outputDirectory": "E:/muwindown-builds/native-lyrics-historical-20261107",
+      "outputDirectoryState": "confirmed_independent_copy_no_links_actual_invocation_isolated",
+      "dispatchState": "completed_supply_waiting_mainline_freeze",
+      "countedInPrimaryWorkerLimit": true,
+      "incidentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner",
+      "latestTurnId": "01a1b9df-c498-7b31-bc22-4b92a19e5c95",
+      "latestCursor": "a94d03b6-efa8-41df-9eb7-709deb8d6bc7:26",
+      "latestConfirmedAt": "2026-11-08T15:08:42+08:00",
+      "currentOutputDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\lyrics-incident-20261108\\historical-owner\\supply-candidate-20261108"
+    }
+  ],
+  "scheduling": {
+    "mode": "bounded_parallel",
+    "maxActiveWorkerThreads": 3,
+    "coordinatorCountsTowardLimit": false,
+    "activeWorkerThreadIds": [
+      "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+      "01a1b4e1-dac4-7233-a40d-f6d0fb23eba6",
+      "01a1b3d0-da86-7840-a753-934f8b12edea"
+    ],
+    "activeWorkerThreadIdsObservedAt": "2026-11-08T15:08:42+08:00",
+    "activeWorkerThreadIdsAreCurrent": true,
+    "liveThreadStatusAvailable": true,
+    "nextDispatch": "dispatch-20261108/dispatch.json",
+    "nextDispatchState": "main_project_stage_one_merge_build_then_parked_acceptance",
+    "latestEvidenceReview": "4 candidate/base/diff hashes independently matched; original layout accepted; actual repair APK/AEP assigned and execution confirmed.",
+    "reason": "Three sustained implementation lines plus one temporary read-only acceptance preparation; main project is the only integration/release root.",
+    "additionalBackgroundBuildLimit": 1,
+    "backgroundBuildThreadIds": [],
+    "queue": [],
+    "allowNewThreads": false,
+    "allowSubagents": false,
+    "resumeAuthority": "01a1b3c4-239e-7ee1-9341-14ede327f2ed",
+    "lastRecovery": {
+      "observedAt": "2026-11-08T13:10:46.636+08:00",
+      "interruptedTurns": [
+        {
+          "threadId": "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+          "turnId": "01a1b97c-7c7a-7c90-9b7d-718afe9463fa",
+          "status": "interrupted",
+          "error": null
+        },
+        {
+          "threadId": "01a1b3d0-da86-7840-a753-934f8b12edea",
+          "turnId": "01a1b97c-c0fa-7cc0-b8ce-e31c7048f1d0",
+          "status": "interrupted",
+          "error": null
+        },
+        {
+          "threadId": "01a1b3d0-d14e-7480-81b5-f749a5b8a4e8",
+          "turnId": "01a1b97c-fe56-7e51-8f24-2afc3aee9d45",
+          "status": "interrupted",
+          "error": null
+        }
+      ],
+      "action": "One normal resume each from preserved checkpoints. Main/verification have completed commands; geometry acknowledged recovery and is writing reports.",
+      "workerTurnIds": {
+        "strict_lyrics_main": "01a1b98e-5988-7883-844f-1b35cdceda61",
+        "collection_quality_tool": "01a1b98e-9906-7f51-91f0-0814b26993cc",
+        "geometry_lcc_turn_evidence": "01a1b98e-ea74-7ba3-8e53-cfeacc9c1931"
+      },
+      "executionReceipt": "dispatch-20261108/progress-20261108-1306.json"
+    },
+    "explicitNewThreadException": "User separately authorized third-party research 01a1b4e1-dac4-7233-a40d-f6d0fb23eba6 and now a fourth background historical-package chat 01a1b52c-b023-7ea1-a393-445e36c96569 outside the primary three-task scheduling limit. No other new chats/subagents.",
+    "pendingWorkerThreadIds": [
+      "01a1b52c-b023-7ea1-a393-445e36c96569"
+    ],
+    "previousActiveSnapshot": {
+      "threadIds": [
+        "01a1b16b-8c6a-7ee3-92f2-d395f939e163",
+        "01a1b52c-b023-7ea1-a393-445e36c96569"
+      ],
+      "observedAt": "2026-11-07T17:12:00+08:00",
+      "current": false
+    },
+    "temporaryAdditionalShortTaskLimit": 1,
+    "latestProgressReceipt": "dispatch-20261108/third-party-acceptance-20261108.json",
+    "authoritativeProject": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+    "buildWorkspace": "E:\\muwindown\\HozonMultiWindow-app-enhance"
+  },
+  "batchOutcome": {
+    "status": "completed_current_batch",
+    "integratedBuildId": "multiwindow-05.33.33-20261107-132746239",
+    "enhancementRevision": "V2.0.6",
+    "commit": "78a1d3f",
+    "mainThreadState": "completed_idle",
+    "independentVerification": "passed_static_offline",
+    "deviceVerified": false,
+    "monitoring": "current finite batch finished; no unattended automation",
+    "remaining": "Lyrics contract; geometry coordinate/validity; Unity/LCC visual coexistence; ROM permission and swap consumer; first device acceptance"
+  },
+  "currentPhase": {
+    "status": "incident_owner_finishing_independent_review_received_original_files_pending",
+    "scope": "Original document includes frontend and networking. V207 has frontend wiring; original network lyric fallback and layout differ. Missing runtime boundary evidence; original fixdisk material requested.",
+    "coordinatorDecision": "dispatch-historical-package.md",
+    "batchOutcomeScope": "Previous V2.0.6 delivery only; not current thread state",
+    "deviceAuthority": "Coordinator car1 read-only observation only",
+    "mainDispatch": "Strict desktop Session receiver/signature and playback/request identity checks, lifecycle isolation and cached replay implemented in candidate; 50 desktop classes and 5 NetEase classes offline passed. Trusted state/position and QQ authorization remain open; no strict production package.",
+    "observedAt": "2026-11-08T14:03:44.811147+08:00",
+    "conflictReview": "conflict-review-1700.md",
+    "userDecision": "不占用三个并发名额，开第四个会话后台构建出包；经验试用包独立交付，严格主线继续",
+    "executionReceipt": "dispatch-20261108/progress-20261108-lyrics-incident.json",
+    "latestProgressReceipt": "dispatch-20261108/progress-20261108-lyrics-incident.json"
+  }
+}

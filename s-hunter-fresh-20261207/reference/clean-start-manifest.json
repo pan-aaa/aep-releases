@@ -1,0 +1,52 @@
+{
+  "createdLocal": "2026-12-07 19:37:47 +08:00",
+  "workRoot": "E:\\muwindown\\s-hunter-fresh-20261207",
+  "mode": "fresh isolated adaptation; legacy Hunter materials excluded from inputs",
+  "original": {
+    "apkPath": "input/com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "apkBytes": 191450509,
+    "apkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e",
+    "zipPath": "input/com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.zip",
+    "zipBytes": 191486311,
+    "zipSha256": "1dadb59ddad78d3d0a91914bfc1f115260a5b6f605937d54aef7d1fbed0060ef",
+    "zipEntries": 1,
+    "zipEntry": "com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "zipMemberBytes": 191450509,
+    "zipMemberSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e",
+    "packageName": "com.hozonauto.multiwindow",
+    "versionCode": 30826,
+    "versionName": "3.08.26.1810.f333e2a.P",
+    "minSdk": 28,
+    "targetSdk": 30,
+    "compileSdk": 30,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "signingCertificateSha256": "3a125d88fdefe160d3a3486530e6959dea1f02c4d7f0e824080e030cf5448139"
+  },
+  "lExperience": [
+    {
+      "source": "E:/muwindown/docs/增强工程经验.md",
+      "destination": "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\l-experience\\增强工程经验.md",
+      "length": 36758,
+      "sha256": "b43bc7f65ff3f50b1c4fee301f3be2cbc9b8fa90f28be25fe8f18e5cd0721fdd"
+    },
+    {
+      "source": "E:/muwindown/docs/界面与日志经验.md",
+      "destination": "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\l-experience\\界面与日志经验.md",
+      "length": 26582,
+      "sha256": "c6f645c7639e9d781e54b581fa3e107032beefb3cac161e236186bfd525ef613"
+    }
+  ],
+  "excludedLegacyInputs": [
+    "E:/muwindown/哪吒S猎装/增强源码",
+    "E:/muwindown/哪吒S猎装/target",
+    "E:/muwindown/哪吒S猎装/metadata",
+    "E:/muwindown/哪吒S猎装/out",
+    "E:/muwindown/哪吒S猎装/.local",
+    "E:/muwindown/哪吒S猎装/记录",
+    "E:/muwindown/日志/猎装",
+    "E:/muwindown/.work/s-sr"
+  ],
+  "status": "input baseline copied and hash-verified; reference decode completed (childExit=0); target/decoded per-file SHA-256 audit matched; no metadata or signing credentials created/copied"
+}

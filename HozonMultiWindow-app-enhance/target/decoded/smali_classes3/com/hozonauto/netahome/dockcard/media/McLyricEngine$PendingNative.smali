@@ -34,17 +34,17 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;JLcom/hozonauto/netahome/dockcard/media/LyricDocument;I)V
     .registers 7
 
-    .line 790
+    .line 797
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 784
+    .line 791
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 785
+    .line 792
     iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->capture(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
@@ -53,7 +53,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->diagnosticTrace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 791
+    .line 798
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
 
     iput-wide p2, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->revision:J
@@ -62,13 +62,13 @@
 
     iput p5, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->index:I
 
-    .line 792
+    .line 799
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide p1
 
     iput-wide p1, p0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;->receivedMs:J
 
-    .line 793
+    .line 800
     return-void
 .end method

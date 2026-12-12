@@ -1,0 +1,54 @@
+{
+  "status": "illustration-not-a-quote",
+  "bytesPerBilledGBForModel": 1073741824,
+  "aepBytes": 207211688,
+  "aepMiB": "197.61246490478515625",
+  "aepGiB": "0.192980922758579254150390625",
+  "retainedVersions": 20,
+  "assumedCnyPerGBMonthStorage": "0.12",
+  "assumedCnyPerGBEgress": "0.50",
+  "assumedCnyPerTenThousandGet": "0.01",
+  "pricesAreNotVerified20261108RegionalQuotes": true,
+  "omitted": [
+    "index bytes",
+    "retries and partial transfers",
+    "PUT/HEAD",
+    "versioned noncurrent objects",
+    "CDN and origin traffic",
+    "private-URL issuer service",
+    "domain and certificate",
+    "tax/discount differences"
+  ],
+  "scenarios": [
+    {
+      "downloads": 100,
+      "storedGiB": "3.859618455171585083007812500",
+      "outboundGiB": "19.29809227585792541503906250",
+      "modeledGetCount": 120100,
+      "storageCny": "0.46",
+      "egressCny": "9.65",
+      "requestCny": "0.12",
+      "totalIllustrativeCny": "10.23"
+    },
+    {
+      "downloads": 1000,
+      "storedGiB": "3.859618455171585083007812500",
+      "outboundGiB": "192.9809227585792541503906250",
+      "modeledGetCount": 121000,
+      "storageCny": "0.46",
+      "egressCny": "96.49",
+      "requestCny": "0.12",
+      "totalIllustrativeCny": "97.07"
+    },
+    {
+      "downloads": 10000,
+      "storedGiB": "3.859618455171585083007812500",
+      "outboundGiB": "1929.809227585792541503906250",
+      "modeledGetCount": 130000,
+      "storageCny": "0.46",
+      "egressCny": "964.90",
+      "requestCny": "0.13",
+      "totalIllustrativeCny": "965.50"
+    }
+  ]
+}

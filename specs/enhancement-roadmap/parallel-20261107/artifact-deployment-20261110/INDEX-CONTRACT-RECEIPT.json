@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-10T11:48:45.049491+08:00",
+  "sources": [
+    {
+      "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\metadata.md",
+      "bytes": 3366,
+      "sha256": "268b7c3c43db46ccca983fa4f17991076f1875d6733f09ec97484c1cc429c825"
+    },
+    {
+      "path": "C:\\Users\\W\\.agents\\skills\\app-enhance\\references\\aep.md",
+      "bytes": 9642,
+      "sha256": "62d90ed99195f466c75b0ac5368cea48f5a3445d8b8b7f1b18ad68758176bc4a"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep.py",
+      "bytes": 16025,
+      "sha256": "f35d880b3dc3fd1acba1e361bf6a48371a8eb2ca148bc335e955224cee6c4dfd"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\aep_protocol.py",
+      "bytes": 15264,
+      "sha256": "84307ef7b4240d18d1c4e16eb63ec894a5eb538ba185a3970e369a834722a676"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance\\metadata\\aep.json",
+      "bytes": 8652,
+      "sha256": "aea4d15ab860eb04ff36d7226fcee8b4ea1b46813e0f4e14711807e3a53dd938"
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance\\patches\\v216-health-release-20261110-r1\\RELEASE-RECEIPT.json",
+      "bytes": 4177,
+      "sha256": "0876d5f80b2e56a97995047fab2a2f80af7be8c9dc95eb867c9759e737f084bd"
+    }
+  ],
+  "known": {
+    "schemaVersion": 2,
+    "filename": "enhancements.json",
+    "packerReads": "enhancements[].versions[]",
+    "artifactHashFields": [
+      "aepSha256",
+      "aepSize",
+      "apkSha256",
+      "apkSize"
+    ],
+    "updateIdentity": [
+      "authorKeyFingerprint",
+      "enhancementId"
+    ]
+  },
+  "consumerSourceFound": false,
+  "consumerSchemaFound": false,
+  "actualConsumerIndexSampleFound": false,
+  "existingOemAppStoreMatchesEnhancementLoader": false,
+  "loaderStringsReceipt": "LOADER-STRINGS.json",
+  "consumerContractResolved": false,
+  "liveIndexCreated": false,
+  "blockedFields": [
+    "URL field and envelope",
+    "release sorting",
+    "entrypoint configuration",
+    "authentication and redirects",
+    "import API",
+    "rollback/downgrade rules",
+    "directory signature and anti-replay"
+  ],
+  "standaloneBuildReceiptIsNotFeed": true
+}

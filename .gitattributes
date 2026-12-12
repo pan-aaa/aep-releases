@@ -38,6 +38,10 @@ specs/enhancement-roadmap/research/logging-isolation-r2-independent-review-20261
 specs/enhancement-roadmap/research/static-remaining-audit-post-v218-20261110/** -text whitespace=cr-at-eol
 
 # 原生台账归集工具及中央索引按安装摘要保留原始字节；不开放整个.work/out
+**/docs/builds/** -text whitespace=cr-at-eol
+状态栏增强/** -text whitespace=cr-at-eol
+s-hunter-fresh-20261207/reference/*.json -text whitespace=cr-at-eol
+发码中心/程序/** -text whitespace=cr-at-eol
 /.work/package-operations-workbook-20261125/register-profile-validation.mjs -text whitespace=cr-at-eol
 /.work/package-operations-workbook-20261125/profile-collection-ledger.mjs -text whitespace=cr-at-eol
 /.work/package-operations-workbook-20261125/profile_collection_links.py -text whitespace=cr-at-eol

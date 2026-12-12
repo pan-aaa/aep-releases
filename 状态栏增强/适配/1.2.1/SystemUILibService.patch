@@ -1,0 +1,58 @@
+--- smali_classes2/com/hozonauto/systemui/service/SystemUILibService.smali
++++ smali_classes2/com/hozonauto/systemui/service/SystemUILibService.smali
+@@ -26,6 +26,10 @@
+     .annotation build Landroidx/annotation/Nullable;
+     .end annotation
+ 
++    const-string v0, "service.bind"
++
++    invoke-static {p0, v0}, Lcom/hozonauto/systemui/sr/SrStatusBarLog;->service(Landroid/content/Context;Ljava/lang/String;)V
++
+     const-string p1, "SystemUILibService"
+ 
+     const-string v0, "onBind"
+@@ -45,6 +49,12 @@
+     .line 1
+     invoke-super {p0}, Landroid/app/Service;->onCreate()V
+ 
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->onLegacyDisplayServiceCreated(Ljava/lang/Object;)V
++
++    const-string v0, "service.create"
++
++    invoke-static {p0, v0}, Lcom/hozonauto/systemui/sr/SrStatusBarLog;->service(Landroid/content/Context;Ljava/lang/String;)V
++
+     .line 2
+     new-instance v0, Lcom/hozonauto/systemui/service/SystemUILibService$a;
+ 
+@@ -61,3 +71,31 @@
+ 
+     return-void
+ .end method
++
++.method public onUnbind(Landroid/content/Intent;)Z
++    .locals 1
++
++    const-string v0, "service.unbind"
++
++    invoke-static {p0, v0}, Lcom/hozonauto/systemui/sr/SrStatusBarLog;->service(Landroid/content/Context;Ljava/lang/String;)V
++
++    invoke-super {p0, p1}, Landroid/app/Service;->onUnbind(Landroid/content/Intent;)Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public onDestroy()V
++    .locals 1
++
++    const-string v0, "service.destroy"
++
++    invoke-static {p0, v0}, Lcom/hozonauto/systemui/sr/SrStatusBarLog;->service(Landroid/content/Context;Ljava/lang/String;)V
++
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->onDisplayControlServiceDestroyed(Ljava/lang/Object;)V
++
++    invoke-super {p0}, Landroid/app/Service;->onDestroy()V
++
++    return-void
++.end method

@@ -1,0 +1,5 @@
+# 最终r3a定点响应
+
+完整读取 MEDIA-D1-R3-INDEPENDENT-REVIEW.md。相对r3仅候选RouteChainDiagnostics.java:129一行：lifecycleGap在既有LOCK内读取elapsedRealtime，且gapAt=Math.max(now,c.lastAt)。由同一锁排除route更新lastAt的并发，并显式保证gapAt>=当时lastAt；保留至少10秒宽限，业务锁、采样、pending和排程均未变。其余源码SHA等于r3，宿主两SHA未改。新总摘要见SOURCE-FREEZE-r3a.json。源码投影exit0，完整链预算仍1006。
+
+生成/宿主核验pending。旧r2 validator的Strict readback differs实际只涉及MediaStatusManager$2：DEX将嵌套Throwable/RemoteException源区间拆成非重叠try项；原普通调用仍RemoteException，诊断调用首handler为Throwable。没有改候选宿主，也没有删除异常表检查。最终validator保留所有生成类原严格比较；仅两显式宿主额外把完整规范化非catch行及每一个边界的有序(type,target)异常覆盖向量作等值比较，保留原raw mismatch证据。每条指令、分支、寄存器、返回、每个异常类型/目标/优先级均参与；HostHandlerAudit还直接读实际DEX检查五处诊断invoke及原注册invoke的首handler和move-exception。实现文件exception_topology.py/HostHandlerAudit.java供复核，失败报告保留。最终同源实际命令结果待HANDOFF/DELIVERY，未称通过。

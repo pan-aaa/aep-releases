@@ -1,0 +1,1141 @@
+
+METHOD access$500()V
+--- v215
++++ v216
+@@ -1,7 +0,0 @@
+-access        : 0x1008 (STATIC SYNTHETIC)
+-registers     : 0
+-ins           : 0
+-outs          : 0
+-insns size    : 4 16-bit code units
+-0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0003: return-void
+METHOD access$500(I)V
+--- v215
++++ v216
+@@ -0,0 +1,7 @@
++access        : 0x1008 (STATIC SYNTHETIC)
++registers     : 1
++ins           : 1
++outs          : 1
++insns size    : 4 16-bit code units
++0000: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0003: return-void
+METHOD afterHostUpdate(Ljava/lang/Object;)V
+--- v215
++++ v216
+@@ -2,21 +2,22 @@
+ registers     : 2
+ ins           : 1
+ outs          : 2
+-insns size    : 30 16-bit code units
++insns size    : 33 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+ 0004: if-nez v0, 0007 // +0003
+ 0006: return-void
+ 0007: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0009: if-nez v0, 0012 // +0009
++0009: if-nez v0, 0015 // +000c
+ 000b: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.attached:(Ljava/lang/Object;)Z
+ 000e: move-result v0
+-000f: if-nez v0, 0012 // +0003
+-0011: return-void
+-0012: nop // spacer
+-0013: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.bind:(Ljava/lang/Object;)V
+-0016: return-void
+-0017: move-exception v1
+-0018: const-string v0, "host_attach"
+-001a: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-001d: return-void+000f: if-nez v0, 0015 // +0006
++0011: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.unattached:()V
++0014: return-void
++0015: nop // spacer
++0016: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.bind:(Ljava/lang/Object;)V
++0019: return-void
++001a: move-exception v1
++001b: const-string v0, "host_attach"
++001d: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0020: return-void
+METHOD bind(Ljava/lang/Object;)V
+--- v215
++++ v216
+@@ -2,35 +2,37 @@
+ registers     : 2
+ ins           : 1
+ outs          : 2
+-insns size    : 63 16-bit code units
++insns size    : 69 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 003e // +003a
++0004: if-eqz v0, 0044 // +0040
+ 0006: if-nez v1, 0009 // +0003
+-0008: goto 003e // +0036
+-0009: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-000b: if-eqz v0, 001c // +0011
+-000d: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-000f: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.holder:Ljava/lang/ref/WeakReference;
+-0011: invoke-virtual {v0}, Ljava/lang/ref/WeakReference;.get:()Ljava/lang/Object;
+-0014: move-result-object v0
+-0015: if-eq v0, v1, 001c // +0007
+-0017: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0019: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.release:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+-001c: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-001e: if-nez v0, 0027 // +0009
+-0020: new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0022: invoke-direct {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.<init>:(Ljava/lang/Object;)V
+-0025: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0027: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
+-002a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-002d: goto 003d // +0010
+-002e: move-exception v1
+-002f: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0031: if-eqz v0, 0038 // +0007
+-0033: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0035: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.release:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+-0038: const-string v0, "bind"
+-003a: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-003d: return-void
+-003e: return-void+0008: goto 0044 // +003c
++0009: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.startup:()V
++000c: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++000e: if-eqz v0, 001f // +0011
++0010: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0012: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.holder:Ljava/lang/ref/WeakReference;
++0014: invoke-virtual {v0}, Ljava/lang/ref/WeakReference;.get:()Ljava/lang/Object;
++0017: move-result-object v0
++0018: if-eq v0, v1, 001f // +0007
++001a: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++001c: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.release:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
++001f: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0021: if-nez v0, 002a // +0009
++0023: new-instance v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0025: invoke-direct {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.<init>:(Ljava/lang/Object;)V
++0028: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++002a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
++002d: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
++0030: goto 0043 // +0013
++0031: move-exception v1
++0032: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0034: if-eqz v0, 003b // +0007
++0036: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0038: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.release:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
++003b: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.failed:()V
++003e: const-string v0, "bind"
++0040: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0043: return-void
++0044: return-void
+METHOD clearTrack()V
+--- v215
++++ v216
+@@ -1,71 +0,0 @@
+-access        : 0x000a (PRIVATE STATIC)
+-registers     : 6
+-ins           : 0
+-outs          : 3
+-insns size    : 128 16-bit code units
+-0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0002: const/4 v1, #int 0 // #0
+-0003: if-eqz v0, 0010 // +000d
+-0005: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0007: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.track:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+-000a: move-result-object v0
+-000b: const/16 v2, #int 23 // #17
+-000d: invoke-static {v2, v1, v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
+-0010: sget-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
+-0012: const-wide/16 v4, #int 1 // #1
+-0014: add-long/2addr v2, v4
+-0015: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
+-0017: const/4 v0, #int 0 // #0
+-0018: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-001a: const-wide/16 v2, #int -1 // #ffff
+-001c: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
+-001e: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalSample:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
+-0020: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAttempt:J
+-0022: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0024: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0026: const/4 v2, #int -1 // #ff
+-0027: sput v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
+-0029: const-wide/16 v2, #int 0 // #0
+-002b: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.progressMs:J
+-002d: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionAtMs:J
+-002f: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeAtMs:J
+-0031: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineAtMs:J
+-0033: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineProgressMs:J
+-0035: const-wide/16 v2, #int 8000 // #1f40
+-0037: sput-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeDurationMs:J
+-0039: sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
+-003b: sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.explicitPlayback:Z
+-003d: const/4 v1, #int 1 // #1
+-003e: sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
+-0040: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0042: if-eqz v2, 0048 // +0006
+-0044: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0046: iput-boolean v1, v2, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.closed:Z
+-0048: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-004a: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.HISTORICAL:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;
+-004c: invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.stop:()V
+-004f: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
+-0051: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.EXPIRY:Ljava/lang/Runnable;
+-0053: invoke-virtual {v1, v2}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
+-0056: const-class v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
+-0058: monitor-enter v1
+-0059: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.pendingState:Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
+-005b: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.pendingNative:Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;
+-005d: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
+-005f: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.APPLY_STATE:Ljava/lang/Runnable;
+-0061: invoke-virtual {v0, v2}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
+-0064: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
+-0066: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.APPLY_NATIVE:Ljava/lang/Runnable;
+-0068: invoke-virtual {v0, v2}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
+-006b: monitor-exit v1
+-006c: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-006e: if-eqz v0, 007c // +000e
+-0070: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0072: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.restore:()V
+-0075: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-0077: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
+-0079: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;.clear:()V
+-007c: return-void
+-007d: move-exception v0
+-007e: monitor-exit v1
+-007f: throw v0
+METHOD clearTrack(I)V
+--- v215
++++ v216
+@@ -0,0 +1,80 @@
++access        : 0x000a (PRIVATE STATIC)
++registers     : 6
++ins           : 1
++outs          : 3
++insns size    : 146 16-bit code units
++0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0002: if-eqz v0, 0012 // +0010
++0004: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0006: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
++0008: iput v5, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.lastClear:I
++000a: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++000c: iget-object v5, v5, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
++000e: const/16 v0, #int 16 // #10
++0010: iput v0, v5, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.display:I
++0012: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++0014: const/4 v0, #int 0 // #0
++0015: if-eqz v5, 0022 // +000d
++0017: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++0019: invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.track:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++001c: move-result-object v5
++001d: const/16 v1, #int 23 // #17
++001f: invoke-static {v1, v0, v5}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.record:(IILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
++0022: sget-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
++0024: const-wide/16 v3, #int 1 // #1
++0026: add-long/2addr v1, v3
++0027: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
++0029: const/4 v5, #int 0 // #0
++002a: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++002c: const-wide/16 v1, #int -1 // #ffff
++002e: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
++0030: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalSample:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
++0032: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAttempt:J
++0034: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0036: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0038: const/4 v1, #int -1 // #ff
++0039: sput v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
++003b: const-wide/16 v1, #int 0 // #0
++003d: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.progressMs:J
++003f: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionAtMs:J
++0041: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeAtMs:J
++0043: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineAtMs:J
++0045: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineProgressMs:J
++0047: const-wide/16 v1, #int 8000 // #1f40
++0049: sput-wide v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeDurationMs:J
++004b: sput-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
++004d: sput-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.explicitPlayback:Z
++004f: const/4 v0, #int 1 // #1
++0050: sput-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
++0052: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++0054: if-eqz v1, 005a // +0006
++0056: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++0058: iput-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.closed:Z
++005a: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++005c: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.HISTORICAL:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;
++005e: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.stop:()V
++0061: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
++0063: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.EXPIRY:Ljava/lang/Runnable;
++0065: invoke-virtual {v0, v1}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
++0068: const-class v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
++006a: monitor-enter v0
++006b: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.pendingState:Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
++006d: sput-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.pendingNative:Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingNative;
++006f: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
++0071: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.APPLY_STATE:Ljava/lang/Runnable;
++0073: invoke-virtual {v5, v1}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
++0076: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.MAIN:Landroid/os/Handler;
++0078: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.APPLY_NATIVE:Ljava/lang/Runnable;
++007a: invoke-virtual {v5, v1}, Landroid/os/Handler;.removeCallbacks:(Ljava/lang/Runnable;)V
++007d: monitor-exit v0
++007e: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0080: if-eqz v5, 008e // +000e
++0082: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0084: invoke-virtual {v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.restore:()V
++0087: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0089: iget-object v5, v5, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.view:Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;
++008b: invoke-virtual {v5}, Lcom/hozonauto/netahome/dockcard/media/SmallLyricView;.clear:()V
++008e: return-void
++008f: move-exception v5
++0090: monitor-exit v0
++0091: throw v5
+METHOD healthChanged()V
+--- v215
++++ v216
+@@ -0,0 +1,11 @@
++access        : 0x0008 (STATIC)
++registers     : 1
++ins           : 0
++outs          : 1
++insns size    : 12 16-bit code units
++0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0002: if-eqz v0, 000b // +0009
++0004: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0006: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.health:Lcom/hozonauto/netahome/dockcard/media/LyricHealth;
++0008: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.changed:()V
++000b: return-void
+METHOD healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V
+--- v215
++++ v216
+@@ -0,0 +1,87 @@
++access        : 0x0008 (STATIC)
++registers     : 7
++ins           : 1
++outs          : 4
++insns size    : 145 16-bit code units
++0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.current:()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++0003: move-result-object v0
++0004: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceCapabilities;.diagnosticState:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)[J
++0007: move-result-object v0
++0008: const/4 v1, #int 0 // #0
++0009: aget-wide v2, v0, v1
++000b: long-to-int v2, v2
++000c: iput v2, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.capabilityState:I
++000e: const/4 v2, #int 1 // #1
++000f: aget-wide v3, v0, v2
++0011: iput-wide v3, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.factsGeneration:J
++0013: const/4 v3, #int 2 // #2
++0014: aget-wide v4, v0, v3
++0016: iput-wide v4, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.statusGeneration:J
++0018: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.externalSelected:()Z
++001b: move-result v0
++001c: if-eqz v0, 0022 // +0006
++001e: invoke-static {v6}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.healthState:(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V
++0021: return-void
++0022: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.current:()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++0025: move-result-object v0
++0026: iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;.uiId:I
++0028: if-nez v0, 002c // +0004
++002a: move v0, v1
++002b: goto 002d // +0002
++002c: move v0, v2
++002d: iput v0, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.route:I
++002f: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++0031: if-nez v0, 0038 // +0007
++0033: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.current:()Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0036: move-result-object v4
++0037: goto 003c // +0005
++0038: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;.track:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++003b: move-result-object v4
++003c: iput-object v4, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++003e: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.readiness:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)I
++0041: move-result v4
++0042: iput v4, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.metadata:I
++0044: if-nez v0, 0048 // +0004
++0046: move v0, v2
++0047: goto 004f // +0008
++0048: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
++004a: if-eqz v0, 004e // +0004
++004c: const/4 v0, #int 3 // #3
++004d: goto 004f // +0002
++004e: move v0, v3
++004f: iput v0, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.playback:I
++0051: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAwaitProgress:Z
++0053: if-eqz v0, 0057 // +0004
++0055: const/4 v1, #int 6 // #6
++0056: goto 0068 // +0012
++0057: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalSample:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
++0059: if-nez v0, 005c // +0003
++005b: goto 0068 // +000d
++005c: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalSample:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
++005e: iget-wide v0, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;.observedElapsedMs:J
++0060: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
++0063: move-result-wide v4
++0064: invoke-static {v0, v1, v4, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.age:(JJ)I
++0067: move-result v1
++0068: iput v1, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.sampleAge:I
++006a: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.HISTORICAL:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;
++006c: invoke-virtual {v0, v6}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.healthState:(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V
++006f: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0071: if-eqz v0, 0076 // +0005
++0073: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0075: goto 0078 // +0003
++0076: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0078: if-eqz v0, 0090 // +0018
++007a: sget-object v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++007c: if-ne v0, v1, 007f // +0003
++007e: goto 0080 // +0002
++007f: move v2, v3
++0080: iput v2, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.document:I
++0082: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.lines:()Ljava/util/List;
++0085: move-result-object v0
++0086: invoke-interface {v0}, Ljava/util/List;.size:()I
++0089: move-result v0
++008a: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.bucket:(I)I
++008d: move-result v0
++008e: iput v0, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.rows:I
++0090: return-void
+METHOD onMetadataChanged(I)V
+--- v215
++++ v216
+@@ -2,22 +2,23 @@
+ registers     : 2
+ ins           : 1
+ outs          : 2
+-insns size    : 35 16-bit code units
++insns size    : 37 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 0022 // +001e
++0004: if-eqz v0, 0024 // +0020
+ 0006: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+ 0008: if-nez v0, 000b // +0003
+-000a: goto 0022 // +0018
++000a: goto 0024 // +001a
+ 000b: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.source:()I
+ 000e: move-result v0
+ 000f: if-ne v1, v0, 0017 // +0008
+ 0011: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
+ 0014: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-0017: goto 0021 // +000a
++0017: goto 0023 // +000c
+ 0018: move-exception v1
+-0019: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-001c: const-string v0, "metadata"
+-001e: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-0021: return-void
+-0022: return-void+0019: const/16 v0, #int 9 // #9
++001b: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++001e: const-string v0, "metadata"
++0020: invoke-static {v0, v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0023: return-void
++0024: return-void
+METHOD onMetadataRemoved(I)V
+--- v215
++++ v216
+@@ -1,16 +1,17 @@
+ access        : 0x0009 (PUBLIC STATIC)
+ registers     : 2
+ ins           : 1
+-outs          : 0
+-insns size    : 23 16-bit code units
++outs          : 1
++insns size    : 24 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 0016 // +0012
++0004: if-eqz v0, 0017 // +0013
+ 0006: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0008: if-eqz v0, 0016 // +000e
++0008: if-eqz v0, 0017 // +000f
+ 000a: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+ 000c: iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.source:I
+-000e: if-ne v0, v1, 0016 // +0008
+-0010: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0013: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-0016: return-void+000e: if-ne v0, v1, 0017 // +0009
++0010: const/4 v1, #int 4 // #4
++0011: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0014: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
++0017: return-void
+METHOD onSeek(II)V
+--- v215
++++ v216
+@@ -2,17 +2,17 @@
+ registers     : 4
+ ins           : 2
+ outs          : 3
+-insns size    : 58 16-bit code units
++insns size    : 59 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 0039 // +0035
++0004: if-eqz v0, 003a // +0036
+ 0006: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0008: if-eqz v0, 0039 // +0031
++0008: if-eqz v0, 003a // +0032
+ 000a: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+ 000c: iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.source:I
+-000e: if-ne v0, v2, 0039 // +002b
++000e: if-ne v0, v2, 003a // +002c
+ 0010: if-gez v3, 0013 // +0003
+-0012: goto 0039 // +0027
++0012: goto 003a // +0028
+ 0013: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+ 0015: invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;.incrementAndGet:()J
+ 0018: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.HISTORICAL:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;
+@@ -20,16 +20,17 @@
+ 001d: sget-boolean v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
+ 001f: const/4 v0, #int 1 // #1
+ 0020: sput-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAwaitProgress:Z
+-0022: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0025: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
+-0028: goto 0031 // +0009
+-0029: move-exception v0
+-002a: goto 002c // +0002
+-002b: move-exception v0
+-002c: const-string v1, "historical_seek"
+-002e: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-0031: int-to-long v0, v3
+-0032: invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
+-0035: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-0038: return-void
+-0039: return-void+0022: const/4 v0, #int 5 // #5
++0023: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0026: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
++0029: goto 0032 // +0009
++002a: move-exception v0
++002b: goto 002d // +0002
++002c: move-exception v0
++002d: const-string v1, "historical_seek"
++002f: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0032: int-to-long v0, v3
++0033: invoke-static {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
++0036: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
++0039: return-void
++003a: return-void
+METHOD onSourceChanged(I)V
+--- v215
++++ v216
+@@ -1,19 +1,20 @@
+ access        : 0x0009 (PUBLIC STATIC)
+ registers     : 2
+ ins           : 1
+-outs          : 0
+-insns size    : 27 16-bit code units
++outs          : 1
++insns size    : 28 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+ 0004: if-nez v0, 0007 // +0003
+ 0006: return-void
+ 0007: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0009: if-eqz v0, 0017 // +000e
++0009: if-eqz v0, 0018 // +000f
+ 000b: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+ 000d: iget v0, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.source:I
+-000f: if-eq v0, v1, 0017 // +0008
++000f: if-eq v0, v1, 0018 // +0009
+ 0011: const/4 v1, #int 0 // #0
+ 0012: sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAwaitProgress:Z
+-0014: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0017: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
+-001a: return-void+0014: const/4 v1, #int 3 // #3
++0015: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0018: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.render:()V
++001b: return-void
+METHOD refreshTrack()V
+--- v215
++++ v216
+@@ -2,116 +2,120 @@
+ registers     : 20
+ ins           : 0
+ outs          : 10
+-insns size    : 206 16-bit code units
++insns size    : 213 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.externalSelected:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 000e // +000a
++0004: if-eqz v0, 0010 // +000c
+ 0006: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0008: if-eqz v0, 000d // +0005
+-000a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-000d: return-void
+-000e: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+-0010: invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+-0013: move-result-wide v0
+-0014: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.source:()I
+-0017: move-result v3
+-0018: invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.media:(I)Ljava/lang/Object;
+-001b: move-result-object v2
+-001c: if-nez v2, 0020 // +0004
+-001e: const/4 v4, #int 0 // #0
+-001f: goto 0029 // +000a
+-0020: sget-wide v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
+-0022: const-wide/16 v6, #int 1 // #1
+-0024: add-long/2addr v4, v6
+-0025: invoke-static {v3, v2, v4, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.track:(ILjava/lang/Object;J)Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0028: move-result-object v4
+-0029: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+-002b: invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+-002e: move-result-wide v5
+-002f: cmp-long v5, v0, v5
+-0031: if-eqz v5, 0034 // +0003
+-0033: return-void
+-0034: if-nez v4, 003e // +000a
+-0036: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0038: if-eqz v0, 003d // +0005
+-003a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-003d: return-void
+-003e: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0040: invoke-virtual {v4, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.sameSong:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
+-0043: move-result v5
+-0044: if-eqz v5, 006e // +002a
+-0046: sget-wide v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
+-0048: cmp-long v5, v5, v0
+-004a: if-eqz v5, 004d // +0003
+-004c: goto 006e // +0022
+-004d: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.explicitPlayback:Z
+-004f: if-nez v0, 006d // +001e
+-0051: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0053: if-nez v0, 006d // +001a
+-0055: const-string v0, "isPlaying"
+-0057: invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+-005a: move-result-object v0
+-005b: check-cast v0, Ljava/lang/Boolean;
+-005d: invoke-virtual {v0}, Ljava/lang/Boolean;.booleanValue:()Z
+-0060: move-result v0
+-0061: sget-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
+-0063: if-eq v0, v1, 00ca // +0067
+-0065: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionNow:()J
+-0068: move-result-wide v1
+-0069: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
+-006c: goto 00ca // +005e
+-006d: goto 00ca // +005d
+-006e: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0071: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
+-0074: move-result-wide v12
+-0075: const-string v5, "getProgress"
+-0077: invoke-static {v2, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+-007a: move-result-object v5
+-007b: check-cast v5, Ljava/lang/Integer;
+-007d: invoke-virtual {v5}, Ljava/lang/Integer;.longValue:()J
+-0080: move-result-wide v14
+-0081: const-string v5, "isPlaying"
+-0083: invoke-static {v2, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+-0086: move-result-object v2
+-0087: check-cast v2, Ljava/lang/Boolean;
+-0089: invoke-virtual {v2}, Ljava/lang/Boolean;.booleanValue:()Z
+-008c: move-result v2
+-008d: const-class v16, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
+-008f: monitor-enter v16
+-0090: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+-0092: invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+-0095: move-result-wide v5
+-0096: cmp-long v5, v0, v5
+-0098: if-eqz v5, 009c // +0004
+-009a: monitor-exit v16
+-009b: return-void
+-009c: move v5, v2
+-009d: new-instance v2, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-009f: iget-object v6, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.id:Ljava/lang/String;
+-00a1: move v7, v5
+-00a2: iget-object v5, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.title:Ljava/lang/String;
+-00a4: move-object v8, v6
+-00a5: iget-object v6, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.artist:Ljava/lang/String;
+-00a7: move v9, v7
+-00a8: iget-object v7, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.album:Ljava/lang/String;
+-00aa: iget-wide v10, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.durationMs:J
+-00ac: move-object/from16 v17, v8
+-00ae: move v4, v9
+-00af: move-wide v8, v10
+-00b0: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
+-00b2: move-wide/from16 v18, v0
+-00b4: move v0, v4
+-00b5: move-object/from16 v4, v17
+-00b7: invoke-direct/range {v2, v3, v4, v5, v6, v7, v8, v9, v10, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.<init>:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)V
+-00ba: sput-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-00bc: sput-wide v18, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
+-00be: monitor-exit v16
+-00bf: invoke-static {v14, v15, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
+-00c2: sget-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAwaitProgress:Z
+-00c4: if-nez v1, 006d // -0057
+-00c6: invoke-static {v12, v13, v14, v15, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.captureHistorical:(JJZ)V
+-00c9: goto 006d // -005c
+-00ca: return-void
+-00cb: move-exception v0
+-00cc: monitor-exit v16
+-00cd: throw v0+0008: if-eqz v0, 000f // +0007
++000a: const/16 v0, #int 8 // #8
++000c: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++000f: return-void
++0010: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
++0012: invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
++0015: move-result-wide v0
++0016: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.source:()I
++0019: move-result v3
++001a: invoke-static {v3}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.media:(I)Ljava/lang/Object;
++001d: move-result-object v2
++001e: if-nez v2, 0022 // +0004
++0020: const/4 v4, #int 0 // #0
++0021: goto 002b // +000a
++0022: sget-wide v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
++0024: const-wide/16 v6, #int 1 // #1
++0026: add-long/2addr v4, v6
++0027: invoke-static {v3, v2, v4, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.track:(ILjava/lang/Object;J)Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++002a: move-result-object v4
++002b: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
++002d: invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
++0030: move-result-wide v5
++0031: cmp-long v5, v0, v5
++0033: if-eqz v5, 0036 // +0003
++0035: return-void
++0036: if-nez v4, 0041 // +000b
++0038: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++003a: if-eqz v0, 0040 // +0006
++003c: const/4 v0, #int 6 // #6
++003d: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0040: return-void
++0041: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++0043: invoke-virtual {v4, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.sameSong:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
++0046: move-result v5
++0047: if-eqz v5, 0071 // +002a
++0049: sget-wide v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
++004b: cmp-long v5, v5, v0
++004d: if-eqz v5, 0050 // +0003
++004f: goto 0071 // +0022
++0050: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.explicitPlayback:Z
++0052: if-nez v0, 0070 // +001e
++0054: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++0056: if-nez v0, 0070 // +001a
++0058: const-string v0, "isPlaying"
++005a: invoke-static {v2, v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++005d: move-result-object v0
++005e: check-cast v0, Ljava/lang/Boolean;
++0060: invoke-virtual {v0}, Ljava/lang/Boolean;.booleanValue:()Z
++0063: move-result v0
++0064: sget-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
++0066: if-eq v0, v1, 00d1 // +006b
++0068: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionNow:()J
++006b: move-result-wide v1
++006c: invoke-static {v1, v2, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
++006f: goto 00d1 // +0062
++0070: goto 00d1 // +0061
++0071: const/4 v5, #int 7 // #7
++0072: invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++0075: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
++0078: move-result-wide v12
++0079: const-string v5, "getProgress"
++007b: invoke-static {v2, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++007e: move-result-object v5
++007f: check-cast v5, Ljava/lang/Integer;
++0081: invoke-virtual {v5}, Ljava/lang/Integer;.longValue:()J
++0084: move-result-wide v14
++0085: const-string v5, "isPlaying"
++0087: invoke-static {v2, v5}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.call:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
++008a: move-result-object v2
++008b: check-cast v2, Ljava/lang/Boolean;
++008d: invoke-virtual {v2}, Ljava/lang/Boolean;.booleanValue:()Z
++0090: move-result v2
++0091: const-class v16, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
++0093: monitor-enter v16
++0094: sget-object v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
++0096: invoke-virtual {v5}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
++0099: move-result-wide v5
++009a: cmp-long v5, v0, v5
++009c: if-eqz v5, 00a0 // +0004
++009e: monitor-exit v16
++009f: return-void
++00a0: move v5, v2
++00a1: new-instance v2, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00a3: iget-object v6, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.id:Ljava/lang/String;
++00a5: move v7, v5
++00a6: iget-object v5, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.title:Ljava/lang/String;
++00a8: move-object v8, v6
++00a9: iget-object v6, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.artist:Ljava/lang/String;
++00ab: move v9, v7
++00ac: iget-object v7, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.album:Ljava/lang/String;
++00ae: iget-wide v10, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.durationMs:J
++00b0: move-object/from16 v17, v8
++00b2: move v4, v9
++00b3: move-wide v8, v10
++00b4: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
++00b6: move-wide/from16 v18, v0
++00b8: move v0, v4
++00b9: move-object/from16 v4, v17
++00bb: invoke-direct/range {v2, v3, v4, v5, v6, v7, v8, v9, v10, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.<init>:(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JJ)V
++00be: sput-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00c0: sput-wide v18, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
++00c2: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.healthChanged:()V
++00c5: monitor-exit v16
++00c6: invoke-static {v14, v15, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.setPosition:(JZ)V
++00c9: sget-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.historicalAwaitProgress:Z
++00cb: if-nez v1, 0070 // -005b
++00cd: invoke-static {v12, v13, v14, v15, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.captureHistorical:(JJZ)V
++00d0: goto 0070 // -0060
++00d1: return-void
++00d2: move-exception v0
++00d3: monitor-exit v16
++00d4: throw v0
+METHOD release(Lcom/hozonauto/netahome/dockcard/media/LyricHost;Z)V
+--- v215
++++ v216
+@@ -2,13 +2,14 @@
+ registers     : 3
+ ins           : 2
+ outs          : 2
+-insns size    : 18 16-bit code units
++insns size    : 20 16-bit code units
+ 0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+ 0002: if-eq v0, v1, 0005 // +0003
+ 0004: return-void
+ 0005: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.stop:()V
+-0008: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-000b: const/4 v0, #int 0 // #0
+-000c: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-000e: invoke-virtual {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.dispose:(Z)V
+-0011: return-void+0008: const/16 v0, #int 10 // #a
++000a: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++000d: const/4 v0, #int 0 // #0
++000e: sput-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++0010: invoke-virtual {v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.dispose:(Z)V
++0013: return-void
+METHOD render()V
+--- v215
++++ v216
+@@ -2,151 +2,152 @@
+ registers     : 24
+ ins           : 0
+ outs          : 12
+-insns size    : 265 16-bit code units
++insns size    : 267 16-bit code units
+ 0000: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.mainThread:()Z
+ 0003: move-result v0
+-0004: if-eqz v0, 0108 // +0104
++0004: if-eqz v0, 010a // +0106
+ 0006: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+ 0008: if-nez v0, 000c // +0004
+-000a: goto/16 0108 // +00fe
++000a: goto/16 010a // +0100
+ 000c: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.externalSelected:()Z
+ 000f: move-result v0
+-0010: if-eqz v0, 0024 // +0014
++0010: if-eqz v0, 0026 // +0016
+ 0012: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0014: if-eqz v0, 0019 // +0005
+-0016: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-0019: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-001b: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.present:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
+-001e: const/16 v0, #int 14 // #e
+-0020: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;.record:(I)V
+-0023: return-void
+-0024: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.stop:()V
+-0027: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-0029: if-eqz v0, 003a // +0011
+-002b: sget-wide v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
+-002d: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+-002f: invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+-0032: move-result-wide v2
+-0033: cmp-long v0, v0, v2
+-0035: if-eqz v0, 003a // +0005
+-0037: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-003a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.ensureHistoricalProvider:()V
+-003d: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
+-0040: move-result-wide v0
+-0041: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0043: const/4 v3, #int 0 // #0
+-0044: const/4 v4, #int 1 // #1
+-0045: if-eqz v2, 005e // +0019
+-0047: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0049: iget-wide v5, v2, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.lastReceivedMs:J
+-004b: sub-long v5, v0, v5
+-004d: const-wide/16 v7, #int 15000 // #3a98
+-004f: cmp-long v2, v5, v7
+-0051: if-ltz v2, 005e // +000d
+-0053: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0055: iput-boolean v4, v2, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.closed:Z
+-0057: sput-object v3, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
+-0059: sput-object v3, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-005b: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.restorePlayback:()V
+-005e: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0060: const/4 v5, #int -1 // #ff
+-0061: if-eqz v2, 0072 // +0011
+-0063: sget-wide v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeAtMs:J
+-0065: sub-long/2addr v0, v6
+-0066: const-wide/16 v6, #int 30000 // #7530
+-0068: cmp-long v0, v0, v6
+-006a: if-ltz v0, 0072 // +0008
+-006c: sput-object v3, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-006e: sput v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
+-0070: sput-boolean v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
+-0072: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0074: if-eqz v0, 0079 // +0005
+-0076: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0078: goto 007b // +0003
+-0079: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-007b: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.documentPositionNow:()J
+-007e: move-result-wide v1
+-007f: if-nez v0, 0083 // +0004
+-0081: move v6, v5
+-0082: goto 008e // +000c
+-0083: sget-object v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0085: if-ne v0, v6, 008a // +0005
+-0087: sget v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
+-0089: goto 008e // +0005
+-008a: invoke-virtual {v0, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.indexAt:(J)I
+-008d: move-result v6
+-008e: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-0090: const-wide/16 v8, #int 0 // #0
+-0092: if-ne v0, v7, 0098 // +0006
+-0094: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeDurationMs:J
+-0096: move-wide v15, v10
+-0097: goto 00ad // +0016
+-0098: if-nez v0, 009e // +0006
+-009a: const-wide/16 v10, #int 8000 // #1f40
+-009c: move-wide v15, v10
+-009d: goto 00ad // +0010
+-009e: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-00a0: if-nez v7, 00a4 // +0004
+-00a2: move-wide v10, v8
+-00a3: goto 00a8 // +0005
+-00a4: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-00a6: iget-wide v10, v7, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.durationMs:J
+-00a8: invoke-virtual {v0, v6, v10, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.lineDuration:(IJ)J
+-00ab: move-result-wide v10
+-00ac: goto 009c // -0010
+-00ad: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+-00af: if-ne v0, v7, 00bf // +0010
+-00b1: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionNow:()J
+-00b4: move-result-wide v1
+-00b5: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineProgressMs:J
+-00b7: sub-long/2addr v1, v10
+-00b8: invoke-static {v8, v9, v1, v2}, Ljava/lang/Math;.max:(JJ)J
+-00bb: move-result-wide v8
+-00bc: move-wide/from16 v17, v8
+-00be: goto 00c8 // +000a
+-00bf: if-nez v0, 00c2 // +0003
+-00c1: goto 00c6 // +0005
+-00c2: invoke-virtual {v0, v6, v1, v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.elapsedInLine:(IJ)J
+-00c5: move-result-wide v8
+-00c6: move-wide/from16 v17, v8
+-00c8: const-class v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
+-00ca: monitor-enter v1
+-00cb: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-00cd: const/4 v7, #int 0 // #0
+-00ce: if-eqz v2, 00de // +0010
+-00d0: sget-wide v8, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
+-00d2: sget-object v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
+-00d4: invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
+-00d7: move-result-wide v10
+-00d8: cmp-long v2, v8, v10
+-00da: if-nez v2, 00de // +0004
+-00dc: move v2, v4
+-00dd: goto 00df // +0002
+-00de: move v2, v7
+-00df: sget-object v12, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+-00e1: if-eqz v2, 00e5 // +0004
+-00e3: move-object v13, v0
+-00e4: goto 00e6 // +0002
+-00e5: move-object v13, v3
+-00e6: if-eqz v2, 00ea // +0004
+-00e8: move v14, v6
+-00e9: goto 00eb // +0002
+-00ea: move v14, v5
+-00eb: sget-boolean v19, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
+-00ed: sget-wide v20, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
+-00ef: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
+-00f1: if-nez v0, 00f9 // +0008
+-00f3: if-nez v2, 00f6 // +0003
+-00f5: goto 00f9 // +0004
+-00f6: move/from16 v22, v7
+-00f8: goto 00fb // +0003
+-00f9: move/from16 v22, v4
+-00fb: sget-object v23, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+-00fd: invoke-virtual/range {v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.present:(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
+-0100: monitor-exit v1
+-0101: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.scheduleExpiry:()V
+-0104: return-void
+-0105: move-exception v0
+-0106: monitor-exit v1
+-0107: throw v0
+-0108: return-void+0014: if-eqz v0, 001b // +0007
++0016: const/16 v0, #int 8 // #8
++0018: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++001b: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++001d: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.present:(Lcom/hozonauto/netahome/dockcard/media/LyricHost;)V
++0020: const/16 v0, #int 14 // #e
++0022: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;.record:(I)V
++0025: return-void
++0026: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.stop:()V
++0029: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++002b: const/4 v1, #int 1 // #1
++002c: if-eqz v0, 003d // +0011
++002e: sget-wide v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
++0030: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
++0032: invoke-virtual {v0}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
++0035: move-result-wide v4
++0036: cmp-long v0, v2, v4
++0038: if-eqz v0, 003d // +0005
++003a: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++003d: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.ensureHistoricalProvider:()V
++0040: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
++0043: move-result-wide v2
++0044: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++0046: const/4 v4, #int 0 // #0
++0047: if-eqz v0, 0060 // +0019
++0049: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++004b: iget-wide v5, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.lastReceivedMs:J
++004d: sub-long v5, v2, v5
++004f: const-wide/16 v7, #int 15000 // #3a98
++0051: cmp-long v0, v5, v7
++0053: if-ltz v0, 0060 // +000d
++0055: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++0057: iput-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;.closed:Z
++0059: sput-object v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.session:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;
++005b: sput-object v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++005d: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.restorePlayback:()V
++0060: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0062: const/4 v5, #int -1 // #ff
++0063: if-eqz v0, 0074 // +0011
++0065: sget-wide v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeAtMs:J
++0067: sub-long/2addr v2, v6
++0068: const-wide/16 v6, #int 30000 // #7530
++006a: cmp-long v0, v2, v6
++006c: if-ltz v0, 0074 // +0008
++006e: sput-object v4, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0070: sput v5, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
++0072: sput-boolean v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
++0074: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0076: if-eqz v0, 007b // +0005
++0078: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++007a: goto 007d // +0003
++007b: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.providerDocument:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++007d: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.documentPositionNow:()J
++0080: move-result-wide v2
++0081: if-nez v0, 0085 // +0004
++0083: move v6, v5
++0084: goto 0090 // +000c
++0085: sget-object v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0087: if-ne v0, v6, 008c // +0005
++0089: sget v6, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeIndex:I
++008b: goto 0090 // +0005
++008c: invoke-virtual {v0, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.indexAt:(J)I
++008f: move-result v6
++0090: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++0092: const-wide/16 v8, #int 0 // #0
++0094: if-ne v0, v7, 009a // +0006
++0096: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeDurationMs:J
++0098: move-wide v15, v10
++0099: goto 00af // +0016
++009a: if-nez v0, 00a0 // +0006
++009c: const-wide/16 v10, #int 8000 // #1f40
++009e: move-wide v15, v10
++009f: goto 00af // +0010
++00a0: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00a2: if-nez v7, 00a6 // +0004
++00a4: move-wide v10, v8
++00a5: goto 00aa // +0005
++00a6: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00a8: iget-wide v10, v7, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;.durationMs:J
++00aa: invoke-virtual {v0, v6, v10, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.lineDuration:(IJ)J
++00ad: move-result-wide v10
++00ae: goto 009e // -0010
++00af: sget-object v7, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeWindow:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00b1: if-ne v0, v7, 00c1 // +0010
++00b3: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.positionNow:()J
++00b6: move-result-wide v2
++00b7: sget-wide v10, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.nativeLineProgressMs:J
++00b9: sub-long/2addr v2, v10
++00ba: invoke-static {v8, v9, v2, v3}, Ljava/lang/Math;.max:(JJ)J
++00bd: move-result-wide v8
++00be: move-wide/from16 v17, v8
++00c0: goto 00ca // +000a
++00c1: if-nez v0, 00c4 // +0003
++00c3: goto 00c8 // +0005
++00c4: invoke-virtual {v0, v6, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.elapsedInLine:(IJ)J
++00c7: move-result-wide v8
++00c8: move-wide/from16 v17, v8
++00ca: const-class v2, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
++00cc: monitor-enter v2
++00cd: sget-object v3, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00cf: const/4 v7, #int 0 // #0
++00d0: if-eqz v3, 00e0 // +0010
++00d2: sget-wide v8, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.trackIngress:J
++00d4: sget-object v3, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.INGRESS:Ljava/util/concurrent/atomic/AtomicLong;
++00d6: invoke-virtual {v3}, Ljava/util/concurrent/atomic/AtomicLong;.get:()J
++00d9: move-result-wide v10
++00da: cmp-long v3, v8, v10
++00dc: if-nez v3, 00e0 // +0004
++00de: move v3, v1
++00df: goto 00e1 // +0002
++00e0: move v3, v7
++00e1: sget-object v12, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
++00e3: if-eqz v3, 00e7 // +0004
++00e5: move-object v13, v0
++00e6: goto 00e8 // +0002
++00e7: move-object v13, v4
++00e8: if-eqz v3, 00ec // +0004
++00ea: move v14, v6
++00eb: goto 00ed // +0002
++00ec: move v14, v5
++00ed: sget-boolean v19, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.playing:Z
++00ef: sget-wide v20, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.generation:J
++00f1: sget-boolean v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.metadataFallback:Z
++00f3: if-nez v0, 00fb // +0008
++00f5: if-nez v3, 00f8 // +0003
++00f7: goto 00fb // +0004
++00f8: move/from16 v22, v7
++00fa: goto 00fd // +0003
++00fb: move/from16 v22, v1
++00fd: sget-object v23, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
++00ff: invoke-virtual/range {v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23}, Lcom/hozonauto/netahome/dockcard/media/LyricHost;.present:(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;IJJZJZLcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
++0102: monitor-exit v2
++0103: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.scheduleExpiry:()V
++0106: return-void
++0107: move-exception v0
++0108: monitor-exit v2
++0109: throw v0
++010a: return-void
+METHOD restorePlayback()V
+--- v215
++++ v216
+@@ -2,13 +2,14 @@
+ registers     : 2
+ ins           : 0
+ outs          : 2
+-insns size    : 18 16-bit code units
++insns size    : 20 16-bit code units
+ 0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.host:Lcom/hozonauto/netahome/dockcard/media/LyricHost;
+ 0002: if-eqz v0, 0007 // +0005
+ 0004: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.refreshTrack:()V
+-0007: goto 0011 // +000a
++0007: goto 0013 // +000c
+ 0008: move-exception v0
+-0009: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-000c: const-string v1, "playback_restore"
+-000e: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-0011: return-void+0009: const/16 v1, #int 9 // #9
++000b: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++000e: const-string v1, "playback_restore"
++0010: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++0013: return-void
+METHOD submit(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Session;JIIJLjava/lang/String;)Z
+--- v215
++++ v216
+@@ -2,7 +2,7 @@
+ registers     : 26
+ ins           : 8
+ outs          : 3
+-insns size    : 224 16-bit code units
++insns size    : 226 16-bit code units
+ 0000: move-object/from16 v0, v18
+ 0002: move/from16 v1, v21
+ 0004: move/from16 v2, v22
+@@ -122,7 +122,8 @@
+ 00d4: move-exception v0
+ 00d5: goto 00d7 // +0002
+ 00d6: move-exception v0
+-00d7: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:()V
+-00da: const-string v1, "provider_track"
+-00dc: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
+-00df: return v5+00d7: const/16 v1, #int 9 // #9
++00d9: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.clearTrack:(I)V
++00dc: const-string v1, "provider_track"
++00de: invoke-static {v1, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;.diagnostic:(Ljava/lang/String;Ljava/lang/Throwable;)V
++00e1: return v5

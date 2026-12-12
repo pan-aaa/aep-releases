@@ -10,6 +10,7 @@ $tmp2/
 # Python 产物
 __pycache__/
 *.pyc
+**/node_modules/
 
 # AEP 产物不入库（app-enhance 边界）
 *.aep

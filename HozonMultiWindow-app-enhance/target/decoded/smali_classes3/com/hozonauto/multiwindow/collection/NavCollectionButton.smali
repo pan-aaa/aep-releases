@@ -114,7 +114,7 @@
 .end method
 
 .method public static bind(Landroid/app/Activity;Landroid/widget/FrameLayout;)V
-    .registers 4
+    .registers 5
 
     .line 42
     :try_start_0
@@ -168,25 +168,39 @@
     :try_end_29
     .catchall {:try_start_0 .. :try_end_29} :catchall_2a
 
-    .line 50
-    goto :goto_32
+    goto :goto_37
 
+    .line 50
     :catchall_2a
     move-exception p0
 
-    const-string p0, "NavCollection"
+    :try_start_2b
+    const-string p1, "nav"
 
-    const-string p1, "button_bind_failed"
+    const-string v0, "NavCollection"
 
-    invoke-static {p0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v1, "button_bind_failed"
+
+    const/4 v2, 0x5
+
+    invoke-static {v2, p1, v0, v1, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z
+    :try_end_35
+    .catchall {:try_start_2b .. :try_end_35} :catchall_36
+
+    goto :goto_37
+
+    :catchall_36
+    move-exception p0
+
+    :goto_37
+    nop
 
     .line 51
-    :goto_32
     return-void
 .end method
 
 .method public static detach(Landroid/app/Activity;)V
-    .registers 3
+    .registers 5
 
     .line 55
     :try_start_0
@@ -218,19 +232,34 @@
 
     .line 59
     :cond_18
-    goto :goto_21
+    :goto_18
+    goto :goto_27
 
     :catchall_19
     move-exception p0
 
-    const-string p0, "NavCollection"
+    :try_start_1a
+    const-string v0, "nav"
 
-    const-string v0, "button_detach_failed"
+    const-string v1, "NavCollection"
 
-    invoke-static {p0, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    const-string v2, "button_detach_failed"
+
+    const/4 v3, 0x5
+
+    invoke-static {v3, v0, v1, v2, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z
+    :try_end_24
+    .catchall {:try_start_1a .. :try_end_24} :catchall_25
+
+    goto :goto_18
+
+    :catchall_25
+    move-exception p0
+
+    goto :goto_18
 
     .line 60
-    :goto_21
+    :goto_27
     return-void
 .end method
 

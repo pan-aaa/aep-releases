@@ -232,9 +232,9 @@
     .line 162
     iget-boolean v3, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->cancelled:Z
 
-    if-nez v3, :cond_98
+    if-nez v3, :cond_9d
 
-    if-eqz v1, :cond_98
+    if-eqz v1, :cond_9d
 
     iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
@@ -244,13 +244,13 @@
 
     if-nez v3, :cond_1a
 
-    goto/16 :goto_98
+    goto/16 :goto_9d
 
     .line 166
     :cond_1a
     monitor-exit v0
     :try_end_1b
-    .catchall {:try_start_5 .. :try_end_1b} :catchall_a4
+    .catchall {:try_start_5 .. :try_end_1b} :catchall_a9
 
     .line 168
     :try_start_1b
@@ -383,89 +383,102 @@
     monitor-enter v1
 
     :try_start_6d
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
+    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
-    iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
+    iget-object v3, v3, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
 
-    if-ne v0, p0, :cond_77
+    if-ne v3, p0, :cond_77
 
-    iget-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
+    iget-object v3, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
-    iput-object v2, v0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
+    iput-object v2, v3, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
 
     :cond_77
     monitor-exit v1
     :try_end_78
-    .catchall {:try_start_6d .. :try_end_78} :catchall_95
+    .catchall {:try_start_6d .. :try_end_78} :catchall_9a
 
     .line 171
-    const-string v0, "OemCoverOrder"
+    :try_start_78
+    const-string v1, "music"
 
-    new-instance v1, Ljava/lang/StringBuilder;
+    const-string v2, "OemCoverOrder"
 
-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v2, "decode_failed source="
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "decode_failed source="
 
-    move-result-object v1
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v2, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
+    move-result-object v3
 
-    iget v2, v2, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->source:I
+    iget-object v4, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    iget v4, v4, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->source:I
 
-    move-result-object v1
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v3
 
-    move-result-object v1
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    invoke-static {v0, v1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    move-result-object v3
+
+    const/4 v4, 0x5
+
+    invoke-static {v4, v1, v2, v3, v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z
+    :try_end_97
+    .catchall {:try_start_78 .. :try_end_97} :catchall_98
+
+    goto :goto_99
+
+    :catchall_98
+    move-exception v0
 
     .line 172
+    :goto_99
     return-void
 
     .line 170
-    :catchall_95
+    :catchall_9a
     move-exception v0
 
-    :try_start_96
+    :try_start_9b
     monitor-exit v1
-    :try_end_97
-    .catchall {:try_start_96 .. :try_end_97} :catchall_95
+    :try_end_9c
+    .catchall {:try_start_9b .. :try_end_9c} :catchall_9a
 
     throw v0
 
     .line 163
-    :cond_98
-    :goto_98
-    :try_start_98
+    :cond_9d
+    :goto_9d
+    :try_start_9d
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
     iget-object v1, v1, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
 
-    if-ne v1, p0, :cond_a2
+    if-ne v1, p0, :cond_a7
 
     iget-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;->ticket:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;
 
     iput-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Ticket;->work:Lcom/hozonauto/netahome/dockcard/media/OemCoverGuard$Work;
 
     .line 164
-    :cond_a2
+    :cond_a7
     monitor-exit v0
 
     return-void
 
     .line 166
-    :catchall_a4
+    :catchall_a9
     move-exception v1
 
     monitor-exit v0
-    :try_end_a6
-    .catchall {:try_start_98 .. :try_end_a6} :catchall_a4
+    :try_end_ab
+    .catchall {:try_start_9d .. :try_end_ab} :catchall_a9
 
     throw v1
 .end method

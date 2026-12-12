@@ -46,6 +46,17 @@
     return v0
 
     :cond_0
+    invoke-static {}, Lcom/hozonauto/adas/view/AdasNnpView;->ssIsPilotBranch()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    sget v0, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+
+    return v0
+
+    :cond_4
     const v0, 0x7f0700b9
 
     return v0

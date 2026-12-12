@@ -1,0 +1,145 @@
+[
+  {
+    "id": "oss-get-request-price",
+    "url": "https://www.aliyun.com/price/detail/oss",
+    "checkedAt": "2026-11-09T07:12:32.591+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://www.aliyun.com/price/detail/oss",
+    "bodySha256": "85fcc2b3d8f296c338e25c55e30b538a8e6d80c428f48107ab131516c85fdf3a",
+    "bytes": 252056,
+    "contentEncoding": "",
+    "decodedBodySha256": "85fcc2b3d8f296c338e25c55e30b538a8e6d80c428f48107ab131516c85fdf3a",
+    "excerpts": [
+      "- 500 万次：免费</br> >500 万次：0.01 元/万次\",\"4\":\"0.1 元/万次\",\"5\":\"0.1 元/万次\",\"6\":\"0.1 元/万次\",\"7\":\"3.5 元/万次\",\"tc",
+      "2000 万次：免费</br> >2000 万次：0.01 元/万次\",\"4\":\"0.1 元/万次\",\"5\":\"0.1 元/万次\",\"6\":\"0.1 元/万次\",\"7\":\"0.1 元/万次\"},{\"",
+      "\":\"-\",\"2\":\"高防请求防护费\",\"3\":\"0.01 元/万次\",\"4\":\"/\",\"5\":\"/\",\"6\":\"/\",\"7\":\"/\"},{\"1\":\"<a href =\\\"https://help.",
+      "- 500 万次：免费</br> >500 万次：0.01 元/万次\",\"4\":\"0.1 元/万次\",\"5\":\"0.1 元/万次\",\"6\":\"0.1 元/万次\",\"7\":\"3.5 元/万次\",\"tc",
+      "2000 万次：免费</br> >2000 万次：0.01 元/万次\",\"4\":\"0.1 元/万次\",\"5\":\"0.1 元/万次\",\"6\":\"0.1 元/万次\",\"7\":\"0.1 元/万次\"},{\"",
+      "\":\"-\",\"2\":\"高防请求防护费\",\"3\":\"0.01 元/万次\",\"4\":\"/\",\"5\":\"/\",\"6\":\"/\",\"7\":\"/\"},{\"1\":\"<a href =\\\"https://help."
+    ],
+    "hasVisibleText": true,
+    "title": [
+      "阿里云定价_oss价格详情_对象存储"
+    ],
+    "status": "fetched",
+    "relatedLinks": [
+      "https://g.alicdn.com/??hmod/www-aliyun-price-description-common-assets__0-0-10/0.0.2/index.css,hmod/www-aliyun-price-description-anchor__0-0-16/0.0.1/index.css,hmod/www-aliyun-price-description-oss-domestic-tables__0-0-7/0.0.1/index.css,hmod/www-aliyun-price-description-oss-abroad-tables__0-0-15/0.0.12/index.css"
+    ]
+  },
+  {
+    "id": "cos-egress-price",
+    "url": "https://cloud.tencent.com/document/product/436/53863",
+    "checkedAt": "2026-11-09T07:12:32.591+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://cloud.tencent.com/document/product/436/53863",
+    "bodySha256": "4f9265c78e0cd9d4f9f45910c989a4af9dc3ae8fb5b8d0bf8029007d52fdc1e2",
+    "bytes": 102160,
+    "contentEncoding": "gzip",
+    "decodedBodySha256": "ef39599ac93ab88bc9da8b6271133717fae50ef669bc6ce5a6093cb4f80d829f",
+    "excerpts": [
+      "x 3 = 0.0003元 外网下行流量费用 = 0.5元/GB x 10GB x 2 = 10元 流量包：在2020年11月2日产生的10GB外网下行流量在2020年11月3日出账时由",
+      "1月4日出账时因流量包额度已用尽而按量计费，计算为0.5元/GB x 10GB = 5元。 综合上面分析得出，整个11月用户 A 总花费(1.18 + 0.0003 + 3.6 + 5)",
+      "链路，不产生全球加速下行流量。 外网下行流量费用：0.5元/GB x 10GB + 0.75元/GB x 20GB = 20元。 综合上面分析得出，整个11月用户 B 总花费为(40.8"
+    ],
+    "hasVisibleText": true,
+    "title": [
+      "对象存储 流量费用_腾讯云"
+    ],
+    "status": "fetched",
+    "relatedLinks": [
+      "https://buy.cloud.tencent.com/price/cos",
+      "https://buy.cloud.tencent.com/price/cos#tab0-list0",
+      "https://buy.cloud.tencent.com/price/cos#tab0-list1",
+      "https://buy.cloud.tencent.com/price/cdn",
+      "https://buy.cloud.tencent.com/price/cos"
+    ]
+  },
+  {
+    "id": "cos-presign-validity",
+    "url": "https://cloud.tencent.com/document/product/436/35153",
+    "checkedAt": "2026-11-09T07:12:32.592+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://cloud.tencent.com/document/product/436/35153",
+    "bodySha256": "7d5541eb2dee721050bef27295325fbf61b42c951363ba698b819605acdc71ef",
+    "bytes": 133801,
+    "contentEncoding": "gzip",
+    "decodedBodySha256": "005699f6cf37d85483412f78e23b1da298171d89140bd8569f7a2ebe2b990126",
+    "excerpts": [
+      "将签名嵌入 URL 生成签名链接。您可以通过签名的有效期，控制预签名 URL 的生效时间。本文档提供 Python SDK 获取签名、预签名 URL 、下载预签名 URL 的接口，用于将",
+      "。申请临时密钥时，请遵循 最小权限指引原则 ，防止泄露目标存储桶或对象之外的资源。 获取签名/预签名函数，默认签入 Header Host；您也可以选择不签入 Header Host，",
+      "过链接访问对象。 临时密钥生成的预签名 URL，其过期时间由临时密钥和预签名 URL 两个的过期时间共同限制，当其中任何一个时间到期，临时密钥生成的预签名 URL 都会到期。 在获取签",
+      "RL，其过期时间由临时密钥和预签名 URL 两个的过期时间共同限制，当其中任何一个时间到期，临时密钥生成的预签名 URL 都会到期。 在获取签名时强烈建议将敏感请求头部和请求参数算入签",
+      "HEAD' String 是 Expired 签名过期时间，单位为秒 Int 否 Headers 预签名 URL 中要签入的请求头部。预签名 URL 本身是不包含请求头部的，但请求头部",
+      "' , Expired = 120 # 120秒后过期，过期时间请根据自身场景定义 ) print ( url ) ﻿ # 生成上传 URL，同时限制存储类型和上传速度 url = c"
+    ],
+    "hasVisibleText": true,
+    "title": [
+      "对象存储 生成预签名 URL_腾讯云"
+    ],
+    "status": "fetched",
+    "relatedLinks": [
+      "https://github.com/tencentyun/cos-python-sdk-v5/blob/master/demo/get_presigned_url.py"
+    ]
+  },
+  {
+    "id": "oss-presign-validity-verified",
+    "url": "https://help.aliyun.com/zh/oss/developer-reference/authorize-access-4",
+    "checkedAt": "2026-11-09T07:12:32.592+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/developer-reference/authorize-access-4",
+    "bodySha256": "bc713e6d4e9c802c324fe3ae56c809cb925c095ec760572c03711ee0980baf13",
+    "bytes": 88480,
+    "contentEncoding": "",
+    "decodedBodySha256": "bc713e6d4e9c802c324fe3ae56c809cb925c095ec760572c03711ee0980baf13",
+    "excerpts": [
+      "全令牌（SecurityToken）。临时访问凭证有效时间单位为秒，最小值为 900，最大值以当前角色设定的最大会话时间为准。更多信息，请参见 设置 RAM 角色最大会话时间 。 您可以通",
+      "初始化 SDK 时，需要注意 StsToken 的有效时间。以下代码用于判断 StsToken 的有效时间： NSDateFormatter * fm = [NSDateFormatter",
+      "的有效时间。以下代码用于判断 StsToken 的有效时间： NSDateFormatter * fm = [NSDateFormatter new]; fm.locale = [NSLo",
+      "ate:[NSDate date]]; // 即将过期，有效时间小于 5 分钟。 if (interval < 5 * 60) { id<OSSCredentialProvider> ",
+      ":[NSDate date]]; // 即将过期，有效时间小于 5 分钟。 if (interval < 5 * 60) { id<OSSCredentialProvider> crede",
+      " StsToken 当判断 StsToken 即将过期时，您可以重新构造 OSSClient，也可以通过如下方式更新 CredentialProvider。 id<OSSCredent"
+    ],
+    "hasVisibleText": true,
+    "title": [
+      "\n    OSS iOS SDK授权访问-对象存储(OSS)-阿里云帮助中心\n  "
+    ],
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  },
+  {
+    "id": "oss-conditional-write",
+    "url": "https://help.aliyun.com/zh/oss/developer-reference/putobject",
+    "checkedAt": "2026-11-09T07:12:32.873+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/developer-reference/putobject",
+    "bodySha256": "bfcb643ec00df0980102ffd88dbfc2d459db645739218473a3370d049df15db2",
+    "bytes": 208215,
+    "contentEncoding": "",
+    "decodedBodySha256": "bfcb643ec00df0980102ffd88dbfc2d459db645739218473a3370d049df15db2",
+    "excerpts": [
+      "。详细信息请参见 RFC2616 。 默认值：无 x-oss-forbid-overwrite 字符串 否 false 指定 PutObject 操作时是否覆盖同名 Object。当目标 Bucket 处于已开启或已暂停的版",
+      "ucket 处于已开启或已暂停的版本控制状态时， x-oss-forbid-overwrite 请求 Header 设置无效，即允许覆盖同名 Object。 不指定 x-oss-forbid-overwrite 或者指定 x",
+      "设置无效，即允许覆盖同名 Object。 不指定 x-oss-forbid-overwrite 或者指定 x-oss-forbid-overwrite 为 false 时，表示允许覆盖同名 Object。 指定 x-oss-",
+      "ss-forbid-overwrite 或者指定 x-oss-forbid-overwrite 为 false 时，表示允许覆盖同名 Object。 指定 x-oss-forbid-overwrite 为 true 时，表示",
+      "se 时，表示允许覆盖同名 Object。 指定 x-oss-forbid-overwrite 为 true 时，表示禁止覆盖同名 Object。 设置 x-oss-forbid-overwrite 请求 Header 会影",
+      "ue 时，表示禁止覆盖同名 Object。 设置 x-oss-forbid-overwrite 请求 Header 会影响 QPS 处理性能，如果大量操作需要使用 x-oss-forbid-overwrite 请求 Head"
+    ],
+    "hasVisibleText": true,
+    "title": [
+      "\n    对象存储PutObject接口-对象存储(OSS)-阿里云帮助中心\n  "
+    ],
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/product?spm=a2c4g.59636.0.0.5c844b78MdkEAN&amp;5176.7933691.744462.price2.b7a36a56kldoxf#/oss/detail/ossbag",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  }
+]

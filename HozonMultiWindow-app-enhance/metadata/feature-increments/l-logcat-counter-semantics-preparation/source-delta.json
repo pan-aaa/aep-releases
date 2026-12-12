@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "status": "installed-source-preparation-not-release-authority",
+  "parentSourceDelta": {
+    "path": "metadata/feature-increments/l-delivery-diagnostic-preparation/source-delta.json",
+    "sha256": "f9489d73131d865a62b15c24819436a060ea3e286f6a878f7eddf726d73477d9"
+  },
+  "generation": {
+    "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation.json",
+    "sha256": "fd6de64dcfb6a8aab2e884c2c1b739740e5f174d59d80f36ee0de50deab5bcbf",
+    "bytes": 47937
+  },
+  "generatedReview": {
+    "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-review.json",
+    "sha256": "17c8eb4ccafbc76132e326f114f98ab8833f453bb15f6dec57e98a61bc1c5add",
+    "bytes": 88543
+  },
+  "sourceBindings": [
+    {
+      "intendedPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "beforeSha256": "2bf85552db1f10f84abee90f7d22f330b3e54f95f15114bdef5cd8153a60850b",
+      "candidate": {
+        "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\candidate-recovery\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+        "sha256": "1b19fdc041e821e796d1f75b55f3225aa7118c9279f02a2ba69b6084ec3db96f",
+        "bytes": 52975
+      },
+      "applied": true
+    },
+    {
+      "intendedPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.java",
+      "beforeSha256": "2f68054932e4566ae03d8e8932424caa92112fdd820f4a479a6245f4da9366c3",
+      "candidate": {
+        "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\candidate-recovery\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.java",
+        "sha256": "20cd517f06d79cb989e23bffd622a9a8db9f1ae5c60e22accae07422ba1e944a",
+        "bytes": 4992
+      },
+      "applied": true
+    },
+    {
+      "intendedPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics.java",
+      "beforeSha256": "5b32dfd80a605a77dd6f8485066b1db7a62e69b8718e3de23a11323f0f1af846",
+      "candidate": {
+        "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\candidate-recovery\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics.java",
+        "sha256": "37cce2c20ec3cb22e5e26b0fae96ac1c5548595db980dfc47965bf82ae2cae89",
+        "bytes": 38228
+      },
+      "applied": true
+    },
+    {
+      "intendedPath": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "beforeSha256": "146bff7f02a53eb3a8dc1d3f4b1044ea2234d1399d0c98ab899969205984dbc7",
+      "candidate": {
+        "path": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\candidate-recovery\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+        "sha256": "6cfb581fd89d56fede79a8500c90c8bb6c1d46c634fea075c5840a092dd3bb3e",
+        "bytes": 33135
+      },
+      "applied": true
+    }
+  ],
+  "outputs121Full": [
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "version": "121-full",
+      "beforeSha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "candidateSha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "generatedSha256": "3d8f98a33603bf899bc2c4a48b8d73302108e2eff8aa46952d04204bd0c3b4cf",
+      "changedMethods": [
+        "ssLogcatCountersBeforeDispatch()Ljava/lang/String;",
+        "writeHealth()V",
+        "writeResourceHealth()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "version": "121-full",
+      "beforeSha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "candidateSha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "generatedSha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "version": "121-full",
+      "beforeSha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "candidateSha256": "d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "generatedSha256": "686311f8e83192335ca42a7d1a8402bdad29f337eee43f39a9767098f617ac5b",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+      "version": "121-full",
+      "beforeSha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "candidateSha256": "1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "generatedSha256": "b6d9fce44903dd2b823863b9de06303f92ab04a307e65f397d08bcf271d34392",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "version": "121-full",
+      "beforeSha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "candidateSha256": "18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "generatedSha256": "238c906d9faf3814e99623b52bd6f8c657a74cf11c17a3cf1025a415ce037176",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "version": "121-full",
+      "beforeSha256": "da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "candidateSha256": "2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "generatedSha256": "521393754755f8710919f57f2fd3530b698fd58b92753606a081e4836c6393ee",
+      "changedMethods": [
+        "warning(Ljava/lang/String;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "version": "121-full",
+      "beforeSha256": "964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "candidateSha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "generatedSha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "version": "121-full",
+      "beforeSha256": "8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "candidateSha256": "6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "generatedSha256": "ad45dab721b9170df1eeccb7866078753e5153c03000534575c5a7e79b8bc83e",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "version": "121-full",
+      "beforeSha256": "63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\121-full\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "candidateSha256": "ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "generatedSha256": "22f16a680ba9f735d474a72f7cd443aede15b626ab936a7f60789bf98f561b9a",
+      "changedMethods": [
+        "run()V"
+      ]
+    }
+  ],
+  "outputs131": [
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "version": "131",
+      "beforeSha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "candidateSha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "generatedSha256": "3d8f98a33603bf899bc2c4a48b8d73302108e2eff8aa46952d04204bd0c3b4cf",
+      "changedMethods": [
+        "ssLogcatCountersBeforeDispatch()Ljava/lang/String;",
+        "writeHealth()V",
+        "writeResourceHealth()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "version": "131",
+      "beforeSha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "candidateSha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "generatedSha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "version": "131",
+      "beforeSha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "candidateSha256": "d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "generatedSha256": "686311f8e83192335ca42a7d1a8402bdad29f337eee43f39a9767098f617ac5b",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+      "version": "131",
+      "beforeSha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "candidateSha256": "1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "generatedSha256": "b6d9fce44903dd2b823863b9de06303f92ab04a307e65f397d08bcf271d34392",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "version": "131",
+      "beforeSha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "candidateSha256": "18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "generatedSha256": "238c906d9faf3814e99623b52bd6f8c657a74cf11c17a3cf1025a415ce037176",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
+      "version": "131",
+      "beforeSha256": "da9fccb2c5a6aa3cfdc88131b23f09f492a2a4e8dbb3a076248dc8e47953b2b5",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "candidateSha256": "2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\LyricDiagnosticStore.smali",
+      "generatedSha256": "521393754755f8710919f57f2fd3530b698fd58b92753606a081e4836c6393ee",
+      "changedMethods": [
+        "warning(Ljava/lang/String;)V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
+      "version": "131",
+      "beforeSha256": "964d5bb89b6812ea034f5f327a9b2e363c5d33422ccc59fe2e756b30b8483c91",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "candidateSha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$1.smali",
+      "generatedSha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
+      "version": "131",
+      "beforeSha256": "8ca7cbd910f1aea81a0af099997d8d23e3a9d0a1a28e1a450d1ffa294bbfe9b7",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "candidateSha256": "6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$2.smali",
+      "generatedSha256": "ad45dab721b9170df1eeccb7866078753e5153c03000534575c5a7e79b8bc83e",
+      "changedMethods": [
+        "run()V"
+      ]
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
+      "version": "131",
+      "beforeSha256": "63c6ad7661832d290d6ba9ab2036a577de3a33d4143c69cdd8e1ca87bb384d19",
+      "candidate": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generated-candidate\\131\\target\\decoded\\smali_classes3\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "candidateSha256": "ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L统一日志计数修正\\generation\\smali\\com\\hozonauto\\netahome\\dockcard\\media\\OfflineMusicDiagnostics$3.smali",
+      "generatedSha256": "22f16a680ba9f735d474a72f7cd443aede15b626ab936a7f60789bf98f561b9a",
+      "changedMethods": [
+        "run()V"
+      ]
+    }
+  ],
+  "retainedClosure": "21 same-family classes per version remain original raw; never whole-family replace",
+  "profileBoundary": "Only full121 and131 candidate consumers. sr/music provider entries and selected sources remain inherited before-state; source hashes here are versioned per selection, not claims that untouched profiles were regenerated. Shared source consumption must be fresh checked at authorized integration.",
+  "legacyCounterABIUnchanged": true,
+  "wireBudgetsSamplingThreadsUnchanged": true,
+  "ARTVerified": false,
+  "releaseApproved": false
+}

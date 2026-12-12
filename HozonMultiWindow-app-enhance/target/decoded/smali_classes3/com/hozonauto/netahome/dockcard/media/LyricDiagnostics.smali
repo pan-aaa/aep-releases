@@ -132,7 +132,7 @@
     monitor-enter v0
 
     .line 27
-    if-ltz p0, :cond_6b
+    if-ltz p0, :cond_71
 
     :try_start_5
     sget-object v1, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->NAMES:[Ljava/lang/String;
@@ -141,7 +141,7 @@
 
     if-lt p0, v1, :cond_b
 
-    goto :goto_6b
+    goto :goto_71
 
     .line 28
     :cond_b
@@ -182,7 +182,7 @@
 
     aget-wide v3, v3, p0
     :try_end_2e
-    .catchall {:try_start_5 .. :try_end_2e} :catchall_68
+    .catchall {:try_start_5 .. :try_end_2e} :catchall_6e
 
     sub-long v3, v1, v3
 
@@ -202,39 +202,44 @@
     sget-object v3, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->LAST:[J
 
     aput-wide v1, v3, p0
+    :try_end_3c
+    .catchall {:try_start_38 .. :try_end_3c} :catchall_6e
 
     .line 32
-    const-string v1, "McLyricFlow"
+    :try_start_3c
+    const-string v1, "music"
 
-    new-instance v2, Ljava/lang/StringBuilder;
+    const-string v2, "McLyricFlow"
 
-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v3, "event="
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, "event="
 
-    move-result-object v2
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    sget-object v3, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->NAMES:[Ljava/lang/String;
+    move-result-object v3
 
-    aget-object v3, v3, p0
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->NAMES:[Ljava/lang/String;
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    aget-object v4, v4, p0
 
-    move-result-object v2
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v3, " count="
+    move-result-object v3
 
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v4, " count="
 
-    move-result-object v2
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    sget-object v3, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->COUNTS:[I
+    move-result-object v3
 
-    aget p0, v3, p0
+    sget-object v4, Lcom/hozonauto/netahome/dockcard/media/LyricDiagnostics;->COUNTS:[I
 
-    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    aget p0, v4, p0
+
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
@@ -242,29 +247,39 @@
 
     move-result-object p0
 
-    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_66
-    .catchall {:try_start_38 .. :try_end_66} :catchall_68
+    const/4 v3, 0x0
+
+    const/4 v4, 0x4
+
+    invoke-static {v4, v1, v2, p0, v3}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z
+    :try_end_6a
+    .catchall {:try_start_3c .. :try_end_6a} :catchall_6b
+
+    goto :goto_6c
+
+    :catchall_6b
+    move-exception p0
 
     .line 33
+    :goto_6c
     monitor-exit v0
 
     return-void
 
     .line 26
-    :catchall_68
+    :catchall_6e
     move-exception p0
 
-    :try_start_69
+    :try_start_6f
     monitor-exit v0
-    :try_end_6a
-    .catchall {:try_start_69 .. :try_end_6a} :catchall_68
+    :try_end_70
+    .catchall {:try_start_6f .. :try_end_70} :catchall_6e
 
     throw p0
 
     .line 27
-    :cond_6b
-    :goto_6b
+    :cond_71
+    :goto_71
     monitor-exit v0
 
     return-void

@@ -1,0 +1,53 @@
+
+METHOD healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V
+--- v213
++++ v216
+@@ -0,0 +1,48 @@
++access        : 0x0000 ()
++registers     : 7
++ins           : 2
++outs          : 1
++insns size    : 71 16-bit code units
++0000: iget-object v0, v5, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.current:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;
++0002: iget-object v1, v5, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.cache:Ljava/util/LinkedHashMap;
++0004: invoke-virtual {v1}, Ljava/util/LinkedHashMap;.size:()I
++0007: move-result v1
++0008: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.bucket:(I)I
++000b: move-result v1
++000c: iput v1, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.cacheEntries:I
++000e: if-nez v0, 0012 // +0004
++0010: const/4 v1, #int 0 // #0
++0011: goto 0014 // +0003
++0012: iget v1, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.diagnosticCache:I
++0014: iput v1, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.cacheState:I
++0016: if-nez v0, 001a // +0004
++0018: const/4 v1, #int 1 // #1
++0019: goto 003e // +0025
++001a: iget-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.closed:Z
++001c: if-nez v1, 003d // +0021
++001e: iget-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.cancelled:Z
++0020: if-eqz v1, 0023 // +0003
++0022: goto 003d // +001b
++0023: iget-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.documentSent:Z
++0025: if-eqz v1, 0029 // +0004
++0027: const/4 v1, #int 4 // #4
++0028: goto 003e // +0016
++0029: iget-boolean v1, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.busy:Z
++002b: if-eqz v1, 002f // +0004
++002d: const/4 v1, #int 2 // #2
++002e: goto 003e // +0010
++002f: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
++0032: move-result-wide v1
++0033: iget-wide v3, v5, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider;.retryAfter:J
++0035: cmp-long v1, v1, v3
++0037: if-gez v1, 003b // +0004
++0039: const/4 v1, #int 5 // #5
++003a: goto 003e // +0004
++003b: const/4 v1, #int 6 // #6
++003c: goto 003e // +0002
++003d: const/4 v1, #int 7 // #7
++003e: iput v1, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.requestState:I
++0040: if-eqz v0, 0046 // +0006
++0042: iget-object v0, v0, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Run;.diagnosticRequest:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0044: iput-object v0, v6, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0046: return-void

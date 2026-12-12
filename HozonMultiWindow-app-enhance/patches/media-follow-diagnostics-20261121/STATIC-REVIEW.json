@@ -1,0 +1,68 @@
+{
+  "schema": "D1-static-projection-v1",
+  "allPinnedProductionInputsUnchanged": true,
+  "java": [
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+      "beforeSha256": "28713b42c359e5d45f086daaf014630a25481b19df62cc46f757c581b6747d48",
+      "afterSha256": "cb551c99d9c7289af06fcd04587230ecd4e822e068f51c7b0784d4ca77a3a900",
+      "diagnosticProjectionEqualsBaseline": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+      "beforeSha256": "e6f8e9426254ce28d9a919c6930dcd3d378eef8cd1c666737cd4a44b1f9fc0ee",
+      "afterSha256": "1448221f5a29c183681c4cd05bca82146d950e3ac4ac20085e94308b208cfddf",
+      "diagnosticProjectionEqualsBaseline": true
+    },
+    {
+      "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "beforeSha256": "91942d40d9557ff94f32f6d50fe17d888eeb518aad6ff16b42f637ff540e85f4",
+      "afterSha256": "f56ea18323ef83472e8c3acb2e18a17d7a32f00ac74d12c4b6853325c169fa18",
+      "diagnosticProjectionEqualsBaseline": true
+    }
+  ],
+  "hosts": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$2;",
+      "beforeSha256": "1fd43424e628b20721ee700667ffb64222e49b1ed3a71e9988a032f1f72491bc",
+      "afterSha256": "b4cc0ce15c88ab841f2b1095b11c4f5aafcf490cd6a3cf276eedcb79b2a381be",
+      "methods": [
+        {
+          "signature": "onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V",
+          "beforeSha256": "8b450356353c90059d0a2b079f3d0bcb55f70cb2904068375d3de9b45b57d7f0",
+          "afterSha256": "962f17ce2aa540679854b08098cd3545fc64292b1f6232570d9311539f402ede",
+          "beforeMethodFile": "host-methods/MediaStatusManager$2/0/before.smali",
+          "afterMethodFile": "host-methods/MediaStatusManager$2/0/after.smali"
+        },
+        {
+          "signature": "onServiceDisconnected(Landroid/content/ComponentName;)V",
+          "beforeSha256": "ac2b820dd609429311d330173ea1aef20cc7147d17c4e86f4ecf850f1f4a4511",
+          "afterSha256": "99e477fe9ee070c88ac3c695cf566ceb72c5a96ce7b6149bb5ebf1c11e24f0e3",
+          "beforeMethodFile": "host-methods/MediaStatusManager$2/1/before.smali",
+          "afterMethodFile": "host-methods/MediaStatusManager$2/1/after.smali"
+        }
+      ],
+      "outsideMethodsUnchanged": true,
+      "diagnosticProjectionEqualsBaseline": true
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali",
+      "owner": "Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$5;",
+      "beforeSha256": "f60209992bf02207c77b121de7d162e5fb52782eae060d6f318005acf4ea4e7f",
+      "afterSha256": "351ce18edb9cb1bc3d98bbaf10a1659628dcf2862fc8f68cc02fa86069e148b9",
+      "methods": [
+        {
+          "signature": "onMediaInfoChanged(Lof/mediaserver/hz/HzMediaInfo;)V",
+          "beforeSha256": "e029177558e3cd6df6ff92f1d305cccb88cba6df4a3b4907e34aeba532d88ea5",
+          "afterSha256": "39317774e2f43d01240077ec3aee60d62ae53a03294b519c33b4f87b170baa9c",
+          "beforeMethodFile": "host-methods/MediaStatusManager$5/0/before.smali",
+          "afterMethodFile": "host-methods/MediaStatusManager$5/0/after.smali"
+        }
+      ],
+      "outsideMethodsUnchanged": true,
+      "diagnosticProjectionEqualsBaseline": true
+    }
+  ],
+  "boundary": "Exact original source/instructions after removing diagnostic-only blocks and observational local capture; not ART/runtime proof. No media code executed."
+}

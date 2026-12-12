@@ -7,6 +7,7 @@
     ],
     "music": [
       "src/music/java/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
@@ -36,6 +37,7 @@
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/NetaControls.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics.java",

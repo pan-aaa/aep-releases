@@ -1,0 +1,1 @@
+package com.hozonauto.systemui.statusbar; public class CcView extends android.widget.ImageView { public CcView(android.content.Context c){super(c);} public void setStatus(String s){} public void setCcSpeed(int s){} }

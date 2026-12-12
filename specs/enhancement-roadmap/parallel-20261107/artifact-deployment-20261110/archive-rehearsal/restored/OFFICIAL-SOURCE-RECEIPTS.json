@@ -1,0 +1,264 @@
+[
+  {
+    "id": "github-releases",
+    "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+    "checkedAt": "2026-11-09T07:08:56.101+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+    "bodySha256": "a261e1eea1c21bb81419bd1f3f3435ed011240e74ba09dca357ff6eccbdfbd85",
+    "bytes": 182571,
+    "excerpts": [
+      "out releases Storage and bandwidth quotas About releases Releases are deployable software iteration",
+      "ase assets . Storage and bandwidth quotas Up to 1000 release assets may be associated with a single",
+      "d bandwidth quotas Up to 1000 release assets may be associated with a single release. Each fil",
+      " a release must be under 2 GiB. There is no limit on the total size of a release, nor bandwidth",
+      "is no limit on the total size of a release, nor bandwidth usage. Back to top Help and support ",
+      "l size of a release, nor bandwidth usage. Back to top Help and support Was this Doc helpful? Yes No"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://docs.github.com/es/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/ja/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/pt/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/zh/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/ru/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/fr/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/ko/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/de/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/api/article/body?pathname=/en/repositories/releasing-projects-on-github/about-releases",
+      "https://docs.github.com/api/article?pathname=/en/repositories/releasing-projects-on-github/about-releases",
+      "/en/repositories/releasing-projects-on-github/about-releases",
+      "/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository",
+      "/en/repositories/releasing-projects-on-github/viewing-your-repositorys-releases-and-tags",
+      "/en/repositories/releasing-projects-on-github/searching-a-repositorys-releases",
+      "/en/repositories/releasing-projects-on-github/linking-to-releases",
+      "/en/repositories/releasing-projects-on-github/comparing-releases"
+    ]
+  },
+  {
+    "id": "github-assets",
+    "url": "https://docs.github.com/en/rest/releases/assets?apiVersion=2022-11-28",
+    "checkedAt": "2026-11-09T07:08:56.101+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://docs.github.com/en/rest/releases/assets?apiVersion=2022-11-28",
+    "bodySha256": "b8e608734fda9d70a7cc3176447a38e0ba1e606946a93518f58e5f3502d3b183",
+    "bytes": 355038,
+    "excerpts": [
+      "ges Packages Pages Pages Private registries Organization configurations Projects Draft Project it",
+      "e request to application/octet-stream . The API will either redirect the client to the location, or st",
+      "am . The API will either redirect the client to the location, or stream it directly if possible. A",
+      "uld handle both a 200 or 302 response. Fine-grained access tokens for \"Get a release asset\" T",
+      " code Description 200 OK 302 Found 404 Resource not found Code samples for \"Get a release ass",
+      "ontent-Type: application/octet-stream\" \\ \"https://uploads.github.com/repos/OWNER/REPO/releases/RELEASE"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://docs.github.com/es/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/ja/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/pt/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/zh/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/ru/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/fr/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/ko/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/de/rest/releases/assets?apiVersion=2022-11-28",
+      "https://docs.github.com/api/article/body?pathname=/en/rest/releases/assets&amp;apiVersion=2022-11-28",
+      "https://docs.github.com/api/article?pathname=/en/rest/releases/assets&amp;apiVersion=2022-11-28",
+      "/en/rest/releases",
+      "/en/rest/metrics/traffic",
+      "/en/rest/releases/releases",
+      "#get-a-release-asset",
+      "#update-a-release-asset",
+      "#delete-a-release-asset"
+    ]
+  },
+  {
+    "id": "gitee-release",
+    "url": "https://help.gitee.com/repository/release",
+    "checkedAt": "2026-11-09T07:08:56.102+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.gitee.com/repository/release",
+    "bodySha256": "43be1379cbf394d2219624a1b8919179c135b1e9c0253b6185d783e59337eb43",
+    "bytes": 24571,
+    "excerpts": [
+      "Gitee] 上创建发行版用于打包软件、发行说明和附件，以供他人下载。 📄️ 更新和删除 Release（发行版） 编辑发行版 上一页 重建已删除分支 下一页 什么是 Release（"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://help.gitee.com/repository/release",
+      "https://help.gitee.com/repository/release",
+      "https://help.gitee.com/repository/release",
+      "/repository/release",
+      "/repository/release/what-is-release",
+      "/repository/release/create",
+      "/repository/release/update-and-delete",
+      "/repository/release/what-is-release",
+      "/repository/release/create",
+      "/repository/release/update-and-delete",
+      "/repository/release/what-is-release"
+    ]
+  },
+  {
+    "id": "gitee-limits",
+    "url": "https://help.gitee.com/repository/usage",
+    "checkedAt": "2026-11-09T07:08:56.102+08:00",
+    "status": "failed",
+    "errorType": "HTTPError",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "oss-pricing",
+    "url": "https://www.aliyun.com/price/detail/oss",
+    "checkedAt": "2026-11-09T07:08:56.677+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://www.aliyun.com/price/detail/oss",
+    "bodySha256": "a141c34ae9e776fa34689a3f8456e62be94f247b8c47f44c937d931ef3bbbc32",
+    "bytes": 252056,
+    "excerpts": [
+      "xt\":\"OSS 的资费项包括存储费用、流量费用、请求费用等。有关各个计费项的详细说明，请参见<a href='https://help.aliyun.com/document_det",
+      "价格信息 OSS 的资费项包括存储费用、流量费用、请求费用等。有关各个计费项的详细说明，请参见 计费概述 。 您开通 OSS 产品时，默认的付费方式是按量付费，也就是先使用，后付费。详",
+      "域属性（中国内地）相应计费项（存储费用、流量费用、请求费用及其他相关功能等）按量付费方式下和中国内地各地域价格一致。\",\"title\":\"【公共云】中国内地地域及无地域属性（中国内地）",
+      ",\"2\":\"数据存储（本地冗余存储）\",\"3\":\"0.12 元/GB/月\",\"4\":\"0.08 元/GB/月\",\"5\":\"0.033 元/GB/月\",\"6\":\"0.015 元/GB/月\",",
+      ",\"5\":\"0.033 元/GB/月\",\"6\":\"0.015 元/GB/月\",\"7\":\"0.0075 元/GB/月\",\"tce_rule_count\":\"1\"},{\"1\":\"-\",\"2\":",
+      "\"-\",\"2\":\"无地域属性存储容量\",\"3\":\"0.12 元/GB/月\",\"4\":\"/\",\"5\":\"/\",\"6\":\"/\",\"7\":\"/\"},{\"1\":\"<a href=\\\"https:/"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://g.alicdn.com/??hmod/www-aliyun-price-description-common-assets__0-0-10/0.0.2/index.css,hmod/www-aliyun-price-description-anchor__0-0-16/0.0.1/index.css,hmod/www-aliyun-price-description-oss-domestic-tables__0-0-7/0.0.1/index.css,hmod/www-aliyun-price-description-oss-abroad-tables__0-0-15/0.0.12/index.css"
+    ]
+  },
+  {
+    "id": "oss-traffic",
+    "url": "https://help.aliyun.com/zh/oss/product-overview/traffic-fees",
+    "checkedAt": "2026-11-09T07:08:56.772+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/traffic-fees",
+    "bodySha256": "99745f98f3b08839fab699bb8f86eb392f824026bc276854e28f0a87d21a19fb",
+    "bytes": 166881,
+    "excerpts": [
+      "实际产生的流量计算流量费用。流量主要包括流入流量、流出流量、回源流量和跨区域复制流量。 计费单价 本文仅说明相关计费项及付费方式。有关计费项的定价详情，请参见 OSS 产品定价 。 计",
+      "bject 等上传类接口上传文件产生的流量。 否 流出流量 计费项 计费项 Code 计费规则 是否计费 外网流出流量 NetworkOut 通过外网 Endpoint（示例值 oss",
+      "计费项 计费项 Code 计费规则 是否计费 外网流出流量 NetworkOut 通过外网 Endpoint（示例值 oss-cn-hangzhou.aliyuncs.com）或者传输",
+      " OSS 资源时，还会产生 传输加速费用 。 外网流出流量费用=外网流出流量（GB）×每 GB 单价 是 内网流出流量 不涉及 通过内网 Endpoint（示例值 oss-cn-han",
+      "还会产生 传输加速费用 。 外网流出流量费用=外网流出流量（GB）×每 GB 单价 是 内网流出流量 不涉及 通过内网 Endpoint（示例值 oss-cn-hangzhou-int",
+      "用=外网流出流量（GB）×每 GB 单价 是 内网流出流量 不涉及 通过内网 Endpoint（示例值 oss-cn-hangzhou-internal.aliyuncs.com）调用"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://help.aliyun.com/zh/oss/traffic-fees",
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/product?spm=a2c4g.11186623.0.0.628c4d22ZdP2B0#/oss/detail/oss",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  },
+  {
+    "id": "oss-requests",
+    "url": "https://help.aliyun.com/zh/oss/product-overview/api-operation-calling-fees",
+    "checkedAt": "2026-11-09T07:08:56.846+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/api-operation-calling-fees",
+    "bodySha256": "e8b01d22fad4fdb250bfdb071186beb264621000105e9f3a2971ec93cf7c8226",
+    "bytes": 260367,
+    "excerpts": [
+      " 什么情况下会产生PutRequest和GetRequest费用-对象存储(OSS)-阿里云帮助中心 大模型 产品 解决方案 权益 定价 AI 应用市场 伙伴 服务 了解阿里云",
+      "公告 首页 对象存储 产品计费 计费基础 计费项 请求费用 请求费用 更新时间： 复制 MD 格式 产品详情 我的收藏 您对 OSS 的所有访问和管理操作，无论是通过内网还是外网，无论",
+      " 对象存储 产品计费 计费基础 计费项 请求费用 请求费用 更新时间： 复制 MD 格式 产品详情 我的收藏 您对 OSS 的所有访问和管理操作，无论是通过内网还是外网，无论是通过调用",
+      "OSS 将根据您实际调用的 API 次数收取相应的请求费用。如果您的业务涉及访问冷归档、深度冷归档存储类型的数据，需要对这部分数据进行解冻，解冻过程还会产生数据取回请求费用。 计费单价",
+      "需要对这部分数据进行解冻，解冻过程还会产生数据取回请求费用。 计费单价 本文仅说明相关请求费用计费项和付费方式。有关计费项的定价详情，请参见 OSS 产品定价 。 计费项 以下计费项中",
+      "会产生数据取回请求费用。 计费单价 本文仅说明相关请求费用计费项和付费方式。有关计费项的定价详情，请参见 OSS 产品定价 。 计费项 以下计费项中，返回码为 2xx、3xx 的请求会"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/product?spm=a2c4g.11186623.0.0.628c4d22ZdP2B0#/oss/detail/oss",
+      "/zh/oss/traffic-fees",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  },
+  {
+    "id": "oss-getobject",
+    "url": "https://help.aliyun.com/zh/oss/developer-reference/getobject",
+    "checkedAt": "2026-11-09T07:08:57.117+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/developer-reference/getobject",
+    "bodySha256": "fa0a512ad5b8e1e9408f35b9ddf8348b9d57c3ca39f71ddfea4164af451cad2b",
+    "bytes": 172333,
+    "excerpts": [
+      "rization: SignatureValue Range: bytes=ByteRange（可选） 关于公共请求头 Authorization 的计算方法，详见 Authorizatio",
+      "reValue Range: bytes=ByteRange（可选） 关于公共请求头 Authorization 的计算方法，详见 Authorization 请求头 。 OSS ON 云盒",
+      "受到网络环境影响，会导致传输失败。通过 HTTP Range 请求可获取大文件的部分内容，实现断点续传和并发下载，提升传输可靠性。详细信息参见 如何通过 HTTP Range 请求分段获取 ",
+      "提升传输可靠性。详细信息参见 如何通过 HTTP Range 请求分段获取 OSS 资源 。 使用说明 GetObject 接口默认支持 HTTP 和 HTTPS 两种访问方式。支持多范围（",
+      "HTTPS 两种访问方式。支持多范围（Multi-Range）下载功能，可在单次请求中指定多个字节范围进行下载，提升下载效率。 如需设置仅允许通过 HTTPS 方式访问，可使用 Bucket",
+      " 协议的 API 行为。 支持多范围（Multi-Range）下载方式，可以一次下载一个对象的多个 Range 只有携带 x-oss-multi-range-behavior: multi-"
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  },
+  {
+    "id": "oss-putobject",
+    "url": "https://help.aliyun.com/zh/oss/developer-reference/putobject",
+    "checkedAt": "2026-11-09T07:08:57.249+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://help.aliyun.com/zh/oss/developer-reference/putobject",
+    "bodySha256": "0754b435020a5fd0429a2697ad1bee4e98e146e79df9e94fb6f9a1e710e01032",
+    "bytes": 208215,
+    "excerpts": [
+      "件到 OSS 的存储空间，单次上传文件大小限制为 5GB。 请求语法 PUT /ObjectName HTTP/1.1 Content-Length：ContentLength Cont",
+      "point 。 使用说明 单次上传文件大小限制为 5GB。若需上传大于 5GB 的文件，应使用分片上传功能。 上传同名文件时，默认覆盖原有文件并返回 200 OK 状态码。通过设置禁止覆",
+      "明 单次上传文件大小限制为 5GB。若需上传大于 5GB 的文件，应使用分片上传功能。 上传同名文件时，默认覆盖原有文件并返回 200 OK 状态码。通过设置禁止覆盖参数可避免意外覆盖重",
+      "的文件，应使用分片上传功能。 上传同名文件时，默认覆盖原有文件并返回 200 OK 状态码。通过设置禁止覆盖参数可避免意外覆盖重要文件。 OSS 采用扁平化存储结构，无传统文件系统的目",
+      "原有文件并返回 200 OK 状态码。通过设置禁止覆盖参数可避免意外覆盖重要文件。 OSS 采用扁平化存储结构，无传统文件系统的目录概念。通过创建以正斜线（/）结尾的空对象可模拟文件夹",
+      "00 OK 状态码。通过设置禁止覆盖参数可避免意外覆盖重要文件。 OSS 采用扁平化存储结构，无传统文件系统的目录概念。通过创建以正斜线（/）结尾的空对象可模拟文件夹结构。 权限要求 "
+    ],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": [
+      "https://www.aliyun.com/price",
+      "https://www.aliyun.com/price/product?spm=a2c4g.59636.0.0.5c844b78MdkEAN&amp;5176.7933691.744462.price2.b7a36a56kldoxf#/oss/detail/ossbag",
+      "https://www.aliyun.com/price/detail",
+      "https://www.aliyun.com/price/cpq/list",
+      "https://www.aliyun.com/price/cost-management"
+    ]
+  },
+  {
+    "id": "cos-pricing",
+    "url": "https://cloud.tencent.com/document/product/436/53482",
+    "checkedAt": "2026-11-09T07:08:57.780+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://cloud.tencent.com/document/product/436/53482",
+    "bodySha256": "ca1d563494a2d890057823193c5127140c4f21d5a79ad13fab3eafc136ae8024",
+    "bytes": 108350,
+    "excerpts": [],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": []
+  },
+  {
+    "id": "cos-getobject",
+    "url": "https://cloud.tencent.com/document/product/436/7753",
+    "checkedAt": "2026-11-09T07:08:57.899+08:00",
+    "httpStatus": 200,
+    "finalUrl": "https://cloud.tencent.com/document/product/436/7753",
+    "bodySha256": "3ad98ba0edd13090f9723d5a5439b007682725c92beba626bfb61559925c74b3",
+    "bytes": 121778,
+    "excerpts": [],
+    "hasVisibleText": true,
+    "status": "fetched",
+    "relatedLinks": []
+  }
+]

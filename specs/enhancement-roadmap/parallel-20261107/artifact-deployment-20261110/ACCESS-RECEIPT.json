@@ -1,0 +1,113 @@
+{
+  "capturedAt": "2026-11-10T11:36:57.242221+08:00",
+  "readOnly": true,
+  "github": [
+    {
+      "url": "https://api.github.com/repos/pan-aaa/aep-releases",
+      "status": 200,
+      "body": {
+        "full_name": "pan-aaa/aep-releases",
+        "private": false,
+        "visibility": "public",
+        "default_branch": "master",
+        "archived": false,
+        "html_url": "https://github.com/pan-aaa/aep-releases",
+        "pushed_at": "2026-11-10T02:29:13Z",
+        "permissions": null
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/pan-aaa/aep-releases/branches",
+      "status": 200,
+      "body": [
+        {
+          "name": "master",
+          "commit": {
+            "sha": "6219a0a0acf47c960683810fc2e106eb6e03c811",
+            "url": "https://api.github.com/repos/pan-aaa/aep-releases/commits/6219a0a0acf47c960683810fc2e106eb6e03c811"
+          },
+          "protected": false
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/pan-aaa/aep-releases/releases",
+      "status": 200,
+      "body": []
+    }
+  ],
+  "source": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "49209c6319c22cc45b16ed214b9df014a435a944",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exitCode": 0,
+      "stdout": "main",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "exitCode": 0,
+      "stdout": "git@gitee.com:cat-fishing-fish/zq-muwin.git",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/main"
+      ],
+      "exitCode": 0,
+      "stdout": "27fbcabffec3ee1894d9577b0683d63a5c957d75\trefs/heads/main",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=no"
+      ],
+      "exitCode": 0,
+      "stdout": "M HozonMultiWindow-app-enhance/docs/music-source-support.md\n M specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "credentials": {
+    "lookupExitCode": 128,
+    "usernamePresent": false,
+    "passwordPresent": false,
+    "environmentTokenPresent": false,
+    "stderrPresent": true,
+    "credentialsPersisted": false
+  }
+}

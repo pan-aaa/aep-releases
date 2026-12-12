@@ -1,0 +1,1480 @@
+{
+  "capturedAt": "2026-11-10T11:50:00.625644+08:00",
+  "totalFiles": 1136461,
+  "totalBytes": 54436334160,
+  "groups": {
+    "HozonMultiWindow-app-enhance/.work": {
+      "files": 999074,
+      "bytes": 37040315895
+    },
+    "HozonMultiWindow-app-enhance/out": {
+      "files": 81,
+      "bytes": 8534625264
+    },
+    "specs/enhancement-roadmap": {
+      "files": 49311,
+      "bytes": 1739245072
+    },
+    "HozonMultiWindow-app-enhance/patches/playback-source-follow-20261109": {
+      "files": 17092,
+      "bytes": 827783141
+    },
+    "(root files)": {
+      "files": 33,
+      "bytes": 824349213
+    },
+    "HozonMultiWindow-app-enhance/patches/strict-source-next-review-20261110": {
+      "files": 1905,
+      "bytes": 812581007
+    },
+    "HozonMultiWindow-app-enhance/patches/strict-source-next-20261109": {
+      "files": 1710,
+      "bytes": 710752751
+    },
+    "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109": {
+      "files": 13836,
+      "bytes": 501967428
+    },
+    "HozonMultiWindow-app-enhance/target": {
+      "files": 17244,
+      "bytes": 412317621
+    },
+    "HozonMultiWindow-app-enhance/patches/v216-health-follow-isolated-20261110-r1": {
+      "files": 14601,
+      "bytes": 367145440
+    },
+    ".aep-verify/enhanced": {
+      "files": 3110,
+      "bytes": 272708328
+    },
+    "1014-1245/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1014-1245.aep": {
+      "files": 1,
+      "bytes": 207044600
+    },
+    ".aep-verify/enhanced-payload.apk": {
+      "files": 1,
+      "bytes": 207042497
+    },
+    "HozonMultiWindow-app-enhance/input": {
+      "files": 1,
+      "bytes": 206714938
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-runtime-recheck-20261109": {
+      "files": 99,
+      "bytes": 198738356
+    },
+    ".tmp_ep32/assets": {
+      "files": 247,
+      "bytes": 172806707
+    },
+    ".tmp_ep40/assets": {
+      "files": 239,
+      "bytes": 152413482
+    },
+    ".aep-verify/stock-classes.dexdump.txt": {
+      "files": 1,
+      "bytes": 106954572
+    },
+    ".aep-verify/enh-classes.dexdump.txt": {
+      "files": 1,
+      "bytes": 106953383
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-stability-review-20261110": {
+      "files": 6735,
+      "bytes": 97604304
+    },
+    "HozonMultiWindow-app-enhance/patches/qq-guard-fail-closed-20261110": {
+      "files": 244,
+      "bytes": 90432827
+    },
+    ".aep-verify/enh-classes3.dexdump.txt": {
+      "files": 1,
+      "bytes": 78151380
+    },
+    ".aep-verify/stock-classes3.dexdump.txt": {
+      "files": 1,
+      "bytes": 77977550
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-release-impact-20261109": {
+      "files": 44,
+      "bytes": 63726753
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-render-failure-conditions-20261110": {
+      "files": 85,
+      "bytes": 51886934
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-diagnostics-20261110": {
+      "files": 2974,
+      "bytes": 33751208
+    },
+    "HozonMultiWindow-app-enhance/audit": {
+      "files": 55,
+      "bytes": 31738673
+    },
+    "docs/ep32-enhancement-audit": {
+      "files": 42,
+      "bytes": 29822822
+    },
+    "HozonMultiWindow-app-enhance/.tools": {
+      "files": 45,
+      "bytes": 26190909
+    },
+    ".aep-verify/enh-classes2.dexdump.txt": {
+      "files": 1,
+      "bytes": 25812082
+    },
+    ".aep-verify/stock-classes2.dexdump.txt": {
+      "files": 1,
+      "bytes": 25724089
+    },
+    "HozonMultiWindow-app-enhance/patches/music-ui-next-20261109": {
+      "files": 37,
+      "bytes": 21289494
+    },
+    "HozonMultiWindow-app-enhance/patches/verify-fields-v213-20261109": {
+      "files": 11,
+      "bytes": 18557227
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-next-20261109": {
+      "files": 19,
+      "bytes": 16545373
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-r7-production-review-20261110": {
+      "files": 171,
+      "bytes": 14749578
+    },
+    "HozonMultiWindow-app-enhance/patches/theme-next-20261109": {
+      "files": 18,
+      "bytes": 14131316
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-r7-next-20261110": {
+      "files": 24,
+      "bytes": 13666116
+    },
+    "HozonMultiWindow-app-enhance/patches/media-next-20261108": {
+      "files": 140,
+      "bytes": 13629242
+    },
+    "HozonMultiWindow-app-enhance/patches/mainline-media-next-20261108": {
+      "files": 115,
+      "bytes": 12857791
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-r7-20261110-r1": {
+      "files": 66,
+      "bytes": 12427249
+    },
+    "HozonMultiWindow-app-enhance/patches/oem-cover-ordering-independent-review-20261110-r1": {
+      "files": 927,
+      "bytes": 12319757
+    },
+    "HozonMultiWindow-app-enhance/patches/intro-preview-next-20261109": {
+      "files": 19,
+      "bytes": 11941691
+    },
+    "HozonMultiWindow-app-enhance/patches/music-followup-integration-review-20261109": {
+      "files": 260,
+      "bytes": 11671734
+    },
+    "HozonMultiWindow-app-enhance/patches/playback-follow-independent-review-20261109": {
+      "files": 397,
+      "bytes": 11566078
+    },
+    "HozonMultiWindow-app-enhance/patches/diagnostics-next-20261108": {
+      "files": 137,
+      "bytes": 8727615
+    },
+    "HozonMultiWindow-app-enhance/patches/lifecycle-next-20261109": {
+      "files": 23,
+      "bytes": 8359267
+    },
+    "HozonMultiWindow-app-enhance/patches/music-followup-staging-20261109": {
+      "files": 663,
+      "bytes": 8120127
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-java-display-lifecycle-review-20261110": {
+      "files": 608,
+      "bytes": 8039064
+    },
+    "HozonMultiWindow-app-enhance/patches/v216-health-release-20261110-r1": {
+      "files": 6,
+      "bytes": 7660974
+    },
+    "HozonMultiWindow-app-enhance/patches/search-diagnostics-export-recheck-20261109": {
+      "files": 39,
+      "bytes": 7632930
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-tools-recheck-20261110": {
+      "files": 18,
+      "bytes": 7630216
+    },
+    "HozonMultiWindow-app-enhance/patches/music-followup-next-20261109": {
+      "files": 24,
+      "bytes": 7086703
+    },
+    "$tmp/classes.dex": {
+      "files": 1,
+      "bytes": 6978400
+    },
+    ".tmp_ep32/classes.dex": {
+      "files": 1,
+      "bytes": 6978400
+    },
+    "$tmp2/classes.dex": {
+      "files": 1,
+      "bytes": 6846536
+    },
+    ".tmp_ep40/classes.dex": {
+      "files": 1,
+      "bytes": 6846536
+    },
+    "HozonMultiWindow-app-enhance/patches/oem-cover-ordering-independent-review-20261110-r2": {
+      "files": 507,
+      "bytes": 6693777
+    },
+    "HozonMultiWindow-app-enhance/patches/oem-cover-ordering-20261110-r2": {
+      "files": 501,
+      "bytes": 6667911
+    },
+    "HozonMultiWindow-app-enhance/patches/oem-cover-ordering-20261110-r1": {
+      "files": 469,
+      "bytes": 6262601
+    },
+    "HozonMultiWindow-app-enhance/patches/search-diagnostics-review-20261109": {
+      "files": 92,
+      "bytes": 6048067
+    },
+    "$tmp2/classes3.dex": {
+      "files": 1,
+      "bytes": 5906972
+    },
+    ".tmp_ep40/classes3.dex": {
+      "files": 1,
+      "bytes": 5906972
+    },
+    "HozonMultiWindow-app-enhance/patches/mainline-lyrics-20261108": {
+      "files": 201,
+      "bytes": 5691583
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-java-display-lifecycle-candidate-20261110": {
+      "files": 424,
+      "bytes": 5493506
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-r7-tools-review-20261110": {
+      "files": 21,
+      "bytes": 5346358
+    },
+    "$tmp/classes3.dex": {
+      "files": 1,
+      "bytes": 5138488
+    },
+    ".tmp_ep32/classes3.dex": {
+      "files": 1,
+      "bytes": 5138488
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-visible-baseline-20261108": {
+      "files": 45,
+      "bytes": 4828711
+    },
+    "HozonMultiWindow-app-enhance/patches/intro-preview-next-review-20261109": {
+      "files": 125,
+      "bytes": 4693952
+    },
+    ".work/car1-sr-black-20261109": {
+      "files": 8,
+      "bytes": 3931369
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-release-gates-review-20261110": {
+      "files": 37,
+      "bytes": 3544297
+    },
+    "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109": {
+      "files": 105,
+      "bytes": 3442787
+    },
+    "HozonMultiWindow-app-enhance/patches/car1-v213-observation-20261109": {
+      "files": 46,
+      "bytes": 3113665
+    },
+    "HozonMultiWindow-app-enhance/patches/verify-switch-20261108": {
+      "files": 14,
+      "bytes": 2352601
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-health-next-20261110": {
+      "files": 9,
+      "bytes": 2341680
+    },
+    "HozonMultiWindow-app-enhance/patches/search-diagnostics-host-20261109": {
+      "files": 2,
+      "bytes": 2315629
+    },
+    "$tmp/resources.arsc": {
+      "files": 1,
+      "bytes": 2295136
+    },
+    ".tmp_ep32/resources.arsc": {
+      "files": 1,
+      "bytes": 2295136
+    },
+    "HozonMultiWindow-app-enhance/patches/native-lyrics-first": {
+      "files": 210,
+      "bytes": 2120810
+    },
+    "$tmp2/resources.arsc": {
+      "files": 1,
+      "bytes": 2040952
+    },
+    ".tmp_ep40/resources.arsc": {
+      "files": 1,
+      "bytes": 2040952
+    },
+    "$tmp/classes2.dex": {
+      "files": 1,
+      "bytes": 2016460
+    },
+    ".tmp_ep32/classes2.dex": {
+      "files": 1,
+      "bytes": 2016460
+    },
+    "$tmp2/classes2.dex": {
+      "files": 1,
+      "bytes": 2000548
+    },
+    ".tmp_ep40/classes2.dex": {
+      "files": 1,
+      "bytes": 2000548
+    },
+    "HozonMultiWindow-app-enhance/patches/search-diagnostics-20261109": {
+      "files": 126,
+      "bytes": 1606257
+    },
+    "HozonMultiWindow-app-enhance/patches/lyric-failure-reasons-20261109": {
+      "files": 92,
+      "bytes": 899368
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-stability-static-20261110": {
+      "files": 56,
+      "bytes": 797965
+    },
+    "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-20261109": {
+      "files": 52,
+      "bytes": 592016
+    },
+    "HozonMultiWindow-app-enhance/patches/turn-diagnostics-20261108": {
+      "files": 49,
+      "bytes": 579438
+    },
+    "HozonMultiWindow-app-enhance/metadata": {
+      "files": 12,
+      "bytes": 573606
+    },
+    "HozonMultiWindow-app-enhance/docs": {
+      "files": 23,
+      "bytes": 513276
+    },
+    "HozonMultiWindow-app-enhance/patches/lyric-intro-status-20261109": {
+      "files": 44,
+      "bytes": 417844
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-display-export-independent-review-20261110-r1": {
+      "files": 135,
+      "bytes": 384361
+    },
+    ".aep-verify/target-MainActivity.txt": {
+      "files": 1,
+      "bytes": 331324
+    },
+    "HozonMultiWindow-app-enhance/patches/search-diagnostics-export-repair-20261109": {
+      "files": 15,
+      "bytes": 329787
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-display-export-candidate-20261110": {
+      "files": 128,
+      "bytes": 325851
+    },
+    ".aep-verify/enh-EnvironmentData.txt": {
+      "files": 1,
+      "bytes": 310754
+    },
+    ".aep-verify/target-EnvironmentData.txt": {
+      "files": 1,
+      "bytes": 310752
+    },
+    "HozonMultiWindow-app-enhance/patches/logging-hosts": {
+      "files": 7,
+      "bytes": 294527
+    },
+    "HozonMultiWindow-app-enhance/scripts": {
+      "files": 16,
+      "bytes": 195191
+    },
+    "HozonMultiWindow-app-enhance/patches/v215-release-status-recheck-20261109": {
+      "files": 4,
+      "bytes": 183910
+    },
+    "verification/evidence": {
+      "files": 78,
+      "bytes": 158657
+    },
+    "HozonMultiWindow-app-enhance/patches/sr-runtime-recheck-status-20261110": {
+      "files": 15,
+      "bytes": 144005
+    },
+    ".aep-verify/stock-EnvironmentData.txt": {
+      "files": 1,
+      "bytes": 143691
+    },
+    ".aep-verify/target-IntelligenceDrivingManager.txt": {
+      "files": 1,
+      "bytes": 140052
+    },
+    "specs/ep32-multiwindow-migration": {
+      "files": 24,
+      "bytes": 137180
+    },
+    "seam/tests": {
+      "files": 28,
+      "bytes": 129080
+    },
+    ".aep-verify/target-WidgetButtonManager.txt": {
+      "files": 1,
+      "bytes": 122468
+    },
+    ".aep-verify/enh-SrUnityHelper.txt": {
+      "files": 1,
+      "bytes": 109242
+    },
+    ".aep-verify/target-SrUnityHelper.txt": {
+      "files": 1,
+      "bytes": 109240
+    },
+    ".aep-verify/stock-SrUnityHelper.txt": {
+      "files": 1,
+      "bytes": 102320
+    },
+    ".aep-verify/target-AdasNnpView.txt": {
+      "files": 1,
+      "bytes": 77437
+    },
+    "seam/domains": {
+      "files": 24,
+      "bytes": 64457
+    },
+    "HozonMultiWindow-app-enhance/patches/music-followup-reception-20261109": {
+      "files": 2,
+      "bytes": 64028
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-next-20261109-build": {
+      "files": 23,
+      "bytes": 62395
+    },
+    "HozonMultiWindow-app-enhance/patches/intro-preview-next-20261109-build": {
+      "files": 25,
+      "bytes": 61763
+    },
+    ".aep-verify/target-DrivingStatusHelper.txt": {
+      "files": 1,
+      "bytes": 51868
+    },
+    ".aep-verify/target-NavRoadSpeedLimitView.txt": {
+      "files": 1,
+      "bytes": 47106
+    },
+    "HozonMultiWindow-app-enhance/patches/playback-follow-mainline-preliminary-review-20261109": {
+      "files": 4,
+      "bytes": 42119
+    },
+    ".workbuddy/memory": {
+      "files": 3,
+      "bytes": 39813
+    },
+    ".aep-verify/target-AdasToSysUIDispatcher.txt": {
+      "files": 1,
+      "bytes": 39592
+    },
+    ".aep-verify/target-RoadTestReceiver.txt": {
+      "files": 1,
+      "bytes": 39345
+    },
+    "$b/navi_alarm_info.json": {
+      "files": 1,
+      "bytes": 31610
+    },
+    "$a/navi_alarm_info.json": {
+      "files": 1,
+      "bytes": 31385
+    },
+    "HozonMultiWindow-app-enhance/patches/mainline-picker-20261108": {
+      "files": 5,
+      "bytes": 29675
+    },
+    "specs/aep-enhancement-replay": {
+      "files": 12,
+      "bytes": 27509
+    },
+    "verification/tools": {
+      "files": 2,
+      "bytes": 26967
+    },
+    "HozonMultiWindow-app-enhance/patches/car1-v213-deployment-20261109T125632617": {
+      "files": 3,
+      "bytes": 26462
+    },
+    "$a/car_setting": {
+      "files": 1,
+      "bytes": 25042
+    },
+    "$b/car_setting": {
+      "files": 1,
+      "bytes": 25042
+    },
+    "$b/navi_alarm_info_ep32.json": {
+      "files": 1,
+      "bytes": 23355
+    },
+    "$a/navi_alarm_info_ep32.json": {
+      "files": 1,
+      "bytes": 23311
+    },
+    "$a/navi_alarm_info_ep36.json": {
+      "files": 1,
+      "bytes": 21132
+    },
+    "$b/navi_alarm_info_ep36.json": {
+      "files": 1,
+      "bytes": 21110
+    },
+    "HozonMultiWindow-app-enhance/patches/music-ui-next-20261109-reverified": {
+      "files": 3,
+      "bytes": 18027
+    },
+    "seam/__pycache__": {
+      "files": 2,
+      "bytes": 17879
+    },
+    "$tmp2/AndroidManifest.xml": {
+      "files": 1,
+      "bytes": 16492
+    },
+    ".tmp_ep40/AndroidManifest.xml": {
+      "files": 1,
+      "bytes": 16492
+    },
+    "$tmp/AndroidManifest.xml": {
+      "files": 1,
+      "bytes": 15676
+    },
+    ".tmp_ep32/AndroidManifest.xml": {
+      "files": 1,
+      "bytes": 15676
+    },
+    "specs/ep32-enhancement-rebuild": {
+      "files": 1,
+      "bytes": 14102
+    },
+    "HozonMultiWindow-app-enhance/patches/music-ui-next-20261109-build": {
+      "files": 3,
+      "bytes": 13804
+    },
+    "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110": {
+      "files": 9,
+      "bytes": 13187
+    },
+    "verification/run_verification.py": {
+      "files": 1,
+      "bytes": 12462
+    },
+    "HozonMultiWindow-app-enhance/patches/playback-follow-oem-snapshot-review-20261109": {
+      "files": 3,
+      "bytes": 11619
+    },
+    "HozonMultiWindow-app-enhance/.local": {
+      "files": 8,
+      "bytes": 10497
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-stability-mainline-20261110": {
+      "files": 7,
+      "bytes": 10157
+    },
+    "seam/core.py": {
+      "files": 1,
+      "bytes": 8815
+    },
+    "HozonMultiWindow-app-enhance/patches/source-bar-mainline-review-20261109": {
+      "files": 3,
+      "bytes": 8617
+    },
+    ".aep-verify/target-NamingModeClickListener.txt": {
+      "files": 1,
+      "bytes": 8216
+    },
+    ".aep-verify/target-SwapClickListener.txt": {
+      "files": 1,
+      "bytes": 7884
+    },
+    "apk-comparison-app-enhance/docs": {
+      "files": 1,
+      "bytes": 6472
+    },
+    ".aep-verify/manual": {
+      "files": 2,
+      "bytes": 6449
+    },
+    ".aep-verify/target-LccBandClickListener.txt": {
+      "files": 1,
+      "bytes": 5992
+    },
+    ".aep-verify/target-AdasToggleClickListener.txt": {
+      "files": 1,
+      "bytes": 5527
+    },
+    "HozonMultiWindow-app-enhance/patches/playback-follow-feedback-receipt-20261110": {
+      "files": 1,
+      "bytes": 4336
+    },
+    "verification/report.md": {
+      "files": 1,
+      "bytes": 3879
+    },
+    "specs/enhancement-functional-verification": {
+      "files": 2,
+      "bytes": 3174
+    },
+    "HozonMultiWindow-app-enhance/patches/v215-final-mainline-reception-20261109": {
+      "files": 2,
+      "bytes": 2354
+    },
+    "$a/Android": {
+      "files": 1,
+      "bytes": 1986
+    },
+    "$b/Android": {
+      "files": 1,
+      "bytes": 1871
+    },
+    "HozonMultiWindow-app-enhance/patches/intro-preview-mainline-review-20261109": {
+      "files": 1,
+      "bytes": 1418
+    },
+    "HozonMultiWindow-app-enhance/patches/lyrics-v214-received-20261109": {
+      "files": 1,
+      "bytes": 1359
+    },
+    "seam/__init__.py": {
+      "files": 1,
+      "bytes": 0
+    }
+  },
+  "largeFiles50MB": [
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep",
+      "bytes": 207672090,
+      "mtimeNs": 1793837450623311900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261105-0752.apk",
+      "bytes": 207665158,
+      "mtimeNs": 1793837450384197400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/signed.apk",
+      "bytes": 207665158,
+      "mtimeNs": 1793837450789228600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+      "bytes": 207247588,
+      "mtimeNs": 1794279142245514300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+      "bytes": 207247588,
+      "mtimeNs": 1794279160442641100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2/multiwindow-05.33.33-20261110-104404634.apk",
+      "bytes": 207235078,
+      "mtimeNs": 1794278851535279200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2/aep-create-lrooet9w/payload.apk",
+      "bytes": 207235078,
+      "mtimeNs": 1794279151660955300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261110-104404634.apk",
+      "bytes": 207235078,
+      "mtimeNs": 1794279160114198600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/signed1.apk",
+      "bytes": 207222721,
+      "mtimeNs": 1793726418982635300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep",
+      "bytes": 207213954,
+      "mtimeNs": 1794206452846934500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1433.aep",
+      "bytes": 207213954,
+      "mtimeNs": 1794206462084726400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1650.aep",
+      "bytes": 207213933,
+      "mtimeNs": 1794214692079304800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1650.aep",
+      "bytes": 207213933,
+      "mtimeNs": 1794214700718060800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep",
+      "bytes": 207213525,
+      "mtimeNs": 1794196433244223500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep",
+      "bytes": 207213525,
+      "mtimeNs": 1794196439832074000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep",
+      "bytes": 207212720,
+      "mtimeNs": 1794183870507087100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep",
+      "bytes": 207212720,
+      "mtimeNs": 1794183878801890100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-2103.aep",
+      "bytes": 207211688,
+      "mtimeNs": 1794143345197330700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-2103.aep",
+      "bytes": 207211688,
+      "mtimeNs": 1794143351885160000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq/multiwindow-05.33.33-20261109-114613430.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794196173089234900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq/aep-create-r3tvnpwt/payload.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794196436869527400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q/multiwindow-05.33.33-20261109-143339633.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794206197325405200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q/aep-create-z6qudkkk/payload.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794206457875193800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr/multiwindow-05.33.33-20261108-210319721.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794143151383871200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr/aep-create-byope_c5/payload.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794143348574392300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f/multiwindow-05.33.33-20261109-165052822.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794214451342097700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f/aep-create-1axb1zga/payload.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794214696732158800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8/multiwindow-05.33.33-20261109-081722089.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794183626410546800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8/aep-create-gottp24f/payload.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794183874801320700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261108-210319721.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794143351701003500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261109-081722089.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794183878575138300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261109-114613430.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794196439667644500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261109-143339633.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794206461854266000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261109-165052822.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794214700486601800
+    },
+    {
+      "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/inputs/bound/V215.apk",
+      "bytes": 207202310,
+      "mtimeNs": 1794220137290933600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1841.aep",
+      "bytes": 207194696,
+      "mtimeNs": 1794134885887512800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1841.aep",
+      "bytes": 207194696,
+      "mtimeNs": 1794134892136649000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6/multiwindow-05.33.33-20261108-184140876.apk",
+      "bytes": 207185926,
+      "mtimeNs": 1794134659071084500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6/aep-create-b75v7atq/payload.apk",
+      "bytes": 207185926,
+      "mtimeNs": 1794134889290770400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261108-184140876.apk",
+      "bytes": 207185926,
+      "mtimeNs": 1794134891980215700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1718.aep",
+      "bytes": 207161742,
+      "mtimeNs": 1794129945050157900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1718.aep",
+      "bytes": 207161742,
+      "mtimeNs": 1794129953219169200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1540.aep",
+      "bytes": 207161478,
+      "mtimeNs": 1794124044221200100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1540.aep",
+      "bytes": 207161478,
+      "mtimeNs": 1794124052184037500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea/multiwindow-05.33.33-20261108-171839487.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794129723917619900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea/aep-create-edvkd7ax/payload.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794129949417930900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d/multiwindow-05.33.33-20261108-154055052.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794123825134264000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d/aep-create-vzzyp0yr/payload.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794124048520753800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261108-154055052.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794124051977452000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261108-171839487.apk",
+      "bytes": 207153158,
+      "mtimeNs": 1794129953003098500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep",
+      "bytes": 207078465,
+      "mtimeNs": 1794029682616183000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep",
+      "bytes": 207078465,
+      "mtimeNs": 1794029690814837200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep",
+      "bytes": 207078178,
+      "mtimeNs": 1794025846955358000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep",
+      "bytes": 207078178,
+      "mtimeNs": 1794025855489487200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1119.aep",
+      "bytes": 207077779,
+      "mtimeNs": 1794022030327556800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1119.aep",
+      "bytes": 207077779,
+      "mtimeNs": 1794022038386088900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep",
+      "bytes": 207077778,
+      "mtimeNs": 1794019375013788100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep",
+      "bytes": 207077778,
+      "mtimeNs": 1794019388909950000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff/multiwindow-05.33.33-20261107-103420406.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794019146503710200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff/aep-create-s5u15dao/payload.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794019383219571900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw/multiwindow-05.33.33-20261107-111940565.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794021837202052900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw/aep-create-q_v8e6i8/payload.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794022034326657000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy/multiwindow-05.33.33-20261107-132746239.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794029466470604000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy/aep-create-_4783ka0/payload.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794029686738678700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw/multiwindow-05.33.33-20261107-122326148.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794025616241635600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw/aep-create-ge_83da0/payload.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794025851154634800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261107-103420406.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794019388623404300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261107-111940565.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794022038135980900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261107-122326148.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794025855220324500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261107-132746239.apk",
+      "bytes": 207071238,
+      "mtimeNs": 1794029690524084300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-rwok4f6j/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1804.aep",
+      "bytes": 207061836,
+      "mtimeNs": 1793960921453773700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1804.aep",
+      "bytes": 207061836,
+      "mtimeNs": 1793960929937007400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1857.aep",
+      "bytes": 207061828,
+      "mtimeNs": 1793963111500558500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-egqb0thv/多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1309.aep",
+      "bytes": 207061228,
+      "mtimeNs": 1793943286629712900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1309.aep",
+      "bytes": 207061228,
+      "mtimeNs": 1793943298930676300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-egqb0thv/multiwindow-05.33.33-20261106-130907944.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793942340322394100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-rwok4f6j/multiwindow-05.33.33-20261106-180404674.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793960229677349000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/pan-release-20261106T185718025/temp/aep-create-uuaz4ofy/payload.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793963115243755500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261106-130907944.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793943298649678600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261106-180404674.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793960929705943900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261106-185723972.apk",
+      "bytes": 207054854,
+      "mtimeNs": 1793962644407768900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-q4tyrrfx/多窗口桌面-哪吒 L（EP32）-V2.0.1-2026-1106-1135.aep",
+      "bytes": 207045595,
+      "mtimeNs": 1793937712716055100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V2.0.1-2026-1106-1135.aep",
+      "bytes": 207045595,
+      "mtimeNs": 1793937725972840600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep",
+      "bytes": 207045128,
+      "mtimeNs": 1793725843462938500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ymceo0tp/多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1411.aep",
+      "bytes": 207044864,
+      "mtimeNs": 1793947141857570200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1411.aep",
+      "bytes": 207044864,
+      "mtimeNs": 1793947154794204300
+    },
+    {
+      "path": "1014-1245/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1014-1245.aep",
+      "bytes": 207044600,
+      "mtimeNs": 1791953352000000000
+    },
+    {
+      "path": "multiwindow-05.33.33-20261014-1911.apk",
+      "bytes": 207042497,
+      "mtimeNs": 1791953261000000000
+    },
+    {
+      "path": ".aep-verify/enhanced-payload.apk",
+      "bytes": 207042497,
+      "mtimeNs": 1793713237473627700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261105-0742.apk",
+      "bytes": 207042497,
+      "mtimeNs": 1793835937539273000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261104-0104.apk",
+      "bytes": 207042497,
+      "mtimeNs": 1793725809143328000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-q4tyrrfx/multiwindow-05.33.33-20261106-113532507.apk",
+      "bytes": 207038470,
+      "mtimeNs": 1793936672021171400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ymceo0tp/multiwindow-05.33.33-20261106-141108834.apk",
+      "bytes": 207038470,
+      "mtimeNs": 1793946191881412100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261106-113532507.apk",
+      "bytes": 207038470,
+      "mtimeNs": 1793937725710284500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/out/multiwindow-05.33.33-20261106-141108834.apk",
+      "bytes": 207038470,
+      "mtimeNs": 1793947154478267400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2/unsigned.apk",
+      "bytes": 206922962,
+      "mtimeNs": 1794278840560669800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f/unsigned.apk",
+      "bytes": 206899442,
+      "mtimeNs": 1794214441969289600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q/unsigned.apk",
+      "bytes": 206899026,
+      "mtimeNs": 1794206187252914100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq/unsigned.apk",
+      "bytes": 206898998,
+      "mtimeNs": 1794196163666385600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8/unsigned.apk",
+      "bytes": 206896230,
+      "mtimeNs": 1794183615290005900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned1.apk",
+      "bytes": 206892193,
+      "mtimeNs": 1793726400658532900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr/unsigned.apk",
+      "bytes": 206891270,
+      "mtimeNs": 1794143143653949200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2/native-stored.apk",
+      "bytes": 206888786,
+      "mtimeNs": 1794278845630341400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6/unsigned.apk",
+      "bytes": 206877486,
+      "mtimeNs": 1794134652354607400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f/native-stored.apk",
+      "bytes": 206865266,
+      "mtimeNs": 1794214446902490000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q/native-stored.apk",
+      "bytes": 206864850,
+      "mtimeNs": 1794206192361986700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq/native-stored.apk",
+      "bytes": 206864822,
+      "mtimeNs": 1794196168587798800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8/native-stored.apk",
+      "bytes": 206862054,
+      "mtimeNs": 1794183621949541200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr/native-stored.apk",
+      "bytes": 206857094,
+      "mtimeNs": 1794143147684128700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6/native-stored.apk",
+      "bytes": 206843310,
+      "mtimeNs": 1794134656249989500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea/unsigned.apk",
+      "bytes": 206838130,
+      "mtimeNs": 1794129714598930300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d/unsigned.apk",
+      "bytes": 206837962,
+      "mtimeNs": 1794123814957337500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea/native-stored.apk",
+      "bytes": 206803954,
+      "mtimeNs": 1794129719426852800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d/native-stored.apk",
+      "bytes": 206803786,
+      "mtimeNs": 1794123819763345100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy/unsigned.apk",
+      "bytes": 206765267,
+      "mtimeNs": 1794029456015297300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw/unsigned.apk",
+      "bytes": 206765255,
+      "mtimeNs": 1794025605852675800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw/unsigned.apk",
+      "bytes": 206763827,
+      "mtimeNs": 1794021819788787900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff/unsigned.apk",
+      "bytes": 206763627,
+      "mtimeNs": 1794019137053412900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-a64kpih_/unsigned.apk",
+      "bytes": 206739767,
+      "mtimeNs": 1793953405012484100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-o1f86v_1/unsigned.apk",
+      "bytes": 206739767,
+      "mtimeNs": 1793957767907335900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-rwok4f6j/unsigned.apk",
+      "bytes": 206739767,
+      "mtimeNs": 1793960221537010100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb2hcoh_/diagnostic-unsigned.apk",
+      "bytes": 206739767,
+      "mtimeNs": 1793956816578045300
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb2hcoh_/unsigned.apk",
+      "bytes": 206739767,
+      "mtimeNs": 1793955443244805800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-egqb0thv/unsigned.apk",
+      "bytes": 206738951,
+      "mtimeNs": 1793942281657897400
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ymceo0tp/unsigned.apk",
+      "bytes": 206738939,
+      "mtimeNs": 1793946121691580700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-q4tyrrfx/unsigned.apk",
+      "bytes": 206738791,
+      "mtimeNs": 1793936652749335800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy/native-stored.apk",
+      "bytes": 206731091,
+      "mtimeNs": 1794029462480670500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw/native-stored.apk",
+      "bytes": 206731079,
+      "mtimeNs": 1794025611684139000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw/native-stored.apk",
+      "bytes": 206729651,
+      "mtimeNs": 1794021830517186500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff/native-stored.apk",
+      "bytes": 206729451,
+      "mtimeNs": 1794019141956189200
+    },
+    {
+      "path": "HozonMultiWindow.apk",
+      "bytes": 206714938,
+      "mtimeNs": 1790848637000000000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/input/original.apk",
+      "bytes": 206714938,
+      "mtimeNs": 1793723788368018600
+    },
+    {
+      "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/inputs/bound/original.apk",
+      "bytes": 206714938,
+      "mtimeNs": 1794220138127899200
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned-20261105.apk",
+      "bytes": 206714089,
+      "mtimeNs": 1793835924317551000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned.apk",
+      "bytes": 206714089,
+      "mtimeNs": 1793725780388006000
+    },
+    {
+      "path": "multiwindow-05.33.33-20261014-1911b.apk",
+      "bytes": 206710641,
+      "mtimeNs": 1791953235000000000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-rwok4f6j/native-stored.apk",
+      "bytes": 206705591,
+      "mtimeNs": 1793960225642350600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-egqb0thv/native-stored.apk",
+      "bytes": 206704775,
+      "mtimeNs": 1793942333136689900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ymceo0tp/native-stored.apk",
+      "bytes": 206704763,
+      "mtimeNs": 1793946182489831700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-q4tyrrfx/native-stored.apk",
+      "bytes": 206704615,
+      "mtimeNs": 1793936665874136100
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned-2100.apk",
+      "bytes": 206545299,
+      "mtimeNs": 1793727112065770100
+    },
+    {
+      "path": "com.hozonauto.multiwindow-3.08.16.1340.3421671.P-30816.apk",
+      "bytes": 191450397,
+      "mtimeNs": 1791115323000000000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/playback-source-follow-20261109/v215-inputs/tools/jdk/lib/modules",
+      "bytes": 128684228,
+      "mtimeNs": 1794220514617167000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/sr-runtime-recheck-20261109/EVENTS.jsonl",
+      "bytes": 108217144,
+      "mtimeNs": 1794256539742664900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/audit-tmp/enh-classes.dexdump.txt",
+      "bytes": 106961019,
+      "mtimeNs": 1793837570370157100
+    },
+    {
+      "path": ".aep-verify/stock-classes.dexdump.txt",
+      "bytes": 106954572,
+      "mtimeNs": 1793713728364571900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/audit-tmp/stock-classes.dexdump.txt",
+      "bytes": 106954564,
+      "mtimeNs": 1793725894063420000
+    },
+    {
+      "path": ".aep-verify/enh-classes.dexdump.txt",
+      "bytes": 106953383,
+      "mtimeNs": 1793713717534291700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/audit-tmp/enh-classes3.dexdump.txt",
+      "bytes": 78159522,
+      "mtimeNs": 1793837574058136100
+    },
+    {
+      "path": ".aep-verify/enh-classes3.dexdump.txt",
+      "bytes": 78151380,
+      "mtimeNs": 1793713924205131300
+    },
+    {
+      "path": ".aep-verify/stock-classes3.dexdump.txt",
+      "bytes": 77977550,
+      "mtimeNs": 1793713934885153500
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/audit-tmp/stock-classes3.dexdump.txt",
+      "bytes": 77977542,
+      "mtimeNs": 1793725903477932000
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lyrics-device-20261107T141239/com.netease.cloudmusic.iot/base.apk",
+      "bytes": 74347825,
+      "mtimeNs": 1794032111343188800
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lyrics-device-20261107T141239/com.tencent.qqmusiccar/base.apk",
+      "bytes": 66847498,
+      "mtimeNs": 1794032216618576600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/strict-source-continuation-20261109/input/apks/qq/original.apk",
+      "bytes": 66847498,
+      "mtimeNs": 1794220700089706700
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/strict-source-next-20261109/input/prior/input/apks/qq/original.apk",
+      "bytes": 66847498,
+      "mtimeNs": 1794237750153630900
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/strict-source-next-review-20261110/input/input/prior/input/apks/qq/original.apk",
+      "bytes": 66847498,
+      "mtimeNs": 1794237750153630900
+    },
+    {
+      "path": "specs/enhancement-roadmap/parallel-20261107/lyrics/fhl-337-producer-20261109/HERMES-DISASSEMBLY.txt",
+      "bytes": 65005580,
+      "mtimeNs": 1794190516548866600
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/patches/playback-source-follow-20261109/v215-inputs/tools/jdk/lib/src.zip",
+      "bytes": 50863127,
+      "mtimeNs": 1794220515319791500
+    }
+  ],
+  "excluded": [
+    ".git",
+    "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110"
+  ],
+  "errors": [],
+  "destructiveActions": [],
+  "inventoryFileSha256": "87806b011f369434b8195293be6273db9742b0926325f71fdc6062cbe91efc8f",
+  "limits": [
+    "Active writers were not paused; this is a time-bounded inventory, not an atomic backup.",
+    "File hashes are not computed for the whole live workspace; only archive proof can permit cleanup."
+  ],
+  "inventoryFile": "STORAGE-FILES.jsonl.gz",
+  "inventoryCompression": "gzip",
+  "compressedSha256": "875ff03e9f143f4287e603f783ecf6e4dc041d487aa23d095910452efaf01640",
+  "originalInventoryBytes": 234601222,
+  "compressedInventoryBytes": 19040137
+}

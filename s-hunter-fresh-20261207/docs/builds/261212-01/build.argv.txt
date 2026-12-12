@@ -1,0 +1,44 @@
+--decoded
+E:\muwindown\s-hunter-fresh-20261207\.work\vehicle-fix-1212-r1\aep-r1\decoded
+--original-apk
+E:\muwindown\s-hunter-fresh-20261207\input\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk
+--metadata
+E:\muwindown\s-hunter-fresh-20261207\metadata\aep.json
+--apktool-jar
+E:\muwindown\s-hunter-fresh-20261207\.tools\apktool_2.12.1.jar
+--build-id
+s-hunter-route-a-r2.2-20261212-095422
+--target
+s-hunter-fresh-r1
+--activation-mode
+vin
+--runtime-entry
+Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V
+--build-time
+2026-12-12 09:54:22
+--smali-dir
+smali_classes2
+--abi
+arm64-v8a
+--output-dir
+E:\muwindown\s-hunter-fresh-20261207\out\1.0.0\sr-route-a-r2.2-test
+--work-dir
+E:\muwindown\s-hunter-fresh-20261207\.work\vehicle-fix-1212-r1\aep-r1\work
+--author-key
+E:\muwindown\HozonMultiWindow-app-enhance\.local\aep\author-private.pem
+--author-profile
+E:\muwindown\HozonMultiWindow-app-enhance\.local\aep\author-profile.json
+--platform-config
+C:\Users\W\.agents\skills\app-enhance\assets\platform-config.json
+--enhancement-id
+com.hozonauto.multiwindow.s-shootingbrake
+--java
+C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\bin\java.exe
+--javac
+C:\Program Files\Microsoft\jdk-17.0.18.8-hotspot\bin\javac.exe
+--aapt
+C:\Users\W\AppData\Local\Android\Sdk\build-tools\36.1.0\aapt.exe
+--apksigner
+C:\Users\W\AppData\Local\Android\Sdk\build-tools\36.1.0\apksigner.bat
+--zipalign
+C:\Users\W\AppData\Local\Android\Sdk\build-tools\36.1.0\zipalign.exe

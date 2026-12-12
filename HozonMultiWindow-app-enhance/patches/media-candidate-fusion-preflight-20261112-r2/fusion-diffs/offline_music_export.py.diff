@@ -1,0 +1,18 @@
+--- observation-r2/scripts/offline_music_export.py
++++ merged/scripts/offline_music_export.py
+@@ -1,6 +1,7 @@
+ """Filter already exported public rolling logs; never connects to a device or copies other log domains."""
+ import argparse, csv, json, re
+ from pathlib import Path
++from neta_control_export import export as export_neta_control
+ 
+ FIELDS='v process source package selection connection flow request wall_ms mono_ms stage reason count queue_dropped io_failures_before lock_contentions_before rotations_before source_overflow'.split()
+ SOURCES=['unknown','oem:bluetooth','oem:usb','oem:fm','oem:mini','oem:qq','oem:ximalaya','oem:vohico','oem:netease','oem:bilibili','oem:yunting','app:com.luna.music.car','app:com.fenghuolun.audio.player']
+@@ -275,6 +276,7 @@
+  search_result={'records':len(search_rows),'rejected_or_truncated':search_rejected,'outcomes':{name:sum(int(r['match_outcome'])==i for r in search_rows) for i,name in enumerate(['not_completed','no_match','ambiguous','matched'])},'limits':'rejected_or_truncated counts identifiable v4 validation rejections only; global truncated lines remain in the existing legacy summaries. One bounded local observation per real search attempt, correlated by captured request identity. returned_bucket=-1 means no parsed candidate list, 4 means at least four. At most three candidates examined under unchanged matching rules. Character counts use UTF-16 length and Unicode format/control properties; edge_zwsp counts only consecutive edge U+200B. Metadata and candidate content/IDs are not exported. Partial counts can precede an exception; match_outcome is candidate selection, not lyric availability, current selection, correct lyrics or visible pixels. Missing rows may reflect queue loss, suppression, process exit or retained log limits; not evidence that a search did not occur.'}
+  (a.out/'search_diagnostics_summary.json').write_text(json.dumps(search_result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+  follow_write(a.out,follow_rows,follow_summary)
++ export_neta_control(a.logs,a.out)
+  observation_write(a.out,observation_rows,observation_summary)
+  print(json.dumps({'records':len(rows),'availability_records':len(availability_rows),'search_records':len(search_rows),'search_rejected':search_rejected,'rejected':rejected}))
+ if __name__=='__main__':main()

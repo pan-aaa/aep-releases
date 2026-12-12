@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 373
+    .line 381
     iput-object p1, p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$4;->val$context:Landroid/content/Context;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,13 +43,13 @@
 .method public run()V
     .locals 20
 
-    .line 375
+    .line 383
     :try_start_0
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 376
+    .line 384
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->access$100()Ljava/io/File;
 
     move-result-object v1
@@ -67,7 +67,7 @@
 
     aget-object v4, v1, v3
 
-    .line 377
+    .line 385
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v5
@@ -78,7 +78,7 @@
 
     goto :goto_2
 
-    .line 378
+    .line 386
     :cond_0
     new-instance v5, Ljava/io/RandomAccessFile;
 
@@ -88,7 +88,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_3
 
-    .line 379
+    .line 387
     :try_start_1
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->length()J
 
@@ -108,7 +108,7 @@
 
     long-to-int v4, v7
 
-    .line 380
+    .line 388
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->length()J
 
     move-result-wide v7
@@ -119,7 +119,7 @@
 
     invoke-virtual {v5, v7, v8}, Ljava/io/RandomAccessFile;->seek(J)V
 
-    .line 381
+    .line 389
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->getFilePointer()J
 
     move-result-wide v7
@@ -132,7 +132,7 @@
 
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->readLine()Ljava/lang/String;
 
-    .line 383
+    .line 391
     :cond_1
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
 
@@ -140,7 +140,7 @@
 
     sub-int/2addr v6, v4
 
-    .line 384
+    .line 392
     int-to-long v6, v6
 
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->length()J
@@ -165,7 +165,7 @@
 
     new-array v4, v4, [B
 
-    .line 385
+    .line 393
     invoke-virtual {v5, v4}, Ljava/io/RandomAccessFile;->readFully([B)V
 
     new-instance v6, Ljava/lang/String;
@@ -178,18 +178,18 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 386
+    .line 394
     :try_start_2
     invoke-virtual {v5}, Ljava/io/RandomAccessFile;->close()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_3
 
-    .line 376
+    .line 384
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_0
 
-    .line 378
+    .line 386
     :catchall_0
     move-exception v0
 
@@ -211,14 +211,14 @@
     :goto_1
     throw v1
 
-    .line 388
+    .line 396
     :cond_2
     :goto_2
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object v0
 
-    .line 389
+    .line 397
     new-instance v1, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -240,7 +240,7 @@
 
     move-result v0
 
-    .line 400
+    .line 408
     if-nez v0, :cond_3
 
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->export_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -259,11 +259,11 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
-    .line 403
+    .line 411
     :cond_3
     goto :goto_4
 
-    .line 401
+    .line 409
     :catchall_2
     move-exception v0
 
@@ -274,7 +274,7 @@
 
     move-object/from16 v3, p0
 
-    .line 402
+    .line 410
     :goto_3
     sget-object v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->export_end:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -290,7 +290,7 @@
 
     invoke-static/range {v12 .. v19}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 404
+    .line 412
     :goto_4
     return-void
 .end method

@@ -6,6 +6,68 @@
 
 小记录与远端实际地址位于docs/builds/261212-sr，8个受影响源码pin和提交内容核对一致。JSON冻结记录用局部.gitattributes保留原字节及CRLF定义，后续文档回执提交补齐首次文本规范化的差异；本地受pin硬链接未改。该补充提交仅含本批记录、公告及本节，不并入其他会话工作树变更。构建终态6.3GiB为当时观察，后继余量已变化，本会话未清理或宣称空间回收。全部本批producer/verifier已在原释放回执关闭，上传完成无本路持续任务，不宣称全局空闲。
 
+## 2026-12-12 SR环境采集修复双包完成
+
+用户明确授权同步出最新修复双包。app-enhance流程沿原build_aep.py，原工具/作者/签名/平台资料与两版资源合同复用；本批短控制槽E:/muwindown/.work/build/l-srfix/261212，实际工作audit沿原入口合同为本工程.work/release-srfix-{121,131}-261212。读取当前整理状态与规则，未复制整工程/工具，未改变共享target、binding或旧decoded。E盘启动两次构建实测均过max(8GiB,4.5GiB峰值+3GiB)门槛；最终余量约6.3GiB，后继大构建须先由原清理者沿释放回执核销并重核预算，本会话未清理。
+
+四个改动Java族按限定生成编译，D8/API28反汇编19类及受影响静态检查通过。NavCollector直接与实际新RoadTestLog同批编译，不安装旧logger stub；新observeEnvironment宿主在原门前调用。两版独立装配各保前版全部输入，20个变更类加包内identity，共享采集/日志族及版本专用宿主的before/after实际绑定。L121原producer16868、L13111060各仅运行一次，实际native及PowerShell wrapper均0。发行时间取取得构建槽后的实际入口北京时间：L121 2026-12-12 22:14:24，L131 22:45:26；buildId分别multiwindow-full-stock30814-20261212-sr-environment-121-r1、multiwindow-full-053333-20261212-sr-environment-131-r1。
+
+原入口回编译/签名/最终APK检查/AEP生成自检/独立structure均0。补充同件最终验包复用原check_apk提取的DEX，核最终owner/分区全集、20变更类规范化后像、logger新增ABI/宿主、完整非DEX资源差异与identity、原作者/激活合同、四件大小摘要及原byte锁加解。121终态15768/native0（wrapper0），13129544/native0（wrapper0）；11855/11377类分别匹配。非DEX非签名载荷只允许identity变化；没有改变正式色带几何算法或启用小蓝灯生产。
+
+原始失败保留：只读PS管道语法1；fast-preflight首次2因kind误写，修为原schema后0；构建前Python缺tzdata导致准备1、producer未启动，改明确UTC+8后仅续启动。121补充验包首次1为抽取函数漏导入outside_methods，第二次1为误定位摘要到外部类（实际位于TurnDiagnostics$1），均未重跑producer；最终同件验包0。另只读活动byte锁读取被锁拒绝、定点误路径/缺历史文件的查询1，不作产品失败。无单元测试、设备操作、发码、提交或推送。
+
+四件已按out/{1.2.1,1.3.1}/full归位并逐件读回，原producer路径以同文件硬链接保持历史定位，无第二份载荷。未提交CURRENT/正式台账，不能把本地取包等同原归集事务成功。小构建记录docs/builds/261212-sr（与原冻结为同文件），交付delivery.json；公告docs/SR环境采集更新公告-20261212.md。实际消费者查询无匹配，原byte锁两处均加解关闭，释放清单为控制槽CONSUMER-RELEASE.json；本批已完成builder随机工作树、sign-work与temp无剩余消费者，原清理者可按该精确范围接续，当前装配输入、四件、源码及失败小记录保留。新包未安装、未实车验证、未公开发布。
+
+## 2026-12-12 工作区整理与归集路径接通
+
+用户已授权按工作区整理计划实施。主线完成五批已释放生成物清理；本产品旧provider、当前联合121-r2/131装配与最新四件、首次Errno28失败/复制恢复保持。十件小构建记录中的本产品五件归`docs/builds/261212-01`，旧路径保同文件硬链接；原字节和CURRENT未改。
+
+原retention保显式current与测试例外，测试不计正式两成功窗口。三原账适配器迁到发码中心程序并核摘要，现有Python/Node/module依赖接通；正式台账未写。原空草稿槽按release_staging释放ACTIVE，control/provider保持；新L131三包managed槽接`.work/build/l131-<包型>/<短批次>`，增加8 GiB最低门，保原隔离和完整buildId/冻结语义。三包只读解析、14相关选择pin、原retention/发码--check、launcher GUI smoke通过。没有构建、签名、发码、ADB、安装、提交或推送；旧freeze不以当前配方替代。执行事实见工作区`.work/e-disk-space-audit-20261124/cleanup-1212-report.md`及`cleanup-1212-normalization-result.json`。
+
+## 2026-12-12 SR环境独立采集与诊断优化源码候选
+
+用户同意优化诊断采样及版本标识，并明确环境采集不得依赖色带/智驾开启。已定点核实际双版宿主：原canSendData2Unity只看SR页面/暂停，不是智驾开关；但采集依附该发送许可，新增原门前observeEnvironment候选补齐原始环境旁路。保留已有采集意图、每秒上限、有界复制/队列、原显示与发送逻辑；新environment样本与旧输入/输出sample区分，输出未知不伪称64点已生成。
+
+用户说明前段未开智驾后，撤回由117条gate_off推导缓存异常的方向。追加获准180秒只读对照，19:04:23—19:07:23实际PID3644，177条generated完整非全零轨迹，分片缺失0，均proposal_only；未操作车辆/界面。collector及工具0，logcat23900到期受控terminate实际1且reader退出，原始证据C:/muwindown-evidence/car1-sr-20261212-transition-r1/。
+
+新增高频OEM属性有限摘要与普通map独立2条/秒预算，原OEM/共享总额不变；原导出器严格兼容新摘要。共享logger后台一次读取真实包identity并缓存，NavCollector初始化新增ABI调用。完整说明docs/SR环境采集与诊断优化-20261212.md。最终C盘validation-r3全部10个child及wrapper0，19类Java/D8/反汇编及受影响静态检查通过，121/131宿主副本汇编0，原1178条真实日志导出拒收0；r3增加两采样路径共享的一秒节流，前r1/r2回执保持。无单元测试、产品运行、APK/AEP构建或安装；原target/binding/decoded和正式包保持。新方法ABI与宿主候选须在后续原构建流程原子接收，不把源码通过当车端生效。E盘空间不足，材料均保存在C:/muwindown-evidence/car1-sr-followup-20261212-r1/。
+
+## 2026-12-12 车1自然行车色带与智驾诊断只读回收
+
+用户授权读取车1现有及自然行车诊断，唯一serial为10.66.40.10:35555。复用本批导入摘要回执，桌面PID3644前后相同；未操作界面、开关、播放或车辆功能。设备时间18:26:34至18:28:36完成120秒SR采样，保留1921条相关原始行；turn原导出器实际0、1178条观察、拒收0。117条色带产点均gate_off并清除shadow，三组64项坐标逐项全零；120条缓存gate均pilot=1/nnp=-1，不能当作真实智驾激活或评价优化几何。485条ego probe包含236次接口调用和236次正常返回，但display_default/rgb_default_configured/consumer_bound均false，实际灯效与像素仍未证。OEM旁路965条map中958条集中于0x2160064d，诊断限流累计增加351，缺阶段不能判成产品未执行；原0x26400826已有helper/queue/bridge及页面接缝记录。
+
+本轮误据历史collection-package文档查询旧nav-collection目录，ls实际1使首collector外层1，原失败保留；当前NavLogStore实际源pin命中generation-r2，已调用MWEnhance/module=nav/event=navcollect，不再写旧目录。仅对该观察入口补采35秒，collector0，未见nav记录，开关及原因未确认。两次live均到期受控terminate，ADB真实1、reader已退出，非产品崩溃；原retained与逐项查询0。E盘只余约4MB，完整raw/逐命令exit/源pin/分析及报告保存C:/muwindown-evidence/car1-sr-20261212-r1/。finalize实际0，精确4个本路logcat PID查询均不存在；无本路采集继续或产品锁。不改产品、不构建或安装，不宣称Unity渲染成功。
+
+## 2026-12-12 车1广播导入L121联合修复包
+
+用户明确授权使用app-enhance技能向车1 `10.66.40.10:35555` 上传并广播导入L121本批新包。按device-validation流程仅连接该serial，确认车型code5、固件05.30.47、Android30、目标com.hozonauto.multiwindow底包versionCode30814及原挂载摘要`2cdda2590ada935e74af062f1ed2130f3a383b2f52e4d55337bf14723ce9e464`；美式245／5.3.3-BETA-1211_1749已运行，CarDrivingStateService报告Current Driving State:0。初次冗余`su -c id`因本机su不支持-c退出1，而此前ADB shell id已经uid0；未上传／未广播时保留原失败，仅沿已核root shell续接兼容性检查native／wrapper0，没有重连或切换设备。
+
+上传17:39的V1.2.1套餐一AEP到唯一设备路径`/data/local/tmp/l121-lyrics-joint-20261212-1739-car1-r1.aep`，push及设备端sha256sum均native0，AEP摘要`f19a201335959a43b23cf29daa97e9f97fc664f13e11f2d9dbe20d823d1ef6a0`与离线接收一致。预先监听MAIN后仅发送一次IMPORT_AEP广播，复用原有合法激活凭证，不读取／签发／传输激活码，delete_after_success=false。唯一源路径对应开始与18:11:16.655“增强成功”终态实际捕获；session81726工具／native／wrapper均0。am result0单独不作成功依据。
+
+后续只读核对系统路径`/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk`，实际SHA `584d8d66c4a3e4986fee1a248aeefb9efd6cca23025ba1fcef4a9635f48a1b2e`精确等于本批最终签名APK；挂载条目存在、桌面新PID3644，原PID23098。verify实际native／wrapper0，设备源包继续保留。本轮未手动force-stop／重启、切歌、清理或更改设置，歌词命中率、同步、间奏像素及长时表现仍待验，不能由导入和摘要确认替代。
+
+证据根`E:/muwindown/.work/l-joint-lyrics-20261212-r1/car1-import-r1/`，含逐命令raw／真实exit、preflight、broadcast-result、verification。verification.json SHA `4f6f8828b92b8b681a2a059bf6177491b7d08092d16c50c85b02cbe50fa1bd9d`，broadcast-result.json SHA `e5ae960e6a557e6c1eb6a1f0a78b6e890ea8b9b48e1c48c86de26ce86683caaa`。本路logcat17264终态由collector主动停止native1并已wait回收；收尾历史PID查询一度命中已复用的powershell，随后精确身份查询空，未触碰该进程，不把PID复用当作残留adb或全局空闲。release-identity.json保留观察。本次不改离线accepted-artifacts的原deviceTested=false历史事实，新设备接收另记verification.json。
+
+## 2026-12-12 歌词实车反馈修复与联合双包
+
+用户授权完成歌词识别、切歌提示及空白当前行修复，并将已接收OEM回调诊断与音乐变更联合制作L121/L131完整包。主线b8b3ed04-dee9-4eb0-8bb7-1c6a0f925fdc/local；本批外部证据根`E:/muwindown/.work/l-joint-lyrics-20261212-r1`。维护源沿用main诊断提交bcc084f9b7b18bc569f36b6b8dee731f0495f8f6，歌词四Java在工作树增量修改；未提交或推送本批音乐变更。
+
+修复包含受控标题/歌手兼容、完整艺名alias、1秒/3秒/8秒范围排序、专辑优先及同分服务端顺序、网易Web搜索入口、最近8首成功timed内存缓存、空行REST弱色“间奏”及保留原时间轴、状态文字简化和稳定门到期调度；网易plain同源瞬态补查资格不再丢失。没有新增逐字高亮，也未改变原总体请求/重试上限。实际覆盖与实车表现待新包验收，不以候选评分或有字代替同步成功。
+
+原regenerate_features入口的本批r1编译child1，因新增POST正文误传String而非byte[]；原stderr/失败report保留。仅修该调用类型后，新generation-r2的9个命令均0，56维护源/268生成类、无未解析引用、静态错误0、inputsUnchanged=true。未新增或运行单元测试。
+
+从两版已接收decoded及各自expected map构建本批独立副本，所有继承前像逐项核对。每版27个指定生成叶，其中实际26项变化含正式宿主onChangeEvent五点hook及新identity；当前宿主前像与隔离旧候选不同，使用已接收生成器按本版实际方法重基，未整类覆盖。两版受影响宿主静态检查通过，未写共享target/active binding。沿用原build_aep、专用stock/metadata/framework/签名工具与既有凭据，在新配方冻结完整argv/environment、输入及工具pins。
+
+L121首轮PID25320实际17:22:16启动，17:28:47 producer native0／外层wrapper0；原实际byte锁加解关闭，限定PID及直接子进程0。但发行时间误取17:15:11准备时间，AEP标签又遗漏包型“一”，故仅保留候选，不作为本批交付。修正范围限121-r2身份／元数据与新隔离工作根，不重复Java生成；131首次正式入口于17:32:08冻结发行时间、producer29664于17:32:09启动。旧材料、原raw与准备／启动时间前后像均保留。原描述末尾旧“本批发行时间”改标“历史批次发行时间”，本批时间另列当前首段；其他兼容与身份字段保留。最终报告写入本批`出包报告.md`，成功前不预填验收。
+
+实际收尾：L131原producer native／wrapper0，最终验包r4 native／wrapper0，11,377类及分区集合一致、25个变化类canonical一致；AEP为`多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-1732.aep`，207,632,339B，SHA `a0d08992ceb0a7281b546cb7a6ef35001d6216eb84902eeb5d4253136630c968`。附加验包原r1残留dex变量NameError、r2漏列入口安装的RuntimeInjector、r3遗漏既有locals/registers等价规范化，均保留脚本pin/raw/native1；定点复用原build-baseline完整normalizer、唯一runtime bundle全文及全owner门后r4通过，没有重生产131。成功r4脚本另存且摘要精确匹配该次recipe，不以之后121恢复分支的脚本字节冒充原执行字节。
+
+L121-r2于17:39:23正式入口冻结时间，producer26564的runtime／apktool-build／apk-sign／apk-check／aep-create／aep-check六阶段原日志均0，但复制最终输出时Errno28空间不足，实际producer native／wrapper1且原buildSucceeded=false保持。仅迁移本批废弃121-r1四件到`C:/Users/W/.t3/release-recovery/l-joint-lyrics-20261212-r1/superseded-121-r1`，逐件核字节摘要；首次恢复因57,671,680B半截AEP存在安全拒绝，原native1保留，将半截件精确迁同C根partial-121-r2后，`recover-copy-121-r2-check2`实际native／wrapper0，只复制原已验四件并逐件比对摘要，没有重编译／重签名／重封AEP。随后final verifier22632实际native／wrapper0，11,855类及分区集合一致、25变化类canonical一致。最终AEP为`多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1212-1739.aep`，188,931,616B，SHA `f19a201335959a43b23cf29daa97e9f97fc664f13e11f2d9dbe20d823d1ef6a0`。不把copy恢复0改写为原producer0。
+
+两包AEP create载荷及APK签名自检、独立structure检查均通过；envelopeVerified=false如实保留。最终比较复用同次check_apk已保留DEX并核摘要，非DEX／签名载荷对上次已接收包仅身份资产变化。两版27个公共生成叶路径与摘要全等；机器四件索引`docs/releases/l-joint-lyrics-20261212/accepted-artifacts.json`及本批`出包报告.md`实际生成0，用户公告已补实际取包地址。17:55收尾仅查本批明确PID及直接子进程0，两实际byte锁加解并关闭，不宣称全局空闲；`final-release.json`保留。本地观察曾误指维护根下不存在的增量规则文档，随后仅更正工作区精确路径；该非终止读取失败不记产品失败。
+
+本轮未执行设备安装/播放控制/清理、发码、CURRENT/台账/归集或远端发布；EgoLight未启用，SR仍未修。离线成品检查及用户公告已分别交付，不把本地出包成功称为实车修复成功。
+
 ## 2026-12-12 双版本源码及制品远端同步授权
 
 完成补记：源码50项实际变更已提交为 `502e9352d3fb69917fc8ebe31419fa39789ea0cc`，Git commit、push均native0，远端main与本地一致。两版AEP及各自schemaVersion=2索引、说明、摘要共8个附件均上传成功，脚本native／工具0；再次GitHub API实读均为uploaded且大小／服务端SHA-256匹配，未重复本地大件hash或整件下载。L121 releaseId `479053355`、L131 `479054826`，均draft=true，不公开发布或改变latest。机器回执 `docs/releases/l-common-baseline-20261212/remote-receipt.json` SHA `65067fff56548e5490e49c5c2389df6f9edf6f25122562ac597d7a7ed0e55cc1`；原始Git与gh stdout/stderr、分码保留主线 `remote-push-r1`。本次同步记录随后以独立文档提交回推，不改变制品来源快照与字节。无关工作区改动、正式产品归集／CURRENT／台账／发码停止边界保持。

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "http.version=HTTP/1.1",
+    "clone",
+    "--single-branch",
+    "--branch",
+    "master",
+    "https://github.com/pan-aaa/aep-releases.git",
+    "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\artifact-deployment-20261110\\aep-releases"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "Cloning into 'E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\artifact-deployment-20261110\\aep-releases'...\n"
+}

@@ -1,0 +1,492 @@
+{
+  "status": "passed-snapshot-integrity-and-coverage",
+  "verificationScope": "Audit deliverable only; no candidate, build, runtime, or product verification.",
+  "capturedAt": "2026-11-10T15:50:42.380421+08:00",
+  "inputManifestSha256": "04a0f0b678f30e635e43c00b8b5aa07a340b74c555d04085cfc761b73076ca95",
+  "reportSha256": "755df09012ba07719807f9ef0d126012884593839e8495174fe262b217e56c04",
+  "capturedFiles": 34,
+  "capturedBytes": 216748,
+  "requiredTicketCount": 14,
+  "matrixTicketCount": 14,
+  "ticketStatusesAtSnapshot": {
+    "01": "closed",
+    "02": "closed",
+    "03": "closed",
+    "04": "open",
+    "05": "open",
+    "06": "closed",
+    "07": "open",
+    "08": "open",
+    "09": "open",
+    "10": "open",
+    "11": "open",
+    "12": "open",
+    "13": "open",
+    "14": "open"
+  },
+  "categoryCount": 5,
+  "suggestedTicketIds": [
+    "A",
+    "B"
+  ],
+  "checkedReferenceCount": 111,
+  "checkedReferences": [
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/spec.md",
+      "line": 11
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/spec.md",
+      "line": 15
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/spec.md",
+      "line": 100
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json",
+      "line": 2
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json",
+      "line": 17
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 15
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "line": 8
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "line": 2
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "line": 13
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "line": 28
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "line": 70
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 9
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 11
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "line": 16
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "line": 23
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "line": 24
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "line": 28
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "line": 26
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "line": 30
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "line": 26
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+      "line": 29
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 34
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 20
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 50
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 30
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "line": 24
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "line": 25
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "line": 21
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "line": 27
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "line": 23
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "line": 25
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "line": 14
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "line": 15
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "line": 25
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "line": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "line": 16
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "line": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "line": 33
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "line": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/02-collection-data-contract.md",
+      "line": 71
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "line": 3
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "line": 19
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "line": 41
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "line": 44
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "line": 42
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "line": 44
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "line": 52
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "line": 34
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-CUMULATIVE-AND-QQ-R2-RECEPTION.json",
+      "line": 28
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/21-static-frontier-20261109.md",
+      "line": 39
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "line": 69
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "line": 16
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "line": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "line": 8
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+      "line": 19
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+      "line": 38
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "line": 14
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "line": 15
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "line": 22
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "line": 24
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "line": 26
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "line": 38
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "line": 43
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 20
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 26
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 32
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 38
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/scripts/offline_turn_export.py",
+      "line": 1
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "line": 38
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/spec.md",
+      "line": 121
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "line": 18
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+      "line": 9
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+      "line": 10
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/MINIMAL-DIAGNOSTICS.md",
+      "line": 25
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "line": 12
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "line": 18
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "line": 10
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "line": 12
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-EXPORTER-R2-INDEPENDENT-RECEPTION.json",
+      "line": 2
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-EXPORTER-R2-INDEPENDENT-RECEPTION.json",
+      "line": 13
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "line": 8
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "line": 12
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "line": 18
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "line": 28
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "line": 3
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "line": 43
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "line": 49
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "line": 4
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "line": 9
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "line": 16
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "line": 39
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.md",
+      "line": 3
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.md",
+      "line": 5
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 34
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 50
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 30
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 13
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "line": 44
+    }
+  ],
+  "liveSourceDriftSinceCapture": [],
+  "errors": [],
+  "productConclusionsManuallyReviewed": true,
+  "sourceSealPayloadsReaudited": false,
+  "compilations": 0,
+  "builds": 0,
+  "deviceOperations": 0,
+  "networkDownloads": 0,
+  "gitOperations": 0,
+  "productionWrites": false,
+  "unitTestsRun": 0,
+  "newChats": 0,
+  "newAgents": 0
+}

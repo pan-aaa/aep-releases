@@ -88,6 +88,16 @@ class LookupTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'预览'):
             self.s.execute(preview)
 
+    def test_unregistered_vin_can_preview_explicit_test_build_without_issuing(self):
+        item=dict(self.item('full'),accepted=False,testOnly=True,signable=True,signingMode='test')
+        self.s.catalog=lambda profiles=None,**kw:{'full':item}
+        before=self.ledger.read_bytes()
+        preview=self.s.preview(VIN,['full'],version='1.2.1')
+        self.assertEqual(preview['authorization']['full']['action'],'new')
+        self.assertFalse(preview['items'][0]['accepted'])
+        self.assertTrue(preview['items'][0]['testOnly'])
+        self.assertEqual(self.ledger.read_bytes(),before)
+
     def test_duplicate_rows_are_conflict_not_reuse(self):
         p=self.payload();self.row(p);self.row(p)
         preview=self.s.preview(VIN,['full'],version='1.2.1')
@@ -102,6 +112,17 @@ class LookupTests(unittest.TestCase):
         item['author']='different-author'
         self.assertEqual(decision(result,item)['action'],'new')
         self.assertEqual(decision(result,self.item('music'))['action'],'new')
+
+    def test_different_display_package_names_with_same_enhancement_id_reuse_one_authorization(self):
+        from authorization_lookup import decision
+        self.row(self.payload('full'))
+        result=self.s.lookup_vin(VIN)
+        another=dict(self.item('full'),label='另一包名',profile='full-alias')
+        self.assertEqual(another['enhancementId'],self.item('full')['enhancementId'])
+        self.assertEqual(decision(result,another)['action'],'reuse')
+        found=self.s._find(Ledger(self.ledger.read_bytes()),another,VIN)
+        self.assertIsNotNone(found)
+        self.assertEqual(found[2]['licenseId'],self.payload('full')['licenseId'])
 
     def test_association_is_rechecked_if_the_ledger_later_changes(self):
         payload=self.payload();self.row(payload);index,_=self.pending(payload)

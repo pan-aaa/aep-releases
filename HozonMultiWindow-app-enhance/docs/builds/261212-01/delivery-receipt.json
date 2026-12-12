@@ -1,0 +1,144 @@
+{
+  "status": "delivered-local-offline",
+  "acceptedArtifacts": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\releases\\l-joint-lyrics-20261212\\accepted-artifacts.json",
+    "bytes": 32208,
+    "sha256": "01344551602879652cf06e37cfd28cd78d5b4b7732d6cdeeb02616b99b91b8d8"
+  },
+  "release": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\final-release.json",
+    "bytes": 1419,
+    "sha256": "e582aad4c9ede150bfa17e2e123abbd3c929ef009877f10bb9b5ccf18de131fd"
+  },
+  "documents": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\L双版本歌词识别与间奏更新公告-20261212.md",
+      "bytes": 2881,
+      "sha256": "5e05f3d935533829b8129bfcac8cc9a082e79a8712fa98d3f06e9fa387071f6c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\releases\\l-joint-lyrics-20261212\\README.md",
+      "bytes": 1199,
+      "sha256": "e4c60f14d9115033689cbc41a2850050ea98babf0ff53c6bf8e3e61a1d975fad"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\出包报告.md",
+      "bytes": 7827,
+      "sha256": "c96c5f5b0e52b0a243a2bfa1b0036bc7f11acc36a845941166d66e70397f5b9b"
+    }
+  ],
+  "affectedSourcesStillMatchGeneration": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "bytes": 39094,
+      "sha256": "8b2de5ac0bde914fb06552d825748fb90566d401704eec104344d6a33586b782"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.java",
+      "bytes": 41756,
+      "sha256": "e8d7dfcaf735aaf1a33372188be167ed6d8725f4d136878426d30f48ff483032"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.java",
+      "bytes": 74790,
+      "sha256": "a1b389dde197f1e0dee0806d3ffc5fbca1e00884aa5c1e15a493e34f57649717"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+      "bytes": 19264,
+      "sha256": "27156d1b0e9641ae1bf64cb55cdcf576dcb357f8b108233794147557cf81b2af"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.java",
+      "bytes": 6194,
+      "sha256": "0200e75fc87718cd0d549fc44769ddeab56a36f6bc8b2bf3fa75516b46ef61b6"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261212-lyrics-joint-121-r2.apk",
+      "bytes": 188925434,
+      "sha256": "584d8d66c4a3e4986fee1a248aeefb9efd6cca23025ba1fcef4a9635f48a1b2e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261212-lyrics-joint-121-r2.json",
+      "bytes": 2382446,
+      "sha256": "a16fcc0595ba0945352cdbd015b89c57d7cf819661c75ff200aa261a6fc66f1e"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1212-1739.aep",
+      "bytes": 188931616,
+      "sha256": "f19a201335959a43b23cf29daa97e9f97fc664f13e11f2d9dbe20d823d1ef6a0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261212-lyrics-joint-121-r2.aep.json",
+      "bytes": 1249,
+      "sha256": "d5545e71084f62eab9c3ceeb4668c89a4490d720bcff2d4765f6f2be60febca3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261212-lyrics-joint-131-r1.apk",
+      "bytes": 207599850,
+      "sha256": "4cdea17da4162b31d0bff23f4cce0561f61746b238aeafe4abae6f8779fb97a8"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261212-lyrics-joint-131-r1.json",
+      "bytes": 2187526,
+      "sha256": "2c98fa1bb5c2c9b4ea563b5f816ff067630e46cae9dc93eabd94013f86c6a698"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-1732.aep",
+      "bytes": 207632339,
+      "sha256": "a0d08992ceb0a7281b546cb7a6ef35001d6216eb84902eeb5d4253136630c968"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-053333-20261212-lyrics-joint-131-r1.aep.json",
+      "bytes": 1245,
+      "sha256": "a69671e3c4d53cbe8dbb72904d95cd97f32f2c4e3307f04d02211d2bfe62cf2b"
+    }
+  ],
+  "artifactHashesReusedFromFinalVerification": true,
+  "terminalResults": [
+    {
+      "operation": "build-131",
+      "session": 98609,
+      "toolChunk": "32e730",
+      "toolExitCode": 0,
+      "nativeExitCode": 0,
+      "wrapperExitCode": 0
+    },
+    {
+      "operation": "build-121-r2",
+      "session": 36916,
+      "toolChunk": "abac75",
+      "toolExitCode": 1,
+      "nativeExitCode": 1,
+      "wrapperExitCode": 1
+    },
+    {
+      "operation": "recover-copy-121-r2-check2",
+      "toolChunk": "1cd068",
+      "toolExitCode": 0,
+      "nativeExitCode": 0,
+      "wrapperExitCode": 0
+    },
+    {
+      "operation": "verify-131-check4",
+      "session": 54346,
+      "toolChunk": "0ada62",
+      "toolExitCode": 0,
+      "nativeExitCode": 0,
+      "wrapperExitCode": 0
+    },
+    {
+      "operation": "verify-121-r2",
+      "session": 29040,
+      "toolChunk": "a10ffa",
+      "toolExitCode": 0,
+      "nativeExitCode": 0,
+      "wrapperExitCode": 0
+    }
+  ],
+  "deviceTested": false,
+  "published": false,
+  "ownProcessOrLockHeld": false
+}

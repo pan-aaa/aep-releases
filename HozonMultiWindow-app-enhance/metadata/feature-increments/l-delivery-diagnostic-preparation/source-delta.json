@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "status": "observability-source-maintenance-not-root-cause-fix",
+  "parentSourceDelta": {
+    "path": "metadata/feature-increments/l-ribbon-shadow-preparation/source-delta.json",
+    "sha256": "68db3268716d81a6d6122b39adc4130eddedceb2d0887894ac59606deb57de58"
+  },
+  "acceptedCandidate": {
+    "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\主线候选接收与精确合入授权.json",
+    "sha256": "ceaab26f989ce7d7dbb56418024a42f44c66ead308e4beab736f734895eddda9",
+    "bytes": 41742
+  },
+  "candidateIndex": {
+    "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\交件索引.json",
+    "sha256": "48fb03994667af2b059c508b8bf6b663b7e5f216cc405405503b3b2387f7489f",
+    "bytes": 37046
+  },
+  "source": {
+    "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+    "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+  },
+  "sourceAssemblyTarget": "src/legacy121-full/java/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+  "sharedSourcePreserved": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\source\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection.java",
+    "sha256": "ae44e767ec022da0fc484f547bd5bcb0021da586bfe57b6a66e6e191b4fd278c",
+    "bytes": 23302
+  },
+  "outputs": [
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead.smali",
+        "sha256": "71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection.smali",
+        "sha256": "71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead",
+        "bytes": 112015
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
+        "sha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e",
+        "bytes": 74956
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
+          "sha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13.smali",
+        "sha256": "08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$1.smali",
+        "sha256": "08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13",
+        "bytes": 1537
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
+        "sha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec",
+        "bytes": 980
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
+          "sha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8.smali",
+        "sha256": "26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$10.smali",
+        "sha256": "26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8",
+        "bytes": 6210
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
+        "sha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760",
+        "bytes": 6210
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
+          "sha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b.smali",
+        "sha256": "35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$11.smali",
+        "sha256": "35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b",
+        "bytes": 855
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
+        "sha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11",
+        "bytes": 855
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
+          "sha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006.smali",
+        "sha256": "06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$2.smali",
+        "sha256": "06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006",
+        "bytes": 5518
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
+        "sha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a",
+        "bytes": 4977
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
+          "sha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4.smali",
+        "sha256": "a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$3.smali",
+        "sha256": "a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4",
+        "bytes": 2494
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
+        "sha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58",
+        "bytes": 1963
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
+          "sha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8.smali",
+        "sha256": "aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$4.smali",
+        "sha256": "aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8",
+        "bytes": 2505
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
+        "sha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063",
+        "bytes": 1981
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
+          "sha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c.smali",
+        "sha256": "132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$5.smali",
+        "sha256": "132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c",
+        "bytes": 3930
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
+        "sha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792",
+        "bytes": 3409
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
+          "sha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a.smali",
+        "sha256": "f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$6.smali",
+        "sha256": "f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a",
+        "bytes": 2790
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
+        "sha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33",
+        "bytes": 2251
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
+          "sha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec.smali",
+        "sha256": "4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$7.smali",
+        "sha256": "4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec",
+        "bytes": 1103
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
+        "sha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02",
+        "bytes": 1073
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
+          "sha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6.smali",
+        "sha256": "70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$8.smali",
+        "sha256": "70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6",
+        "bytes": 7269
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
+        "sha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f",
+        "bytes": 7268
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
+          "sha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687.smali",
+        "sha256": "ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$9.smali",
+        "sha256": "ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687",
+        "bytes": 12487
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
+        "sha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3",
+        "bytes": 12486
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
+          "sha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d.smali",
+        "sha256": "ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link.smali",
+        "sha256": "ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d",
+        "bytes": 4742
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
+        "sha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07",
+        "bytes": 3059
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
+          "sha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad.smali",
+        "sha256": "24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$1.smali",
+        "sha256": "24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad",
+        "bytes": 13676
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
+        "sha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011",
+        "bytes": 10626
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
+          "sha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de.smali",
+        "sha256": "bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$1$1.smali",
+        "sha256": "bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de",
+        "bytes": 4178
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
+        "sha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf",
+        "bytes": 4178
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
+          "sha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1.smali",
+        "sha256": "2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Link$2.smali",
+        "sha256": "2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1",
+        "bytes": 1428
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
+        "sha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41",
+        "bytes": 1428
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
+          "sha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41"
+        }
+      }
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
+      "source": {
+        "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
+      },
+      "provider": {
+        "path": "metadata/profiles/shared/legacy121/providers/7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167.smali",
+        "sha256": "7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167"
+      },
+      "generated": {
+        "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-generation\\desktop\\smali\\com\\hozonauto\\multiwindow\\roadtest\\LegacySrUiConnection$Request.smali",
+        "sha256": "7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167",
+        "bytes": 2660
+      },
+      "beforeProvider": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\profiles\\shared\\legacy121\\providers\\d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
+        "sha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a",
+        "bytes": 2660
+      },
+      "beforeOperation": {
+        "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
+        "action": "add",
+        "beforeSha256": null,
+        "afterSha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a",
+        "source": {
+          "root": "project",
+          "path": "metadata/profiles/shared/legacy121/providers/d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
+          "sha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a"
+        }
+      }
+    }
+  ],
+  "localValidation": {
+    "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\local-validation.json",
+    "sha256": "d05fa0620f9388d74ccf7ef95583c97e9d962aeda4c9ac79124d589d97e55969",
+    "bytes": 31940
+  },
+  "callers": {
+    "path": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\caller-and-binding-audit.json",
+    "sha256": "b1381ea78622f317d1438b7ba2c09d72f565f377719bafa4a2719ef24681a027",
+    "bytes": 63103
+  },
+  "generationReused": true,
+  "ADASRootCause": "unknown",
+  "businessGateChanged": false,
+  "fullBuild": false,
+  "ARTVerified": false,
+  "runtimeVerified": false,
+  "releaseApproved": false
+}

@@ -1,0 +1,179 @@
+{
+  "checkedAt": "2026-11-09T07:14:35.107+08:00",
+  "scope": "official public documentation, unauthenticated",
+  "sources": [
+    {
+      "id": "github-releases",
+      "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+      "retrievedAt": "2026-11-09T07:08:56.101+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "responseBodySha256": "a261e1eea1c21bb81419bd1f3f3435ed011240e74ba09dca357ff6eccbdfbd85",
+      "title": null
+    },
+    {
+      "id": "github-assets",
+      "url": "https://docs.github.com/en/rest/releases/assets?apiVersion=2022-11-28",
+      "retrievedAt": "2026-11-09T07:08:56.101+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "responseBodySha256": "b8e608734fda9d70a7cc3176447a38e0ba1e606946a93518f58e5f3502d3b183",
+      "title": null
+    },
+    {
+      "id": "gitee-release-create",
+      "url": "https://help.gitee.com/repository/release/create",
+      "retrievedAt": "2026-11-09T07:09:29.050+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-02.json",
+      "responseBodySha256": "a3d3401acdc7fbdb433d48bbdff0b08ba2540bd1d4fa8f3da734a54842ea0fc4",
+      "title": null
+    },
+    {
+      "id": "oss-pricing-details",
+      "url": "https://www.aliyun.com/price/detail/oss",
+      "retrievedAt": "2026-11-09T07:10:32.336+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-03.json",
+      "responseBodySha256": "568831aef5a9805d9af50554b7445caab79be503f45a33dd5389858b7096933c",
+      "title": [
+        "阿里云定价_oss价格详情_对象存储"
+      ]
+    },
+    {
+      "id": "oss-get-request-price",
+      "url": "https://www.aliyun.com/price/detail/oss",
+      "retrievedAt": "2026-11-09T07:12:32.591+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-05.json",
+      "responseBodySha256": "85fcc2b3d8f296c338e25c55e30b538a8e6d80c428f48107ab131516c85fdf3a",
+      "title": [
+        "阿里云定价_oss价格详情_对象存储"
+      ]
+    },
+    {
+      "id": "oss-traffic",
+      "url": "https://help.aliyun.com/zh/oss/traffic-fees",
+      "retrievedAt": "2026-11-09T07:08:56.772+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "responseBodySha256": "99745f98f3b08839fab699bb8f86eb392f824026bc276854e28f0a87d21a19fb",
+      "title": null
+    },
+    {
+      "id": "oss-requests",
+      "url": "https://help.aliyun.com/zh/oss/api-operation-calling-fees",
+      "retrievedAt": "2026-11-09T07:08:56.846+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "responseBodySha256": "e8b01d22fad4fdb250bfdb071186beb264621000105e9f3a2971ec93cf7c8226",
+      "title": null
+    },
+    {
+      "id": "oss-getobject",
+      "url": "https://help.aliyun.com/zh/oss/developer-reference/getobject",
+      "retrievedAt": "2026-11-09T07:08:57.117+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "responseBodySha256": "fa0a512ad5b8e1e9408f35b9ddf8348b9d57c3ca39f71ddfea4164af451cad2b",
+      "title": null
+    },
+    {
+      "id": "oss-conditional-write",
+      "url": "https://help.aliyun.com/zh/oss/developer-reference/putobject",
+      "retrievedAt": "2026-11-09T07:12:32.873+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-05.json",
+      "responseBodySha256": "bfcb643ec00df0980102ffd88dbfc2d459db645739218473a3370d049df15db2",
+      "title": [
+        "\n    对象存储PutObject接口-对象存储(OSS)-阿里云帮助中心\n  "
+      ]
+    },
+    {
+      "id": "cos-pricing-decoded",
+      "url": "https://cloud.tencent.com/document/product/436/53482",
+      "retrievedAt": "2026-11-09T07:10:32.335+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-03.json",
+      "responseBodySha256": "f4834a977014621b2ef387c9e34326e0f2de621d167dd1fa92bb4a710882c3fa",
+      "title": [
+        "对象存储 存储容量费用_腾讯云"
+      ]
+    },
+    {
+      "id": "cos-traffic",
+      "url": "https://cloud.tencent.com/document/product/436/53863",
+      "retrievedAt": "2026-11-09T07:11:59.550+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-04.json",
+      "responseBodySha256": "d38fe74e31186f2c1da511ee5d6d7ff7df90d0f922c7544faf979d5a4f495b12",
+      "title": [
+        "对象存储 流量费用_腾讯云"
+      ]
+    },
+    {
+      "id": "cos-requests",
+      "url": "https://cloud.tencent.com/document/product/436/53861",
+      "retrievedAt": "2026-11-09T07:11:59.551+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-04.json",
+      "responseBodySha256": "274fa5bd7a3171973c1dfd97d86a1a6baef8ffdfad03d238192d6db6d756630e",
+      "title": [
+        "对象存储 请求费用_腾讯云"
+      ]
+    },
+    {
+      "id": "cos-getobject-decoded",
+      "url": "https://cloud.tencent.com/document/product/436/7753",
+      "retrievedAt": "2026-11-09T07:10:32.335+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-03.json",
+      "responseBodySha256": "2950e654ded4bd742192b73d73918132811f7dadf457b36e08775b3ab0b68e4e",
+      "title": [
+        "对象存储 GET Object_腾讯云"
+      ]
+    },
+    {
+      "id": "cos-presign-validity",
+      "url": "https://cloud.tencent.com/document/product/436/35153",
+      "retrievedAt": "2026-11-09T07:12:32.592+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-05.json",
+      "responseBodySha256": "7d5541eb2dee721050bef27295325fbf61b42c951363ba698b819605acdc71ef",
+      "title": [
+        "对象存储 生成预签名 URL_腾讯云"
+      ]
+    },
+    {
+      "id": "oss-presign-validity-verified",
+      "url": "https://help.aliyun.com/zh/oss/developer-reference/authorize-access-4",
+      "retrievedAt": "2026-11-09T07:12:32.592+08:00",
+      "receipt": "OFFICIAL-SOURCE-RECEIPTS-05.json",
+      "responseBodySha256": "bc713e6d4e9c802c324fe3ae56c809cb925c095ec760572c03711ee0980baf13",
+      "title": [
+        "\n    OSS iOS SDK授权访问-对象存储(OSS)-阿里云帮助中心\n  "
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "gitee-limits",
+      "reason": "HTTP404; not evidence"
+    },
+    {
+      "id": "cos-overview",
+      "reason": "redirect rejected; not evidence"
+    },
+    {
+      "id": "cos-overview-decoded",
+      "reason": "redirect rejected; not evidence"
+    },
+    {
+      "id": "oss-presign",
+      "reason": "soft404 page; HTTP200 alone is insufficient"
+    },
+    {
+      "id": "oss-presign-validity",
+      "reason": "soft404 page; HTTP200 alone is insufficient"
+    },
+    {
+      "id": "cos-pricing",
+      "reason": "initial parser did not decode gzip; use cos-pricing-decoded"
+    },
+    {
+      "id": "cos-getobject",
+      "reason": "initial parser did not decode gzip; use cos-getobject-decoded"
+    }
+  ],
+  "notes": [
+    "Web search/open returned no usable source handles in this thread. Facts are bound to direct official HTTP response receipts; earlier opaque chat citation handles are not evidence.",
+    "oss-presign-validity-verified is an iOS SDK authorization page; only its general credential-expiry/URL authorization facts are used, not a Python/Android implementation contract.",
+    "Cloud prices vary by region, storage redundancy/type, account, time and discounts. Public table/example is not an account quote."
+  ]
+}

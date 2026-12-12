@@ -1,0 +1,40 @@
+[
+  {
+    "blob": "67b92823b7b437b6f84d6ad322ecbe81014d8dd2",
+    "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-consumer-bindings-20261108/inputs/prior/LAMP-BINDINGS.json",
+    "count": 34,
+    "allAlphabetic": false,
+    "digitCounts": [
+      17
+    ],
+    "nonConformingLast4Numeric": 0,
+    "classification": "numeric_asset_object_identifiers",
+    "tokenValuesOmitted": true,
+    "jsonIntegerFieldNames": {
+      "pathId": 4
+    },
+    "numericIdentifierFieldNames": {
+      "pathId": 4
+    },
+    "sensitiveIdentifierConfirmed": false
+  },
+  {
+    "blob": "3fee06ce367fc8a4719b00b5425628233c2a570c",
+    "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-consumer-bindings-20261108/inputs/prior/asset-objects.json",
+    "count": 69,
+    "allAlphabetic": false,
+    "digitCounts": [
+      17
+    ],
+    "nonConformingLast4Numeric": 0,
+    "classification": "numeric_asset_object_identifiers",
+    "tokenValuesOmitted": true,
+    "jsonIntegerFieldNames": {
+      "pathId": 69
+    },
+    "numericIdentifierFieldNames": {
+      "pathId": 69
+    },
+    "sensitiveIdentifierConfirmed": false
+  }
+]

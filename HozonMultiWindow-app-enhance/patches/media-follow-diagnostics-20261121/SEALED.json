@@ -1,0 +1,8 @@
+{
+  "status": "sealed",
+  "candidateAggregateSha256": "8ae255461a6ba22f623258d19db73edc7c0491cdf1d0587a9aad6d25d5dd85d3",
+  "handoffSha256": "5c45eb6d66012f7e8f541e0b655aa5bb4e56e609f6a93b3d09afe2a836de8857",
+  "deliverySha256": "bba9b18940ede16ed57be5e3a8753d1ca366cf370032adf3a5efdc51547c1126",
+  "productionInputsUnchanged": true,
+  "candidateFilesUnchanged": true
+}

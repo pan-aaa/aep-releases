@@ -1,0 +1,36 @@
+﻿{
+    "at":  "2026-12-12T17:55:25.1557833+08:00",
+    "queryScope":  "Exact own producer/verifier/copy PIDs and direct children only",
+    "queriedPids":  [
+                        25320,
+                        29664,
+                        26564,
+                        26180,
+                        5012,
+                        4512,
+                        7288,
+                        9276,
+                        27276,
+                        22632
+                    ],
+    "remaining":  [
+
+                  ],
+    "locks":  [
+                  {
+                      "attempt":  "121-r2",
+                      "path":  "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-stock30814-20261212-lyrics-joint-121-r2\\build-work\\aep-build.lock",
+                      "byteLockAcquireRelease":  true,
+                      "handleClosed":  true
+                  },
+                  {
+                      "attempt":  "131",
+                      "path":  "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\build-work\\aep-build.lock",
+                      "byteLockAcquireRelease":  true,
+                      "handleClosed":  true
+                  }
+              ],
+    "ownProcessAndLockHeld":  false,
+    "deviceOperation":  false,
+    "globalIdleClaimed":  false
+}

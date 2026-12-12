@@ -1,0 +1,23 @@
+{
+  "schema": "research-stage-seal-v1",
+  "report": "REPORT.md",
+  "report_sha256": "6899a9fea511143bee6715f568caf44c3b75f3bae781bc8dc36384f553039311",
+  "manifest_sha256": "f9076a5ead90aec56660d6f7d2d0dc838e7b7fec2bfc317765a3383b3c8b5381",
+  "files": 165,
+  "bytes": 35100362,
+  "implementation_complete": false,
+  "full_lyric_contract_research_complete": false,
+  "production_changed": false,
+  "device_operations": false,
+  "apk_aep_build_started": false,
+  "provenance": {
+    "errors": [],
+    "pinned_inputs": 76,
+    "apk_dex_entries": 6,
+    "reader_commands": 6,
+    "dexdump_class_blocks": 27,
+    "compact_instruction_anchors": 28523,
+    "retained_music_diag_target": 666,
+    "retained_follow_all": 274
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "softwareId": "neta-ep32-statusbar-adas",
+  "hostPackage": "com.hozonauto.systemui",
+  "enhancementIdCandidate": "neta-ep32-systemui-adas-v121",
+  "enhancementIdStatus": "candidate, not issued; compatibility scope fixed to exact current baseline; no implicit future 1.3.1 sharing",
+  "activationMode": "none",
+  "runtimeEntry": "Lc/f/a/c/a;->attachBaseContext(Landroid/content/Context;)V",
+  "runtimeStatus": "1.2.1 R1 has retained final-APK static checks and limited car3 display evidence; 1.3.1 baseline is received and statically parsed only",
+  "authorPublicKeyReference": "E:/muwindown/HozonMultiWindow-app-enhance/.local/aep/author-public.pem",
+  "authorPrivateKeyRead": false,
+  "licenseOwnerOnly": true,
+  "baseline121": {
+    "package": "com.hozonauto.systemui",
+    "versionName": "1.1.40",
+    "versionCode": 1000140,
+    "path": "/system/priv-app/HozonSystemUI/HozonSystemUI.apk",
+    "bytes": 81089452,
+    "sha256": "e9ef9f651804c05c1a3d2e24575c15e6eed2f8ce18abe719f0e9eade7b0208a7",
+    "source": "car1 current system path; no matching bind mount found in queried namespace"
+  },
+  "baseline131": {
+    "systemVersion": "V1.3.1",
+    "package": "com.hozonauto.systemui",
+    "versionName": "1.1.40",
+    "versionCode": 1000140,
+    "input": "基线/1.3.1/HozonSystemUI.apk.1",
+    "bytes": 93130122,
+    "sha256": "8c82248b0e1fd8f018a838b3d8e39da9f94d0130987c1378119b2a6ded069494",
+    "abis": ["arm64-v8a"],
+    "identityVerifiedAt": "2026-12-01",
+    "source": "User-identified local V1.3.1 baseline; local package identity verified with aapt2, no fresh vehicle provenance or firmware check",
+    "adaptationStatus": "original-reference parsed; no 1.3.1 enhancement implementation, build or vehicle verification"
+  }
+}

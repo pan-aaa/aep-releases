@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "at": "2026-11-09T07:27:57.606010+08:00",
+  "delivery": {
+    "path": "parallel-20261107/artifact-storage-research-20261108/RESEARCH-DELIVERY.json",
+    "sha256": "08488c9e2a8240500d318e2097ab02bd293b2e69455396a4bdcf4e8a1b160617"
+  },
+  "sealedArtifactsChecked": 16,
+  "publicLocalInputsChecked": 7,
+  "officialSourceReceipts": 15,
+  "remoteConfigured": false,
+  "updaterImplemented": false,
+  "productionWritten": false,
+  "deviceOperated": false,
+  "unitTestsRun": false,
+  "boundary": "Sealed study received; account, region, live client contract and vehicle network remain unverified."
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "name": "state",
+    "args": [
+      "get-state"
+    ],
+    "started": "2026-11-10T12:51:54.653680+08:00",
+    "exit": 0,
+    "bytes": 8,
+    "sha256": "5a49c5eb1807bf1dd12637504e6a6e49f1c9c4bce601ae34c9984843074b129c"
+  },
+  {
+    "name": "packages",
+    "args": [
+      "shell",
+      "pm",
+      "list",
+      "packages",
+      "-f",
+      "--user",
+      "0"
+    ],
+    "started": "2026-11-10T12:51:54.737215+08:00",
+    "exit": 0,
+    "bytes": 11618,
+    "sha256": "761f8b9252be757c253c8a7ac6f8000f89c1727eea2067a359d5526e7a843e07"
+  },
+  {
+    "name": "media-session",
+    "args": [
+      "shell",
+      "dumpsys",
+      "media_session"
+    ],
+    "started": "2026-11-10T12:51:55.074736+08:00",
+    "exit": 0,
+    "bytes": 10407,
+    "sha256": "fba2e1864fd61a72821354c67abf735bc48c363f7bea464633f9a8c9a9af6b23"
+  },
+  {
+    "name": "host-package",
+    "args": [
+      "shell",
+      "dumpsys",
+      "package",
+      "com.hozonauto.multiwindow"
+    ],
+    "started": "2026-11-10T12:51:55.356142+08:00",
+    "exit": 0,
+    "bytes": 87457,
+    "sha256": "544137351b1867960c0ce4233f4518fcface2b3dc3eb262edb9f6a1240ec72fc"
+  },
+  {
+    "name": "host-path",
+    "args": [
+      "shell",
+      "pm",
+      "path",
+      "com.hozonauto.multiwindow"
+    ],
+    "started": "2026-11-10T12:51:56.139223+08:00",
+    "exit": 0,
+    "bytes": 64,
+    "sha256": "9bb1c85f07eb0a0ff0ddfd3aa2508261dce57eeb38a64f89985aa3de16aad003"
+  },
+  {
+    "name": "lyrics-logcat",
+    "args": [
+      "logcat",
+      "-d",
+      "-t",
+      "5000",
+      "-v",
+      "threadtime",
+      "LyricDiagnostics:V",
+      "McLyricEngine:V",
+      "OfflineMusicDiagnostics:V",
+      "MediaSessionService:I",
+      "MediaStatusManager:V",
+      "DockCardMediaHolder:V",
+      "*:S"
+    ],
+    "started": "2026-11-10T12:51:56.488728+08:00",
+    "exit": 0,
+    "bytes": 60,
+    "sha256": "2c99677bc69acf9e92b813de1cd25dee858895d4293b8c741ad7cb1383cd3705"
+  }
+]

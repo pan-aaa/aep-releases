@@ -1,0 +1,107 @@
+{
+  "apk": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\aep-build-3qmdmafr\\s-hunter-route-a-r2.2-20261212-095422.apk",
+  "apkSha256": "b4f3db94449d67ae730d60f7575741a173751154729405a2be6e926aff4261c5",
+  "signature": {
+    "verified": true,
+    "certificateSha256": [
+      "837baceb9b786d7a49aad64eb639dbac53dc41ea78f2e95a1253ee6c0897d38c"
+    ],
+    "verifier": "apksigner",
+    "contentSignatureVerified": true
+  },
+  "runtimeClassVerified": true,
+  "runtimeVersion": 1,
+  "runtimeDex": "classes2.dex",
+  "canonicalSmaliSha256": "bab6165dab41ee5c9bf8f40dbfdaad9ca361e49cc70c92371f02263afb7ee1c0",
+  "entriesVerified": true,
+  "entry": [
+    {
+      "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+      "dex": "classes2.dex",
+      "verified": true,
+      "instructionIndex": 1,
+      "placement": "afterFrameworkSuper",
+      "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+      "prefixEvidence": [
+        "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+      ],
+      "notInHostCatch": true,
+      "beforeHostInitialization": true
+    }
+  ],
+  "entries": [
+    {
+      "entry": "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+      "dex": "classes2.dex",
+      "verified": true,
+      "instructionIndex": 1,
+      "placement": "afterFrameworkSuper",
+      "frameworkSuper": "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+      "prefixEvidence": [
+        "invoke-super {p0, p1}, Landroid/app/Application;->attachBaseContext(Landroid/content/Context;)V",
+        "invoke-static {p1}, Lcom/netamade/aep/RuntimeInjector;->initialize(Landroid/content/Context;)V"
+      ],
+      "notInHostCatch": true,
+      "beforeHostInitialization": true
+    }
+  ],
+  "abis": [
+    "arm64-v8a"
+  ],
+  "librarySha256": {
+    "arm64-v8a": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b"
+  },
+  "libraries": {
+    "arm64-v8a": {
+      "sha256": "417485945615748b8adb875ad0ac1fcce7a9a4790b3b3a34270b8ff57064035b",
+      "dependencies": [
+        "libc.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so"
+      ],
+      "elf16KAligned": true,
+      "elfClass": 64,
+      "elfMachine": 183,
+      "jni": "Java_com_netamade_aep_RuntimeInjector_nativeInitialize",
+      "zipStored": true,
+      "zipDataOffset": 122634240,
+      "zip16KAligned": true,
+      "bundleVerified": true
+    }
+  },
+  "dex": [
+    {
+      "dex": "classes.dex",
+      "sha256": "d393d89198fa11830bfe5333361ff16be80e24fa7f029b02d445110a82df256f",
+      "classes": 5387
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "65075312630fa2cdd4465e5822a007c4801e1c949015f88337d707558790f0fd",
+      "classes": 763
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "e6f30c997731548c41701685b57ae2091515465cca05b92457114b53c9df5dcc",
+      "classes": 5391
+    },
+    {
+      "dex": "classes4.dex",
+      "sha256": "25dfd62924fb70e180b8fc3213feb020df82b395bdd34dc6d714bf319dcd6e02",
+      "classes": 64
+    }
+  ],
+  "dexZip16k": true,
+  "allDexScanned": true,
+  "tools": {
+    "java": "openjdk version \"17.0.18\" 2026-01-20 LTS",
+    "javac": "javac 17.0.18",
+    "apktoolJar": "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+    "apksigner": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat"
+  },
+  "runtimeVerified": false,
+  "allOriginalComponentsReviewed": false,
+  "reviewRequired": "AI 需对照原始 Manifest/继承/进程完成全部原注册组件入口矩阵；指定方法的静态前缀不证明所有进程、PM 缓存、包可见性或实际运行"
+}

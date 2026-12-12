@@ -12,6 +12,7 @@
   "sources": {
     "music": [
       "src/music/java/com/hozonauto/netahome/dockcard/media/AlbumTieDiagnostics.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/AnonymousOemDiagnostics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricProvider.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
@@ -41,6 +42,7 @@
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/NetaControlState.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemConnectionRecovery.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+      "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemNeteaseMembership.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/OemPackageDiagnostics.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/PlaybackSourceFollower.java",
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics.java",
@@ -93,8 +95,8 @@
       "sha256": "fcd565f7bba590b921c9ed1499491eb02efd826525102b70458e569c680b2859"
     }
   },
-  "selectedExistingFeatureSources": 48,
-  "selectedFeatureSourcesAfterTimingAddition": 49,
+  "selectedExistingFeatureSources": 50,
+  "selectedFeatureSourcesAfterTimingAddition": 51,
   "selectionRule": "music module union exact sharedDiagnosticSources; common2 stays original logging generator. Timing source uses the original SR accepted path and pinned hash as a separate explicitly approved overlay source in transformed isolated input.",
   "status": "semantic-seams-closed-source-contract-fixed-awaiting-mainline-consumers-and-final-artifact-verification"
 }

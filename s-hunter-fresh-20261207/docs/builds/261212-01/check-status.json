@@ -1,0 +1,16 @@
+{
+    "step":  "check_apk",
+    "pythonChildExit":  0,
+    "powerShellWrapperExit":  0,
+    "argvProbe":  "15/15 exact",
+    "environmentDuring":  {
+                              "TEMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                              "TMP":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp",
+                              "JDK_JAVAC_OPTIONS":  "-encoding UTF-8",
+                              "TMPDIR":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\work\\tmp"
+                          },
+    "stdout":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\resume-r1\\check.stdout.raw.log",
+    "stderr":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\resume-r1\\check.stderr.raw.log",
+    "resultPath":  "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\vehicle-fix-1212-r1\\aep-r1\\resume-r1\\final-apk-check.json",
+    "timestampUtc":  "2026-12-12T02:26:42.1683093+00:00"
+}

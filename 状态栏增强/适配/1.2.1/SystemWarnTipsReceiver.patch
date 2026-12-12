@@ -1,0 +1,33 @@
+--- smali_classes2/com/hozonauto/systemui/SystemWarnTipsReceiver.smali
++++ smali_classes2/com/hozonauto/systemui/SystemWarnTipsReceiver.smali
+@@ -20,7 +20,9 @@
+ 
+ # virtual methods
+ .method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+-    .locals 11
++    .locals 12
++
++    move-object v11, p2
+ 
+     const-string v0, "display.type"
+ 
+@@ -71,6 +73,10 @@
+     goto/16 :goto_3
+ 
+     :cond_1
++    invoke-static {p2}, Lcom/hozonauto/systemui/sr/SrNamedTips;->nativeIntent(Landroid/content/Intent;)Landroid/content/Intent;
++
++    move-result-object p2
++
+     const-string v0, "bitmaps"
+ 
+     .line 8
+@@ -393,6 +399,8 @@
+     .line 37
+     :cond_9
+     iget-object p1, v2, Lc/g/f/j0/a;->e:Lcom/hozonauto/widget/tips/SystemWarnTipsIcon;
++
++    invoke-static {p1, v11}, Lcom/hozonauto/systemui/sr/SrNamedTips;->bind(Landroid/widget/ImageView;Landroid/content/Intent;)V
+ 
+     invoke-virtual {p1, v0}, Lcom/hozonauto/widget/tips/SystemWarnTipsIcon;->setBitmaps([Landroid/graphics/Bitmap;)V
+ 

@@ -1,0 +1,35 @@
+--- observation-r2/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
++++ merged/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
+@@ -733,6 +733,7 @@
+         if (card != null && entry != null && entry.external()) {
+             com.hozonauto.netahome.dockcard.media.McLyricEngine.beforeHostUpdate(holder.get());
+             card.external(entry, metadata, state, status);
++            card.netaControls(entry, browser == null ? NetaControlState.UNKNOWN : browser.netaState());
+             com.hozonauto.netahome.dockcard.media.McLyricEngine.refreshExternal();
+         }
+         SourcePicker.refreshStatus();
+@@ -742,6 +743,14 @@
+     }
+     /** Main-thread lyric status changes refresh metadata fallback and an open picker. */
+     public static void refreshExternalStatus() { SelectionGuard.main(); if (SelectionGuard.externalSelected()) render(); }
++
++    static void refreshNetaControls(SelectionGuard.Stamp observed) {
++        SelectionGuard.main();
++        if (!SelectionGuard.accepts(observed) || card == null || !card.root.isAttachedToWindow()) return;
++        SourceCatalog.Entry entry = SourceCatalog.byUi(observed.uiId);
++        if (entry != null && NetaControls.PACKAGE.equals(entry.packageName))
++            card.netaControls(entry, browser == null ? NetaControlState.UNKNOWN : browser.netaState());
++    }
+     public static boolean renderExternal(Object owner) {
+         if (!SelectionGuard.externalSelected() && !SelectionGuard.emptySelected()) return false;
+         if (!holderLeaseCurrent(owner) || holder.get()!=owner) { continuity(45,10); return true; } render(); return true;
+@@ -759,6 +768,9 @@
+                 state != null && state.getState() == PlaybackState.STATE_PLAYING ? PAUSE : PLAY, 0);
+         else if (card.is(view, "dock_card_btn_next")) control(SelectionGuard.current().uiId, NEXT, 0);
+         else if (card.is(view, "dock_card_btn_previous")) control(SelectionGuard.current().uiId, PREVIOUS, 0);
++        else if (card.is(view, "dock_card_btn_loop") || card.is(view, "dock_card_btn_list")) {
++            if (browser != null) browser.netaClick(card.is(view, "dock_card_btn_list"));
++        }
+         return true;
+     }
+     public static boolean beginSeekFor(Object owner,SeekBar view) {

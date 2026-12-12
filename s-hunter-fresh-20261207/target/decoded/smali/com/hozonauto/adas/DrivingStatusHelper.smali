@@ -663,6 +663,8 @@
 .method public updateNnpState(I)V
     .locals 2
 
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->nnp(I)V
+
     # Fresh display naming: raw input, before OEM normalization.
     invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/SrNaming;->onNnpRaw(I)V
 
@@ -754,6 +756,8 @@
 
 .method public updatePilotState(I)V
     .locals 2
+
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/fresh/RibbonDisplay;->pilot(I)V
 
     .line 105
     new-instance v0, Ljava/lang/StringBuilder;

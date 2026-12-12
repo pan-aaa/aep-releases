@@ -1,0 +1,19 @@
+{
+  "command": [
+    "C:/Program Files/Git/usr/bin/ssh.exe",
+    "-F",
+    "/dev/null",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "git@github.com"
+  ],
+  "exitCode": 255,
+  "stdout": "",
+  "stderr": "git@github.com: Permission denied (publickey).\n",
+  "credentialsOrConfigChanged": false
+}

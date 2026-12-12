@@ -1,0 +1,94 @@
+
+METHOD call()Ljava/lang/Void;
+--- v215
++++ v216
+@@ -2,7 +2,7 @@
+ registers     : 8
+ ins           : 1
+ outs          : 5
+-insns size    : 74 16-bit code units
++insns size    : 78 16-bit code units
+ 0000: nop // spacer
+ 0001: const/4 v0, #int 0 // #0
+ 0002: new-instance v1, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;
+@@ -11,41 +11,43 @@
+ 0009: iget-object v2, v2, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+ 000b: iget-object v3, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+ 000d: iget-object v3, v3, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.cancellation:Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;
+-000f: invoke-virtual {v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;.fetch:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
+-0012: move-result-object v1
+-0013: const/4 v2, #int 0 // #0
+-0014: move v3, v2
+-0015: move-object v2, v0
+-0016: goto 0024 // +000e
+-0017: move-exception v1
+-0018: goto 001a // +0002
+-0019: move-exception v1
+-001a: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.access$600:(Ljava/lang/Exception;)Ljava/lang/String;
+-001d: move-result-object v2
+-001e: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;.failureReason:(Ljava/lang/Exception;)I
+-0021: move-result v1
+-0022: move v3, v1
+-0023: move-object v1, v0
+-0024: nop // spacer
+-0025: nop // spacer
+-0026: iget-object v4, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0028: monitor-enter v4
+-0029: iget-object v5, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-002b: iget-boolean v5, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.closed:Z
+-002d: if-eqz v5, 0031 // +0004
+-002f: monitor-exit v4
+-0030: return-object v0
+-0031: iget-object v5, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0033: new-instance v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;
+-0035: invoke-direct {v6, v7, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.<init>:(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;Ljava/lang/String;I)V
+-0038: iput-object v6, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.delivery:Ljava/lang/Runnable;
+-003a: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.access$200:()Landroid/os/Handler;
+-003d: move-result-object v1
+-003e: iget-object v2, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
+-0040: iget-object v2, v2, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.delivery:Ljava/lang/Runnable;
+-0042: invoke-virtual {v1, v2}, Landroid/os/Handler;.post:(Ljava/lang/Runnable;)Z
+-0045: monitor-exit v4
+-0046: return-object v0
+-0047: move-exception v0
+-0048: monitor-exit v4
+-0049: throw v0+000f: iget-object v4, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0011: iget-object v4, v4, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0013: invoke-virtual {v1, v2, v3, v4}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;.fetch:(Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Cancel;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;
++0016: move-result-object v1
++0017: const/4 v2, #int 0 // #0
++0018: move v3, v2
++0019: move-object v2, v0
++001a: goto 0028 // +000e
++001b: move-exception v1
++001c: goto 001e // +0002
++001d: move-exception v1
++001e: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.access$600:(Ljava/lang/Exception;)Ljava/lang/String;
++0021: move-result-object v2
++0022: invoke-static {v1}, Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient;.failureReason:(Ljava/lang/Exception;)I
++0025: move-result v1
++0026: move v3, v1
++0027: move-object v1, v0
++0028: nop // spacer
++0029: nop // spacer
++002a: iget-object v4, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++002c: monitor-enter v4
++002d: iget-object v5, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++002f: iget-boolean v5, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.closed:Z
++0031: if-eqz v5, 0035 // +0004
++0033: monitor-exit v4
++0034: return-object v0
++0035: iget-object v5, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0037: new-instance v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;
++0039: invoke-direct {v6, v7, v1, v2, v3}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1$1;.<init>:(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricsClient$Document;Ljava/lang/String;I)V
++003c: iput-object v6, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.delivery:Ljava/lang/Runnable;
++003e: invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.access$200:()Landroid/os/Handler;
++0041: move-result-object v1
++0042: iget-object v2, v7, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request$1;.this$0:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0044: iget-object v2, v2, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.delivery:Ljava/lang/Runnable;
++0046: invoke-virtual {v1, v2}, Landroid/os/Handler;.post:(Ljava/lang/Runnable;)Z
++0049: monitor-exit v4
++004a: return-object v0
++004b: move-exception v0
++004c: monitor-exit v4
++004d: throw v0

@@ -4,7 +4,7 @@
   "name": "哪吒S猎装桌面增强测试包",
   "package": "com.hozonauto.multiwindow",
   "activationMode": "vin",
-  "description": "哪吒S猎装本地路线A测试包，包含本轮音乐卡、LCC换标遮罩、导航色带诊断逻辑与SR底部按钮布局。音乐、色带Unity接收与渲染及界面车端效果尚待验证；本包不代表功能验收或正式发布。",
+  "description": "哪吒S猎装路线A实车反馈修复测试包：命名按钮随原厂故障页显隐，首页保留原厂布局；第三方音乐复用原厂卡片布局、封面和播放控件；补齐LCC激活时Unity色带显示状态驱动及退出恢复。包含可导出诊断，实际色带渲染、音乐控制及昼夜显示待实车验证。",
   "compatibility": {
     "allOf": [],
     "stockPackageVersionName": "3.08.26.1810.f333e2a.P",
@@ -14,6 +14,6 @@
   "offlineAepLabel": {
     "application": "多窗口桌面",
     "model": "哪吒S猎装",
-    "productVersion": "R4测试包"
+    "productVersion": "R2.3测试包"
   }
 }

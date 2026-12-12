@@ -1,0 +1,19 @@
+{
+  "correction": "13:00 pid/path targeted com.hozonauto.netahome, not com.hozonauto.multiwindow; old capture retained and is not multiwindow PID proof.",
+  "correctedDirectory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-paused-multiwindow-20261110T134854",
+  "oldDirectory": "car1-paused-netease-20261110T130052",
+  "runtimeCausalChainVerified": false,
+  "newDeviceAccessByThisCandidate": false,
+  "bindings": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-paused-multiwindow-20261110T134854\\RESULT.json",
+      "bytes": 540,
+      "sha256": "52c985dd77eae65ab8bd9a0d903fe05a88bb77f08a421e76e8455d5f1e1dc24f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-paused-multiwindow-20261110T134854\\COMMANDS.json",
+      "bytes": 1782,
+      "sha256": "16fde721fa33155a4ecacc849e47cb661eff88dd218de8e10273af30f03a07b6"
+    }
+  ]
+}

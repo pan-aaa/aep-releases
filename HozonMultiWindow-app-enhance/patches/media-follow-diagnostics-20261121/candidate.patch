@@ -1,0 +1,448 @@
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java
+@@ -91,6 +91,8 @@
+             int root,int follower,int latest,int lease,int externalSelected) {
+         try {
+             if(flow<1 || flow>3 || event<1 || event>13 || reason<0 || reason>=128) return;
++            SelectionGuard.Stamp diagnosticStamp=SelectionGuard.current();
++            RouteChainDiagnostics.route(flow,sequence,parent,event,reason,source,diagnosticStamp,currentExplicit,card,sessions,playing,SystemClock.elapsedRealtime());
+             int key=event*128+reason;
+             long n=ROUTE_COUNTS[key],count=n==Long.MAX_VALUE?n:n+1; ROUTE_COUNTS[key]=count;
+             long now=SystemClock.elapsedRealtime();
+@@ -166,6 +168,18 @@
+                     +" count="+count+" suppressed="+intentSuppressed+" dropped="+DROPPED.get());
+         } catch(Throwable ignored) { }
+     }
++    /** D1 scalar capture submits bounded tasks; formatting and F10 writing run on the existing worker. */
++    static void chainTask(final int kind,final long seq,final Runnable task) {
++        try { QUEUE.execute(new Runnable(){@Override public void run(){
++            try { task.run(); } catch(Throwable ignored) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,2); }
++        }}); } catch(Throwable rejected) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,1); }
++    }
++    static void chainWrite(int kind,long seq,String tag,String row) {
++        try { String complete=row+" queue_drop="+DROPPED.get();
++            if(complete.length()>1024) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,3); return; }
++            RoadTestLog.ssLog(tag,complete);
++        } catch(Throwable ignored) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,4); }
++    }
+     private static void append(final String tag,final String row) {
+         try { QUEUE.execute(new Runnable(){@Override public void run(){
+             try { RoadTestLog.ssLog(tag,row); }
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java
+@@ -65,6 +65,7 @@
+             helper.clear(); directoryRoot.clear(); pendingInitialization.clear(); SOURCE_VIEWS.clear();
+             cardLease=null; explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
+             routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);
++            try { RouteChainDiagnostics.lifecycleGap(); } catch(Throwable ignored) { }
+             SelectionGuard.select(null);
+             context=activity.getApplicationContext(); observation=new SelectedObservationOwner(activity,++nextDesktopEpoch);
+             try { OemPackageDiagnostics.warm(context); } catch(Throwable ignored) { }
+@@ -79,6 +80,7 @@
+             releaseCard(false); observation.close(); observation=null; unregisterPackages();
+             helper.clear(); directoryRoot.clear(); pendingInitialization.clear(); SOURCE_VIEWS.clear(); cardLease=null;
+             MAIN.removeCallbacks(OEM_DELIVERY); routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null;
++            try { RouteChainDiagnostics.lifecycleGap(); } catch(Throwable ignored) { }
+             explicitRecoverySelection=-1; explicitRecoveryUid=-1; explicitRecoveryUpdated=-1;
+         } catch(RuntimeException ignored) { }
+     }
+@@ -451,10 +453,12 @@
+     static Object diagnosticHelper() { return Looper.myLooper()==Looper.getMainLooper()?helper.get():null; }
+     /** Called only by the real OEM source notification, before its old selection-only filter. */
+     public static void onOemSourceChanged(Object controller, Object sink, int id) {
++        try {
+         synchronized (SourceRuntime.class) {
+             OemNotice previous=pendingOem;
+             latestOem = new OemNotice(controller, sink, id, directoryRoot.get());
+             routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,0);
++            try { RouteChainDiagnostics.notice(latestOem.traceSequence,sink); } catch(Throwable ignored) { }
+             try { OemPackageDiagnostics.source(id,latestOem.traceSequence); } catch(Throwable ignored) { }
+             if(previous!=null) routeNotice(previous,FollowDiagnostics.ROUTE_DELIVERY,6);
+             if (!SourceCatalog.isOem(id)) { pendingOem = null; routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,1); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, id, 0, 0, 0); return; }
+@@ -462,6 +466,7 @@
+             routeNotice(latestOem,FollowDiagnostics.ROUTE_PENDING,0);
+             MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY);
+         }
++        } finally { try { RouteChainDiagnostics.tick(); } catch(Throwable ignored) { } }
+     }
+     /** Diagnostic-only scalar bridge. It never invokes a routing predicate or changes a lease. */
+     static void routeTrace(int flow,long sequence,long parent,int event,int reason,int source,
+@@ -469,6 +474,8 @@
+             int sessions,int playing,int root,int follower,int latest,int lease,int externalSelected) {
+         try {
+             boolean main=Looper.myLooper()==Looper.getMainLooper();
++            RouteChainDiagnostics.context(sequence,parent,main && observation!=null?observation.desktopEpoch:-1,
++                    main && observation!=null?observation.diagnosticIntentOrigin():-1,-1);
+             FollowDiagnostics.route(flow,sequence,parent,event,reason,source,captured,capturedExplicit,
+                     explicitSelectionEpoch,main?cardEpoch():-1,observed,uid,catalog,external,joined,
+                     sessions,playing,root,follower,latest,lease,externalSelected);
+@@ -487,7 +494,9 @@
+             if(reason==9 || reason==10) joined=1;
+             if(reason==9) latest=0;
+             if(reason==10) latest=1;
+-        } else if(event==FollowDiagnostics.ROUTE_COMMIT) { root=1; live=1; latest=1; catalog=1; joined=1; }
++        } else if(event==FollowDiagnostics.ROUTE_COMMIT) { root=1; live=1; latest=latestOem==notice?1:0; catalog=1; joined=1; }
++        try { RouteChainDiagnostics.context(notice.traceSequence,0,-1,-1,latestOem==notice?1:0);
++            RouteChainDiagnostics.member(notice.traceSequence,catalog,joined); } catch(Throwable ignored) { }
+         routeTrace(1,notice.traceSequence,0,event,reason,notice.id,notice.traceStamp,notice.explicitEpoch,notice.at,
+                 -1,catalog,-1,joined,-1,-1,root,live,latest,-1,-1);
+     }
+@@ -499,6 +508,10 @@
+     private static void routePublic(long sequence,SourceCatalog.Entry entry,SelectionGuard.Stamp captured,long at,int reason) {
+         routeTrace(3,sequence,0,FollowDiagnostics.ROUTE_PUBLIC,reason,entry==null?0:entry.uiId,captured,-1,at,
+                 -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1);
++    }
++    /** Original host getter locals only; never reads the media object again. */
++    public static void observeOemPlaying(int source,boolean playing) {
++        try { OemMetadataSnapshot.observePlaying(source,playing); } catch(Throwable ignored) { }
+     }
+     public static boolean dispatchOemInfo(Object sink, Object value) {
+         return OemMetadataSnapshot.dispatchNative(sink, value);
+@@ -526,6 +539,8 @@
+         // Passive binds may occur between two actual notifications; only a new explicit selection retires them.
+         boolean fresh = notice.explicitEpoch == explicitSelectionEpoch;
+         int staleReason=remaining<=0?1:!fresh?2:(notice.hadRoot && notice.root.get()!=directoryRoot.get())?3:0;
++        try { RouteChainDiagnostics.delivery(notice.traceSequence,staleReason==3?0:remaining>0 && fresh && notice.hadRoot?1:-1,-1); } catch(Throwable ignored) { }
++        routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,0);
+         if (staleReason!=0) {
+             synchronized (SourceRuntime.class) { if (pendingOem == notice) pendingOem = null; }
+             routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,staleReason);
+@@ -533,6 +548,7 @@
+         }
+         PlaybackSourceFollower live = follower;
+         if (live == null || !followerActive(live)) {
++            try { RouteChainDiagnostics.delivery(notice.traceSequence,-1,0); } catch(Throwable ignored) { }
+             routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,4);
+             FollowDiagnostics.record(FollowDiagnostics.OEM_PENDING, notice.id, 0, 0, 0);
+             synchronized (SourceRuntime.class) {
+@@ -541,12 +557,14 @@
+             return;
+         }
+         synchronized (SourceRuntime.class) {
++            try { RouteChainDiagnostics.delivery(notice.traceSequence,-1,1); } catch(Throwable ignored) { }
+             if (pendingOem != notice) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,5); return; }
+             pendingOem = null;
+         }
+         SourceCatalog.Entry entry = SourceCatalog.byUi(notice.id);
+         if (entry == null) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,7); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
+         boolean joined=followJoined(entry);
++        try { RouteChainDiagnostics.member(notice.traceSequence,1,joined?1:0); } catch(Throwable ignored) { }
+         if (!joined) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,8); FollowDiagnostics.record(FollowDiagnostics.NOT_JOINED, notice.id, 0, 0, 0); return; }
+         if (!latestOem(notice)) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,9); return; }
+         if (!live.acceptsOem(notice.id, SelectionGuard.externalSelected(),notice)) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,10); return; }
+@@ -560,6 +578,7 @@
+         return live != null && followerActive(live) && live.permits(actual);
+     }
+     static void observeOemWait(PlaybackSourceFollower caller) {
++        try { RouteChainDiagnostics.tick(); } catch(Throwable ignored) { }
+         SelectionGuard.Stamp waiting = oemAwaitingInfo;
+         if (!followerActive(caller) || waiting == null || !SelectionGuard.accepts(waiting)) return;
+         int reason = android.os.SystemClock.elapsedRealtime() - oemWaitAt >= 10000L
+--- a/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java
+@@ -77,11 +77,14 @@
+         catch (ReflectiveOperationException | RuntimeException invalid) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,2,0,null,-1); return false; }
+         if (!SourceCatalog.isOem(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,3,id,null,-1); return false; }
+         try { OemPackageDiagnostics.metadata(id,value,sequence); } catch(Throwable ignored) { }
++        int diagnosticGate=-1;
++        try {
+         final Packet packet;
+         synchronized (LOCK) {
+             Object revision = new Object(); REVISIONS[id] = revision;
+-            if (!SourceRuntime.allowOemMetadata(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,4,id,SelectionGuard.current(),-1); return true; }
++            if (!SourceRuntime.allowOemMetadata(id)) { diagnosticGate=4; trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,4,id,SelectionGuard.current(),-1); return true; }
+             packet = new Packet(callback, value, id, SelectionGuard.current(), revision,sequence);
++            diagnosticGate=0;
+             trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,0,id,packet.stamp,packet.at);
+             if (!main) {
+                 if(pendingNative!=null) trace(pendingNative.traceSequence,0,FollowDiagnostics.ROUTE_META_DELIVERY,6,pendingNative.id,pendingNative.stamp,pendingNative.at);
+@@ -93,6 +96,10 @@
+         // Synchronous delivery uses the same replay guard, so the original body still runs exactly once.
+         deliverNative(packet);
+         return true;
++        } finally {
++            // Runs after original Packet timestamp/publication, and after leaving the revision monitor.
++            if(diagnosticGate>=0) try { RouteChainDiagnostics.metadata(sequence,id,-1,diagnosticGate,0); } catch(Throwable ignored) { }
++        }
+     }
+     private static void deliverNative(Packet packet) {
+         if (packet == null) return;
+@@ -154,6 +161,10 @@
+             trace(sequence,parent,FollowDiagnostics.ROUTE_META_REPLAY,result?0:1,id,stamp,at);
+             return result;
+         } finally { replaySequence=oldSequence; replayParent=oldParent; replaySource=oldSource; replayStamp=oldStamp; replayAt=oldAt; }
++    }
++    static void observePlaying(int source,boolean playing) {
++        try { RouteChainDiagnostics.metadata(replaySequence,source,playing?1:0,-1,replayParent==0?0:1); }
++        catch(Throwable ignored) { }
+     }
+     private static boolean invokeCallback(Object callback, Object value) {
+         SelectionGuard.main();
+--- a/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali
++++ b/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$2.smali
+@@ -36,7 +36,7 @@
+ 
+ # virtual methods
+ .method public onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V
+-    .locals 1
++    .locals 2
+ 
+     .line 330
+     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+@@ -75,7 +75,31 @@
+ 
+     move-result-object v0
+ 
++
++    # D1_BEGIN register_attempt
++    :d1_register_attempt_start
++    const/4 v1, 0x1
++    invoke-static {p0, p2, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->registration(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
++    :d1_register_attempt_end
++    .catch Ljava/lang/Throwable; {:d1_register_attempt_start .. :d1_register_attempt_end} :d1_register_attempt_catch
++    goto :d1_register_attempt_done
++    :d1_register_attempt_catch
++    move-exception v1
++    :d1_register_attempt_done
++    # D1_END register_attempt
+     invoke-interface {p1, v0}, Lof/mediaserver/hz/IAudioSourceInfoInterface;->of_registerAudioSourceCCIIListener(Lof/mediaserver/hz/IAudioSourceInfoCallbackInterface;)V
++
++    # D1_BEGIN register_success
++    :d1_register_success_start
++    const/4 v1, 0x2
++    invoke-static {p0, p2, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->registration(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
++    :d1_register_success_end
++    .catch Ljava/lang/Throwable; {:d1_register_success_start .. :d1_register_success_end} :d1_register_success_catch
++    goto :d1_register_success_done
++    :d1_register_success_catch
++    move-exception v1
++    :d1_register_success_done
++    # D1_END register_success
+ 
+     .line 335
+     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+@@ -96,12 +120,38 @@
+     .line 337
+     invoke-virtual {p1}, Landroid/os/RemoteException;->printStackTrace()V
+ 
++    # D1_BEGIN register_failure
++    :d1_register_failure_start
++    const/4 v0, 0x0
++    const/4 v1, 0x4
++    invoke-static {p0, v0, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->registration(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
++    :d1_register_failure_end
++    .catch Ljava/lang/Throwable; {:d1_register_failure_start .. :d1_register_failure_end} :d1_register_failure_catch
++    goto :d1_register_failure_done
++    :d1_register_failure_catch
++    move-exception v1
++    :d1_register_failure_done
++    # D1_END register_failure
++
+     :goto_0
+     return-void
+ .end method
+ 
+ .method public onServiceDisconnected(Landroid/content/ComponentName;)V
+     .locals 2
++
++    # D1_BEGIN register_disconnect
++    :d1_register_disconnect_start
++    const/4 v0, 0x0
++    const/4 v1, 0x3
++    invoke-static {p0, v0, v0, v1}, Lcom/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics;->registration(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
++    :d1_register_disconnect_end
++    .catch Ljava/lang/Throwable; {:d1_register_disconnect_start .. :d1_register_disconnect_end} :d1_register_disconnect_catch
++    goto :d1_register_disconnect_done
++    :d1_register_disconnect_catch
++    move-exception v1
++    :d1_register_disconnect_done
++    # D1_END register_disconnect
+ 
+     .line 343
+     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager$2;->this$0:Lcom/hozonauto/netahome/dockcard/media/MediaStatusManager;
+--- a/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali
++++ b/target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/MediaStatusManager$5.smali
+@@ -324,6 +324,17 @@
+     invoke-virtual/range {p1 .. p1}, Lof/mediaserver/hz/HzMediaInfo;->isPlayState()Z
+ 
+     move-result v10
++
++    # D1_BEGIN metadata_playing
++    :d1_metadata_playing_start
++    invoke-static {v2, v10}, Lcom/hozonauto/netahome/dockcard/media/sources/SourceRuntime;->observeOemPlaying(IZ)V
++    :d1_metadata_playing_end
++    .catch Ljava/lang/Throwable; {:d1_metadata_playing_start .. :d1_metadata_playing_end} :d1_metadata_playing_catch
++    goto :d1_metadata_playing_done
++    :d1_metadata_playing_catch
++    move-exception v25
++    :d1_metadata_playing_done
++    # D1_END metadata_playing
+ 
+     .line 522
+     invoke-virtual/range {p1 .. p1}, Lof/mediaserver/hz/HzMediaInfo;->getNewPlayState()I
+--- /dev/null
++++ b/target/java/com/hozonauto/netahome/dockcard/media/sources/RouteChainDiagnostics.java
+@@ -0,0 +1,163 @@
++package com.hozonauto.netahome.dockcard.media.sources;
++
++import android.os.SystemClock;
++import java.util.concurrent.atomic.AtomicLong;
++import java.util.concurrent.atomic.AtomicLongArray;
++
++/** D1 observations only. Short scalar critical sections; formatting uses the existing F10 worker. */
++public final class RouteChainDiagnostics {
++    private static final Object LOCK=new Object();
++    private static final Chain[] CHAINS=new Chain[4];
++    private static final Registration[] REGISTRATIONS=new Registration[4];
++    private static final AtomicLong INGRESS=new AtomicLong(), META=new AtomicLong(), ERRORS=new AtomicLong();
++    private static final AtomicLongArray LOSSES=new AtomicLongArray(5);
++    private static final long[] LOSS_SEQ=new long[4];
++    private static final int[] LOSS_KIND=new int[4], LOSS_CAUSE=new int[4];
++    private static long lossCursor;
++    private static long window,notAdmitted,metadataDrop,registrationDrop,publicDrop,registrationCount,censoredCount,lastProjectionSeq;
++    private static int lastProjectionReason=-1;
++    private static long metadataWindow,registrationWindow,publicWindow,healthAt,lastNotAdmitted;
++    private static int admitted,metadataRows,registrationRows,publicRows;
++    private static final class Chain {
++        long seq,at,mask,explicit=-1,selection=-1,connection=-1,card=-1,desktop=-1,registration=-1;
++        long endSelection=-1,endConnection=-1,snapshotSeq=-1,snapshotParent=-1,lastAt,gapAt;
++        final int[] reason=new int[14]; final long[] dt=new long[14];
++        int source,selected=-1,endSelected=-1,terminal=-1,origin=-1,latest=-1,sessions=-1,playing=-1,catalog=-1,joined=-1;
++        int root=-1,follower=-1;
++        int registrationState=-1,reused=-1,workerEarly,censored,gap,lastEvent,lastReason;
++        Chain(long value,int id,long now){seq=value;source=id;at=lastAt=now;for(int i=0;i<14;i++){reason[i]=-1;dt[i]=-1;}}
++    }
++    private static final class Registration {int owner,binder,callback,state,reused;long number;}
++    private RouteChainDiagnostics() { }
++    private static Chain find(long seq){if(seq!=0)for(Chain c:CHAINS)if(c!=null&&c.seq==seq)return c;return null;}
++    private static int number(Object value){return value==null?-1:System.identityHashCode(value);}
++    /** Last four complete loss tuples; same monitor for writes and health snapshot, no torn seq/category pair. */
++    static void loss(int kind,long seq,int cause){
++        try {synchronized(LOCK){LOSSES.incrementAndGet(kind);int i=(int)(lossCursor++&3L);LOSS_SEQ[i]=seq;LOSS_KIND[i]=kind;LOSS_CAUSE[i]=cause;}}
++        catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    private static void submit(final int kind,final long seq,final Runnable task){
++        try {FollowDiagnostics.chainTask(kind,seq,task);}catch(Throwable ignored){loss(kind,seq,2);}
++    }
++    private static void emit(final Chain c,final long now){
++        submit(0,c.seq,new Runnable(){@Override public void run(){
++            StringBuilder stages=new StringBuilder(180);
++            for(int i=1;i<14;i++)if(c.reason[i]>=0){if(stages.length()!=0)stages.append(',');stages.append(i).append(':').append(c.reason[i]).append(':').append(c.dt[i]);}
++            FollowDiagnostics.chainWrite(0,c.seq,"music_chain","v=2 seq="+c.seq+" source="+c.source+" at="+c.at+" end="+now+" mask="+c.mask
++                    +" stages="+stages+" terminal="+c.terminal+" selected="+c.selected+" selection="+c.selection+" connection="+c.connection
++                    +" end_selected="+c.endSelected+" end_selection="+c.endSelection+" end_connection="+c.endConnection+" explicit="+c.explicit
++                    +" origin="+c.origin+" card="+c.card+" desktop="+c.desktop+" latest_observed="+c.latest+" catalog="+c.catalog+" joined="+c.joined
++                    +" notice_root_match="+c.root+" follower_active="+c.follower+" sessions="+c.sessions+" observed_playing="+c.playing
++                    +" old_token_state=-1 playing_identity_known=0 snapshot_seq="+c.snapshotSeq+" snapshot_parent="+c.snapshotParent
++                    +" worker_early="+c.workerEarly+" observed_registration="+c.registration+" reg_state="+c.registrationState+" reused="+c.reused+" censored="+c.censored+" gap="+c.gap+" gap_at="+c.gapAt+" provenance_unknown=1 dt_cap_ms=10000");
++        }});
++    }
++    /** No time-based eviction: admitted real terminals take priority over new admissions. */
++    static void route(int flow,long seq,long parent,int event,int reason,int source,SelectionGuard.Stamp current,
++                      long explicit,long card,int sessions,int playing,long now){
++        if(flow==3&&event==7){projection(seq,source,reason,current,now);return;}
++        Chain completed=null;
++        try {
++            synchronized(LOCK){
++                if(flow==1&&event==1&&reason==0){
++                    INGRESS.incrementAndGet();
++                    if(window==0||now-window>=10000L){window=now;admitted=0;}
++                    int empty=-1;for(int i=0;i<4;i++)if(CHAINS[i]==null){empty=i;break;}
++                    if(admitted>=4||empty<0){notAdmitted++;lastNotAdmitted=seq;return;}
++                    admitted++;CHAINS[empty]=new Chain(seq,source,now);
++                }
++                Chain c=find(flow==1?seq:parent);if(c==null||event<1||event>13)return;
++                c.lastAt=now;c.lastEvent=event;c.lastReason=reason;c.gap=0;c.gapAt=0;
++                c.mask|=1L<<event;c.reason[event]=reason;long delta=now-c.at;c.dt[event]=delta<0?-1:Math.min(delta,10000L);
++                c.endSelection=current==null?-1:current.selectionEpoch;c.endConnection=current==null?-1:current.connectionEpoch;c.endSelected=current==null?-1:current.uiId;
++                if(c.selection<0&&current!=null){c.selection=current.selectionEpoch;c.connection=current.connectionEpoch;c.selected=current.uiId;}
++                if(explicit>=0)c.explicit=explicit;if(card>=0)c.card=card;if(sessions>=0)c.sessions=sessions;if(playing>=0)c.playing=playing;
++                if(flow==2&&parent!=0){c.snapshotSeq=seq;c.snapshotParent=parent;if(event==13&&reason==13)c.workerEarly=1;}
++                boolean terminal=flow==1&&(event==1&&reason!=0||event==3&&reason!=0&&reason!=4||event==5&&reason!=0)
++                        ||flow==2&&parent!=0&&(event==13&&reason!=0&&reason!=13||event==10&&reason==1);
++                if(terminal){c.terminal=event*100+reason;for(int i=0;i<4;i++)if(CHAINS[i]==c){CHAINS[i]=null;break;}completed=c;}
++            }
++            if(completed!=null)emit(completed,now);
++        }catch(Throwable ignored){ERRORS.incrementAndGet();loss(0,flow==1?seq:parent,5);}
++    }
++    static void context(long seq,long parent,long desktop,int origin,int latest){
++        try{synchronized(LOCK){Chain c=find(parent==0?seq:parent);if(c!=null){if(desktop>=0)c.desktop=desktop;if(origin>=0)c.origin=origin;if(latest>=0)c.latest=latest;}}}
++        catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    static void notice(long seq,Object callback){
++        try{int key=number(callback);synchronized(LOCK){Chain c=find(seq);if(c!=null)for(Registration r:REGISTRATIONS)if(r!=null&&r.callback==key){c.registration=r.number;c.registrationState=r.state;c.reused=r.reused;break;}}}
++        catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    static void member(long seq,int catalog,int joined){try{synchronized(LOCK){Chain c=find(seq);if(c!=null){if(catalog>=0)c.catalog=catalog;if(joined>=0)c.joined=joined;}}}catch(Throwable ignored){ERRORS.incrementAndGet();}}
++    static void delivery(long seq,int root,int follower){try{synchronized(LOCK){Chain c=find(seq);if(c!=null){if(root>=0)c.root=root;if(follower>=0)c.follower=follower;}}}catch(Throwable ignored){ERRORS.incrementAndGet();}}
++    /** A real metadata getter was not executed on gate rejection: playing stays -1. */
++    static void metadata(final long seq,final int source,final int playing,final int gate,final int replay){
++        try{final long now=SystemClock.elapsedRealtime();synchronized(LOCK){
++            if(gate>=0)META.incrementAndGet();
++            if(metadataWindow==0||now-metadataWindow>=10000L){metadataWindow=now;metadataRows=0;}
++            if(metadataRows>=4){metadataDrop++;return;}metadataRows++;
++        }
++        submit(1,seq,new Runnable(){@Override public void run(){FollowDiagnostics.chainWrite(1,seq,"music_chain_meta","v=2 seq="+seq+" source="+source+" mono="+now+" playing="+playing+" gate="+gate+" replay="+replay+" correlation_only=1");}});
++        }catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    static void projection(final long seq,final int source,final int reason,final SelectionGuard.Stamp current,final long now){
++        try{synchronized(LOCK){
++            if(publicWindow==0||now-publicWindow>=10000L){publicWindow=now;publicRows=0;}
++            // Preserve scarce rows for the existing post-projection success, never its preceding attempt.
++            if(reason!=8||publicRows>=4){publicDrop++;lastProjectionSeq=seq;lastProjectionReason=reason;return;}publicRows++;
++        }
++        submit(2,seq,new Runnable(){@Override public void run(){FollowDiagnostics.chainWrite(2,seq,"music_chain_projection","v=2 seq="+seq+" source="+source+" reason="+reason+" mono="+now+" selected="+(current==null?-1:current.uiId)+" selection="+(current==null?-1:current.selectionEpoch)+" connection="+(current==null?-1:current.connectionEpoch)+" correlation_only=1");}});
++        }catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    /** Uses original host locals. observed_registration never certifies the callback event's origin. */
++    public static void registration(Object owner,Object binder,Object callback,final int state){
++        try{final long now=SystemClock.elapsedRealtime();final long observed;final int binderId,callbackId,reused;
++            int key=number(owner),cb=number(callback),bi=number(binder);
++            synchronized(LOCK){Registration r=null;for(Registration v:REGISTRATIONS)if(v!=null&&v.owner==key){r=v;break;}
++                if(r==null)for(int i=0;i<4;i++)if(REGISTRATIONS[i]==null){r=new Registration();r.owner=key;REGISTRATIONS[i]=r;break;}
++                if(r==null){registrationDrop++;return;}
++                if(state==1){r.reused=r.number!=0&&r.callback==cb?1:0;r.number=++registrationCount;r.binder=bi;r.callback=cb;}r.state=state;
++                observed=r.number;binderId=r.binder;callbackId=r.callback;reused=r.reused;
++                if(registrationWindow==0||now-registrationWindow>=10000L){registrationWindow=now;registrationRows=0;}
++                if(registrationRows>=4){registrationDrop++;return;}registrationRows++;
++            }
++            submit(3,observed,new Runnable(){@Override public void run(){FollowDiagnostics.chainWrite(3,observed,"music_chain_registration","v=2 mono="+now+" observed_registration="+observed+" binder_local="+binderId+" callback_local="+callbackId+" state="+state+" reused="+reused+" provenance_unknown=1");}});
++        }catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    /** Lifecycle boundary is correlation only: concurrent ingress can make exact discarded identity unknowable. */
++    static void lifecycleGap(){
++        try{synchronized(LOCK){long now=SystemClock.elapsedRealtime();for(Chain c:CHAINS)if(c!=null&&c.gap==0){c.gap=2;c.gapAt=Math.max(now,c.lastAt);}}}
++        catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    /** After an original ingress callback completes, or on an existing follower turn. No new scheduling. */
++    static void maintenance(){
++        try{long now=SystemClock.elapsedRealtime();Chain[] retired=null;
++            synchronized(LOCK){for(int i=0;i<4;i++){Chain c=CHAINS[i];if(c==null)continue;
++                if(c.gap==0&&now-c.lastAt>=30000L){c.gap=1;c.gapAt=now;}
++                else if(c.gap!=0&&now-c.gapAt>=10000L&&c.lastAt<=c.gapAt){
++                    c.censored=1;censoredCount++;CHAINS[i]=null;if(retired==null)retired=new Chain[4];retired[i]=c;
++                }
++            }}
++            if(retired!=null)for(Chain c:retired)if(c!=null)emit(c,now);
++        }catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++    /** Existing follower turn only; snapshots are captured together before worker formatting. */
++    static void tick(){
++        maintenance();
++        try{final long now=SystemClock.elapsedRealtime();final long[] values,open,openAge,lossSeq;final int[] lossKind,lossCause,openEvent,openReason,openGap;
++            synchronized(LOCK){if(healthAt!=0&&now-healthAt<10000L)return;healthAt=now;
++                values=new long[17];open=new long[4];openAge=new long[4];openEvent=new int[4];openReason=new int[4];openGap=new int[4];
++                lossSeq=LOSS_SEQ.clone();lossKind=LOSS_KIND.clone();lossCause=LOSS_CAUSE.clone();values[5]=lossCursor;
++                values[0]=notAdmitted;values[1]=metadataDrop;values[2]=registrationDrop;values[3]=publicDrop;values[4]=lastNotAdmitted;
++                values[6]=INGRESS.get();values[7]=META.get();values[8]=ERRORS.get();for(int i=0;i<5;i++)values[9+i]=LOSSES.get(i);
++                values[14]=censoredCount;values[15]=lastProjectionSeq;values[16]=lastProjectionReason;
++                for(int i=0;i<4;i++){Chain c=CHAINS[i];if(c!=null){open[i]=c.seq;openAge[i]=Math.max(0L,now-c.at);openEvent[i]=c.lastEvent;openReason[i]=c.lastReason;openGap[i]=c.gap;}}
++            }
++            submit(4,0,new Runnable(){@Override public void run(){
++                StringBuilder loss=new StringBuilder(140);for(int i=0;i<4;i++){if(i!=0)loss.append(',');loss.append(lossSeq[i]).append(':').append(lossKind[i]).append(':').append(lossCause[i]);}
++                StringBuilder opens=new StringBuilder(220);for(int i=0;i<4;i++){if(i!=0)opens.append(',');opens.append(open[i]).append(':').append(openEvent[i]).append(':').append(openReason[i]).append(':').append(openAge[i]).append(':').append(openGap[i]);}
++                FollowDiagnostics.chainWrite(4,0,"music_chain_health","v=3 mono="+now+" ingress="+values[6]+" metadata_ingress="+values[7]+" chain_not_admitted="+values[0]+" last_not_admitted="+values[4]+" metadata_drop="+values[1]+" registration_drop="+values[2]+" projection_drop="+values[3]+" errors="+values[8]+" chain_loss="+values[9]+" meta_loss="+values[10]+" projection_loss="+values[11]+" registration_loss="+values[12]+" health_loss="+values[13]+" loss_ring="+loss+" loss_cursor="+values[5]+" open="+opens+" censored="+values[14]+" projection_drop_seq="+values[15]+" projection_drop_reason="+values[16]);
++            }});
++        }catch(Throwable ignored){ERRORS.incrementAndGet();}
++    }
++}

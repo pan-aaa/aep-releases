@@ -211,7 +211,7 @@
 
     move-result v0
 
-    if-eqz v0, :cond_69
+    if-eqz v0, :cond_55
 
     invoke-static {p0}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->validSlot(I)Z
 
@@ -219,7 +219,7 @@
 
     if-nez v0, :cond_d
 
-    goto :goto_69
+    goto :goto_55
 
     .line 31
     :cond_d
@@ -232,7 +232,7 @@
     check-cast v0, Landroid/app/Activity;
 
     .line 32
-    if-eqz v0, :cond_65
+    if-eqz v0, :cond_51
 
     invoke-virtual {v0}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -240,7 +240,7 @@
 
     if-eqz v0, :cond_1e
 
-    goto :goto_65
+    goto :goto_51
 
     .line 33
     :cond_1e
@@ -276,7 +276,7 @@
     .catch Ljava/lang/RuntimeException; {:try_start_2f .. :try_end_32} :catch_33
 
     .line 44
-    goto :goto_64
+    goto :goto_50
 
     .line 38
     :catch_33
@@ -296,57 +296,45 @@
 
     cmp-long p1, v2, v4
 
-    if-ltz p1, :cond_64
+    if-ltz p1, :cond_50
 
     .line 41
     sput-wide v0, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->lastFailureMs:J
 
     .line 42
-    new-instance p1, Ljava/lang/StringBuilder;
+    :try_start_44
+    const-string p1, "sr"
 
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v0, "ShortcutButtonIcons"
 
-    const-string v0, "icon_update:"
+    const-string v1, "icon_update"
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v2, 0x5
 
-    move-result-object p1
+    invoke-static {v2, p1, v0, v1, p0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssSystemLog(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)Z
+    :try_end_4e
+    .catchall {:try_start_44 .. :try_end_4e} :catchall_4f
 
-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+    goto :goto_50
 
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/Class;->getSimpleName()Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    const-string p1, "ShortcutButtonIcons"
-
-    invoke-static {p1, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+    :catchall_4f
+    move-exception p0
 
     .line 45
-    :cond_64
-    :goto_64
+    :cond_50
+    :goto_50
     return-void
 
     .line 32
-    :cond_65
-    :goto_65
+    :cond_51
+    :goto_51
     invoke-static {}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->clear()V
 
     return-void
 
     .line 30
-    :cond_69
-    :goto_69
+    :cond_55
+    :goto_55
     return-void
 .end method
 

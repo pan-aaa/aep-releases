@@ -1,0 +1,54 @@
+--- smali_classes2/com/hozonauto/systemui/statusbar/car/StatusBarWindowView.smali
++++ smali_classes2/com/hozonauto/systemui/statusbar/car/StatusBarWindowView.smali
+@@ -730,6 +730,8 @@
+     :cond_2
+     invoke-super {p0}, Lskin/support/widget/SkinCompatRelativeLayout;->applySkin()V
+ 
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->onSkinApplied(Landroid/view/ViewGroup;)V
++
+     return-void
+ .end method
+ 
+@@ -2094,6 +2096,8 @@
+ .method public onAdasIconStatusChange(Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;)V
+     .locals 8
+ 
++    invoke-static/range {p0 .. p4}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->onAdasReceived(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;)V
++
+     .line 1
+     iget-object v0, p0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->d0:Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView$b;
+ 
+@@ -2113,7 +2117,15 @@
+ 
+     invoke-direct/range {v1 .. v6}, Lc/g/d/x0/s/v1;-><init>(Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;)V
+ 
++    invoke-static {p0, p1, v7}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->guard(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/Runnable;)Ljava/lang/Runnable;
++
++    move-result-object v7
++
+     invoke-virtual {v0, v7}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
++
++    move-result v1
++
++    invoke-static {p0, v1}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->onAdasDispatched(Landroid/view/ViewGroup;Z)V
+ 
+     return-void
+ .end method
+@@ -4760,6 +4772,8 @@
+     .line 1
+     invoke-super {p0}, Landroid/widget/RelativeLayout;->onFinishInflate()V
+ 
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->ensure(Landroid/view/ViewGroup;)V
++
+     const v0, 0x7f0a01ff
+ 
+     .line 2
+@@ -5427,6 +5441,8 @@
+     invoke-virtual {p0, v0}, Landroid/widget/RelativeLayout;->setBackgroundColor(I)V
+ 
+     :cond_11
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->onWindowReady(Landroid/view/ViewGroup;)V
++
+     return-void
+ .end method
+ 

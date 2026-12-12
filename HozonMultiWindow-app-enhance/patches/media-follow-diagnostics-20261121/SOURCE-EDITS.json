@@ -1,0 +1,97 @@
+[
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/FollowDiagnostics.java",
+    "edits": [
+      {
+        "before": "            int key=event*128+reason;",
+        "after": "            SelectionGuard.Stamp diagnosticStamp=SelectionGuard.current();\n            RouteChainDiagnostics.route(flow,sequence,parent,event,reason,source,diagnosticStamp,currentExplicit,card,sessions,playing,SystemClock.elapsedRealtime());\n            int key=event*128+reason;"
+      },
+      {
+        "before": "    private static void append(final String tag,final String row) {",
+        "after": "    /** D1 scalar capture submits bounded tasks; formatting and F10 writing run on the existing worker. */\n    static void chainTask(final int kind,final long seq,final Runnable task) {\n        try { QUEUE.execute(new Runnable(){@Override public void run(){\n            try { task.run(); } catch(Throwable ignored) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,2); }\n        }}); } catch(Throwable rejected) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,1); }\n    }\n    static void chainWrite(int kind,long seq,String tag,String row) {\n        try { String complete=row+\" queue_drop=\"+DROPPED.get();\n            if(complete.length()>1024) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,3); return; }\n            RoadTestLog.ssLog(tag,complete);\n        } catch(Throwable ignored) { DROPPED.incrementAndGet(); RouteChainDiagnostics.loss(kind,seq,4); }\n    }\n    private static void append(final String tag,final String row) {"
+      }
+    ]
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.java",
+    "edits": [
+      {
+        "before": "            routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,0);",
+        "after": "            routeNotice(latestOem,FollowDiagnostics.ROUTE_IN,0);\n            try { RouteChainDiagnostics.notice(latestOem.traceSequence,sink); } catch(Throwable ignored) { }"
+      },
+      {
+        "before": "            boolean main=Looper.myLooper()==Looper.getMainLooper();\n            FollowDiagnostics.route",
+        "after": "            boolean main=Looper.myLooper()==Looper.getMainLooper();\n            RouteChainDiagnostics.context(sequence,parent,main && observation!=null?observation.desktopEpoch:-1,\n                    main && observation!=null?observation.diagnosticIntentOrigin():-1,-1);\n            FollowDiagnostics.route"
+      },
+      {
+        "before": "        } else if(event==FollowDiagnostics.ROUTE_COMMIT) { root=1; live=1; latest=1; catalog=1; joined=1; }",
+        "after": "        } else if(event==FollowDiagnostics.ROUTE_COMMIT) { root=1; live=1; latest=latestOem==notice?1:0; catalog=1; joined=1; }\n        try { RouteChainDiagnostics.context(notice.traceSequence,0,-1,-1,latestOem==notice?1:0);\n            RouteChainDiagnostics.member(notice.traceSequence,catalog,joined); } catch(Throwable ignored) { }"
+      },
+      {
+        "before": "        if (staleReason!=0) {",
+        "after": "        try { RouteChainDiagnostics.delivery(notice.traceSequence,staleReason==3?0:remaining>0 && fresh && notice.hadRoot?1:-1,-1); } catch(Throwable ignored) { }\n        routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,0);\n        if (staleReason!=0) {"
+      },
+      {
+        "before": "            routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,4);",
+        "after": "            try { RouteChainDiagnostics.delivery(notice.traceSequence,-1,0); } catch(Throwable ignored) { }\n            routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,4);"
+      },
+      {
+        "before": "            if (pendingOem != notice) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,5); return; }",
+        "after": "            try { RouteChainDiagnostics.delivery(notice.traceSequence,-1,1); } catch(Throwable ignored) { }\n            if (pendingOem != notice) { routeNotice(notice,FollowDiagnostics.ROUTE_DELIVERY,5); return; }"
+      },
+      {
+        "before": "    static void observeOemWait(PlaybackSourceFollower caller) {\n        SelectionGuard.Stamp waiting",
+        "after": "    static void observeOemWait(PlaybackSourceFollower caller) {\n        try { RouteChainDiagnostics.tick(); } catch(Throwable ignored) { }\n        SelectionGuard.Stamp waiting"
+      },
+      {
+        "before": "        boolean joined=followJoined(entry);",
+        "after": "        boolean joined=followJoined(entry);\n        try { RouteChainDiagnostics.member(notice.traceSequence,1,joined?1:0); } catch(Throwable ignored) { }"
+      },
+      {
+        "before": "    public static boolean dispatchOemInfo(Object sink, Object value) {",
+        "after": "    /** Original host getter locals only; never reads the media object again. */\n    public static void observeOemPlaying(int source,boolean playing) {\n        try { OemMetadataSnapshot.observePlaying(source,playing); } catch(Throwable ignored) { }\n    }\n    public static boolean dispatchOemInfo(Object sink, Object value) {"
+      },
+      {
+        "before": "            routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);",
+        "after": "            routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null; MAIN.removeCallbacks(OEM_DELIVERY);\n            try { RouteChainDiagnostics.lifecycleGap(); } catch(Throwable ignored) { }"
+      },
+      {
+        "before": "            MAIN.removeCallbacks(OEM_DELIVERY); routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null;",
+        "after": "            MAIN.removeCallbacks(OEM_DELIVERY); routeNotice(pendingOem,FollowDiagnostics.ROUTE_DELIVERY,11); pendingOem=null; latestOem=null;\n            try { RouteChainDiagnostics.lifecycleGap(); } catch(Throwable ignored) { }"
+      },
+      {
+        "before": "    public static void onOemSourceChanged(Object controller, Object sink, int id) {\n        synchronized (SourceRuntime.class) {",
+        "after": "    public static void onOemSourceChanged(Object controller, Object sink, int id) {\n        try {\n        synchronized (SourceRuntime.class) {"
+      },
+      {
+        "before": "            MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY);\n        }\n    }",
+        "after": "            MAIN.removeCallbacks(OEM_DELIVERY); MAIN.post(OEM_DELIVERY);\n        }\n        } finally { try { RouteChainDiagnostics.tick(); } catch(Throwable ignored) { } }\n    }"
+      }
+    ]
+  },
+  {
+    "path": "target/java/com/hozonauto/netahome/dockcard/media/sources/OemMetadataSnapshot.java",
+    "edits": [
+      {
+        "before": "    private static boolean invokeCallback(Object callback, Object value) {",
+        "after": "    static void observePlaying(int source,boolean playing) {\n        try { RouteChainDiagnostics.metadata(replaySequence,source,playing?1:0,-1,replayParent==0?0:1); }\n        catch(Throwable ignored) { }\n    }\n    private static boolean invokeCallback(Object callback, Object value) {"
+      },
+      {
+        "before": "        final Packet packet;\n        synchronized (LOCK) {",
+        "after": "        int diagnosticGate=-1;\n        try {\n        final Packet packet;\n        synchronized (LOCK) {"
+      },
+      {
+        "before": "            if (!SourceRuntime.allowOemMetadata(id)) { trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,4,id,SelectionGuard.current(),-1); return true; }",
+        "after": "            if (!SourceRuntime.allowOemMetadata(id)) { diagnosticGate=4; trace(sequence,0,FollowDiagnostics.ROUTE_META_IN,4,id,SelectionGuard.current(),-1); return true; }"
+      },
+      {
+        "before": "            packet = new Packet(callback, value, id, SelectionGuard.current(), revision,sequence);",
+        "after": "            packet = new Packet(callback, value, id, SelectionGuard.current(), revision,sequence);\n            diagnosticGate=0;"
+      },
+      {
+        "before": "        deliverNative(packet);\n        return true;\n    }",
+        "after": "        deliverNative(packet);\n        return true;\n        } finally {\n            // Runs after original Packet timestamp/publication, and after leaving the revision monitor.\n            if(diagnosticGate>=0) try { RouteChainDiagnostics.metadata(sequence,id,-1,diagnosticGate,0); } catch(Throwable ignored) { }\n        }\n    }"
+      }
+    ]
+  }
+]

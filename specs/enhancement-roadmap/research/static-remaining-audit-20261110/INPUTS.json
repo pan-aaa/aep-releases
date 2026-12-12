@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-10T15:50:42.380421+08:00",
+  "timezone": "Asia/Shanghai",
+  "purpose": "Finite read-only roadmap audit; originals preserved. Source bytes copied only into this exclusive directory.",
+  "mandatoryTickets": 14,
+  "files": [
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/FINAL-RELEASE-RECEPTION.json",
+      "bytes": 910,
+      "sha256": "decfcec247647c54d467298b1d07a7e697d62e89cd65ca9be306eef8bc8188e7",
+      "lineCount": 21
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-CUMULATIVE-AND-QQ-R2-RECEPTION.json",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-CUMULATIVE-AND-QQ-R2-RECEPTION.json",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-CUMULATIVE-AND-QQ-R2-RECEPTION.json",
+      "bytes": 1545,
+      "sha256": "409ecfb13dfac75fb4c21cf926b4efd6f4296b667036c1549c4d424c06452933",
+      "lineCount": 37
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-EXPORTER-R2-INDEPENDENT-RECEPTION.json",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-EXPORTER-R2-INDEPENDENT-RECEPTION.json",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/SR-EXPORTER-R2-INDEPENDENT-RECEPTION.json",
+      "bytes": 1079,
+      "sha256": "32183d6e4ce643c041592baca2d21f7aaa86e8022dd3d44f0cd1cbd2f8e65cac",
+      "lineCount": 24
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/patches/v216-cumulative-independent-review-20261110/finalaudit/REVIEW.json",
+      "bytes": 3524,
+      "sha256": "8d523df4b31a74b7f4dfa9cee6db2d10cff3ff59abd0b331d86381f049955b05",
+      "lineCount": 89
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/patches/v216-health-follow-cover-sr-retain-r3-isolated-20261110/RECEIPT.json",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/patches/v216-health-follow-cover-sr-retain-r3-isolated-20261110/RECEIPT.json",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/patches/v216-health-follow-cover-sr-retain-r3-isolated-20261110/RECEIPT.json",
+      "bytes": 3035,
+      "sha256": "e59f8f42dccf11c10df7c656391c2c51571f7e452a6177917187558bb3b53fd0",
+      "lineCount": 77
+    },
+    {
+      "sourceRelativePath": "HozonMultiWindow-app-enhance/scripts/offline_turn_export.py",
+      "sourceAbsolutePath": "E:/muwindown/HozonMultiWindow-app-enhance/scripts/offline_turn_export.py",
+      "snapshotRelativePath": "inputs/HozonMultiWindow-app-enhance/scripts/offline_turn_export.py",
+      "bytes": 5318,
+      "sha256": "bf382b0e497baee0f46d386ae43b80b01996a869f2bfeac49d2c29136c89b34a",
+      "lineCount": 100
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/analyze_bounded.py",
+      "bytes": 3145,
+      "sha256": "16296d7b43d2a3c0ee68832c50f1d60488f146e992ce218d390c14046312b8b4",
+      "lineCount": 40
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.json",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.json",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.json",
+      "bytes": 7474,
+      "sha256": "ba6311a1b10fbd840aee49f9c982834c41b1dff3a6fe40c7211b291c70e0bb7e",
+      "lineCount": 161
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/evidence/collection-quality-v213-20261109/RESULT.md",
+      "bytes": 1343,
+      "sha256": "57d748c2ccf86202f838afd1d6636d567d61bc8b09d140096cfd40612aec3b65",
+      "lineCount": 9
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/map.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/map.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/map.md",
+      "bytes": 53010,
+      "sha256": "bbd63c0378d8ff0fb12d717a07f6a9dd710b67d9c0f2e3bd254146b53d156a9d",
+      "lineCount": 206
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/parallel-20261107/artifact-deployment-20261110/RESULT.md",
+      "bytes": 4359,
+      "sha256": "683e4cc6f7aa522933d2b68f3dddad3ef986624a7abfebe8198e3c894a1a7604",
+      "lineCount": 33
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/MINIMAL-DIAGNOSTICS.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/MINIMAL-DIAGNOSTICS.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/parallel-20261107/broadcast-ui/model-adas-light-feasibility-20261108/MINIMAL-DIAGNOSTICS.md",
+      "bytes": 7880,
+      "sha256": "967f733006dfed807a1635dbfd0dc4122bb400a40c6796e85d5a3464e42102d8",
+      "lineCount": 56
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/parallel-20261107/geometry-lcc/output-ownership-20261109/RESULT.md",
+      "bytes": 9035,
+      "sha256": "cf06b5494b2719499524b42e847937c9344af40276bf85d75a0a749bca59948d",
+      "lineCount": 55
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/02-collection-data-contract.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/02-collection-data-contract.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/02-collection-data-contract.md",
+      "bytes": 12230,
+      "sha256": "c1174740e426e2dea0dda3e95690260e7db369fd814d3f300cca7f0b8d53e430",
+      "lineCount": 74
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/13-logging-isolation-contract.md",
+      "bytes": 7251,
+      "sha256": "e3667c632dbbfd46ff88b1a113dbad86632aebe682104ceed799b4813a0b5697",
+      "lineCount": 50
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/15-model-light-diagnostic-overlap.md",
+      "bytes": 2457,
+      "sha256": "d6b56fb3a117df0403249920e32dde190b866235c0938f0d2ea3b92eb928c7ec",
+      "lineCount": 16
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/21-static-frontier-20261109.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/21-static-frontier-20261109.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/21-static-frontier-20261109.md",
+      "bytes": 7999,
+      "sha256": "15b2e7159f81832c99b1f43dce97cf13cd290869d9c85a22dd63d0012fb33fe8",
+      "lineCount": 46
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/24-music-control-capabilities-20261110.md",
+      "bytes": 4979,
+      "sha256": "056d567a02f93c323212bb355e2fa75c44875a0fed1945c8aba9a5128d1ee4fa",
+      "lineCount": 40
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/research/25-dispatch-ownership-20261110.md",
+      "bytes": 6019,
+      "sha256": "17770f6657be3247b41037f56041f469e00759ebcc32a9ceafb01e36caf9ec5f",
+      "lineCount": 41
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/spec.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/spec.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/spec.md",
+      "bytes": 16306,
+      "sha256": "ff69a70582506910e37521a5ee4a873d14419261ab0700a82ca845c85b5ede4d",
+      "lineCount": 126
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/01-confirmed-scope.md",
+      "bytes": 1613,
+      "sha256": "eb7a3504ea6a01955044f05f087a4610028f99916aa18cd9cad01b623f1c5f81",
+      "lineCount": 23
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/02-source-reconciliation.md",
+      "bytes": 2249,
+      "sha256": "0c5c45bf85f3ef97032165f3f9df377cca1ef2ef5c788dc01382c872428c9fc5",
+      "lineCount": 28
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/03-release-and-smali-gates.md",
+      "bytes": 3378,
+      "sha256": "fd018eb921237c72f7fa0f73f7eb9d11e8c12a7b6d1e25894a3eb1d11dd50ea8",
+      "lineCount": 30
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/04-logging-reliability.md",
+      "bytes": 2514,
+      "sha256": "a554f239a312553f1fd7a4d6f7e76ed03fe6932ac3535695c7b8ba5ed02829e3",
+      "lineCount": 29
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md",
+      "bytes": 3980,
+      "sha256": "820db5320cc6b668b44b56b045d488ea1f663ef56e642e74d4cbc9fc6f62706a",
+      "lineCount": 36
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/06-oem-switch-ui.md",
+      "bytes": 2232,
+      "sha256": "22c28e7f4caecfc8c643ae9c0863be91edcbbbccc101cf7468c7625f7074fe16",
+      "lineCount": 27
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/07-geometry-contract.md",
+      "bytes": 3556,
+      "sha256": "1094f43efd0d3192bc247ca1c8dcfca00e32ef2b6729135cca1045c070be6e42",
+      "lineCount": 35
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/08-navigation-data-roadmap.md",
+      "bytes": 4567,
+      "sha256": "27e287d3b1db4faed8bc9a6bdf60d4df162e46b26be3053e041155603116b899",
+      "lineCount": 41
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/09-collection-control.md",
+      "bytes": 4926,
+      "sha256": "1653df2b6aabdd3b907e57c8c459def9e110d46a743ca53cbc29bb2638173d06",
+      "lineCount": 44
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/10-lyrics-migration.md",
+      "bytes": 16398,
+      "sha256": "26d95777d6aef9210d09f04a96e99b254e48ff53154598a4168b24b1ad4c6e11",
+      "lineCount": 69
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/11-ui-state-evidence.md",
+      "bytes": 2550,
+      "sha256": "3f37d88be41221adc06b1b2f25d0ecbabcfed79fe75c0c7eac2fe5fe3096400f",
+      "lineCount": 32
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/12-lcc-oem-effects.md",
+      "bytes": 4063,
+      "sha256": "0278c1ad4228ab417031ecbb18a60f00c8e5d955b4d90671cdf940eca26fe92a",
+      "lineCount": 38
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/13-turn-blindspot-paths.md",
+      "bytes": 3960,
+      "sha256": "cd651c6b39e3350c16d24790c418cc39ace7749ce7696b7f431a1757b5c7f38e",
+      "lineCount": 38
+    },
+    {
+      "sourceRelativePath": "specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "sourceAbsolutePath": "E:/muwindown/specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "snapshotRelativePath": "inputs/specs/enhancement-roadmap/tickets/14-model-adas-light-feasibility.md",
+      "bytes": 1864,
+      "sha256": "daaeea4efc976f1b706a3664ea75e14536263e0becc9c310a3a71ea780fb66fe",
+      "lineCount": 18
+    }
+  ],
+  "boundedDirectoryListings": [
+    {
+      "path": "HozonMultiWindow-app-enhance/scripts",
+      "scope": "direct files only, no recursive traversal",
+      "files": [
+        "build_release.py",
+        "capture_music_monitor.py",
+        "export_lyric_health.py",
+        "migrate_app_enhance_tools.py",
+        "offline_music_export.py",
+        "offline_turn_export.py",
+        "record_toolchain.py",
+        "regenerate_features.py",
+        "regenerate_logging.py",
+        "release_contract.py",
+        "restore_log_methods.py",
+        "reverify_release.py",
+        "smali_overlay.py",
+        "smali_static_checks.py",
+        "snapshot_log_methods.py",
+        "verify_release.py"
+      ]
+    },
+    {
+      "path": "specs/enhancement-roadmap/evidence/logging-contract-20261108",
+      "scope": "direct files only, no recursive traversal",
+      "files": [
+        "receipt.json",
+        "receive_contract.py"
+      ]
+    }
+  ],
+  "scopeLimits": {
+    "maxInputFileBytes": 150000,
+    "noRecursiveInventory": true,
+    "candidateSealPayloadsReaudited": false,
+    "noBuildDeviceNetworkGitOrProductionActions": true
+  }
+}

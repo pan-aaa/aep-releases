@@ -1,0 +1,228 @@
+[
+  {
+    "name": "host-sha",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "sha256sum",
+      "/system/priv-app/HozonMultiWindow/HozonMultiWindow.apk"
+    ],
+    "exit": 0,
+    "bytes": 122,
+    "sha256": "a05a76daedf4a73b014dc8b53d4639ba2de0161d98646fabec04508603a92bb7",
+    "at": "2026-11-10T12:58:12.090900+08:00"
+  },
+  {
+    "name": "uptime",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "cat",
+      "/proc/uptime"
+    ],
+    "exit": 0,
+    "bytes": 21,
+    "sha256": "bce60f8d7b39ad071adfeb5f76ab409a635647ccad92432c76f15bf7c39ac087",
+    "at": "2026-11-10T12:58:12.407392+08:00"
+  },
+  {
+    "name": "io.neta.music-package",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "dumpsys",
+      "package",
+      "io.neta.music"
+    ],
+    "exit": 0,
+    "bytes": 16648,
+    "sha256": "c764c0cef7ac180aeaa6da029d090715fd1fcc7dc78754965c7f3bbe33b7f705",
+    "at": "2026-11-10T12:58:12.912198+08:00"
+  },
+  {
+    "name": "io.neta.music-path",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "pm",
+      "path",
+      "io.neta.music"
+    ],
+    "exit": 0,
+    "bytes": 94,
+    "sha256": "9fb8849763c0033fed58df717b3e71699062aaeed39e9b9e49fe67d7a31569b5",
+    "at": "2026-11-10T12:58:13.378697+08:00"
+  },
+  {
+    "name": "io.neta.music-sha",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "sha256sum",
+      "/data/app/~~283b_HN4-MgxQC41tp8KJA==/io.neta.music-lcJ5yC3oV1eK2bHxHoJbZw==/base.apk"
+    ],
+    "exit": 0,
+    "bytes": 152,
+    "sha256": "c35e3533cf2302fa6f2d2dc521e25e340f4b2c029dde56677cb85d3a632b2409",
+    "at": "2026-11-10T12:58:13.819677+08:00"
+  },
+  {
+    "name": "io.neta.music-pull",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "pull",
+      "/data/app/~~283b_HN4-MgxQC41tp8KJA==/io.neta.music-lcJ5yC3oV1eK2bHxHoJbZw==/base.apk",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk"
+    ],
+    "exit": 0,
+    "bytes": 149,
+    "sha256": "fc8501f21970abfae4fce34f4777b54edd39018a8739207abcfa6babfe97cc3f",
+    "at": "2026-11-10T12:58:45.553415+08:00"
+  },
+  {
+    "name": "io.neta.music-badging",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt2.exe",
+      "dump",
+      "badging",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk"
+    ],
+    "exit": 0,
+    "bytes": 6030,
+    "sha256": "4ced546368b99b7c4355c4ef6928bd32124480608fca92e3857009a4f44eb6e7",
+    "at": "2026-11-10T12:58:45.837802+08:00"
+  },
+  {
+    "name": "io.neta.music-manifest",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt2.exe",
+      "dump",
+      "xmltree",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\io.neta.music.apk",
+      "--file",
+      "AndroidManifest.xml"
+    ],
+    "exit": 0,
+    "bytes": 37012,
+    "sha256": "246c97b95bc3ef7f0b501bcfbbcbea9a17d66c52628475e686aca4e7a4ad08f8",
+    "at": "2026-11-10T12:58:45.986376+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-package",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "dumpsys",
+      "package",
+      "com.mytv.mymusic"
+    ],
+    "exit": 0,
+    "bytes": 16276,
+    "sha256": "ce70c2167157ef47bf03c2890ed267046358dea4695f77e8f927998449d3283d",
+    "at": "2026-11-10T12:58:46.432008+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-path",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "pm",
+      "path",
+      "com.mytv.mymusic"
+    ],
+    "exit": 0,
+    "bytes": 97,
+    "sha256": "05c4380b585266db080cec2f2078538ef92e02bf53fab0d392d1866c1527bb7c",
+    "at": "2026-11-10T12:58:46.850981+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-sha",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "sha256sum",
+      "/data/app/~~jtPIdLIOVNbTmcctMnrgag==/com.mytv.mymusic-engz8V9YbSAiVhkB5cEDuA==/base.apk"
+    ],
+    "exit": 0,
+    "bytes": 155,
+    "sha256": "7cceb69d1cdb96bc2c9f0bbb17837dba9b12d599bb71d36fef6bae9a45332776",
+    "at": "2026-11-10T12:58:47.266665+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-pull",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "pull",
+      "/data/app/~~jtPIdLIOVNbTmcctMnrgag==/com.mytv.mymusic-engz8V9YbSAiVhkB5cEDuA==/base.apk",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\com.mytv.mymusic.apk"
+    ],
+    "exit": 0,
+    "bytes": 152,
+    "sha256": "d866edda217ed71b229304701a27264f57a954a0c90356e02fefadb68172127e",
+    "at": "2026-11-10T12:59:17.147925+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-badging",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt2.exe",
+      "dump",
+      "badging",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\com.mytv.mymusic.apk"
+    ],
+    "exit": 0,
+    "bytes": 5387,
+    "sha256": "2e39bdd62e48a761426c535c538c059d5c5362ded75118b897cfcd60e391f95f",
+    "at": "2026-11-10T12:59:17.268465+08:00"
+  },
+  {
+    "name": "com.mytv.mymusic-manifest",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/build-tools/36.1.0/aapt2.exe",
+      "dump",
+      "xmltree",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\com.mytv.mymusic.apk",
+      "--file",
+      "AndroidManifest.xml"
+    ],
+    "exit": 0,
+    "bytes": 36280,
+    "sha256": "53e83327b3540aabad0e56627243dc096d6c8405c0c3b995cb2871cd14a9d1ee",
+    "at": "2026-11-10T12:59:17.415262+08:00"
+  },
+  {
+    "name": "log-dir",
+    "args": [
+      "C:/Users/W/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+      "-s",
+      "10.66.40.10:35555",
+      "shell",
+      "ls",
+      "-l",
+      "/storage/emulated/0/Download/zq-log/Mutwindown"
+    ],
+    "exit": 0,
+    "bytes": 566,
+    "sha256": "09944373f58294967e8660c850de03809fd6d52289308fdf0977091be77f7bec",
+    "at": "2026-11-10T12:59:17.797591+08:00"
+  }
+]

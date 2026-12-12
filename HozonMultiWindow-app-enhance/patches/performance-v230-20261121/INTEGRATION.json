@@ -1,0 +1,68 @@
+{
+  "status": "integrated-static-verified-not-runtime-verified",
+  "revision": "V2.0.30",
+  "userAuthorization": "按你的建议推进吧",
+  "changedDecodedFromV229": [
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+    "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali"
+  ],
+  "sourceChanges": {
+    "metadata/aep.json": {
+      "beforeSha256": "ed5c7e934519735aac0550d93401aebad19709159dd8975b9a5e3f513e83e806",
+      "afterSha256": "4beaec6ad8c8c675492bc6d870c44e88640dabe4240cbd02a125fe73952da37d"
+    },
+    "metadata/feature-generation.json": {
+      "beforeSha256": "c323940c2989592a32dcb4e1aa780afa5632a21c509925b207f28337a2ec7ecc",
+      "afterSha256": "e08712b1f925701f29b5e31f74340fe3b9f02aafa68aaa70a6fa5b88a37ae8e7"
+    },
+    "metadata/logging-generation-dependencies.json": {
+      "beforeSha256": "27f2173056ae6c273aabea5f10c9acce4110b365e74c35b6dad006edb5d1a2d5",
+      "afterSha256": "7c96972153a17ebb217fd85b366c2d0d4a8b7e8e4297adcea4353d9f8eaad645"
+    },
+    "metadata/release-plan.json": {
+      "beforeSha256": "901aad50c9ae2c4dad04f2952ce651b807a4f2dccd612ff48d4dc1c785d6e145",
+      "afterSha256": "880c58d8746fb207cae9ad9698daa4a9462457479a7246da432bf5503db8e45d"
+    },
+    "scripts/verify_release.py": {
+      "beforeSha256": "c67a6ffa0c381e15bc3d65790064e0b291bc698f1a14f2f9200eca0160bb8073",
+      "afterSha256": "430db0b2d4935a8c2fd8e37ac4503407e699fb199c4964ac6277ad79e102f8e4"
+    },
+    "target/java/com/hozonauto/multiwindow/collection/NavCollector.java": {
+      "beforeSha256": "30afdb78343d2d09b5d07984d4a70adad6d17ca60c13def20c294fa68f3aaade",
+      "afterSha256": "ca7781bcaed9c01613558d7b2c997a60a2b9dd16a5b3481b42dac7a688e0668e"
+    },
+    "target/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java": {
+      "beforeSha256": "38cac8aed29d12f3aa790966a12c2118833fc3af9042c84de85ed530680ab4dd",
+      "afterSha256": "6c8eecd06c11d52efd336348f3f3d3fa5ed4ee785c99e8bab797e81a0b744dc3"
+    }
+  },
+  "loggingGeneration": {
+    "directory": ".work/logging-generation-yuw2dbfn",
+    "reportSha256": "01c903ff2b49d8c3a57cbf7d6138b0578fc37f1322c98116a3b2f6cfdac9d21d"
+  },
+  "featureGeneration": {
+    "report": ".work/feature-generation-dxj2s91q/report.json",
+    "sha256": "17880964805d9819521b82274eeb28c6035fb6ebd9babf3791b071e943d34c74"
+  },
+  "cumulativeAllowedChanges": 273,
+  "historicalProtected": 14,
+  "hostOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes2/com/hozonauto/adas/DrivingStatusHelper.smali",
+    "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali"
+  ],
+  "localInstalledGenerationOnly": true,
+  "unitTestsRun": false,
+  "deviceOperations": 0,
+  "runtimeVerified": false,
+  "previousLocalBuild": "multiwindow-05.33.33-20261121-002804813",
+  "prepareToolSha256": "aceb5421a8fc6559081127484d1027aa7b053d93ee1b359d211cf8b7c935b987"
+}

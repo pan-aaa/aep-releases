@@ -4,24 +4,24 @@
     "full": {
       "profileId": "full",
       "changes": {
-        "path": "metadata/profiles/full/legacy121/changes.json",
-        "sha256": "be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446"
+        "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/changes.json",
+        "sha256": "4f315e5bdc7cb0324f94baba1391a22388f4b40d3b63d2e409ac5f3fd6cdf42b"
       },
       "components": {
-        "path": "metadata/profiles/full/legacy121/COMPONENTS.json",
-        "sha256": "daa79af494cf140f681b0d7a232ee4beb55f453d227898e4eba1315badfbf2e9"
+        "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/COMPONENTS.json",
+        "sha256": "80f374b0778f922d621abd23387a5983357e8059f8ac38ae1e06fd1b57b02c2c"
       },
       "generatedTargets": {
-        "path": "metadata/profiles/full/legacy121/generated-target-map.json",
-        "sha256": "a70a9f3980b0b3880ee8eefb3d9e46dd65eb7f9832eade9ab85c25868cc2f12a"
+        "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/generated-target-map.json",
+        "sha256": "1a9ff896d1e115121c6031fe6341591a609478a12dbc4c9967e5a71eed4f2705"
       },
       "config": {
         "path": "metadata/profiles/full/legacy121/config.json",
         "sha256": "75a26c1d51483abb442b86f7bf4ef1c83c871569d08dae2e021705ef7a16ac9a"
       },
       "plan": {
-        "path": "metadata/profiles/full/legacy121/plan.json",
-        "sha256": "805b8c3023854c7422aff6b9574d9cc36f092643108319ef1a3dff56f1da43d0"
+        "path": "metadata/profiles/full/legacy121/l-logcat-counter-semantics-preparation/plan.json",
+        "sha256": "6d69957c6c7dcb87e1f3432b43151418c8c7b66b92ea168939099e584c4c4363"
       },
       "aep": {
         "path": "metadata/profiles/full/legacy121/aep.release-firmware-corrected.json",
@@ -31,8 +31,8 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/hosts/RoadTestReceiver.smali",
-            "sha256": "b265fb7f5bcc0bc3aadaeab6722eeba148b50896a1a063040d7d087903515686"
+            "path": "metadata/profiles/shared/legacy121/providers/0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a.smali",
+            "sha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a"
           }
         },
         {
@@ -52,8 +52,8 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01.smali",
-            "sha256": "1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01"
+            "path": "metadata/profiles/shared/legacy121/providers/952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8.smali",
+            "sha256": "952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8"
           }
         },
         {
@@ -171,29 +171,22 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52.smali",
-            "sha256": "73e96b832462d7020b1d9b0f5cec846101750ee9fdedad350a2a3a1cade65d52"
-          }
-        },
-        {
-          "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore$1.smali",
-          "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23.smali",
-            "sha256": "14adafde38278473787cb3d453f4abc3294e1f722ec0d0e016f0d93ab86d8e23"
+            "path": "metadata/profiles/shared/legacy121/providers/90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300.smali",
+            "sha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/SrLogStore.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3.smali",
-            "sha256": "2c95e1fda2c5d0d11c80ef2d8dfffa583e5cd78057094e4294714a1f46b070c3"
+            "path": "metadata/profiles/shared/legacy121/providers/60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048.smali",
+            "sha256": "60ea14fc49658ba53b5e93d733e2b0833d1b225369f2c9160133ac5c88a3f048"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377.smali",
-            "sha256": "51e0d6b373b4bbc1575b11a5ddeac64739e0438d1848bf5931ced09e54942377"
+            "path": "metadata/profiles/shared/legacy121/providers/e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5.smali",
+            "sha256": "e87ac13955996cd93e402cbf4e41d9d4f92498b6d3c948ced42d6ae64cd0f1e5"
           }
         },
         {
@@ -227,36 +220,22 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170.smali",
-            "sha256": "5278bf658d6a9f9c7a6220544a7f6183405b89b3e88453fed0be3e2fb04e9170"
-          }
-        },
-        {
-          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$$ExternalSyntheticLambda0.smali",
-          "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a.smali",
-            "sha256": "05a9b8f5ac8c39673079886c57757b7c82c49efe169d5b668cb39d3ebc75ed5a"
-          }
-        },
-        {
-          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore$StateData.smali",
-          "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805.smali",
-            "sha256": "05678449324ae3a3a6069466cbda1d0372534174bdcfc71132a3aeb6223a6805"
+            "path": "metadata/profiles/shared/legacy121/providers/d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7.smali",
+            "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavLogStore.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76.smali",
-            "sha256": "4d142ec7697e3f681d53517de7ac7d115b2dc3fbf0b73fdb7062b178a3dbcf76"
+            "path": "metadata/profiles/shared/legacy121/providers/816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2.smali",
+            "sha256": "816eab825d62f19260c1e51971b794dc1094bd1f787c73c01c06531693907ed2"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17.smali",
-            "sha256": "01853d1a1f5a91ddd58bb7a408df91a36fdaee7321167e7f384d2be6c4e14a17"
+            "path": "metadata/profiles/shared/legacy121/providers/12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227.smali",
+            "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227"
           }
         },
         {
@@ -346,29 +325,29 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830.smali",
-            "sha256": "999b40192385814fb10ce42ab945f6110b9bfa8ab1980a801a243ef84a7f3830"
+            "path": "metadata/profiles/shared/legacy121/providers/992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2.smali",
+            "sha256": "992409e6840ddc31f00b0e1c598ac57c2628563e5601509a9e041592929984e2"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a.smali",
-            "sha256": "521a576a95fa6c6473d2a3f6eb64787972936b2c2b9f9afc52c24138052b499a"
+            "path": "metadata/profiles/shared/legacy121/providers/d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7.smali",
+            "sha256": "d3620188715486c5efdfde986945ca01a15dbb22eb932d360921affba58e3ad7"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78.smali",
-            "sha256": "080e8b66e810fa36f7ca68d2d6bae3e34450eff56a4c99e3bb6d1b72e312eb78"
+            "path": "metadata/profiles/shared/legacy121/providers/1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99.smali",
+            "sha256": "1c165d74e424fde6c5f13a8fdef96402f491079a85271a2a830022c8ca4aef99"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e.smali",
-            "sha256": "ff4d0e2a22a1207a84a9f8898d10e46ce1dad922b05b5e94a8cf88dabe71123e"
+            "path": "metadata/profiles/shared/legacy121/providers/18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b.smali",
+            "sha256": "18be7f6985632e1ba983fbd1c729afd91ec2c3a419da09cb449f5eac94370e3b"
           }
         },
         {
@@ -409,8 +388,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911.smali",
-            "sha256": "67066fca9ce59c48b684a302e92be0adb8f20e6e541f68eb2e9c4aa5993eb911"
+            "path": "metadata/profiles/shared/legacy121/providers/d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83.smali",
+            "sha256": "d67daa6340e40d234ce764804470e0811cbea45354652da90613ff642962be83"
           }
         },
         {
@@ -570,8 +549,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/5ff0766e81d6face051aef63792b92578f0484d8f1dcb7c8d8bc7d4237491830.smali",
-            "sha256": "5ff0766e81d6face051aef63792b92578f0484d8f1dcb7c8d8bc7d4237491830"
+            "path": "metadata/profiles/shared/legacy121/providers/47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4.smali",
+            "sha256": "47280a00b51aa41b11f69fd098f6a08cb5444d5ec7d2873664cca62ce522f3b4"
           }
         },
         {
@@ -584,15 +563,15 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnosticStore.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14.smali",
-            "sha256": "5ffcc5c2c450fce09b68b97d58c22aa1ac9ca1952e6a6b5148dfe0ecfe791e14"
+            "path": "metadata/profiles/shared/legacy121/providers/2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e.smali",
+            "sha256": "2c5ece6bcfcf5e4a1d4c805430369c452d897262958c321181c4c2f85d44500e"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/LyricDiagnostics.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20.smali",
-            "sha256": "6d6541dd88a2fe39ab906d65bb4128702353e8e511bea39eb407008c3599bc20"
+            "path": "metadata/profiles/shared/legacy121/providers/f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930.smali",
+            "sha256": "f774d6169ebb29ada57ed7e7a2f367d98fc9f4ced96132a868ccac11ff85a930"
           }
         },
         {
@@ -752,8 +731,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/McLyricEngine.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/ab295335348bd1b03b4bedc4973bcb4e1c6c45ecf7b11c12cb8d10afced64460.smali",
-            "sha256": "ab295335348bd1b03b4bedc4973bcb4e1c6c45ecf7b11c12cb8d10afced64460"
+            "path": "metadata/profiles/shared/legacy121/providers/96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178.smali",
+            "sha256": "96706bf8815bf930b860f765d83d0d295e236bcdd7ffe2cb78e42d59ebc21178"
           }
         },
         {
@@ -815,8 +794,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OemCoverGuard$Work.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde.smali",
-            "sha256": "7540ee30ea2aab37f10de710178818b3c6218481b61599d9983a30ffc3332bde"
+            "path": "metadata/profiles/shared/legacy121/providers/a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8.smali",
+            "sha256": "a44724d7569b0b801eb5782b5e96919a7527a23c358946d18b239353ab1959f8"
           }
         },
         {
@@ -829,22 +808,22 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f.smali",
-            "sha256": "1e32bd3fe081428f2e5ee875ec52fa787daf0708126b892239ff227a80c3586f"
+            "path": "metadata/profiles/shared/legacy121/providers/b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa.smali",
+            "sha256": "b9e50ffed7172e4d3c2f031bc4365bec04c81837524290164c1a0a79a747a7aa"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$2.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919.smali",
-            "sha256": "92045d229b80250a3084054e85caabb9e4a475a75c5402cd12ebad00bdeaa919"
+            "path": "metadata/profiles/shared/legacy121/providers/6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa.smali",
+            "sha256": "6b8c670cd8aa6f05759355e2e89358f898b20cf2737605f0e41d1b6316bdd0aa"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$3.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00.smali",
-            "sha256": "2542621faf1b7368de44875233b91205400e6197f8e3b4aa72245ee1e3818d00"
+            "path": "metadata/profiles/shared/legacy121/providers/ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7.smali",
+            "sha256": "ed172a09c2e060661dac0c80050777734fd8bd918d357ef927d44f06b32cbcb7"
           }
         },
         {
@@ -1711,8 +1690,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceDirectory.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/dc3d30a14545fde655a93c5e4a461eef09932c57fb5520db00aa11cc9af5c0b8.smali",
-            "sha256": "dc3d30a14545fde655a93c5e4a461eef09932c57fb5520db00aa11cc9af5c0b8"
+            "path": "metadata/profiles/shared/legacy121/providers/40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b.smali",
+            "sha256": "40566cf1b707b84e1bea726dfe059afe76ba37ef6e345334572f1cbd44fc267b"
           }
         },
         {
@@ -1942,8 +1921,8 @@
         {
           "targetPath": "target/decoded/smali_classes3/com/hozonauto/netahome/dockcard/media/sources/SourceRuntime.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/065f8962047c7e70c52e2f143511e69900cfeee97bccfa623b73980f7d589d27.smali",
-            "sha256": "065f8962047c7e70c52e2f143511e69900cfeee97bccfa623b73980f7d589d27"
+            "path": "metadata/profiles/shared/legacy121/providers/1f9f77c182a7620a6cb9e567fcf69fbcba96a555f2471d95d93b5bbf9007344b.smali",
+            "sha256": "1f9f77c182a7620a6cb9e567fcf69fbcba96a555f2471d95d93b5bbf9007344b"
           }
         },
         {
@@ -2068,120 +2047,162 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/7bb46c1dfa43089de3493daa6b418313008a1ee0105aa3fe2950b9071c880b9e.smali",
-            "sha256": "7bb46c1dfa43089de3493daa6b418313008a1ee0105aa3fe2950b9071c880b9e"
+            "path": "metadata/profiles/shared/legacy121/providers/71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead.smali",
+            "sha256": "71d2c3626437244de9f3e9bd14d3816be659ac2f4fd76caa93181654b8df1ead"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/fbafad11eb51bc5aaea53ed676dfa0c734f5f6bc521b24d25b5df343d471796e.smali",
-            "sha256": "fbafad11eb51bc5aaea53ed676dfa0c734f5f6bc521b24d25b5df343d471796e"
+            "path": "metadata/profiles/shared/legacy121/providers/08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13.smali",
+            "sha256": "08d2920bf43708feb2e1f7bbff64338662ad32f57b4ec0de57db067f86904d13"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/b5702f3d552b7e79e8e5c0fc59da343a757c11391a83705b12e5a01f8c53b452.smali",
-            "sha256": "b5702f3d552b7e79e8e5c0fc59da343a757c11391a83705b12e5a01f8c53b452"
+            "path": "metadata/profiles/shared/legacy121/providers/26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8.smali",
+            "sha256": "26675e350c69d36dd553447d4f25cd0afa73a0eb0511f583fe4dfee3db42e6d8"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/36c282635b933152029fae6b3265f352baf557fb8d2bd4d8a16c439bd1b1c19e.smali",
-            "sha256": "36c282635b933152029fae6b3265f352baf557fb8d2bd4d8a16c439bd1b1c19e"
+            "path": "metadata/profiles/shared/legacy121/providers/35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b.smali",
+            "sha256": "35a7a248df1a6e4c0f028900d03a8d6b2f01d71db3acb95fc1aee1e7ae6a0c6b"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/e6cdb4f64fc6afe58f8f19567f3fbae4430a9e0c65b4434ec84e2fde4fdd7375.smali",
-            "sha256": "e6cdb4f64fc6afe58f8f19567f3fbae4430a9e0c65b4434ec84e2fde4fdd7375"
+            "path": "metadata/profiles/shared/legacy121/providers/06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006.smali",
+            "sha256": "06b681ef4296327169e51b99a12deca1b8eefc47e6e8110398dfb8b2c8e2c006"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/11817d1e7880460b8461ef80e4d77d8e4b47f180638eeee9fd18aba210b55ce6.smali",
-            "sha256": "11817d1e7880460b8461ef80e4d77d8e4b47f180638eeee9fd18aba210b55ce6"
+            "path": "metadata/profiles/shared/legacy121/providers/a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4.smali",
+            "sha256": "a1f3bb8e1e4f08cd37e070f2d542afa632794eb262148767980860f7e841f3e4"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/bd51f214081561fe9b0f39635a476b4a9d4e5864eae25942b435169020b90599.smali",
-            "sha256": "bd51f214081561fe9b0f39635a476b4a9d4e5864eae25942b435169020b90599"
+            "path": "metadata/profiles/shared/legacy121/providers/aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8.smali",
+            "sha256": "aea0d8d2272e6e43904b834d941e54d673ef97966c5d28b3bdeaa488a2d7ceb8"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/901b20db1dc60eb9b5c2a528bc4ed1cff33b4c91ec0c86613908c5657b71de8a.smali",
-            "sha256": "901b20db1dc60eb9b5c2a528bc4ed1cff33b4c91ec0c86613908c5657b71de8a"
+            "path": "metadata/profiles/shared/legacy121/providers/132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c.smali",
+            "sha256": "132e52c2d86cb766608c967c1343f8eb90c79b2dd07c12dab3b52951eff0570c"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/4cb29333502486013e73a7a3364381ddcd49f9019bbe74d019b22e866f43286f.smali",
-            "sha256": "4cb29333502486013e73a7a3364381ddcd49f9019bbe74d019b22e866f43286f"
+            "path": "metadata/profiles/shared/legacy121/providers/f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a.smali",
+            "sha256": "f44f08cf44ac77815e7f98f7c44adf468a8d4be64437eddede46e3c131562f8a"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/b3b7952bc4d8dd088163c3852d1b3750cf343ed18c288dd39919d5e757046ac8.smali",
-            "sha256": "b3b7952bc4d8dd088163c3852d1b3750cf343ed18c288dd39919d5e757046ac8"
+            "path": "metadata/profiles/shared/legacy121/providers/4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec.smali",
+            "sha256": "4ea397f81f5d817009c0aaecc68c0653880267d1af9aaf41b81545ff112da9ec"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/3b7e55878c922be33f8a06cd7d8bc4189066d910f2085bba5d57d17127863bc9.smali",
-            "sha256": "3b7e55878c922be33f8a06cd7d8bc4189066d910f2085bba5d57d17127863bc9"
+            "path": "metadata/profiles/shared/legacy121/providers/70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6.smali",
+            "sha256": "70c86dced06b5661c8eeb8805239961147451f0af9b6bd621fbb096f79e9dce6"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/0549d5f9fb917fb0675d9f87771da0d039e45c733f31b3b4340eb696b53ff5c5.smali",
-            "sha256": "0549d5f9fb917fb0675d9f87771da0d039e45c733f31b3b4340eb696b53ff5c5"
+            "path": "metadata/profiles/shared/legacy121/providers/ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687.smali",
+            "sha256": "ac91a5b58ac2a2ff2d1193070f046eb4ad80f48a45ce9ff79cc7b17e3f963687"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/d5fab591a1212048eede1e4eccc11fcd7c2b4aab331609071c9dd4f819196238.smali",
-            "sha256": "d5fab591a1212048eede1e4eccc11fcd7c2b4aab331609071c9dd4f819196238"
+            "path": "metadata/profiles/shared/legacy121/providers/ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d.smali",
+            "sha256": "ae0c26b1200bb2f5b083d31b29f473a3cce0dc7429d3ad2c41ed6e6a5f51892d"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/e5c5b5d9e7e2b5e6098953abea9bfdc924ce6aa3eb237fbe8d82e3ad0b85fa9c.smali",
-            "sha256": "e5c5b5d9e7e2b5e6098953abea9bfdc924ce6aa3eb237fbe8d82e3ad0b85fa9c"
+            "path": "metadata/profiles/shared/legacy121/providers/24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad.smali",
+            "sha256": "24615875b1843a2755b5a29c44b9542d25c192757bd661523ba2acf9e71d84ad"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/150329019bba81a1ec01e1cd6af83a720b0c1ddeda3d47e6148b5a6248b5c9f7.smali",
-            "sha256": "150329019bba81a1ec01e1cd6af83a720b0c1ddeda3d47e6148b5a6248b5c9f7"
+            "path": "metadata/profiles/shared/legacy121/providers/bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de.smali",
+            "sha256": "bcb1f3a3bd2c298147eee0b74be94f32702d291cdcade8c47ee46f1e425986de"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/5cbc4e71d7dec9fc007b3fae14421be17bb2b325526acb369c1301bf0e2055ad.smali",
-            "sha256": "5cbc4e71d7dec9fc007b3fae14421be17bb2b325526acb369c1301bf0e2055ad"
+            "path": "metadata/profiles/shared/legacy121/providers/2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1.smali",
+            "sha256": "2ab1bb738d9086e10d1e7925b6355bc75c848f86bfc809f26b9fab68331697b1"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/9b1e52b3c465d737c13e3f84436f3279ae7060ef8c1f36b0c279d2d6d89344e3.smali",
-            "sha256": "9b1e52b3c465d737c13e3f84436f3279ae7060ef8c1f36b0c279d2d6d89344e3"
+            "path": "metadata/profiles/shared/legacy121/providers/7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167.smali",
+            "sha256": "7d4b0bd66ba529945f30f344d3667c02800e02ad73f243db56f6000e7cfad167"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/FullScreenManager.smali",
+          "source": {
+            "path": "metadata/profiles/full/legacy121/hosts/FullScreenManager.smali",
+            "sha256": "0b9591c78c24e675342f81415ecb9f76d9d23ad28c90e33e7c73597a226fbeff"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$1.smali",
+          "source": {
+            "path": "metadata/profiles/shared/legacy121/providers/51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d.smali",
+            "sha256": "51eeeae52fac5a23dcc48d9ec0c070095d2b9b8ab9e28a84e03216a503a3324d"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Curve.smali",
+          "source": {
+            "path": "metadata/profiles/shared/legacy121/providers/cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5.smali",
+            "sha256": "cf3b0cb7ac379301cdd7dd4c87cdc9d0bafa62c91a91f2e153369c2d64ebaed5"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow$Frame.smali",
+          "source": {
+            "path": "metadata/profiles/shared/legacy121/providers/2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69.smali",
+            "sha256": "2aa3e4d3c3b97c4a6173c818f7c19aca40e44bb401103fd617ee732c7a36ed69"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes3/com/hozonauto/multiwindow/sr/LaneRibbonShadow.smali",
+          "source": {
+            "path": "metadata/profiles/shared/legacy121/providers/4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc.smali",
+            "sha256": "4af39ba141d2a7da867bf7a7a614a4b4549c3a54cd2a93a667224571da358edc"
+          }
+        },
+        {
+          "targetPath": "src/legacy121-full/java/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+          "source": {
+            "path": "metadata/profiles/full/legacy121/l-delivery-diagnostic-preparation/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+            "sha256": "dc30f495f087b9a82b890efd4271e89e93fce1177295a26b48142ede28f8ff7f"
           }
         }
       ],
@@ -2200,15 +2221,15 @@
       "profileId": "sr-sample",
       "changes": {
         "path": "metadata/profiles/sr/legacy121/changes.json",
-        "sha256": "9a38097723f4334a1dc328368ca510c15bc883486ed545d607a15c8c49428575"
+        "sha256": "2a10421af28a2f5ca15c2e7c0d8ef65ee30304e430ba3635400cbd6db26a72cb"
       },
       "components": {
         "path": "metadata/profiles/sr/legacy121/COMPONENTS.json",
-        "sha256": "d48485a326eeb5ef480eb76ffa338accff2db348bec7a4c53ffa459ba4875542"
+        "sha256": "8c3ea568f47732fad9bc0e0345eddd4f00d40a54a9fb60968696681c2f79ad05"
       },
       "generatedTargets": {
         "path": "metadata/profiles/sr/legacy121/generated-target-map.json",
-        "sha256": "dfab6aaa9b48b8a7e64d3df2492dfbe0711dec9e8fe7c9a59dc4f8fe5044cd6b"
+        "sha256": "7cdf1a090615838ff54ebe7a2816f0d6ca358ad0d2354d1bd4119d62f4270223"
       },
       "config": {
         "path": "metadata/profiles/sr/legacy121/config.json",
@@ -2216,7 +2237,7 @@
       },
       "plan": {
         "path": "metadata/profiles/sr/legacy121/plan.json",
-        "sha256": "56a51682a4844d0f57a9d6a76a813ccda505e076d5c698da188357d2c0059477"
+        "sha256": "8878626af7f28ac1b190ed8cf7478d55869e4afeb6a6b63a75b80bd98b9cc1a2"
       },
       "aep": {
         "path": "metadata/profiles/sr/legacy121/aep.release-firmware-corrected.json",
@@ -2240,8 +2261,8 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/NamingModeClickListener.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01.smali",
-            "sha256": "1bedc88f1a101350f715aa6c7208618f92deefbb47bfee1dc7fe9bd7c21dad01"
+            "path": "metadata/profiles/shared/legacy121/providers/952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8.smali",
+            "sha256": "952f171c2a00c7e11ffdf7ba6015fe95a863874a330666190de98afc4a2d84d8"
           }
         },
         {
@@ -2254,8 +2275,8 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestReceiver.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/hosts/RoadTestReceiver.smali",
-            "sha256": "b265fb7f5bcc0bc3aadaeab6722eeba148b50896a1a063040d7d087903515686"
+            "path": "metadata/profiles/shared/legacy121/providers/0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a.smali",
+            "sha256": "0e1afc0613de7c3b20ac76a797bb8cf6081a97937a2b0031bcd635170610e53a"
           }
         },
         {
@@ -2569,120 +2590,127 @@
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/7bb46c1dfa43089de3493daa6b418313008a1ee0105aa3fe2950b9071c880b9e.smali",
-            "sha256": "7bb46c1dfa43089de3493daa6b418313008a1ee0105aa3fe2950b9071c880b9e"
+            "path": "metadata/profiles/shared/legacy121/providers/9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
+            "sha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/fbafad11eb51bc5aaea53ed676dfa0c734f5f6bc521b24d25b5df343d471796e.smali",
-            "sha256": "fbafad11eb51bc5aaea53ed676dfa0c734f5f6bc521b24d25b5df343d471796e"
+            "path": "metadata/profiles/shared/legacy121/providers/f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
+            "sha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/b5702f3d552b7e79e8e5c0fc59da343a757c11391a83705b12e5a01f8c53b452.smali",
-            "sha256": "b5702f3d552b7e79e8e5c0fc59da343a757c11391a83705b12e5a01f8c53b452"
+            "path": "metadata/profiles/shared/legacy121/providers/dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
+            "sha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/36c282635b933152029fae6b3265f352baf557fb8d2bd4d8a16c439bd1b1c19e.smali",
-            "sha256": "36c282635b933152029fae6b3265f352baf557fb8d2bd4d8a16c439bd1b1c19e"
+            "path": "metadata/profiles/shared/legacy121/providers/16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
+            "sha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/e6cdb4f64fc6afe58f8f19567f3fbae4430a9e0c65b4434ec84e2fde4fdd7375.smali",
-            "sha256": "e6cdb4f64fc6afe58f8f19567f3fbae4430a9e0c65b4434ec84e2fde4fdd7375"
+            "path": "metadata/profiles/shared/legacy121/providers/f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
+            "sha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/11817d1e7880460b8461ef80e4d77d8e4b47f180638eeee9fd18aba210b55ce6.smali",
-            "sha256": "11817d1e7880460b8461ef80e4d77d8e4b47f180638eeee9fd18aba210b55ce6"
+            "path": "metadata/profiles/shared/legacy121/providers/1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
+            "sha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/bd51f214081561fe9b0f39635a476b4a9d4e5864eae25942b435169020b90599.smali",
-            "sha256": "bd51f214081561fe9b0f39635a476b4a9d4e5864eae25942b435169020b90599"
+            "path": "metadata/profiles/shared/legacy121/providers/3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
+            "sha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/901b20db1dc60eb9b5c2a528bc4ed1cff33b4c91ec0c86613908c5657b71de8a.smali",
-            "sha256": "901b20db1dc60eb9b5c2a528bc4ed1cff33b4c91ec0c86613908c5657b71de8a"
+            "path": "metadata/profiles/shared/legacy121/providers/10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
+            "sha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/4cb29333502486013e73a7a3364381ddcd49f9019bbe74d019b22e866f43286f.smali",
-            "sha256": "4cb29333502486013e73a7a3364381ddcd49f9019bbe74d019b22e866f43286f"
+            "path": "metadata/profiles/shared/legacy121/providers/9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
+            "sha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/b3b7952bc4d8dd088163c3852d1b3750cf343ed18c288dd39919d5e757046ac8.smali",
-            "sha256": "b3b7952bc4d8dd088163c3852d1b3750cf343ed18c288dd39919d5e757046ac8"
+            "path": "metadata/profiles/shared/legacy121/providers/438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
+            "sha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/3b7e55878c922be33f8a06cd7d8bc4189066d910f2085bba5d57d17127863bc9.smali",
-            "sha256": "3b7e55878c922be33f8a06cd7d8bc4189066d910f2085bba5d57d17127863bc9"
+            "path": "metadata/profiles/shared/legacy121/providers/b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
+            "sha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/0549d5f9fb917fb0675d9f87771da0d039e45c733f31b3b4340eb696b53ff5c5.smali",
-            "sha256": "0549d5f9fb917fb0675d9f87771da0d039e45c733f31b3b4340eb696b53ff5c5"
+            "path": "metadata/profiles/shared/legacy121/providers/d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
+            "sha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/d5fab591a1212048eede1e4eccc11fcd7c2b4aab331609071c9dd4f819196238.smali",
-            "sha256": "d5fab591a1212048eede1e4eccc11fcd7c2b4aab331609071c9dd4f819196238"
+            "path": "metadata/profiles/shared/legacy121/providers/049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
+            "sha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/e5c5b5d9e7e2b5e6098953abea9bfdc924ce6aa3eb237fbe8d82e3ad0b85fa9c.smali",
-            "sha256": "e5c5b5d9e7e2b5e6098953abea9bfdc924ce6aa3eb237fbe8d82e3ad0b85fa9c"
+            "path": "metadata/profiles/shared/legacy121/providers/3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
+            "sha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/150329019bba81a1ec01e1cd6af83a720b0c1ddeda3d47e6148b5a6248b5c9f7.smali",
-            "sha256": "150329019bba81a1ec01e1cd6af83a720b0c1ddeda3d47e6148b5a6248b5c9f7"
+            "path": "metadata/profiles/shared/legacy121/providers/77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
+            "sha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/5cbc4e71d7dec9fc007b3fae14421be17bb2b325526acb369c1301bf0e2055ad.smali",
-            "sha256": "5cbc4e71d7dec9fc007b3fae14421be17bb2b325526acb369c1301bf0e2055ad"
+            "path": "metadata/profiles/shared/legacy121/providers/c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
+            "sha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41"
           }
         },
         {
           "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
           "source": {
-            "path": "metadata/profiles/shared/legacy121/providers/9b1e52b3c465d737c13e3f84436f3279ae7060ef8c1f36b0c279d2d6d89344e3.smali",
-            "sha256": "9b1e52b3c465d737c13e3f84436f3279ae7060ef8c1f36b0c279d2d6d89344e3"
+            "path": "metadata/profiles/shared/legacy121/providers/d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
+            "sha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a"
+          }
+        },
+        {
+          "targetPath": "target/decoded/smali_classes2/com/hozonauto/multiwindow/map/nav/fault/FullScreenManager.smali",
+          "source": {
+            "path": "metadata/profiles/sr/legacy121/hosts/FullScreenManager.smali",
+            "sha256": "0b9591c78c24e675342f81415ecb9f76d9d23ad28c90e33e7c73597a226fbeff"
           }
         }
       ],
@@ -6681,14 +6709,14 @@
     {
       "originalPath": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/plan.json",
       "source": {
-        "path": "metadata/profiles/full/legacy121/plan.json",
+        "path": "metadata/profiles/shared/legacy121/source/preimages/full-plan-805b8c3023854c74.json",
         "sha256": "805b8c3023854c7422aff6b9574d9cc36f092643108319ef1a3dff56f1da43d0"
       }
     },
     {
       "originalPath": "E:/muwindown/.work/version-portability/metadata/full-package-managed-inputs/r121/changes.json",
       "source": {
-        "path": "metadata/profiles/full/legacy121/changes.json",
+        "path": "metadata/profiles/shared/legacy121/source/preimages/full-changes-be06ce1c090f260f.json",
         "sha256": "be06ce1c090f260f2ba074c89371468b8b7be960dc9089a57754412774863446"
       }
     },
@@ -7080,14 +7108,14 @@
     {
       "originalPath": "E:/muwindown/.work/sr-diagnostic/control/metadata/package-managed-inputs/r121-sr/plan.json",
       "source": {
-        "path": "metadata/profiles/sr/legacy121/plan.json",
+        "path": "metadata/profiles/shared/legacy121/source/preimages/sr-plan-56a51682a4844d0f.json",
         "sha256": "56a51682a4844d0f57a9d6a76a813ccda505e076d5c698da188357d2c0059477"
       }
     },
     {
       "originalPath": "E:/muwindown/.work/sr-diagnostic/control/metadata/package-managed-inputs/r121-sr/changes.json",
       "source": {
-        "path": "metadata/profiles/sr/legacy121/changes.json",
+        "path": "metadata/profiles/shared/legacy121/source/preimages/sr-changes-9a38097723f4334a.json",
         "sha256": "9a38097723f4334a1dc328368ca510c15bc883486ed545d607a15c8c49428575"
       }
     },
@@ -7234,7 +7262,7 @@
     {
       "originalPath": "E:/muwindown/.work/sr-first-button-source-r2-20261128/connection-fix/available/LegacySrUiConnection.raw-bound.java",
       "source": {
-        "path": "metadata/profiles/shared/legacy121/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "path": "metadata/profiles/shared/legacy121/source/preimages/LegacySrUiConnection.de0df08739d26cd122033ee567665e6a1afcc13097c1c128c25eaf79039844c7.java",
         "sha256": "de0df08739d26cd122033ee567665e6a1afcc13097c1c128c25eaf79039844c7"
       }
     },
@@ -7264,6 +7292,132 @@
       "source": {
         "path": "metadata/profiles/shared/legacy121/providers/910885045f6def683d2f2f72c0459c8274faa68e77d3be8fd3f49eeab01bbb05.java",
         "sha256": "910885045f6def683d2f2f72c0459c8274faa68e77d3be8fd3f49eeab01bbb05"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/HozonMultiWindow-app-enhance/metadata/profiles/shared/legacy121/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/source/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.java",
+        "sha256": "ae44e767ec022da0fc484f547bd5bcb0021da586bfe57b6a66e6e191b4fd278c"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e.smali",
+        "sha256": "9c13fd91661f851d76bad0a77915a759b89feaff1d6628dea28709ac0b6f988e"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$1.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec.smali",
+        "sha256": "f540702f4d085e9cd7a465cfefe119a463d7d86c5078ec8a80e29bd4b6bdb1ec"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$10.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760.smali",
+        "sha256": "dd87c2a44db8235239a9912f2a1e7faa8b493ec8a0ac64953b3edb306a249760"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$11.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11.smali",
+        "sha256": "16f142788e4b22f585cb54c558b611978968cebe7bf9b5714617bd55b7e71d11"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$2.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a.smali",
+        "sha256": "f8e0a29865199e4550e8a5c75b66fff15f134c49b3e77af06d5d280380d1403a"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$3.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58.smali",
+        "sha256": "1264bc30a5ac38d3af4acdf3aac68f8292fc5e27c06341c8f3266425e5808d58"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$4.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063.smali",
+        "sha256": "3e183be515bcfc4bd5f45f3271f6a4b3e53d4aa75a7aef54d4dde1c1c1268063"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$5.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792.smali",
+        "sha256": "10137fd7f22c9e0aeebece79b823c13df9a8b839dbfeb4f12f26cdff57f11792"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$6.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33.smali",
+        "sha256": "9340dcfff08a1274484c7256da1c7cceda1af93a2689c3227713db70e4980a33"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$7.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02.smali",
+        "sha256": "438cc1a1f8614aa7012be958d2e2060d491edef0de3505c42b04b198c6244e02"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$8.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f.smali",
+        "sha256": "b23579cf507defa88158e102772c0003e2b9654e655567c1e1038e656514458f"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$9.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3.smali",
+        "sha256": "d7c82e27091b3ac0fb93f892a4936ee073369323e8a2d825cd897d55c2a5f5d3"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07.smali",
+        "sha256": "049d65aa62cbd4690214164cac8a4bcb60265ea862f1e5161d3bd8fae5ad1a07"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011.smali",
+        "sha256": "3561c587a624d2edbf0cc852b0f198143ba09fecc450cd930b488e1d00bc1011"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$1$1.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf.smali",
+        "sha256": "77b0fda9a4479d2dbb5d56e1b026c30f2b1486628fdca19af2a4678c5be4ebbf"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Link$2.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41.smali",
+        "sha256": "c0bd5e9727494ecea6f5c04a43c7ef9c00b0161b601f7ac8b835db9c50f05a41"
+      }
+    },
+    {
+      "originalPath": "E:/muwindown/.work/desktop-statusbar-parity/_patch-build/connection-smali/com/hozonauto/multiwindow/roadtest/LegacySrUiConnection$Request.smali",
+      "source": {
+        "path": "metadata/profiles/shared/legacy121/providers/d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a.smali",
+        "sha256": "d7b6dfe2212541b2fcf102e077af44d16057541fc6408492cff609122704bf5a"
       }
     }
   ]

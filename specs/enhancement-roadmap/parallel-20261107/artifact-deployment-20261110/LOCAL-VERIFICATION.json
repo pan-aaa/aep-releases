@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "publicFilesVerified": 6,
+  "localArtifactCommit": "10d6ade7e385a9d49ed61537baf3c43d2d3c2fa9",
+  "remoteArtifactCommit": "6219a0a0acf47c960683810fc2e106eb6e03c811",
+  "remoteDeploymentComplete": false,
+  "sourcePushExecuted": false,
+  "archiveRestoredFilesVerified": 16,
+  "inventoryFiles": 1136461,
+  "inventoryCompressedReadbackMatched": true,
+  "freezeFileUnchanged": true,
+  "sourceIndexEmptyAtVerification": true,
+  "sourceOriginUnchanged": true,
+  "projectDataDeleted": false,
+  "manifestFiles": 59,
+  "unitTestsRun": false,
+  "limits": [
+    "Checks validate this delivery; full live production input hashes and all external references are not reaudited."
+  ]
+}

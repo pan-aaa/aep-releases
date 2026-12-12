@@ -1,0 +1,92 @@
+[
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\oem-dex\\classes.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\oem-smali\\classes"
+    ],
+    "returncode": 0,
+    "stdout": "classes=5502\n",
+    "stderr": "",
+    "dex_sha256": "83688350f9312d8a7f619262050e05c7e8b4a7050611f122c33aa9c61333ba27",
+    "output": "evidence/oem-smali/classes"
+  },
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\oem-dex\\classes2.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\oem-smali\\classes2"
+    ],
+    "returncode": 0,
+    "stdout": "classes=762\n",
+    "stderr": "",
+    "dex_sha256": "4133a2f370fb22f11453fc6b8b14224bf329401dc8c58a44c3f0ccc43bb0274c",
+    "output": "evidence/oem-smali/classes2"
+  },
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\oem-dex\\classes3.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\oem-smali\\classes3"
+    ],
+    "returncode": 0,
+    "stdout": "classes=4831\n",
+    "stderr": "",
+    "dex_sha256": "36dc723027e93dde5a65bf3b5cbdc814e8b197fb0f70abc248ef3631a2f8b592",
+    "output": "evidence/oem-smali/classes3"
+  },
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\zhayou-dex\\classes.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\zhayou-smali\\classes"
+    ],
+    "returncode": 0,
+    "stdout": "classes=3158\n",
+    "stderr": "",
+    "dex_sha256": "b1a4111c81e168e76fa4747b35c742f205894f69e60bb5606a86ad616e5addb1",
+    "output": "evidence/zhayou-smali/classes"
+  },
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\zhayou-dex\\classes2.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\zhayou-smali\\classes2"
+    ],
+    "returncode": 0,
+    "stdout": "classes=7546\n",
+    "stderr": "",
+    "dex_sha256": "08fdf5e8ec16969f6d08eb607378aca1d295b9770f702baa31167d8b6b78626c",
+    "output": "evidence/zhayou-smali/classes2"
+  },
+  {
+    "cmd": [
+      "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "-cp",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\tools;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "RuntimeDex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\inputs\\zhayou-dex\\classes3.dex",
+      "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\neta-selected-observation-research-20261112\\evidence\\zhayou-smali\\classes3"
+    ],
+    "returncode": 0,
+    "stdout": "classes=685\n",
+    "stderr": "",
+    "dex_sha256": "e93dcb0adf28a9d0386d5dea1c703ed1cdf3bccbe7ba520ed83eee119196800f",
+    "output": "evidence/zhayou-smali/classes3"
+  }
+]

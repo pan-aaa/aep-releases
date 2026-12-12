@@ -1,0 +1,218 @@
+[
+  {
+    "owner": "Lm44;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1112319,
+    "lines": 4030,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/m44.txt",
+    "sha256": "3536aee23f2a992e277b1ce7656bbad6228cbd690d1b1aa006f84d353236638c"
+  },
+  {
+    "owner": "Lio/neta/music/MyMusicApp;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1337626,
+    "lines": 1680,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/io/neta/music/MyMusicApp.txt",
+    "sha256": "1058d9575b22a72265487e0d0d85c81c2a838a97a4758dcc5b423b1d45fee2a6"
+  },
+  {
+    "owner": "Lrn;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1347819,
+    "lines": 2744,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/rn.txt",
+    "sha256": "d41afd763eb6e0d7fbc8d459cdbc83c90e451193ad4960b4cd2fbb9872fc8106"
+  },
+  {
+    "owner": "Lmu6;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1354479,
+    "lines": 1702,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/mu6.txt",
+    "sha256": "0d2acb92437a5034bc324da5b9108ba8f74bc6026601daf55937ce0165345660"
+  },
+  {
+    "owner": "Lur5;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1508641,
+    "lines": 19365,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/ur5.txt",
+    "sha256": "957d324cedbab2a78809133732e1257094908e2a7a140b1fc5d5ecac48892a45"
+  },
+  {
+    "owner": "Lio/neta/music/playback/PlaybackService;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1687721,
+    "lines": 2076,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/io/neta/music/playback/PlaybackService.txt",
+    "sha256": "4af5c8af8f721808856a29560edceb72894cd7c0e3a60748db125f587f8e9868"
+  },
+  {
+    "owner": "Lxf5;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1707824,
+    "lines": 4506,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/xf5.txt",
+    "sha256": "7155738e2a1a7ee6ed0475daafb32159738c602b8b6da7e783bcc38ad3575899"
+  },
+  {
+    "owner": "Ls0;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 1964646,
+    "lines": 1017,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/s0.txt",
+    "sha256": "b78c49ee35897c582ee133adf740586a857c2aa50628a5908ca9be7fce0ea18f"
+  },
+  {
+    "owner": "Lvh6;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes-all-dexdump.txt",
+    "startLine": 2067055,
+    "lines": 560,
+    "snapshot": "evidence/neta-dex/zhayou-classes-all-dexdump/vh6.txt",
+    "sha256": "70de5cf49a8bae486fedd4491c5b0df5cfdb6923718925a76b367f4f87c38a1a"
+  },
+  {
+    "owner": "La05;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 1342,
+    "lines": 1264,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/a05.txt",
+    "sha256": "b4cde443a716eeabbe8ef3c94332a048a0bfa2c7fb9e7aa13ba38ab0c3d73b6d"
+  },
+  {
+    "owner": "Lc32;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 291540,
+    "lines": 3384,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/c32.txt",
+    "sha256": "126eaaa6b92aa7db4d77b0df0dcf80e8cf552ea71836a26b735008e834478d4b"
+  },
+  {
+    "owner": "Lfp4;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 871830,
+    "lines": 495,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/fp4.txt",
+    "sha256": "673bba614be2ba22c3fdfcd9e2e8ec0f5cb33b4d90040d77a96434a050f1ba3a"
+  },
+  {
+    "owner": "Lgu5;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 1067477,
+    "lines": 9507,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/gu5.txt",
+    "sha256": "f055ee75f7664d07165aefd00f5372469e2e7a7d2413dcc19742d6595b1ffdc0"
+  },
+  {
+    "owner": "Ljp4;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 1537187,
+    "lines": 118,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/jp4.txt",
+    "sha256": "922649956c25b3b22fd612f7701f4c3c7dd39daa7c8d8939e2a27c299126ee71"
+  },
+  {
+    "owner": "Lkp4;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 1707144,
+    "lines": 3813,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/kp4.txt",
+    "sha256": "3f69d5aba65d01b13882a5c4f0a83ddbc6212d92330d842debf2336732009b37"
+  },
+  {
+    "owner": "Lme;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2062609,
+    "lines": 1109,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/me.txt",
+    "sha256": "42792b222f04c962b821f1d8b56b00b07f1d75624fc7d8f572f0dba1e18db380"
+  },
+  {
+    "owner": "Lnf1;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2215978,
+    "lines": 3875,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/nf1.txt",
+    "sha256": "03d398d15dc6c7c91695e0b3b4186e0c39ec8a3e0468c778a51c3d654c3107c5"
+  },
+  {
+    "owner": "Loc6;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2328987,
+    "lines": 10334,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/oc6.txt",
+    "sha256": "8c89b5d9764c44b182774dc308d791d8178261f26551464102fa26f563efe3b8"
+  },
+  {
+    "owner": "Loj2;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2353169,
+    "lines": 2084,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/oj2.txt",
+    "sha256": "cdeef6385816c7f163fa175e60571e2548d70a794218d8ca9b8323b7650ec20c"
+  },
+  {
+    "owner": "Lrn8;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2796105,
+    "lines": 708,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/rn8.txt",
+    "sha256": "0b54c5840e69f9075e4e28ea59bc245a4bd247bcd2530ee6e502063e74bec194"
+  },
+  {
+    "owner": "Lso;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 2972124,
+    "lines": 789,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/so.txt",
+    "sha256": "6d81a0b8a8459a1eeaab74fa4b18eae8bec476ba06ef92a12d4bd685a03ac6a9"
+  },
+  {
+    "owner": "Lty4;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3156951,
+    "lines": 10397,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/ty4.txt",
+    "sha256": "ac22ff129e00a353e1821485379b8556a0712a0c45ea73850d6a842221086596"
+  },
+  {
+    "owner": "Lur;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3279217,
+    "lines": 431,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/ur.txt",
+    "sha256": "b0603da3a3ec913a2af344fe3e61ee9e0103957ed466602e046bd42493e8663c"
+  },
+  {
+    "owner": "Lvu0;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3419495,
+    "lines": 621,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/vu0.txt",
+    "sha256": "844a7da415047545a5eedde0803736442cb7edf334905a9d477264726ad8e645"
+  },
+  {
+    "owner": "Lxa6;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3588979,
+    "lines": 309,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/xa6.txt",
+    "sha256": "36900c67bae7ca6b984ecfe7a2149fd63de6b52e5b9e3c9ea1fec8e9ff0203e4"
+  },
+  {
+    "owner": "Lxh6;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3608506,
+    "lines": 1140,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/xh6.txt",
+    "sha256": "4444f93218250304c541c79483b97c75d5c4aea4cd727dec02e26664e683b2da"
+  },
+  {
+    "owner": "Lzr5;",
+    "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\paused-lyrics-zhayou-research-20261110\\.local\\zhayou-classes2-all-dexdump.txt",
+    "startLine": 3862552,
+    "lines": 889,
+    "snapshot": "evidence/neta-dex/zhayou-classes2-all-dexdump/zr5.txt",
+    "sha256": "616e3f4906a6bc168468132cc41c260bffdca8c916a53346603cb556e11838c2"
+  }
+]

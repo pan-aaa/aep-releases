@@ -1,0 +1,19 @@
+{
+  "started": "2026-12-07T19:51:39.5389310+08:00",
+  "ended": "2026-12-07T19:52:38.1767741+08:00",
+  "argv": [
+    "-jar",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+    "d",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "-o",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\decoded",
+    "-p",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\framework"
+  ],
+  "childExit": 0,
+  "stdout": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\reference-decode.stdout.raw.log",
+  "stderr": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\reference-decode.stderr.raw.log",
+  "referenceOutput": "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\decoded",
+  "temp": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\tmp"
+}

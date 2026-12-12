@@ -1,0 +1,13 @@
+{
+  "reviewer": "/root/perf_review",
+  "recordedBy": "/root",
+  "findings": [],
+  "scope": [
+    "FINAL-RECEPTION.json",
+    "build/final/entry exit status",
+    "ADJACENT-COMPARISON.json",
+    "docs/performance-v230-local-release.md"
+  ],
+  "reviewerConclusion": "四份文件一致：V2.0.30 接收状态为本地包验证通过、运行验证待完成；build/final/entry 退出码均为 0；ZIP 差异为 5 项、3106 项不变；文档明确尚未实车验证，未夸大为卡顿已解决。",
+  "runtimeVerified": false
+}

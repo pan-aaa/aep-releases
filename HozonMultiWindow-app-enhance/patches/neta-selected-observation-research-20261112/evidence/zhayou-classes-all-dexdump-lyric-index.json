@@ -1,0 +1,602 @@
+[
+  {
+    "line": 1112351,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "0014: const-string v9, \"android.media.metadata.ALBUM_ARTIST\" // string@36fb"
+  },
+  {
+    "line": 1112354,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "001a: const-string v12, \"android.media.metadata.ALBUM_ART\" // string@36fa"
+  },
+  {
+    "line": 1112355,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "001c: const-string v13, \"android.media.metadata.ALBUM_ART_URI\" // string@36fc"
+  },
+  {
+    "line": 1112363,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "002c: const-string v21, \"android.media.metadata.MEDIA_ID\" // string@370e"
+  },
+  {
+    "line": 1112369,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "0038: const-string v27, \"android.media.metadata.TITLE\" // string@3712"
+  },
+  {
+    "line": 1112370,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "003a: const-string v28, \"android.media.metadata.ARTIST\" // string@36fe"
+  },
+  {
+    "line": 1112371,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "003c: const-string v29, \"android.media.metadata.DURATION\" // string@370c"
+  },
+  {
+    "line": 1112372,
+    "owner": "Lm44;",
+    "method": "<clinit>",
+    "text": "003e: const-string v30, \"android.media.metadata.ALBUM\" // string@36f9"
+  },
+  {
+    "line": 1112671,
+    "owner": "Lm44;",
+    "method": "c",
+    "text": "0002: const-string v0, \"android.media.metadata.DURATION\" // string@370c"
+  },
+  {
+    "line": 1113012,
+    "owner": "Lm44;",
+    "method": "f",
+    "text": "00c2: const-string v12, \"android.media.metadata.ALBUM_ARTIST\" // string@36fb"
+  },
+  {
+    "line": 1113019,
+    "owner": "Lm44;",
+    "method": "f",
+    "text": "00cf: const-string v12, \"android.media.metadata.TITLE\" // string@3712"
+  },
+  {
+    "line": 1113026,
+    "owner": "Lm44;",
+    "method": "f",
+    "text": "00da: const-string v12, \"android.media.metadata.ALBUM\" // string@36f9"
+  },
+  {
+    "line": 1113066,
+    "owner": "Lm44;",
+    "method": "f",
+    "text": "011a: const-string v12, \"android.media.metadata.ARTIST\" // string@36fe"
+  },
+  {
+    "line": 1114147,
+    "owner": "Lm44;",
+    "method": "j",
+    "text": "004d: const-string v5, \"android.media.metadata.TITLE\" // string@3712"
+  },
+  {
+    "line": 1114157,
+    "owner": "Lm44;",
+    "method": "j",
+    "text": "005f: const-string v1, \"android.media.metadata.ARTIST\" // string@36fe"
+  },
+  {
+    "line": 1114161,
+    "owner": "Lm44;",
+    "method": "j",
+    "text": "0067: const-string v1, \"android.media.metadata.ALBUM\" // string@36f9"
+  },
+  {
+    "line": 1114165,
+    "owner": "Lm44;",
+    "method": "j",
+    "text": "006f: const-string v1, \"android.media.metadata.ALBUM_ARTIST\" // string@36fb"
+  },
+  {
+    "line": 1114175,
+    "owner": "Lm44;",
+    "method": "j",
+    "text": "0083: const-string v1, \"android.media.metadata.DURATION\" // string@370c"
+  },
+  {
+    "line": 1114597,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "0006: const-string v1, \"android.media.metadata.MEDIA_ID\" // string@370e"
+  },
+  {
+    "line": 1114604,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "0015: const-string v4, \"android.media.metadata.TITLE\" // string@3712"
+  },
+  {
+    "line": 1114620,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "0039: const-string v4, \"android.media.metadata.ARTIST\" // string@36fe"
+  },
+  {
+    "line": 1114624,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "0042: const-string v4, \"android.media.metadata.ALBUM\" // string@36f9"
+  },
+  {
+    "line": 1114628,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "004b: const-string v4, \"android.media.metadata.ALBUM_ARTIST\" // string@36fb"
+  },
+  {
+    "line": 1114655,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "0086: const-string v7, \"android.media.metadata.ALBUM_ART_URI\" // string@36fc"
+  },
+  {
+    "line": 1114666,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "009f: const-string v7, \"android.media.metadata.ALBUM_ART\" // string@36fa"
+  },
+  {
+    "line": 1114690,
+    "owner": "Lm44;",
+    "method": "k",
+    "text": "00d2: const-string v7, \"android.media.metadata.DURATION\" // string@370c"
+  },
+  {
+    "line": 1175385,
+    "owner": "Lf15;",
+    "method": "e",
+    "text": "003d: const-string v4, \"android.media.metadata.DURATION\" // string@370c"
+  },
+  {
+    "line": 1349915,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "0057: const-string v1, \", thirdPartyLyrics=\" // string@053a"
+  },
+  {
+    "line": 1349934,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "0083: const-string v2, \", lyricsBackground=\" // string@0447"
+  },
+  {
+    "line": 1349940,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "0091: const-string v1, \", notificationLyrics=\" // string@0478"
+  },
+  {
+    "line": 1349993,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "0114: const-string v1, \", lyricStage=\" // string@0444"
+  },
+  {
+    "line": 1349997,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "011e: const-string v1, \", lyricText=\" // string@0445"
+  },
+  {
+    "line": 1350039,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "0184: const-string v1, \", lyricsFollowAppText=\" // string@0448"
+  },
+  {
+    "line": 1350043,
+    "owner": "Lrn;",
+    "method": "toString",
+    "text": "018e: const-string v1, \", lyricsFontScale=\" // string@0449"
+  },
+  {
+    "line": 1350604,
+    "owner": "Lsn;",
+    "method": "<clinit>",
+    "text": "000e: const-string v3, \"lyricMemoryStore\" // string@42c1"
+  },
+  {
+    "line": 1350605,
+    "owner": "Lsn;",
+    "method": "<clinit>",
+    "text": "0010: const-string v5, \"getLyricMemoryStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;\" // string@3d2f"
+  },
+  {
+    "line": 1350617,
+    "owner": "Lsn;",
+    "method": "<clinit>",
+    "text": "0027: const-string v0, \"lyric_memory\" // string@42c3"
+  },
+  {
+    "line": 1355959,
+    "owner": "Lmu6;",
+    "method": "toString",
+    "text": "0010: const-string v2, \", lyrics=\" // string@0446"
+  },
+  {
+    "line": 1357425,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0130: const-string v1, \"lyrics_follow_app_text\" // string@42d4"
+  },
+  {
+    "line": 1357429,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0139: const-string v1, \"lyrics_font_scale\" // string@42d5"
+  },
+  {
+    "line": 1357461,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0181: const-string v1, \"lyrics_background\" // string@42d3"
+  },
+  {
+    "line": 1357465,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "018a: const-string v1, \"notification_lyrics\" // string@445c"
+  },
+  {
+    "line": 1357469,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0193: const-string v1, \"third_party_lyrics\" // string@4b06"
+  },
+  {
+    "line": 1357545,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "023e: const-string v1, \"lyric_visualizer\" // string@42ca"
+  },
+  {
+    "line": 1357549,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0247: const-string v1, \"lyric_visualizer_auto\" // string@42cb"
+  },
+  {
+    "line": 1357553,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0250: const-string v1, \"lyric_tempo_rules\" // string@42c8"
+  },
+  {
+    "line": 1357557,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0259: const-string v1, \"lyric_visualizer_pins\" // string@42ce"
+  },
+  {
+    "line": 1357561,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0262: const-string v1, \"lyric_visualizer_memory\" // string@42cd"
+  },
+  {
+    "line": 1357565,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "026b: const-string v1, \"lyric_plugin_settings\" // string@42c4"
+  },
+  {
+    "line": 1357569,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0274: const-string v1, \"lyric_spectrum\" // string@42c5"
+  },
+  {
+    "line": 1357573,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "027d: const-string v1, \"lyric_subline\" // string@42c7"
+  },
+  {
+    "line": 1357577,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0286: const-string v1, \"lyric_visualizer_hint_seen\" // string@42cc"
+  },
+  {
+    "line": 1357581,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "028f: const-string v1, \"lyric_split_bilingual\" // string@42c6"
+  },
+  {
+    "line": 1357585,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "0298: const-string v1, \"lyric_traditional\" // string@42c9"
+  },
+  {
+    "line": 1357589,
+    "owner": "Ly28;",
+    "method": "<init>",
+    "text": "02a1: const-string v1, \"lyric_auto_romanize\" // string@42c2"
+  },
+  {
+    "line": 1368856,
+    "owner": "Leu;",
+    "method": "<clinit>",
+    "text": "0009: const-string v0, \"syllable-lyrics\" // string@4abc"
+  },
+  {
+    "line": 1368857,
+    "owner": "Leu;",
+    "method": "<clinit>",
+    "text": "000b: const-string v1, \"lyrics\" // string@42cf"
+  },
+  {
+    "line": 1383001,
+    "owner": "Leu;",
+    "method": "q",
+    "text": "005c: const-string v4, \"lyrics,albums\" // string@42d2"
+  },
+  {
+    "line": 1385007,
+    "owner": "Liu;",
+    "method": "<clinit>",
+    "text": "004b: const-string v7, \"https://api.zarz.moe/apple-music/lyrics\" // string@3f1c"
+  },
+  {
+    "line": 1385015,
+    "owner": "Liu;",
+    "method": "<clinit>",
+    "text": "005d: const-string v8, \"https://lyrics.paxsenix.org/apple-music/lyrics\" // string@3f4a"
+  },
+  {
+    "line": 1385023,
+    "owner": "Liu;",
+    "method": "<clinit>",
+    "text": "006f: const-string v9, \"https://api.amll.dev/v1/lyrics/get\" // string@3f09"
+  },
+  {
+    "line": 1402082,
+    "owner": "Lha2;",
+    "method": "n",
+    "text": "00c4: const-string v5, \"lyrics not found\" // string@42d1"
+  },
+  {
+    "line": 1416571,
+    "owner": "Lqc3;",
+    "method": "n",
+    "text": "007f: const-string v10, \"https://api.joox.com/web-fcgi-bin/web_lyric?\" // string@3f12"
+  },
+  {
+    "line": 1416633,
+    "owner": "Lqc3;",
+    "method": "n",
+    "text": "00f9: const-string v7, \"lyric not found or empty\" // string@42bf"
+  },
+  {
+    "line": 1453840,
+    "owner": "Len3;",
+    "method": "n",
+    "text": "00eb: const-string v9, \"http://lyrics.kugou.com/download?ver=1&client=pc&id=\" // string@3ed4"
+  },
+  {
+    "line": 1453869,
+    "owner": "Len3;",
+    "method": "n",
+    "text": "0124: const-string v5, \"lyrics content is empty\" // string@42d0"
+  },
+  {
+    "line": 1454710,
+    "owner": "Len3;",
+    "method": "n",
+    "text": "07a0: const-string v0, \"lyrics not found\" // string@42d1"
+  },
+  {
+    "line": 1464142,
+    "owner": "Lvv3;",
+    "method": "F",
+    "text": "0049: const-string v1, \"invalid kuwo newlyric payload\" // string@404e"
+  },
+  {
+    "line": 1464224,
+    "owner": "Lvv3;",
+    "method": "F",
+    "text": "00ea: const-string v9, \"invalid kuwo newlyric response\" // string@404f"
+  },
+  {
+    "line": 1474672,
+    "owner": "Lvv3;",
+    "method": "N",
+    "text": "005f: const-string v1, \"http://newlyric.kuwo.cn/newlyric.lrc?\" // string@3eee"
+  },
+  {
+    "line": 1475107,
+    "owner": "Lvv3;",
+    "method": "N",
+    "text": "03b9: const-string v0, \"kuwo newlyric content is empty\" // string@422b"
+  },
+  {
+    "line": 1475115,
+    "owner": "Lvv3;",
+    "method": "N",
+    "text": "03c7: const-string v1, \"invalid kuwo newlyric payload\" // string@404e"
+  },
+  {
+    "line": 1477397,
+    "owner": "Lvv3;",
+    "method": "P",
+    "text": "0170: const-string v13, \"failed to parse kuwo lyric JSON: \" // string@3b65"
+  },
+  {
+    "line": 1477404,
+    "owner": "Lvv3;",
+    "method": "P",
+    "text": "017e: const-string v13, \"failed to fetch kuwo lyric API: \" // string@3b61"
+  },
+  {
+    "line": 1502777,
+    "owner": "Lf95;",
+    "method": "n",
+    "text": "01a7: const-string v0, \"lyric url not found\" // string@42c0"
+  },
+  {
+    "line": 1524164,
+    "owner": "Lur5;",
+    "method": "n",
+    "text": "0090: const-string v2, \"https://music.163.com/weapi/song/lyric\" // string@3f59"
+  },
+  {
+    "line": 1524195,
+    "owner": "Lur5;",
+    "method": "n",
+    "text": "00c9: const-string v12, \"netease lyric api error: \" // string@43e5"
+  },
+  {
+    "line": 1524388,
+    "owner": "Lur5;",
+    "method": "n",
+    "text": "0249: const-string v11, \"lyric is empty or not found\" // string@42bd"
+  },
+  {
+    "line": 1577120,
+    "owner": "Lr27;",
+    "method": "n",
+    "text": "0186: const-string v4, \"GetPlayLyricInfo\" // string@0d37"
+  },
+  {
+    "line": 1577123,
+    "owner": "Lr27;",
+    "method": "n",
+    "text": "018d: const-string v4, \"music.musichallSong.PlayLyricInfo\" // string@438c"
+  },
+  {
+    "line": 1577952,
+    "owner": "Lr27;",
+    "method": "n",
+    "text": "07e7: const-string v0, \"lyric is empty or qrc decrypt failed\" // string@42be"
+  },
+  {
+    "line": 1577956,
+    "owner": "Lr27;",
+    "method": "n",
+    "text": "07ee: const-string v0, \"lyric is empty or not found\" // string@42bd"
+  },
+  {
+    "line": 1577966,
+    "owner": "Lr27;",
+    "method": "n",
+    "text": "0801: const-string v3, \"qq lyric api error code: \" // string@46bb"
+  },
+  {
+    "line": 1587272,
+    "owner": "Ls27;",
+    "method": "<clinit>",
+    "text": "0042: const-string v1, \"(?s)<Lyric_1[^>]*LyricContent=\\\"(.*?)\\\"\\\\s*/>\" // string@0273"
+  },
+  {
+    "line": 1598066,
+    "owner": "Lib7;",
+    "method": "n",
+    "text": "0092: const-string v8, \"lyric url not found\" // string@42c0"
+  },
+  {
+    "line": 1630106,
+    "owner": "Ljk8;",
+    "method": "n",
+    "text": "0466: const-string v2, \"failed to fetch lyric API: \" // string@3b62"
+  },
+  {
+    "line": 1711405,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "005d: const-string v1, \", lyricsBackground=\" // string@0447"
+  },
+  {
+    "line": 1711409,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "0067: const-string v1, \", notificationLyrics=\" // string@0478"
+  },
+  {
+    "line": 1711413,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "0071: const-string v1, \", thirdPartyLyrics=\" // string@053a"
+  },
+  {
+    "line": 1711453,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "00d5: const-string v1, \", lyricStage=\" // string@0444"
+  },
+  {
+    "line": 1711457,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "00df: const-string v1, \", lyricText=\" // string@0445"
+  },
+  {
+    "line": 1711583,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "0217: const-string v1, \", lyrics=\" // string@0446"
+  },
+  {
+    "line": 1711584,
+    "owner": "Lxf5;",
+    "method": "toString",
+    "text": "0219: const-string v2, \", lyricsKey=\" // string@044a"
+  },
+  {
+    "line": 1764897,
+    "owner": "Lm28;",
+    "method": "<clinit>",
+    "text": "000d: const-string v5, \"文字、布局、歌词字号、主题与配色\" // string@4dc8"
+  },
+  {
+    "line": 1764903,
+    "owner": "Lm28;",
+    "method": "<clinit>",
+    "text": "0019: const-string v12, \"封面形状、歌词背景与动画、律动与跟拍校准\" // string@4d71"
+  },
+  {
+    "line": 1764906,
+    "owner": "Lm28;",
+    "method": "<clinit>",
+    "text": "001f: const-string v8, \"Lyrics\" // string@2981"
+  },
+  {
+    "line": 1764908,
+    "owner": "Lm28;",
+    "method": "<clinit>",
+    "text": "0022: const-string v10, \"settings/lyrics\" // string@49a6"
+  },
+  {
+    "line": 1764991,
+    "owner": "Lm28;",
+    "method": "<clinit>",
+    "text": "00c4: const-string v20, \"扫描范围、封面歌词匹配与上传\" // string@4da7"
+  },
+  {
+    "line": 1766356,
+    "owner": "Lrp;",
+    "method": "toString",
+    "text": "0059: const-string v2, \", lyricsFollowAppText=\" // string@0448"
+  },
+  {
+    "line": 1766362,
+    "owner": "Lrp;",
+    "method": "toString",
+    "text": "0067: const-string v1, \", lyricsFontScale=\" // string@0449"
+  }
+]

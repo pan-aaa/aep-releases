@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-07 19:46:09 +08:00",
+  "workRoot": "E:/muwindown/s-hunter-fresh-20261207",
+  "allowedInputs": {
+    "future editable target": "target/decoded (not created)",
+    "input/original APK": "input/com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "input/original container": "input/com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.zip",
+    "L experience docs": "reference/l-experience/增强工程经验.md; reference/l-experience/界面与日志经验.md",
+    "future reference decode": "reference/decoded (not created)"
+  },
+  "excludedInputs": [
+    "E:/muwindown/哪吒S猎装/增强源码",
+    "E:/muwindown/哪吒S猎装/target",
+    "E:/muwindown/哪吒S猎装/metadata",
+    "E:/muwindown/哪吒S猎装/out",
+    "E:/muwindown/哪吒S猎装/.local",
+    "E:/muwindown/哪吒S猎装/记录",
+    "E:/muwindown/日志/猎装",
+    "E:/muwindown/.work/s-sr",
+    "E:/muwindown/HozonMultiWindow-app-enhance/target",
+    "E:/muwindown/HozonMultiWindow-app-enhance/.local",
+    "E:/muwindown/HozonMultiWindow-app-enhance/out"
+  ],
+  "tools": {
+    "python": "C:/Users/W/scoop/shims/python3.exe",
+    "java": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe",
+    "javac": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/javac.exe",
+    "aapt": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+    "apksigner": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+    "buildTools": "36.1.0",
+    "apktool": {
+      "path": "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+      "version": "2.12.1",
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa"
+    }
+  },
+  "actualExit": {
+    "aapt": 0,
+    "apksigner": 0,
+    "referenceDecode": 0
+  },
+  "status": "fresh input baseline only; no decode, target edits, metadata, author credentials, signing keystore, build, AEP, ADB or vehicle actions"
+}

@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T11:43:18.497995+08:00",
+  "scope": "16 already-received public study files only",
+  "manifest": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\artifact-storage-research-20261108\\RESEARCH-DELIVERY.json",
+  "manifestSha256": "08488c9e2a8240500d318e2097ab02bd293b2e69455396a4bdcf4e8a1b160617",
+  "files": [
+    {
+      "path": "RESULT.md",
+      "sha256": "e7a4adbcff651c4cecafe3749df4d1919f8af84529df194505090a04efb5e24d",
+      "bytes": 13484
+    },
+    {
+      "path": "CHECKPOINT.md",
+      "sha256": "74765ffeeca9e536e8e7d32bd22a144285b59e679a6848aa96efdb8d8bc42ae3",
+      "bytes": 1891
+    },
+    {
+      "path": "SOURCES.json",
+      "sha256": "41fc749ffeec0e8996a9ac55fdaca49c98a07f7887656cd824b8b28e8520aeb8",
+      "bytes": 7072
+    },
+    {
+      "path": "COST-MODEL-VERIFIED.json",
+      "sha256": "746be5e114e169551b0fb55526caa584ffd0c262a4efbdcfbfacf4f7d87eb1e1",
+      "bytes": 3972
+    },
+    {
+      "path": "COST-MODEL.json",
+      "sha256": "6e513cebb8ea696636b2d6ab0433ed3bcfe2567d8380fe96cf44b62168d4f603",
+      "bytes": 1615
+    },
+    {
+      "path": "LOCAL-INPUTS.json",
+      "sha256": "545e7a3c9cd10947194fc62ad0a8f349ddea098aaedea9558cee829813962cb7",
+      "bytes": 2298
+    },
+    {
+      "path": "LOCAL-INPUTS-RECHECK.json",
+      "sha256": "69ae815e4a24f7a48cde4ac1027a2a2c810b09bd40f8394c53901e7b5effc497",
+      "bytes": 2128
+    },
+    {
+      "path": "OSS-PRICE-CONTEXT.json",
+      "sha256": "d9ddebcad3ddbe9fb6c679de7faf0872a98185abd8ade0c4e1056ef65a45b85d",
+      "bytes": 2500
+    },
+    {
+      "path": "fetch_official_sources.py",
+      "sha256": "338ea6d4a482c33436b9e4474d7fd9455428e9519d489a5a8929fd981debeb5a",
+      "bytes": 5071
+    },
+    {
+      "path": "finish_research.py",
+      "sha256": "95e999426cee5482424e7eeb2195989a0dfad501d733f05379711e1129294428",
+      "bytes": 6145
+    },
+    {
+      "path": "seal_research.py",
+      "sha256": "d1b9eae89f6978ac1af01d024eb2aba2f24c055526ba830a92dd9b990cd75e52",
+      "bytes": 3316
+    },
+    {
+      "path": "OFFICIAL-SOURCE-RECEIPTS-02.json",
+      "sha256": "cc0b51376e62af908d36ad11e433d64619b70d514a7795971d421793a5c49216",
+      "bytes": 5025
+    },
+    {
+      "path": "OFFICIAL-SOURCE-RECEIPTS-03.json",
+      "sha256": "f7bb4426cd97d2ee44f64283adda9aa5bddec6dba6faeb8c2e3af9262b8851b1",
+      "bytes": 5992
+    },
+    {
+      "path": "OFFICIAL-SOURCE-RECEIPTS-04.json",
+      "sha256": "e61f787bb1b265b634df1e7c477caee1e375af903debd28b3dc7700ef770bdaa",
+      "bytes": 9749
+    },
+    {
+      "path": "OFFICIAL-SOURCE-RECEIPTS-05.json",
+      "sha256": "2d182c9441c7f8145a0c6310b13bfab117d7139b0013c023930fbae1df88444c",
+      "bytes": 9624
+    },
+    {
+      "path": "OFFICIAL-SOURCE-RECEIPTS.json",
+      "sha256": "a4791fcf6aef24868c5af88e66465c7d7e039daa908aea94537b0560b8d96d4b",
+      "bytes": 17324
+    }
+  ],
+  "archive": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\artifact-deployment-20261110\\archive-rehearsal\\received-storage-study-16files.zip",
+  "archiveBytes": 37147,
+  "archiveSha256": "0db70a46589ecaed12ec220704e85a3df2bf751bf09b887728cf48bc9566913a",
+  "restoreDirectory": "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\artifact-deployment-20261110\\archive-rehearsal\\restored",
+  "filesRestoredAndMatched": 16,
+  "originalFilesRemoved": 0,
+  "offDiskBackup": false,
+  "productionRestored": false,
+  "wholeDirectorySafeToDelete": false
+}

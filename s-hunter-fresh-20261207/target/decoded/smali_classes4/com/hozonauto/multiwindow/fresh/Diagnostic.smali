@@ -17,7 +17,7 @@
 
 
 # static fields
-.field public static final BUILD:Ljava/lang/String; = "s-hunter-route-a-r2.2-20261212"
+.field public static final BUILD:Ljava/lang/String; = "s-hunter-route-a-r2.3-20261212"
 
 .field public static final EVENT_BURST:I = 0x4
 
@@ -207,13 +207,13 @@
 .method private static append(Ljava/lang/String;)V
     .locals 11
 
-    .line 342
+    .line 350
     :try_start_0
     invoke-static {}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->folder()Ljava/io/File;
 
     move-result-object v0
 
-    .line 343
+    .line 351
     new-instance v1, Ljava/io/File;
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -258,23 +258,23 @@
 
     invoke-direct {v1, v0, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 345
+    .line 353
     nop
 
-    .line 346
+    .line 354
     const-class v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic;
 
     monitor-enter v2
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_4
 
-    .line 347
+    .line 355
     :try_start_1
     sget v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->fileDropped:I
 
     sget v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->fileFailed:I
 
-    .line 348
+    .line 356
     if-nez v3, :cond_1
 
     if-eqz v4, :cond_0
@@ -340,13 +340,13 @@
 
     move-result-object v5
 
-    .line 351
+    .line 359
     :goto_1
     monitor-exit v2
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_3
 
-    .line 352
+    .line 360
     :try_start_2
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -381,7 +381,7 @@
 
     move-result-object p0
 
-    .line 353
+    .line 361
     invoke-virtual {v1}, Ljava/io/File;->length()J
 
     move-result-wide v5
@@ -398,7 +398,7 @@
 
     if-lez v2, :cond_6
 
-    .line 354
+    .line 362
     new-instance v2, Ljava/io/File;
 
     new-instance v5, Ljava/lang/StringBuilder;
@@ -443,7 +443,7 @@
 
     invoke-direct {v2, v0, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 355
+    .line 363
     invoke-virtual {v2}, Ljava/io/File;->exists()Z
 
     move-result v5
@@ -465,7 +465,7 @@
 
     throw p0
 
-    .line 356
+    .line 364
     :cond_4
     :goto_2
     invoke-virtual {v1, v2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
@@ -483,7 +483,7 @@
 
     throw p0
 
-    .line 358
+    .line 366
     :cond_6
     :goto_3
     new-instance v2, Ljava/io/FileOutputStream;
@@ -502,7 +502,7 @@
     :try_start_4
     invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
 
-    .line 359
+    .line 367
     const-class p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;
 
     monitor-enter p0
@@ -526,13 +526,13 @@
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
 
-    .line 360
+    .line 368
     :try_start_6
     invoke-static {v0}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->logs(Ljava/io/File;)[Ljava/io/File;
 
     move-result-object p0
 
-    .line 361
+    .line 369
     const/16 v0, 0x8
 
     :goto_4
@@ -540,7 +540,7 @@
 
     if-ge v0, v1, :cond_8
 
-    .line 362
+    .line 370
     aget-object v1, p0, v0
 
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
@@ -549,12 +549,12 @@
 
     if-eqz v1, :cond_7
 
-    .line 361
+    .line 369
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_4
 
-    .line 362
+    .line 370
     :cond_7
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -564,11 +564,11 @@
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_4
 
-    .line 365
+    .line 373
     :cond_8
     goto :goto_6
 
-    .line 359
+    .line 367
     :catchall_0
     move-exception v0
 
@@ -582,7 +582,7 @@
     :try_end_8
     .catchall {:try_start_8 .. :try_end_8} :catchall_4
 
-    .line 358
+    .line 366
     :catchall_1
     move-exception p0
 
@@ -604,7 +604,7 @@
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_4
 
-    .line 351
+    .line 359
     :catchall_3
     move-exception p0
 
@@ -618,11 +618,11 @@
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_4
 
-    .line 363
+    .line 371
     :catchall_4
     move-exception p0
 
-    .line 364
+    .line 372
     const-class p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;
 
     monitor-enter p0
@@ -638,11 +638,11 @@
 
     monitor-exit p0
 
-    .line 366
+    .line 374
     :goto_6
     return-void
 
-    .line 364
+    .line 372
     :catchall_5
     move-exception v0
 
@@ -656,7 +656,7 @@
 .method private static bounded(I)I
     .locals 1
 
-    .line 292
+    .line 300
     const/4 v0, 0x4
 
     invoke-static {p0, v0}, Ljava/lang/Math;->min(II)I
@@ -789,7 +789,7 @@
 .method private static emit(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIIIJJ)V
     .locals 17
 
-    .line 231
+    .line 239
     const/16 v16, 0x0
 
     move-object/from16 v0, p0
@@ -822,14 +822,14 @@
 
     invoke-static/range {v0 .. v16}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->emit(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIIIJJ[I)V
 
-    .line 233
+    .line 241
     return-void
 .end method
 
 .method private static emit(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIIIJJ[I)V
     .locals 20
 
-    .line 238
+    .line 246
     move-object/from16 v0, p2
 
     move-object/from16 v1, p3
@@ -846,7 +846,7 @@
 
     move-object/from16 v9, p16
 
-    .line 239
+    .line 247
     const v10, 0xffff
 
     const/16 v11, 0xc
@@ -855,14 +855,14 @@
 
     if-eqz v9, :cond_2
 
-    .line 240
+    .line 248
     new-instance v13, Ljava/lang/StringBuilder;
 
     const-string v14, ",\"geometry\":["
 
     invoke-direct {v13, v14}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 241
+    .line 249
     move v14, v12
 
     :goto_0
@@ -874,14 +874,14 @@
 
     if-ge v14, v15, :cond_1
 
-    .line 242
+    .line 250
     if-eqz v14, :cond_0
 
     const/16 v15, 0x2c
 
     invoke-virtual {v13, v15}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 243
+    .line 251
     :cond_0
     aget v15, v9, v14
 
@@ -897,14 +897,14 @@
 
     invoke-virtual {v13, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    .line 241
+    .line 249
     add-int/lit8 v14, v14, 0x1
 
     const/16 v11, 0xc
 
     goto :goto_0
 
-    .line 245
+    .line 253
     :cond_1
     const/16 v9, 0x5d
 
@@ -918,17 +918,17 @@
 
     goto :goto_1
 
-    .line 239
+    .line 247
     :cond_2
     const-string v9, ""
 
-    .line 247
+    .line 255
     :goto_1
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v13
 
-    .line 248
+    .line 256
     sget-wide v16, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->window:J
 
     sub-long v16, v13, v16
@@ -939,28 +939,28 @@
 
     if-ltz v11, :cond_3
 
-    .line 249
+    .line 257
     sput-wide v13, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->window:J
 
-    .line 250
+    .line 258
     sput v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->global:I
 
-    .line 251
+    .line 259
     sget-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->events:[I
 
     invoke-static {v11, v12}, Ljava/util/Arrays;->fill([II)V
 
-    .line 252
+    .line 260
     sget-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->sources:[I
 
     invoke-static {v11, v12}, Ljava/util/Arrays;->fill([II)V
 
-    .line 253
+    .line 261
     const/4 v11, 0x0
 
     sput-object v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->previous:Ljava/lang/String;
 
-    .line 255
+    .line 263
     :cond_3
     sget-wide v16, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->summaryAt:J
 
@@ -974,10 +974,10 @@
 
     if-ltz v11, :cond_6
 
-    .line 256
+    .line 264
     sput-wide v13, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->summaryAt:J
 
-    .line 257
+    .line 265
     sget v11, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->repeated:I
 
     if-nez v11, :cond_5
@@ -1003,7 +1003,7 @@
 
     goto :goto_3
 
-    .line 258
+    .line 266
     :cond_5
     :goto_2
     new-instance v11, Ljava/lang/StringBuilder;
@@ -1088,7 +1088,7 @@
 
     move-result-object v9
 
-    .line 262
+    .line 270
     invoke-static {v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->write(Ljava/lang/String;)Z
 
     move-result v9
@@ -1105,13 +1105,13 @@
 
     goto :goto_3
 
-    .line 255
+    .line 263
     :cond_6
     move-object/from16 v18, v9
 
     move/from16 v16, v12
 
-    .line 265
+    .line 273
     :cond_7
     :goto_3
     new-instance v9, Ljava/lang/StringBuilder;
@@ -1252,7 +1252,7 @@
 
     move-result-object v9
 
-    .line 270
+    .line 278
     new-instance v10, Ljava/lang/StringBuilder;
 
     invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
@@ -1281,7 +1281,7 @@
 
     move-result-object v10
 
-    .line 271
+    .line 279
     invoke-static {v14}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->bounded(I)I
 
     move-result v12
@@ -1296,7 +1296,7 @@
 
     move-result-object v10
 
-    .line 272
+    .line 280
     invoke-static/range {p7 .. p7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->bounded(I)I
 
     move-result v12
@@ -1311,7 +1311,7 @@
 
     move-result-object v10
 
-    .line 273
+    .line 281
     const/4 v12, 0x1
 
     invoke-static {v4, v12}, Ljava/lang/Math;->min(II)I
@@ -1334,7 +1334,7 @@
 
     move-result-object v4
 
-    .line 274
+    .line 282
     const-wide/16 v13, -0x1
 
     invoke-static {v13, v14, v5, v6}, Ljava/lang/Math;->max(JJ)J
@@ -1365,7 +1365,7 @@
 
     move-result-object v4
 
-    .line 275
+    .line 283
     invoke-static/range {p8 .. p8}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->bounded(I)I
 
     move-result v5
@@ -1394,7 +1394,7 @@
 
     move-result-object v4
 
-    .line 276
+    .line 284
     const v5, 0xffff
 
     invoke-static {v3, v5}, Ljava/lang/Math;->min(II)I
@@ -1423,7 +1423,7 @@
 
     move-result-object v3
 
-    .line 277
+    .line 285
     sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     if-eq v0, v4, :cond_8
@@ -1451,7 +1451,7 @@
     :cond_8
     move v5, v12
 
-    .line 280
+    .line 288
     :cond_9
     if-nez v5, :cond_a
 
@@ -1473,7 +1473,7 @@
 
     return-void
 
-    .line 281
+    .line 289
     :cond_a
     if-nez v5, :cond_c
 
@@ -1497,7 +1497,7 @@
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->sources:[I
 
-    .line 282
+    .line 290
     invoke-virtual {v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->ordinal()I
 
     move-result v4
@@ -1508,7 +1508,7 @@
 
     if-lt v1, v4, :cond_c
 
-    .line 283
+    .line 291
     :cond_b
     sget v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->limited:I
 
@@ -1520,7 +1520,7 @@
 
     return-void
 
-    .line 285
+    .line 293
     :cond_c
     sget v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->global:I
 
@@ -1528,7 +1528,7 @@
 
     sput v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->global:I
 
-    .line 286
+    .line 294
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->events:[I
 
     invoke-virtual {v0}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ordinal()I
@@ -1541,7 +1541,7 @@
 
     aput v4, v1, v0
 
-    .line 287
+    .line 295
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->sources:[I
 
     invoke-virtual {v2}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->ordinal()I
@@ -1554,20 +1554,20 @@
 
     aput v2, v0, v1
 
-    .line 288
+    .line 296
     sput-object v9, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->previous:Ljava/lang/String;
 
-    .line 289
+    .line 297
     invoke-static {v3}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->write(Ljava/lang/String;)Z
 
-    .line 290
+    .line 298
     return-void
 .end method
 
 .method private static envelope(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;)Ljava/lang/String;
     .locals 4
 
-    .line 295
+    .line 303
     sget-wide v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->seq:J
 
     const-wide v2, 0x7fffffffffffffffL
@@ -1576,7 +1576,7 @@
 
     if-nez v0, :cond_0
 
-    .line 296
+    .line 304
     invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
     move-result-object v0
@@ -1595,12 +1595,12 @@
 
     sput-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->session:Ljava/lang/String;
 
-    .line 297
+    .line 305
     const-wide/16 v0, 0x0
 
     sput-wide v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->seq:J
 
-    .line 299
+    .line 307
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1662,7 +1662,7 @@
 
     move-result-object p0
 
-    const-string p1, "s-hunter-route-a-r2.2-20261212"
+    const-string p1, "s-hunter-route-a-r2.3-20261212"
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1674,7 +1674,7 @@
 
     move-result-object p0
 
-    .line 301
+    .line 309
     invoke-static {}, Landroid/os/Process;->myPid()I
 
     move-result p1
@@ -1689,7 +1689,7 @@
 
     move-result-object p0
 
-    .line 302
+    .line 310
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide p1
@@ -1732,17 +1732,17 @@
 
     move-result-object p0
 
-    .line 299
+    .line 307
     return-object p0
 .end method
 
 .method public static export(Landroid/content/Context;)V
     .locals 8
 
-    .line 370
+    .line 378
     invoke-static {p0}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->initialize(Landroid/content/Context;)V
 
-    .line 371
+    .line 379
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->export_start:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -1757,7 +1757,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 373
+    .line 381
     :try_start_0
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->FILES:Ljava/util/concurrent/ThreadPoolExecutor;
 
@@ -1769,7 +1769,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 405
+    .line 413
     goto :goto_0
 
     :catchall_0
@@ -1789,7 +1789,7 @@
 
     invoke-static/range {v0 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->directory(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IJJ)V
 
-    .line 406
+    .line 414
     :goto_0
     return-void
 .end method
@@ -1797,7 +1797,7 @@
 .method private static folder()Ljava/io/File;
     .locals 3
 
-    .line 326
+    .line 334
     new-instance v0, Ljava/io/File;
 
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->app:Landroid/content/Context;
@@ -1814,7 +1814,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 327
+    .line 335
     invoke-virtual {v0}, Ljava/io/File;->isDirectory()Z
 
     move-result v1
@@ -1836,7 +1836,7 @@
 
     throw v0
 
-    .line 328
+    .line 336
     :cond_1
     :goto_0
     return-object v0
@@ -1945,12 +1945,12 @@
 .method public static isRemoteVisibilityNpe(Ljava/lang/NullPointerException;)Z
     .locals 3
 
-    .line 218
+    .line 226
     invoke-virtual {p0}, Ljava/lang/NullPointerException;->getStackTrace()[Ljava/lang/StackTraceElement;
 
     move-result-object p0
 
-    .line 219
+    .line 227
     array-length v0, p0
 
     const/4 v1, 0x0
@@ -1973,7 +1973,7 @@
 
     aget-object p0, p0, v1
 
-    .line 220
+    .line 228
     invoke-virtual {p0}, Ljava/lang/StackTraceElement;->getMethodName()Ljava/lang/String;
 
     move-result-object p0
@@ -1993,7 +1993,7 @@
     :cond_0
     nop
 
-    .line 219
+    .line 227
     :goto_0
     return v1
 .end method
@@ -2001,7 +2001,7 @@
 .method private static logs(Ljava/io/File;)[Ljava/io/File;
     .locals 1
 
-    .line 331
+    .line 339
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$2;
 
     invoke-direct {v0}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$2;-><init>()V
@@ -2010,20 +2010,20 @@
 
     move-result-object p0
 
-    .line 334
+    .line 342
     if-eqz p0, :cond_0
 
-    .line 335
+    .line 343
     new-instance v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$3;
 
     invoke-direct {v0}, Lcom/hozonauto/multiwindow/fresh/Diagnostic$3;-><init>()V
 
     invoke-static {p0, v0}, Ljava/util/Arrays;->sort([Ljava/lang/Object;Ljava/util/Comparator;)V
 
-    .line 338
+    .line 346
     return-object p0
 
-    .line 334
+    .line 342
     :cond_0
     new-instance p0, Ljava/lang/IllegalStateException;
 
@@ -2264,7 +2264,7 @@
 
     monitor-enter v1
 
-    .line 200
+    .line 208
     :try_start_0
     sget-wide v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteOperation:J
 
@@ -2278,7 +2278,7 @@
 
     sput-wide v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteOperation:J
 
-    .line 201
+    .line 209
     :cond_0
     sget-wide v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteOperation:J
 
@@ -2288,7 +2288,7 @@
 
     sput-wide v10, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteOperation:J
 
-    .line 202
+    .line 210
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_gate:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     if-eqz p1, :cond_1
@@ -2303,7 +2303,7 @@
     :goto_0
     move-object v7, v0
 
-    .line 203
+    .line 211
     if-eqz p1, :cond_2
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
@@ -2316,12 +2316,12 @@
     :goto_1
     move-object v8, v0
 
-    .line 202
+    .line 210
     move v9, p0
 
     invoke-static/range {v6 .. v11}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteEvent(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;ZJ)V
 
-    .line 204
+    .line 212
     if-eqz p1, :cond_3
 
     sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_request:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
@@ -2334,13 +2334,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 205
+    .line 213
     :cond_3
     monitor-exit v1
 
     return-wide v10
 
-    .line 199
+    .line 207
     :catchall_0
     move-exception v0
 
@@ -2361,7 +2361,7 @@
 
     monitor-enter v1
 
-    .line 210
+    .line 218
     const/4 v0, 0x1
 
     if-ne p1, v0, :cond_0
@@ -2373,7 +2373,7 @@
 
     goto :goto_1
 
-    .line 209
+    .line 217
     :catchall_0
     move-exception v0
 
@@ -2381,13 +2381,13 @@
 
     goto :goto_3
 
-    .line 210
+    .line 218
     :cond_0
     const/4 v0, 0x2
 
     if-ne p1, v0, :cond_1
 
-    .line 211
+    .line 219
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->remote_exception:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
     goto :goto_0
@@ -2407,7 +2407,7 @@
     :goto_0
     move-object v4, v0
 
-    .line 212
+    .line 220
     :goto_1
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_result:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
@@ -2429,7 +2429,7 @@
 
     invoke-static/range {v2 .. v7}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->remoteEvent(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;ZJ)V
 
-    .line 213
+    .line 221
     sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->remote_observation:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
 
     sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->unknown:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -2438,12 +2438,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 214
+    .line 222
     monitor-exit v1
 
     return-void
 
-    .line 209
+    .line 217
     :goto_3
     :try_start_1
     monitor-exit v1
@@ -2456,7 +2456,7 @@
 .method private static remoteEvent(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;ZJ)V
     .locals 10
 
-    .line 225
+    .line 233
     const/4 v7, -0x1
 
     const/4 v3, -0x1
@@ -2477,7 +2477,7 @@
 
     invoke-static/range {v0 .. v9}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->naming(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;IIIIIJ)V
 
-    .line 226
+    .line 234
     return-void
 .end method
 
@@ -2492,7 +2492,7 @@
 
     monitor-enter v2
 
-    .line 164
+    .line 172
     const/4 v3, 0x2
 
     const/4 v4, 0x4
@@ -2509,13 +2509,13 @@
 
     goto :goto_3
 
-    .line 193
+    .line 201
     :catchall_0
     move-exception v0
 
     goto/16 :goto_11
 
-    .line 164
+    .line 172
     :cond_0
     if-ne v0, v5, :cond_1
 
@@ -2523,7 +2523,7 @@
 
     goto :goto_0
 
-    .line 165
+    .line 173
     :cond_1
     if-ne v0, v3, :cond_2
 
@@ -2543,7 +2543,7 @@
 
     goto :goto_1
 
-    .line 166
+    .line 174
     :cond_3
     if-ne v0, v4, :cond_4
 
@@ -2557,7 +2557,7 @@
     :goto_2
     move-object v9, v6
 
-    .line 167
+    .line 175
     :goto_3
     const/4 v6, 0x0
 
@@ -2579,7 +2579,7 @@
 
     new-array v8, v7, [I
 
-    .line 168
+    .line 176
     move v10, v6
 
     :goto_5
@@ -2587,10 +2587,10 @@
 
     if-ge v10, v7, :cond_b
 
-    .line 169
+    .line 177
     aget v12, v1, v10
 
-    .line 170
+    .line 178
     if-ne v0, v5, :cond_8
 
     if-lt v10, v4, :cond_8
@@ -2599,7 +2599,7 @@
 
     if-gt v10, v13, :cond_8
 
-    .line 171
+    .line 179
     if-ne v10, v4, :cond_6
 
     const/16 v11, 0x2710
@@ -2624,7 +2624,7 @@
     :cond_8
     const/high16 v11, 0x42c80000    # 100.0f
 
-    .line 172
+    .line 180
     :goto_7
     invoke-static {v12}, Ljava/lang/Float;->isNaN(F)Z
 
@@ -2640,7 +2640,7 @@
 
     goto :goto_8
 
-    .line 173
+    .line 181
     :cond_9
     mul-float/2addr v12, v11
 
@@ -2662,21 +2662,21 @@
 
     goto :goto_9
 
-    .line 172
+    .line 180
     :cond_a
     :goto_8
     const v11, -0xffff
 
-    .line 173
+    .line 181
     :goto_9
     aput v11, v8, v10
 
-    .line 168
+    .line 176
     add-int/lit8 v10, v10, 0x1
 
     goto :goto_5
 
-    .line 175
+    .line 183
     :cond_b
     const/4 v7, 0x0
 
@@ -2708,7 +2708,7 @@
     :cond_d
     move v10, v6
 
-    .line 177
+    .line 185
     :goto_a
     if-ne v0, v5, :cond_e
 
@@ -2733,7 +2733,7 @@
     :cond_e
     move v12, v6
 
-    .line 179
+    .line 187
     :goto_b
     if-ne v0, v5, :cond_f
 
@@ -2762,7 +2762,7 @@
     :cond_f
     move v13, v6
 
-    .line 181
+    .line 189
     :goto_c
     if-ne v0, v11, :cond_10
 
@@ -2777,7 +2777,7 @@
 
     goto :goto_d
 
-    .line 182
+    .line 190
     :cond_11
     if-eqz v10, :cond_13
 
@@ -2796,7 +2796,7 @@
 
     goto :goto_d
 
-    .line 183
+    .line 191
     :cond_13
     if-eqz v12, :cond_14
 
@@ -2804,7 +2804,7 @@
 
     goto :goto_d
 
-    .line 184
+    .line 192
     :cond_14
     if-eqz v13, :cond_15
 
@@ -2812,7 +2812,7 @@
 
     goto :goto_d
 
-    .line 185
+    .line 193
     :cond_15
     if-ne v0, v5, :cond_16
 
@@ -2834,7 +2834,7 @@
 
     goto :goto_d
 
-    .line 186
+    .line 194
     :cond_16
     if-ne v0, v3, :cond_17
 
@@ -2856,11 +2856,11 @@
 
     goto :goto_d
 
-    .line 187
+    .line 195
     :cond_17
     sget-object v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->none:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
 
-    .line 188
+    .line 196
     :goto_d
     sget-object v7, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
 
@@ -2868,7 +2868,7 @@
 
     sget-object v8, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;->ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;
 
-    .line 189
+    .line 197
     if-ne v0, v11, :cond_18
 
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->failed:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
@@ -2886,7 +2886,7 @@
 
     goto :goto_e
 
-    .line 190
+    .line 198
     :cond_19
     if-ne v0, v4, :cond_1a
 
@@ -2909,7 +2909,7 @@
     :goto_10
     sget-object v12, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->sr:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
 
-    .line 188
+    .line 196
     const/4 v13, -0x1
 
     const/4 v14, -0x1
@@ -2932,11 +2932,11 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 193
+    .line 201
     :goto_11
     nop
 
-    .line 194
+    .line 202
     monitor-exit v2
 
     return-void
@@ -2949,7 +2949,7 @@
 
     monitor-enter v0
 
-    .line 155
+    .line 163
     :try_start_0
     sget-wide v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbonFrame:J
 
@@ -2963,7 +2963,7 @@
 
     sput-wide v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbonFrame:J
 
-    .line 156
+    .line 164
     :cond_0
     sget-wide v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbonFrame:J
 
@@ -2973,7 +2973,7 @@
 
     sput-wide v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbonFrame:J
 
-    .line 157
+    .line 165
     const/high16 v3, 0x3f800000    # 1.0f
 
     const/4 v4, 0x0
@@ -3012,12 +3012,12 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 158
+    .line 166
     monitor-exit v0
 
     return-wide v1
 
-    .line 159
+    .line 167
     :catchall_0
     move-exception p0
 
@@ -3026,6 +3026,66 @@
     const-wide/16 p0, -0x1
 
     return-wide p0
+.end method
+
+.method public static declared-synchronized ribbonDisplay(III)V
+    .locals 19
+
+    const-class v1, Lcom/hozonauto/multiwindow/fresh/Diagnostic;
+
+    monitor-enter v1
+
+    .line 155
+    :try_start_0
+    sget-object v2, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;->sr_ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;
+
+    sget-object v3, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;->ribbon:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;
+
+    sget-object v4, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;->ribbon_display:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;
+
+    sget-object v5, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;->requested:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;
+
+    sget-object v6, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;->submitted_unobserved:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;
+
+    sget-object v7, Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;->sr:Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;
+
+    sget-wide v14, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->ribbonFrame:J
+
+    filled-new-array/range {p0 .. p2}, [I
+
+    move-result-object v18
+
+    const/4 v8, -0x1
+
+    const/4 v9, -0x1
+
+    const/4 v10, -0x1
+
+    const/4 v11, -0x1
+
+    const/4 v12, 0x0
+
+    const/4 v13, -0x1
+
+    const-wide/16 v16, -0x1
+
+    invoke-static/range {v2 .. v18}, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->emit(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Module;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Feature;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Source;IIIIIIJJ[I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    .line 158
+    :catchall_0
+    move-exception v0
+
+    :goto_0
+    nop
+
+    .line 159
+    monitor-exit v1
+
+    return-void
 .end method
 
 .method public static declared-synchronized srGeometry(Lcom/hozonauto/multiwindow/fresh/Diagnostic$Event;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Result;Lcom/hozonauto/multiwindow/fresh/Diagnostic$Reason;J[I)V
@@ -3089,7 +3149,7 @@
 .method private static write(Ljava/lang/String;)Z
     .locals 3
 
-    .line 308
+    .line 316
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -3110,11 +3170,11 @@
 
     return v2
 
-    .line 309
+    .line 317
     :cond_0
     nop
 
-    .line 311
+    .line 319
     :try_start_0
     const-string v0, "SFeatureDiag"
 
@@ -3132,7 +3192,7 @@
 
     goto :goto_0
 
-    .line 312
+    .line 320
     :catchall_0
     move-exception v0
 
@@ -3140,7 +3200,7 @@
     :goto_0
     nop
 
-    .line 313
+    .line 321
     if-nez v2, :cond_2
 
     sget v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->outputFailed:I
@@ -3151,11 +3211,11 @@
 
     sput v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->outputFailed:I
 
-    .line 314
+    .line 322
     :cond_2
     nop
 
-    .line 316
+    .line 324
     :try_start_1
     sget-object v0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->app:Landroid/content/Context;
 
@@ -3171,7 +3231,7 @@
 
     goto :goto_1
 
-    .line 319
+    .line 327
     :cond_3
     sget p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->fileDropped:I
 
@@ -3183,7 +3243,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
-    .line 320
+    .line 328
     :goto_1
     goto :goto_2
 
@@ -3198,7 +3258,7 @@
 
     sput p0, Lcom/hozonauto/multiwindow/fresh/Diagnostic;->fileDropped:I
 
-    .line 321
+    .line 329
     :goto_2
     return v2
 .end method

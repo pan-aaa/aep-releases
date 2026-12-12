@@ -1,0 +1,318 @@
+{
+  "capturedAt": "2026-11-10T11:40:25.209785+08:00",
+  "base": "27fbcabffec3ee1894d9577b0683d63a5c957d75",
+  "head": "49209c6319c22cc45b16ed214b9df014a435a944",
+  "outgoingCommits": 64,
+  "behind": 0,
+  "blobCount": 1097,
+  "blobBytes": 173384485,
+  "findings": [
+    {
+      "blob": "67b92823b7b437b6f84d6ad322ecbe81014d8dd2",
+      "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-consumer-bindings-20261108/inputs/prior/LAMP-BINDINGS.json",
+      "bytes": 290213,
+      "sha256": "ea8c4d44a1006df162dbfdfbaa6fbccdddd0314c9e155e6f8cb0f20eb1b36b35",
+      "category": "vin_like_candidate_requires_review",
+      "count": 34,
+      "lines": [
+        668,
+        951,
+        2081,
+        2082,
+        2083,
+        2604,
+        2605,
+        2606,
+        3131,
+        3132,
+        3133,
+        4436,
+        4437,
+        4438,
+        4971,
+        4972,
+        4973,
+        6094,
+        6258,
+        7077
+      ]
+    },
+    {
+      "blob": "3fee06ce367fc8a4719b00b5425628233c2a570c",
+      "path": "specs/enhancement-roadmap/parallel-20261107/geometry-lcc/unity-consumer-bindings-20261108/inputs/prior/asset-objects.json",
+      "bytes": 3673314,
+      "sha256": "59ced0daf603661f3a0c7b747be249360fd7496109f0e4d6555600a0db940888",
+      "category": "vin_like_candidate_requires_review",
+      "count": 69,
+      "lines": [
+        79644,
+        82419,
+        83300,
+        83532,
+        83591,
+        85476,
+        85483,
+        85490,
+        85506,
+        85528,
+        85544,
+        85558,
+        85574,
+        85597,
+        85604,
+        85622,
+        85644,
+        85651,
+        87418,
+        87743
+      ]
+    }
+  ],
+  "largeBlobs5MB": [
+    {
+      "blob": "572e3eec1a0e00f7ca35bb994a8bcc28306c0ba4",
+      "path": "HozonMultiWindow-app-enhance/patches/lyrics-health-r7-next-20261110/REVIEW-RECEIPT.json",
+      "bytes": 5598648,
+      "sha256": "da46f92b485a129ab29dad0d64b3c6803cf6bf710752de260075b71a587305fe"
+    },
+    {
+      "blob": "5759347d2286ad397b20e7fb0cb40d5ec31be6f8",
+      "path": "HozonMultiWindow-app-enhance/patches/verify-fields-v213-20261109/INDEPENDENT-REVIEW-ATTEMPT.json",
+      "bytes": 6907511,
+      "sha256": "fc4b3822e24033b5977b1b9742f063249b56923f5cd04cde7e952bba44e0ba1a"
+    },
+    {
+      "blob": "d3900e03658f2e5d07da9b9a6f40dc4358d03579",
+      "path": "HozonMultiWindow-app-enhance/patches/verify-fields-v213-20261109/INDEPENDENT-REVIEW.json",
+      "bytes": 6908887,
+      "sha256": "457fc579691b358502231103f022eaeadc324a7567532354b94e865708795650"
+    }
+  ],
+  "binaryBlobs": [
+    {
+      "blob": "30114996643caf547219ae825193f9537f9e9570",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-failure-reasons-20261109/verification-csikzc3z/assembled.dex",
+      "bytes": 41948,
+      "sha256": "d139be2796d9b9ced741cc2a00ad18dcfcf70a1647e18bcb7c7e1a34a372fb57"
+    },
+    {
+      "blob": "7006c4e1c98cf78ff4a5023d0e216f8f497a6063",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-failure-reasons-20261109/verification-csikzc3z/dex/classes.dex",
+      "bytes": 42048,
+      "sha256": "5a77ea2f8d7d5b5f4f3ebf29aee26fa47aff99308301ce8a5398e85366be8488"
+    },
+    {
+      "blob": "babddbbbe76ec79793d5c21a816b005bf4425201",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-20261109/verification-9vy98tk7/assembled.dex",
+      "bytes": 17200,
+      "sha256": "ade09c2055e42098399b400a1751627eb51a9c15b36c3bda5c1d81fa5e5e99ab"
+    },
+    {
+      "blob": "9dc6bb1c959cb7a89671d59b3f6e4716d9b6614f",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-20261109/verification-9vy98tk7/dex/classes.dex",
+      "bytes": 17352,
+      "sha256": "d4592fc5f8f866809c25dfb9994886cef7738df3f8195d360c8528b76182960e"
+    },
+    {
+      "blob": "0981b6e1fe3188456f18c33da652e50d1fa74a2d",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109/review/integration/source-bar-20261109/verification/assembled.dex",
+      "bytes": 10136,
+      "sha256": "620699ad805917b70dceb088634510f9514fa474e465ffaba1185564670f7ec7"
+    },
+    {
+      "blob": "d4913fa9915208093fc3b402a9115446be6015e8",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109/review/integration/source-bar-20261109/verification/dex/classes.dex",
+      "bytes": 10296,
+      "sha256": "9d76b4706206d21c20b30dca53f259d514eabe6a5e9f7bc8d4eef437700758f5"
+    },
+    {
+      "blob": "66f01196dde71883cae17b1b7483326acd1000cb",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109/verification-s71knbha/assembled.dex",
+      "bytes": 30312,
+      "sha256": "96c1a695284fede215214aae953c1a9b14d625d49583daa7e8f405046dbbd0ff"
+    },
+    {
+      "blob": "3c6f46a349518fc0c68c0fef2bc2fbca980e488e",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-preview-v2-20261109/verification-s71knbha/dex/classes.dex",
+      "bytes": 30392,
+      "sha256": "badb756b021b7c7838acec74ced9f69c0eac03a3f8d32c99296fe942302cd900"
+    },
+    {
+      "blob": "f7bebc9e7fb92f797c62f13be46d97b7e075357a",
+      "path": "HozonMultiWindow-app-enhance/patches/lyric-intro-status-20261109/verification-30234y87/dex/classes.dex",
+      "bytes": 12748,
+      "sha256": "286c84baf6e1f230ef8ea7ac06aae4fffae06d7431fa5ebca0ffa0e7b8398f1c"
+    },
+    {
+      "blob": "ea24f7a4ca8bdca097f31e314541afb4924ad0c9",
+      "path": "HozonMultiWindow-app-enhance/patches/music-followup-staging-20261109/verification-v2/assembled.dex",
+      "bytes": 184052,
+      "sha256": "da80d4d25f84d8e0125d91de2000ee673deb76419acf1731aebf169c85d11c1f"
+    },
+    {
+      "blob": "d78a7a089269e144c194024f7e5880a0c1f5f57d",
+      "path": "HozonMultiWindow-app-enhance/patches/music-followup-staging-20261109/verification-v2/dex/classes.dex",
+      "bytes": 184204,
+      "sha256": "1a775e04ade9b7417d19283154f571d8ffecc2138fe7498df0c9898c918e9b34"
+    },
+    {
+      "blob": "fc5805dbf6157a86c16597b3e1b8b38e7e5e6e4d",
+      "path": "HozonMultiWindow-app-enhance/patches/search-diagnostics-20261109/verification-sxr_8gpq/assembled.dex",
+      "bytes": 48584,
+      "sha256": "d9d107d9ece4e7b71496ad5cc67368a54706d6a6ab806c38d70a824462ce0888"
+    },
+    {
+      "blob": "f5b36bda7adeb4139f7953c7044477e3c7271627",
+      "path": "HozonMultiWindow-app-enhance/patches/search-diagnostics-20261109/verification-sxr_8gpq/dex/classes.dex",
+      "bytes": 48696,
+      "sha256": "d4f1b3691af4539980750552da7f4d91a1bdbdc94cb415c93c627d315f71ac37"
+    }
+  ],
+  "localPathMentions": [
+    {
+      "blob": "cf71c2b3794cdfbaabb85de398f5211193ed9650",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "a59bca1224eab0fb51ebc1442978c1e54ba0ef89",
+      "path": "HozonMultiWindow-app-enhance/docs/coordinator-recovery-status.md"
+    },
+    {
+      "blob": "988c393b64548c46b6af9c4dd1427f67a61b9d57",
+      "path": "HozonMultiWindow-app-enhance/patches/car1-v213-deployment-20261109T125632617/DEPLOYMENT.json"
+    },
+    {
+      "blob": "38167c3bbf45e9b86116ca7f6cec3165d75bb506",
+      "path": "HozonMultiWindow-app-enhance/patches/search-diagnostics-review-20261109/capture_inputs.py"
+    },
+    {
+      "blob": "34236d5deadd17aa6127fb0361393614e50edfcb",
+      "path": "HozonMultiWindow-app-enhance/patches/sr-release-impact-20261109/COMMANDS.json"
+    },
+    {
+      "blob": "96ee9b791a3992624c26897078f811f9c548f11e",
+      "path": "HozonMultiWindow-app-enhance/patches/sr-release-impact-20261109/collect.py"
+    },
+    {
+      "blob": "6c9823635c8cf805cbee9ca00de7b5356a0c20ca",
+      "path": "specs/enhancement-roadmap/parallel-20261107/verification/media-theme-review-20261109/audit_receipt.py"
+    },
+    {
+      "blob": "8d6394a1d273149355e28daa3a1fc16a95823b52",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "eb0c05b6eb123b0b8588297a13d4e01f876b6606",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "4c5e1a57d638158fef4d426e2fcc276e4e0d80ed",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "f10f907d9403a23677a2e4c05ad380a5fa770967",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "deae3a22283d75d5e9a35dc3c2e5ea5cd469a7a0",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "3103ecbe7814d3da0bfa722bd3fae7d7885af474",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "8613e786e2c97130e9b33632e0980efa808f8cbf",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "8fdcb412babe340c17f04c41e44c80295b619bee",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "d06346ff028dcac4ae86ab36dcb7ea63b8bad7af",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "8b93092051a32e2c77b3c560dc355902b6f15c4c",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "9ad5677bee0055b85732bf28572760958ca124b4",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "18925bf62b8b9c912be9d26e8437befb41d68c6a",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "091aed8a4a03b51bdd56bab940ebe1348928a170",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "2182ea891309871f76a98b47c8c9e066e5c72053",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "a3fd7247bdee76b58ba9ec720bb7f3bc81884061",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "712508f2815b49460c5483372c745c6301c3381d",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "747e2aa6f722a7e34d36bb08976e15fbe4d384d7",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "31f5e1b16fb879bd7737725a6ad5d7edb15e591f",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "b7f60c96d3b2f5d6e95fbea72013318da2a0b62e",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "34096902bb02397f868e2b81fb8363b7bfd25f57",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "d409d0ddca28a4826e38adf4fa0efe84687ff8f7",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "fc293b65c55409ffe04f4ea67c49f467595009ec",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "471d93775334f124bab83ed5919639c80cc87775",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "6d2406c8208f6b6213e97e130053861aeb51cc11",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "9202185b193f07aa44907fa6fef0eae09d02be87",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "3e006c834f2c5a26ce53ab91d0fe5d689ef37e8f",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    },
+    {
+      "blob": "5145601c80a81056006a2f06666b8e3d7288e25c",
+      "path": "HozonMultiWindow-app-enhance/docs/app-enhance-work-log.md"
+    }
+  ],
+  "workingTreeStatus": " M HozonMultiWindow-app-enhance/docs/music-source-support.md\nA  HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/COVER-R2-CANDIDATE-RECEPTION.json\nA  HozonMultiWindow-app-enhance/patches/post-v216-follow-preflight-20261110/STRICT-MATERIALS-REVIEW-RECEPTION.json\nM  specs/enhancement-roadmap/map.md\n M specs/enhancement-roadmap/tickets/05-broadcast-and-swap.md\n",
+  "indexChanged": false,
+  "pushExecuted": false,
+  "conclusion": "manual_review_required",
+  "limits": [
+    "Pattern audit is not proof that all sensitive data is absent.",
+    "Public screenshots, raw logs, licensing and intermediate commits require coordinator review.",
+    "Snapshot pins a HEAD; later commits are outside this report."
+  ]
+}

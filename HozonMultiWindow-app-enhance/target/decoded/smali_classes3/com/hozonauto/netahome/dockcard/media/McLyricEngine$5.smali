@@ -21,7 +21,7 @@
 .method constructor <init>()V
     .registers 1
 
-    .line 82
+    .line 83
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -32,25 +32,25 @@
 .method public run()V
     .registers 15
 
-    .line 85
+    .line 86
     const-class v0, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;
 
     monitor-enter v0
 
     :try_start_3
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$900()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1000()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
 
     move-result-object v1
 
     const/4 v2, 0x0
 
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$902(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;)Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1002(Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;)Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;
 
     monitor-exit v0
     :try_end_c
     .catchall {:try_start_3 .. :try_end_c} :catchall_fd
 
-    .line 86
+    .line 87
     if-eqz v1, :cond_fc
 
     iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->revision:J
@@ -69,7 +69,7 @@
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 87
+    .line 88
     invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->accepts(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
 
     move-result v0
@@ -84,7 +84,7 @@
 
     goto/16 :goto_fc
 
-    .line 88
+    .line 89
     :cond_2c
     :try_start_2c
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$000()Lcom/hozonauto/netahome/dockcard/media/LyricHost;
@@ -98,11 +98,11 @@
     .catch Ljava/lang/ReflectiveOperationException; {:try_start_2c .. :try_end_35} :catch_f0
     .catch Ljava/lang/RuntimeException; {:try_start_2c .. :try_end_35} :catch_ee
 
-    .line 91
+    .line 92
     :cond_35
     nop
 
-    .line 92
+    .line 93
     if-eqz v1, :cond_ed
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->identity:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
@@ -129,7 +129,7 @@
 
     if-ne v0, v3, :cond_ed
 
-    .line 93
+    .line 94
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v3
@@ -138,12 +138,12 @@
 
     sub-long/2addr v3, v5
 
-    .line 94
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1000()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;
+    .line 95
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1100()Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PausedDisplay;
 
     move-result-object v0
 
-    .line 96
+    .line 97
     iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
     const-wide/16 v6, 0x1388
@@ -163,8 +163,8 @@
     :cond_6b
     iget-wide v10, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->positionMs:J
 
-    .line 97
-    invoke-static {v10, v11}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1100(J)Z
+    .line 98
+    invoke-static {v10, v11}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1200(J)Z
 
     move-result v5
 
@@ -172,18 +172,18 @@
 
     return-void
 
-    .line 98
+    .line 99
     :cond_74
     const/4 v5, 0x1
 
-    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1202(Z)Z
+    invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1302(Z)Z
 
-    .line 99
+    .line 100
     invoke-static {v8, v9, v3, v4}, Ljava/lang/Math;->max(JJ)J
 
     move-result-wide v3
 
-    .line 100
+    .line 101
     if-eqz v0, :cond_8e
 
     iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
@@ -202,19 +202,19 @@
 
     if-lez v0, :cond_93
 
-    .line 101
+    .line 102
     :cond_8e
     const/16 v0, 0x10
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1300(I)V
-
-    .line 102
-    :cond_93
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1402(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
-
-    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1400(I)V
 
     .line 103
+    :cond_93
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
+
+    invoke-static {v2}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1602(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+
+    .line 104
     iget-wide v10, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->positionMs:J
 
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
@@ -228,18 +228,18 @@
 
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
-    invoke-static {v10, v11, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1600(JZ)V
+    invoke-static {v10, v11, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1700(JZ)V
 
-    .line 104
+    .line 105
     iget-wide v8, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->receivedMs:J
 
     iget-wide v10, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->positionMs:J
 
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
-    invoke-static {v8, v9, v10, v11, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1700(JJZ)V
+    invoke-static {v8, v9, v10, v11, v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1800(JJZ)V
 
-    .line 106
+    .line 107
     iget-boolean v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->playing:Z
 
     if-nez v0, :cond_ea
@@ -254,7 +254,7 @@
 
     if-eqz v0, :cond_ea
 
-    .line 107
+    .line 108
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     move-result-object v0
@@ -277,7 +277,7 @@
 
     if-ne v0, v2, :cond_ea
 
-    .line 108
+    .line 109
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     move-result-object v0
@@ -290,26 +290,26 @@
 
     if-nez v0, :cond_ea
 
-    .line 109
+    .line 110
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$400()Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1402(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;)Lcom/hozonauto/netahome/dockcard/media/HistoricalLyricProvider$Sample;
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine$PendingState;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1502(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
+    invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->access$1602(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 111
+    .line 112
     :cond_ea
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/McLyricEngine;->render()V
 
-    .line 113
+    .line 114
     :cond_ed
     return-void
 
-    .line 89
+    .line 90
     :catch_ee
     move-exception v0
 
@@ -318,7 +318,7 @@
     :catch_f0
     move-exception v0
 
-    .line 90
+    .line 91
     :goto_f1
     const/16 v1, 0x9
 
@@ -330,12 +330,12 @@
 
     return-void
 
-    .line 87
+    .line 88
     :cond_fc
     :goto_fc
     return-void
 
-    .line 85
+    .line 86
     :catchall_fd
     move-exception v1
 

@@ -1,0 +1,1306 @@
+{
+  "at": "2026-11-08T23:41:19.058570+08:00",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\ACTION-DISPATCH.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\ADAS-SIGNAL-CONVERSION.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\28832-.ctor.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\28932-ProcessPilotState.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\28933-ProcessNNPState.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\29305-OnReceiveObjData.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\29306-GetCanData.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\29308-GetEnvData.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\29495-op_Implicit.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\29953-ComputeStringHash.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\ADASSignal_ctor.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\AndroidCommunication_singleton_candidate.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\Get_shared_int_thunk.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\Get_shared_long_thunk.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\Get_shared_object_thunk.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\JsonUtility_ToJson.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\ListenAndroid_SendMsg_shared.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\metadata_method_resolver.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\metadata_usage_init.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\metadata_usage_resolver.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\metadata_usage_thunk.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\virtual_method_export.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\bodies\\virtual_method_resolver.bin",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\candidate\\ProvenReceiverEnvelopes.java",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\capture_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\CHECKPOINT.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\COMMAND-RECEIPTS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\contract_tables.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\ENCODED-USAGE-PROOF.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\ENV-KEY-BRANCH-PROOF.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\GENERIC-POINTER-PROOFS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\GET-CAN-DATA-CONTRACT.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\HASH-BRANCH-PATHS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\hash_path_proof.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\HELPER-INSTRUCTIONS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\helper_probe.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\AndroidToUnity--SendObjToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\MultiWindowDataManager$2--run.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\MultiWindowDataManager--sendData2Unity.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\SendObjectToUnity--SendMsgToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\SrUnityHelper--sendCarPropertyValue.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\SrUnityHelper--sendNnpStateOverride.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-before\\SrUnityHelper--sendSRData.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\HOST-BEFORE-DIFF.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\AndroidToUnity--SendObjToUnity.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\MultiWindowDataManager$2--run.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\MultiWindowDataManager--sendData2Unity.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\SendObjectToUnity--SendMsgToUnity.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\SrUnityHelper--sendCarPropertyValue.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\SrUnityHelper--sendNnpStateOverride.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host-diff\\SrUnityHelper--sendSRData.diff",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\host_snapshot.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\INPUT-SHA256.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\diagnostics-v211-package.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes2\\com\\hozonauto\\bridge\\bean\\CarMapData.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes2\\com\\hozonauto\\bridge\\bean\\manager\\MultiWindowDataManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\CarAdasValue.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes3\\com\\hozonauto\\unitymessage\\AndroidToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host\\smali_classes3\\com\\hozonauto\\unitymessage\\SendObjectToUnity.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host-dto\\CarAdasValue.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\host-dto\\CarMapData.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\map.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\ELF-BINDING.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\HOST-METHOD-BEFORE-DIFF.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\local_formats.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\OUTPUT-SHA256.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\RECEIVER-EDGE-CANDIDATES.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\TARGET-METHODS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\TARGET-TYPES.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\prior\\VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\inputs\\spec.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\METHOD-INSTRUCTIONS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\MINIMAL-JAVA-SLICE.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\MODULES.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\NATIVE-FIELD-ANCHORS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\NATIVE-SYMBOL-PROOF.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\PILOT-METADATA-VTABLES.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\prove_contract.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\receiver_probe.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\REFERENCED-METADATA-USAGES.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\reproduce.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\RUN-RECEIPTS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\seal_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\SP-PILOT-VIRTUAL-TARGETS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\VERIFICATION-ATTEMPT-01.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\VERIFY-RUN-RECEIPT.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\verify_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "receiver read-only verifier exit code",
+      "passed": true
+    },
+    {
+      "name": "receiver static checks",
+      "passed": true
+    },
+    {
+      "name": "receiver verifier stderr empty",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\CHECKPOINT.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\COMMANDS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\component-candidate-packages.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\component-target-processes.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\components-connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\components-time-end.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\current-netease-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\current-netease-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\current-user.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-file-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-mounted-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-pid.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-process-apk-maps.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-process-root-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\desktop-process.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\device-time.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\DexProbe.class",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\DexProbe.java",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-car-platform-code.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-current-user.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-desktop-pid.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-device-time-end.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-device-time.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-flag-writer-reader-logcat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-system-flag.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-system-key-presence.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-voice-adapter-apk-map.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\final-voice-adapter-process-root-sha.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-current-user.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-desktop-pid-end.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-desktop-pid.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-device-time-end.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-device-time.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\followup-system-flag.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-apk-maps.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-mounted-sha.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-pid.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-process-sha.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\identity-end-time.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\INPUTS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\log-buffer-sizes.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\log-summary.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\media-voice-target-packages.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\method-comparison.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-browser-services.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-disabled-current.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-enabled-current.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-install-time.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-installed-current.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\netease-system-flag-current.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\oem-media-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\oem-media-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\oem-media-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\oem-media-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\OFFLINE-COMMANDS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\OFFLINE-EXTRA-COMMANDS.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\offline_probe.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-compile.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-extra-oem.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-extra-v210.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-extra-v211.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-extra-writer-appstore.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-extra-writer-voice-adapter.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-media-compile.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-netease.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem-media.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-oem.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-platform-compile.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-platform.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$4.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$Sink.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Invalidator.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Stamp.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities$Facts.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog$Entry.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDirectory.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Found.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Result.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$4.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v210.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\DockCardMediaHolder.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\MediaManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\MediaStatusManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$4.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession$Sink.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\BrowserSession.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Invalidator.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard$Stamp.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SelectionGuard.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceAvailability.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceBar.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities$Facts.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCard.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog$Entry.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCatalog.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDirectory.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Found.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery$Result.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceDiscovery.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker$Rows.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourcePicker.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$2.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$3.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime$4.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceRuntime.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211\\com\\hozonauto\\netahome\\dockcard\\media\\voiceanim\\SoundIconViewHelper.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-v211.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-appstore\\com\\hozonauto\\appstore\\data\\AppListRepository.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-appstore\\com\\hozonauto\\appstore\\viewmodel\\DownloadSharedViewModel$startDownload$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-appstore\\com\\hozonauto\\appstore\\viewmodel\\MyAppsViewModel$loadApps$1.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-appstore\\com\\hozonauto\\appstore\\viewmodel\\MyAppsViewModel.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-appstore.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-voice-adapter\\com\\aispeech\\lyra\\adapter\\media\\MediaProxy.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-voice-adapter\\com\\aispeech\\lyra\\adapter\\media\\MediaSpeechCallBack.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-voice-adapter\\com\\aispeech\\lyra\\adapter\\system\\setting\\AppControlManager.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-voice-adapter\\com\\aispeech\\lyra\\adapter\\utils\\PlatformUtils.smali",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\probe-writer-voice-adapter.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-1-after.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-1-before.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-1-target.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-2-after.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-2-before.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-2-target.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\public-log-inventory.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_components.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_final.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_final_identity.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_followup.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_initial.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\read_writer_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\RESULT.json",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\RESULT.md",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\seal_evidence.py",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\shell-identity.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\target-logcat-current.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\target-logcat-history.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-adapter-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-adapter-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-adapter-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-adapter-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-daemon-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-daemon-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-daemon-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-daemon-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-media-install-decisions.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-view-package.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-view-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-view-sha256.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\voice-view-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore-pull.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore-sha-after.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore-sha-before.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore.apk",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter-path.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter-pull.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter-sha-after.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter-sha-before.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter-stat.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-voice-adapter.apk",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writers-connection.txt",
+      "passed": true
+    },
+    {
+      "name": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writers-time-end.txt",
+      "passed": true
+    },
+    {
+      "name": "car2 recorded seal matches",
+      "passed": true
+    },
+    {
+      "name": "car2 recorded integrity check",
+      "passed": true
+    },
+    {
+      "name": "car2 recovery remains unverified",
+      "passed": true
+    }
+  ],
+  "checkCount": 319,
+  "receiver": {
+    "sealedFiles": 92,
+    "command": [
+      "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "-X",
+      "utf8",
+      "-B",
+      "E:\\muwindown\\specs\\enhancement-roadmap\\parallel-20261107\\geometry-lcc\\unity-receiver-contract-20261108\\verify_evidence.py",
+      "--check-seal"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"at\": \"2026-11-08T23:41:18.841003+08:00\", \"status\": \"passed\", \"checkCount\": 1896, \"failureCount\": 0, \"sourceDrift\": [{\"path\": \"E:\\\\muwindown\\\\specs\\\\enhancement-roadmap\\\\map.md\", \"snapshotSha256\": \"e766e6b28d1350b54a9b7ef49c0f1d06cd37a8f795d9e99c56495277fd5ed449\", \"currentSha256\": \"f13f68bcd52f2c4f1267ae0971cadeb41a929f42597912815aaad890ed26d92d\", \"policy\": \"shared main-chat map; frozen snapshot retained\"}]}\r\n",
+    "stderr": "",
+    "verifierSha256": "71dc96bbbe01868b1b34c5c62c4343a2e9acadbeec7823b20504be90d805428d"
+  },
+  "car2": {
+    "sealedFiles": 221,
+    "deviceCommandsExecutedByThisScript": 0,
+    "observationsAreHistorical": true,
+    "functionalRecoveryVerified": false
+  },
+  "runtimeVerified": false,
+  "scope": "Recheck sealed bytes and the existing read-only receiver verifier. No independent complete native semantic analysis, application execution, device changes or new package."
+}

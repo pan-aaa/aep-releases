@@ -1,0 +1,12 @@
+{
+  "revision": "V2.0.30",
+  "userAuthorization": "按你的建议推进吧",
+  "review": {
+    "path": "patches/performance-v230-20261121/REVIEW.json",
+    "sha256": "fadd8b9f6171c80018d84277b9441da328212651f9f4cc84f6c6e5aef09203cc",
+    "size": 3543
+  },
+  "beforePlanSha256": "880c58d8746fb207cae9ad9698daa4a9462457479a7246da432bf5503db8e45d",
+  "approvedPlanSha256": "49eecbd68e4d213c26933425255c49c44f1e08bbddaf0889fac683bebed4e47d",
+  "runtimeVerified": false
+}

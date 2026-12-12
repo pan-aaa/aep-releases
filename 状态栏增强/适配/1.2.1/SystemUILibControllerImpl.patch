@@ -1,0 +1,24 @@
+--- smali_classes2/com/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl.smali
++++ smali_classes2/com/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl.smali
+@@ -41,6 +41,8 @@
+     .line 3
+     iput-object p1, p0, Lcom/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl;->mContext:Landroid/content/Context;
+ 
++    invoke-static {p0}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->onControllerReady(Lcom/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl;)V
++
+     return-void
+ .end method
+ 
+@@ -120,6 +122,12 @@
+     :try_start_0
+     iget-object v1, p0, Lcom/hozonauto/systemui/statusbar/policy/SystemUILibControllerImpl;->mCallbacks:Ljava/util/List;
+ 
++    invoke-interface {v1}, Ljava/util/List;->size()I
++
++    move-result v2
++
++    invoke-static {p1, p2, p3, p4, v2}, Lcom/hozonauto/systemui/sr/SrStatusBarLog;->controller(Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;I)V
++
+     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object v1

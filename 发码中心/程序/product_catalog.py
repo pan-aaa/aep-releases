@@ -90,6 +90,7 @@ class Catalog:
             root=defaults()['root']
         self.root=Path(root).resolve()
         self.products=self.data['products']; self.software=self.data['software']
+        self.selectable_software={key:software for key,software in self.software.items() if software.get('retired') is not True}
         self.configSha=sha(config)
 
     def system(self, product, version):
@@ -101,6 +102,7 @@ class Catalog:
     def records(self, product, version, include_other=False):
         if product not in self.products: raise ValueError('未知产品。')
         p=self.products[product]; s,system=self.system(product,version)
+        if s.get('retired') is True: return []
         if not system.get('target'): return []
         root=(self.root/s['root']).resolve(); result=[]
         for source in s['sources']:
@@ -124,14 +126,20 @@ class Catalog:
                 if row.get('profile')!=p['profile'] or row.get('enhancementId')!=p['enhancementId']: continue
                 if base.get('target')!=system['target'] or base.get('stockApkSha256')!=system['stockApkSha256']: continue
                 if kind!='accepted' and not include_other: continue
+                accepted=kind=='accepted' and row.get('accepted') is True
+                test_only=(kind=='accepted' and row.get('accepted') is False and row.get('testOnly') is True)
                 item=dict(product=product,softwareId=p['softwareId'],version=version,label=p['label'],
                     profile=product,buildId=row['buildId'],enhancementId=p['enhancementId'],
                     baseTarget=base,kind=kind,window='',receivedAt=row.get('successfulAt',''),
                     features=p['features'],collection=p['collection'],scopeNote=p['scopeNote'],
                     signable=False,available=False,source=str(path),reason='',configSha=self.configSha,
-                    productRevision=p['revision'],status='',artifacts=row.get('artifacts',[]))
-                item['status']=('已接收；验证范围见原接收记录' if kind=='accepted' else
-                    ('有限接受：离线全量未完成；首按钮问题未修' if kind=='limited' else '实验包：免激活，未正式VIN发行；实车显示未验证'))
+                    productRevision=p['revision'],status='',artifacts=row.get('artifacts',[]),
+                    accepted=accepted,testOnly=test_only,
+                    signingMode='formal' if accepted else ('test' if test_only else 'blocked'))
+                item['status']=('测试包：该构建仍未正式验收' if test_only else
+                    ('已接收；验证范围见原接收记录' if accepted else
+                     (row.get('receptionStatus') or '待发行/未接入：未正式验收，禁止签发') if kind=='accepted' else
+                     ('有限接受：离线全量未完成；首按钮问题未修' if kind=='limited' else '实验包：免激活，未正式VIN发行；实车显示未验证')))
                 try:
                     artifacts=[dict(a,path=str(within(root,a['path']))) for a in item['artifacts']]
                     item['artifacts']=artifacts
@@ -160,8 +168,12 @@ class Catalog:
                         raise ValueError('制品身份、底包或发行记录不一致。')
                     item.update(available=True,aep=aep['path'],sha256=aep['sha256'],author=author,
                         activationMode=h['activationMode'],package=h['package'],compatibility=h['compatibility'],
-                        vehicleStatus='发行记录：已实车测试（范围见记录）' if release.get('vehicleTested') else '发行记录未标全功能实车通过',
-                        signable=kind=='accepted' and row.get('accepted') is True and p['stableIdentity'] and h['activationMode']=='vin')
+                        vehicleStatus=row.get('vehicleStatus') or ('发行记录：已实车测试（范围见记录）' if release.get('vehicleTested') else '发行记录未标全功能实车通过'),
+                        signable=(accepted or test_only) and p['stableIdentity'] and h['activationMode']=='vin')
+                    if test_only and item['signable']:
+                        item['status']='测试包：可签发测试VIN码；该构建仍未正式验收'
+                    elif test_only:
+                        item['status']='测试包：该构建仍未正式验收；产品身份或激活方式不满足VIN签发条件'
                 except (OSError,ValueError,KeyError,StopIteration,TypeError) as error:
                     item['reason']=str(error) or '发行附件不完整。'
                     item['status']+='；不可交付：'+item['reason']
@@ -170,15 +182,17 @@ class Catalog:
             try: return datetime.fromisoformat(item['receivedAt']).timestamp()
             except (ValueError,TypeError): return 0
         result.sort(key=received,reverse=True)
-        accepted=[r for r in result if r['kind']=='accepted']
+        accepted=[r for r in result if r['accepted']]
         for i,r in enumerate(accepted): r['window']=('当前' if i==0 else '上一个' if i==1 else '历史')
+        for item in result:
+            if item['testOnly']: item['window']='测试'
         return result
 
     def resolve(self, product, version, build=None, signing=False):
         rows=self.records(product,version,include_other=bool(build))
         if build: rows=[r for r in rows if r['buildId']==build]
         else:
-            rows=[r for r in rows if r['kind']=='accepted']
+            rows=[r for r in rows if r['accepted']]
             if len(rows)>1 and rows[0]['receivedAt']==rows[1]['receivedAt']:
                 raise ValueError('接收顺序相同，请明确选择构建。')
             rows=rows[:1]
@@ -240,7 +254,8 @@ def describe(item, catalog, technical=False):
         '包含功能：'+names, '采集能力：'+item['collection'], '适用范围：'+item['scopeNote'], '',
         '软件包状态：'+item['window']+' / '+item['status'],item.get('vehicleStatus',''),
         '可取包：'+('是' if item['available'] else '否；'+item.get('reason','附件不完整')),
-        '首次授权：'+('可预览，确认后才处理' if item['signable'] else '不可签发'), '',
+        '首次授权：'+('测试签发可用（该构建仍未正式验收）' if item.get('testOnly') and item['signable'] else
+            ('可预览，确认后才处理' if item['signable'] else '不可签发')), '',
         '所选构建：'+item['buildId'],
         '原应用版本：'+item.get('compatibility',{}).get('stockPackageVersionName','未知'),
         '不同车机系统分别选包；已有授权能否沿用，不代表软件包通用。']

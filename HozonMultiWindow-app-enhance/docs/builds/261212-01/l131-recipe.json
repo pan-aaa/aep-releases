@@ -1,0 +1,199 @@
+{
+  "argv": [
+    "E:/WorkBuddy/resources/vendor/python/python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\build_aep.py",
+    "--decoded",
+    "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\131\\decoded",
+    "--original-apk",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+    "--metadata",
+    "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\131\\metadata.json",
+    "--apktool-jar",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+    "--build-id",
+    "multiwindow-full-053333-20261212-lyrics-joint-131-r1",
+    "--build-time",
+    "2026-12-12 17:32:08",
+    "--target",
+    "ep32-2.0.0",
+    "--activation-mode",
+    "vin",
+    "--runtime-entry",
+    "Lcom/hozonauto/commonbase/base/BaseApplication;->attachBaseContext(Landroid/content/Context;)V",
+    "--abi",
+    "arm64-v8a",
+    "--output-dir",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\out",
+    "--work-dir",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\build-work",
+    "--sign-work-dir",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\sign-work",
+    "--producer-receipt",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\producer-output.json",
+    "--producer-contract",
+    "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\131\\producer-contract.json",
+    "--producer-contract-sha256",
+    "3613e41d2e18da2a9809fd934feb7f6405bcd0443f23ce6772b18d9c4c9133ec",
+    "--framework-source",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\framework\\1.apk",
+    "--framework-sha256",
+    "1ef3b7ae9e0dd44d01958e798a75593e8ed1a948e309932b30a691312867249f",
+    "--author-key",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\aep\\author-private.pem",
+    "--author-profile",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\aep\\author-profile.json",
+    "--existing-keystore",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.local\\app-enhance-signing.keystore",
+    "--platform-config",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\assets\\platform-config.json",
+    "--java",
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+    "--javac",
+    "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+    "--aapt",
+    "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+    "--apksigner",
+    "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+    "--zipalign",
+    "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\zipalign.exe"
+  ],
+  "cwd": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "environment": {
+    "AEP_JAVA": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+    "AEP_JAVAC": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+    "AEP_KEYTOOL": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\keytool.exe",
+    "ANDROID_HOME": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk",
+    "ANDROID_SDK_ROOT": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk",
+    "JAVA_HOME": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot",
+    "JAVA_TOOL_OPTIONS": "-Dfile.encoding=UTF-8 -Djava.io.tmpdir=E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\temp",
+    "PATH": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin;C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0;C:\\Users\\W\\AppData\\Local\\Programs\\Python\\Python314\\Scripts\\;C:\\Users\\W\\AppData\\Local\\Programs\\Python\\Python314\\;C:\\WINDOWS\\system32;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Users\\W\\AppData\\Local\\Programs\\Python\\Launcher\\;C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platform-tools",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONIOENCODING": "utf-8",
+    "PYTHONPATH": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts;E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts",
+    "PYTHONUTF8": "1",
+    "TEMP": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\temp",
+    "TMP": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\temp",
+    "TMPDIR": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1\\temp"
+  },
+  "sources": [],
+  "tools": [
+    {
+      "path": "E:\\muwindown\\.work\\l131-lyrics-feedback-20261211-r1\\package-prep\\launch_131.py",
+      "bytes": 6702,
+      "sha256": "7ab5c15658a6803a9ef9f5b86826dff58d0955450cc1ce9300e4a749ca4ab9b9"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\l131-lyrics-feedback-20261211-r1\\package-prep\\verify_131.py",
+      "bytes": 5572,
+      "sha256": "9726126b48dbe04733088bd76217c2affd76b5825e445fc114b73fab2a6b72c7"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\build_aep.py",
+      "bytes": 23923,
+      "sha256": "1849501b1bf50c0595e72e32875447720557712d4036ae9014f6a57d51e88cac"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\producer_outputs.py",
+      "bytes": 13866,
+      "sha256": "a421b77cd06c5e017a9e03bd73b13b1dedd3b3e6bb1448727a43b5e2ab8da05a"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\app-enhance\\scripts\\sign_apk.py",
+      "bytes": 7065,
+      "sha256": "ed6f811f91953d39d5d7d2cc7dddc4353274dba6ad9383795f6455b523261f86"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\direct121_inputs.py",
+      "bytes": 25634,
+      "sha256": "bc55a7274c5538e728c79ca6ec594ab8264558c7d7090d0d34dee1ca2a026c81"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\direct131_inputs.py",
+      "bytes": 38669,
+      "sha256": "c51cf49246e346903fc37f5d55c3c0b42311d7febb227ae2d6a6e4c393d9bcf7"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\l121_ribbon_successor.py",
+      "bytes": 24242,
+      "sha256": "a4f11c5baee167402e33c189a6102de5c9560192657ad29855020c1c34e21d89"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\l131_lyrics_feedback_direct.py",
+      "bytes": 23533,
+      "sha256": "5a8e26164e34f45402b939ec9436d6dd032482b7274fa5ff30eab44097c5550a"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\lyrics_r7_direct.py",
+      "bytes": 28427,
+      "sha256": "baabefa2e84829700028b416f0a7998e62f75e2a50c3d37684dc65c5fe0c0888"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\release_contract.py",
+      "bytes": 100727,
+      "sha256": "063149af1aec6519871ac426ca2169c71e9317cd716044bb0a9ff08343affe01"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\verify_release.py",
+      "bytes": 41298,
+      "sha256": "02917a42d55dc591f7c75840427e88a4f6d09f83859e15fa5f9efd42cdb9fa34"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "bytes": 206714938,
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\framework\\1.apk",
+      "bytes": 4753732,
+      "sha256": "1ef3b7ae9e0dd44d01958e798a75593e8ed1a948e309932b30a691312867249f"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\131\\metadata.json",
+      "bytes": 28622,
+      "sha256": "61c6adf4f5cc707cddca73d17298ae1b19291bb063fd2b731a9cc7d3064ebe3e"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "bytes": 50208,
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "bytes": 24136,
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\aapt.exe",
+      "bytes": 2033816,
+      "sha256": "1dd5ddd47b124514a2f3921edfdd6c9888bcbdb0a15fc0a6e425983b1d41addf"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\apksigner.bat",
+      "bytes": 3233,
+      "sha256": "549dd0028b0314a5112d6b56e2de7800e713f297da4508b513a735546e52ce38"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\zipalign.exe",
+      "bytes": 910488,
+      "sha256": "e067e7333ffbb305eefa510e42ccda8589fefd66a040e95e43a216f1e558c2d2"
+    }
+  ],
+  "buildId": "multiwindow-full-053333-20261212-lyrics-joint-131-r1",
+  "version": "131",
+  "audit": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-multiwindow-full-053333-20261212-lyrics-joint-131-r1",
+  "buildTime": "2026-12-12 17:32:08",
+  "baselineBinding": {
+    "path": "E:\\muwindown\\.work\\l131-lyrics-feedback-20261211-r1\\package-prep\\binding.json",
+    "bytes": 8958,
+    "sha256": "5a7ceb5b19d465aae7f83c88b99e8bdc68d1d5617d465e01e744c45e234467ae"
+  },
+  "generation": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\report.json",
+    "bytes": 743391,
+    "sha256": "002af5c053650c2c578022a2bdc1e2806615c29737c2e13c4c1bb1c228dc0580"
+  },
+  "decoded": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\131\\decoded"
+}

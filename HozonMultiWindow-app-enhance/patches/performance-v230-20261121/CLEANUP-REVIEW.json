@@ -1,0 +1,19 @@
+{
+  "reviewer": "/root/perf_review",
+  "findings": [],
+  "conditionalApproval": true,
+  "script": ".work/perf-log-fix-20261121/cleanup.ps1",
+  "sha256": "e06e8bdf9b1d60783d86ad316cb3491f39b83a7e227a2b10f410f31ff04f78ac",
+  "conditions": [
+    "V230 final local acceptance complete",
+    "Four batches are latest successful V227-V230 and all artifacts verified",
+    "Active Nov6 baseline and 24 explicit pins preserved",
+    "No active build/generation/verification consumers; command lines visible",
+    "Apply exact target and directory manifests match reviewed plan; rechecked immediately before deletion"
+  ],
+  "resolvedFindings": [
+    "Strong sorted tree member content digest frozen and checked twice",
+    "Known adapter/reverification entries and all Java/Javac consumers blocked; inaccessible command line fails closed"
+  ],
+  "executedByReviewer": false
+}

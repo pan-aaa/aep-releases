@@ -2,6 +2,8 @@
 
 当前唯一维护工程：`E:/muwindown/HozonMultiWindow-app-enhance`。
 
+2026-12-12整理后的实际入口见工作区[当前构建与唯一资料](../docs/出包归集与暂存.md#2026-12-12-当前构建与唯一资料)。`metadata/local-tools.json`负责构建工具；`metadata/package-lifecycle.json`负责归集解释器、账适配器与暂存。三份原账适配器已迁到`../发码中心/程序/`，旧`.work/package-operations-workbook-20261125`仅留同一文件的兼容硬链接及必要历史事务，不是第二维护源。构建目录按有效receipt复用，不每包每次复制整工程。
+
 ## 从哪里开始修改
 
 | 目录 | 内容 | 维护方式 |
@@ -31,3 +33,7 @@
 当前源码布局发行计划为 `reviewed=false`；不能把旧版接收记录当成整理后新版本的发行批准。包型、身份与车端验证分别记录，缺少实车证据时保持 `runtimeVerified=false`。
 
 详细路径说明：[docs/source-layout.md](docs/source-layout.md)。操作约定：[docs/agent-operating-memory.md](docs/agent-operating-memory.md)。
+
+## 快速增量出包
+
+小改动和重复验收遵循工作区根目录的[快速增量出包规范](../docs/快速增量出包规范.md)。先用 `scripts/fast_path_preflight.py --manifest <本批manifest.json>` 做只读阶段判定；它不会构建、签名、归集、写台账/CURRENT 或删除缓存。只有冻结输入、工具 pins、阶段 receipt 和输出引用均一致时，才可从最早失效阶段继续；最终签名 APK、AEP 和独立验证仍必须执行。

@@ -1,0 +1,21 @@
+{
+  "status": "passed-mainline-readonly-final-release-reception",
+  "revision": "V2.0.16",
+  "buildId": "multiwindow-05.33.33-20261110-104404634",
+  "command": "patches/v216-health-release-20261110-r1/verify_release_receipt.py --verify",
+  "exitCode": 0,
+  "at": "2026-11-10T11:23:31.965+08:00",
+  "immutableFilesActuallyRehashed": 31291,
+  "immutableBytes": 815831655,
+  "manifestSha256": "0e07e71648cc9fab7b6e570ef8c5373e58fba929ec1bb495d191a11f2059b749",
+  "receiptSha256": "0876d5f80b2e56a97995047fab2a2f80af7be8c9dc95eb867c9759e737f084bd",
+  "apkSha256": "c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f",
+  "aepSha256": "755936ce629ef7049a2686445f83de1ca15126ae34ed5aa01081d3469d2e300a",
+  "buildExitCode": 0,
+  "finalVerificationExitCode": 0,
+  "entryExitCode": 0,
+  "runtimeVerified": false,
+  "deviceDeployed": false,
+  "remotelyPublished": false,
+  "overallRoadmapComplete": false
+}

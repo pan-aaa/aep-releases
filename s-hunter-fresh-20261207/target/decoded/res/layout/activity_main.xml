@@ -19,7 +19,7 @@
                     </com.hozonauto.multiwindow.map.nav.fault.RightFaultView>
                     <com.hozonauto.widget.btn.ContainerButton android:gravity="center" android:layout_gravity="center|bottom" android:id="@id/ignore_btn" android:visibility="visible" android:layout_width="320.0dip" android:layout_height="80.0dip" android:layout_marginBottom="@dimen/px_26" app:hz_btnStyle="secondary" app:hz_btnText="@string/ignore_row_reminder" />
                     <LinearLayout android:orientation="horizontal" android:gravity="center" android:layout_gravity="center|bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/px_84">
-                        <view class="com.hozonauto.multiwindow.fresh.SrNaming$NamingButton" android:tag="fault_naming" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:text="LCC" android:gravity="center" android:clickable="true" android:focusable="true" />
+                        <view class="com.hozonauto.multiwindow.fresh.SrNaming$NamingButton" android:tag="fault_naming" android:visibility="invisible" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:text="LCC" android:gravity="center" android:clickable="true" android:focusable="true" />
                     </LinearLayout>
                 </FrameLayout>
             </com.hozonauto.commonbase.rhelper.RFrameLayout>

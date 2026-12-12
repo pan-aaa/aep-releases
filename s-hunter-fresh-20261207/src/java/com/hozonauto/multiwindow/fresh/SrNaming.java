@@ -17,6 +17,8 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.widget.TextView;
 import android.widget.ImageView;
 import java.lang.ref.WeakReference;
@@ -210,7 +212,7 @@ public final class SrNaming {
     }
 
     /** Inflated inside the fault card; parent visibility controls the button, never driving state. */
-    public static final class NamingButton extends TextView implements View.OnClickListener {
+    public static final class NamingButton extends TextView implements View.OnClickListener, ViewTreeObserver.OnPreDrawListener {
         private final Paint circle = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean visibilityKnown;
         private boolean lastVisible;
@@ -247,18 +249,45 @@ public final class SrNaming {
         }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
+            getViewTreeObserver().addOnPreDrawListener(this);
+            onPreDraw();
             initialize(getContext());
             register(this);
             log(Event.card_attach, Result.observed, Reason.none, -1, slots[index()]);
             recordVisibility();
         }
         @Override protected void onDetachedFromWindow() {
+            if (getViewTreeObserver().isAlive()) getViewTreeObserver().removeOnPreDrawListener(this);
             drawnBranch = drawnSlot = -1;
             visibilityKnown = false;
             setPressed(false);
             unregister(this);
             log(Event.card_detach, Result.observed, Reason.none, slots[index()], -1);
             super.onDetachedFromWindow();
+        }
+        @Override public boolean onPreDraw() {
+            if (!"fault_naming".equals(getTag())) return true;
+            View fault = null;
+            View frame = null;
+            int faultId = getResources().getIdentifier("fault_root_layout", "id", getContext().getPackageName());
+            int frameId = getResources().getIdentifier("right_fault_frame", "id", getContext().getPackageName());
+            for (ViewParent parent = getParent(); parent instanceof View; parent = parent.getParent()) {
+                View view = (View) parent;
+                if (view.getId() == faultId) fault = view;
+                if (view.getId() == frameId) frame = view;
+            }
+            boolean shown = fault != null && frame != null && "show".equals(fault.getTag())
+                    && fault.isShown() && frame.isShown() && frame.getAlpha() >= 0.99f
+                    && Math.abs(frame.getTranslationX()) < 1f;
+            int visibility = shown ? VISIBLE : INVISIBLE;
+            if (getVisibility() != visibility) {
+                setVisibility(visibility);
+                Diagnostic.srGeometry(Event.layout_visibility, shown ? Result.observed : Result.skipped,
+                        shown ? Reason.none : Reason.not_visible, 0,
+                        new int[] { 1, shown ? 1 : 0, fault == null ? 0 : fault.getWidth(),
+                                frame == null ? 0 : Math.round(frame.getTranslationX()) });
+            }
+            return true;
         }
         @Override protected void onDraw(Canvas canvas) {
             float stroke = circle.getStrokeWidth();

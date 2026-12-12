@@ -302,6 +302,17 @@
     return-object v2
 
     :cond_2
+    invoke-static {}, Lcom/hozonauto/adas/view/AdasNnpView;->ssIsPilotBranch()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_3
+
+    const-string v2, "LCC"
+
+    return-object v2
+
+    :cond_3
     const-string v2, "NNP"
 
     return-object v2

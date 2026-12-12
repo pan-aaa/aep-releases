@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "unitTestsRun": false,
+  "applicationSimulated": false,
+  "fullApkBuilt": false,
+  "deviceOperations": 0,
+  "productionWrites": false,
+  "runtimeVerified": false,
+  "commands": [],
+  "failure": "AssertionError()"
+}

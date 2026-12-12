@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "literalCharacters": 76,
+    "maxCharacters": 180
+  },
+  "projection": {
+    "literalCharacters": 94,
+    "maxCharacters": 247
+  },
+  "registration": {
+    "literalCharacters": 110,
+    "maxCharacters": 214
+  },
+  "health": {
+    "literalCharacters": 303,
+    "maxCharacters": 976
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "oemApk": "基线/1.3.1/HozonSystemUI.apk.1",
+  "oemSha256": "8c82248b0e1fd8f018a838b3d8e39da9f94d0130987c1378119b2a6ded069494",
+  "resources": [
+    {
+      "path": "drawable-mdpi/sr131_speed_limit.png",
+      "bytes": 1449,
+      "sha256": "a7aa3bdf95a9cdf0c2d8931bf8996a1ecb09cab11a759accb077cd87f81e574c",
+      "source": "res/oE.png",
+      "sourceSha256": "a7aa3bdf95a9cdf0c2d8931bf8996a1ecb09cab11a759accb077cd87f81e574c"
+    },
+    {
+      "path": "drawable-mdpi/sr131_speed_camera.png",
+      "bytes": 431,
+      "sha256": "4487bd468c162e1eeb5f142a2e9319cd3650f6f8b463da4344eb0d95c6a9c65a",
+      "source": "res/8i.png",
+      "sourceSha256": "4487bd468c162e1eeb5f142a2e9319cd3650f6f8b463da4344eb0d95c6a9c65a"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_0.png",
+      "bytes": 2946,
+      "sha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2",
+      "source": "res/8f.png",
+      "sourceSha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_1.png",
+      "bytes": 2959,
+      "sha256": "9eb31fea37693ff24ecef5142c29b83b1fab625390e43d3132a5e96934ca0afa",
+      "source": "res/s_.png",
+      "sourceSha256": "9eb31fea37693ff24ecef5142c29b83b1fab625390e43d3132a5e96934ca0afa"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_2.png",
+      "bytes": 2990,
+      "sha256": "6d45d161261a4b22e98e9bc161dc5c77b6185471dc0a8174269f6b2d80ab28aa",
+      "source": "res/cc.png",
+      "sourceSha256": "6d45d161261a4b22e98e9bc161dc5c77b6185471dc0a8174269f6b2d80ab28aa"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_3.png",
+      "bytes": 2924,
+      "sha256": "3b0bd628d29492261cb128db83497c87684d414ae937d07ed036af1a45a2b8f0",
+      "source": "res/M81.png",
+      "sourceSha256": "3b0bd628d29492261cb128db83497c87684d414ae937d07ed036af1a45a2b8f0"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_4.png",
+      "bytes": 2871,
+      "sha256": "f24c668ae8c70fb2785fd40c930a66b2721e54cda00d7b975973b29af3604703",
+      "source": "res/8c.png",
+      "sourceSha256": "f24c668ae8c70fb2785fd40c930a66b2721e54cda00d7b975973b29af3604703"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_5.png",
+      "bytes": 2901,
+      "sha256": "876f1898c29d6003c9c1796d809adf54562124cea9f1c0539088ecdd7185a253",
+      "source": "res/s8.png",
+      "sourceSha256": "876f1898c29d6003c9c1796d809adf54562124cea9f1c0539088ecdd7185a253"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_6.png",
+      "bytes": 2877,
+      "sha256": "eb037e3041bf8b8409737385a0761fb7286aa12bff44a504e3f2b6f2ab9ed4b4",
+      "source": "res/cZ.png",
+      "sourceSha256": "eb037e3041bf8b8409737385a0761fb7286aa12bff44a504e3f2b6f2ab9ed4b4"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_7.png",
+      "bytes": 2818,
+      "sha256": "fa875e525bad8c486c6836423e7c1062949af0e22eac3b5e6561b91ba2a8bfd4",
+      "source": "res/M5.png",
+      "sourceSha256": "fa875e525bad8c486c6836423e7c1062949af0e22eac3b5e6561b91ba2a8bfd4"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_8.png",
+      "bytes": 2799,
+      "sha256": "50189f9b7653b9a8a14c24d2e901b2db4442c0370afcea7aeddf45de618c8c2f",
+      "source": "res/8Z1.png",
+      "sourceSha256": "50189f9b7653b9a8a14c24d2e901b2db4442c0370afcea7aeddf45de618c8c2f"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_9.png",
+      "bytes": 2765,
+      "sha256": "85ac82f3ad12f213dea623f4006cacbcc20788bfef30ebfc5f40ab6e82280275",
+      "source": "res/s5.png",
+      "sourceSha256": "85ac82f3ad12f213dea623f4006cacbcc20788bfef30ebfc5f40ab6e82280275"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_10.png",
+      "bytes": 2703,
+      "sha256": "5f71bdecfb544fbbfd4dbfe1675922e60acef4dcf772ba8d8afe5151ab8a3519",
+      "source": "res/Ac9.png",
+      "sourceSha256": "5f71bdecfb544fbbfd4dbfe1675922e60acef4dcf772ba8d8afe5151ab8a3519"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_11.png",
+      "bytes": 2677,
+      "sha256": "e7160b6fd0ba496d4fba8a5e3d2f1f3b629a32fd3382a7a06ad0f609a1fd2e75",
+      "source": "res/Ac8.png",
+      "sourceSha256": "e7160b6fd0ba496d4fba8a5e3d2f1f3b629a32fd3382a7a06ad0f609a1fd2e75"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_12.png",
+      "bytes": 2568,
+      "sha256": "3f6640563f10ce9da3acb281e5e5ac3f5dad1549903b3f363ef1a985347b6870",
+      "source": "res/Ac7.png",
+      "sourceSha256": "3f6640563f10ce9da3acb281e5e5ac3f5dad1549903b3f363ef1a985347b6870"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_13.png",
+      "bytes": 2439,
+      "sha256": "b063587fa364c28ca0bcf1ec3d785e3f7e3c07578fb6d5c241cb294d1e290fb8",
+      "source": "res/Ac6.png",
+      "sourceSha256": "b063587fa364c28ca0bcf1ec3d785e3f7e3c07578fb6d5c241cb294d1e290fb8"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_14.png",
+      "bytes": 2252,
+      "sha256": "bd47dcccfdec86a63331248d3e32f454cbb6906fbaa1588406b0abbe6681d549",
+      "source": "res/Ac5.png",
+      "sourceSha256": "bd47dcccfdec86a63331248d3e32f454cbb6906fbaa1588406b0abbe6681d549"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_15.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/Ac4.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_16.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/Ac3.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_17.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/Ac2.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_18.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/Ac1.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_19.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/Ac.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_20.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_9.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_21.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_8.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_22.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_7.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_23.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_6.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_24.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_5.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_25.png",
+      "bytes": 1915,
+      "sha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e",
+      "source": "res/w_4.png",
+      "sourceSha256": "ef02f8750b39cf24247b12b823d5484471d8e40a1e85ca0606a27698ced1a02e"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_26.png",
+      "bytes": 2196,
+      "sha256": "888a2bc317b08d8f936e9a87cb3420989d0a02af30fee7a53d992c204d1fe8b7",
+      "source": "res/w_3.png",
+      "sourceSha256": "888a2bc317b08d8f936e9a87cb3420989d0a02af30fee7a53d992c204d1fe8b7"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_27.png",
+      "bytes": 2336,
+      "sha256": "6ec415d74373a302540ce6d5b45fe0fb89a28e56134bcf50fa6bccc3fc01ca4d",
+      "source": "res/w_2.png",
+      "sourceSha256": "6ec415d74373a302540ce6d5b45fe0fb89a28e56134bcf50fa6bccc3fc01ca4d"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_28.png",
+      "bytes": 2483,
+      "sha256": "43fe584ed8d2a5c8287b0c408533e81c2b08ce207edde0c8ecd4ddf852f067bd",
+      "source": "res/w_1.png",
+      "sourceSha256": "43fe584ed8d2a5c8287b0c408533e81c2b08ce207edde0c8ecd4ddf852f067bd"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_29.png",
+      "bytes": 2545,
+      "sha256": "935bacf6ad6615b9171fa73c2a37a60510abad531e53c48e29e7b09a1dbd14fc",
+      "source": "res/w_.png",
+      "sourceSha256": "935bacf6ad6615b9171fa73c2a37a60510abad531e53c48e29e7b09a1dbd14fc"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_30.png",
+      "bytes": 2648,
+      "sha256": "095b61738ad6bdbc2b4a755706600975ae39a94c45809a939edfad159f47cb19",
+      "source": "res/gc10.png",
+      "sourceSha256": "095b61738ad6bdbc2b4a755706600975ae39a94c45809a939edfad159f47cb19"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_31.png",
+      "bytes": 2692,
+      "sha256": "0c3381859958945948bcfc125151a1bece354d834cdd6da8210145df27b4ccf8",
+      "source": "res/gc9.png",
+      "sourceSha256": "0c3381859958945948bcfc125151a1bece354d834cdd6da8210145df27b4ccf8"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_32.png",
+      "bytes": 2746,
+      "sha256": "902fd9ae7cbba7fad195d2159d94c7e15222e4a8c5ea735e89d82c2e54e76392",
+      "source": "res/gc8.png",
+      "sourceSha256": "902fd9ae7cbba7fad195d2159d94c7e15222e4a8c5ea735e89d82c2e54e76392"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_33.png",
+      "bytes": 2778,
+      "sha256": "a18db0effc41add98d58652fbe4014199feffdeac4bfab67b1884eef0b598420",
+      "source": "res/gc7.png",
+      "sourceSha256": "a18db0effc41add98d58652fbe4014199feffdeac4bfab67b1884eef0b598420"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_34.png",
+      "bytes": 2767,
+      "sha256": "e663cddae5b02bc7aa667253092121b418f68f6af18f73c984ba3725502a133b",
+      "source": "res/gc6.png",
+      "sourceSha256": "e663cddae5b02bc7aa667253092121b418f68f6af18f73c984ba3725502a133b"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_35.png",
+      "bytes": 2822,
+      "sha256": "eb73032eef2d12fb76de3dc8565e40c26feb8e1f579091b755f01ac2ece6d072",
+      "source": "res/gc5.png",
+      "sourceSha256": "eb73032eef2d12fb76de3dc8565e40c26feb8e1f579091b755f01ac2ece6d072"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_36.png",
+      "bytes": 2883,
+      "sha256": "9c414f34b81376d741f42e2825e53c8b406466b24a07d663155434f331736627",
+      "source": "res/gc4.png",
+      "sourceSha256": "9c414f34b81376d741f42e2825e53c8b406466b24a07d663155434f331736627"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_37.png",
+      "bytes": 2901,
+      "sha256": "e452e57afb4467254ad5e0bc976643347c2a91b8783a2bf58a72fa6d25c473cb",
+      "source": "res/gc3.png",
+      "sourceSha256": "e452e57afb4467254ad5e0bc976643347c2a91b8783a2bf58a72fa6d25c473cb"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_38.png",
+      "bytes": 2857,
+      "sha256": "7e1705e49cba231026d7a1b9b9702a7cb5c9608095ff918824c7d259de40e7b0",
+      "source": "res/gc2.png",
+      "sourceSha256": "7e1705e49cba231026d7a1b9b9702a7cb5c9608095ff918824c7d259de40e7b0"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_39.png",
+      "bytes": 2894,
+      "sha256": "130756a4a16f240044ba334b31bb93acf1aaaaa7372ce87643879c4fac1d5915",
+      "source": "res/gc1.png",
+      "sourceSha256": "130756a4a16f240044ba334b31bb93acf1aaaaa7372ce87643879c4fac1d5915"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_40.png",
+      "bytes": 2966,
+      "sha256": "24cc4d8d3ca1dcd7f27389a7bba15c693ba6ae631673b88b8b87f043a2990c32",
+      "source": "res/Q86.png",
+      "sourceSha256": "24cc4d8d3ca1dcd7f27389a7bba15c693ba6ae631673b88b8b87f043a2990c32"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_41.png",
+      "bytes": 2976,
+      "sha256": "934e5d64aaa83fe6e7f0b84ed2c185a6076de886a59bba474b46e46359f0b092",
+      "source": "res/Q85.png",
+      "sourceSha256": "934e5d64aaa83fe6e7f0b84ed2c185a6076de886a59bba474b46e46359f0b092"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_42.png",
+      "bytes": 2980,
+      "sha256": "691dcda41b2e944aa25a74b81dcff43cc5de54f1c2182cfa8fa45ab4d8f46f5d",
+      "source": "res/Q84.png",
+      "sourceSha256": "691dcda41b2e944aa25a74b81dcff43cc5de54f1c2182cfa8fa45ab4d8f46f5d"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_43.png",
+      "bytes": 2949,
+      "sha256": "32ee4a231ebf45d3552e82221ef92f5145b1a438d79327d947ae99d252aaf0ee",
+      "source": "res/Q83.png",
+      "sourceSha256": "32ee4a231ebf45d3552e82221ef92f5145b1a438d79327d947ae99d252aaf0ee"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_44.png",
+      "bytes": 2946,
+      "sha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2",
+      "source": "res/Q82.png",
+      "sourceSha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_45.png",
+      "bytes": 2946,
+      "sha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2",
+      "source": "res/Q81.png",
+      "sourceSha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2"
+    },
+    {
+      "path": "drawable-nodpi/sr131_speed_frame_46.png",
+      "bytes": 2946,
+      "sha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2",
+      "source": "res/Q8.png",
+      "sourceSha256": "844a159904fdd0ef0480eb0b686d7773aaeba7b593e4feac014c690677b556e2"
+    },
+    {
+      "path": "drawable/sr131_speed_exceed.xml",
+      "bytes": 4142,
+      "sha256": "57355d39e20bb2ee4c68cea86f09eef71e4c9b5db1497899af0ddf49eb3e779c",
+      "source": "res/kH.xml",
+      "sourceSha256": "d3795b51c299d7b3905de572e831bedec72857665de411f899c1d603ab4fde74"
+    },
+    {
+      "path": "drawable/sr131_acc_max.xml",
+      "bytes": 838,
+      "sha256": "dfb688c9cf3de3f7029224841bbb21d54d0c3326685d58e11dc7665f47fc791d",
+      "source": "res/y91.xml",
+      "sourceSha256": "047b371d1e66d7d8999693ce7020e62d745c289e1ff4ce3aa731a8b187634007"
+    },
+    {
+      "path": "drawable/sr131_acc_off.xml",
+      "bytes": 2681,
+      "sha256": "6c50a4b9979cb369d9bf168253ba64c2759e3eca86bf9363db383c2c1cc06705",
+      "source": "res/Hz.xml",
+      "sourceSha256": "c3aa68e1e60d9a5852f6f446b3996ed90fab9076aed8fd7baf5de6cfb2db5628"
+    },
+    {
+      "path": "drawable/sr131_acc_on.xml",
+      "bytes": 2698,
+      "sha256": "7df957d3436408a1ee63f0d18d194c526a667651afe1527209d768b8c2472043",
+      "source": "res/nn2.xml",
+      "sourceSha256": "6efdecd7f68f20d2bdf5292c041ab5af58f32381449adbccf2c0b9a7de6e21ef"
+    },
+    {
+      "path": "drawable/sr131_pilot_off.xml",
+      "bytes": 4434,
+      "sha256": "12da6f3a05fa8785240d50e576aac96d0f5f9ee1b60cea1cfc77b2ff843a210c",
+      "source": "res/eQ.xml",
+      "sourceSha256": "5aa22d0e9b6b0d0c45323cc0931bed975036572a763f2eacc4a46c4e7c1a9cd4"
+    },
+    {
+      "path": "drawable/sr131_pilot_on.xml",
+      "bytes": 4451,
+      "sha256": "ff34bf3b5ad3dd56a2b9de24dfc291760efc9748ceed785aa46ac5b8d364ce19",
+      "source": "res/r1.xml",
+      "sourceSha256": "802610dbd089ba4cd57dc0d3d7988a520433c9c8adf59ead4e5df1b437e35169"
+    },
+    {
+      "path": "drawable/sr131_pilot_stop.xml",
+      "bytes": 4454,
+      "sha256": "c074d36f5a2e085963a755c065425db1ba35090f71e366b1ca717134c48578a9",
+      "source": "res/lq.xml",
+      "sourceSha256": "d44d9b595adfb20a50742849b8329765d33fd8e3e2104d493bbb3167b7b75fbb"
+    },
+    {
+      "path": "drawable/sr131_adas_fault.xml",
+      "bytes": 3818,
+      "sha256": "50c2c017271af2bcd065c9c1c6d740409d0d4fbed94d2c2e4bbca1349ae93ba3",
+      "source": "res/r9.xml",
+      "sourceSha256": "6fa04e8391a62b88bfb83bf7e0bf0440cf52568bed5c6b3a37e25fce8ee0b26d"
+    },
+    {
+      "path": "drawable/sr131_accarrow_up.xml",
+      "bytes": 721,
+      "sha256": "00e7c2253c363484161f5c9cfdc3be2cd6814f8ddf9eabb7e15588f882e37ea1",
+      "source": "res/Wo1.xml",
+      "sourceSha256": "c90ee3c81a27f0d5b8b9916f918967e47edfc2fd7da892eb8fd61b425b504d88"
+    },
+    {
+      "path": "drawable-night/sr131_accarrow_up.xml",
+      "bytes": 721,
+      "sha256": "00e7c2253c363484161f5c9cfdc3be2cd6814f8ddf9eabb7e15588f882e37ea1",
+      "source": "res/yd.xml",
+      "sourceSha256": "c90ee3c81a27f0d5b8b9916f918967e47edfc2fd7da892eb8fd61b425b504d88"
+    },
+    {
+      "path": "drawable/sr131_accarrow_down.xml",
+      "bytes": 721,
+      "sha256": "8cedc2fb95a25bc51516f68607ff8a51b3bcadc1f75481acdc0492b8bdf0d648",
+      "source": "res/Uz1.xml",
+      "sourceSha256": "5d84136214e4df6036e622fed1291aa9ff418c678eba19fdc252a9abf69a0bd9"
+    },
+    {
+      "path": "drawable-night/sr131_accarrow_down.xml",
+      "bytes": 721,
+      "sha256": "8cedc2fb95a25bc51516f68607ff8a51b3bcadc1f75481acdc0492b8bdf0d648",
+      "source": "res/ZF1.xml",
+      "sourceSha256": "5d84136214e4df6036e622fed1291aa9ff418c678eba19fdc252a9abf69a0bd9"
+    },
+    {
+      "path": "values/sr131_colors.xml",
+      "bytes": 260,
+      "sha256": "02c39a5d09b514a9df5601f581b19755fa3119ec2501b919ac02763817252791",
+      "source": "resources.arsc:selected-three-colors",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "values-sw1600dp/sr131_colors.xml",
+      "bytes": 137,
+      "sha256": "5f592441dc4c31bf1a2eaf926abe4ea6aa4a5433e8aad42044c9ba8ee36a2c75",
+      "source": "resources.arsc:selected-three-colors",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "values-sw1600dp-night/sr131_colors.xml",
+      "bytes": 137,
+      "sha256": "9c7b68e3ab86226be5d51effb11bd20d8834d29e0690d38c0cea32c9424ff265",
+      "source": "resources.arsc:selected-three-colors",
+      "sourceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "drawable-mdpi/sr131_nnp_off.png",
+      "bytes": 1265,
+      "sha256": "2a6f9c5ab9a5116730c73ca2f50895d5d9bb4ee6e599af8299eef7e21d938b6c",
+      "sourceApk": "E:\\muwindown\\状态栏增强\\基线\\1.3.1\\HozonSystemUI.apk.1",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\source-bindings.json"
+    },
+    {
+      "path": "drawable-mdpi/sr131_nnp_on.png",
+      "bytes": 1157,
+      "sha256": "5ca68b9c153aeab32c6d936be151e8fed5c73641fce01cf9f30f318631f398fd",
+      "sourceApk": "E:\\muwindown\\状态栏增强\\基线\\1.3.1\\HozonSystemUI.apk.1",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\source-bindings.json"
+    },
+    {
+      "path": "drawable-mdpi/sr131_nnp_stop.png",
+      "bytes": 1164,
+      "sha256": "0b3aa77fb738fcc252cf464497698f855c06663150cb8f33ab30cf2320a5683e",
+      "sourceApk": "E:\\muwindown\\状态栏增强\\基线\\1.3.1\\HozonSystemUI.apk.1",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\source-bindings.json"
+    },
+    {
+      "path": "drawable-night-mdpi/sr131_nnp_off.png",
+      "bytes": 1351,
+      "sha256": "2fb289c9de3b3f4dc90e2010e94b947d8127ac9fa0fd6a27e613418f094201af",
+      "sourceApk": "E:\\muwindown\\状态栏增强\\基线\\1.3.1\\HozonSystemUI.apk.1",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_1.xml",
+      "bytes": 1095,
+      "sha256": "7d0ec1501683e6a966415017c8890c0e1847d445ebb87a468d5b33332fd73802",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_2.xml",
+      "bytes": 1094,
+      "sha256": "a055537068078582e217b82f02a73527aa0c51315e06f3ec323c4eaeb0d15cf4",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_3.xml",
+      "bytes": 1026,
+      "sha256": "29884027619efc9f8a0f71fc80d0f3fae9c090c96967daa8333a8d1af303c8ae",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_4.xml",
+      "bytes": 1259,
+      "sha256": "a0895a5f28214796a002751c84af82c0a105584650186f467a55bb4ec457f1e7",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_5.xml",
+      "bytes": 1108,
+      "sha256": "dfcdc89e780f3f92879f9237c9bb8013731fbf4b545f1df353011077b9cc1063",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_6.xml",
+      "bytes": 596,
+      "sha256": "7f80f00df38575b717754ea2d45cc513c84d715e3012a08556b15acfa36ad322",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_7.xml",
+      "bytes": 1266,
+      "sha256": "1f9d6043a6ed16833a4117068357b44c6dcd50bd8d3a4ab0d5dfb9abf05f18ce",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "drawable/sr131_tsr_8.xml",
+      "bytes": 443,
+      "sha256": "43d32c4b4c1a3242ed9f7aa227a297d744ebe77d0502d4b54d37cd9fe43a8c32",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values/sr131_tsr_values.xml",
+      "bytes": 174,
+      "sha256": "7d2cc0f31800082a05a786906fa6850fcb24155f89525cd6079273603ff104c3",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-night/sr131_tsr_values.xml",
+      "bytes": 116,
+      "sha256": "cee9943517a0a8bc06e9f0dec5c6130ff5e07699996fdb7052ef03b6ad0f16e6",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-sw1074dp-port/sr131_tsr_values.xml",
+      "bytes": 122,
+      "sha256": "9bc108dbf9f442069201e5aff29578c07b6124f03d4c5afb224b9a75e2eaea2f",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-sw1200dp-land/sr131_tsr_values.xml",
+      "bytes": 122,
+      "sha256": "4ac1bef2b5e674a3a7f4dd4cc817f402dcdb93509ac652d62111cea5783888fe",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-sw1600dp/sr131_tsr_values.xml",
+      "bytes": 174,
+      "sha256": "76661c06d7c132e7056ae4687c68fe0257d6959ee1036b9ae9320e88461cf5df",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-sw1600dp-night/sr131_tsr_values.xml",
+      "bytes": 116,
+      "sha256": "50ba93aae50b123ff2bd5d87120f9268b3f6d9201bbcc972cc6fe0195ff876f9",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    },
+    {
+      "path": "values-sw984dp-land/sr131_tsr_values.xml",
+      "bytes": 122,
+      "sha256": "9bc108dbf9f442069201e5aff29578c07b6124f03d4c5afb224b9a75e2eaea2f",
+      "sourceApk": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "source": "candidate bindings; source ZIP/XML table exact records",
+      "sourceBinding": "E:\\muwindown\\日志\\车3\\1203-状态栏与SR\\投递修复准备\\资源名提示候选-20261204\\fourth-candidate\\source-bindings.json"
+    }
+  ],
+  "additionalSourceRecords": {
+    "systemui131NNP": 4,
+    "desktop131TSR": 15
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "apk": "specs\\enhancement-roadmap\\parallel-20261107\\verification\\car2-netease-source-20261108\\writer-appstore.apk",
+  "size": 20786818,
+  "sha256": "591ce3bfdbf3e1fc2c8b7e3e687aef86a9bf5b0f376de68356da77946c8a3aa0",
+  "dex": [
+    {
+      "name": "classes.dex",
+      "matches": [
+        "This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new",
+        "https://"
+      ]
+    },
+    {
+      "name": "classes2.dex",
+      "matches": [
+        "downloadUrl",
+        "https://",
+        "https://google.com",
+        "https://huapi-pki-uat.carobo.cn:18444",
+        "https://huapi-pki.chehezhi.cn:18444",
+        "https://huweb-uat.carobo.cn/doc/app-store-privacy",
+        "https://huweb-uat.carobo.cn/doc/app-store-user",
+        "https://huweb.chehezhi.cn/doc/app-store-privacy",
+        "https://huweb.chehezhi.cn/doc/app-store-user"
+      ]
+    }
+  ],
+  "assets": []
+}

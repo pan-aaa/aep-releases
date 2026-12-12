@@ -4,6 +4,30 @@
 
 
 # static fields
+.field decisionC0:F
+
+.field decisionCalls:I
+
+.field decisionCoefficientPath:Ljava/lang/String;
+
+.field decisionEnvironment:Ljava/lang/Object;
+
+.field decisionId:I
+
+.field decisionIdStatus:I
+
+.field decisionOutputMatches:Z
+
+.field decisionOutputObserved:Z
+
+.field decisionResult:Ljava/lang/String;
+
+.field decisionSelectionObserved:Z
+
+.field decisionSlot:I
+
+.field decisionState:I
+
 .field static final BUILD_REVISION:Ljava/lang/String; = "V2.0.4-collection-1"
 
 .field private static final LANE:[Ljava/lang/String;
@@ -117,7 +141,7 @@
 .method constructor <init>(Ljava/lang/Object;JJZ)V
     .registers 13
 
-    .line 27
+    .line 33
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 18
@@ -125,7 +149,19 @@
 
     iput-boolean v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->inputValid:Z
 
-    .line 25
+    .line 26
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSlot:I
+
+    .line 30
+    const-string v0, "not_observed"
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCoefficientPath:Ljava/lang/String;
+
+    iput-object v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionResult:Ljava/lang/String;
+
+    .line 31
     const-string v0, "null"
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->output:Ljava/lang/String;
@@ -134,7 +170,7 @@
 
     iput-object v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->override:Ljava/lang/String;
 
-    .line 28
+    .line 34
     iput-wide p2, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->generation:J
 
     iput-wide p4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->sequence:J
@@ -145,7 +181,7 @@
 
     iput-wide p2, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->callbackMs:J
 
-    .line 29
+    .line 35
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide p2
@@ -160,7 +196,7 @@
 
     iput-boolean p6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->sourceAdvanced:Z
 
-    .line 30
+    .line 36
     const/16 v4, 0xaf0
 
     const/4 v5, 0x0
@@ -177,7 +213,7 @@
 
     move-result-object p1
 
-    .line 31
+    .line 37
     const/16 v4, 0xc80
 
     const/4 v5, 0x1
@@ -190,7 +226,7 @@
 
     move-result-object p2
 
-    .line 32
+    .line 38
     const/16 v4, 0x898
 
     const/4 v5, 0x2
@@ -203,7 +239,7 @@
 
     move-result-object p3
 
-    .line 33
+    .line 39
     const/16 v4, 0x4b0
 
     const/4 v5, 0x3
@@ -214,7 +250,7 @@
 
     move-result-object p4
 
-    .line 34
+    .line 40
     new-instance p5, Ljava/lang/StringBuilder;
 
     invoke-direct {p5}, Ljava/lang/StringBuilder;-><init>()V
@@ -271,42 +307,42 @@
 
     iput-object p1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->input:Ljava/lang/String;
 
-    .line 36
+    .line 42
     return-void
 .end method
 
-.method private static cells(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/String;
-    .registers 7
+.method private static appendCells(Ljava/lang/StringBuilder;Ljava/lang/Object;[Ljava/lang/String;)V
+    .registers 8
 
-    .line 95
-    new-instance v0, Ljava/lang/StringBuilder;
+    .line 107
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result v0
 
-    .line 96
-    array-length v1, p1
+    .line 108
+    array-length v1, p2
 
     const/4 v2, 0x0
 
-    :goto_7
-    if-ge v2, v1, :cond_24
+    :goto_6
+    if-ge v2, v1, :cond_23
 
-    aget-object v3, p1, v2
+    aget-object v3, p2, v2
 
-    .line 97
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->length()I
+    .line 109
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->length()I
 
     move-result v4
 
-    if-eqz v4, :cond_16
+    if-eq v4, v0, :cond_15
 
     const/16 v4, 0x2c
 
-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 98
-    :cond_16
-    invoke-static {p0, v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    .line 110
+    :cond_15
+    invoke-static {p1, v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v3
 
@@ -314,20 +350,16 @@
 
     move-result-object v3
 
-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 96
+    .line 108
     add-int/lit8 v2, v2, 0x1
 
-    goto :goto_7
+    goto :goto_6
 
-    .line 100
-    :cond_24
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
+    .line 112
+    :cond_23
+    return-void
 .end method
 
 .method static field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -387,7 +419,7 @@
     move-result-object v3
 
     .line 63
-    if-eqz v3, :cond_166
+    if-eqz v3, :cond_13f
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -399,7 +431,7 @@
 
     if-nez v5, :cond_1e
 
-    goto/16 :goto_166
+    goto/16 :goto_13f
 
     .line 67
     :cond_1e
@@ -437,148 +469,77 @@
 
     move-result v12
 
-    if-ge v8, v12, :cond_11a
+    if-ge v8, v12, :cond_f3
 
     .line 71
     invoke-static {v3, v8}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
 
     move-result-object v12
 
+    .line 72
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v13
+
     .line 73
-    if-nez v2, :cond_48
+    const/16 v14, 0x2c
 
-    sget-object v13, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->LANE:[Ljava/lang/String;
+    if-eqz v9, :cond_49
 
-    invoke-static {v12, v13}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->cells(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v12
-
-    goto/16 :goto_e3
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     .line 74
-    :cond_48
-    if-ne v2, v7, :cond_52
+    :cond_49
+    const/16 v15, 0x5b
 
-    sget-object v13, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->XYZ:[Ljava/lang/String;
+    invoke-virtual {v6, v15}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-static {v12, v13}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->cells(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/String;
+    .line 75
+    invoke-virtual {v6}, Ljava/lang/StringBuilder;->length()I
 
-    move-result-object v12
-
-    goto/16 :goto_e3
+    move-result v15
 
     .line 76
-    :cond_52
-    new-instance v13, Ljava/lang/StringBuilder;
+    if-nez v2, :cond_5a
 
-    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
+    sget-object v14, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->LANE:[Ljava/lang/String;
 
-    const-string v14, "id"
+    invoke-static {v6, v12, v14}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->appendCells(Ljava/lang/StringBuilder;Ljava/lang/Object;[Ljava/lang/String;)V
 
-    invoke-static {v12, v14}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v14
-
-    invoke-static {v14}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v14
-
-    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
-
-    const-string v14, ","
-
-    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
-
-    const-string v15, "type"
-
-    invoke-static {v12, v15}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v15
-
-    invoke-static {v15}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v15
-
-    invoke-virtual {v13, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
-
-    invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v13
+    goto :goto_ce
 
     .line 77
-    const-string v15, "localPose"
+    :cond_5a
+    if-ne v2, v7, :cond_62
 
-    invoke-static {v12, v15}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    sget-object v14, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->XYZ:[Ljava/lang/String;
 
-    move-result-object v15
+    invoke-static {v6, v12, v14}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->appendCells(Ljava/lang/StringBuilder;Ljava/lang/Object;[Ljava/lang/String;)V
 
-    sget-object v7, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->XYZ:[Ljava/lang/String;
+    goto :goto_ce
 
-    invoke-static {v15, v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->cells(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/String;
+    .line 79
+    :cond_62
+    const-string v7, "id"
 
-    move-result-object v7
-
-    invoke-virtual {v13, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v7
-
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-static {v12, v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v7
 
-    .line 78
-    const/4 v13, 0x2
-
-    if-ne v2, v13, :cond_e2
-
-    new-instance v13, Ljava/lang/StringBuilder;
-
-    invoke-direct {v13}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v13, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v7
 
-    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v7
 
-    const-string v13, "obSize"
+    invoke-virtual {v7, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-static {v12, v13}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object v13
-
-    const-string v15, "obSize_width"
-
-    const-string v4, "obSize_height"
-
-    const-string v2, "obSize_length"
-
-    filled-new-array {v2, v15, v4}, [Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v13, v2}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->cells(Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v7, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
+    move-result-object v7
 
     .line 80
-    const-string v4, "heading"
+    const-string v4, "type"
 
     invoke-static {v12, v4}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -588,11 +549,73 @@
 
     move-result-object v4
 
-    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 81
+    const-string v4, "localPose"
+
+    invoke-static {v12, v4}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    sget-object v7, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->XYZ:[Ljava/lang/String;
+
+    invoke-static {v6, v4, v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->appendCells(Ljava/lang/StringBuilder;Ljava/lang/Object;[Ljava/lang/String;)V
+
+    .line 82
+    const/4 v4, 0x2
+
+    if-ne v2, v4, :cond_ce
+
+    .line 83
+    invoke-virtual {v6, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 84
+    const-string v4, "obSize"
+
+    invoke-static {v12, v4}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v4
+
+    const-string v7, "obSize_width"
+
+    const-string v14, "obSize_height"
+
+    const-string v2, "obSize_length"
+
+    filled-new-array {v2, v7, v14}, [Ljava/lang/String;
 
     move-result-object v2
 
-    invoke-virtual {v2, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v6, v4, v2}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->appendCells(Ljava/lang/StringBuilder;Ljava/lang/Object;[Ljava/lang/String;)V
+
+    .line 86
+    const/16 v2, 0x2c
+
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, "heading"
+
+    invoke-static {v12, v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 87
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
     move-result-object v2
 
@@ -608,101 +631,74 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object v2
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v12
-
-    goto :goto_e3
-
-    .line 78
-    :cond_e2
-    move-object v12, v7
-
-    .line 82
-    :goto_e3
+    .line 90
+    :cond_ce
+    :goto_ce
     const-string v2, "null"
 
-    invoke-virtual {v12, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v6, v2, v15}, Ljava/lang/StringBuilder;->indexOf(Ljava/lang/String;I)I
 
     move-result v2
 
-    if-eqz v2, :cond_ec
+    if-ltz v2, :cond_d7
 
     const/4 v10, 0x0
 
-    .line 84
-    :cond_ec
+    .line 91
+    :cond_d7
     invoke-virtual {v6}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
 
-    invoke-virtual {v12}, Ljava/lang/String;->length()I
+    sub-int/2addr v2, v15
 
-    move-result v4
-
-    add-int/2addr v2, v4
+    .line 93
+    add-int/2addr v2, v13
 
     add-int/lit8 v2, v2, 0x4
 
-    if-le v2, v1, :cond_fa
+    if-le v2, v1, :cond_e5
 
-    goto :goto_11a
+    .line 94
+    invoke-virtual {v6, v13}, Ljava/lang/StringBuilder;->setLength(I)V
 
-    .line 85
-    :cond_fa
-    add-int/lit8 v2, v9, 0x1
+    .line 95
+    goto :goto_f3
 
-    if-eqz v9, :cond_103
+    .line 97
+    :cond_e5
+    const/16 v2, 0x5d
 
-    const/16 v4, 0x2c
+    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 86
-    :cond_103
-    const/16 v4, 0x5b
-
-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    invoke-virtual {v4, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v4
-
-    const/16 v7, 0x5d
-
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    .line 98
+    add-int/lit8 v9, v9, 0x1
 
     .line 70
     add-int/lit8 v8, v8, 0x1
 
-    move v9, v2
+    move/from16 v2, p5
 
     const/4 v7, 0x1
 
-    move/from16 v2, p5
-
     goto/16 :goto_32
 
-    .line 88
-    :cond_11a
-    :goto_11a
-    if-nez p5, :cond_123
+    .line 100
+    :cond_f3
+    :goto_f3
+    if-nez p5, :cond_fc
 
-    if-eqz v10, :cond_120
+    if-eqz v10, :cond_f9
 
-    if-eq v9, v5, :cond_123
+    if-eq v9, v5, :cond_fc
 
-    :cond_120
+    :cond_f9
     const/4 v1, 0x0
 
     iput-boolean v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->inputValid:Z
 
-    .line 89
-    :cond_123
+    .line 101
+    :cond_fc
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -772,16 +768,16 @@
     return-object v1
 
     .line 64
-    :cond_166
-    :goto_166
-    if-nez p5, :cond_16b
+    :cond_13f
+    :goto_13f
+    if-nez p5, :cond_144
 
     const/4 v1, 0x0
 
     iput-boolean v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->inputValid:Z
 
     .line 65
-    :cond_16b
+    :cond_144
     const-string v1, "{\"present\":false,\"count\":null,\"rows\":[]}"
 
     return-object v1
@@ -790,7 +786,7 @@
 .method private static length(Ljava/lang/Object;)I
     .registers 2
 
-    .line 135
+    .line 156
     if-eqz p0, :cond_11
 
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
@@ -819,7 +815,7 @@
 .method static number(Ljava/lang/Object;)Ljava/lang/String;
     .registers 5
 
-    .line 104
+    .line 115
     instance-of v0, p0, Ljava/lang/Boolean;
 
     if-eqz v0, :cond_9
@@ -830,7 +826,7 @@
 
     return-object p0
 
-    .line 105
+    .line 116
     :cond_9
     instance-of v0, p0, Ljava/lang/Number;
 
@@ -840,7 +836,7 @@
 
     return-object v1
 
-    .line 106
+    .line 117
     :cond_10
     move-object v0, p0
 
@@ -850,7 +846,7 @@
 
     move-result-wide v2
 
-    .line 107
+    .line 118
     invoke-static {v2, v3}, Ljava/lang/Double;->isNaN(D)Z
 
     move-result v0
@@ -865,7 +861,7 @@
 
     goto :goto_29
 
-    .line 108
+    .line 119
     :cond_24
     invoke-virtual {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -873,7 +869,7 @@
 
     return-object p0
 
-    .line 107
+    .line 118
     :cond_29
     :goto_29
     return-object v1
@@ -940,7 +936,7 @@
 .method encode(Ljava/lang/String;JJJJJJ)Ljava/lang/String;
     .registers 16
 
-    .line 143
+    .line 201
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1139,7 +1135,7 @@
 
     move-result-object p1
 
-    .line 153
+    .line 211
     invoke-virtual {p0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->valid()Z
 
     move-result p12
@@ -1280,16 +1276,16 @@
 
     move-result-object p1
 
-    .line 160
+    .line 218
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p2
 
     const/16 p3, 0x4000
 
-    if-gt p2, p3, :cond_163
+    if-gt p2, p3, :cond_167
 
-    .line 161
+    .line 219
     iget-wide p4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->diagnosticWorkerToken:J
 
     const/4 p2, 0x1
@@ -1298,10 +1294,14 @@
 
     move-result-object p1
 
+    invoke-direct {p0, p1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->appendDecision(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
     return-object p1
 
-    .line 160
-    :cond_163
+    .line 218
+    :cond_167
     new-instance p1, Ljava/lang/IllegalStateException;
 
     const-string p2, "sample_budget"
@@ -1312,338 +1312,291 @@
 .end method
 
 .method output(Ljava/lang/Object;)V
-    .registers 16
+    .registers 19
 
-    .line 112
-    const-string v0, "n_x"
+    .line 123
+    move-object/from16 v0, p0
 
-    invoke-static {p1, v0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    move-object/from16 v1, p1
 
-    move-result-object v0
+    const-string v2, "n_x"
 
-    const-string v1, "n_y"
+    invoke-static {v1, v2}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
-    invoke-static {p1, v1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+    move-result-object v2
+
+    const-string v3, "n_y"
+
+    invoke-static {v1, v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    const-string v4, "n_z"
+
+    invoke-static {v1, v4}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object v1
 
-    const-string v2, "n_z"
-
-    invoke-static {p1, v2}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->field(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
-
-    move-result-object p1
-
-    .line 113
-    invoke-static {v0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
-
-    move-result v2
-
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
-
-    move-result v3
-
-    invoke-static {p1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
+    .line 124
+    invoke-static {v2}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
 
     move-result v4
 
-    .line 114
-    const/16 v5, 0x40
+    invoke-static {v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
 
-    const/4 v6, 0x0
+    move-result v5
 
-    if-lez v2, :cond_2b
+    invoke-static {v1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->length(Ljava/lang/Object;)I
 
-    if-ne v2, v3, :cond_2b
+    move-result v6
 
-    if-ne v2, v4, :cond_2b
+    .line 125
+    const/16 v7, 0x40
 
-    if-gt v2, v5, :cond_2b
+    const/4 v8, 0x0
 
-    const/4 v7, 0x1
+    if-lez v4, :cond_2f
 
-    goto :goto_2c
+    if-ne v4, v5, :cond_2f
 
-    :cond_2b
-    move v7, v6
+    if-ne v4, v6, :cond_2f
 
-    :goto_2c
-    iput-boolean v7, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
+    if-gt v4, v7, :cond_2f
 
-    .line 115
-    new-instance v7, Ljava/lang/StringBuilder;
+    const/4 v9, 0x1
 
-    const/16 v8, 0x800
+    goto :goto_30
 
-    invoke-direct {v7, v8}, Ljava/lang/StringBuilder;-><init>(I)V
-
-    .line 116
-    nop
-
-    .line 117
-    move v8, v6
-
+    :cond_2f
     move v9, v8
 
-    :goto_38
-    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
-
-    move-result v10
-
-    invoke-static {v2, v10}, Ljava/lang/Math;->min(II)I
-
-    move-result v10
-
-    invoke-static {v6, v10}, Ljava/lang/Math;->max(II)I
-
-    move-result v10
-
-    invoke-static {v5, v10}, Ljava/lang/Math;->min(II)I
-
-    move-result v10
-
-    const-string v11, ","
-
-    if-ge v8, v10, :cond_ba
-
-    .line 118
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-static {v0, v8}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
-
-    move-result-object v12
-
-    invoke-static {v12}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-static {v1, v8}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
-
-    move-result-object v12
-
-    invoke-static {v12}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-static {p1, v8}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
-
-    move-result-object v12
-
-    invoke-static {v12}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v10
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    .line 119
-    const-string v12, "null"
-
-    invoke-virtual {v10, v12}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v12
-
-    if-eqz v12, :cond_8b
-
-    iput-boolean v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
-
-    .line 120
-    :cond_8b
-    invoke-virtual {v7}, Ljava/lang/StringBuilder;->length()I
-
-    move-result v12
-
-    invoke-virtual {v10}, Ljava/lang/String;->length()I
-
-    move-result v13
-
-    add-int/2addr v12, v13
-
-    add-int/lit8 v12, v12, 0x4
-
-    const/16 v13, 0xdac
-
-    if-le v12, v13, :cond_9d
-
-    iput-boolean v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
-
-    goto :goto_ba
-
-    .line 121
-    :cond_9d
-    add-int/lit8 v11, v9, 0x1
-
-    if-eqz v9, :cond_a6
-
-    const/16 v9, 0x2c
-
-    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 122
-    :cond_a6
-    const/16 v9, 0x5b
-
-    invoke-virtual {v7, v9}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v9
-
-    const/16 v10, 0x5d
-
-    invoke-virtual {v9, v10}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    .line 117
-    add-int/lit8 v8, v8, 0x1
-
-    move v9, v11
-
-    goto/16 :goto_38
-
-    .line 124
-    :cond_ba
-    :goto_ba
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v0, "{\"lengths\":["
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string v0, "],\"recorded\":"
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string v0, ",\"valid\":"
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    iget-boolean v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string v0, ",\"rows\":["
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    const-string v0, "]}"
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->output:Ljava/lang/String;
+    :goto_30
+    iput-boolean v9, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
 
     .line 126
-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+    new-instance v9, Ljava/lang/StringBuilder;
 
-    move-result-wide v0
+    const/16 v10, 0x800
 
-    iput-wide v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputMs:J
+    invoke-direct {v9, v10}, Ljava/lang/StringBuilder;-><init>(I)V
 
     .line 127
     nop
 
     .line 128
-    const-string v11, "sAdasAlwaysOn"
+    move v10, v8
 
-    const-string v12, "sNamingMode"
+    move v11, v10
 
-    const-string v7, "sPilotState"
+    :goto_3c
+    invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
 
-    const-string v8, "sNnpState"
+    move-result v12
 
-    const-string v9, "sLccBandOn"
+    invoke-static {v4, v12}, Ljava/lang/Math;->min(II)I
 
-    const-string v10, "sNnpIconOn"
+    move-result v12
 
-    filled-new-array/range {v7 .. v12}, [Ljava/lang/String;
+    invoke-static {v8, v12}, Ljava/lang/Math;->max(II)I
 
-    move-result-object p1
+    move-result v12
+
+    invoke-static {v7, v12}, Ljava/lang/Math;->min(II)I
+
+    move-result v12
+
+    if-ge v10, v12, :cond_b5
 
     .line 129
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->length()I
 
+    move-result v12
+
+    .line 130
+    const/16 v13, 0x2c
+
+    if-eqz v11, :cond_59
+
+    invoke-virtual {v9, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 131
+    :cond_59
+    const/16 v14, 0x5b
+
+    invoke-virtual {v9, v14}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 132
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v14
+
+    .line 133
+    invoke-static {v2, v10}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
+
+    move-result-object v15
+
+    invoke-static {v15}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v15
+
+    invoke-virtual {v9, v15}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v15
+
+    invoke-virtual {v15, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v15
+
+    .line 134
+    invoke-static {v3, v10}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
+
+    move-result-object v16
+
+    invoke-static/range {v16 .. v16}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v7
+
+    invoke-virtual {v15, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v13}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-static {v1, v10}, Ljava/lang/reflect/Array;->get(Ljava/lang/Object;I)Ljava/lang/Object;
+
+    move-result-object v13
+
+    invoke-static {v13}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v7, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 135
+    const-string v7, "null"
+
+    invoke-virtual {v9, v7, v14}, Ljava/lang/StringBuilder;->indexOf(Ljava/lang/String;I)I
+
+    move-result v7
+
+    if-ltz v7, :cond_97
+
+    iput-boolean v8, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
+
+    .line 136
+    :cond_97
+    invoke-virtual {v9}, Ljava/lang/StringBuilder;->length()I
+
+    move-result v7
+
+    sub-int/2addr v7, v14
+
+    .line 137
+    add-int/2addr v7, v12
+
+    add-int/lit8 v7, v7, 0x4
+
+    const/16 v13, 0xdac
+
+    if-le v7, v13, :cond_a9
+
+    .line 138
+    invoke-virtual {v9, v12}, Ljava/lang/StringBuilder;->setLength(I)V
+
+    .line 139
+    iput-boolean v8, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
+
+    .line 140
+    goto :goto_b5
+
+    .line 142
+    :cond_a9
+    const/16 v7, 0x5d
+
+    invoke-virtual {v9, v7}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    .line 143
+    add-int/lit8 v11, v11, 0x1
+
+    .line 128
+    add-int/lit8 v10, v10, 0x1
+
+    const/16 v7, 0x40
+
+    goto :goto_3c
+
+    .line 145
+    :cond_b5
+    :goto_b5
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "{\"atomic\":false,\"observed_ms\":"
+    const-string v2, "{\"lengths\":["
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    iget-wide v2, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputMs:J
+    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+    move-result-object v1
+
+    const-string v2, ","
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v6}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "],\"recorded\":"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v11}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",\"valid\":"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    iget-boolean v2, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputValid:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",\"rows\":["
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "]}"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
@@ -1651,86 +1604,138 @@
 
     move-result-object v1
 
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    iput-object v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->output:Ljava/lang/String;
 
-    .line 130
+    .line 147
+    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+
+    move-result-wide v1
+
+    iput-wide v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputMs:J
+
+    .line 148
     nop
 
-    :goto_137
-    const/4 v1, 0x6
+    .line 149
+    const-string v13, "sAdasAlwaysOn"
 
-    if-ge v6, v1, :cond_15c
+    const-string v14, "sNamingMode"
 
-    aget-object v1, p1, v6
+    const-string v9, "sPilotState"
 
-    const-string v2, ",\""
+    const-string v10, "sNnpState"
 
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v11, "sLccBandOn"
 
-    move-result-object v2
+    const-string v12, "sNnpIconOn"
 
-    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, "\":"
-
-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v2
-
-    const-string v3, "com.hozonauto.multiwindow.roadtest.RoadTestReceiver"
-
-    invoke-static {v3, v1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->staticField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+    filled-new-array/range {v9 .. v14}, [Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+    .line 150
+    new-instance v2, Ljava/lang/StringBuilder;
 
-    move-result-object v1
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v4, "{\"atomic\":false,\"observed_ms\":"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-wide v4, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->outputMs:J
+
+    invoke-virtual {v3, v4, v5}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 151
+    nop
+
+    :goto_134
+    const/4 v3, 0x6
+
+    if-ge v8, v3, :cond_159
+
+    aget-object v3, v1, v8
+
+    const-string v4, ",\""
+
+    invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "\":"
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v5, "com.hozonauto.multiwindow.roadtest.RoadTestReceiver"
+
+    invoke-static {v5, v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->staticField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    add-int/lit8 v8, v8, 0x1
+
+    goto :goto_134
+
+    .line 152
+    :cond_159
+    const-string v1, ",\"observations\":"
 
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    add-int/lit8 v6, v6, 0x1
-
-    goto :goto_137
-
-    .line 131
-    :cond_15c
-    const-string p1, ",\"observations\":"
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object p1
+    move-result-object v1
 
     invoke-static {}, Lcom/hozonauto/multiwindow/collection/NavCollector;->stateSnapshot()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v2
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    move-result-object v1
 
-    const/16 v0, 0x7d
+    const/16 v2, 0x7d
 
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result-object p1
+    move-result-object v1
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object p1
+    move-result-object v1
 
-    iput-object p1, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->context:Ljava/lang/String;
+    iput-object v1, v0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->context:Ljava/lang/String;
 
-    .line 132
+    .line 153
     return-void
 .end method
 
 .method valid()Z
     .registers 2
 
-    .line 139
+    .line 160
     iget-object v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->sourceTime:Ljava/lang/Long;
 
     if-eqz v0, :cond_1e
@@ -1849,4 +1854,518 @@
 
     .line 48
     return-void
+.end method
+
+.method private appendDecision(Ljava/lang/String;)Ljava/lang/String;
+    .registers 7
+
+    .line 191
+    const-string v0, "}\n"
+
+    :try_start_2
+    invoke-virtual {p0}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionJson()Ljava/lang/String;
+
+    move-result-object v1
+
+    .line 192
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, ",\"selection\":"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 194
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    const/16 v3, 0x300
+
+    if-gt v1, v3, :cond_56
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    add-int/2addr v1, v3
+
+    const/16 v3, 0x4000
+
+    if-gt v1, v3, :cond_56
+
+    .line 195
+    invoke-virtual {p1, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_35
+
+    goto :goto_56
+
+    .line 196
+    :cond_35
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v3
+
+    add-int/lit8 v3, v3, -0x2
+
+    const/4 v4, 0x0
+
+    invoke-virtual {p1, v4, v3}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+    :try_end_55
+    .catchall {:try_start_2 .. :try_end_55} :catchall_57
+
+    return-object p1
+
+    .line 195
+    :cond_56
+    :goto_56
+    return-object p1
+
+    .line 197
+    :catchall_57
+    move-exception v0
+
+    return-object p1
+.end method
+
+.method decisionJson()Ljava/lang/String;
+    .registers 10
+
+    .line 170
+    iget v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-ne v0, v2, :cond_8
+
+    move v0, v2
+
+    goto :goto_9
+
+    :cond_8
+    move v0, v1
+
+    .line 171
+    :goto_9
+    if-eqz v0, :cond_15
+
+    iget-boolean v3, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSelectionObserved:Z
+
+    if-eqz v3, :cond_15
+
+    iget v3, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSlot:I
+
+    if-ltz v3, :cond_15
+
+    move v3, v2
+
+    goto :goto_16
+
+    :cond_15
+    move v3, v1
+
+    .line 172
+    :goto_16
+    iget v4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    if-le v4, v2, :cond_1d
+
+    const-string v4, "multiple_calls"
+
+    goto :goto_26
+
+    :cond_1d
+    iget v4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    if-nez v4, :cond_24
+
+    const-string v4, "hook_not_observed"
+
+    goto :goto_26
+
+    :cond_24
+    const-string v4, "observed"
+
+    .line 173
+    :goto_26
+    const/4 v5, 0x3
+
+    if-nez v0, :cond_2c
+
+    const-string v6, "unavailable"
+
+    goto :goto_4b
+
+    :cond_2c
+    iget-boolean v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSelectionObserved:Z
+
+    if-nez v6, :cond_33
+
+    const-string v6, "scan_not_observed"
+
+    goto :goto_4b
+
+    .line 174
+    :cond_33
+    iget v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionIdStatus:I
+
+    if-ne v6, v5, :cond_3a
+
+    const-string v6, "observed_non_atomic"
+
+    goto :goto_4b
+
+    :cond_3a
+    iget v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionIdStatus:I
+
+    const/4 v7, 0x2
+
+    if-ne v6, v7, :cond_42
+
+    const-string v6, "out_of_range"
+
+    goto :goto_4b
+
+    .line 175
+    :cond_42
+    iget v6, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionIdStatus:I
+
+    if-ne v6, v2, :cond_49
+
+    const-string v6, "field_null"
+
+    goto :goto_4b
+
+    :cond_49
+    const-string v6, "no_selected_slot"
+
+    .line 176
+    :goto_4b
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v8, "{\"availability\":\""
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v7
+
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, "\",\"scan_observed\":"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    if-eqz v0, :cond_68
+
+    iget-boolean v7, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSelectionObserved:Z
+
+    if-eqz v7, :cond_68
+
+    move v7, v2
+
+    goto :goto_69
+
+    :cond_68
+    move v7, v1
+
+    :goto_69
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, ",\"calls_capped_2\":"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    iget v7, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCalls:I
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v7, ",\"rule\":\"state_eq_1_min_signed_c0\",\"slot\":"
+
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 178
+    const-string v7, "null"
+
+    if-eqz v3, :cond_8a
+
+    iget v8, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionSlot:I
+
+    invoke-static {v8}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    goto :goto_8b
+
+    :cond_8a
+    move-object v8, v7
+
+    :goto_8b
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v8, ",\"raw_state\":"
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 179
+    if-eqz v3, :cond_9e
+
+    iget v8, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionState:I
+
+    invoke-static {v8}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    goto :goto_9f
+
+    :cond_9e
+    move-object v8, v7
+
+    :goto_9f
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v8, ",\"c0\":"
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 180
+    if-eqz v3, :cond_b6
+
+    iget v8, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionC0:F
+
+    invoke-static {v8}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v8
+
+    invoke-static {v8}, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->number(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v8
+
+    goto :goto_b7
+
+    :cond_b6
+    move-object v8, v7
+
+    :goto_b7
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v8, ",\"c0_nonfinite\":"
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    if-eqz v3, :cond_d5
+
+    iget v8, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionC0:F
+
+    .line 181
+    invoke-static {v8}, Ljava/lang/Float;->isNaN(F)Z
+
+    move-result v8
+
+    if-nez v8, :cond_d3
+
+    iget v8, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionC0:F
+
+    invoke-static {v8}, Ljava/lang/Float;->isInfinite(F)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_d5
+
+    :cond_d3
+    move v8, v2
+
+    goto :goto_d6
+
+    :cond_d5
+    move v8, v1
+
+    :goto_d6
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    const-string v8, ",\"id\":"
+
+    invoke-virtual {v4, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v4
+
+    .line 182
+    if-eqz v3, :cond_ec
+
+    iget v3, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionIdStatus:I
+
+    if-ne v3, v5, :cond_ec
+
+    iget v3, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionId:I
+
+    invoke-static {v3}, Ljava/lang/Integer;->toString(I)Ljava/lang/String;
+
+    move-result-object v7
+
+    :cond_ec
+    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ",\"id_status\":\""
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, "\",\"coefficient_path\":\""
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    .line 183
+    const-string v4, "unknown"
+
+    if-eqz v0, :cond_107
+
+    iget-object v5, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionCoefficientPath:Ljava/lang/String;
+
+    goto :goto_108
+
+    :cond_107
+    move-object v5, v4
+
+    :goto_108
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v5, "\",\"result\":\""
+
+    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    .line 184
+    if-eqz v0, :cond_116
+
+    iget-object v4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionResult:Ljava/lang/String;
+
+    :cond_116
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, "\",\"output_observed\":"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    iget-boolean v4, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionOutputObserved:Z
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    const-string v4, ",\"environment_matches_output\":"
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v3
+
+    if-eqz v0, :cond_133
+
+    iget-boolean v0, p0, Lcom/hozonauto/multiwindow/collection/NavSnapshot;->decisionOutputMatches:Z
+
+    if-eqz v0, :cond_133
+
+    move v1, v2
+
+    :cond_133
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ",\"atomic\":false,\"lane_role\":\"unknown\",\"send_payload_version\":\"unknown\"}"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 176
+    return-object v0
 .end method

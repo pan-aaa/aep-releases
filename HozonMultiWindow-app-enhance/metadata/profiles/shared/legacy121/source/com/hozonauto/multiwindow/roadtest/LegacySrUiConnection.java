@@ -25,6 +25,24 @@ public final class LegacySrUiConnection {
     private static final boolean[] VALIDATED = new boolean[5];
     private static final int[] VALIDATED_RAW = new int[5];
     private static final boolean[] SPEED_KNOWN = new boolean[2];
+    private static final int DESKTOP_ROAD_SPEED = 101;
+    private static final int DESKTOP_CAMERA_LIMIT = 102;
+    private static final int DESKTOP_OVER_LIMIT = 103;
+    private static final int DESKTOP_ARROW = 104;
+    private static final int DESKTOP_ACC_SPEED = 105;
+    private static boolean limitSnapshotKnown;
+    private static boolean limitKnown;
+    private static int limitSpeed = -1;
+    private static boolean limitVisible;
+    private static boolean cameraKnown;
+    private static boolean cameraLimit;
+    private static boolean exceedKnown;
+    private static boolean overLimit;
+    private static boolean arrowSnapshotKnown;
+    private static boolean arrowSpeedKnown;
+    private static int arrowSpeed = -1;
+    private static boolean arrowVisible;
+    private static String arrowStatus;
     // Original display requests, in their last-occurrence order; not an ADAS state machine.
     private static final LinkedHashMap<String, Request> CACHE = new LinkedHashMap<String, Request>();
     private static Context app;
@@ -54,10 +72,16 @@ public final class LegacySrUiConnection {
         if (handlesLegacy()) main(new Runnable() { public void run() {
             generation++;
             managerActive = false;
+            if (link != null && link.remote != null) {
+                wire(link.remote, 6, null, null, 0);
+                wireAll(link.remote, "type_speedlimit", "sl1;c=u;e=u", 0, false);
+                wireAll(link.remote, "type_accarrow", null, -1, false);
+            }
             disconnect(true);
             CACHE.clear();
             for (int i = 0; i < KNOWN.length; i++) { KNOWN[i] = false; AVAILABLE[i] = false; VALIDATED[i] = false; }
             for (int i = 0; i < SPEED_KNOWN.length; i++) SPEED_KNOWN[i] = false;
+            clearDesktopSnapshots();
         } });
     }
 
@@ -264,11 +288,21 @@ public final class LegacySrUiConnection {
         } catch (Exception unknownSample) { /* unknown remains unsent */ }
     }
 
-    private static final class Request {
+    private static final class Request implements Runnable {
         final int op, number;
         final String type, status;
+        final boolean value;
+        final int desktopGeneration;
         Request(int op, String type, String status, int number) {
+            this(op, type, status, number, false, -1);
+        }
+        Request(int op, String type, String status, int number, boolean value, int desktopGeneration) {
             this.op = op; this.type = type; this.status = status; this.number = number;
+            this.value = value; this.desktopGeneration = desktopGeneration;
+        }
+        public void run() {
+            if (op >= DESKTOP_ROAD_SPEED && op <= DESKTOP_ACC_SPEED)
+                applyDesktopRequest(this);
         }
     }
 
@@ -302,6 +336,119 @@ public final class LegacySrUiConnection {
         return true;
     }
 
+    private static String triState(boolean known, boolean value) {
+        return !known ? "u" : value ? "1" : "0";
+    }
+
+    private static String speedLimitStatus() {
+        return "sl1;c=" + triState(cameraKnown, cameraLimit) + ";e=" + triState(exceedKnown, overLimit);
+    }
+
+    private static void clearDesktopSnapshots() {
+        limitSnapshotKnown = false;
+        limitKnown = false;
+        limitSpeed = -1;
+        limitVisible = false;
+        cameraKnown = false;
+        cameraLimit = false;
+        exceedKnown = false;
+        overLimit = false;
+        arrowSnapshotKnown = false;
+        arrowSpeedKnown = false;
+        arrowSpeed = -1;
+        arrowVisible = false;
+        arrowStatus = null;
+    }
+
+    private static boolean sendSpeedLimitSnapshot(Link target) {
+        if (link != target || !wanted() || target.remote == null) return false;
+        boolean ok = wireAll(target.remote, "type_speedlimit", speedLimitStatus(),
+            limitKnown ? limitSpeed : -1, limitVisible && limitKnown && limitSpeed > 0);
+        if (!ok) fail(target);
+        return ok;
+    }
+
+    private static boolean sendArrowSnapshot(Link target) {
+        if (link != target || !wanted() || target.remote == null) return false;
+        boolean ok = wireAll(target.remote, "type_accarrow", arrowStatus, -1,
+            arrowVisible && arrowSpeedKnown);
+        if (!ok) fail(target);
+        return ok;
+    }
+
+    public static void roadSpeedLimit(int speed) {
+        if (handlesLegacy()) main(new Request(DESKTOP_ROAD_SPEED, null, null, speed, false, generation));
+    }
+
+    public static void cameraLimit(boolean value) {
+        if (handlesLegacy()) main(new Request(DESKTOP_CAMERA_LIMIT, null, null, 0, value, generation));
+    }
+
+    public static void overLimit(int instructValue) {
+        if (handlesLegacy()) main(new Request(DESKTOP_OVER_LIMIT, null, null, instructValue, false, generation));
+    }
+
+    private static boolean validArrow(String status) {
+        return "accarrow_up".equals(status) || "accarrow_down".equals(status);
+    }
+
+    public static void accArrow(String status, boolean visible) {
+        if (!handlesLegacy() || (visible ? !validArrow(status) : status != null && !validArrow(status))) return;
+        main(new Request(DESKTOP_ARROW, null, status, 0, visible, generation));
+    }
+
+    public static void accSpeed(String value) {
+        if (handlesLegacy() && value != null && value.length() != 0)
+            main(new Request(DESKTOP_ACC_SPEED, null, value, 0, false, generation));
+    }
+
+    private static void applyDesktopRequest(Request request) {
+        if (!managerActive || request.desktopGeneration != generation) return;
+        boolean arrow = request.op == DESKTOP_ARROW || request.op == DESKTOP_ACC_SPEED;
+        if (request.op == DESKTOP_ROAD_SPEED) {
+            if (request.number >= 0) {
+                limitKnown = true;
+                limitSpeed = request.number;
+                limitVisible = request.number > 0;
+            }
+            limitSnapshotKnown = true;
+        } else if (request.op == DESKTOP_CAMERA_LIMIT) {
+            cameraKnown = true;
+            cameraLimit = request.value;
+            limitSnapshotKnown = true;
+        } else if (request.op == DESKTOP_OVER_LIMIT) {
+            exceedKnown = true;
+            overLimit = request.number > 0;
+            limitSnapshotKnown = true;
+        } else if (request.op == DESKTOP_ARROW) {
+            arrowStatus = request.status;
+            arrowVisible = request.value;
+            arrowSnapshotKnown = true;
+        } else if (request.op == DESKTOP_ACC_SPEED) {
+            final int speed;
+            try { speed = Integer.parseInt(request.status); }
+            catch (NumberFormatException invalid) { return; }
+            if (speed < 0) return;
+            boolean changed = false;
+            if (!arrowSpeedKnown) {
+                arrowSpeedKnown = true;
+                arrowVisible = false;
+                arrowStatus = null;
+                changed = true;
+            } else if (speed != arrowSpeed) {
+                arrowVisible = true;
+                arrowStatus = speed > arrowSpeed ? "accarrow_up" : "accarrow_down";
+                changed = true;
+            }
+            arrowSpeed = speed;
+            if (changed) arrowSnapshotKnown = true;
+            else return;
+        }
+        if (!wanted() || link == null || link.remote == null) return;
+        if (arrow) { if (arrowSnapshotKnown) sendArrowSnapshot(link); }
+        else if (limitSnapshotKnown) sendSpeedLimitSnapshot(link);
+    }
+
     private static boolean send(Link target, Request request) {
         if (link != target || !wanted() || target.remote == null) return false;
         boolean ok = wire(target.remote, request.op, request.type, request.status, request.number);
@@ -313,6 +460,8 @@ public final class LegacySrUiConnection {
     private static void replay(Link target) {
         if (link != target || !wanted() || target.remote == null) return;
         if (!wire(target.remote, 6, null, null, 0)) { fail(target); return; }
+        if (!wireAll(target.remote, "type_speedlimit", "sl1;c=u;e=u", 0, false)) { fail(target); return; }
+        if (!wireAll(target.remote, "type_accarrow", null, -1, false)) { fail(target); return; }
         for (Request request : new ArrayList<Request>(CACHE.values())) {
             int i = index(request.type);
             if (i < 0 || !KNOWN[i]) {
@@ -322,7 +471,26 @@ public final class LegacySrUiConnection {
             if (request.op == 4 && !(i == 0 && SPEED_KNOWN[0] || i == 3 && SPEED_KNOWN[1])) continue;
             if (!send(target, request)) return;
         }
+        if (limitSnapshotKnown && !sendSpeedLimitSnapshot(target)) return;
+        if (arrowSnapshotKnown && !sendArrowSnapshot(target)) return;
         if (link == target && wanted() && !wire(target.remote, 6, null, null, 1)) fail(target);
+    }
+
+    private static boolean wireAll(IBinder binder, String type, String status, int speed, boolean visible) {
+        Parcel input = Parcel.obtain();
+        Parcel reply = Parcel.obtain();
+        try {
+            input.writeInterfaceToken(DESCRIPTOR);
+            input.writeString(type);
+            input.writeString(status);
+            input.writeInt(speed);
+            input.writeInt(visible ? 1 : 0);
+            if (!binder.transact(1, input, reply, 0)) return false;
+            reply.readException();
+            return true;
+        } catch (RemoteException failed) { return false; }
+        catch (RuntimeException rejected) { return false; }
+        finally { reply.recycle(); input.recycle(); }
     }
 
     private static boolean wire(IBinder binder, int code, String type, String status, int number) {

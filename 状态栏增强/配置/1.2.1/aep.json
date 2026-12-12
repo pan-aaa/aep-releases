@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "enhancementId": "neta-ep32-systemui-adas-v121",
+  "name": "哪吒L独立状态栏原接口兼容R9测试版",
+  "package": "com.hozonauto.systemui",
+  "activationMode": "none",
+  "offlineAepLabel": {
+    "application": "独立状态栏原接口兼容",
+    "model": "哪吒L-EP32",
+    "productVersion": "V1.2.1-原接口兼容R9测试版"
+  },
+  "description": "哪吒L EP32 V1.2.1独立状态栏原接口兼容R9测试包：兼容既有桌面code6显示请求，收到false撤回、true按本地真实有效车辆状态显示；初始或服务重建UNKNOWN按原primaryShowing=0显示、1或未知撤回，既有专用通道已知许可优先。原桌面发送端保持。横屏音乐采用成熟131命令规则：0请求共显、1撤回该请求，不再随SR故障页号切换；竖屏及未知值保留OEM逻辑和音乐优先级仲裁。保留SR同源ACC字体、LCC/NNP暂停图案及内置主题、814限速枚举、815禁令、顶部电池在前布局。仅显示真实有效本地车辆状态，不修改桌面故障页或安全带。局部验证通过，尚未实车验证。none实验产品，不代表驾驶辅助启用。",
+  "compatibility": {
+    "allOf": [
+      {
+        "property": "ro.hozon.car.code",
+        "equals": "5"
+      }
+    ],
+    "stockPackageVersionName": "1.1.40",
+    "stockApkSha256": "e9ef9f651804c05c1a3d2e24575c15e6eed2f8ce18abe719f0e9eade7b0208a7"
+  }
+}

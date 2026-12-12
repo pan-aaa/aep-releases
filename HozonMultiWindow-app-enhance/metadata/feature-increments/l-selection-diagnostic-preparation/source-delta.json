@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "status": "source-preparation-local-verified-not-release-approved",
+  "parentSourceDelta": {
+    "path": "metadata/feature-increments/l-optimization-20261203/source-delta.json",
+    "sha256": "f9fa6934591f23403d33e2fc9559a873c67e71c6b3de7911983513e01a6f0c73"
+  },
+  "inheritance": "Unchanged source/generation history is inherited from parent; this is a finite three-source closure, not a full-profile regeneration.",
+  "changedSources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavCollector.java",
+      "sha256": "17bc46e62495f16ecf75b684c1c29ec8b29c364c7e41b5f0eb3c3d43dfe8c7c0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.java",
+      "sha256": "f0c5e772fc8c3e4db2da99009581ca9bd8d4641a0c6b04068837bef121014946"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "sha256": "2bf85552db1f10f84abee90f7d22f330b3e54f95f15114bdef5cd8153a60850b"
+    }
+  ],
+  "generation": {
+    "path": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation.json",
+    "sha256": "d51e4db3da6a9f88ca6e9931e6de3ddbfda961c735bce8f541471c81b5729d26",
+    "bytes": 20125
+  },
+  "generationInstall": {
+    "path": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generated-install.json",
+    "sha256": "31eded90ef92fe9b4de1d3a46338aad942a5c5413ed3b61b66b8f119ff8bbaf8",
+    "bytes": 11335
+  },
+  "sourceInstall": {
+    "path": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\source-install.json",
+    "sha256": "3b213a1e70814bf0e11b667dcce0c03bc224b268f8fc3f66cce32b96e8a854eb",
+    "bytes": 5943
+  },
+  "localAssembly": {
+    "path": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\assembly.json",
+    "sha256": "37fa7c9adcec1a8fc96dda82c49f3ac2fae798e3d1a7074788064e4cabc2f53a",
+    "bytes": 10937
+  },
+  "outputs121": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "generatedSha256": "c4b34ff29f5f0f57f9131293bf9d8d42491dd63c535b465cc4a0f76e941a8034",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-NavCollector.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+        "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7",
+        "bytes": 178404
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7.smali",
+        "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7"
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "generatedSha256": "e767f9512d46bd67aa1fb3e034f081f3c4408a59f5bab39b8a23a173155671df",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-NavSnapshot.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+        "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227",
+        "bytes": 62412
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227.smali",
+        "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227"
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "sha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "generatedSha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-RoadTestLog.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+        "sha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+        "bytes": 211877
+      },
+      "physicalProvider": {
+        "path": "metadata/profiles/shared/legacy121/providers/d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f.smali",
+        "sha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f"
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    }
+  ],
+  "outputs131": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavCollector;",
+      "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "generatedSha256": "c4b34ff29f5f0f57f9131293bf9d8d42491dd63c535b465cc4a0f76e941a8034",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-NavCollector.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+        "sha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7",
+        "bytes": 178404
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "owner": "Lcom/hozonauto/multiwindow/collection/NavSnapshot;",
+      "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "generatedSha256": "e767f9512d46bd67aa1fb3e034f081f3c4408a59f5bab39b8a23a173155671df",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-NavSnapshot.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+        "sha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227",
+        "bytes": 62412
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "owner": "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;",
+      "sha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "generatedPath": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\generation\\logging-smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "generatedSha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+      "installedMethodSplice": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-RoadTestLog.smali",
+      "consumer": {
+        "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes2\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+        "sha256": "d8f5791e933e15c6dcb300138ed24fdd759cbc9a0e7299547c3b3e160b48cb8f",
+        "bytes": 211877
+      },
+      "installation": "method-spliced; generatedSha256 is separate"
+    }
+  ],
+  "hosts": [
+    {
+      "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\out\\full-statusbar-r5-20261202\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "version": "121",
+      "before": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\before\\121-EnvironmentData.smali",
+      "after": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\121-EnvironmentData.smali",
+      "beforeSha256": "ab9c6bbcaa0c92081fda76c816abcce98816f37aa7ad9492923bef2ede77628a",
+      "afterSha256": "e56c03818e4a061a91c93790d4b3119e967510fe77a83d5ec14c741218e6db27",
+      "candidateNormalizedLFSha256": "0cce6ba68171a71ca66ee835a11dc59ef1e294055586484e285e1138bf59c46d",
+      "hunks": 9,
+      "originalLineEndingsPreserved": true,
+      "unchangedLineBytesPreserved": 111962,
+      "unchangedLineBytesSha256": "ab9c6bbcaa0c92081fda76c816abcce98816f37aa7ad9492923bef2ede77628a",
+      "changedMethods": [
+        "method:makeDecisionPts()V",
+        "method:ssLogDecisionPts(Ljava/lang/String;)V",
+        "method:ssDecisionBegin()V",
+        "method:ssObserveSelection(IIF)V",
+        "method:ssDecisionCoefficients(I)V"
+      ],
+      "unmodifiedMethodBytesExact": true,
+      "oldOutsideBytes": "900657f7a1b70fda6a1309c953305d225626c2ea14a88d5d0082c9a146af9193",
+      "newOutsideBytes": "3963cccc39bb4c168777af6226028192941c8cbd148b1aff54371f84b10b0496",
+      "outsideDifference": "only added helper separators at EOF; all old nonmethod lines copied exact"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\target\\decoded\\smali_classes3\\com\\hozonauto\\sr\\unity\\data\\EnvironmentData.smali",
+      "version": "131",
+      "before": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\before\\131-EnvironmentData.smali",
+      "after": "E:\\muwindown\\日志\\分析\\L日志补点准备\\integration\\after\\131-EnvironmentData.smali",
+      "beforeSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "afterSha256": "76a81417add5bcd75f6c9db042f8ba47424cb7b791fb19d7cb645d8f2f617aca",
+      "candidateNormalizedLFSha256": "0041d06aee061b33ac94d8a1f26ea86925fae211d5a794a76241ae790ff1544f",
+      "hunks": 9,
+      "originalLineEndingsPreserved": true,
+      "unchangedLineBytesPreserved": 152084,
+      "unchangedLineBytesSha256": "797d9133d5f580a594304a287a8ba2b23dcafdf7bc3699f3e39db799c486302d",
+      "changedMethods": [
+        "method:makeDecisionPts()V",
+        "method:ssLogDecisionPts(Ljava/lang/String;)V",
+        "method:ssDecisionBegin()V",
+        "method:ssObserveSelection(IIF)V",
+        "method:ssDecisionCoefficients(I)V"
+      ],
+      "unmodifiedMethodBytesExact": true,
+      "oldOutsideBytes": "c3fc704e2994a9d36187893d4a9ac9501c7252d451a38a7d5437e6499a9e2304",
+      "newOutsideBytes": "8d794419265bb5065bfa4bc833f5c0472fb80fa2999afb36150575f603d2aea0",
+      "outsideDifference": "only added helper separators at EOF; all old nonmethod lines copied exact"
+    }
+  ],
+  "retainedInnerSynthetic": [
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+      "installed": false,
+      "reason": "raw identical",
+      "beforeSha256": "b5b4ecd14988ee499e4e821813e87250739943be1f6373a8720f239c2e476350",
+      "generatedSha256": "b5b4ecd14988ee499e4e821813e87250739943be1f6373a8720f239c2e476350"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+      "installed": false,
+      "reason": "raw identical",
+      "beforeSha256": "a9f13c3e1867b846cb5a2f23dce16fbb876a0740a9d9abfc261607fcd9eaf330",
+      "generatedSha256": "a9f13c3e1867b846cb5a2f23dce16fbb876a0740a9d9abfc261607fcd9eaf330"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$3.smali",
+      "installed": false,
+      "reason": "raw identical",
+      "beforeSha256": "cd33268c5f0dacb7cdd483838f978bc142abfe6482330c0cbcc784bff5133708",
+      "generatedSha256": "cd33268c5f0dacb7cdd483838f978bc142abfe6482330c0cbcc784bff5133708"
+    },
+    {
+      "path": "target/decoded/smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+      "installed": false,
+      "reason": "raw identical",
+      "beforeSha256": "92486aac61d67368a315f4e3354752f55cd77b0d7e1b2a1209ff21e6dc74f523",
+      "generatedSha256": "92486aac61d67368a315f4e3354752f55cd77b0d7e1b2a1209ff21e6dc74f523"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
+      "installed": false,
+      "reason": "only non-executing debug metadata; preserve old bytes",
+      "beforeSha256": "3bfb606e178ddfba6f69cb25f616e08b6d2724b9f25e8506c243a9d9fcde7f9e",
+      "generatedSha256": "662a391a51947f8e2ae49cddb3a84d445de5b4ad6dc595cd6bc1e37752a92b41"
+    },
+    {
+      "path": "target/decoded/smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+      "installed": false,
+      "reason": "only non-executing debug metadata; preserve old bytes",
+      "beforeSha256": "91444ed98a61fe073eb84b2c1cf5f00d81bcda760afdb30b091b5371a568da7f",
+      "generatedSha256": "f7a5d806230d697476a73a4963854eb77276cc550c80fc3c16c9b7efcd424630"
+    }
+  ],
+  "algorithm": "Original state == 1 and cmpg signed minimum C0 winner is retained; no selection recomputation.",
+  "unknown": [
+    "target identity",
+    "coordinate semantics",
+    "source time unit",
+    "atomic frame",
+    "send payload version",
+    "Unity render ACK"
+  ],
+  "fullProfileGenerationRerun": false,
+  "ARTVerified": false,
+  "performanceMeasured": false,
+  "releaseApproved": false
+}

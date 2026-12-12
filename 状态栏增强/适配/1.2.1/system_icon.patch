@@ -1,0 +1,10 @@
+--- res/layout/system_icon.xml
++++ res/layout-land/system_icon.xml
+@@ -7,6 +7,7 @@
+     </LinearLayout>
+     <androidx.appcompat.widget.AppCompatImageView android:id="@id/ic_close" android:layout_width="@dimen/px_16" android:layout_height="@dimen/px_16" android:layout_marginTop="@dimen/px_4" android:layout_toRightOf="@id/left_layout" android:layout_marginStart="@dimen/px_4" />
+     <com.hozonauto.systemui.statusbar.InCallView android:id="@id/ic_incall" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/px_5" android:layout_toRightOf="@id/ic_close" android:layout_marginStart="@dimen/px_25" />
++    <com.hozonauto.systemui.statusbar.media.MediaPlayBar android:id="@id/media_playbar" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/px_4" android:layout_marginStart="@dimen/px_242" />
+     <com.hozonauto.systemui.statusbar.AVASMediaView android:id="@id/ic_avasmedia" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/px_5" android:layout_toRightOf="@id/ic_close" android:layout_marginStart="@dimen/px_25" />
+     <TextView android:textSize="@dimen/px_8" android:textColor="@color/neutral_color_text_primary" android:gravity="center" android:id="@id/ic_stationary" android:visibility="gone" android:layout_width="@dimen/px_64" android:layout_height="@dimen/px_12" android:layout_marginTop="@dimen/px_6" android:text="@string/statusbar_stationary" android:layout_toRightOf="@id/left_layout" android:layout_marginStart="@dimen/px_112" style="@style/HozonTheme.TextAppearance.Body.Small.Heavy" />
+     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="@dimen/px_4" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_alignParentEnd="true">

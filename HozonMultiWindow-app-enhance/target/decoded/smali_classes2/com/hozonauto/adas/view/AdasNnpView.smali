@@ -322,13 +322,21 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+    sget v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v2, 0x0
+
+    invoke-static {v3, v2}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Lcom/hozonauto/adas/view/AdasNnpView;->nnpIconSetImage(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v2, 0x1
 
     const-string v0, "pilot_on"
 
@@ -347,13 +355,21 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_suspend:I
+    sget v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v2, 0x2
+
+    invoke-static {v3, v2}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Lcom/hozonauto/adas/view/AdasNnpView;->nnpIconSetImage(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v2, 0x1
 
     const-string v0, "pilot_stop"
 
@@ -370,7 +386,13 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_standby:I
+    sget v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v2, 0x1
+
+    invoke-static {v3, v2}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
@@ -489,13 +511,21 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+    sget v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v1, 0x0
+
+    invoke-static {v3, v1}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Lcom/hozonauto/adas/view/AdasNnpView;->nnpIconSetImage(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x1
 
     const-string v0, "pilot_on"
 
@@ -514,13 +544,21 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_suspend:I
+    sget v3, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v1, 0x2
+
+    invoke-static {v3, v1}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
     move-result-object v0
 
     invoke-direct {p0, v0}, Lcom/hozonauto/adas/view/AdasNnpView;->nnpIconSetImage(Landroid/graphics/drawable/Drawable;)V
+
+    const/4 v1, 0x1
 
     const-string v0, "pilot_stop"
 
@@ -572,7 +610,13 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+    sget v4, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v3, 0x0
+
+    invoke-static {v4, v3}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
@@ -597,7 +641,13 @@
 
     move-result-object v0
 
-    sget v3, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_suspend:I
+    sget v4, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    const/4 v3, 0x2
+
+    invoke-static {v4, v3}, Lcom/hozonauto/adas/view/AdasNnpView;->ssPilotModeIcon(II)I
+
+    move-result v3
 
     invoke-virtual {v0, v3}, Landroid/content/res/Resources;->getDrawable(I)Landroid/graphics/drawable/Drawable;
 
@@ -845,6 +895,113 @@
     return-void
 .end method
 
+.method public static ssIsPilotBranch()Z
+    .locals 3
+
+    sget-object v0, Lcom/hozonauto/adas/view/AdasNnpView;->sInstance:Lcom/hozonauto/adas/view/AdasNnpView;
+
+    if-eqz v0, :cond_false
+
+    invoke-direct {v0}, Lcom/hozonauto/adas/view/AdasNnpView;->isPilotNnpAllClose()Z
+
+    move-result v1
+
+    if-nez v1, :cond_false
+
+    iget v1, v0, Lcom/hozonauto/adas/view/AdasNnpView;->mCurNnpStatus:I
+
+    iget v2, v0, Lcom/hozonauto/adas/view/AdasNnpView;->mCurPilotStatus:I
+
+    if-nez v1, :cond_nnp_nonzero
+
+    const/4 v0, 0x1
+
+    if-eq v2, v0, :cond_true
+
+    const/4 v0, 0x2
+
+    if-eq v2, v0, :cond_true
+
+    const/4 v0, 0x3
+
+    if-eq v2, v0, :cond_true
+
+    goto :cond_false
+
+    :cond_nnp_nonzero
+    const/4 v0, 0x1
+
+    if-ne v1, v0, :cond_nnp_four
+
+    goto :cond_pilot23
+
+    :cond_nnp_four
+    const/4 v0, 0x4
+
+    if-ne v1, v0, :cond_false
+
+    :cond_pilot23
+    const/4 v0, 0x2
+
+    if-eq v2, v0, :cond_true
+
+    const/4 v0, 0x3
+
+    if-eq v2, v0, :cond_true
+
+    :cond_false
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_true
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method private static ssPilotModeIcon(II)I
+    .locals 1
+
+    if-eqz p0, :cond_base_lcc
+
+    invoke-static {p0, p1}, Lcom/hozonauto/adas/view/AdasNnpView;->ssModeIcon(II)I
+
+    move-result v0
+
+    return v0
+
+    :cond_base_lcc
+    if-eqz p1, :cond_active
+
+    const/4 v0, 0x1
+
+    if-eq p1, v0, :cond_standby
+
+    const/4 v0, 0x2
+
+    if-eq p1, v0, :cond_suspend
+
+    sget v0, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+
+    return v0
+
+    :cond_active
+    sget v0, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_active:I
+
+    return v0
+
+    :cond_standby
+    sget v0, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_standby:I
+
+    return v0
+
+    :cond_suspend
+    sget v0, Lcom/hozonauto/adas/R$drawable;->adas_icon_pilot_suspend:I
+
+    return v0
+.end method
+
 .method private updateAdasFault(I)V
     .locals 1
 
@@ -1017,6 +1174,16 @@
     :cond_6
     :goto_1
     invoke-direct {p0}, Lcom/hozonauto/adas/view/AdasNnpView;->nnpIconClickEvent()V
+
+    sget v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sNamingMode:I
+
+    invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/NamingModeClickListener;->iconOfMode(I)I
+
+    move-result v0
+
+    const/4 v1, 0x2
+
+    invoke-static {v1, v0}, Lcom/hozonauto/multiwindow/ui/ShortcutButtonIcons;->setIcon(II)V
 
     return-void
 .end method

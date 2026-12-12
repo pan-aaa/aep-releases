@@ -1,0 +1,2509 @@
+{
+  "scan": "V216 freeze references only, other live/archival references still require review",
+  "directories": [
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-3_yhfis2",
+      "files": 17247,
+      "bytes": 1450042474,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-i1vqj10f",
+      "files": 17240,
+      "bytes": 1449646219,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-bir_524q",
+      "files": 17240,
+      "bytes": 1449639683,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-17b410lq",
+      "files": 17240,
+      "bytes": 1449634635,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-tjiwlqs8",
+      "files": 17240,
+      "bytes": 1449592546,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-h66kxnhr",
+      "files": 17238,
+      "bytes": 1449535045,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ans_iqo6",
+      "files": 17234,
+      "bytes": 1449314999,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-8fcglxea",
+      "files": 17208,
+      "bytes": 1448711921,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-mno3ns6d",
+      "files": 17208,
+      "bytes": 1448708434,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb5wuluy",
+      "files": 17155,
+      "bytes": 1447580321,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-yv8_92nw",
+      "files": 17155,
+      "bytes": 1447577613,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-uwlpvcjw",
+      "files": 17154,
+      "bytes": 1447558975,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-c0fgblff",
+      "files": 17154,
+      "bytes": 1447555720,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-rwok4f6j",
+      "files": 17131,
+      "bytes": 1240129915,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-egqb0thv",
+      "files": 17128,
+      "bytes": 1240114235,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ymceo0tp",
+      "files": 17128,
+      "bytes": 1240081513,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-q4tyrrfx",
+      "files": 17128,
+      "bytes": 1240081145,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-xb2hcoh_",
+      "files": 17120,
+      "bytes": 823890625,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-o1f86v_1",
+      "files": 17119,
+      "bytes": 617158053,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-a64kpih_",
+      "files": 17119,
+      "bytes": 617158049,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lyrics-device-20261107T141239",
+      "files": 9484,
+      "bytes": 571202513,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/audit-tmp",
+      "files": 12,
+      "bytes": 449949028,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-5s2outas",
+      "files": 14448,
+      "bytes": 381839517,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-ggmjhcwy",
+      "files": 14448,
+      "bytes": 366453582,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build-a6kaqi8b",
+      "files": 14431,
+      "bytes": 361258282,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261110T104330063",
+      "files": 33548,
+      "bytes": 361131883,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/ref-decoded",
+      "files": 14426,
+      "bytes": 361112480,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261109T165026779",
+      "files": 33534,
+      "bytes": 360635442,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261109T143305845",
+      "files": 33534,
+      "bytes": 360619979,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261109T081655588",
+      "files": 33534,
+      "bytes": 360549877,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261108T210258600",
+      "files": 33530,
+      "bytes": 360471628,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261108T184124351",
+      "files": 33522,
+      "bytes": 360186220,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261108T171818333",
+      "files": 33470,
+      "bytes": 359306374,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T132722926",
+      "files": 33364,
+      "bytes": 357749268,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T122255725",
+      "files": 33364,
+      "bytes": 357747185,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T111852811",
+      "files": 33362,
+      "bytes": 357719363,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/pan-release-20261106T185718025",
+      "files": 11145,
+      "bytes": 324188876,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T103323557",
+      "files": 27748,
+      "bytes": 298125606,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/dec-stock2100",
+      "files": 3316,
+      "bytes": 272927368,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/dec2100",
+      "files": 3154,
+      "bytes": 272001198,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/reverify-20261109T123617-hv19ny9u",
+      "files": 22324,
+      "bytes": 244679404,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261109T114544206",
+      "files": 22417,
+      "bytes": 243412202,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261108T154033959",
+      "files": 22353,
+      "bytes": 242139442,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/turn-alert-20261107T225813890614",
+      "files": 22445,
+      "bytes": 238432668,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/reverify-20261108T163443-da7p36nl",
+      "files": 22292,
+      "bytes": 238212660,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-verify-recovery-20261107T105419879",
+      "files": 22240,
+      "bytes": 237389489,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/signed1.apk",
+      "files": 1,
+      "bytes": 207222721,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261105-0742.apk",
+      "files": 1,
+      "bytes": 207042497,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned1.apk",
+      "files": 1,
+      "bytes": 206892193,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned-20261105.apk",
+      "files": 1,
+      "bytes": 206714089,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned.apk",
+      "files": 1,
+      "bytes": 206714089,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/unsigned-2100.apk",
+      "files": 1,
+      "bytes": 206545299,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261106T180402867",
+      "files": 16630,
+      "bytes": 174567399,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v202-log-root-20261106-130509216",
+      "files": 11130,
+      "bytes": 119326763,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v202-zq-log-20261106-140816109",
+      "files": 11136,
+      "bytes": 117298878,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/verify-20261106T183614985",
+      "files": 11114,
+      "bytes": 117065430,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/hermes-v96-tools-20261109",
+      "files": 18,
+      "bytes": 62204616,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/resource-link-c280kwwv",
+      "files": 5578,
+      "bytes": 57134485,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v216-health-builder-20261110-r1",
+      "files": 4964,
+      "bytes": 48967458,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-monitor-20261109-1023",
+      "files": 161,
+      "bytes": 42999619,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-source-discovery-20261109-1028",
+      "files": 16,
+      "bytes": 36696807,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-monitor-20261109-1034",
+      "files": 105,
+      "bytes": 35670820,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apktool-2.12.1.jar",
+      "files": 1,
+      "bytes": 32926143,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apktool-2.10.0.jar",
+      "files": 1,
+      "bytes": 32169252,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apktool.jar",
+      "files": 1,
+      "bytes": 31750238,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apktool-official-2.12.1.jar",
+      "files": 1,
+      "bytes": 25926183,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/resource-link-dd8rgv5_",
+      "files": 2901,
+      "bytes": 22192942,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lyric-loop-20261109",
+      "files": 76,
+      "bytes": 21320174,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v212-source-switch-20261109",
+      "files": 30,
+      "bytes": 19810361,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v212-install-20261109",
+      "files": 54,
+      "bytes": 18478777,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lyrics-20261109",
+      "files": 24,
+      "bytes": 16354255,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-q2b34gvc",
+      "files": 73,
+      "bytes": 15103155,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T101843926",
+      "files": 7,
+      "bytes": 11537841,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/release-20261107T095604933",
+      "files": 6,
+      "bytes": 11537378,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lyrics-stability-20261110-01",
+      "files": 34,
+      "bytes": 10756301,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/log-verification",
+      "files": 91,
+      "bytes": 7531901,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-monitor-membership-20261109",
+      "files": 25,
+      "bytes": 7029322,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v213-followup-20261109",
+      "files": 17,
+      "bytes": 5344413,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/20261106-nnp-repair-classes3.dex",
+      "files": 1,
+      "bytes": 5169624,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/framework",
+      "files": 1,
+      "bytes": 4753732,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/codex-recovery-schema",
+      "files": 470,
+      "bytes": 4654630,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lyrics-integration-20261107",
+      "files": 3,
+      "bytes": 4530066,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-extended-20261106T193407211",
+      "files": 25,
+      "bytes": 3474555,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-p7qkh1yh",
+      "files": 261,
+      "bytes": 3006784,
+      "frozenReferenceCount": 257,
+      "frozenReferenceExamples": [
+        ".work/feature-generation-p7qkh1yh/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.class",
+        ".work/feature-generation-p7qkh1yh/classes/com/hozonauto/multiwindow/collection/NavCollector$1.class",
+        ".work/feature-generation-p7qkh1yh/classes/com/hozonauto/multiwindow/collection/NavCollector$2.class"
+      ],
+      "classification": "protected_frozen_evidence",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-jb4kvdwp",
+      "files": 247,
+      "bytes": 2706402,
+      "frozenReferenceCount": 96,
+      "frozenReferenceExamples": [
+        ".work/feature-generation-jb4kvdwp/report.json",
+        ".work/feature-generation-jb4kvdwp/smali/classes/com/hozonauto/multiwindow/collection/NavCollectionButton.smali",
+        ".work/feature-generation-jb4kvdwp/smali/classes/com/hozonauto/multiwindow/collection/NavCollector$1.smali"
+      ],
+      "classification": "protected_frozen_evidence",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-rpxi0xbm",
+      "files": 245,
+      "bytes": 2645049,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-apek1gt1",
+      "files": 245,
+      "bytes": 2636283,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-oxd3587r",
+      "files": 245,
+      "bytes": 2635995,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-08psqlzt",
+      "files": 245,
+      "bytes": 2634270,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-_557qg3v",
+      "files": 245,
+      "bytes": 2628984,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-c9u03_g4",
+      "files": 245,
+      "bytes": 2612302,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-mj74a3gr",
+      "files": 245,
+      "bytes": 2610596,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-utj6ic63",
+      "files": 245,
+      "bytes": 2602498,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-f8pyluqq",
+      "files": 245,
+      "bytes": 2592195,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-2hic6sql",
+      "files": 245,
+      "bytes": 2582681,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-jbr0huca",
+      "files": 245,
+      "bytes": 2579163,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lyric-intro-20261109",
+      "files": 9,
+      "bytes": 2538336,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-co__6xtb",
+      "files": 243,
+      "bytes": 2533253,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-mhz5rtqt",
+      "files": 241,
+      "bytes": 2517707,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-j_xdcind",
+      "files": 118,
+      "bytes": 2458198,
+      "frozenReferenceCount": 118,
+      "frozenReferenceExamples": [
+        ".work/media-integration-check-j_xdcind/combined.dex",
+        ".work/media-integration-check-j_xdcind/logs/assemble-integrated-smali.stderr.txt",
+        ".work/media-integration-check-j_xdcind/logs/assemble-integrated-smali.stdout.txt"
+      ],
+      "classification": "protected_frozen_evidence",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-n8whspmm",
+      "files": 226,
+      "bytes": 2320076,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-jsencmuy",
+      "files": 112,
+      "bytes": 2254608,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-tt_s35vr",
+      "files": 111,
+      "bytes": 2214787,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-4q94t1hq",
+      "files": 111,
+      "bytes": 2208914,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-upsfyrqn",
+      "files": 111,
+      "bytes": 2208914,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-xont1hnu",
+      "files": 111,
+      "bytes": 2208914,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-tdmqi53v",
+      "files": 111,
+      "bytes": 2207881,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-dayihdxe",
+      "files": 111,
+      "bytes": 2207779,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v213-observation-20261109T132811681",
+      "files": 133,
+      "bytes": 2203469,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-fe1qtfjy",
+      "files": 111,
+      "bytes": 2201661,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-874f9roe",
+      "files": 111,
+      "bytes": 2195950,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-8j27hckw",
+      "files": 111,
+      "bytes": 2181342,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/20261106-nnp-repair-classes2.dex",
+      "files": 1,
+      "bytes": 2037172,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-oj8jw2fe",
+      "files": 204,
+      "bytes": 2034849,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-iiu9d1fk",
+      "files": 204,
+      "bytes": 2033438,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-3hiufciu",
+      "files": 109,
+      "bytes": 1960749,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-mcrr7sba",
+      "files": 109,
+      "bytes": 1959653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/diagnostics-integration-check-hfatr7ig",
+      "files": 113,
+      "bytes": 1915657,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-55sk8og1",
+      "files": 171,
+      "bytes": 1896225,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-mkw6xhgn",
+      "files": 171,
+      "bytes": 1894229,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-ufzecb7w",
+      "files": 171,
+      "bytes": 1892881,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-restore-validation-5l6txveh",
+      "files": 35,
+      "bytes": 1797100,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-mbpplu2l",
+      "files": 102,
+      "bytes": 1785884,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-szz10lzc",
+      "files": 105,
+      "bytes": 1676119,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-3k1fw39t",
+      "files": 165,
+      "bytes": 1624272,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-xazotd1j",
+      "files": 165,
+      "bytes": 1622991,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-3uug10s1",
+      "files": 165,
+      "bytes": 1622963,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/media-integration-check-li66plm6",
+      "files": 92,
+      "bytes": 1608487,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-j8r75o_o",
+      "files": 126,
+      "bytes": 1594673,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-o7o3jd49",
+      "files": 126,
+      "bytes": 1588099,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/mainline-lyrics-check-typ2ujtm",
+      "files": 84,
+      "bytes": 1450217,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/mainline-lyrics-check-sxymgg4t",
+      "files": 84,
+      "bytes": 1450025,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/turn-candidate-check-6hwd_lo_",
+      "files": 79,
+      "bytes": 986373,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/turn-candidate-check-ulnh_fgc",
+      "files": 79,
+      "bytes": 983394,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/turn-candidate-check-e2r208dt",
+      "files": 81,
+      "bytes": 978520,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/strict-lifecycle-gy77xqil",
+      "files": 50,
+      "bytes": 671944,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/netease-source-boundary-e1q43z6w",
+      "files": 40,
+      "bytes": 652167,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/netease-request-zimgeibm",
+      "files": 39,
+      "bytes": 644229,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v213-install-20261109T125632617",
+      "files": 92,
+      "bytes": 584584,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/netease-request-x9yhp6eh",
+      "files": 38,
+      "bytes": 568910,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-113532507-evidence",
+      "files": 27,
+      "bytes": 504245,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-utpb9msr",
+      "files": 45,
+      "bytes": 452675,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-lrcnrit2",
+      "files": 45,
+      "bytes": 449115,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-izjrresr",
+      "files": 45,
+      "bytes": 436234,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-0lkcwlpv",
+      "files": 45,
+      "bytes": 411870,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-35wbj58q",
+      "files": 42,
+      "bytes": 393339,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-r85lmcjf",
+      "files": 45,
+      "bytes": 379546,
+      "frozenReferenceCount": 1,
+      "frozenReferenceExamples": [
+        ".work/logging-generation-r85lmcjf/report.json"
+      ],
+      "classification": "protected_frozen_evidence",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-ey_v2t9k",
+      "files": 39,
+      "bytes": 375523,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-d3_e6za7",
+      "files": 45,
+      "bytes": 374066,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-uqkpx0rx",
+      "files": 39,
+      "bytes": 372048,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-qxx1ie9k",
+      "files": 39,
+      "bytes": 370023,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-ilcbwxee",
+      "files": 45,
+      "bytes": 352841,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-fov7kgyf",
+      "files": 45,
+      "bytes": 346650,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-qhzt5zl2",
+      "files": 45,
+      "bytes": 346597,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logging-generation-_hxhou5c",
+      "files": 44,
+      "bytes": 341298,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-cr9m3121",
+      "files": 39,
+      "bytes": 327415,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/env-log-bounds-20261105",
+      "files": 6,
+      "bytes": 327131,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/g05-20261107",
+      "files": 9,
+      "bytes": 322725,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-_ldl3z66",
+      "files": 39,
+      "bytes": 307178,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/feature-generation-489uryn3",
+      "files": 39,
+      "bytes": 285145,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-lit-20261106T2009116140800",
+      "files": 1,
+      "bytes": 213188,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/ui-state-20261107",
+      "files": 8,
+      "bytes": 197927,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v203-logging-20261106-155447085",
+      "files": 12,
+      "bytes": 157410,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/baksmali.jar",
+      "files": 1,
+      "bytes": 123309,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v203-20261106T192201427",
+      "files": 6,
+      "bytes": 102781,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/verify-switch-20261108",
+      "files": 12,
+      "bytes": 85369,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v213-builder-20261109T114450086",
+      "files": 16,
+      "bytes": 56841,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/receiver-lifecycle-20261109",
+      "files": 6,
+      "bytes": 44293,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v203-log-20261106-161000424",
+      "files": 14,
+      "bytes": 39019,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/netease-source-contract-nwil6n_5",
+      "files": 22,
+      "bytes": 31898,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v203-build-20261106T172617264",
+      "files": 11,
+      "bytes": 20785,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v203-build-20261106T164709623",
+      "files": 9,
+      "bytes": 20777,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logsmali",
+      "files": 1,
+      "bytes": 19630,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/icons_b64.json",
+      "files": 1,
+      "bytes": 18823,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/proto-template.html",
+      "files": 1,
+      "bytes": 16182,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v214-install-20261109T153356676",
+      "files": 1,
+      "bytes": 15621,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/close_v206_delivery_docs.py",
+      "files": 1,
+      "bytes": 13459,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apktool-2.9.3.jar",
+      "files": 1,
+      "bytes": 13253,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-113424262-evidence",
+      "files": 1,
+      "bytes": 13040,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-180404674-logs",
+      "files": 7,
+      "bytes": 12673,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/repackage-pan.py",
+      "files": 1,
+      "bytes": 11968,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/prepare_native_lifecycle_20261107.py",
+      "files": 1,
+      "bytes": 11500,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1_readonly_validation.py",
+      "files": 1,
+      "bytes": 10993,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261107-103420406-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261107-111940565-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261107-122326148-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261107-132746239-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261108-154055052-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261108-171839487-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261108-184140876-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261108-210319721-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261109-081722089-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261109-114613430-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261109-143339633-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261109-165052822-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261110-104404634-logs",
+      "files": 6,
+      "bytes": 10653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/collection-host-static-preflight.json",
+      "files": 1,
+      "bytes": 10412,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-113532507-logs",
+      "files": 6,
+      "bytes": 10323,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-readonly-20261106-125201-664",
+      "files": 1,
+      "bytes": 10152,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-130907944-logs",
+      "files": 6,
+      "bytes": 10099,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261106-141108834-logs",
+      "files": 6,
+      "bytes": 10071,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/roadmap-20261106",
+      "files": 1,
+      "bytes": 9546,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v213-reverify-20261109T123358337",
+      "files": 10,
+      "bytes": 9497,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/archive_v205_results.py",
+      "files": 1,
+      "bytes": 9074,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/finalize_v206.py",
+      "files": 1,
+      "bytes": 8348,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/refresh_delivery_docs.py",
+      "files": 1,
+      "bytes": 8003,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/manifest-probe-20261106T171616584",
+      "files": 1,
+      "bytes": 7950,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/prepare_native_lyrics_20261107.py",
+      "files": 1,
+      "bytes": 7171,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/check-v211-delivery.py",
+      "files": 1,
+      "bytes": 6653,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-music-current-20261109",
+      "files": 3,
+      "bytes": 6488,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/collection-observed-changes.json",
+      "files": 1,
+      "bytes": 6429,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apply_ui_state_slice.py",
+      "files": 1,
+      "bytes": 5775,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logsrc",
+      "files": 1,
+      "bytes": 5408,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logdex",
+      "files": 1,
+      "bytes": 4872,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/collection-release-summary.py",
+      "files": 1,
+      "bytes": 4711,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/logclasses",
+      "files": 1,
+      "bytes": 4685,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/archive_v206_review.py",
+      "files": 1,
+      "bytes": 4630,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/check_v206_delivery.py",
+      "files": 1,
+      "bytes": 4533,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v206-commit-files.json",
+      "files": 1,
+      "bytes": 4489,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/apply_g05_slice.py",
+      "files": 1,
+      "bytes": 4362,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-recheck-20261106-1523.json",
+      "files": 1,
+      "bytes": 3896,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/prepare_g05_candidate.py",
+      "files": 1,
+      "bytes": 3550,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/ss_acc_on.png",
+      "files": 1,
+      "bytes": 3420,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/ss_acc_off.png",
+      "files": 1,
+      "bytes": 3419,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/recover-collection-verification.py",
+      "files": 1,
+      "bytes": 3178,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/check_ui_delivery_docs.py",
+      "files": 1,
+      "bytes": 3164,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/stage-v211.py",
+      "files": 1,
+      "bytes": 2996,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/rdtest",
+      "files": 1,
+      "bytes": 2837,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/turn-alert-compiler-diagnostic",
+      "files": 1,
+      "bytes": 2837,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/device-validation-20261106-122634-163",
+      "files": 1,
+      "bytes": 2731,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lcc_band_on.png",
+      "files": 1,
+      "bytes": 2632,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/lcc_band_off.png",
+      "files": 1,
+      "bytes": 2631,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/verify_native_preparation_20261107.py",
+      "files": 1,
+      "bytes": 2606,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/differing-smali.txt",
+      "files": 1,
+      "bytes": 2508,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/verify_lyrics_evidence_20261107.py",
+      "files": 1,
+      "bytes": 2423,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/nnp_active_paths.svg",
+      "files": 1,
+      "bytes": 2406,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/adas_icon_nnp_suspend.png",
+      "files": 1,
+      "bytes": 1935,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/issue-licenses.py",
+      "files": 1,
+      "bytes": 1885,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/ui-v205-commit-files.json",
+      "files": 1,
+      "bytes": 1815,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/res-differ.txt",
+      "files": 1,
+      "bytes": 1501,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-readonly-20261106-1255.json",
+      "files": 1,
+      "bytes": 914,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/proto-gen.py",
+      "files": 1,
+      "bytes": 872,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/installed-version-check-20261107T195955",
+      "files": 1,
+      "bytes": 834,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/stubclasses",
+      "files": 1,
+      "bytes": 443,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/stubsrc",
+      "files": 1,
+      "bytes": 439,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/multiwindow-05.33.33-20261105-0742.json",
+      "files": 1,
+      "bytes": 277,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/v206-delivery-check.json",
+      "files": 1,
+      "bytes": 233,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/car1-v213-active-audit.txt",
+      "files": 1,
+      "bytes": 84,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    },
+    {
+      "path": "HozonMultiWindow-app-enhance/.work/aep-build.lock",
+      "files": 1,
+      "bytes": 1,
+      "frozenReferenceCount": 0,
+      "frozenReferenceExamples": [],
+      "classification": "requires_complete_reference_and_rebuild_review",
+      "deleteApproved": false,
+      "backupVerified": false
+    }
+  ]
+}

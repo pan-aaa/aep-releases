@@ -1,0 +1,19 @@
+D1最终候选为r3a，仅供主线复核和后续集成。本会话未合生产、未Git、未出完整APK/AEP、未设备、未单测或合成事件，也未宣称独审通过。
+
+冻结总摘要：8ae255461a6ba22f623258d19db73edc7c0491cdf1d0587a9aad6d25d5dd85d3。[SOURCE-FREEZE-r3a.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/SOURCE-FREEZE-r3a.json:1) 列57文件逐项SHA及6个实际差异；[BASELINE.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/BASELINE.json:1) 冻结157生产输入，本次交付时全部重新核对一致。宿主前像及三方法前后片段见host-methods，精确补丁 [candidate.patch:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/candidate.patch:1)；Java移除旁记后/宿主移除D1块后原代码投影一致，见 [STATIC-REVIEW.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/STATIC-REVIEW.json:1) 和 [SOURCE-EDITS.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/SOURCE-EDITS.json:1)。PlaybackSourceFollower与before字节相同。
+
+同源生成：[report.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/generation/f-66u267ae/report.json:1) SHA 276d6d3468c28f28ca44f96262a158d492d9f6318b1f60f15fa643acabb2d0a5；9条真实命令全exit0。宿主核验：[REPORT.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/generation/validation-r3a-final2/REPORT.json:1) SHA a2542142beefabb076635e983b33006622cdc182f904d22d1369a767322bdcdd；4条命令全exit0。SDK/真实宿主ABI、参数字数、API28汇编、实际DEX handler均通过静态检查。生成类全部保持既有严格debug归一化比较；仅宿主$2的嵌套try源区间被DEX拆分，raw比较并非完全相等，保留RAW-READBACK-MISMATCHES.json。两宿主采用完整非catch规范化行及每个边界的有序异常覆盖向量比较，绝不忽略指令、分支、异常类型/目标/优先级。审计实录 [actual-host-handler-audit.stdout.txt:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/generation/validation-r3a-final2/logs/actual-host-handler-audit.stdout.txt:1)。所有完整argv/退出码、adapter/validator/异常拓扑/driver SHA在 [DELIVERY.json:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/DELIVERY.json:1)。
+
+以前失败保留：f-i7qo5frq/f-o78h37qo为沙箱目录权限；validation-r2为报告读取权限；validation-r2-elevated1为Windows反斜杠路径比较，修复只统一Path.as_posix并保留等值断言；validation-r2-elevated2三命令exit0后仅宿主$2原始try分组严格比较不等；validation-r3-final为审计driver namespace不匹配固定apktool（已据RuntimeDex修复）。旧r1/r2/r3成功生成均非最终r3a验收。失败日志/报告保留，不删除失败检查。
+
+本次只实现四条有界通知链旁记，复用原16等待槽/一个worker/F10出口，无新文件/线程/常驻扫描/媒体文字/业务查询。真实terminal与观测censored分开：旧pending同次替换优先；snapshot13等原timeout，replay失败闭链；未知生命周期/无进展先gap再至少10秒宽限，仅观察槽恢复。完整行1006/health976，上限都在追加queue_drop后检查1024；每事件槽只保留最后reason/dt，dt封顶10000，worker_early单列。实际时间可由at/end/gap_at及健康age分析，非合成数据。
+
+容量与损失：4活动链、每固定10秒最多4准入；meta4、公共实际成功4、注册4，各自固定10秒；注册owner4不回收；健康至多每10秒一行且仅已有入口/turn触发。固定窗口边界可能相邻跨窗突发，非任意滚动限额。最后4条loss=(seq,kind,cause)同锁完整记录并快照；kind0链/1metadata/2projection/3注册/4健康，cause1拒队/2格式化或任务异常/3超长/4可传播sink异常/5route观察异常。超过四条历史可覆盖，分类累计值保留。严重VM错误不保证诊断；健康任务自身也可丢。queue_drop是格式化时旧全局读，不能当该链因果计数。ssLog无回执，静默下游丢失不在D1可精确归因范围，需合读既有perf_health全局busy/rate/full/error与writer计数；任何零计数/缺行都不能单独解释未收到。
+
+未知与身份：selected/epoch来自当前已有stamp；root仅原比较实际执行才记；session/playing沿原读数，旧token/playing身份unknown。metadata和公共投影仅correlation_only，不能制造OEM parent；registered仅observed_registration+provenance_unknown，本地identityHash可能碰撞，既非来源认证也非全局唯一发声证明。latest_observed仅引用比较，不是C1提交原子检查；成员/不可读/PLAYING门及手动规则均未动，不自动加回音源。
+
+一次获授权的自然现场只回答：一条被准入且未被censored/损失遮挡的真实OEM通知，从入口到最终显示跟随究竟停在原路径哪一阶段/理由，以及提交后是否有独立公共成功投影覆盖。若该条未准入、被截断或F10损失，则结论仍为证据缺口，不能写“通知没到”。本轮用户已下车，不要求复测。
+
+全部r1/r2/r3审查逐项响应与精确绝对路径/行号见 [REVIEW-RESPONSE.md:1](E:/muwindown/HozonMultiWindow-app-enhance/patches/media-follow-diagnostics-20261121/REVIEW-RESPONSE.md:1)。集成只能取最终冻结文件及其同源生成闭包，原生产冻结须由主线复核后才处理；本候选不含C1修复。空间实测和限额在DELIVERY；D1常驻状态固定4链/4注册/4损失，原队列最多16等待+1运行，任务仅持标量/有界链记录，不持媒体对象。按字段估算为KB量级而非ART实测，瞬时分配和日志下游内存归原有实现，不声称零开销。
+
+封存结束：旧版52个可再生中间目录已清理，删除19629018字节；逐文件清单CLEANUP-MANIFEST.json。所有旧失败报告/日志/DEX/回读及最终r3a完整生成/验证保留。清理后最后重核157生产前像和57候选文件全部一致；最终generation范围占用按封存原实测减已删清单为51011040字节，未再次全量扫描。主线融合会话若为正式验包器改写宿主catch范围，属于其独占衍生候选，不改变本冻结与本证据边界。

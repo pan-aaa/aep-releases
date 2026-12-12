@@ -1,0 +1,77 @@
+{
+  "status": "completed-static-isolated-r3-cumulative-awaiting-independent-review",
+  "directory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v216-health-follow-cover-sr-retain-r3-isolated-20261110",
+  "candidateSealSha256": "2d59cf0bd8f0156790cb0431d137c0fdc9fec4d991a30005d621b42b35f19d47",
+  "finalInputSetSha256": "fd7892ac94e633a2e50355480d254c2d2bb8e84cea593331a64f093372c23ac5",
+  "finalCheck": {
+    "path": "FINAL-CHECK.json",
+    "sha256": "88c0d143bfae098cd6f46ba4bd60ec63c216597e95950e6e6d1f3b209e163f24",
+    "bytes": 1738
+  },
+  "verification": {
+    "status": "passed",
+    "path": "verification-xeqyf0za/REPORT.json",
+    "sha256": "7f97e02eb9a7729374d996c996f34c1d3b1d01e1a0b2f89fd2c9fa31f09a07f0"
+  },
+  "applicationManifest": {
+    "path": "APPLICATION-MANIFEST.json",
+    "sha256": "70127d1695ed59bfc8933cb39ba66973fb8f3b7bc665a62828ffc181b375834d",
+    "bytes": 61932
+  },
+  "preservation": {
+    "path": "PRESERVATION.json",
+    "sha256": "6ebc5d3dba3aa2b1419dcc9f5dcc4365043437431c53892248422f9ded4470f1",
+    "bytes": 15093
+  },
+  "semanticCorrespondence": {
+    "path": "SEMANTIC-CORRESPONDENCE.json",
+    "sha256": "18c4d0216de2d994ca521ad1cfefc5b7f315eee3e784c13f952a3bc74e671150",
+    "bytes": 677
+  },
+  "integration": {
+    "path": "INTEGRATION.json",
+    "sha256": "e3f07352338c0cd9c6bed4a3fcb928fe685f3c01a4fe9b3e912a3d98411022f2",
+    "bytes": 1470
+  },
+  "baseSealSha256": "557329800edf63bac03d0f8d2ee4b5cfeb08f335c646cc0931949c4d04cbe207",
+  "r3SealSha256": "e73ea5c2e7e9a197169f2d4cd5bd1b2ba416ce781888ec7f4339e7fb6d4bc199",
+  "engineSha256": "f268df1dd18f56855f26fdd5e1c124adc2d185f131687f5764dc6dd8c13bdaf8",
+  "engineSourceChanges": 1,
+  "sourceCount": 34,
+  "generatedClasses": 131,
+  "srGeneratedClasses": 8,
+  "nonEngineGeneratedClassesPreserved": 121,
+  "checkedClasses": 280,
+  "oemDefinitions": 11236,
+  "actualSdkClasses": 6270,
+  "assembledDexSha256": "58aa5a246f8af7347b5f63a37ae7b7658acaac77be39b46c2b918732224f5e30",
+  "canonicalReadbackEqual": true,
+  "originalFinalNormalizedEqual": true,
+  "originalFinalCanonicalClassEqual": true,
+  "numericSupplementUsed": false,
+  "featureGenerationConfigurationByteUnchanged": true,
+  "preservedHostCount": 58,
+  "preservedHostHashesUpdated": 0,
+  "offlineExporterExact": true,
+  "priorConstFormatPreserved": true,
+  "r2KnownP2NotAccepted": true,
+  "r3IndependentReview": "pending",
+  "finalCompositeIndependentReview": "pending",
+  "productionApplicationApproved": false,
+  "fullSignedReleaseVerifierExecuted": false,
+  "runtimeVerified": false,
+  "pixelVerified": false,
+  "artHiddenApiInvocationVerified": false,
+  "srDiagnosticsOnly": true,
+  "srRecoveryClaimed": false,
+  "unitTests": 0,
+  "newAgents": 0,
+  "newChats": 0,
+  "deviceOperations": 0,
+  "networkRequests": 0,
+  "productionWrites": false,
+  "releaseBuilt": false,
+  "strictSourceAdditions": false,
+  "thirdPartyRepeatOrCollectionChanged": false,
+  "readOnlyVerifier": "verify_seal.py"
+}

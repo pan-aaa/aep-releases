@@ -1,0 +1,760 @@
+{
+  "freeBeforeBytes": 17653424128,
+  "at": "2026-11-21T15:41:38.9181986+08:00",
+  "targets": [
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207061836,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1804.aep",
+      "sha256": "97a5070e31bf537aa782316842f1a456ca3aca9fc97b9396bed8e3904eef6fd5"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207077778,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1034.aep",
+      "sha256": "5b763aab0a3f5c37e37a8ab05330357c538b658bd9263f50efccb0c7f340e6eb"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207077779,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1119.aep",
+      "sha256": "657d9b53dfc8f6886b3329851ff8c1e3f3c0fbf6aee132033ab664cb91578697"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207078178,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1223.aep",
+      "sha256": "1a88630ab751f21d089001fe2bae2ae2c5f466c1645bb6ca5b10436f9b8e81dd"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207078465,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1107-1327.aep",
+      "sha256": "0c518a1ddc448a9671bf7bdd88bdbadb16fb00328ec679031b07e068d9c1dd30"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207161478,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1540.aep",
+      "sha256": "42d4b19484159ec7811a5461cb0d582fac39d13d78f91b45a69c526cc8941d3c"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207161742,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1718.aep",
+      "sha256": "a6509d8c5f8b1cd4adeb4433669e18eb090640845ef4689cd23ee0de46c0b7d9"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207194696,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-1841.aep",
+      "sha256": "6913dc7914162994ce7a95c3597c52f4af0b9229e3be1cafbd7b9cb67fdb945e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207211688,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1108-2103.aep",
+      "sha256": "3648ddb747a7c9e70051a83c5ddbbbd72337b122442114700f61f036ade49f6e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207212720,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-0817.aep",
+      "sha256": "9d5a5907d8efe258428184c43bf47d27962bcffc7872b07fc2e0f93974caafdb"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207213525,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1109-1146.aep",
+      "sha256": "9d2ddb6237c9ab55685ae9a480fe0c8cc0f104e32ae2d7bbe061d76ddb0d0de7"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207297798,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-2048.aep",
+      "sha256": "d65a3efae9c12528a6c204b7b19d7942aedb74539f3ac24569e9a98e22f8cf5a"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207314449,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1111-0228.aep",
+      "sha256": "42a02fdcda41a1248991f1e2b4c0f2c56b4f6dabc6a096b1b6ccc95adb31f672"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207366438,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1112-1844.aep",
+      "sha256": "b8256566af0fd8bccdf78a8b0c8146762271ecd24f773c880b2b86fd9ddbdefa"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207417230,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1113-0340.aep",
+      "sha256": "7f0a3ea1f236473b213ba3255aca9ca03e3de3422504438d8449da445c2dbd74"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207435497,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1114-1906.aep",
+      "sha256": "bc032043ccd60e94d2f8da30b4e9626001c78f66c19f94e25b1384b763a523d4"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207436774,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1115-1917.aep",
+      "sha256": "2acd871a1586630fb72e8931707b67e71712ef05cd97ad7d2c87cd296f9f37b6"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207471447,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1120-0800.aep",
+      "sha256": "becca1748bb6b2dc3fc0cb5b8dc735ee594c4d46f5092e7bb8752bef7be225e4"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207045128,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.4.0-2026-1104-0104.aep",
+      "sha256": "cacaa37f6c8e72fcb089d0e0c08067a0d634809f2994187e7a2cceeccbdc542a"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207672090,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.0-2026-1105-0752.aep",
+      "sha256": "379ab2a973c7040a251ea5ff1c60602feda02da960d0ee30f475b346c441cbfc"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207045595,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.1-2026-1106-1135.aep",
+      "sha256": "5be47621807ec326ef6b3b999e3660a7130b3f92bf496a1e7c04375a1025ac47"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207061228,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1309.aep",
+      "sha256": "a8c61ce454f432dd43a025b86d8f5cf406e5d6dfb7a3a1d41d52efc555102a64"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207044864,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V2.0.2-2026-1106-1411.aep",
+      "sha256": "c9aeceeda8663e49758d9dbd878b270a154852fcdf2e33e7a3744e9be5b80fcf"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207042497,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261104-0104.apk",
+      "sha256": "f66185a9ab42a3771593d2bdaec2e06882c6d530fcb1615a770cfd0e74c4cc61"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207665158,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261105-0752.apk",
+      "sha256": "bb1fe176424ea8af47702a49a03214f62acd2310d5b5437a69e9720dbe14b040"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207038470,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-113532507.apk",
+      "sha256": "bc70e8dc2fce38fffac6bf9b9161e315b55c2ad05e70a33f7b5aa54a351f2231"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207054854,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-130907944.apk",
+      "sha256": "c6f7e53b7110da2f70d0d884055ee68c1254ec77040d316e999bab2f031a8360"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207038470,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-141108834.apk",
+      "sha256": "6353b939b9855133f38999cecde71a7327817f2bf8238ee92afa7a4f468bec52"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207054854,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-180404674.apk",
+      "sha256": "2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207071238,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-103420406.apk",
+      "sha256": "288c12a9a424cde237066dfc4c6327551ebc23f199547e1c10113c28c0a1ade0"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207071238,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-111940565.apk",
+      "sha256": "7e239ecc32fc8160b6706aa97d9baaee0a3c46747baa964237aedc4eeb45bc2b"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207071238,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-122326148.apk",
+      "sha256": "818634375d7c1d4e15b984876bd4890f74647a2188c625be8127fd5188fc3fc5"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207071238,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261107-132746239.apk",
+      "sha256": "e453b1e25f8ea1695b6e6111a958185be16dfa7787bb2f7ad2c7921ab1af89a0"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207153158,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-154055052.apk",
+      "sha256": "031058233bef1979f1464cce3d05a3d1798d209c50ace45b6b05a220e907159e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207153158,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-171839487.apk",
+      "sha256": "68c369b8037f661695f544f7c4dad86b6c698d6908403c2a43a454cef8350d81"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207185926,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-184140876.apk",
+      "sha256": "3df95623075f4a962a91ebd3ac15f841cfacaa6ed09ef1dfcc561efb8685f8e4"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207202310,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261108-210319721.apk",
+      "sha256": "c1c9beb40e919a89d9a12b48e330f571d0e7b733d1568c3aa8b02f630bc007da"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207202310,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-081722089.apk",
+      "sha256": "d0be4b34e9c5b2a80aaa983e1ba82642c7cb0b4277d64cb1a5f8184a5bce034e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207202310,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-114613430.apk",
+      "sha256": "a1bd11c9039167078ae4c09f777e8dbb61385c625a8b5079247d0dbd9f8cda2a"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207202310,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-143339633.apk",
+      "sha256": "392ecfe99be750dc1e96491e10ee8c923bb1ff0f14f473b2fca1525c6f863dc7"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207202310,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261109-165052822.apk",
+      "sha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207235078,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-104404634.apk",
+      "sha256": "c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207267846,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-170916058.apk",
+      "sha256": "0a3ee23328cb69f65fd0c3fb18f7f12bc759c2d58374333200f8c98c6313b7f2"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207284230,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261110-204843727.apk",
+      "sha256": "2395cecf4729b7f77d30dd5f575c28798318eb3ca7a97eaae4c19fb862d7a00e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207300614,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261111-022802529.apk",
+      "sha256": "950baec6ca30e1ea9da466b1f5517efdb6456a0ad687e5b3014e851df8ec2aec"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207300614,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-110056314.apk",
+      "sha256": "b954ef60d9fa7d3feaf71974838488a8906bef30f9a3f28c606d4fc807a95a8e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207349766,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-162212652.apk",
+      "sha256": "6759773f4dd202cb2d2a3b578b4a6f7220ff3371808162f3e9b660f8e15b4ddd"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207349766,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261112-184419814.apk",
+      "sha256": "e80da0359c1c33142e4658749861147eb4a81758736e73813c217158d59b8210"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207398918,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261113-034027526.apk",
+      "sha256": "9352c2815f85b91486dd1335511227e11c1056df12e31eeb6ac457d79f9f0481"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207415302,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261114-190655486.apk",
+      "sha256": "97743cbe5bb540e9d262e9bcef90d2e07a4c5f2730bdeefab55982b41c83811e"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207415302,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261115-191709351.apk",
+      "sha256": "426ff64b4f2a937b48844d91c761a3cf6a0ad78c8a9ad96bd0359da7614b76b3"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207448070,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-080000318.apk",
+      "sha256": "03f8ee3e85e8d4e976519a73529e80eb1cd0712e6e43fe16bd5b268c41e04e2d"
+    },
+    {
+      "reason": "Outside V227-V230 retention window; small release records retained; active baseline excluded",
+      "logicalBytes": 207665158,
+      "files": 1,
+      "kind": "historical-output",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\signed.apk",
+      "sha256": "bb1fe176424ea8af47702a49a03214f62acd2310d5b5437a69e9720dbe14b040"
+    },
+    {
+      "reason": "Disposable V230 compilation/signing input; production inputs and signed outputs retained",
+      "logicalBytes": 415006747,
+      "files": 17342,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-wdp7doru\\decoded",
+      "treeManifestSha256": "3960f621e0d17f2e95eff79b0f7cc928140e525e633699f8fcc21e1321a821f5"
+    },
+    {
+      "reason": "Disposable V230 compilation/signing input; production inputs and signed outputs retained",
+      "logicalBytes": 207168782,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-wdp7doru\\unsigned.apk",
+      "sha256": "ba9c55ff63bee82ed6fb57e9749e530c4b10f5245f0e9d92cb6051ba13df69a4"
+    },
+    {
+      "reason": "Disposable V230 compilation/signing input; production inputs and signed outputs retained",
+      "logicalBytes": 207134606,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-wdp7doru\\native-stored.apk",
+      "sha256": "3e73e7af763dae1c6684e985d4194575dd36a7f549492185eec8bac0a5aaccae"
+    },
+    {
+      "reason": "Disposable V230 compilation/signing input; production inputs and signed outputs retained",
+      "logicalBytes": 207480838,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\aep-build-wdp7doru\\multiwindow-05.33.33-20261121-150920717.apk",
+      "sha256": "998cbcfb511d38f2986598f82a3c25b3e4e978e8d9fa01c253a312a4cf2bc1b8"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 121631961,
+      "files": 11339,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\final-extracted",
+      "treeManifestSha256": "e4d8339ba027d1431591cf7e4040b31fafe2c42a80e830551b518c2a22d7f1ec"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 117015202,
+      "files": 11109,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\previous-extracted",
+      "treeManifestSha256": "ff06a7160c4f147faeaf3bd835766fd258c2264292f4dccab0125baa75ebff22"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 121677889,
+      "files": 11344,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\temp",
+      "treeManifestSha256": "859b0dd221a8c4ce14a4f0a072c1ec36bf28a9c5983ad83f9c2780b1e0995334"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 0,
+      "files": 0,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\cache",
+      "treeManifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 0,
+      "files": 0,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\home",
+      "treeManifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "reason": "Completed V230 verification scratch; reports and final signed package retained",
+      "logicalBytes": 0,
+      "files": 0,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-20261121T150843075\\java-home",
+      "treeManifestSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "reason": "Redundant initial snapshot; changed preimages archived and all other original input hashes still live",
+      "logicalBytes": 2055352,
+      "files": 112,
+      "kind": "temporary-directory",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\before",
+      "treeManifestSha256": "e5390cacee548430d561ce5a4e92ef0c3dea39dc704ffba22378c8858365f433"
+    },
+    {
+      "reason": "Completed single-use editing helper; authoritative sources, reviewed generation tools and receipts retained",
+      "logicalBytes": 1142,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\snapshot.py",
+      "sha256": "ec9df1ece4055229fd9b6ed3df3b9c5c76257c1167bcec40ef469d2a329e0967"
+    },
+    {
+      "reason": "Completed single-use editing helper; authoritative sources, reviewed generation tools and receipts retained",
+      "logicalBytes": 10536,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\edit_sources.py",
+      "sha256": "5f587a3c4694a225c3710865d3f8a71aaff1fdded7226779be8df04f6293cc0b"
+    },
+    {
+      "reason": "Completed single-use editing helper; authoritative sources, reviewed generation tools and receipts retained",
+      "logicalBytes": 2548,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\integrate_logging.py",
+      "sha256": "38d121f274bb988fc8b39267a99db4b247a7ee93ae9c7af97877a2ba31ed6952"
+    },
+    {
+      "reason": "Completed single-use editing helper; authoritative sources, reviewed generation tools and receipts retained",
+      "logicalBytes": 1084,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\configure_features.py",
+      "sha256": "3dc1b6dd19be823c985e114b9b1b81b924fa61c90d65b91ea1b0c6b1a69830a7"
+    },
+    {
+      "reason": "Completed single-use editing helper; authoritative sources, reviewed generation tools and receipts retained",
+      "logicalBytes": 16399,
+      "files": 1,
+      "kind": "temporary-file",
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\perf-log-fix-20261121\\async-fields.txt",
+      "sha256": "77e4dd2cd5d3d8b34ab403dace10a643e8160d35b296b63e20f8cc10bd2405de"
+    }
+  ],
+  "retainedReasons": [
+    "V227-V230 formal batches and acceptance evidence",
+    "Active Nov6 baseline batch used by final verification",
+    "Small historical release records for provenance",
+    "24 explicitly pinned historical intermediates",
+    "Active logger/feature generation evidence and source/preimages",
+    "Active car2 trace ZIP and analysis; runtime acceptance pending"
+  ],
+  "protected": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-155941598.apk",
+      "size": 207448070,
+      "sha256": "ab2d51a10a2e031d05754b2435bd8b29f8d52c1dff582698e4cf383df7856f96"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1120-1559.aep",
+      "size": 207473119,
+      "sha256": "790ae81f3782fa8f7f1ea6e86de40dd887470328d6eba0872d1dc2b0a190c933"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-155941598.json",
+      "size": 2179320,
+      "sha256": "303aacf295ef065e001f7d3846bd41ba1e260194abf91bbb76112145b0e24717"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-155941598.aep.json",
+      "size": 1228,
+      "sha256": "a5456f7c99dc392646ad6999e34c2f354d8c3087944a0d5f9b627eff524505f0"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v227-local-release-20261120\\FINAL-RECEPTION.json",
+      "size": 10646,
+      "sha256": "d8cdd8c5eb854469d39eee20349073ce741a3f3b3691aadd28a56c11d77ce298"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-213349608.apk",
+      "size": 207448070,
+      "sha256": "957a5f366b02e4d352d9dbd6dc36c598161aa0189d59397e69e3146d0d9eb850"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1120-2133.aep",
+      "size": 207474193,
+      "sha256": "d761346c3e5db99516df3da909022dda875615229f4466f5a48595345743deea"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-213349608.json",
+      "size": 2179320,
+      "sha256": "a25e1da568126fddee20cf037bab59914c44b2dd526fcc9249ca9c7161273567"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261120-213349608.aep.json",
+      "size": 1228,
+      "sha256": "da3a0cb2aa87a048b2885bd6c1c1e405bf328f00fb1131fece99564def187517"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v228-local-release-20261120\\FINAL-RECEPTION.json",
+      "size": 10736,
+      "sha256": "fae85695c4194ebfab314ccdb29a1d10d53a05127e61986d2a386395580f179d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-002804813.apk",
+      "size": 207464454,
+      "sha256": "9932cb1219f720f6c11938b6e936cf8f0cec0a5b7fda8699b101da0f3db92066"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-0028.aep",
+      "size": 207491532,
+      "sha256": "0fa06b1a53a55e7a90241d969a33182d4393265babdd993d94332ed06d091352"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-002804813.json",
+      "size": 2180172,
+      "sha256": "26daba7ad9bdb6a1872448b0f5fb44b60c666f6943f33d65991006d1ec96d2d2"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-002804813.aep.json",
+      "size": 1228,
+      "sha256": "451998b8320addd7237856210b602134f2d8a1dfdf031f7aa4cac22f6a706818"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\v229-local-release-20261120\\FINAL-RECEPTION.json",
+      "size": 11976,
+      "sha256": "59986b3a142ec8b98b681be39919e89484264990902353923072897a6cf021fd"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-150920717.aep.json",
+      "size": 1228,
+      "sha256": "4d231fc5aebb491d5760ee3659d7f175b689abf87f5e55d7c5fd1ac2c2eb7626"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-150920717.apk",
+      "size": 207480838,
+      "sha256": "998cbcfb511d38f2986598f82a3c25b3e4e978e8d9fa01c253a312a4cf2bc1b8"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261121-150920717.json",
+      "size": 2180172,
+      "sha256": "6cf958138e61977ea3c5516865b1e8c845d1bdac658a047ae83e8d05d9ee1848"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1121-1509.aep",
+      "size": 207508776,
+      "sha256": "7f66ae3c98c1aea653608b81d033cff909193d1249da77aa6cde082f100f691f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\patches\\performance-v230-20261121\\FINAL-RECEPTION.json",
+      "size": 1654,
+      "sha256": "7919eb7e2086083828136c2daae6784e3597ec4d619ababf72f3c43c71397be5"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.apk",
+      "size": 207054854,
+      "sha256": "2122a71fc593939a59c12016e7bae66917c91b78cb3f138f1796a81f77f65aac"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1106-1857.aep",
+      "size": 207061828,
+      "sha256": "24e3f17b825e386c1319d837ebd392ae4a38ab9d33418072c0df2170b29649f3"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.json",
+      "size": 2142938,
+      "sha256": "edadec5523b5713ceb852b4bbc212d661ae00ad60600dab8bdbb76868a35e39f"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-05.33.33-20261106-185723972.aep.json",
+      "size": 1228,
+      "sha256": "0a3cc72b6966e805133a4e64fb3d6b51fe760c2b01b63f485bf1d08efcfcba76"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\input\\original.apk",
+      "size": 206714938,
+      "sha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\car2-sr-20261121-122606.zip",
+      "size": 452550411,
+      "sha256": "6f39a812bebce0660322f498958701c8b7d88ed8c17275d4c71d0b6e3d07bf65"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\release-plan.json",
+      "size": 205962,
+      "sha256": "49eecbd68e4d213c26933425255c49c44f1e08bbddaf0889fac683bebed4e47d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\aep.json",
+      "size": 24079,
+      "sha256": "4beaec6ad8c8c675492bc6d870c44e88640dabe4240cbd02a125fe73952da37d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\feature-generation.json",
+      "size": 31203,
+      "sha256": "e08712b1f925701f29b5e31f74340fe3b9f02aafa68aaa70a6fa5b88a37ae8e7"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\metadata\\logging-generation-dependencies.json",
+      "size": 13617,
+      "sha256": "7c96972153a17ebb217fd85b366c2d0d4a8b7e8e4297adcea4353d9f8eaad645"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py",
+      "size": 12161,
+      "sha256": "915a9dc1d2d0b19601e3cb4b3d6bc7a924259a27018e2ffe5a3e4b3265284f49"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\verify_release.py",
+      "size": 20936,
+      "sha256": "430db0b2d4935a8c2fd8e37ac4503407e699fb199c4964ac6277ad79e102f8e4"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\logging-generation-yuw2dbfn\\report.json",
+      "size": 48579,
+      "sha256": "01c903ff2b49d8c3a57cbf7d6138b0578fc37f1322c98116a3b2f6cfdac9d21d"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\feature-generation-dxj2s91q\\report.json",
+      "size": 568244,
+      "sha256": "17880964805d9819521b82274eeb28c6035fb6ebd9babf3791b071e943d34c74"
+    }
+  ],
+  "batches": [
+    {
+      "receipt": "patches/v227-local-release-20261120/FINAL-RECEPTION.json",
+      "buildId": "multiwindow-05.33.33-20261120-155941598",
+      "revision": "V2.0.27"
+    },
+    {
+      "receipt": "patches/v228-local-release-20261120/FINAL-RECEPTION.json",
+      "buildId": "multiwindow-05.33.33-20261120-213349608",
+      "revision": "V2.0.28"
+    },
+    {
+      "receipt": "patches/v229-local-release-20261120/FINAL-RECEPTION.json",
+      "buildId": "multiwindow-05.33.33-20261121-002804813",
+      "revision": "V2.0.29"
+    },
+    {
+      "receipt": "patches/performance-v230-20261121/FINAL-RECEPTION.json",
+      "buildId": "multiwindow-05.33.33-20261121-150920717",
+      "revision": "V2.0.30"
+    }
+  ]
+}

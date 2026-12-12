@@ -1,0 +1,620 @@
+package com.hozonauto.multiwindow.collection;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.SystemClock;
+import java.util.ArrayDeque;
+import java.util.UUID;
+
+/** App-scoped intent, four-state health and one bounded writer. No background service or wake lock. */
+public final class NavCollector {
+    private static final Object LOCK = new Object();
+    private static final ThreadLocal<NavSnapshot> CURRENT = new ThreadLocal<NavSnapshot>();
+    private static final ArrayDeque<Pending> QUEUE = new ArrayDeque<Pending>();
+    private static final String SESSION = UUID.randomUUID().toString().replace("-", "");
+    private static final NavLogStore STORE = new NavLogStore(SESSION);
+    private static SharedPreferences preferences;
+    private static Thread writer;
+    private static Context context;
+    private static boolean loaded, intent, accepting, savePending;
+    private static boolean entryReady;
+    private static boolean disableSaveFailed;
+    private static boolean latestGate;
+    private static long gateEpoch;
+    private static Pending health;
+    private static long lastHealth, callbackCount, workerCount, lastReceiptSequence, lastReceiptStart;
+    private static long generation, sequence, lastCapture, lastValidSample, lastWrite, retryAt, dropped, failures;
+    private static Long lastSource;
+    private static int outstandingCaptures;
+    private static int activeCopies;
+    private static int activeWorkers;
+    private static long overlapEpoch;
+    // Diagnostic storage is fixed-size. It never authorizes a sample or stores a payload.
+    private static final long[][] DIAG_EVENTS = new long[256][15];
+    private static final long[][] DIAG_ACTIVE = new long[64][3];
+    private static final long[] DIAG_WRITE = new long[16];
+    private static long diagOrdinal, diagToken, diagOverwritten, diagSlotOverflow;
+    private static long diagErrors, diagOmittedRecords, diagWriteBefore;
+    private static int diagHead, diagSize;
+    private static String error, detail = "读取设置";
+    private static final Integer[] stateValues = new Integer[4];
+    private static final long[] stateTimes = new long[4];
+
+    private static final class Pending {
+        final String record;
+        final long generation, callbackMs;
+        final long sequence;
+        final long gateEpoch;
+        final boolean valid, healthOnly;
+        Pending(NavSnapshot snapshot, String text) {
+            record = text; generation = snapshot.generation; callbackMs = snapshot.callbackMs; valid = snapshot.valid();
+            sequence = snapshot.sequence; healthOnly = false;
+            gateEpoch = snapshot.gateEpoch;
+        }
+        Pending(String text, long gen, long now) {
+            record = text; generation = gen; callbackMs = now; valid = false; sequence = 0; healthOnly = true;
+            gateEpoch = -1;
+        }
+    }
+
+    private NavCollector() { }
+
+    public static void initialize(Context app) {
+        try {
+            synchronized (LOCK) {
+                if (context == null) context = app.getApplicationContext();
+                ensureWriter();
+            }
+        } catch (Throwable failure) { fail("采集初始化失败"); }
+    }
+
+    private static void ensureWriter() {
+        if (writer != null && writer.isAlive()) return;
+        writer = new Thread(new Runnable() {
+            public void run() {
+                try { writerLoop(); }
+                catch (Throwable failure) { fail("采集线程停止"); }
+            }
+        }, "NavCollectionWriter");
+        writer.setDaemon(true);
+        writer.start();
+    }
+
+    private static void fail(String reason) {
+        synchronized (LOCK) { accepting = false; error = reason; failures++; QUEUE.clear(); health = null; }
+    }
+
+    /** UI calls this only from its explicit click. Intent changes immediately; commit is serialized with writes. */
+    public static void toggle() {
+        synchronized (LOCK) {
+            if (context == null || !loaded) return;
+            // A failed false commit is retried as false; a click must not silently turn collection back on.
+            if (intent || !disableSaveFailed) intent = !intent;
+            generation++;
+            gateEpoch++;
+            latestGate = false;
+            accepting = false;
+            savePending = true;
+            QUEUE.clear();
+            health = null;
+            lastValidSample = 0;
+            lastSource = null;
+            error = null;
+            detail = intent ? "正在保存选择" : "正在停止";
+            diagnosticEvent(0, 21, 0, 0, 0, 0);
+            ensureWriter();
+            LOCK.notifyAll();
+        }
+    }
+
+    static void entryAvailable(boolean available) {
+        synchronized (LOCK) {
+            if (entryReady && !available) gateEpoch++;
+            boolean diagnosticChanged = entryReady != available;
+            entryReady = available;
+            if (!available) { QUEUE.clear(); health = null; lastValidSample = 0; }
+            if (diagnosticChanged) diagnosticEvent(0, 22, available ? 1 : 0, 0, 0, 0);
+        }
+    }
+
+    static String[] status() {
+        synchronized (LOCK) {
+            String state;
+            if (error != null) state = "异常";
+            else if (!loaded || savePending || (!intent && activeCopies != 0)) state = "等待";
+            else if (!intent) state = "关闭";
+            else if (entryReady && latestGate && lastValidSample != 0 && SystemClock.elapsedRealtime() - lastValidSample <= 3000
+                    && SystemClock.elapsedRealtime() - lastWrite <= 3000) state = "进行中";
+            else state = "等待";
+            String reason = error != null ? error : detail;
+            if (!intent && activeCopies != 0) reason = "正在停止";
+            if ("等待".equals(state) && accepting && lastValidSample != 0) reason = "数据未更新";
+            if ("等待".equals(state) && accepting && !entryReady) reason = "等待采集入口恢复";
+            diagnosticEvent(0, 23, lastValidSample, lastWrite, activeCopies, outstandingCaptures);
+            return new String[]{state, reason, "已写入时间(ms): " + lastWrite + "\n丢弃: " + dropped
+                + "，失败: " + failures + "\n" + NavLogStore.DIR + "\n仅驻车时操作"};
+        }
+    }
+
+    private static void writerLoop() throws InterruptedException {
+        if (!loaded) {
+            boolean saved = false;
+            String loadError = null;
+            try {
+                preferences = context.getSharedPreferences("nav_collection_v1", Context.MODE_PRIVATE);
+                saved = preferences.getBoolean("enabled_intent", false);
+            } catch (Throwable failure) { loadError = "设置读取失败，采集已停止"; }
+            synchronized (LOCK) {
+                loaded = true; intent = saved; accepting = saved && loadError == null;
+                error = loadError; detail = saved ? "等候SR数据" : "采集已关闭";
+            }
+        }
+        while (true) {
+            Pending pending = null;
+            long controlGeneration = -1;
+            boolean requested = false;
+            synchronized (LOCK) {
+                while (!savePending && QUEUE.isEmpty() && health == null) LOCK.wait();
+                if (savePending) { controlGeneration = generation; requested = intent; }
+                else if (!QUEUE.isEmpty()) pending = QUEUE.removeFirst();
+                else { pending = health; health = null; }
+            }
+            if (controlGeneration >= 0) {
+                boolean committed = false;
+                try {
+                    if (preferences == null) preferences = context.getSharedPreferences("nav_collection_v1", Context.MODE_PRIVATE);
+                    committed = preferences.edit().putBoolean("enabled_intent", requested).commit();
+                } catch (Throwable failure) { /* Shown as failed persistence below; never treated as success. */ }
+                synchronized (LOCK) {
+                    if (generation != controlGeneration) continue;
+                    savePending = false;
+                    accepting = requested && committed;
+                    disableSaveFailed = !requested && !committed;
+                    retryAt = 0;
+                    if (!committed) {
+                        failures++;
+                        error = requested ? "选择未保存，采集已停止" : "已停止，本次关闭未保存";
+                    } else {
+                        error = null; detail = requested ? "等候SR数据" : "采集已关闭";
+                    }
+                }
+                continue;
+            }
+            synchronized (LOCK) {
+                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                    diagnosticWrite(pending, 0, 0, 1); continue;
+                }
+                if (SystemClock.elapsedRealtime() < retryAt) { dropped++; diagnosticWrite(pending, 0, 0, 2); continue; }
+            }
+            long completed;
+            long started = SystemClock.elapsedRealtime();
+            String failureReason = null;
+            try { STORE.append(pending.record); }
+            catch (Throwable failure) {
+                failureReason = "low_space".equals(failure.getMessage()) ? "空间不足，采集暂停" : "无法写入，等待重试";
+            }
+            completed = SystemClock.elapsedRealtime();
+            synchronized (LOCK) {
+                // Even a successful old-generation write cannot turn a stopped/new session green.
+                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                    diagnosticWrite(pending, started, completed, 3); continue;
+                }
+                diagnosticWriteBefore();
+                if (failureReason != null) {
+                    failures++; error = failureReason; lastValidSample = 0;
+                    retryAt = completed + 30000; QUEUE.clear(); health = null;
+                    diagnosticWrite(pending, started, completed, 4);
+                } else {
+                    error = null; retryAt = 0;
+                    if (pending.healthOnly) { diagnosticWrite(pending, started, completed, 5); continue; }
+                    lastWrite = completed; lastReceiptSequence = pending.sequence; lastReceiptStart = started;
+                    if (pending.valid && latestGate && pending.gateEpoch == gateEpoch && completed - pending.callbackMs <= 3000) {
+                        lastValidSample = pending.callbackMs; detail = "采集中";
+                    } else { lastValidSample = 0; detail = "数据质量不足或已过期"; }
+                    diagnosticWrite(pending, started, completed, 6);
+                }
+            }
+        }
+    }
+
+    /** Called at the existing executor submission boundary. Original runnable and exception behavior are preserved. */
+    public static Runnable wrap(final Runnable original, final Object raw, final long callbackGateEpoch) {
+        return wrap(original, raw, callbackGateEpoch, 0);
+    }
+
+    public static Runnable wrap(final Runnable original, final Object raw, final long callbackGateEpoch,
+            final long perfCallbackNs) {
+        boolean reserved = false;
+        boolean copying = false;
+        long diagnosticCaptureSequence = 0;
+        try {
+            final long gen, seq, sampleGateEpoch;
+            final boolean advanced;
+            synchronized (LOCK) {
+                long now = SystemClock.elapsedRealtime();
+                if (!accepting || !entryReady || savePending || !latestGate || callbackGateEpoch < 0
+                        || callbackGateEpoch != gateEpoch || now < retryAt
+                        || (lastCapture != 0 && now - lastCapture < 1000)) return monitored(original, null, null, perfCallbackNs);
+                if (outstandingCaptures >= 4) { dropped++; return monitored(original, null, null, perfCallbackNs); }
+                outstandingCaptures++; reserved = true;
+                activeCopies++; copying = true;
+                lastCapture = now; gen = generation; seq = ++sequence; sampleGateEpoch = callbackGateEpoch;
+                diagnosticCaptureSequence = seq;
+                diagnosticEvent(0, 12, seq, gen, sampleGateEpoch, 0);
+            }
+            Long source = NavSnapshot.sourceTime(raw);
+            synchronized (LOCK) {
+                advanced = source != null && (lastSource == null || source.longValue() > lastSource.longValue());
+                if (generation == gen && accepting) lastSource = source;
+            }
+            final NavSnapshot snapshot = new NavSnapshot(raw, gen, seq, advanced);
+            snapshot.gateEpoch = sampleGateEpoch;
+            if (source == null || !source.equals(snapshot.sourceTime)) snapshot.inputValid = false;
+            return monitored(original, raw, snapshot, perfCallbackNs);
+        } catch (Throwable failure) {
+            if (reserved) synchronized (LOCK) { outstandingCaptures--; }
+            captureFailure(); return monitored(original, null, null, perfCallbackNs);
+        } finally {
+            if (copying) {
+                endCopy();
+                synchronized (LOCK) { diagnosticEvent(0, 13, diagnosticCaptureSequence, 0, 0, 0); }
+            }
+        }
+    }
+
+    private static Runnable monitored(final Runnable original, final Object raw, final NavSnapshot snapshot,
+            final long perfCallbackNs) {
+        final long perfPreparedNs = perfCallbackNs == 0 ? 0 : SystemClock.elapsedRealtimeNanos();
+        return new Runnable() {
+                public void run() {
+                    long perfOwner = com.hozonauto.multiwindow.roadtest.RoadTestLog.ssPerfWorker(perfCallbackNs, perfPreparedNs);
+                    boolean perfReturned = false;
+                    try {
+                        boolean active;
+                        long epoch;
+                        long diagnosticToken;
+                        synchronized (LOCK) {
+                            activeWorkers++;
+                            if (accepting && entryReady && !savePending) workerCount++;
+                            if (activeWorkers > 1) overlapEpoch++;
+                            epoch = overlapEpoch;
+                            active = snapshot != null && accepting && entryReady && !savePending && generation == snapshot.generation;
+                            if (active) snapshot.workerOverlap = activeWorkers > 1;
+                            diagnosticToken = diagnosticEnter(snapshot);
+                            if (active) snapshot.diagnosticWorkerToken = diagnosticToken;
+                        }
+                        try {
+                            if (active) {
+                                snapshot.workerMs = SystemClock.elapsedRealtime();
+                                diagnosticPhase(diagnosticToken, 2, 0, 0);
+                                try { verifyInput(snapshot, raw); }
+                                finally { diagnosticPhase(diagnosticToken, 3, snapshot.inputValid ? 1 : 0, snapshot.workerInputMatched ? 1 : 0); }
+                                CURRENT.set(snapshot);
+                            }
+                            diagnosticPhase(diagnosticToken, 4, 0, 0);
+                            boolean diagnosticReturned = false;
+                            try { original.run(); diagnosticReturned = true; }
+                            finally {
+                                diagnosticPhase(diagnosticToken, 5, diagnosticReturned ? 1 : 0, 0);
+                            }
+                            if (active) {
+                                snapshot.workerReturned = true;
+                                diagnosticPhase(diagnosticToken, 6, 0, 0);
+                                try { verifyInput(snapshot, raw); }
+                                finally { diagnosticPhase(diagnosticToken, 7, snapshot.inputValid ? 1 : 0, snapshot.workerInputMatched ? 1 : 0); }
+                            }
+                        }
+                        finally {
+                            CURRENT.remove();
+                            synchronized (LOCK) {
+                                if (active) snapshot.workerOverlap |= activeWorkers > 1 || overlapEpoch != epoch;
+                                activeWorkers--;
+                                diagnosticExit(diagnosticToken, active && snapshot.workerOverlap);
+                            }
+                            try {
+                                if (active) complete(snapshot);
+                            } finally {
+                                // Keep the reservation through encoding, enqueue, discard and failure handling.
+                                if (snapshot != null) synchronized (LOCK) { outstandingCaptures--; }
+                            }
+                        }
+                        perfReturned = true;
+                    } finally {
+                        com.hozonauto.multiwindow.roadtest.RoadTestLog.ssPerfWorkerEnd(perfOwner, perfReturned);
+                    }
+                }
+            };
+    }
+
+    public static void captureOutput(Object output) {
+        NavSnapshot sample = CURRENT.get();
+        long token = diagnosticCurrent();
+        diagnosticPhase(token, 10, 0, 0);
+        if (!beginCopy(sample)) { diagnosticPhase(token, 11, 0, 0); return; }
+        try { sample.output(output); }
+        catch (Throwable failure) { sample.outputValid = false; captureFailure(); }
+        finally { endCopy(); diagnosticPhase(token, 11, 1, 0); }
+    }
+
+    private static boolean beginCopy(NavSnapshot sample) {
+        synchronized (LOCK) {
+            if (sample == null || !accepting || !entryReady || savePending || sample.generation != generation) return false;
+            activeCopies++; return true;
+        }
+    }
+
+    private static void endCopy() {
+        synchronized (LOCK) { activeCopies--; }
+    }
+
+    private static void verifyInput(NavSnapshot sample, Object raw) {
+        if (!beginCopy(sample)) { sample.inputValid = false; return; }
+        try { sample.verifyWorkerInput(raw); }
+        catch (Throwable failure) { sample.inputValid = false; captureFailure(); }
+        finally { endCopy(); }
+    }
+
+    public static void sendReturned() {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            synchronized (LOCK) {
+                if (sample != null && accepting && !savePending && sample.generation == generation) {
+                    sample.sendReturned = true; sample.sendMs = SystemClock.elapsedRealtime();
+                }
+            }
+        } catch (Throwable failure) { captureFailure(); }
+    }
+
+    public static void overrideReturned(String value) {
+        try {
+            NavSnapshot sample = CURRENT.get();
+            synchronized (LOCK) {
+                if (sample != null && accepting && !savePending && sample.generation == generation
+                        && ("0".equals(value) || "2".equals(value))) sample.override = "\"" + value + "\"";
+            }
+        } catch (Throwable failure) { captureFailure(); }
+    }
+
+    private static void complete(NavSnapshot sample) {
+        try {
+            sample.finishMs = SystemClock.elapsedRealtime();
+            synchronized (LOCK) {
+                if (!accepting || !entryReady || savePending || sample.generation != generation) return;
+                String encoded = sample.encode(SESSION, dropped, failures, lastReceiptSequence, lastReceiptStart, lastWrite, sample.finishMs);
+                if (QUEUE.size() == 4) { QUEUE.removeFirst(); dropped++; }
+                QUEUE.addLast(new Pending(sample, encoded));
+                LOCK.notifyAll();
+            }
+        } catch (Throwable failure) { captureFailure(); }
+    }
+
+    private static void captureFailure() {
+        synchronized (LOCK) { failures++; lastValidSample = 0; detail = "数据快照失败"; }
+    }
+
+    /** Existing callbacks only; these observations never write or enable collection. */
+    public static void observeState(String source, int value) {
+        try {
+            int index;
+            if ("DrivingStatusHelper.updatePilotState.raw".equals(source)) index = 0;
+            else if ("DrivingStatusHelper.updatePilotState.normalized".equals(source)) index = 1;
+            else if ("DrivingStatusHelper.updateNnpState.raw".equals(source)) index = 2;
+            else if ("DrivingStatusHelper.updateNnpState.normalized".equals(source)) index = 3;
+            else return;
+            synchronized (LOCK) {
+                if (!accepting || !entryReady || savePending) return;
+                stateValues[index] = value; stateTimes[index] = SystemClock.elapsedRealtime();
+            }
+        } catch (Throwable failure) { captureFailure(); }
+    }
+
+    static String stateSnapshot() {
+        synchronized (LOCK) {
+            StringBuilder out = new StringBuilder("[");
+            for (int i = 0; i < 4; i++) {
+                if (i != 0) out.append(',');
+                out.append('[').append(stateValues[i]).append(',').append(stateTimes[i]).append(']');
+            }
+            return out.append(']').toString();
+        }
+    }
+
+    /** Returns this callback's permit epoch; -1 cannot authorize a sample. Diagnostics remain bounded. */
+    public static long observeGate(Object helper, boolean allowed) {
+        try {
+            synchronized (LOCK) {
+                long now = SystemClock.elapsedRealtime();
+                if (!accepting || !entryReady || savePending) return -1;
+                callbackCount++;
+                if (!allowed && latestGate) gateEpoch++;
+                boolean diagnosticGateChanged = latestGate != allowed;
+                latestGate = allowed;
+                if (diagnosticGateChanged) diagnosticEvent(0, 20, allowed ? 1 : 0, callbackCount, 0, 0);
+                if (!allowed) { lastValidSample = 0; detail = "SR暂未发送，等候恢复"; }
+                long permitEpoch = allowed ? gateEpoch : -1;
+                if (now < retryAt || (lastHealth != 0 && now - lastHealth < 1000)) return permitEpoch;
+                lastHealth = now;
+                String init = helperBoolean(helper, "isUnityInitFinished");
+                String paused = helperBoolean(helper, "mIsUnityPaused");
+                String current = helperBoolean(helper, "mCurrSrStatus");
+                String record = "{\"schema_version\":1,\"kind\":\"health\",\"session\":\"" + SESSION
+                    + "\",\"generation\":" + generation + ",\"elapsed_ms\":" + now + ",\"callback_count\":"
+                    + callbackCount + ",\"worker_count\":" + workerCount + ",\"gate\":" + allowed
+                    + ",\"initialized\":" + init + ",\"paused\":" + paused + ",\"current_sr\":" + current
+                    + ",\"failures\":" + failures + ",\"dropped\":" + dropped + "}\n";
+                if (record.length() > 512) { failures++; return -1; }
+                record = appendDiagnostics(record, 512, 0, false);
+                health = new Pending(record, generation, now);
+                if (!allowed) { lastValidSample = 0; detail = "SR暂未发送，等候恢复"; }
+                LOCK.notifyAll();
+                return permitEpoch;
+            }
+        } catch (Throwable failure) { captureFailure(); }
+        return -1;
+    }
+
+
+    // All diagnostics are best-effort and independent from failures/valid/health state.
+    // Event columns: ordinal, elapsed, token, thread, depth, phase, activeWorkers,
+    // overlapEpoch, generation, gateEpoch, stateBits, a, b, c, d.
+    private static long diagnosticBits() {
+        return (loaded ? 1 : 0) | (intent ? 2 : 0) | (accepting ? 4 : 0)
+            | (entryReady ? 8 : 0) | (savePending ? 16 : 0) | (latestGate ? 32 : 0);
+    }
+
+    private static int diagnosticSlot(long token) {
+        for (int i = 0; i < DIAG_ACTIVE.length; i++) if (DIAG_ACTIVE[i][0] == token && token != 0) return i;
+        return -1;
+    }
+
+    // Caller already holds LOCK. Disabled/newly enabled peers not tracked are explicit in unknown_active.
+    private static long diagnosticEnter(NavSnapshot sample) {
+        try {
+            if (!accepting || !entryReady || savePending) return 0;
+            if (diagToken == Long.MAX_VALUE) { diagErrors++; return 0; }
+            long token = ++diagToken, thread = Thread.currentThread().getId();
+            int depth = 1, free = -1;
+            for (int i = 0; i < DIAG_ACTIVE.length; i++) {
+                if (DIAG_ACTIVE[i][0] == 0) { if (free < 0) free = i; }
+                else if (DIAG_ACTIVE[i][1] == thread) depth = Math.max(depth, (int) DIAG_ACTIVE[i][2] + 1);
+            }
+            if (free < 0) diagSlotOverflow++;
+            else { DIAG_ACTIVE[free][0] = token; DIAG_ACTIVE[free][1] = thread; DIAG_ACTIVE[free][2] = depth; }
+            diagnosticEvent(token, 1, sample == null ? 0 : sample.sequence,
+                sample == null ? -1 : sample.generation, sample == null ? -1 : sample.gateEpoch, free < 0 ? -1 : depth);
+            return token;
+        } catch (Throwable ignored) { diagErrors++; return 0; }
+    }
+
+    private static void diagnosticExit(long token, boolean overlap) {
+        try {
+            if (token == 0) return;
+            diagnosticEvent(token, 8, overlap ? 1 : 0, 0, 0, 0);
+            int slot = diagnosticSlot(token);
+            if (slot >= 0) DIAG_ACTIVE[slot][0] = 0;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static long diagnosticCurrent() {
+        try {
+            synchronized (LOCK) {
+                long thread = Thread.currentThread().getId(), token = 0, depth = 0;
+                int tracked = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) {
+                    tracked++;
+                    if (slot[1] == thread && slot[2] > depth) { token = slot[0]; depth = slot[2]; }
+                }
+                // An untracked nested worker must never inherit its parent's output token.
+                return activeWorkers > tracked ? 0 : token;
+            }
+        } catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; } return 0; }
+    }
+
+    private static void diagnosticPhase(long token, int phase, long a, long b) {
+        try { synchronized (LOCK) { if (token != 0) diagnosticEvent(token, phase, a, b, 0, 0); } }
+        catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; } }
+    }
+
+    private static void diagnosticEvent(long token, int phase, long a, long b, long c, long d) {
+        try {
+            // Called only under the existing controller LOCK; no file/extra thread/queue.
+            if (token == 0 && (!accepting || !entryReady || savePending) && phase != 21 && phase != 22) return;
+            if (diagOrdinal == Long.MAX_VALUE) { diagErrors++; return; }
+            long[] event = DIAG_EVENTS[diagHead];
+            int slot = diagnosticSlot(token);
+            event[0] = ++diagOrdinal; event[1] = SystemClock.elapsedRealtime(); event[2] = token;
+            event[3] = Thread.currentThread().getId(); event[4] = slot < 0 ? -1 : DIAG_ACTIVE[slot][2];
+            event[5] = phase; event[6] = activeWorkers; event[7] = overlapEpoch;
+            event[8] = generation; event[9] = gateEpoch; event[10] = diagnosticBits();
+            event[11] = a; event[12] = b; event[13] = c; event[14] = d;
+            diagHead = (diagHead + 1) % DIAG_EVENTS.length;
+            if (diagSize < DIAG_EVENTS.length) diagSize++; else diagOverwritten++;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static void diagnosticWriteBefore() {
+        try { diagWriteBefore = lastValidSample; }
+        catch (Throwable ignored) { diagErrors++; }
+    }
+
+    private static void diagnosticWrite(Pending pending, long start, long end, int outcome) {
+        try {
+            long mask = (pending.valid ? 0 : 1) | (latestGate ? 0 : 2)
+                | (pending.gateEpoch == gateEpoch ? 0 : 4) | (end - pending.callbackMs > 3000 ? 8 : 0);
+            diagnosticEvent(0, 30, pending.sequence, outcome, lastValidSample, lastWrite);
+            if (pending.healthOnly) return;
+            DIAG_WRITE[0] = pending.sequence; DIAG_WRITE[1] = pending.generation; DIAG_WRITE[2] = pending.gateEpoch;
+            DIAG_WRITE[3] = pending.valid ? 1 : 0; DIAG_WRITE[4] = start; DIAG_WRITE[5] = end;
+            DIAG_WRITE[6] = outcome; DIAG_WRITE[7] = generation; DIAG_WRITE[8] = gateEpoch;
+            DIAG_WRITE[9] = diagnosticBits();
+            DIAG_WRITE[10] = outcome <= 3 ? lastValidSample : diagWriteBefore;
+            DIAG_WRITE[11] = lastValidSample; DIAG_WRITE[12] = lastWrite;
+            DIAG_WRITE[13] = pending.callbackMs; DIAG_WRITE[14] = mask; DIAG_WRITE[15] = diagOrdinal;
+        } catch (Throwable ignored) { diagErrors++; }
+    }
+
+    // Preserve the original JSON verbatim if no diagnostic fits. Never sacrifice a sample/health record.
+    static String appendDiagnostics(String record, int maximumBytes, long sampleToken, boolean events) {
+        try {
+            synchronized (LOCK) {
+                int suffix = record.endsWith("}\n") ? 2 : -1;
+                int room = Math.min(6144, maximumBytes - record.length());
+                if (suffix < 0) { diagOmittedRecords++; return record; }
+                if (!events) {
+                    String summary = ",\"diagnostics\":{\"v\":1,\"last\":" + diagOrdinal
+                        + ",\"lost\":" + diagOverwritten + ",\"slots\":" + diagSlotOverflow
+                        + ",\"omit\":" + diagOmittedRecords + ",\"err\":" + diagErrors + "}";
+                    if (summary.length() > room) { diagOmittedRecords++; return record; }
+                    return record.substring(0, record.length() - suffix) + summary + "}\n";
+                }
+                if (room < 1200) { diagOmittedRecords++; return record; }
+                int tracked = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) tracked++;
+                StringBuilder active = new StringBuilder();
+                int activeEmitted = 0;
+                for (long[] slot : DIAG_ACTIVE) if (slot[0] != 0) {
+                    String row = "[" + slot[0] + "," + slot[1] + "," + slot[2] + "]";
+                    if (active.length() + row.length() > 1024) break;
+                    if (activeEmitted++ != 0) active.append(','); active.append(row);
+                }
+                StringBuilder rows = new StringBuilder();
+                int emitted = 0;
+                if (events) for (int n = 0; n < diagSize; n++) {
+                    int index = (diagHead - 1 - n + DIAG_EVENTS.length) % DIAG_EVENTS.length;
+                    long[] row = DIAG_EVENTS[index];
+                    StringBuilder cell = new StringBuilder("[");
+                    for (int i = 0; i < row.length; i++) { if (i != 0) cell.append(','); cell.append(row[i]); }
+                    cell.append(']');
+                    // Reserve summary and write-receipt tail before accepting another entire row.
+                    if (rows.length() + cell.length() + active.length() + 1024 > room) break;
+                    if (emitted++ != 0) rows.append(','); rows.append(cell);
+                }
+                StringBuilder out = new StringBuilder(",\"diagnostics\":{\"v\":1,\"worker\":").append(sampleToken)
+                    .append(",\"last\":").append(diagOrdinal).append(",\"retained\":").append(diagSize)
+                    .append(",\"overwritten\":").append(diagOverwritten)
+                    .append(",\"omitted\":").append(events ? diagSize - emitted : diagSize)
+                    .append(",\"slot_overflow\":").append(diagSlotOverflow)
+                    .append(",\"errors\":").append(diagErrors).append(",\"records_omitted\":").append(diagOmittedRecords)
+                    .append(",\"unknown_active\":").append(Math.max(0, activeWorkers - tracked))
+                    .append(",\"active_omitted\":").append(tracked - activeEmitted)
+                    .append(",\"active\":[").append(active).append(']');
+                if (events) {
+                    out.append(",\"order\":\"newest_first\",\"events\":[").append(rows).append("],\"write\":[");
+                    for (int i = 0; i < DIAG_WRITE.length; i++) { if (i != 0) out.append(','); out.append(DIAG_WRITE[i]); }
+                    out.append(']');
+                }
+                out.append('}');
+                if (out.length() > room) { diagOmittedRecords++; return record; }
+                return record.substring(0, record.length() - suffix) + out + "}\n";
+            }
+        } catch (Throwable ignored) { synchronized (LOCK) { diagErrors++; diagOmittedRecords++; } return record; }
+    }
+
+    private static String helperBoolean(Object helper, String name) {
+        try {
+            java.lang.reflect.Field field = helper.getClass().getDeclaredField(name);
+            field.setAccessible(true);
+            return Boolean.toString(field.getBoolean(helper));
+        } catch (Exception failure) { return "null"; }
+    }
+}

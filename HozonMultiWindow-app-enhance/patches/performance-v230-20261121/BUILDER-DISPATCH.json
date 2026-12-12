@@ -1,0 +1,15 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+  ],
+  "invocations": 1,
+  "freeze": {
+    "path": "patches/performance-v230-20261121/FREEZE.json",
+    "sha256": "ab1663ef91481f854caf906c036b97ba20977d2936448569fe135c9adbe7d512",
+    "size": 2328749
+  }
+}

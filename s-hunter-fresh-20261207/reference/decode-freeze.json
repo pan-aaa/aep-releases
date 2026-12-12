@@ -1,0 +1,29 @@
+{
+  "workRoot": "E:/muwindown/s-hunter-fresh-20261207",
+  "java": "C:/Program Files/Microsoft/jdk-17.0.18.8-hotspot/bin/java.exe",
+  "javaVersion": "openjdk 17.0.18 2026-01-20 LTS",
+  "python": "C:/Users/W/scoop/shims/python3.exe",
+  "pythonVersion": "Python 3.11.9",
+  "apktool": "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+  "apktoolSha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+  "apktoolVersion": "2.12.1",
+  "apk": "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+  "apkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e",
+  "referenceOutput": "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\decoded",
+  "frameworkPath": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\framework",
+  "temp": "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\tmp",
+  "argv": [
+    "-jar",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\.tools\\apktool_2.12.1.jar",
+    "d",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\input\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk",
+    "-o",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\reference\\decoded",
+    "-p",
+    "E:\\muwindown\\s-hunter-fresh-20261207\\.work\\framework"
+  ],
+  "probe": "[\"-jar\", \"E:\\\\muwindown\\\\s-hunter-fresh-20261207\\\\.tools\\\\apktool_2.12.1.jar\", \"d\", \"E:\\\\muwindown\\\\s-hunter-fresh-20261207\\\\input\\\\com.hozonauto.multiwindow-3.08.26.1810.f333e2a.P-30826.apk\", \"-o\", \"E:\\\\muwindown\\\\s-hunter-fresh-20261207\\\\reference\\\\decoded\", \"-p\", \"E:\\\\muwindown\\\\s-hunter-fresh-20261207\\\\.work\\\\framework\"]",
+  "probeExit": 0,
+  "lock": "apktool decode has no app-enhance build lock; isolated frame path only",
+  "formalWrites": false
+}

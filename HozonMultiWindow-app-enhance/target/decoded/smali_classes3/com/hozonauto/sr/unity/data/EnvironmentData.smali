@@ -63,6 +63,8 @@
 
 
 # instance fields
+.field private transient ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+
 .field public brakeLightStatus:[B
 
 .field public carLightStatus:[B
@@ -2473,6 +2475,8 @@
 .method private makeDecisionPts()V
     .locals 15
 
+    invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssDecisionBegin()V
+
     sget v0, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sPilotState:I
 
     sget-boolean v1, Lcom/hozonauto/multiwindow/roadtest/RoadTestReceiver;->sLccBandOn:Z
@@ -2582,6 +2586,8 @@
 
     const/4 v5, -0x1
 
+    const/4 v9, -0x1
+
     :goto_1
     if-ge v3, v2, :cond_5
 
@@ -2590,6 +2596,8 @@
     const/4 v7, 0x1
 
     if-ne v6, v7, :cond_4
+
+    move v8, v6
 
     aget v6, v0, v3
 
@@ -2601,12 +2609,16 @@
 
     move v5, v3
 
+    move v9, v8
+
     :cond_4
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_1
 
     :cond_5
+    invoke-direct {p0, v5, v9, v4}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssObserveSelection(IIF)V
+
     if-ltz v5, :cond_6
 
     iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
@@ -2627,6 +2639,9 @@
 
     aget v3, v0, v5
 
+    const/4 v6, 0x1
+    invoke-direct {p0, v6}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssDecisionCoefficients(I)V
+
     invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V
 
     goto :goto_2
@@ -2643,6 +2658,9 @@
     const/4 v3, 0x0
 
     int-to-float v3, v3
+
+    const/4 v6, 0x0
+    invoke-direct {p0, v6}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssDecisionCoefficients(I)V
 
     invoke-direct {p0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->computeBandC0AndStore()V
 
@@ -3294,7 +3312,11 @@
 .method private ssLogDecisionPts(Ljava/lang/String;)V
     .locals 3
 
+    invoke-direct {p0, p1}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssUpdateRibbonShadow(Ljava/lang/String;)V
+
     :decision_log_try_start
+    invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeDecisionResult(Ljava/lang/Object;Ljava/lang/String;)V
+
     const-string v0, "geom_decision_pts"
 
     invoke-static {v0}, Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;->ssTick(Ljava/lang/String;)Z
@@ -3312,6 +3334,10 @@
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-static {v0, p0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->appendDecisionSummary(Ljava/lang/StringBuilder;Ljava/lang/Object;)V
+
+    invoke-direct {p0, v0}, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssAppendRibbonShadow(Ljava/lang/StringBuilder;)V
 
     const-string v1, " n_x="
 
@@ -5553,5 +5579,124 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Parcel;->writeFloatArray([F)V
 
+    return-void
+.end method
+
+.method private ssDecisionBegin()V
+    .locals 1
+    :ds_begin_start
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeDecisionBegin(Ljava/lang/Object;)V
+    :ds_begin_end
+    .catch Ljava/lang/Throwable; {:ds_begin_start .. :ds_begin_end} :ds_begin_catch
+    goto :ds_begin_return
+    :ds_begin_catch
+    move-exception v0
+    :ds_begin_return
+    return-void
+.end method
+
+.method private ssObserveSelection(IIF)V
+    .locals 7
+    :ds_select_start
+    move-object v0, p0
+    move v1, p1
+    move v2, p2
+    move v3, p3
+    const/4 v4, 0x0
+    const/4 v5, 0x0
+    if-ltz v1, :ds_select_emit
+    iget-object v6, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneID:[B
+    const/4 v5, 0x1
+    if-eqz v6, :ds_select_emit
+    array-length v5, v6
+    if-ge v1, v5, :ds_select_oob
+    aget-byte v4, v6, v1
+    const/4 v5, 0x3
+    goto :ds_select_emit
+    :ds_select_oob
+    const/4 v5, 0x2
+    :ds_select_emit
+    invoke-static/range {v0 .. v5}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeDecisionSelection(Ljava/lang/Object;IIFII)V
+    :ds_select_end
+    .catch Ljava/lang/Throwable; {:ds_select_start .. :ds_select_end} :ds_select_catch
+    goto :ds_select_return
+    :ds_select_catch
+    move-exception v0
+    :ds_select_return
+    return-void
+.end method
+
+.method private ssDecisionCoefficients(I)V
+    .locals 1
+    :ds_coeff_start
+    invoke-static {p1}, Lcom/hozonauto/multiwindow/collection/NavCollector;->observeDecisionCoefficients(I)V
+    :ds_coeff_end
+    .catch Ljava/lang/Throwable; {:ds_coeff_start .. :ds_coeff_end} :ds_coeff_catch
+    goto :ds_coeff_return
+    :ds_coeff_catch
+    move-exception v0
+    :ds_coeff_return
+    return-void
+.end method
+
+.method private ssUpdateRibbonShadow(Ljava/lang/String;)V
+    .locals 14
+
+    :ribbon_update_start
+    move-object v0, p0
+    sget-boolean v1, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;->ENABLED:Z
+    if-nez v1, :ribbon_update_enabled
+    const/4 v1, 0x0
+    iput-object v1, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+    goto :ribbon_update_return
+
+    :ribbon_update_enabled
+    iget-object v2, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+    if-nez v2, :ribbon_update_fields
+    new-instance v2, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+    invoke-direct {v2}, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;-><init>()V
+    iput-object v2, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+
+    :ribbon_update_fields
+    move-object v3, p1
+    iget-object v4, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneState:[B
+    iget-object v5, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneID:[B
+    iget-object v6, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC0:[F
+    iget-object v7, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC1:[F
+    iget-object v8, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC2:[F
+    iget-object v9, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->laneEquationC3:[F
+    iget-object v10, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_x:[F
+    iget-object v11, v0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->n_y:[F
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+    move-result-wide v12
+    invoke-virtual/range {v2 .. v13}, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;->update(Ljava/lang/String;[B[B[F[F[F[F[F[FJ)V
+    :ribbon_update_end
+    .catch Ljava/lang/Throwable; {:ribbon_update_start .. :ribbon_update_end} :ribbon_update_catch
+    goto :ribbon_update_return
+
+    :ribbon_update_catch
+    move-exception v1
+    const/4 v1, 0x0
+    iput-object v1, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+    :ribbon_update_return
+    return-void
+.end method
+
+.method private ssAppendRibbonShadow(Ljava/lang/StringBuilder;)V
+    .locals 1
+
+    :ribbon_append_start
+    sget-boolean v0, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;->ENABLED:Z
+    if-eqz v0, :ribbon_append_return
+    iget-object v0, p0, Lcom/hozonauto/sr/unity/data/EnvironmentData;->ssRibbonShadow:Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;
+    if-eqz v0, :ribbon_append_return
+    invoke-virtual {v0, p1}, Lcom/hozonauto/multiwindow/sr/LaneRibbonShadow;->appendTo(Ljava/lang/StringBuilder;)V
+    :ribbon_append_end
+    .catch Ljava/lang/Throwable; {:ribbon_append_start .. :ribbon_append_end} :ribbon_append_catch
+    goto :ribbon_append_return
+
+    :ribbon_append_catch
+    move-exception v0
+    :ribbon_append_return
     return-void
 .end method

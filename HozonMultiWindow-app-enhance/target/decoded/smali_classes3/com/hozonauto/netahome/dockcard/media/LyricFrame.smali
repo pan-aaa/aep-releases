@@ -90,6 +90,12 @@
 
 .field private final lastRevision:[J
 
+.field private lyricDrawn:Z
+
+.field private lyricHiddenCause:I
+
+.field private lyricSubmitted:Z
+
 .field private final observed:[Z
 
 .field final owner:Ljava/lang/Object;
@@ -125,7 +131,7 @@
 .method static constructor <clinit>()V
     .registers 20
 
-    .line 89
+    .line 101
     const-string v18, "frame_suppressed"
 
     const-string v19, "frame_seq"
@@ -176,7 +182,7 @@
 .method constructor <init>(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;)V
     .registers 8
 
-    .line 38
+    .line 40
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 18
@@ -200,13 +206,18 @@
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
     .line 33
+    const/4 v0, -0x1
+
+    iput v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricHiddenCause:I
+
+    .line 35
     const/4 v0, 0x4
 
     new-array v1, v0, [J
 
     iput-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastRevision:[J
 
-    .line 34
+    .line 36
     new-array v1, v0, [I
 
     iput-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastCause:[I
@@ -219,12 +230,12 @@
 
     iput-object v1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastIndex:[I
 
-    .line 35
+    .line 37
     new-array v0, v0, [Z
 
     iput-object v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
 
-    .line 39
+    .line 41
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     iput-object p2, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->owner:Ljava/lang/Object;
@@ -235,19 +246,19 @@
 
     iput-object p5, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
 
-    .line 40
+    .line 42
     return-void
 .end method
 
 .method static fields([J)Ljava/lang/String;
     .registers 6
 
-    .line 102
+    .line 114
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 103
+    .line 115
     const/4 v1, 0x0
 
     :goto_6
@@ -283,7 +294,7 @@
 
     goto :goto_6
 
-    .line 104
+    .line 116
     :cond_25
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -295,7 +306,7 @@
 .method static valid([J)Z
     .registers 13
 
-    .line 94
+    .line 106
     const/4 v0, 0x0
 
     if-eqz p0, :cond_bd
@@ -310,7 +321,7 @@
 
     goto/16 :goto_bd
 
-    .line 95
+    .line 107
     :cond_b
     move v1, v0
 
@@ -334,7 +345,7 @@
 
     goto :goto_c
 
-    .line 96
+    .line 108
     :cond_1b
     aget-wide v1, p0, v0
 
@@ -492,7 +503,7 @@
 
     goto :goto_bc
 
-    .line 99
+    .line 111
     :cond_b2
     aget-wide v2, p0, v2
 
@@ -507,12 +518,12 @@
     :cond_bb
     return v0
 
-    .line 98
+    .line 110
     :cond_bc
     :goto_bc
     return v0
 
-    .line 94
+    .line 106
     :cond_bd
     :goto_bd
     return v0
@@ -523,7 +534,7 @@
 .method budget(Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;)V
     .registers 2
 
-    .line 36
+    .line 38
     if-eqz p1, :cond_4
 
     iput-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
@@ -535,7 +546,7 @@
 .method clock(JJJFZ)V
     .registers 31
 
-    .line 46
+    .line 48
     move-object/from16 v0, p0
 
     move-wide/from16 v1, p1
@@ -552,7 +563,7 @@
 
     move-result-wide v9
 
-    .line 47
+    .line 49
     iget-boolean v11, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->wasPlaying:Z
 
     const/4 v14, 0x0
@@ -593,7 +604,7 @@
 
     if-lez v11, :cond_8b
 
-    .line 48
+    .line 50
     invoke-static {v7}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v11
@@ -666,7 +677,7 @@
 
     sub-double v12, v17, v11
 
-    .line 51
+    .line 53
     invoke-static {v12, v13}, Ljava/lang/Math;->abs(D)D
 
     move-result-wide v11
@@ -681,17 +692,17 @@
 
     goto :goto_8e
 
-    .line 48
+    .line 50
     :cond_88
     move/from16 v19, v14
 
     goto :goto_8d
 
-    .line 47
+    .line 49
     :cond_8b
     move/from16 v19, v14
 
-    .line 51
+    .line 53
     :cond_8d
     :goto_8d
     const/4 v11, 0x0
@@ -699,14 +710,14 @@
     :goto_8e
     iput-boolean v11, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->continuous:Z
 
-    .line 52
+    .line 54
     iput-wide v1, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->raw:J
 
     iput-wide v3, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->position:J
 
     iput-wide v5, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->age:J
 
-    .line 53
+    .line 55
     invoke-static {v7}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v1
@@ -719,7 +730,7 @@
 
     if-nez v1, :cond_c6
 
-    .line 54
+    .line 56
     cmpl-float v1, v7, v19
 
     if-nez v1, :cond_a8
@@ -779,7 +790,7 @@
     :goto_c7
     iput v12, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->speed:I
 
-    .line 55
+    .line 57
     iput-wide v3, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->previousPosition:J
 
     iput-wide v9, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->previousAt:J
@@ -788,14 +799,14 @@
 
     iput-boolean v8, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->wasPlaying:Z
 
-    .line 56
+    .line 58
     return-void
 .end method
 
 .method event(IIIJIZ)V
-    .registers 47
+    .registers 53
 
-    .line 60
+    .line 62
     move-object/from16 v1, p0
 
     move/from16 v0, p1
@@ -811,208 +822,204 @@
 
     move-result-wide v5
 
-    .line 61
-    const/16 v7, 0x34
+    .line 63
+    const/16 v9, 0x34
 
-    const/4 v10, 0x2
+    const/16 v10, 0x38
 
-    const/4 v13, 0x0
+    const/4 v13, 0x2
 
-    const-wide/16 v14, 0x1
+    const-wide/16 v14, 0x0
 
     const-wide v16, 0x7fffffffffffffffL
 
+    const/4 v7, 0x0
+
     const/4 v8, 0x1
 
-    if-ne v0, v7, :cond_36
+    if-ne v0, v9, :cond_37
 
-    .line 62
-    if-nez v2, :cond_25
+    .line 64
+    if-nez v2, :cond_27
 
     iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->accepted:Z
 
-    if-eqz v5, :cond_23
+    if-eqz v5, :cond_25
 
     return-void
 
-    :cond_23
+    :cond_25
     iput-boolean v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->accepted:Z
 
-    .line 63
-    :cond_25
-    if-ne v2, v8, :cond_31
+    .line 65
+    :cond_27
+    if-ne v2, v8, :cond_33
 
     iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->closed:Z
 
-    if-eqz v5, :cond_2c
+    if-eqz v5, :cond_2e
 
     return-void
 
-    :cond_2c
+    :cond_2e
     iput-boolean v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->closed:Z
 
     invoke-virtual {v1}, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->stopMotion()V
 
-    :cond_31
-    move v9, v10
+    :cond_33
+    const-wide/16 v18, 0x1
 
-    const-wide/16 v18, 0x0
-
-    goto/16 :goto_ce
-
-    .line 67
-    :cond_36
-    const/16 v7, 0x35
-
-    if-ne v0, v7, :cond_43
-
-    if-ne v2, v10, :cond_43
-
-    iget-boolean v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->readyClock:Z
-
-    if-eqz v7, :cond_41
-
-    return-void
-
-    :cond_41
-    iput-boolean v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->readyClock:Z
-
-    .line 68
-    :cond_43
-    add-int/lit8 v7, v0, -0x35
+    goto/16 :goto_cd
 
     .line 69
-    if-ltz v7, :cond_1c7
+    :cond_37
+    const-wide/16 v18, 0x1
 
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
+    const/16 v11, 0x35
 
-    array-length v9, v9
+    if-ne v0, v11, :cond_46
 
-    if-lt v7, v9, :cond_4e
+    if-ne v2, v13, :cond_46
 
-    goto/16 :goto_1c7
+    iget-boolean v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->readyClock:Z
 
-    .line 70
-    :cond_4e
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
+    if-eqz v11, :cond_44
 
-    aget-boolean v9, v9, v7
-
-    if-eqz v9, :cond_6f
-
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastRevision:[J
-
-    aget-wide v18, v9, v7
-
-    cmp-long v9, v18, p4
-
-    if-nez v9, :cond_6f
-
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastCause:[I
-
-    aget v9, v9, v7
-
-    if-ne v9, v2, :cond_6f
-
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastKind:[I
-
-    aget v9, v9, v7
-
-    if-ne v9, v3, :cond_6f
-
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastIndex:[I
-
-    aget v9, v9, v7
-
-    if-ne v9, v4, :cond_6f
-
-    .line 71
     return-void
 
+    :cond_44
+    iput-boolean v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->readyClock:Z
+
+    .line 70
+    :cond_46
+    add-int/lit8 v11, v0, -0x35
+
+    .line 71
+    if-ltz v11, :cond_25f
+
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
+
+    array-length v12, v12
+
+    if-lt v11, v12, :cond_51
+
+    goto/16 :goto_25f
+
     .line 72
-    :cond_6f
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
+    :cond_51
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
 
-    aput-boolean v8, v9, v7
+    aget-boolean v12, v12, v11
 
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastRevision:[J
+    if-eqz v12, :cond_72
 
-    aput-wide p4, v9, v7
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastRevision:[J
 
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastCause:[I
+    aget-wide v20, v12, v11
 
-    aput v2, v9, v7
+    cmp-long v12, v20, p4
+
+    if-nez v12, :cond_72
+
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastCause:[I
+
+    aget v12, v12, v11
+
+    if-ne v12, v2, :cond_72
+
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastKind:[I
+
+    aget v12, v12, v11
+
+    if-ne v12, v3, :cond_72
+
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastIndex:[I
+
+    aget v12, v12, v11
+
+    if-ne v12, v4, :cond_72
 
     .line 73
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastKind:[I
-
-    aput v3, v9, v7
-
-    iget-object v9, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastIndex:[I
-
-    aput v4, v9, v7
+    return-void
 
     .line 74
-    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+    :cond_72
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->observed:[Z
 
-    move v9, v10
+    aput-boolean v8, v12, v11
 
-    const-wide/16 v18, 0x0
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastRevision:[J
 
-    iget-wide v10, v7, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+    aput-wide p4, v12, v11
 
-    cmp-long v7, v10, v18
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastCause:[I
 
-    if-ltz v7, :cond_a2
+    aput v2, v12, v11
 
-    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+    .line 75
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastKind:[I
 
-    iget-wide v10, v7, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+    aput v3, v12, v11
 
-    cmp-long v7, v5, v10
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lastIndex:[I
 
-    if-ltz v7, :cond_a2
+    aput v4, v12, v11
 
-    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+    .line 76
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
-    iget-wide v10, v7, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+    iget-wide v11, v11, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
 
-    sub-long v10, v5, v10
+    cmp-long v11, v11, v14
+
+    if-ltz v11, :cond_a2
+
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    iget-wide v11, v11, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+
+    cmp-long v11, v5, v11
+
+    if-ltz v11, :cond_a2
+
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    iget-wide v11, v11, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+
+    sub-long v11, v5, v11
 
     const-wide/16 v20, 0x3e8
 
-    cmp-long v7, v10, v20
+    cmp-long v11, v11, v20
 
-    if-ltz v7, :cond_aa
+    if-ltz v11, :cond_aa
 
     :cond_a2
-    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
-    iput-wide v5, v7, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
+    iput-wide v5, v11, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->at:J
 
     iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
-    iput v13, v5, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->emitted:I
+    iput v7, v5, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->emitted:I
 
-    .line 76
+    .line 78
     :cond_aa
     iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
     iget v5, v5, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->emitted:I
 
-    const/16 v6, 0x38
+    if-ne v0, v10, :cond_b2
 
-    if-ne v0, v6, :cond_b4
+    move v6, v13
 
-    move v6, v9
+    goto :goto_b3
 
-    goto :goto_b5
-
-    :cond_b4
+    :cond_b2
     move v6, v8
 
-    :goto_b5
-    if-lt v5, v6, :cond_c7
+    :goto_b3
+    if-lt v5, v6, :cond_c6
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
@@ -1020,21 +1027,21 @@
 
     cmp-long v0, v2, v16
 
-    if-gez v0, :cond_c6
+    if-gez v0, :cond_c5
 
     iget-object v0, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
     iget-wide v2, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->suppressed:J
 
-    add-long/2addr v2, v14
+    add-long v2, v2, v18
 
     iput-wide v2, v0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->suppressed:J
 
-    :cond_c6
+    :cond_c5
     return-void
 
-    .line 77
-    :cond_c7
+    .line 79
+    :cond_c6
     iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
 
     iget v6, v5, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->emitted:I
@@ -1043,8 +1050,8 @@
 
     iput v6, v5, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->emitted:I
 
-    .line 79
-    :goto_ce
+    .line 81
+    :goto_cd
     iget-wide v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->sequence:J
 
     cmp-long v5, v5, v16
@@ -1053,17 +1060,17 @@
 
     iget-wide v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->sequence:J
 
-    add-long/2addr v5, v14
+    add-long v5, v5, v18
 
     iput-wide v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->sequence:J
 
-    .line 80
+    .line 82
     :cond_d9
     iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
     if-nez v5, :cond_df
 
-    move v5, v13
+    move v5, v7
 
     goto :goto_e9
 
@@ -1078,7 +1085,7 @@
 
     move-result v5
 
-    .line 81
+    .line 83
     :goto_e9
     if-ltz v4, :cond_ef
 
@@ -1089,283 +1096,475 @@
     goto :goto_f0
 
     :cond_ef
-    move v6, v13
+    move v6, v7
 
-    .line 82
+    .line 84
     :goto_f0
-    const/4 v7, -0x1
+    const/4 v11, -0x1
 
     if-eqz v6, :cond_fa
 
-    iget-object v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+    iget-object v12, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    invoke-virtual {v10, v4, v7}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->neighbor(II)I
+    invoke-virtual {v12, v4, v11}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->neighbor(II)I
 
-    move-result v10
+    move-result v12
 
     goto :goto_fb
 
     :cond_fa
-    move v10, v7
+    move v12, v11
 
     :goto_fb
     if-eqz v6, :cond_103
 
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    invoke-virtual {v11, v4, v8}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->neighbor(II)I
+
+    move-result v11
+
+    .line 85
+    :cond_103
+    move/from16 v16, v7
+
     iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    invoke-virtual {v7, v4, v8}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->neighbor(II)I
+    if-nez v7, :cond_10c
 
-    move-result v7
+    move-wide/from16 v20, v14
 
-    .line 83
-    :cond_103
+    goto :goto_112
+
+    :cond_10c
+    iget-object v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    invoke-virtual {v7}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->serial()J
+
+    move-result-wide v20
+
+    :goto_112
+    int-to-long v14, v3
+
+    move v3, v13
+
+    move-wide/from16 v35, v14
+
+    int-to-long v13, v2
+
+    move v15, v8
+
+    iget-wide v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->raw:J
+
+    move-wide/from16 v24, v8
+
+    iget-wide v7, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->position:J
+
+    move/from16 v17, v11
+
+    iget-wide v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->age:J
+
+    move/from16 v26, v3
+
+    iget v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->speed:I
+
+    move-wide/from16 v28, v10
+
+    int-to-long v9, v3
+
+    move v3, v6
+
+    move-wide/from16 v30, v7
+
+    int-to-long v6, v4
+
+    move-wide/from16 v32, v6
+
+    int-to-long v5, v5
+
+    .line 86
+    if-eqz v3, :cond_139
+
     iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    if-nez v11, :cond_10a
+    invoke-virtual {v11, v4}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
 
-    move-wide/from16 v11, v18
+    move-result-wide v37
 
-    goto :goto_110
+    goto :goto_13b
 
-    :cond_10a
+    :cond_139
+    const-wide/16 v37, -0x1
+
+    :goto_13b
+    if-eqz v3, :cond_146
+
     iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    invoke-virtual {v11}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->serial()J
+    add-int/lit8 v7, v4, -0x1
 
-    move-result-wide v11
+    invoke-virtual {v11, v7}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
 
-    :goto_110
-    move/from16 v16, v8
+    move-result-wide v7
 
-    move/from16 v17, v9
+    goto :goto_148
 
-    int-to-long v8, v3
+    :cond_146
+    const-wide/16 v7, -0x1
 
-    int-to-long v2, v2
+    :goto_148
+    if-eqz v3, :cond_155
 
-    move/from16 v20, v13
+    iget-object v11, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
 
-    iget-wide v13, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->raw:J
-
-    move-wide/from16 p2, v2
-
-    iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->position:J
-
-    move-wide/from16 v23, v2
-
-    iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->age:J
-
-    iget v15, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->speed:I
-
-    move-wide/from16 v25, v2
-
-    int-to-long v2, v15
-
-    move-wide/from16 v27, v2
-
-    int-to-long v2, v4
-
-    move-wide/from16 v29, v2
-
-    int-to-long v2, v5
-
-    .line 84
-    const-wide/16 v31, -0x1
-
-    if-eqz v6, :cond_138
-
-    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
-
-    invoke-virtual {v5, v4}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
-
-    move-result-wide v33
-
-    goto :goto_13a
-
-    :cond_138
-    move-wide/from16 v33, v31
-
-    :goto_13a
-    if-eqz v6, :cond_145
-
-    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
-
-    add-int/lit8 v15, v4, -0x1
-
-    invoke-virtual {v5, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
-
-    move-result-wide v35
-
-    goto :goto_147
-
-    :cond_145
-    move-wide/from16 v35, v31
-
-    :goto_147
-    if-eqz v6, :cond_151
-
-    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+    move/from16 v34, v15
 
     add-int/lit8 v15, v4, 0x1
 
-    invoke-virtual {v5, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
+    invoke-virtual {v11, v15}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->timeAt(I)J
 
-    move-result-wide v31
+    move-result-wide v39
 
-    .line 85
-    :cond_151
-    if-eqz v6, :cond_168
+    goto :goto_159
 
-    iget-object v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+    :cond_155
+    move/from16 v34, v15
 
-    invoke-virtual {v5}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
-
-    move-result-object v5
-
-    invoke-interface {v5, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/String;
-
-    invoke-virtual {v4}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_168
-
-    const-wide/16 v4, 0x1
-
-    goto :goto_16a
-
-    :cond_168
-    move-wide/from16 v4, v18
-
-    :goto_16a
-    move-wide/from16 v37, v2
-
-    int-to-long v2, v10
-
-    int-to-long v6, v7
-
-    if-eqz p7, :cond_172
-
-    const-wide/16 v18, 0x1
-
-    :cond_172
-    iget-object v10, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
-
-    move-wide/from16 v21, v2
-
-    iget-wide v2, v10, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->suppressed:J
-
-    move-wide/from16 p6, v2
-
-    iget-wide v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->sequence:J
-
-    const/16 v10, 0x13
-
-    new-array v10, v10, [J
-
-    aput-wide v11, v10, v20
-
-    aput-wide p4, v10, v16
-
-    aput-wide v8, v10, v17
-
-    const/4 v8, 0x3
-
-    aput-wide p2, v10, v8
-
-    const/4 v8, 0x4
-
-    aput-wide v13, v10, v8
-
-    const/4 v8, 0x5
-
-    aput-wide v23, v10, v8
-
-    const/4 v8, 0x6
-
-    aput-wide v25, v10, v8
-
-    const/4 v8, 0x7
-
-    aput-wide v27, v10, v8
-
-    const/16 v8, 0x8
-
-    aput-wide v29, v10, v8
-
-    const/16 v8, 0x9
-
-    aput-wide v37, v10, v8
-
-    const/16 v8, 0xa
-
-    aput-wide v33, v10, v8
-
-    const/16 v8, 0xb
-
-    aput-wide v35, v10, v8
-
-    const/16 v8, 0xc
-
-    aput-wide v31, v10, v8
-
-    const/16 v8, 0xd
-
-    aput-wide v4, v10, v8
-
-    const/16 v4, 0xe
-
-    aput-wide v21, v10, v4
-
-    const/16 v4, 0xf
-
-    aput-wide v6, v10, v4
-
-    const/16 v4, 0x10
-
-    aput-wide v18, v10, v4
-
-    const/16 v4, 0x11
-
-    aput-wide p6, v10, v4
-
-    const/16 v4, 0x12
-
-    aput-wide v2, v10, v4
-
-    .line 86
-    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
-
-    invoke-static {v0, v2, v10}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->lyricFrame(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;[J)V
-    :try_end_1c6
-    .catchall {:try_start_a .. :try_end_1c6} :catchall_1c8
-
-    goto :goto_1c9
-
-    .line 69
-    :cond_1c7
-    :goto_1c7
-    return-void
+    const-wide/16 v39, -0x1
 
     .line 87
-    :catchall_1c8
-    move-exception v0
+    :goto_159
+    if-eqz v3, :cond_170
 
-    :goto_1c9
-    nop
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    invoke-virtual {v3}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->lines()Ljava/util/List;
+
+    move-result-object v3
+
+    invoke-interface {v3, v4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/String;
+
+    invoke-virtual {v3}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_170
+
+    move-wide/from16 v3, v18
+
+    goto :goto_172
+
+    :cond_170
+    const-wide/16 v3, 0x0
+
+    :goto_172
+    int-to-long v11, v12
+
+    move-wide/from16 v41, v3
+
+    move/from16 v15, v17
+
+    int-to-long v3, v15
+
+    if-eqz p7, :cond_17b
+
+    goto :goto_17d
+
+    :cond_17b
+    const-wide/16 v18, 0x0
+
+    :goto_17d
+    iget-object v15, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->budget:Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;
+
+    move-wide/from16 v43, v3
+
+    iget-wide v3, v15, Lcom/hozonauto/netahome/dockcard/media/LyricFrame$Budget;->suppressed:J
+
+    move-wide/from16 p6, v3
+
+    iget-wide v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->sequence:J
+
+    const/16 v15, 0x13
+
+    new-array v15, v15, [J
+
+    aput-wide v20, v15, v16
+
+    aput-wide p4, v15, v34
+
+    aput-wide v35, v15, v26
+
+    const/16 v17, 0x3
+
+    aput-wide v13, v15, v17
+
+    const/16 v17, 0x4
+
+    aput-wide v24, v15, v17
+
+    const/16 v17, 0x5
+
+    aput-wide v30, v15, v17
+
+    const/16 v17, 0x6
+
+    aput-wide v28, v15, v17
+
+    const/16 v17, 0x7
+
+    aput-wide v9, v15, v17
+
+    const/16 v9, 0x8
+
+    aput-wide v32, v15, v9
+
+    const/16 v9, 0x9
+
+    aput-wide v5, v15, v9
+
+    const/16 v5, 0xa
+
+    aput-wide v37, v15, v5
+
+    const/16 v6, 0xb
+
+    aput-wide v7, v15, v6
+
+    const/16 v6, 0xc
+
+    aput-wide v39, v15, v6
+
+    const/16 v6, 0xd
+
+    aput-wide v41, v15, v6
+
+    const/16 v7, 0xe
+
+    aput-wide v11, v15, v7
+
+    const/16 v7, 0xf
+
+    aput-wide v43, v15, v7
+
+    const/16 v8, 0x10
+
+    aput-wide v18, v15, v8
+
+    const/16 v8, 0x11
+
+    aput-wide p6, v15, v8
+
+    const/16 v8, 0x12
+
+    aput-wide v3, v15, v8
 
     .line 88
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    invoke-static {v0, v3, v15}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->lyricFrame(ILcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;[J)V
+
+    .line 89
+    const/16 v3, 0x36
+
+    const/16 v4, 0x37
+
+    const/16 v8, 0x34
+
+    if-eq v0, v8, :cond_1fc
+
+    if-ne v0, v4, :cond_1e6
+
+    if-ne v2, v5, :cond_1e6
+
+    iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricSubmitted:Z
+
+    if-eqz v5, :cond_1fc
+
+    :cond_1e6
+    const/16 v9, 0x38
+
+    if-ne v0, v9, :cond_1ee
+
+    iget-boolean v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricDrawn:Z
+
+    if-eqz v5, :cond_1fc
+
+    :cond_1ee
+    if-ne v0, v3, :cond_1f9
+
+    move/from16 v5, v26
+
+    if-eq v2, v5, :cond_1f9
+
+    iget v5, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricHiddenCause:I
+
+    if-eq v2, v5, :cond_1f9
+
+    goto :goto_1fc
+
+    :cond_1f9
+    move/from16 v5, v16
+
+    goto :goto_1fe
+
+    :cond_1fc
+    :goto_1fc
+    move/from16 v5, v34
+
+    .line 91
+    :goto_1fe
+    if-eqz v5, :cond_261
+
+    .line 92
+    if-ne v0, v4, :cond_207
+
+    move/from16 v15, v34
+
+    iput-boolean v15, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricSubmitted:Z
+
+    goto :goto_209
+
+    :cond_207
+    move/from16 v15, v34
+
+    .line 93
+    :goto_209
+    const/16 v9, 0x38
+
+    if-ne v0, v9, :cond_20f
+
+    iput-boolean v15, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricDrawn:Z
+
+    .line 94
+    :cond_20f
+    if-ne v0, v3, :cond_213
+
+    iput v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->lyricHiddenCause:I
+
+    .line 95
+    :cond_213
+    iget-object v3, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    if-nez v4, :cond_21c
+
+    const-wide/16 v4, 0x0
+
+    goto :goto_220
+
+    :cond_21c
+    iget-object v4, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->track:Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;
+
+    iget-wide v4, v4, Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;->generation:J
+
+    :goto_220
+    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    if-nez v8, :cond_227
+
+    move/from16 v25, v16
+
+    goto :goto_22d
+
+    :cond_227
+    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    iget v8, v8, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->lyricAttempt:I
+
+    move/from16 v25, v8
+
+    .line 96
+    :goto_22d
+    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    if-nez v8, :cond_234
+
+    move/from16 v26, v16
+
+    goto :goto_23a
+
+    :cond_234
+    iget-object v8, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
+
+    iget v8, v8, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;->lyricProvider:I
+
+    move/from16 v26, v8
+
+    :goto_23a
+    if-ne v2, v6, :cond_23f
+
+    move/from16 v28, v7
+
+    goto :goto_241
+
+    :cond_23f
+    move/from16 v28, v16
+
+    .line 97
+    :goto_241
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    if-nez v2, :cond_248
+
+    const-wide/16 v29, 0x0
+
+    goto :goto_250
+
+    :cond_248
+    iget-object v2, v1, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
+
+    invoke-virtual {v2}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;->serial()J
+
+    move-result-wide v6
+
+    move-wide/from16 v29, v6
+
+    :goto_250
+    int-to-long v6, v0
+
+    .line 95
+    const/16 v27, 0x9
+
+    move-object/from16 v22, v3
+
+    move-wide/from16 v23, v4
+
+    move-wide/from16 v31, v6
+
+    move-wide/from16 v33, v13
+
+    invoke-static/range {v22 .. v36}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->lyrics(Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;JIIIIJJJJ)V
+    :try_end_25e
+    .catchall {:try_start_a .. :try_end_25e} :catchall_260
+
+    goto :goto_261
+
+    .line 71
+    :cond_25f
+    :goto_25f
+    return-void
+
+    .line 99
+    :catchall_260
+    move-exception v0
+
+    :cond_261
+    :goto_261
+    nop
+
+    .line 100
     return-void
 .end method
 
 .method matches(Lcom/hozonauto/netahome/dockcard/media/LyricDocument;Ljava/lang/Object;Lcom/hozonauto/netahome/dockcard/media/LyricProtocol$Track;)Z
     .registers 5
 
-    .line 42
+    .line 44
     iget-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->retired:Z
 
     if-nez v0, :cond_25
@@ -1386,7 +1585,7 @@
 
     iget-object p1, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->selection:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
-    .line 43
+    .line 45
     invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;->current()Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
 
     move-result-object p2
@@ -1412,7 +1611,7 @@
     :cond_25
     const/4 p1, 0x0
 
-    .line 42
+    .line 44
     :goto_26
     return p1
 .end method
@@ -1456,7 +1655,7 @@
 .method stopMotion()V
     .registers 2
 
-    .line 57
+    .line 59
     const/4 v0, 0x0
 
     iput-boolean v0, p0, Lcom/hozonauto/netahome/dockcard/media/LyricFrame;->continuous:Z

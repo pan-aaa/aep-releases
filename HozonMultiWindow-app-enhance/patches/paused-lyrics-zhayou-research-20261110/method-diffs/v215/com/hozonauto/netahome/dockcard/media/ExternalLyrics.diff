@@ -1,0 +1,248 @@
+
+METHOD healthGate(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;J)I
+--- v215
++++ v216
+@@ -0,0 +1,100 @@
++access        : 0x000a (PRIVATE STATIC)
++registers     : 14
++ins           : 3
++outs          : 1
++insns size    : 160 16-bit code units
++0000: iget-wide v0, v11, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.awaitUpdate:J
++0002: const-wide/16 v2, #int 0 // #0
++0004: cmp-long v0, v0, v2
++0006: if-eqz v0, 000b // +0005
++0008: const/16 v11, #int 11 // #b
++000a: return v11
++000b: iget-object v0, v11, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.song:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;
++000d: if-nez v0, 0012 // +0005
++000f: const/16 v11, #int 12 // #c
++0011: return v11
++0012: iget-object v11, v11, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.playback:Landroid/media/session/PlaybackState;
++0014: const/4 v1, #int 2 // #2
++0015: if-nez v11, 0018 // +0003
++0017: return v1
++0018: iget-wide v4, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;.duration:J
++001a: cmp-long v0, v4, v2
++001c: const/4 v6, #int 6 // #6
++001d: if-lez v0, 009f // +0082
++001f: const-wide/32 v7, #float nan // #7fffffff
++0022: cmp-long v0, v4, v7
++0024: if-lez v0, 0028 // +0004
++0026: goto/16 009f // +0079
++0028: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getState:()I
++002b: move-result v0
++002c: const/4 v7, #int 1 // #1
++002d: const/4 v8, #int 3 // #3
++002e: if-ne v0, v7, 0031 // +0003
++0030: return v8
++0031: if-ne v0, v6, 0035 // +0004
++0033: const/4 v11, #int 4 // #4
++0034: return v11
++0035: if-eq v0, v1, 003b // +0006
++0037: if-eq v0, v8, 003b // +0004
++0039: const/4 v11, #int 5 // #5
++003a: return v11
++003b: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getPosition:()J
++003e: move-result-wide v9
++003f: cmp-long v1, v9, v2
++0041: if-ltz v1, 009d // +005c
++0043: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getPosition:()J
++0046: move-result-wide v9
++0047: cmp-long v1, v9, v4
++0049: if-lez v1, 004c // +0003
++004b: goto 009d // +0052
++004c: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getLastPositionUpdateTime:()J
++004f: move-result-wide v9
++0050: cmp-long v1, v9, v2
++0052: if-lez v1, 009a // +0048
++0054: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getLastPositionUpdateTime:()J
++0057: move-result-wide v1
++0058: cmp-long v1, v1, v12
++005a: if-lez v1, 005d // +0003
++005c: goto 009a // +003e
++005d: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getPlaybackSpeed:()F
++0060: move-result v1
++0061: invoke-static {v1}, Ljava/lang/Float;.isNaN:(F)Z
++0064: move-result v2
++0065: if-nez v2, 0097 // +0032
++0067: invoke-static {v1}, Ljava/lang/Float;.isInfinite:(F)Z
++006a: move-result v2
++006b: if-nez v2, 0097 // +002c
++006d: if-ne v0, v8, 007b // +000e
++006f: const/4 v2, #int 0 // #0
++0070: cmpg-float v2, v1, v2
++0072: if-lez v2, 0097 // +0025
++0074: const/high16 v2, #int 1082130432 // #4080
++0076: cmpl-float v2, v1, v2
++0078: if-lez v2, 007b // +0003
++007a: goto 0097 // +001d
++007b: if-ne v0, v8, 0096 // +001b
++007d: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getPosition:()J
++0080: move-result-wide v2
++0081: long-to-double v2, v2
++0082: invoke-virtual {v11}, Landroid/media/session/PlaybackState;.getLastPositionUpdateTime:()J
++0085: move-result-wide v8
++0086: sub-long/2addr v12, v8
++0087: long-to-double v11, v12
++0088: float-to-double v0, v1
++0089: mul-double/2addr v11, v0
++008a: add-double/2addr v2, v11
++008b: const-wide/16 v11, #int 5000 // #1388
++008d: add-long/2addr v4, v11
++008e: long-to-double v11, v4
++008f: cmpl-double v11, v2, v11
++0091: if-lez v11, 0096 // +0005
++0093: const/16 v11, #int 10 // #a
++0095: return v11
++0096: return v7
++0097: const/16 v11, #int 9 // #9
++0099: return v11
++009a: const/16 v11, #int 8 // #8
++009c: return v11
++009d: const/4 v11, #int 7 // #7
++009e: return v11
++009f: return v6
+METHOD healthState(Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;)V
+--- v215
++++ v216
+@@ -0,0 +1,139 @@
++access        : 0x0008 (STATIC)
++registers     : 14
++ins           : 1
++outs          : 4
++insns size    : 230 16-bit code units
++0000: sget-object v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.current:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;
++0002: const/4 v1, #int 2 // #2
++0003: iput v1, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.route:I
++0005: const/4 v2, #int 4 // #4
++0006: iput v2, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.cacheState:I
++0008: const/4 v3, #int 3 // #3
++0009: const/4 v4, #int 1 // #1
++000a: if-eqz v0, 001d // +0013
++000c: iget-boolean v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.closed:Z
++000e: if-eqz v5, 0011 // +0003
++0010: goto 001d // +000d
++0011: iget-object v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++0013: invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.accepts:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
++0016: move-result v5
++0017: if-eqz v5, 001b // +0004
++0019: move v5, v1
++001a: goto 001e // +0004
++001b: move v5, v3
++001c: goto 001e // +0002
++001d: move v5, v4
++001e: iput v5, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.connectionState:I
++0020: if-eqz v0, 00e1 // +00c1
++0022: iget-boolean v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.closed:Z
++0024: if-nez v5, 00e1 // +00bd
++0026: iget-object v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.stamp:Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;
++0028: invoke-static {v5}, Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard;.accepts:(Lcom/hozonauto/netahome/dockcard/media/sources/SelectionGuard$Stamp;)Z
++002b: move-result v5
++002c: if-nez v5, 0030 // +0004
++002e: goto/16 00e1 // +00b3
++0030: iget-object v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.song:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;
++0032: iget-object v6, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.request:Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;
++0034: if-nez v6, 0039 // +0005
++0036: iget-object v7, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++0038: goto 003b // +0003
++0039: iget-object v7, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++003b: iput-object v7, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.trace:Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics$Trace;
++003d: const-wide/16 v7, #int 0 // #0
++003f: if-nez v5, 0043 // +0004
++0041: move v5, v4
++0042: goto 0066 // +0024
++0043: iget-object v9, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;.title:Ljava/lang/String;
++0045: invoke-virtual {v9}, Ljava/lang/String;.isEmpty:()Z
++0048: move-result v9
++0049: if-nez v9, 0065 // +001c
++004b: iget-object v9, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;.artist:Ljava/lang/String;
++004d: invoke-virtual {v9}, Ljava/lang/String;.isEmpty:()Z
++0050: move-result v9
++0051: if-nez v9, 0065 // +0014
++0053: iget-wide v9, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;.duration:J
++0055: cmp-long v9, v9, v7
++0057: if-lez v9, 0065 // +000e
++0059: iget-wide v9, v5, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Song;.duration:J
++005b: const-wide/32 v11, #float nan // #7fffffff
++005e: cmp-long v5, v9, v11
++0060: if-lez v5, 0063 // +0003
++0062: goto 0065 // +0003
++0063: move v5, v3
++0064: goto 0066 // +0002
++0065: move v5, v1
++0066: iput v5, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.metadata:I
++0068: iget-object v5, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.playback:Landroid/media/session/PlaybackState;
++006a: invoke-static {}, Landroid/os/SystemClock;.elapsedRealtime:()J
++006d: move-result-wide v9
++006e: invoke-static {v0, v9, v10}, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics;.healthGate:(Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;J)I
++0071: move-result v11
++0072: iput v11, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.playbackGate:I
++0074: if-nez v5, 0078 // +0004
++0076: move v12, v4
++0077: goto 0098 // +0021
++0078: invoke-virtual {v5}, Landroid/media/session/PlaybackState;.getState:()I
++007b: move-result v11
++007c: if-ne v11, v3, 0080 // +0004
++007e: move v12, v3
++007f: goto 0098 // +0019
++0080: invoke-virtual {v5}, Landroid/media/session/PlaybackState;.getState:()I
++0083: move-result v11
++0084: if-ne v11, v1, 0088 // +0004
++0086: move v12, v1
++0087: goto 0098 // +0011
++0088: invoke-virtual {v5}, Landroid/media/session/PlaybackState;.getState:()I
++008b: move-result v11
++008c: if-ne v11, v4, 0090 // +0004
++008e: move v12, v2
++008f: goto 0098 // +0009
++0090: invoke-virtual {v5}, Landroid/media/session/PlaybackState;.getState:()I
++0093: move-result v11
++0094: const/4 v12, #int 6 // #6
++0095: if-ne v11, v12, 0098 // +0003
++0097: const/4 v12, #int 5 // #5
++0098: iput v12, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.playback:I
++009a: if-nez v5, 009e // +0004
++009c: const/4 v5, #int 0 // #0
++009d: goto 00a6 // +0009
++009e: invoke-virtual {v5}, Landroid/media/session/PlaybackState;.getLastPositionUpdateTime:()J
++00a1: move-result-wide v11
++00a2: invoke-static {v11, v12, v9, v10}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.age:(JJ)I
++00a5: move-result v5
++00a6: iput v5, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.sampleAge:I
++00a8: iget-wide v9, v0, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Binding;.awaitUpdate:J
++00aa: cmp-long v0, v9, v7
++00ac: if-eqz v0, 00b1 // +0005
++00ae: const/16 v1, #int 8 // #8
++00b0: goto 00c6 // +0016
++00b1: if-nez v6, 00b5 // +0004
++00b3: move v1, v4
++00b4: goto 00c6 // +0012
++00b5: iget-boolean v0, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.closed:Z
++00b7: if-eqz v0, 00bb // +0004
++00b9: const/4 v1, #int 7 // #7
++00ba: goto 00c6 // +000c
++00bb: iget v0, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.healthStatus:I
++00bd: if-ne v0, v1, 00c1 // +0004
++00bf: move v1, v3
++00c0: goto 00c6 // +0006
++00c1: iget-object v0, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00c3: if-eqz v0, 00c6 // +0003
++00c5: move v1, v2
++00c6: iput v1, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.requestState:I
++00c8: if-eqz v6, 00e0 // +0018
++00ca: iget-object v0, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00cc: if-eqz v0, 00e0 // +0014
++00ce: iput v3, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.document:I
++00d0: iget-object v0, v6, Lcom/hozonauto/netahome/dockcard/media/ExternalLyrics$Request;.document:Lcom/hozonauto/netahome/dockcard/media/LyricDocument;
++00d2: invoke-virtual {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricDocument;.lines:()Ljava/util/List;
++00d5: move-result-object v0
++00d6: invoke-interface {v0}, Ljava/util/List;.size:()I
++00d9: move-result v0
++00da: invoke-static {v0}, Lcom/hozonauto/netahome/dockcard/media/LyricHealth;.bucket:(I)I
++00dd: move-result v0
++00de: iput v0, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.rows:I
++00e0: return-void
++00e1: iput v4, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.metadata:I
++00e3: iput v4, v13, Lcom/hozonauto/netahome/dockcard/media/LyricHealth$State;.requestState:I
++00e5: return-void

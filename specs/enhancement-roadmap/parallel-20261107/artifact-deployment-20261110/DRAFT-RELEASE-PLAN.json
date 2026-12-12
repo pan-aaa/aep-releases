@@ -1,0 +1,31 @@
+{
+  "status": "locally_prepared_not_uploaded",
+  "repository": "pan-aaa/aep-releases",
+  "tag": "multiwindow/v2.0.16/multiwindow-05.33.33-20261110-104404634",
+  "draft": true,
+  "makeLatest": false,
+  "targetCommit": "10d6ade7e385a9d49ed61537baf3c43d2d3c2fa9",
+  "aep": {
+    "path": "HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+    "bytes": 207247588,
+    "sha256": "755936ce629ef7049a2686445f83de1ca15126ae34ed5aa01081d3469d2e300a"
+  },
+  "allowlist": [
+    "*.aep",
+    "SHA256SUMS.txt",
+    "RELEASE-NOTES.md"
+  ],
+  "checksPassed": [
+    "mainline V216 receipt present",
+    "actual AEP hash and size equal",
+    "structure verification exit0"
+  ],
+  "blockedBy": [
+    "no local GitHub command-line credential",
+    "browser automation current URL verification failure",
+    "exact public distribution attachment scope to be confirmed by coordinator"
+  ],
+  "indexPublished": false,
+  "runtimeVerified": false,
+  "apkUploaded": false
+}

@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-11-09T07:14:35.470+08:00",
+  "status": "parameter-model-not-account-quote",
+  "supersedes": "COST-MODEL.json for interpretation; original illustrative model retained",
+  "aepBytes": 207211688,
+  "retainedVersions": 20,
+  "pollingAssumption": {
+    "devices": 1000,
+    "pollsPerDay": 4,
+    "days": 30
+  },
+  "rateParametersCny": {
+    "storagePerGBMonth": "0.12",
+    "egressPerGB": "0.50",
+    "getPer10000WithoutQuota": "0.01"
+  },
+  "officialContext": {
+    "ossStandardStorage": "public mainland LRS table 0.12/GB/month",
+    "ossEgress": "public mainland table shows 00:00-08:00 0.25 and 08:00-24:00 0.50 per GB; example uses busy rate for all bytes",
+    "ossRequests": "public table standard GET row shows 0-20 million/month/region free then 0.01 per 10000; account eligibility/other usage not queried",
+    "cosStandardStorage": "official Guangzhou example uses 0.118/GB/month and 0.01/10000 requests; example context, not a current quote",
+    "cosEgress": "official calculation example uses 0.5/GB; region/account quote remains unqueried",
+    "unit": "COS traffic doc explicitly uses 1024 conversion. Two unit sensitivities are shown; do not conflate GB label and GiB."
+  },
+  "omitted": [
+    "index and manifest response bytes",
+    "retry and interrupted transfers",
+    "upload and HEAD requests",
+    "noncurrent version storage",
+    "signed-URL issuer service",
+    "CDN/EdgeOne and origin traffic",
+    "domain/certificate and account tax/discount differences"
+  ],
+  "scenarios": [
+    {
+      "billedUnitBytes": 1073741824,
+      "downloads": 100,
+      "storedUnits": "3.859618455171585083007812500",
+      "outboundUnits": "19.29809227585792541503906250",
+      "requestsIncluding120000Polls": 120100,
+      "storageCny": "0.46",
+      "egressCny": "9.65",
+      "requestCnyNoFreeQuota": "0.12",
+      "totalCnyNoFreeQuota": "10.23",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "10.11"
+    },
+    {
+      "billedUnitBytes": 1073741824,
+      "downloads": 1000,
+      "storedUnits": "3.859618455171585083007812500",
+      "outboundUnits": "192.9809227585792541503906250",
+      "requestsIncluding120000Polls": 121000,
+      "storageCny": "0.46",
+      "egressCny": "96.49",
+      "requestCnyNoFreeQuota": "0.12",
+      "totalCnyNoFreeQuota": "97.07",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "96.95"
+    },
+    {
+      "billedUnitBytes": 1073741824,
+      "downloads": 10000,
+      "storedUnits": "3.859618455171585083007812500",
+      "outboundUnits": "1929.809227585792541503906250",
+      "requestsIncluding120000Polls": 130000,
+      "storageCny": "0.46",
+      "egressCny": "964.90",
+      "requestCnyNoFreeQuota": "0.13",
+      "totalCnyNoFreeQuota": "965.50",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "965.37"
+    },
+    {
+      "billedUnitBytes": 1000000000,
+      "downloads": 100,
+      "storedUnits": "4.144233760",
+      "outboundUnits": "20.721168800",
+      "requestsIncluding120000Polls": 120100,
+      "storageCny": "0.50",
+      "egressCny": "10.36",
+      "requestCnyNoFreeQuota": "0.12",
+      "totalCnyNoFreeQuota": "10.98",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "10.86"
+    },
+    {
+      "billedUnitBytes": 1000000000,
+      "downloads": 1000,
+      "storedUnits": "4.144233760",
+      "outboundUnits": "207.211688000",
+      "requestsIncluding120000Polls": 121000,
+      "storageCny": "0.50",
+      "egressCny": "103.61",
+      "requestCnyNoFreeQuota": "0.12",
+      "totalCnyNoFreeQuota": "104.22",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "104.10"
+    },
+    {
+      "billedUnitBytes": 1000000000,
+      "downloads": 10000,
+      "storedUnits": "4.144233760",
+      "outboundUnits": "2072.116880000",
+      "requestsIncluding120000Polls": 130000,
+      "storageCny": "0.50",
+      "egressCny": "1036.06",
+      "requestCnyNoFreeQuota": "0.13",
+      "totalCnyNoFreeQuota": "1036.69",
+      "totalCnyIfRequestsFitApplicableFreeQuota": "1036.56"
+    }
+  ]
+}

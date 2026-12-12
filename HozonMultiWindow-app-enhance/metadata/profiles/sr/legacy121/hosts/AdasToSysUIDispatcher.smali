@@ -496,3 +496,53 @@
 
     return-void
 .end method
+
+.method public static setLegacyRoadSpeedLimit(I)V
+    .locals 1
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->handlesLegacy()Z
+    move-result v0
+    if-eqz v0, :legacy_road_speed_done
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->roadSpeedLimit(I)V
+    :legacy_road_speed_done
+    return-void
+.end method
+
+.method public static setLegacyCameraLimit(Z)V
+    .locals 1
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->handlesLegacy()Z
+    move-result v0
+    if-eqz v0, :legacy_camera_done
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->cameraLimit(Z)V
+    :legacy_camera_done
+    return-void
+.end method
+
+.method public static setLegacyOverLimit(I)V
+    .locals 1
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->handlesLegacy()Z
+    move-result v0
+    if-eqz v0, :legacy_over_done
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->overLimit(I)V
+    :legacy_over_done
+    return-void
+.end method
+
+.method public static setLegacyAccSpeed(Ljava/lang/String;)V
+    .locals 1
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->handlesLegacy()Z
+    move-result v0
+    if-eqz v0, :legacy_acc_speed_done
+    invoke-static {p0}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->accSpeed(Ljava/lang/String;)V
+    :legacy_acc_speed_done
+    return-void
+.end method
+
+.method public static setLegacyAccArrow(Ljava/lang/String;Z)V
+    .locals 1
+    invoke-static {}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->handlesLegacy()Z
+    move-result v0
+    if-eqz v0, :legacy_acc_arrow_done
+    invoke-static {p0, p1}, Lcom/hozonauto/multiwindow/roadtest/LegacySrUiConnection;->accArrow(Ljava/lang/String;Z)V
+    :legacy_acc_arrow_done
+    return-void
+.end method

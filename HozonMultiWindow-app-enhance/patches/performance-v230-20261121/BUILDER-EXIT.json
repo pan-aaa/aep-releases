@@ -1,0 +1,11 @@
+{
+  "command": [
+    "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+    "-X",
+    "utf8",
+    "-B",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\build_release.py"
+  ],
+  "exitCode": 0,
+  "at": "2026-11-21T15:28:32.666587+08:00"
+}

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "revision": "2026-12-08-s-hunter-fresh-r2",
+  "software": {
+    "neta-ep32-desktop": {
+      "label": "多窗口桌面",
+      "root": ".",
+      "hostPackage": "com.hozonauto.multiwindow",
+      "sources": [
+        {
+          "kind": "accepted",
+          "path": "out/CURRENT.json"
+        },
+        {
+          "kind": "limited",
+          "path": "out/1.2.1/sr/PHYSICAL-CLASSIFICATIONS.json"
+        }
+      ],
+      "systems": [
+        {
+          "version": "1.2.1",
+          "target": "stock-30814",
+          "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+        },
+        {
+          "version": "1.3.1",
+          "target": "ep32-2.0.0",
+          "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+        }
+      ]
+    },
+    "neta-s-shootingbrake-desktop": {
+      "label": "多窗口桌面（哪吒S猎装）",
+      "retired": true,
+      "retirementReason": "旧工程退出当前制品发现；身份、历史授权与附件保留，新构建使用从原包重建的独立工程。",
+      "successorSoftwareId": "neta-s-hunter-fresh-desktop",
+      "root": "../哪吒S猎装",
+      "hostPackage": "com.hozonauto.multiwindow",
+      "sources": [
+        {
+          "kind": "accepted",
+          "path": "out/CURRENT.json"
+        }
+      ],
+      "systems": [
+        {
+          "version": "1.0.0",
+          "target": "ep41-05.31.85",
+          "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+        }
+      ]
+    },
+    "neta-ep32-statusbar-adas": {
+      "label": "状态栏",
+      "root": "../状态栏增强",
+      "hostPackage": "com.hozonauto.systemui",
+      "sources": [
+        {
+          "kind": "experimental",
+          "path": "成品/1.2.1/systemui-ep32-original-compat-r9-test-20261206-171159.json",
+          "aepReport": "成品/1.2.1/systemui-ep32-original-compat-r9-test-20261206-171159.aep.json"
+        }
+      ],
+      "systems": [
+        {
+          "version": "1.2.1",
+          "target": "systemui-ep32-v121",
+          "stockApkSha256": "e9ef9f651804c05c1a3d2e24575c15e6eed2f8ce18abe719f0e9eade7b0208a7"
+        },
+        {
+          "version": "1.3.1",
+          "target": null,
+          "reason": "缺原始基线，尚未适配，无可用软件包"
+        }
+      ]
+    },
+    "neta-s-hunter-fresh-desktop": {
+      "label": "多窗口桌面（新猎装重适配，待车验）",
+      "root": "../s-hunter-fresh-20261207",
+      "hostPackage": "com.hozonauto.multiwindow",
+      "sources": [
+        {
+          "kind": "accepted",
+          "path": "out/CURRENT.json"
+        }
+      ],
+      "systems": [
+        {
+          "version": "1.0.0",
+          "target": "ep41-05.31.85",
+          "stockApkSha256": "b082f987a9004ec30de6f96af04e8b912612f507540b63fe3ea4d710da96a02e"
+        }
+      ]
+    }
+  },
+  "features": {
+    "common": {
+      "label": "公共基线",
+      "requires": [],
+      "conflicts": []
+    },
+    "sr": {
+      "label": "色带（SR）",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "music": {
+      "label": "音乐",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "s-desktop-naming": {
+      "label": "猎装本地命名图标四档",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "s-desktop-band": {
+      "label": "猎装色带实验（默认关闭）",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "statusbar-adas": {
+      "label": "状态栏ADAS显示",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "s-fresh-naming": {
+      "label": "SR命名与PILOT/NNP双分支独立记忆",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    },
+    "s-fresh-music-sources": {
+      "label": "音乐源发现、增删与目录保存",
+      "requires": [
+        "common"
+      ],
+      "conflicts": []
+    }
+  },
+  "products": {
+    "full": {
+      "softwareId": "neta-ep32-desktop",
+      "label": "套餐一（色带+三方音源及歌词）",
+      "aliases": [
+        "完整增强＋采集",
+        "完整包",
+        "完整增强",
+        "色带＋音乐",
+        "色带＋音乐增强"
+      ],
+      "profile": "full",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": [
+        "common",
+        "sr",
+        "music"
+      ],
+      "collection": "本套餐已有长期采集，按独立开关启停；尚未做成各组合的公共功能",
+      "scopeNote": "固定整包；色带还含原SR设置/ADAS既有范围。名称不缩减历史权益，也不承诺未来功能。",
+      "deliveryLabel": "套餐一（色带+三方音源及歌词）",
+      "storageFolder": "完整增强"
+    },
+    "sr": {
+      "softwareId": "neta-ep32-desktop",
+      "label": "色带（SR增强）",
+      "profile": "sr-sample",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": [
+        "common",
+        "sr"
+      ],
+      "collection": "不含长期采集；保留原诊断日志。公共采集尚未实现",
+      "scopeNote": "固定整包：原SR色带、设置与ADAS既有范围；原厂能力/共享诊断不当作额外可售功能。",
+      "deliveryLabel": "SR增强"
+    },
+    "music": {
+      "softwareId": "neta-ep32-desktop",
+      "label": "音乐增强",
+      "profile": "music-enhancement",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": [
+        "common",
+        "music"
+      ],
+      "collection": "不含长期采集；保留原诊断日志。公共采集尚未实现",
+      "scopeNote": "固定整包：音乐卡片、音源与歌词既有范围；逐修订差异和验证边界看原发行记录。",
+      "deliveryLabel": "音乐增强"
+    },
+    "s-shootingbrake-desktop": {
+      "softwareId": "neta-s-shootingbrake-desktop",
+      "label": "猎装桌面增强（命名+色带实验）",
+      "profile": "s-shootingbrake",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": [
+        "common",
+        "s-desktop-naming",
+        "s-desktop-band"
+      ],
+      "collection": "本次已接收构建含统一MWEnhance core/sr/music logcat及共享预算；另含有界SR输入采样。历史包能力按各自发行记录，不承诺实车落盘或日志权限。",
+      "scopeNote": "仅哪吒S猎装1.0.0/精确stock身份；本地命名图标、第三方音源与歌词链、有界采样及OEM状态图标资源更新。正式色带几何/Unity显示未完成，实验默认关闭；ART/实车/网络歌词及逐应用控制未验，不含独立状态栏权益。",
+      "deliveryLabel": "猎装桌面增强",
+      "storageFolder": "猎装桌面增强"
+    },
+    "systemui-adas": {
+      "softwareId": "neta-ep32-statusbar-adas",
+      "label": "状态栏ADAS显示（实验）",
+      "profile": "systemui-adas",
+      "enhancementId": "neta-ep32-systemui-adas-v121",
+      "activationMode": "none",
+      "stableIdentity": false,
+      "revision": 1,
+      "features": [
+        "common",
+        "statusbar-adas"
+      ],
+      "collection": "本候选含统一MWEnhance logcat与投递观测；不代表桌面采集公共化或实车投递通过。",
+      "scopeNote": "仅V1.2.1免激活实验候选；本次统一日志与投递观测，ADAS根因仍未知，ART/实车未验；不代表ADAS修复或V1.3.1可用。",
+      "deliveryLabel": "状态栏ADAS增强"
+    },
+    "s-hunter-fresh-r1": {
+      "softwareId": "neta-s-hunter-fresh-desktop",
+      "label": "新猎装SR命名与音乐源管理（测试）",
+      "profile": "s-hunter-fresh-r1",
+      "enhancementId": "com.hozonauto.multiwindow.s-shootingbrake",
+      "activationMode": "vin",
+      "stableIdentity": true,
+      "revision": 1,
+      "features": [
+        "common",
+        "s-fresh-naming",
+        "s-fresh-music-sources"
+      ],
+      "collection": "结构化logcat诊断；未确认实车日志落盘或增强生效",
+      "scopeNote": "仅冻结原包30826/ep41-05.31.85；SR命名双分支独立记忆、音乐源发现/增删/目录保存及诊断。各构建的缺ID修复、诊断范围和车辆状态见所选记录；不含旧色带、歌词或标准播放控制。未正式验收，禁止签发。",
+      "deliveryLabel": "新猎装SR命名与音乐源管理（测试）",
+      "storageFolder": "新猎装SR命名与音乐源管理（测试r1）"
+    }
+  }
+}

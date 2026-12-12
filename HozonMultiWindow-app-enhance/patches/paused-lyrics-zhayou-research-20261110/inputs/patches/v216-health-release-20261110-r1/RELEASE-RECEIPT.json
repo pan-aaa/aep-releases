@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "at": "2026-11-10T11:19:21.332+08:00",
+  "revision": "V2.0.16",
+  "originalVersion": "V1.3.1",
+  "buildId": "multiwindow-05.33.33-20261110-104404634",
+  "project": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "target": "ep32-2.0.0",
+  "approvedSourceCommit": "7d6369fb36e964c023add8ca1a00640263ad5dbd",
+  "freezeCommit": "8883168",
+  "workspaceHeadAtSealing": "35738f24cebe9e9ce9308f56a7e7d84fcb2b4b30",
+  "fullBuildInvocations": 1,
+  "buildAudit": ".work/release-20261110T104330063",
+  "exclusiveBuilderEvidence": ".work/v216-health-builder-20261110-r1",
+  "freeze": {
+    "path": "patches/lyrics-health-r7-next-20261110/FREEZE.json",
+    "sha256": "93452d3a84be01f8b9a59551376cad653bd20954a738ca74be16a0c352b17520",
+    "inputCount": 14591,
+    "inputSetSha256": "14fa73da82e5f0287d7447e53d112089dc8c71a45b1658ddff147b283d48590c",
+    "boundEvidenceCount": 4098,
+    "precheckExitCode": 0,
+    "postcheckExitCode": 0,
+    "unchanged": true
+  },
+  "exitCodes": {
+    "uniqueEntry": 0,
+    "fullBuild": 0,
+    "finalVerification": 0,
+    "independentAepStructure": 0
+  },
+  "artifacts": [
+    {
+      "path": "out/multiwindow-05.33.33-20261110-104404634.apk",
+      "size": 207235078,
+      "sha256": "c5597a6eda441f7445f4538eafde816c0dd4f3d2182da65dfdac67f457255e0f"
+    },
+    {
+      "path": "out/多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1110-1044.aep",
+      "size": 207247588,
+      "sha256": "755936ce629ef7049a2686445f83de1ca15126ae34ed5aa01081d3469d2e300a"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261110-104404634.json",
+      "size": 2158400,
+      "sha256": "5aec3c26d737f1aac96c5a0eeb9fda52d4dfba5b4854272f680ccd51b4ede230"
+    },
+    {
+      "path": "out/multiwindow-05.33.33-20261110-104404634.aep.json",
+      "size": 1228,
+      "sha256": "c812d378d7708d13b62160ca8e69d9db75f835d200252db0a3e39b33cadb3580"
+    }
+  ],
+  "finalDex": [
+    {
+      "dex": "classes.dex",
+      "sha256": "4e81a791a8ea697eb45fff95d2735e2f38f4bf63e8622486cd46ff7e210d6fde",
+      "classes": 5503
+    },
+    {
+      "dex": "classes2.dex",
+      "sha256": "5987a425b1fc37a10ad331bd28eef2ed0934771a471a6ba4c16c54a7c2020c3f",
+      "classes": 772
+    },
+    {
+      "dex": "classes3.dex",
+      "sha256": "c6e6095de81c50d7feca861c67e2ec0f9b3504dd1a09d8e9fcc6ccea14bfa6a8",
+      "classes": 4932
+    }
+  ],
+  "verifiedSourceClassCount": 133,
+  "featureClassCount": 101,
+  "finalFeatureStaticErrors": 0,
+  "oemNativeLibraryCount": 9,
+  "identityAndCompatibilityUnchanged": true,
+  "authorCredentialsRegenerated": false,
+  "activationCodeRegenerated": false,
+  "enhancementId": "com.hozonauto.multiwindow",
+  "activationMode": "vin",
+  "v215Comparison": {
+    "path": ".work/v216-health-builder-20261110-r1/V215-DELTA.json",
+    "sha256": "5fcad28eaf5ab835b7ae77e2aa1c9d0d93f3825a6d979d36d136ab35b2da543e",
+    "sourceInputChanges": 52,
+    "changedExistingClasses": 18,
+    "addedClasses": 7,
+    "semanticUnchangedExistingClasses": 11182,
+    "archiveChangedEntries": [
+      "META-INF/APP-ENHA.RSA",
+      "META-INF/APP-ENHA.SF",
+      "META-INF/MANIFEST.MF",
+      "classes3.dex"
+    ],
+    "resourcesManifestAndNativePreserved": true
+  },
+  "sourceBarLayoutRepairIncluded": true,
+  "searchDiagnosticsIncluded": true,
+  "healthDiagnosticsIncluded": true,
+  "healthExporterR7Included": true,
+  "sourceFollowIncluded": false,
+  "coverRaceRepairIncluded": false,
+  "strictNativeComplete": false,
+  "srRepairIncluded": false,
+  "historicalOutUnchanged": true,
+  "frozenInputsUnchanged": true,
+  "unitTestsRun": false,
+  "runtimeVerified": false,
+  "deviceDeployed": false,
+  "remotelyPublished": false,
+  "validation": "patches/v216-health-release-20261110-r1/VALIDATION.md",
+  "limitations": [
+    "No vehicle/ART/pixel/long-term performance or lifecycle verification.",
+    "Health rows are callback opportunities, not a persistent heartbeat.",
+    "No positive vehicle health samples or storage permission/retention verification.",
+    "No claim that intermittent blank lyrics or playback-source following is fixed."
+  ]
+}

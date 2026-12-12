@@ -1,0 +1,44 @@
+--- observation-r2/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
++++ merged/target/java/com/hozonauto/netahome/dockcard/media/sources/BrowserSession.java
+@@ -26,6 +26,7 @@
+     private final Handler main = new Handler(Looper.getMainLooper());
+     private MediaBrowser browser;
+     private MediaController controller;
++    private NetaControls netaControls;
+     private MediaMetadata metadata;
+     private PlaybackState state;
+     private MediaSessionManager sessions;
+@@ -175,11 +176,16 @@
+         return !closed && controller != null && controller.getSessionToken().equals(expected) && valid();
+     }
+     private void attach(MediaController next) {
++        if (netaControls != null) { netaControls.close(); netaControls = null; }
+         if (controller != null) controller.unregisterCallback(callback);
+         controller = next; controller.registerCallback(callback, main);
+         metadata = controller.getMetadata(); state = controller.getPlaybackState();
+         if (publicRoute && !uniqueToken(controller.getSessionToken())) { fail("该应用存在多个或变化中的系统会话"); return; }
+         main.removeCallbacks(timeout); log(publicRoute ? 28 : 20, 1); log(25, metadata == null ? 11 : 1); log(26, state == null ? 11 : 1);
++        if (NetaControls.PACKAGE.equals(entry.packageName)) {
++            netaControls = new NetaControls(context, entry, stamp, controller, expectedUid, expectedUpdated);
++            netaControls.start();
++        }
+         publish();
+     }
+     /** No permission request, manifest mutation, alternate client package or notification-access flow. */
+@@ -291,6 +297,7 @@
+     }
+     void close() {
+         SelectionGuard.main(); if (!closed) log(21, 0); closed = true; main.removeCallbacks(timeout);
++        if (netaControls != null) { netaControls.close(); netaControls = null; }
+         ExternalLyrics.close(stamp); SourceCapabilities.failed(stamp, "连接已关闭");
+         if (controller != null) { try { controller.unregisterCallback(callback); } catch (RuntimeException ignored) { } controller = null; }
+         if (listening && sessions != null) { try { sessions.removeOnActiveSessionsChangedListener(sessionListener); } catch (RuntimeException ignored) { } }
+@@ -311,4 +318,8 @@
+         return 15;
+     }
+     boolean closed() { return closed; }
++
++    boolean netaClick(boolean favorite) { return !closed && netaControls != null && netaControls.click(favorite); }
++
++    NetaControlState netaState() { return netaControls == null ? NetaControlState.UNKNOWN : netaControls.snapshot(metadata); }
+ }

@@ -1,0 +1,36 @@
+{
+  "schema": "neta-selected-observation-stage-result-v1",
+  "date": "2026-11-12",
+  "timezone": "Asia/Shanghai",
+  "status": "completed-research-stage-with-explicit-gaps",
+  "report": "REPORT.md",
+  "authoritative_code_baseline": "accepted selected-recovery candidate snapshot; actual OEM APK",
+  "facts": {
+    "oem_source_callback_to_card_confirmed": true,
+    "selected_recovery_scope_audited": true,
+    "retained_target_title_mismatch": 2,
+    "retained_target_matched_and_accepted": 1,
+    "retained_target_follow_reason9": 70,
+    "retained_all_follow": 274,
+    "null_state_package_identity_known": false,
+    "actual_artist_mismatch_in_window": false,
+    "actual_lyric_candidate_ambiguity_in_window": false,
+    "full_direct_lyric_supply_contract_confirmed": false
+  },
+  "remaining": [
+    "Actual metadata writer for notification lyrics and current setting state",
+    "Complete current-track to native-lyrics to public contract pipeline",
+    "Comparable real metadata and search candidates for normalization/ranking changes",
+    "Upper lifecycle owner when the card is absent",
+    "Natural A-to-B-to-A, cleanup-reopen, pause-resume and stale-lyrics device acceptance"
+  ],
+  "production_changed": false,
+  "git_operations": false,
+  "device_operations": false,
+  "application_or_unit_test_execution": false,
+  "unknown_lyric_endpoint_requests": false,
+  "private_cache_access": false,
+  "apk_aep_build_started": false,
+  "blocks_three_fix_release": false,
+  "build_next_step": "Wait for the main thread's formal frozen-input receipt; do not start from this research stage."
+}

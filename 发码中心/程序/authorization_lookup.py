@@ -5,6 +5,7 @@ No payload, activation text, full VIN or historical filename leaves this module.
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 from ledger_xml import Ledger
 from storage import bounded, code_bytes, code_key, identity, legacy_files, plain, version_label
@@ -103,6 +104,12 @@ class Inventory:
             return version_label(receipt.get('deliveryVersion'))
         except (OSError,ValueError,TypeError,AttributeError):return ''
 
+    @staticmethod
+    def file_version(source):
+        # Display context from an existing, identity-matched file; never an entitlement.
+        versions=re.findall(r'_([0-9]{1,4}(?:[.][0-9]{1,4}){2})(?:_|[.]txt$)',source.name)
+        return versions[0] if len(versions)==1 else ''
+
     def query(self,vin):
         groups={}
         for row in self.rows:
@@ -128,6 +135,7 @@ class Inventory:
             result.append(dict(scope=scope,product=product,label=self.products[product]['label'] if product else '历史未配置包型',
                 enhancementId=p['enhancementId'],author=p['authorKeyFingerprint'],state=state,
                 ledgerRows=[r['row'] for r in rows],fileCount=len(files),
+                fileVersions=sorted({self.file_version(f['source']) for f in files}-{''}),
                 deliveryVersion=self.delivery_version(scope,p,stamps),
                 issueStatus=values.get('F','未登记'),activationStatus=values.get('H','未知，不能由码文件推断'),
                 pendingCount=sum(a['state']!='matched' for a in pending)))
@@ -156,8 +164,11 @@ def query_text(result, technical=False, selection=''):
         if r['state']=='registered' and r['issueStatus'] not in ('已签发',''):
             status=r['issueStatus']+' · 已登记'
         lines.append(r['label']+'  |  最近交付版本：'+(r.get('deliveryVersion') or '未记录')+'  |  '+status+'  |  激活：'+r['activationStatus'])
+        lines.append('本地原码文件标注版本：'+('、'.join(r.get('fileVersions',[])) or '未标注')+'；文件：'+str(r['fileCount'])+'份。')
     if selection and result['records']:
         lines.append('交付版本不代表车端已验证；同一包型的稳定ID授权可沿用原码。')
+    if result['records']:
+        lines.append('原码文件版本仅说明本机已有资料，不代表各版本软件包通用或已实车通过。')
     lines+=list(dict.fromkeys(result['warnings']))
     if technical:
         lines+=['','—— 技术详情 ——','按VIN＋增强ID＋作者身份匹配；本次只读解析，未重新验码。']

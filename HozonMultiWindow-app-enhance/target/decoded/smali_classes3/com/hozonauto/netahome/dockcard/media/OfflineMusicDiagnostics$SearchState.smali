@@ -22,7 +22,7 @@
 .method constructor <init>([I)V
     .registers 2
 
-    .line 201
+    .line 304
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     invoke-virtual {p1}, [I->clone()Ljava/lang/Object;
@@ -41,12 +41,12 @@
 .method fields()Ljava/lang/String;
     .registers 5
 
-    .line 203
+    .line 306
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 204
+    .line 307
     const/4 v1, 0x0
 
     :goto_6
@@ -62,7 +62,7 @@
 
     move-result-object v2
 
-    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$600()[Ljava/lang/String;
+    invoke-static {}, Lcom/hozonauto/netahome/dockcard/media/OfflineMusicDiagnostics;->access$2000()[Ljava/lang/String;
 
     move-result-object v3
 
@@ -88,7 +88,7 @@
 
     goto :goto_6
 
-    .line 205
+    .line 308
     :cond_2b
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 

@@ -1,0 +1,14 @@
+{
+  "directory": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\car1-paused-multiwindow-20261110T134854",
+  "pidBefore": "27122",
+  "pidAfter": "27122",
+  "pidUnchanged": true,
+  "mountedSha256": "7ca72d5284ca66f575f191f2b86cc6e1281ce9f02575fe4f0adc758fcf46df65",
+  "matchesV215": true,
+  "deviceWrites": false,
+  "readOnly": true,
+  "oldIncorrectTarget": "com.hozonauto.netahome",
+  "oldDirectory": "car1-paused-netease-20261110T130052",
+  "oldEvidenceDoesNotProveTargetProcess": true,
+  "lyricEventChainProven": false
+}

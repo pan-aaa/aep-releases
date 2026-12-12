@@ -1,13 +1,20 @@
 {
   "schemaVersion": 1,
   "maintenanceRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance",
-  "stagingRoot": "E:/muwindown/.work/package-staging",
+  "stagingRoot": "E:/muwindown/.work/build",
+  "stagingLayout": "package-batch-v1",
+  "stagingPackages": {
+    "full": "l131-full",
+    "sr-sample": "l131-sr",
+    "music-enhancement": "l131-music"
+  },
+  "minimumFreeBytes": 8589934592,
   "ledgerLocationFile": "E:\\muwindown\\发码中心\\台账位置.json",
   "ledgerWorkRoot": "E:\\muwindown\\.work\\package-operations-workbook-20261125",
-  "registerScript": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\register-profile-validation.mjs",
+  "registerScript": "E:\\muwindown\\发码中心\\程序\\register-profile-validation.mjs",
   "registerScriptSha256": "0a52cd0924b594514aacb917ff2ddd2f312be2d14cbf41c61a182d2b20f720ce",
-  "node": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
-  "python": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "node": "C:\\Users\\W\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\node\\bin\\node.exe",
+  "python": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
   "supportedTargets": [
     {
       "target": "ep32-2.0.0",
@@ -18,15 +25,15 @@
   "boundary": "Current target only; original profile/review/isolation/producer/final gates unchanged. No automatic approval or payload deletion.",
   "ledgerTools": [
     {
-      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\register-profile-validation.mjs",
+      "path": "E:\\muwindown\\发码中心\\程序\\register-profile-validation.mjs",
       "sha256": "0a52cd0924b594514aacb917ff2ddd2f312be2d14cbf41c61a182d2b20f720ce"
     },
     {
-      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\profile-collection-ledger.mjs",
+      "path": "E:\\muwindown\\发码中心\\程序\\profile-collection-ledger.mjs",
       "sha256": "c903221e5c975ce3be58f7e4181b828311c66282da3f75d35609153168e8dc51"
     },
     {
-      "path": "E:\\muwindown\\.work\\package-operations-workbook-20261125\\profile_collection_links.py",
+      "path": "E:\\muwindown\\发码中心\\程序\\profile_collection_links.py",
       "sha256": "cd32666664342399ccfe67623473941c4281577561079fc72a9a517507514735"
     }
   ],

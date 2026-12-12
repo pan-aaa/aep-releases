@@ -13,25 +13,25 @@
       "successfulAt": "2026-11-26T12:21:33.011319+08:00",
       "artifacts": [
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\full\\multiwindow-full-05.33.33-20261126-110456882.apk",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261126-110456882.apk",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\full-20261126\\out\\multiwindow-full-05.33.33-20261126-110456882.apk",
           "size": 207546374,
           "sha256": "169157cfdc0c6efe47955153a8991232dc858acc2b0e7f909c92e8bfb1dd77cd"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\full\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1126-1108.aep",
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.3.1/full/多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1126-1108.aep",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\full-20261126\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1126-1108.aep",
           "size": 207577198,
           "sha256": "ccd413cb3cb96f6bf5be19b431a51e7234697243c2b75adf083cf2961d980564"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\full\\multiwindow-full-05.33.33-20261126-110456882.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261126-110456882.json",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\full-20261126\\out\\multiwindow-full-05.33.33-20261126-110456882.json",
           "size": 2185313,
           "sha256": "1904238c928d8fe8298f9789b82192bf76d1c4a81cfd374310b4f204ea4ce0c5"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\full\\multiwindow-full-05.33.33-20261126-110456882.aep.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261126-110456882.aep.json",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\full-20261126\\out\\multiwindow-full-05.33.33-20261126-110456882.aep.json",
           "size": 1233,
           "sha256": "36215269adb16b32095c6ca4ecd5d030dfeeeb4492aaa8b36c7a633ae9ebcfd6"
@@ -59,25 +59,25 @@
       "successfulAt": "2026-11-25T11:51:31.0036714+08:00",
       "artifacts": [
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.aep.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.aep.json",
           "source": "E:\\muwindown\\.work\\sr-sample-20261125\\writer\\project\\out\\multiwindow-sr-sample-05.33.33-20261125-090920637.aep.json",
           "size": 1276,
           "sha256": "8bb837eee765e11e566f0e81e5637fc08e5347ef9d0bb883228776ac6500fe50"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.apk",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.apk",
           "source": "E:\\muwindown\\.work\\sr-sample-20261125\\writer\\project\\out\\multiwindow-sr-sample-05.33.33-20261125-090920637.apk",
           "size": 207104006,
           "sha256": "b7c0f3c79d9ee6e14c7c074a91b72b28d1cd22d13155a136499feadf8cc5f1dc"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\sr\\multiwindow-sr-sample-05.33.33-20261125-090920637.json",
           "source": "E:\\muwindown\\.work\\sr-sample-20261125\\writer\\project\\out\\multiwindow-sr-sample-05.33.33-20261125-090920637.json",
           "size": 2145735,
           "sha256": "da5eb079df59076c9313081490c772d7c5b0f6f35df84bfca97e0ac89def03a8"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\sr\\多窗口桌面 SR 增强（内部样包）-哪吒 L（EP32）-V1.3.1-2026-1125-0909.aep",
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.3.1/sr/多窗口桌面-哪吒 L（EP32）-V1.3.1-SR增强-2026-1125-0909.aep",
           "source": "E:\\muwindown\\.work\\sr-sample-20261125\\writer\\project\\out\\多窗口桌面 SR 增强（内部样包）-哪吒 L（EP32）-V1.3.1-2026-1125-0909.aep",
           "size": 207108812,
           "sha256": "089717937b020c270ce371be7afa90df1606d1643cf0980d17f2448d633c6aa0"
@@ -105,25 +105,25 @@
       "successfulAt": "2026-11-26T10:23:37.556678+08:00",
       "artifacts": [
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.apk",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.apk",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\music-enhancement-20261126\\out\\multiwindow-music-enhancement-05.33.33-20261126-091503145.apk",
           "size": 207480838,
           "sha256": "bfcbfea19b147461a54529a4694ea51f1ad8ff9b24fdcb71807d54bc21deb90e"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\music\\多窗口桌面音乐增强-哪吒 L（EP32）-V1.3.1-2026-1126-0919.aep",
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.3.1/music/多窗口桌面-哪吒 L（EP32）-V1.3.1-音乐增强-2026-1126-0919.aep",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\music-enhancement-20261126\\out\\多窗口桌面音乐增强-哪吒 L（EP32）-V1.3.1-2026-1126-0919.aep",
           "size": 207486049,
           "sha256": "f2b45d002180888e665367045f842e800cc282696f10c020335ceeed66fd7137"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.json",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\music-enhancement-20261126\\out\\multiwindow-music-enhancement-05.33.33-20261126-091503145.json",
           "size": 2181664,
           "sha256": "24a457ab47c46aa1ad92566644971874781c98d0be70aebfbd78a5fa12aaf156"
         },
         {
-          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.aep.json",
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\music\\multiwindow-music-enhancement-05.33.33-20261126-091503145.aep.json",
           "source": "E:\\muwindown\\.work\\profile-validation-20261126\\outputs\\music-enhancement-20261126\\out\\multiwindow-music-enhancement-05.33.33-20261126-091503145.aep.json",
           "size": 1276,
           "sha256": "30ab59883cfe77abae1dd7bafc0887b42fbadec69933defffdf9361ec4f9586e"
@@ -138,12 +138,685 @@
         "sha256": "c095ed437c409a104e8651ee2dc571bac25a80d0073dbd50ffd5ef8227c6ead5"
       },
       "seedFromAcceptedCentralMaps": true
+    },
+    {
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "profile": "music-enhancement",
+      "buildId": "multiwindow-music-revision-1.2.1-20261129-050000",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-revision-1.2.1-20261129-050000.aep.json",
+          "sha256": "277aa990be87d62a4534ddc39c8b3ebed96a1478c73fcb9fe172cb8abadbb1d8",
+          "size": 1273,
+          "source": "E:\\muwindown\\.work\\music-revision\\package-output\\music-enhancement-workspace\\out\\multiwindow-music-revision-1.2.1-20261129-050000.aep.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-revision-1.2.1-20261129-050000.apk",
+          "sha256": "b375e77af85e7b9914252131c5be4f93aa96ebd62670c1eda69a7231438c81bf",
+          "size": 188738264,
+          "source": "E:\\muwindown\\.work\\music-revision\\package-output\\music-enhancement-workspace\\out\\multiwindow-music-revision-1.2.1-20261129-050000.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-revision-1.2.1-20261129-050000.json",
+          "sha256": "81ab6bc0b3a484f0f5f1a0beadc4c3401f9971a3882dd08909c644cb21892c41",
+          "size": 2370520,
+          "source": "E:\\muwindown\\.work\\music-revision\\package-output\\music-enhancement-workspace\\out\\multiwindow-music-revision-1.2.1-20261129-050000.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\多窗口桌面-哪吒 L（EP32）-V1.2.1音乐增强修订-2026-1129-0500.aep",
+          "sha256": "c3d978b1ff1838a8f8a46d1e4241f5e08780332fd5ef3110eafacbbd0345963a",
+          "size": 188742648,
+          "source": "E:\\muwindown\\.work\\music-revision\\package-output\\music-enhancement-workspace\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1音乐增强修订-2026-1129-0500.aep"
+        }
+      ],
+      "ledgerSha256AtCommit": "5ff0ecb2cb1f697f9d7a2ddc77167ee4b6d14b05c700512e1d33713c882a9f94",
+      "accepted": true,
+      "successfulAt": "2026-11-29T09:08:28.683+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "profile": "full",
+      "buildId": "multiwindow-full-stock30814-20261128-071501",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261128-071501.apk",
+          "size": 188810518,
+          "sha256": "51bebad49ca7dd47fbbba6990ccb54742c7938b6d9cd1fb4b94a6e3558be6a92",
+          "source": "E:\\muwindown\\.work\\oldfullpkg2\\output\\full-collection-workspace\\out\\multiwindow-full-stock30814-20261128-071501.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1 完整增强技术候选-3.08.14.1910.9231940.P-2026-1128-1434.aep",
+          "size": 188814919,
+          "sha256": "c3936bf1e09a27bca13b6bcecec0c9fae76441ba9ce13cfbaa8c9b83ff78013a",
+          "source": "E:\\muwindown\\.work\\oldfullpkg2\\output\\full-collection-workspace\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1 完整增强技术候选-3.08.14.1910.9231940.P-2026-1128-1434.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261128-071501.json",
+          "size": 2373979,
+          "sha256": "134467358164641c24765b1d7d2f55d80d3f063826ca1bfc863414bd2aeff904",
+          "source": "E:\\muwindown\\.work\\oldfullpkg2\\output\\full-collection-workspace\\out\\multiwindow-full-stock30814-20261128-071501.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261128-071501.aep.json",
+          "size": 1280,
+          "sha256": "d7304ccade2a7045be09323e68a3d2ea1e2743326293211b7a13d622449257dc",
+          "source": "E:\\muwindown\\.work\\oldfullpkg2\\output\\full-collection-workspace\\out\\multiwindow-full-stock30814-20261128-071501.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "330f55e7101c5632f7b229480b38b79a43b57fd3939d94945c719cb985f657c4",
+      "accepted": true,
+      "successfulAt": "2026-11-28T21:20:32.612+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "profile": "sr-sample",
+      "buildId": "multiwindow-sr-stock30814-20261128-071500",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261128-071500.apk",
+          "size": 188368150,
+          "sha256": "589f3740ea0b989ff9a0e22907f6bda76b8ca46a7ff078de78adc29b59e19a1f",
+          "source": "E:\\muwindown\\.work\\oldsrpkg2\\output\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261128-071500.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\多窗口桌面-哪吒 L（EP32）-V1.2.1 SR增强技术候选-3.08.14.1910.9231940.P-2026-1128-1301.aep",
+          "size": 188372533,
+          "sha256": "42d5f58e6614fc7774ca0808c72469c24c6751b520e44341d8c27dfa52b5b8c9",
+          "source": "E:\\muwindown\\.work\\oldsrpkg2\\output\\sr-sample-workspace\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1 SR增强技术候选-3.08.14.1910.9231940.P-2026-1128-1301.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261128-071500.json",
+          "size": 2333048,
+          "sha256": "5f40048aba6e6c131677d2792a3287e476f6b725cc314b7176a113726b0f5476",
+          "source": "E:\\muwindown\\.work\\oldsrpkg2\\output\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261128-071500.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261128-071500.aep.json",
+          "size": 1284,
+          "sha256": "861d546e4c4f4cc4c307571508d5350638f514f7ab126765ce99f18e99072f72",
+          "source": "E:\\muwindown\\.work\\oldsrpkg2\\output\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261128-071500.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "996dd1e01d3fe8db5a05970c6762f27f9b8e2ab5a44cb1469ab6a3c03a96a76e",
+      "accepted": true,
+      "successfulAt": "2026-11-28T22:52:40.244+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "profile": "music-enhancement",
+      "buildId": "multiwindow-music-stock30814-20261128-052605",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261128-052605.apk",
+          "size": 188738264,
+          "sha256": "03606feb2e2c1ee050c7b099e2893d05d6e3154456681a1e2ebf455668af4108",
+          "source": "E:\\muwindown\\.work\\oldpkg\\output\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261128-052605.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\多窗口桌面-哪吒 L（EP32）-V1.2.1音乐增强技术候选-3.08.14.1910.9231940.P-2026-1128-0754.aep",
+          "size": 188742663,
+          "sha256": "59ab98784601b768a981bdce3e855cbb3872f2d186be9040a2cae876eda86b8c",
+          "source": "E:\\muwindown\\.work\\oldpkg\\output\\music-enhancement-workspace\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1音乐增强技术候选-3.08.14.1910.9231940.P-2026-1128-0754.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261128-052605.json",
+          "size": 2368605,
+          "sha256": "05f72754f8e0929c59658b5051c4df8dfd340a6923a2fd43b1a1cdca6a78b44b",
+          "source": "E:\\muwindown\\.work\\oldpkg\\output\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261128-052605.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261128-052605.aep.json",
+          "size": 1298,
+          "sha256": "bc01972b2b9bf977b8703bbb2f678f830ec3b81bf7a336a79f8b8348f55824e3",
+          "source": "E:\\muwindown\\.work\\oldpkg\\output\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261128-052605.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "a0c60432c15b2a61ae9b2b7c1c8aa1ba413a0a4c660720b7d0788a01cd91ccd8",
+      "accepted": true,
+      "successfulAt": "2026-11-28T10:53:17.831+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+        "target": "stock-30814"
+      },
+      "profile": "music-enhancement",
+      "buildId": "multiwindow-music-stock30814-20261130-153602",
+      "enhancementId": "com.hozonauto.multiwindow.music-enhancement",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261130-153602.apk",
+          "sha256": "d4cbf2115169f833bdf1845ef2c897ac49dc14f53ffd8a256fc0396639c79fc1",
+          "size": 188738264,
+          "source": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261130-153602.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261130-153602.json",
+          "sha256": "f47aa9e810c85fb8cacc70a74dfddd0d4253b27b008b44eff0d7e5771406346d",
+          "size": 2369568,
+          "source": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261130-153602.json"
+        },
+        {
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.2.1/music/多窗口桌面-哪吒 L（EP32）-V1.2.1-音乐增强-2026-1130-1536.aep",
+          "sha256": "558dfe79b22eda419aa7ad81e32a2597b0cd8629d427b11bbb209a888f9bd2c7",
+          "size": 188742569,
+          "source": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\out\\多窗口桌面-哪吒 L（EP32）-音乐增强-2026-1130-1536.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\music\\multiwindow-music-stock30814-20261130-153602.aep.json",
+          "sha256": "437e6fbefa10decdf1bdd3a0c284fbfa60481317b1bb49ae438c8c0ea4d744ce",
+          "size": 1257,
+          "source": "E:\\muwindown\\.work\\r121\\music-enhancement-workspace\\out\\multiwindow-music-stock30814-20261130-153602.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "8d0c56a9d4ab0d975cdf9348867008c3f307e2bb5c09686aeddf5e04ef0c60d5",
+      "accepted": true,
+      "successfulAt": "2026-11-30T18:33:53.054885+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+        "target": "stock-30814"
+      },
+      "profile": "sr-sample",
+      "buildId": "multiwindow-sr-stock30814-20261130-153601",
+      "enhancementId": "com.hozonauto.multiwindow.sr-sample",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261130-153601.apk",
+          "sha256": "49f3dcf7ecff0f898792e071ac9faf1432b0f5250428c60d272f32b93e707398",
+          "size": 188384534,
+          "source": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261130-153601.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261130-153601.json",
+          "sha256": "15159e0418f63d46d8acb4c70635a8da134d9b0b76fba9bd5cfa533cec97c23d",
+          "size": 2335405,
+          "source": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261130-153601.json"
+        },
+        {
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.2.1/sr/多窗口桌面-哪吒 L（EP32）-V1.2.1-SR增强-2026-1130-1536.aep",
+          "sha256": "51288b6aa63e74c5d8666cd74df53f2940143673e7fc249a32e3083431d1cd50",
+          "size": 188388829,
+          "source": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\out\\多窗口桌面-哪吒 L（EP32）-SR增强-2026-1130-1536.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\sr\\multiwindow-sr-stock30814-20261130-153601.aep.json",
+          "sha256": "9480d860e48149cde1774f4d3e45efebaf37a224a09e473f98cd4eafe33ccd4b",
+          "size": 1242,
+          "source": "E:\\muwindown\\.work\\r121\\sr-sample-workspace\\out\\multiwindow-sr-stock30814-20261130-153601.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "7d0534843f9845f7fae33adc096c76630c4ebf4aa8a64ac5725dc837aed77fc4",
+      "accepted": true,
+      "successfulAt": "2026-11-30T19:05:29.126397+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e",
+        "target": "stock-30814"
+      },
+      "profile": "full",
+      "buildId": "multiwindow-full-stock30814-20261130-153600",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261130-153600.apk",
+          "sha256": "757648e4cca4cd982d568a9c819365788fc07a225a95741de339e4dbc6ebcdcb",
+          "size": 188826902,
+          "source": "E:\\muwindown\\.work\\r121\\full-workspace\\out\\multiwindow-full-stock30814-20261130-153600.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261130-153600.json",
+          "sha256": "4944dcce70335c12c2cbe047c66b5d1a3a54bf552a336ebe3691e7eda486d217",
+          "size": 2376492,
+          "source": "E:\\muwindown\\.work\\r121\\full-workspace\\out\\multiwindow-full-stock30814-20261130-153600.json"
+        },
+        {
+          "path": "E:/muwindown/HozonMultiWindow-app-enhance/out/1.2.1/full/多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1130-1536.aep",
+          "sha256": "69f584895e5b8337e09869629c9c3b59e442726908f00b9e9e22a0c933c8f616",
+          "size": 188831279,
+          "source": "E:\\muwindown\\.work\\r121\\full-workspace\\out\\多窗口桌面-哪吒 L（EP32）-套餐一（色带+三方音源及歌词）-2026-1130-1536.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261130-153600.aep.json",
+          "sha256": "01727e91fde413e9715d9f2895bdedbf31ade04a352169db77da23ab6fe7ebdf",
+          "size": 1269,
+          "source": "E:\\muwindown\\.work\\r121\\full-workspace\\out\\multiwindow-full-stock30814-20261130-153600.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "cd061582d36662bf22ddf965978d45695e2f05206d1be95230ce4790cc0b1eef",
+      "accepted": true,
+      "successfulAt": "2026-11-30T19:17:46.389706+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "target": "ep32-2.0.0",
+        "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+      },
+      "profile": "full",
+      "buildId": "multiwindow-full-05.33.33-20261130-204000000",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261130-204000000.apk",
+          "sha256": "f4d21234e50cb8a9c6ab5596c8fed9e922b987e6cd8e83fcdbbe40c023cb7087",
+          "size": 207546374,
+          "source": "E:\\muwindown\\.work\\f131\\full-workspace\\out\\multiwindow-full-05.33.33-20261130-204000000.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261130-204000000.json",
+          "sha256": "b958417123fa66c32a36362cf032d6c528853fea6bce5ce79031e36d9418dcc4",
+          "size": 2185839,
+          "source": "E:\\muwindown\\.work\\f131\\full-workspace\\out\\multiwindow-full-05.33.33-20261130-204000000.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1130-2040.aep",
+          "sha256": "fbca98b176f9a757219ede4c93932408ffb6abb34173d8824202d89b63da9732",
+          "size": 207577534,
+          "source": "E:\\muwindown\\.work\\f131\\full-workspace\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1130-2040.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261130-204000000.aep.json",
+          "sha256": "dbe1669c844d48cfd6a3da979a03e8a895530a36442a88a589db31e25406a3dc",
+          "size": 1237,
+          "source": "E:\\muwindown\\.work\\f131\\full-workspace\\out\\multiwindow-full-05.33.33-20261130-204000000.aep.json"
+        }
+      ],
+      "ledgerSha256AtCommit": "32c3118421ec8c9501f786ea8b7bc51203ba1e816752e5442f691f3c3bdcfe28",
+      "accepted": true,
+      "successfulAt": "2026-11-30T23:24:30.756295+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": []
+    },
+    {
+      "baseTarget": {
+        "target": "stock-30814",
+        "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+      },
+      "profile": "full",
+      "buildId": "multiwindow-full-stock30814-20261202-214124",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261202-214124.apk",
+          "size": 188843286,
+          "sha256": "8ce45da2230cfe81478d9b5165e7b522e2ab3494eb6302d010c083c819c8bbc5",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261202-214124.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1202-2141.aep",
+          "size": 188847663,
+          "sha256": "96bd2a4bc02d117335dbad657da759c2cf7877a12aa4fd123a4f4a8d74ef0632",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-套餐一（色带+三方音源及歌词）-2026-1202-2141.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261202-214124.json",
+          "size": 2376666,
+          "sha256": "605033280454bec5f0253414d36a626f1bd29b7d7b69a2cb903a6bc4461cdbf2",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261202-214124.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261202-214124.aep.json",
+          "size": 1269,
+          "sha256": "07bd8a2b1453f4e76b047200ac57cea65e7388c56661ed7b3c44938f02ab8f8c",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261202-214124.aep.json"
+        }
+      ],
+      "accepted": true,
+      "successfulAt": "2026-12-03T01:17:16.399581+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\121-full-mainline-artifact-acceptance.json",
+        "sha256": "72ec155d6b080f78dd0580e6fcc43714b481a74c57a9c2deb06c99327eacc70b"
+      },
+      "ledgerSha256AtCommit": "70b10d0954530839a967e5f65d565203eaeb79d8a810c505f2c6a550cbe3f36f",
+      "externalNameLocator": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\l-full-current-name-locator.json"
+    },
+    {
+      "baseTarget": {
+        "target": "ep32-2.0.0",
+        "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+      },
+      "profile": "full",
+      "buildId": "multiwindow-full-05.33.33-20261203-072224",
+      "enhancementId": "com.hozonauto.multiwindow",
+      "artifacts": [
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261203-072224.apk",
+          "size": 207562758,
+          "sha256": "53a7074120afe4dd1d46548abd2fe5393af57f352d2a5abf05619a59bb07eb80",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261203-072224.apk"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1203-0722.aep",
+          "size": 207593580,
+          "sha256": "bee8ad3d1aea470ee0b002262498b21f43dfdeecbe0ebf5e5d228b6481d0587d",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1203-0722.aep"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261203-072224.json",
+          "size": 2186203,
+          "sha256": "a593403069842eab86824d7c2037236e13778aac5f6a2974d9c270104670dd9c",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261203-072224.json"
+        },
+        {
+          "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261203-072224.aep.json",
+          "size": 1230,
+          "sha256": "7c8d93682310a0157242826f3b55b37bf750a828a458a54f4d0aef9568829fc4",
+          "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261203-072224.aep.json"
+        }
+      ],
+      "accepted": true,
+      "successfulAt": "2026-12-03T08:20:26.275614+08:00",
+      "archiveRestoreVerified": false,
+      "baselineAssessed": false,
+      "activeBaseline": false,
+      "activeConsumers": [],
+      "reception": {
+        "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\131-full-mainline-artifact-acceptance.json",
+        "sha256": "bfbfc75c9be04a8c13224e1cfb8424ea86c8e01e30a0be4fab03024b9e31e300"
+      },
+      "ledgerSha256AtCommit": "a12ab82d0874e9c5a749a5749e9caa071747495a701ea2daa0096a7a562d85b8",
+      "externalNameLocator": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\l-full-current-name-locator.json"
+    }
+  ,
+{
+  "baseTarget": {
+    "target": "stock-30814",
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  },
+  "profile": "full",
+  "buildId": "multiwindow-full-stock30814-20261204-153845",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261204-153845.apk",
+      "size": 188843286,
+      "sha256": "54f2a002a081a7d400ee6b81418a4a4a73ada61d7242d1dfd82a7d8d163bebb8",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261204-153845.apk"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1204-1538.aep",
+      "size": 188848411,
+      "sha256": "aebeb88df3031ef1ce88c26ac518f63d8433011c854bfde230a6b90f3254a827",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.2.1-2026-1204-1538.aep"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261204-153845.json",
+      "size": 2376469,
+      "sha256": "17aa31e22ba7a8e8f962bf611a8226d7bcd348891535224a4fea352661faa3e5",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261204-153845.json"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261204-153845.aep.json",
+      "size": 1232,
+      "sha256": "3a85d1a35a2405a625447761c2e7a15c1e710f88016c62ebf5d4518a6f831a98",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261204-153845.aep.json"
     }
   ],
+  "accepted": true,
+  "successfulAt": "2026-12-04T18:40:00.551067+08:00",
+  "archiveRestoreVerified": false,
+  "baselineAssessed": false,
+  "activeBaseline": false,
+  "activeConsumers": [],
+  "reception": {
+    "path": "E:\\muwindown\\.work\\desktop-statusbar-parity\\control\\full\\121-20261204-mainline-artifact-acceptance.json",
+    "sha256": "1b751c5d311dc095ae56d8cc5a5c74db752b2d914d1f322e84f9ee3148581d16"
+  },
+  "ledgerSha256AtCommit": "9a7a2a143cfd419dbf8cd10c4f6249f7f263b988f06ebd9a6ca077bf2397d18b"
+}
+,
+{
+  "baseTarget": {
+    "target": "stock-30814",
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  },
+  "profile": "full",
+  "buildId": "multiwindow-full-stock30814-20261206-113449-diagnostic",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-113449-diagnostic.apk",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-113449-diagnostic.apk",
+      "size": 188843286,
+      "sha256": "4e788a83571865c00d400d2976452097f8a78eb0710155cf7c328e1d872edcce",
+      "kind": "APK"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面诊断测试-哪吒 L（EP32）-V1.2.1-2026-1206-1134.aep",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面诊断测试-哪吒 L（EP32）-V1.2.1-2026-1206-1134.aep",
+      "size": 188848633,
+      "sha256": "63f3a1f98148fa76cdb1b8daca58cb32ff4b0c7109052bb2965bf9d28dcdfb47",
+      "kind": "AEP"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-113449-diagnostic.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-113449-diagnostic.json",
+      "size": 2377077,
+      "sha256": "62f80092e2da2a25973e7fee64a7e2a36d39e9e1558d182652dfbef9a53f57ce",
+      "kind": "JSON"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-113449-diagnostic.aep.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-113449-diagnostic.aep.json",
+      "size": 1255,
+      "sha256": "ca7a1a5855e4b498a4b12bdaff9a114dc5a1b601e6142e6802bd5d9c7ef26967",
+      "kind": "AEPJSON"
+    }
+  ],
+  "accepted": false,
+  "successfulAt": "2026-12-06T12:41:36.814894+08:00",
+  "archiveRestoreVerified": false,
+  "baselineAssessed": false,
+  "activeBaseline": false,
+  "activeConsumers": [],
+  "reception": {
+    "path": "E:\\muwindown\\日志\\分析\\车模灯效\\实施准备\\121诊断出包-20261206-historical-binding-successor\\execution-delivery.json",
+    "sha256": "be89e12f07e9ed7eca3227956805f45c351a91a8490adaa7157886af65e5f187"
+  },
+  "ledgerSha256AtCommit": "1330bf91087af1292e70f75eca5023e8e5dedd17de91b8b189770c5ecd2b1fdf",
+  "runtimeVerified": false,
+  "ARTVerified": false,
+  "vehicleTested": false,
+  "installed": false,
+  "published": false,
+  "renderFunctionImplemented": false,
+  "diagnosticTransport": "MWEnhance-logcat-v1",
+  "diagnosticDefaultEnabled": true,
+  "displayEnabled": false,
+  "rgb": null,
+  "testOnly": true
+}
+,
+{
+  "baseTarget": {
+    "target": "ep32-2.0.0",
+    "stockApkSha256": "28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811"
+  },
+  "profile": "full",
+  "buildId": "multiwindow-full-05.33.33-20261206-155856",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261206-155856.apk",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261206-155856.apk",
+      "size": 207562758,
+      "sha256": "0525921c4859d7ead2a1009669e8501d13a839a0de1a74659d9e63ea782f762a",
+      "kind": "APK"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261206-155856.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261206-155856.json",
+      "size": 2186127,
+      "sha256": "c5387ebe9845ea71a90ca71208269022c6468a720025da46a773890feca59a9e",
+      "kind": "JSON"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\multiwindow-full-05.33.33-20261206-155856.aep.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-05.33.33-20261206-155856.aep.json",
+      "size": 1234,
+      "sha256": "87f3586d000c76ae50bde73727ffb23324691fda61b33588d2fb064f33ffce0a",
+      "kind": "AEPJSON"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.3.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1206-1558.aep",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面-哪吒 L（EP32）-V1.3.1-2026-1206-1558.aep",
+      "size": 207594327,
+      "sha256": "aff322dbea809eb72a973329d7df0e4a472fa18b310523cebfb3e1de8c3e5b73",
+      "kind": "AEP"
+    }
+  ],
+  "accepted": false,
+  "successfulAt": "2026-12-06T17:15:30.627419+08:00",
+  "archiveRestoreVerified": false,
+  "baselineAssessed": false,
+  "activeBaseline": false,
+  "activeConsumers": [],
+  "reception": {
+    "path": "E:\\muwindown\\日志\\分析\\L实施准备\\131出包准备\\131-execution-terminal.multiwindow-full-05.33.33-20261206-155856.json",
+    "sha256": "203e4d2daef543606ee93a3640eb7fd20c83be30aa603d8b95304aa291d52d43"
+  },
+  "ledgerSha256AtCommit": "0d21ccccecc043ad8949313c16db255d5eaac6d8c4067920324c7345c9b4b366",
+  "runtimeVerified": false,
+  "ARTVerified": false,
+  "vehicleTested": false,
+  "installed": false,
+  "published": false,
+  "diagnosticTransport": "MWEnhance-logcat-v1",
+  "acceptedScope": "original131+counter26/r3+lane",
+  "newSenderAdded": false,
+  "faultALinkageAdded": false,
+  "testOnly": true
+}
+,
+{
+  "baseTarget": {
+    "target": "stock-30814",
+    "stockApkSha256": "2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e"
+  },
+  "profile": "full",
+  "buildId": "multiwindow-full-stock30814-20261206-174037-diagnostic",
+  "enhancementId": "com.hozonauto.multiwindow",
+  "artifacts": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-174037-diagnostic.apk",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-174037-diagnostic.apk",
+      "size": 188876054,
+      "sha256": "b3d3f6f11993c682f8a0c7c277b149c081fb2786ba8f902044ec95cc6d280dd3",
+      "kind": "APK"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1206-1740.aep",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\多窗口桌面诊断测试-哪吒 L（EP32）-V1.2.1-2026-1206-1740.aep",
+      "size": 188881402,
+      "sha256": "4b836e081679574d5615065fe5a47ce68c57efa513b9645634fc3514dc53ab83",
+      "kind": "AEP"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-174037-diagnostic.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-174037-diagnostic.json",
+      "size": 2381294,
+      "sha256": "68da9c3994e9fa715f8a9fa7efe12de88a3fe877c2d680ebf169b61b3deea3ca",
+      "kind": "JSON"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\1.2.1\\full\\multiwindow-full-stock30814-20261206-174037-diagnostic.aep.json",
+      "source": "E:\\muwindown\\HozonMultiWindow-app-enhance\\out\\multiwindow-full-stock30814-20261206-174037-diagnostic.aep.json",
+      "size": 1247,
+      "sha256": "ea9c6ec865c114fa1a5e2b493d0a64a8bfff5aff57585d7005c683a81d75c09b",
+      "kind": "AEPJSON"
+    }
+  ],
+  "accepted": false,
+  "successfulAt": "2026-12-06T18:30:41.243193+08:00",
+  "archiveRestoreVerified": false,
+  "baselineAssessed": false,
+  "activeBaseline": false,
+  "activeConsumers": [],
+  "reception": {
+    "path": "E:\\muwindown\\日志\\分析\\L实施准备\\121联动修复-20261206\\mainline-final-test-acceptance.json",
+    "sha256": "c77bceba30427028c8c553c7a706c556a446ed8ea276248d168103c4ed3d5199"
+  },
+  "ledgerSha256AtCommit": "cae3bd88f50a11750e449c59ed44e365fd3a0ccfb35cf728b92f3c993f830baf",
+  "runtimeVerified": false,
+  "ARTVerified": false,
+  "vehicleTested": false,
+  "installed": false,
+  "published": false,
+  "renderFunctionImplemented": false,
+  "diagnosticTransport": "MWEnhance-logcat-v1",
+  "diagnosticDefaultEnabled": true,
+  "displayEnabled": false,
+  "rgb": null,
+  "acceptedScope": "A-only fault identity and manual page repair; B/C paused; legacy senders unchanged",
+  "newSenderAdded": false,
+  "BCPaused": true,
+  "historicalSixHostSnapshotsUnchanged": false,
+  "authorizedHistoricalOverlays": [
+    "smali_classes3/com/hozonauto/sr/unity/data/EnvironmentData.smali",
+    "smali_classes3/com/hozonauto/sr/util/SrUnityHelper.smali"
+  ],
+  "testOnly": true
+}
+],
   "currentByTargetProfile": {
-    "ep32-2.0.0@28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811|full|com.hozonauto.multiwindow": "multiwindow-full-05.33.33-20261126-110456882",
     "ep32-2.0.0@28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811|sr-sample|com.hozonauto.multiwindow.sr-sample": "multiwindow-sr-sample-05.33.33-20261125-090920637",
-    "ep32-2.0.0@28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811|music-enhancement|com.hozonauto.multiwindow.music-enhancement": "multiwindow-music-enhancement-05.33.33-20261126-091503145"
+    "ep32-2.0.0@28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811|music-enhancement|com.hozonauto.multiwindow.music-enhancement": "multiwindow-music-enhancement-05.33.33-20261126-091503145",
+    "ep32-2.0.0@28f517575a421f21753a8f26acd103cbffd86be9dc2fa1b2b9d038aa8e3e3811|full|com.hozonauto.multiwindow": "multiwindow-full-05.33.33-20261130-204000000",
+    "stock-30814@2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e|music-enhancement|com.hozonauto.multiwindow.music-enhancement": "multiwindow-music-stock30814-20261130-153602",
+    "stock-30814@2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e|full|com.hozonauto.multiwindow": "multiwindow-full-stock30814-20261130-153600",
+    "stock-30814@2bed85df75eb28ba3c5402871ae4badcf01a953550bc73218f5e047a52414c6e|sr-sample|com.hozonauto.multiwindow.sr-sample": "multiwindow-sr-stock30814-20261130-153601"
   },
   "boundary": "Seed contains only received current central sets; historical out/baselines require separate assessment. Source paths are immutable history, not active input providers."
 }

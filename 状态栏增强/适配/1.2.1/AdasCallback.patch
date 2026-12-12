@@ -1,0 +1,132 @@
+--- smali_classes2/c/g/d/x0/s/v1.smali
++++ smali_classes2/c/g/d/x0/s/v1.smali
+@@ -52,6 +52,22 @@
+ 
+     iget-object v4, p0, Lc/g/d/x0/s/v1;->e:Ljava/lang/Boolean;
+ 
++    invoke-static {v0, v1}, Lcom/hozonauto/systemui/sr/SrVehicleAdasProducer;->allowRender(Landroid/view/ViewGroup;Ljava/lang/String;)Z
++
++    move-result v5
++
++    if-nez v5, :sr_independent_render_allowed
++
++    return-void
++
++    :sr_independent_render_allowed
++
++    invoke-static {v0, v1, v2, v3, v4}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->applyExtendedSnapshot(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;)Z
++
++    move-result v5
++
++    if-nez v5, :cond_21
++
+     .line 1
+     invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+ 
+@@ -259,7 +275,7 @@
+     .line 8
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v8}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v8}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -292,7 +308,7 @@
+     .line 10
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v12}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v12}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -367,7 +383,7 @@
+     :cond_a
+     iget-object v1, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v1, v8}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v1, v8}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     .line 17
+     :cond_b
+@@ -379,7 +395,7 @@
+     :cond_c
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v12}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v12}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -457,7 +473,7 @@
+     .line 27
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v8}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v8}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -490,7 +506,7 @@
+     .line 29
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v12}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v12}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -568,7 +584,7 @@
+     .line 38
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v8}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v8}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -601,7 +617,7 @@
+     .line 40
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v12}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v12}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto/16 :goto_c
+ 
+@@ -829,7 +845,7 @@
+     .line 50
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v8}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v8}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     goto :goto_c
+ 
+@@ -862,10 +878,24 @@
+     .line 52
+     iget-object v0, v0, Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;->P:Lcom/hozonauto/systemui/statusbar/Clock;
+ 
+-    invoke-virtual {v0, v12}, Landroid/widget/TextClock;->setVisibility(I)V
++    invoke-static {v0, v12}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->setAdasClockVisibility(Landroid/view/View;I)V
+ 
+     :cond_21
+     :goto_c
++    iget-object v0, p0, Lc/g/d/x0/s/v1;->a:Lcom/hozonauto/systemui/statusbar/car/StatusBarWindowView;
++
++    invoke-static {v0}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->refresh(Landroid/view/ViewGroup;)V
++
++    iget-object v1, p0, Lc/g/d/x0/s/v1;->b:Ljava/lang/String;
++
++    iget-object v2, p0, Lc/g/d/x0/s/v1;->c:Ljava/lang/String;
++
++    iget v3, p0, Lc/g/d/x0/s/v1;->d:I
++
++    iget-object v4, p0, Lc/g/d/x0/s/v1;->e:Ljava/lang/Boolean;
++
++    invoke-static {v0, v1, v2, v3, v4}, Lcom/hozonauto/systemui/sr/SrStatusBarViews;->onAdasApplied(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Boolean;)V
++
+     return-void
+ 
+     :sswitch_data_0

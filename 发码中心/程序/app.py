@@ -174,7 +174,7 @@ class Backend:
                     yield self.protocol.Crypto(d)
         finally: self.protocol.subprocess = original
 
-    def inspect(self, path):
+    def inspect(self, path, *, verify_private_key=True):
         with self.session() as crypto:
             h = self.protocol.parse_aep(path,crypto)['metadata']
             profile = load(self.root/'.local/aep/author-profile.json')
@@ -183,11 +183,11 @@ class Backend:
                 # Optional author display fields may change, key and ID may not.
                 if any(h['author'].get(k) != profile['author'].get(k) for k in ('id','publicKey')):
                     raise ValueError('AEP 与原作者资料不一致，停止发码。')
-            key = self.root/'.local/aep/author-private.pem'
-            if not key.is_file(): raise ValueError('缺少原作者私钥，请从自己的受限备份恢复；不能新建作者替代。')
-            # This is a key consistency challenge, never an activation/license frame.
-            challenge = b'OFFLINE-TOOL-KEY-CHECK\0' + os.urandom(32)
-            crypto.verify(der, challenge, crypto.sign(key,challenge))
+            if verify_private_key:
+                key = self.root/'.local/aep/author-private.pem'
+                if not key.is_file(): raise ValueError('缺少原作者私钥，请从自己的受限备份恢复；不能新建作者替代。')
+                challenge = b'OFFLINE-TOOL-KEY-CHECK\0' + os.urandom(32)
+                crypto.verify(der, challenge, crypto.sign(key,challenge))
             return h, digest(der)
 
     def decode(self, code): return self.api.decode_code(code)[1]
@@ -197,6 +197,14 @@ class Backend:
             args = SimpleNamespace(aep=aep,vin=vin,code_file=codefile)
             with contextlib.redirect_stdout(io.StringIO()): self.api.verify(args,crypto)
         return self.decode(codefile.read_text('ascii'))
+
+    def verify_saved(self, vin, enhancement_id, codefile):
+        # Original public-key verification only; no AEP selection or signing operation.
+        with self.session() as crypto:
+            args=SimpleNamespace(aep=None,author_profile=self.root/'.local/aep/author-profile.json',
+                enhancement_id=enhancement_id,vin=vin,code_file=codefile)
+            with contextlib.redirect_stdout(io.StringIO()): self.api.verify(args,crypto)
+        return self.decode(code_bytes(codefile).decode('ascii'))
 
     def issue(self, item, vin, path, license_id, issued_at):
         args = SimpleNamespace(aep=Path(item['aep']),vin=vin,author_key=self.root/'.local/aep/author-private.pem',
@@ -228,6 +236,43 @@ class Service:
         vin=self.backend.normalize(vin)
         return Inventory(self).query(vin)
 
+    def existing_authorization(self, vin, product, version):
+        """Retrieve a verified original file, independently of admission to issue a new code."""
+        from authorization_lookup import Inventory
+        vin=self.backend.normalize(vin);version=version_label(version)
+        definition=configured_products().get(product)
+        if not definition or not definition['stableIdentity'] or definition['activationMode']!='vin':
+            raise ValueError('所选产品不是稳定VIN授权产品，不能取回原码。')
+        author_profile=load(self.root/'.local/aep/author-profile.json')
+        author=digest(self.backend.protocol.b64(author_profile['author']['publicKey'],'author.publicKey'))
+        inventory=Inventory(self);result=inventory.query(vin)
+        matches=[r for r in result['records'] if r['enhancementId']==definition['enhancementId'] and r['author']==author]
+        if len(matches)!=1:
+            raise ValueError('未找到此VIN、包型及原作者的唯一已有授权文件；本操作不会补发或新签。')
+        record=matches[0]
+        if record['state']=='conflict':raise ValueError('原授权资料存在冲突，请先核对；未复制、补发或新签。')
+        files=[f for f in inventory.files if (f['payload']['vin'],f['payload']['enhancementId'],f['payload']['authorKeyFingerprint'])==
+            (vin,definition['enhancementId'],author)]
+        if not files:raise ValueError('已有授权登记，但本机未找到可读取的原码文件；请恢复原文件，本操作不会补发。')
+        files.sort(key=lambda f:(inventory.file_version(f['source'])!=version,not f['source'].is_relative_to(self.store.root),str(f['source'])))
+        original=files[0];path=original['source'];raw=code_bytes(path)
+        if digest(raw)!=original['sha']:raise ValueError('原码文件在查询后变化，请重新查询。')
+        payload=self.backend.verify_saved(vin,definition['enhancementId'],path)
+        if payload!=original['payload'] or code_bytes(path)!=raw:
+            raise ValueError('原码文件在核验期间变化，请重新查询。')
+        if Inventory(self).query(vin)['snapshot']!=result['snapshot']:
+            raise ValueError('授权资料在核验期间变化，请重新查询。')
+        return dict(product=product,vin=vin,version=version,label=definition['label'],
+            enhancementId=definition['enhancementId'],author=author,file=str(path),fileSha256=digest(raw),
+            fileVersion=inventory.file_version(path),code=raw.decode('ascii').strip(),
+            snapshot=result['snapshot'],signatureVerified=True,readOnly=True,
+            ledgerStatus='只读取回原码文件；未签发、未改台账'+('（历史文件尚未关联正式台账）' if record['state']=='directory-only' else ''))
+
+    def validate_existing_authorization(self, preview):
+        current=self.existing_authorization(preview['vin'],preview['product'],preview['version'])
+        if current!=preview:raise ValueError('原授权资料在预览后变化，请重新查询并预览；未复制或打开目录。')
+        return current
+
     def sync_pending(self):
         """Only updates correspondence in the original index; never edits a code or ledger."""
         from authorization_lookup import Inventory
@@ -256,22 +301,23 @@ class Service:
             if not product['signable']:
                 raise ValueError(product['label']+'：'+product['reason'])
 
-    def catalog(self, profiles=None, version='', builds=None):
+    def catalog(self, profiles=None, version='', builds=None, *, signing=True):
         version=version_label(version)
         products=configured_products()
         profiles=[k for k,p in products.items() if p['signable']] if profiles is None else profiles
         self.require_signable(profiles)
         public=Catalog(root=self.root)
         # Exact base selection precedes reading the authorization workbook.
-        selected={key:public.resolve(key,version,(builds or {}).get(key),signing=True) for key in profiles}
+        selected={key:public.resolve(key,version,(builds or {}).get(key),signing=signing) for key in profiles}
         self.phase('核对所选系统底包与在册制品…')
         book=Ledger(self.ledger.read_bytes()); releases=book.rows('产物'); assets=book.rows('附件摘要')
         for key,item in selected.items():
+            product_root=(self.root/public.software[item['softwareId']]['root']).resolve()
             candidates=[]
             for n,row in assets.items():
                 if row.get('C')!='AEP' or row.get('I')!='本地在册' or row.get('B')!=item['buildId']: continue
                 if not any(r.get('B')==item['buildId'] and r.get('D')==item['enhancementId'] for r in releases.values()): continue
-                path=book.asset_path(n,self.root,key,canonical=item['aep'])
+                path=book.asset_path(n,product_root,key,canonical=item['aep'])
                 if path.resolve()!=Path(item['aep']).resolve() or row.get('F')!=item['sha256'] or int(row['E'])!=path.stat().st_size:
                     raise ValueError('台账与所选制品不一致，停止授权。')
                 candidates.append(path)
@@ -279,7 +325,7 @@ class Service:
             path=candidates[0]
             if self.backend.protocol.sha256(path)!=item['sha256']: raise ValueError('所选AEP摘要变化。')
             self.phase('核对所选AEP签名及作者身份…')
-            h,author=self.backend.inspect(path)
+            h,author=self.backend.inspect(path) if signing else self.backend.inspect(path,verify_private_key=False)
             if (h['enhancementId']!=item['enhancementId'] or h['activationMode']!='vin' or
                 h['package']!=item['package'] or h['releaseId']!=item['buildId'] or author!=item['author'] or
                 h['compatibility']!=item['compatibility']): raise ValueError('所选制品签名身份或底包不符。')
@@ -293,12 +339,13 @@ class Service:
         for text in (alias,note):
             if len(text)>1000 or any(ord(c)<32 and c not in '\t\r\n' for c in text): raise ValueError('使用人/备注过长或含控制字符。')
         with workbook_guard(self.ledger):
-            catalog=self.catalog(profiles,version=version,builds=builds)
+            catalog=self.catalog(profiles,version=version,builds=builds,signing=False)
             inventory=self.lookup_vin(vin)
         items=[catalog[p] for p in dict.fromkeys(profiles)]
         from authorization_lookup import decision
         return dict(vin=vin,alias=alias.strip(),note=note.strip(),version=version,items=items,
-            authorization={i['profile']:decision(inventory,i) for i in items},
+            authorization={i['profile']:(decision(inventory,i) if i['signable'] else
+                dict(action='blocked',reason='所选制品尚未获得VIN签发准入；本次仅只读预览，禁止签发。')) for i in items},
             authorizationSnapshot=inventory['snapshot'],vinLookup=inventory,
             outputs={i['profile']:str(self.store.code(i['profile'],vin,alias,version)) for i in items})
 
@@ -318,6 +365,8 @@ class Service:
     def execute(self, preview):
         """Only called after explicit GUI/terminal confirmation. One durable transaction per scope."""
         self.require_signable([i['profile'] for i in preview['items']])
+        if any(not item.get('signable') for item in preview['items']):
+            raise ValueError('所选制品尚未获得VIN签发准入；只读预览不能用于发码。')
         self.phase('获取发码锁并检查台账占用…')
         results=[]
         with file_guard(self.ledger.with_suffix('.offline-license.lock')), workbook_guard(self.ledger):
@@ -367,6 +416,8 @@ class Service:
                 enhancementId=item['enhancementId'],buildId=item['buildId'],aep=item['aep'],
                 licenseId=os.urandom(16).hex(),issuedAt=now(),state='prepared',codeFile=str(codefile),ledger=str(self.ledger))
             if found: receipt.update(licenseId=found[2]['licenseId'],issuedAt=found[2]['issuedAt'],state='reuse-existing')
+            else: receipt.update(testOnly=bool(item.get('testOnly')),
+                issuanceMode='test' if item.get('testOnly') else 'formal')
         if active.exists() and load(active).get('licenseId')!=receipt['licenseId']:
             raise ValueError('活动事务与回执授权编号不一致，请先核对。')
         previous=receipt.get('retireFile') or receipt.get('codeFile')
@@ -463,7 +514,9 @@ class Service:
             (recovery/name).unlink(missing_ok=True)
         active.unlink()
         return dict(label=item['label'],enhancementId=item['enhancementId'],licenseId=payload['licenseId'],
-            code=codefile.read_text('ascii').strip(),file=str(codefile),receipt=str(journal),ledgerStatus='已登记（复用原授权）' if found else '已登记（已签发；激活待确认）')
+            code=codefile.read_text('ascii').strip(),file=str(codefile),receipt=str(journal),
+            ledgerStatus=('已登记（复用原授权）' if found else
+                ('已登记（测试包已签发；该构建仍未正式验收）' if item.get('testOnly') else '已登记（已签发；激活待确认）')))
 
 
 def preview_text(p, technical=False):
@@ -473,6 +526,8 @@ def preview_text(p, technical=False):
     for i in p['items']:
         lines+=['',i['label'],p.get('authorization',{}).get(i['profile'],{}).get('reason','尚未查询授权记录'),
             '码文件：'+p['outputs'][i['profile']]]
+        if i.get('testOnly'):
+            lines.append('测试包签发：本构建仍未正式验收；激活码按增强包身份登记。')
         if technical:lines+=['增强 ID：'+i['enhancementId'],'作者指纹：'+i['author'],'制品：'+i['aep'],'构建：'+i['buildId']]
     return '\n'.join(lines)
 
@@ -491,7 +546,7 @@ def terminal(service):
     while True:
         try:
             c=Catalog(root=service.root)
-            software=choose('选择软件或查询入口',dict({k:s['label'] for k,s in c.software.items()},
+            software=choose('选择软件或查询入口',dict({k:s['label'] for k,s in c.selectable_software.items()},
                 __vin__='查询VIN已有包型（只读、不发码）',__pending__='同步历史资料关联（只更新原清单）'))
             if software=='__vin__':
                 print(query_text(service.lookup_vin(input('查询VIN：'))));continue
