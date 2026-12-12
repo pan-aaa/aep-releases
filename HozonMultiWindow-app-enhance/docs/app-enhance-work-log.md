@@ -1,5 +1,7 @@
 ## 2026-12-12 双版本源码及制品远端同步授权
 
+完成补记：源码50项实际变更已提交为 `502e9352d3fb69917fc8ebe31419fa39789ea0cc`，Git commit、push均native0，远端main与本地一致。两版AEP及各自schemaVersion=2索引、说明、摘要共8个附件均上传成功，脚本native／工具0；再次GitHub API实读均为uploaded且大小／服务端SHA-256匹配，未重复本地大件hash或整件下载。L121 releaseId `479053355`、L131 `479054826`，均draft=true，不公开发布或改变latest。机器回执 `docs/releases/l-common-baseline-20261212/remote-receipt.json` SHA `65067fff56548e5490e49c5c2389df6f9edf6f25122562ac597d7a7ed0e55cc1`；原始Git与gh stdout/stderr、分码保留主线 `remote-push-r1`。本次同步记录随后以独立文档提交回推，不改变制品来源快照与字节。无关工作区改动、正式产品归集／CURRENT／台账／发码停止边界保持。
+
 用户另行要求提交并远端推送源码和制品。沿既有私有 Gitee 源码仓、GitHub 制品仓分工执行，GitHub 延续 Draft Release 归档，不扩大公开范围；仅上传已验 AEP、schemaVersion=2 索引、说明与摘要。原 APK、作者凭据、VIN、台账及实车日志保持本地。
 
 本轮按已接收 source manifest、两包 producer tools 和本批 source delta 核对当前小件 pins，再纳入必要的 Python 直接导入依赖及交付文档。50项实际暂存变更包含前置公共实现，不等同于50项本批新功能；无关工作区改动保留。历史临时编译配置与桩另存可维护副本，冻结输入不改、副本未运行。原生成和出包结果继续复用，没有重生产、重复大件摘要、设备操作或新增单元测试。两包仍为离线验收通过、实车待验；正式归集、CURRENT、台账及发码预览继续停止。远端真实提交与上传回执另记 `docs/releases/l-common-baseline-20261212/`。
