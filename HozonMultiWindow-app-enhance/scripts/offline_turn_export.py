@@ -2,6 +2,7 @@
 import argparse
 import collections
 import json
+import math
 from pathlib import Path
 import re
 
@@ -48,7 +49,7 @@ def parse(line):
     envelope = None
     if 'MWEnhance: ' in line:
         header, separator, payload = line.split('MWEnhance: ', 1)[1].partition(' | ')
-        if 'event=turn_diag ' not in header:
+        if 'event=turn_diag ' not in header and 'event=turn_oem_summary ' not in header:
             return None
         envelope = tokens(header)
         if not separator or envelope.get('module') != 'sr' or envelope.get('sink') != 'logcat':
@@ -64,6 +65,35 @@ def parse(line):
         if any(not re.fullmatch(r'\d{1,20}', envelope.get(key, ''))
                for key in ('pid', 'session', 'seq')):
             raise ValueError('invalid_envelope')
+        if envelope.get('event') == 'turn_oem_summary':
+            values = tokens(payload)
+            expected = {'v', 'process', 'property', 'area', 'status', 'detail', 'count', 'start_mono_ms', 'end_mono_ms',
+                        'minimum', 'maximum', 'last', 'last_source_time_raw', 'source_unit', 'scope', 'aggregate', 'rendered'}
+            if set(values) != expected or values['v'] != '1':
+                raise ValueError('unknown_schema')
+            if (not re.fullmatch(r'\d{1,12}-\d{1,20}', values['process'])
+                    or values['source_unit'] != 'unknown' or values['rendered'] != 'unknown'
+                    or values['scope'] != 'admitted_callback_map' or values['aggregate'] != 'finite_numeric'):
+                raise ValueError('unexpected_claim')
+            for key in ('property', 'area', 'status', 'detail', 'count', 'start_mono_ms', 'end_mono_ms', 'last_source_time_raw'):
+                pattern = r'-?\d{1,20}' if key == 'last_source_time_raw' else r'\d{1,20}'
+                if not re.fullmatch(pattern, values[key]):
+                    raise ValueError('invalid_number')
+                values[key] = int(values[key])
+            for key in ('minimum', 'maximum', 'last'):
+                if not re.fullmatch(r'-?\d{1,24}(?:\.\d{1,24})?(?:E[+-]?\d{1,4})?', values[key]):
+                    raise ValueError('invalid_number')
+                values[key] = float(values[key])
+                if not math.isfinite(values[key]):
+                    raise ValueError('invalid_number')
+            if (values['property'] != 0x2160064d or values['area'] != 0 or values['status'] != 0 or values['detail'] != 0
+                    or values['count'] < 1 or values['end_mono_ms'] - values['start_mono_ms'] < 1000
+                    or not values['minimum'] <= values['last'] <= values['maximum']):
+                raise ValueError('invalid_summary')
+            values['stage'] = 'oem_callback_summary'
+            values['envelope'] = {key: envelope.get(key, 'unknown')
+                                  for key in ('pid', 'session', 'seq', 'buildId', 'versionProfile', 'sourceRevision')}
+            return values
     else:
         parts = line.split(' | ', 2)
         if len(parts) != 3 or parts[1] != 'turn_diag':

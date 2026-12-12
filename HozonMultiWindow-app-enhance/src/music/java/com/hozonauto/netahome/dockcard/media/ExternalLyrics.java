@@ -304,7 +304,8 @@ public final class ExternalLyrics {
                 refreshing = false;
             }
             if (!closed && current == this && SelectionGuard.accepts(stamp) && !scheduled) {
-                scheduled = true; MAIN.postDelayed(this, 1000L);
+                long stableRemaining=metadataStableAt+750L-SystemClock.elapsedRealtime();
+                scheduled = true; MAIN.postDelayed(this,request==null && stableRemaining>0L?Math.min(1000L,stableRemaining):1000L);
             }
             McLyricEngine.refreshExternal();
         }
@@ -389,7 +390,7 @@ public final class ExternalLyrics {
             if(trace!=null) trace.lyricAttempt=attempt;
             OfflineMusicDiagnostics.lyrics(trace,track.generation,attempt,0,6,OfflineMusicDiagnostics.OBSERVED,0,0,0,0);
             SourceCapabilities.lyrics(binding.stamp, document!=null && document.plain()
-                    ? "保留文字歌词，补查同步歌词" : "检索中（经验匹配）");
+                    ? "保留文字歌词，补查同步歌词" : "检索中");
             OfflineMusicDiagnostics.record(5, 0, trace);
             task = new FutureTask<Void>(new java.util.concurrent.Callable<Void>() {
                 @Override public Void call() {
@@ -601,7 +602,7 @@ public final class ExternalLyrics {
                 && request.presented && request.track.generation == epoch && !request.displayed) {
             request.displayed = true;
             if (request.sessionInput != null) SourceCapabilities.sessionLyrics(value.stamp, "卡内已显示");
-            else SourceCapabilities.lyrics(value.stamp, "卡内已显示（经验匹配）");
+            else SourceCapabilities.lyrics(value.stamp, "卡内已显示");
             OfflineMusicDiagnostics.record(17, 1, request.trace);
         }
     }

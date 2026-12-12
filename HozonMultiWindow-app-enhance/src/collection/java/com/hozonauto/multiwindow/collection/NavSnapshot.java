@@ -151,11 +151,34 @@ final class NavSnapshot {
         output = "{\"lengths\":[" + nx + "," + ny + "," + nz + "],\"recorded\":"
             + recorded + ",\"valid\":" + outputValid + ",\"rows\":[" + rows + "]}";
         outputMs = SystemClock.elapsedRealtime();
+        context = stateJson(outputMs);
+    }
+
+    private static String stateJson(long observedMs) {
         String receiver = "com.hozonauto.multiwindow.roadtest.RoadTestReceiver";
         String[] names = {"sPilotState", "sNnpState", "sLccBandOn", "sNnpIconOn", "sAdasAlwaysOn", "sNamingMode"};
-        StringBuilder state = new StringBuilder("{\"atomic\":false,\"observed_ms\":" + outputMs);
+        StringBuilder state = new StringBuilder("{\"atomic\":false,\"observed_ms\":" + observedMs);
         for (String name : names) state.append(",\"").append(name).append("\":").append(number(staticField(receiver, name)));
-        context = state.append(",\"observations\":").append(NavCollector.stateSnapshot()).append('}').toString();
+        return state.append(",\"observations\":").append(NavCollector.stateSnapshot()).append('}').toString();
+    }
+
+    boolean environmentValid() {
+        return sourceTime != null && sourceAdvanced && inputValid && workerInputMatched;
+    }
+
+    String encodeEnvironment(String session, boolean productionSendAllowed, long dropped, long failures) {
+        String record = "{\"schema_version\":1,\"kind\":\"environment\",\"revision\":\"sr-environment-20261212-r1\""
+            + ",\"session\":\"" + session + "\",\"seq\":" + sequence + ",\"generation\":" + generation
+            + ",\"wall_ms\":" + wallMs + ",\"callback_ms\":" + callbackMs
+            + ",\"source_time\":" + sourceTime + ",\"source_time_unit\":\"unknown\""
+            + ",\"source_advanced\":" + sourceAdvanced + ",\"input_atomic\":false,\"association\":\"callback_copy\""
+            + ",\"input_valid\":" + inputValid + ",\"input_stable_copy\":" + workerInputMatched
+            + ",\"valid\":" + environmentValid() + ",\"production_send_allowed\":" + productionSendAllowed
+            + ",\"output\":null,\"unity_ack\":null,\"rendered\":\"unknown\""
+            + ",\"dropped\":" + dropped + ",\"failures\":" + failures + ",\"input\":" + input
+            + ",\"state\":" + stateJson(SystemClock.elapsedRealtime()) + "}\n";
+        if (record.length() > MAX_BYTES) throw new IllegalStateException("environment_budget");
+        return record;
     }
 
     private static int length(Object array) {

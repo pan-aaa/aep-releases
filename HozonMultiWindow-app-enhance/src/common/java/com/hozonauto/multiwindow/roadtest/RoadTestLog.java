@@ -1,33 +1,135 @@
 package com.hozonauto.multiwindow.roadtest;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.RandomAccessFile;
-import java.nio.channels.FileLock;
 import java.util.HashMap;
 import java.util.Map;
 import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
-/**
- * F10 统一滚动日志接缝（spec 决策 11 / 工单 10）。
- * 单一公共实现：/storage/emulated/0/Download/zq-log/Mutwindown/ 最多三份新格式卷，单份上限 10,000,000 B。
- * 仅创建时按本地分钟命名，恢复续写最新未满卷；新建前淘汰最旧受管卷。
- * 旧 mutwindown_1/2.log 不纳入轮转、不重命名或删除，其留存额外占用空间。
- * 行格式 = 毫秒时间戳 | 功能域标签 | 消息。消息最多32KiB，超长明确截断。
- * 日志失败不抛给宿主；进程内累计失败/丢弃，以1Hz后备报告并在恢复写入时附带计数。
- * 状态变化即时尝试入队；相同状态按通道1Hz节流。
- * 文件操作仅在RoadLogWriter执行；队列/速率/内存上限导致的诊断丢失单独计数，不阻塞业务。
+/** Enhancement diagnostics use Android main logcat only (MWEnhance).
+ * Existing bounded producer queue, sampling and process-resource collector stay asynchronous.
+ * No managed diagnostic files, path scans, rotation or interprocess file lock.
+ * Fragments are bounded and reconstructible; logcat is a volatile ring, not durable storage.
  */
 public class RoadTestLog {
-    private static final String DIR = "/storage/emulated/0/Download/zq-log/Mutwindown";
-    private static final long MAX_BYTES = 10000000L;
-    private static final int MAX_FILES = 3;
-    private static final int MAX_CREATE_CONFLICTS = 32;
-    private static final String HEADER =
-            "# Mutwindown rolling log v1 | rotation=3 files | max_bytes=10000000 | line=timestamp | tag | params | output";
+    private static final String SYSTEM_TAG = "MWEnhance";
+    private static volatile String systemIdentity = "versionProfile=unknown buildId=unknown sourceRevision=l-systemlog-20261203 identity_status=pending";
+    private static volatile android.content.Context systemIdentityContext;
+    private static final java.util.concurrent.atomic.AtomicBoolean SYSTEM_IDENTITY_QUEUED = new java.util.concurrent.atomic.AtomicBoolean();
+    private static boolean systemIdentityRead;
+    private static final int SYSTEM_PAYLOAD_BYTES = 3000;
+    private static final int SYSTEM_FRAGMENT_BYTES = 1800;
+    private static final int SYSTEM_PARTS_PER_SECOND = 128;
+    private static final int SYSTEM_BYTES_PER_SECOND = 262144;
+    private static final java.util.concurrent.atomic.AtomicLong SYSTEM_SEQUENCE = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong SYSTEM_DROPPED = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicLong SYSTEM_FAILURES = new java.util.concurrent.atomic.AtomicLong();
+    private static final java.util.concurrent.atomic.AtomicBoolean SYSTEM_FIRST = new java.util.concurrent.atomic.AtomicBoolean();
+    private static final java.util.concurrent.locks.ReentrantLock SYSTEM_RATE_LOCK = new java.util.concurrent.locks.ReentrantLock();
+    private static long systemRateAt;
+    private static int systemRateParts, systemRateBytes;
+
+    /** Existing direct-log callers keep their level; no exception may escape this seam. */
+    public static boolean ssSystemLog(int priority, String module, String event, String message, Throwable error) {
+        try {
+            String text = message == null ? "unknown" : message;
+            if (error != null) text += " error=" + android.util.Log.getStackTraceString(error);
+            return systemWrite(priority, module, event, text, System.currentTimeMillis(),
+                    android.os.SystemClock.elapsedRealtimeNanos(), 0, android.os.Process.myTid(), Thread.currentThread().getId());
+        } catch (Throwable ignored) { SYSTEM_FAILURES.incrementAndGet(); return false; }
+    }
+
+    private static String systemModule(String tag) {
+        if (tag == null) return "core";
+        if (tag.startsWith("music") || tag.startsWith("lyric") || tag.startsWith("source")) return "music";
+        if (tag.startsWith("resource") || tag.startsWith("perf")) return "memory";
+        if (tag.startsWith("nav")) return "nav";
+        if (tag.startsWith("sr") || tag.startsWith("SR") || tag.startsWith("turn")
+                || tag.equals("state") || tag.equals("gate") || tag.equals("geom_decision_pts")) return "sr";
+        return "core";
+    }
+
+    private static String systemToken(String value, int limit) {
+        if (value == null) return "unknown";
+        int end = Math.min(value.length(), limit);
+        StringBuilder out = new StringBuilder(end);
+        for (int i = 0; i < end; i++) {
+            char c = value.charAt(i);
+            out.append(c >= 33 && c <= 126 && c != '=' && c != '\\' ? c : '_');
+        }
+        return out.toString();
+    }
+
+    // Reversible single-physical-line representation. Reassemble parts, then unescape once.
+    private static String systemEscape(String value) {
+        StringBuilder out = new StringBuilder(Math.min(value.length() + 64, 65536));
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            if (c == '\\') out.append("\\\\");
+            else if (c == '\n') out.append("\\n");
+            else if (c == '\r') out.append("\\r");
+            else if (c == '\t') out.append("\\t");
+            else if (c == 0) out.append("\\0");
+            else out.append(c);
+        }
+        return out.toString();
+    }
+
+    private static int systemChunkEnd(String value, int start, int maximumBytes) {
+        int end = start, bytes = 0;
+        while (end < value.length()) {
+            int point = value.codePointAt(end);
+            int count = Character.charCount(point);
+            int encoded = point <= 127 ? 1 : point <= 2047 ? 2 : point <= 65535 ? 3 : 4;
+            if (bytes + encoded > maximumBytes) break;
+            bytes += encoded; end += count;
+        }
+        return end;
+    }
+
+    private static boolean systemWrite(int priority, String module, String event, String message,
+            long wall, long mono, long eventSequence, long tid, long javaThread) {
+        try {
+            String raw = message == null ? "unknown" : message;
+            // All valid 16 KiB collector records fit intact. Oversize records are rejected, never silently cut.
+            if (raw.length() > MAX_RECORD_CHARS) { SYSTEM_DROPPED.incrementAndGet(); return false; }
+            String escaped = systemEscape(raw);
+            int parts = 0, offset = 0;
+            do { offset = systemChunkEnd(escaped, offset, SYSTEM_FRAGMENT_BYTES); parts++; }
+            while (offset < escaped.length());
+            int charged = escaped.getBytes(StandardCharsets.UTF_8).length + parts * 640;
+            if (!SYSTEM_RATE_LOCK.tryLock()) { SYSTEM_DROPPED.incrementAndGet(); return false; }
+            try {
+                long now = android.os.SystemClock.elapsedRealtimeNanos();
+                if (now - systemRateAt >= 1000000000L) { systemRateAt = now; systemRateParts = 0; systemRateBytes = 0; }
+                if (parts > SYSTEM_PARTS_PER_SECOND - systemRateParts || charged > SYSTEM_BYTES_PER_SECOND - systemRateBytes) {
+                    SYSTEM_DROPPED.incrementAndGet(); return false;
+                }
+                // Admit a whole record before emitting its first part.
+                systemRateParts += parts; systemRateBytes += charged;
+            } finally { SYSTEM_RATE_LOCK.unlock(); }
+            int level = priority >= android.util.Log.ERROR ? android.util.Log.ERROR
+                    : priority >= android.util.Log.WARN ? android.util.Log.WARN : android.util.Log.INFO;
+            if (SYSTEM_FIRST.compareAndSet(false, true)) android.util.Log.println(android.util.Log.INFO, SYSTEM_TAG,
+                    "module=core event=system_log_start sink=logcat " + systemIdentity + " pid=" + PID + " session=" + SESSION_NS
+                    + " seq=" + SYSTEM_SEQUENCE.incrementAndGet() + " part=1 parts=1 durable=false payload_limit_bytes=3000 fragment_encoding=backslash");
+            long seq = SYSTEM_SEQUENCE.incrementAndGet();
+            String prefix = "module=" + systemToken(module, 16) + " event=" + systemToken(event, 96)
+                    + " sink=logcat " + systemIdentity + " pid=" + PID + " session=" + SESSION_NS + " seq=" + seq
+                    + " event_seq=" + eventSequence + " wall_ms=" + wall + " mono_ns=" + mono
+                    + " tid=" + tid + " java_thread=" + javaThread + " chars=" + raw.length()
+                    + " escaped_chars=" + escaped.length() + " encoding=backslash parts=" + parts;
+            offset = 0;
+            for (int part = 1; part <= parts; part++) {
+                int end = systemChunkEnd(escaped, offset, SYSTEM_FRAGMENT_BYTES);
+                String line = prefix + " part=" + part + " offset=" + offset + " end=" + end + " | " + escaped.substring(offset, end);
+                if (line.getBytes(StandardCharsets.UTF_8).length + SYSTEM_TAG.length() + 1 > SYSTEM_PAYLOAD_BYTES) {
+                    SYSTEM_FAILURES.incrementAndGet(); return false;
+                }
+                if (android.util.Log.println(level, SYSTEM_TAG, line) < 0) { SYSTEM_FAILURES.incrementAndGet(); return false; }
+                offset = end;
+            }
+            return true;
+        } catch (Throwable ignored) { SYSTEM_FAILURES.incrementAndGet(); return false; }
+    }
 
     private static final Map<String, Long> sTicks = new HashMap<String, Long>();
     private static String sGateLast;
@@ -35,8 +137,21 @@ public class RoadTestLog {
     private static String sSrLastPath = "";
     private static volatile long sLogFailures;
     private static volatile long sDiagnosticRotations;
+    // Legacy ABI: [0] diagnostic worker/resource failures; [1]/[2] old file metrics (not applicable).
     public static long[] ssDiagnosticCounters() {
         return new long[]{sLogFailures, sLogLockContentions, sDiagnosticRotations};
+    }
+
+    /** Cumulative process sink observations before the caller's dispatch; not a delivery receipt.
+     * Each counter is read independently. Sink failures may follow partially emitted fragments.
+     * Dropped aggregates oversize/rate/tryLock rejection; external ring loss is not measured here.
+     */
+    public static String ssLogcatCountersBeforeDispatch() {
+        return " system_dropped_records_before=" + SYSTEM_DROPPED.get()
+                + " system_failures_before=" + SYSTEM_FAILURES.get()
+                + " diagnostic_worker_or_resource_failures_before=" + sLogFailures
+                + " sink_counters_scope=process_logcat sink_counters_at=before_dispatch sink_snapshot=non_atomic"
+                + " file_io=false old_io_metrics_applicable=false";
     }
     private static volatile long sLogLockContentions;
     private static long sLogReportedFailures;
@@ -119,7 +234,7 @@ public class RoadTestLog {
     private static long resourcePssNextNs, resourcePssAttemptNs, resourcePssSuccessNs;
     private static long resourcePssDurationNs = -1, resourcePssIntervalNs = PSS_INTERVAL_NS;
     private static boolean resourcePssLastOk;
-    private static long resourceAppendBytes, resourceDiskFiles = -1, resourceDiskBytes = -1, resourceDiskObservedNs;
+    private static long resourceAppendBytes, resourceDiskFiles = 0, resourceDiskBytes = 0, resourceDiskObservedNs;
 
     private static final Thread LOG_WRITER = new Thread("RoadLogWriter") {
         public void run() {
@@ -135,6 +250,42 @@ public class RoadTestLog {
             }
         }
     };
+
+    public static void ssInitializeIdentity(android.content.Context context) {
+        if (context == null) return;
+        try {
+            android.content.Context application = context.getApplicationContext();
+            if (application == null || !SYSTEM_IDENTITY_QUEUED.compareAndSet(false, true)) return;
+            systemIdentityContext = application;
+            java.util.concurrent.locks.LockSupport.unpark(LOG_WRITER);
+        } catch (Throwable ignored) { SYSTEM_FAILURES.incrementAndGet(); }
+    }
+
+    private static void readSystemIdentity() {
+        android.content.Context context = systemIdentityContext;
+        if (systemIdentityRead || context == null) return;
+        systemIdentityRead = true;
+        try (java.io.InputStream input = context.getAssets().open("lyrics-build.json")) {
+            java.io.ByteArrayOutputStream output = new java.io.ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                if (output.size() + count > 4096) throw new IllegalArgumentException("identity_budget");
+                output.write(buffer, 0, count);
+            }
+            org.json.JSONObject identity = new org.json.JSONObject(new String(output.toByteArray(), StandardCharsets.UTF_8));
+            String build = identity.optString("buildId"), profile = identity.optString("versionProfile");
+            String kind = identity.optString("packageProfile");
+            if (!build.matches("[A-Za-z0-9_.-]{1,128}") || !profile.matches("1[.]([23])[.]1")
+                    || !(kind.equals("full") || kind.equals("sr") || kind.equals("music")))
+                throw new IllegalArgumentException("identity_fields");
+            systemIdentity = "versionProfile=" + profile + " buildId=" + build
+                + " packageProfile=" + kind + " sourceRevision=l-systemlog-20261203 identity_status=asset_loaded";
+        } catch (Throwable ignored) {
+            systemIdentity = "versionProfile=unknown buildId=unknown sourceRevision=l-systemlog-20261203 identity_status=unavailable";
+            SYSTEM_FAILURES.incrementAndGet();
+        } finally { systemIdentityContext = null; }
+    }
     static {
         try { LOG_WRITER.setDaemon(true); LOG_WRITER.start(); writerReady = true; }
         catch (Throwable failure) { DROP_ERROR.incrementAndGet(); }
@@ -310,6 +461,7 @@ public class RoadTestLog {
     private static void writerLoop() {
         long nextHealth = 0;
         while (true) {
+            readSystemIdentity();
             String tag = null, message = null;
             long wall = 0, mono = 0, ordinal = 0, tid = 0, javaId = 0;
             QUEUE_LOCK.lock();
@@ -348,7 +500,7 @@ public class RoadTestLog {
 
     private static void writeHealth() {
         StringBuilder out = new StringBuilder(4096);
-        out.append("schema=rt_perf_v1 revision=V2.0.30 pid=").append(PID).append(" session_ns=").append(SESSION_NS)
+        out.append("schema=rt_perf_v1 revision=V2.0.30 sink=logcat file_io=false old_io_metrics_applicable=false pid=").append(PID).append(" session_ns=").append(SESSION_NS)
                 .append(" writer_kernel_tid=").append(android.os.Process.myTid())
                 .append(" writer_java_thread_id=").append(Thread.currentThread().getId())
                 .append(" fine_enabled=").append(perfEnabled).append(" now_mono_ns=").append(android.os.SystemClock.elapsedRealtimeNanos())
@@ -357,7 +509,9 @@ public class RoadTestLog {
                 .append(" drop_busy=").append(DROP_BUSY.get()).append(" drop_full=").append(DROP_FULL.get())
                 .append(" drop_rate=").append(DROP_RATE.get()).append(" drop_error=").append(DROP_ERROR.get())
                 .append(" truncated=").append(TRUNCATED.get()).append(" failures=").append(sLogFailures)
-                .append(" file_lock_contentions=").append(sLogLockContentions)
+                .append(" file_lock_contentions=not_applicable")
+                .append(" system_dropped_records=").append(SYSTEM_DROPPED.get())
+                .append(" system_failures=").append(SYSTEM_FAILURES.get())
                 .append(" callbacks=").append(CALLBACKS.get()).append(" workers=").append(WORKERS.get())
                 .append(" worker_returns=").append(WORKER_RETURNS.get()).append(" metric_errors=").append(PERF_ERRORS.get())
                 .append(" slow_dropped=").append(SLOW_DROPPED.get());
@@ -520,7 +674,7 @@ public class RoadTestLog {
         }
         long observed = android.os.SystemClock.elapsedRealtimeNanos();
         StringBuilder out = new StringBuilder(3072);
-        out.append("schema=rt_resource_v1 scope=process revision=resource-candidate-20261121 pid=").append(PID)
+        out.append("schema=rt_resource_v1 scope=process revision=resource-candidate-20261121 sink=logcat file_io=false old_io_metrics_applicable=false pid=").append(PID)
                 .append(" session_ns=").append(SESSION_NS).append(" seq=").append(++resourceSequence)
                 .append(" sample_wall_ms=").append(wallMs).append(" sample_mono_ns=").append(started)
                 .append(" elapsed_ms=").append(elapsedMs).append(" uptime_ms=").append(uptimeMs)
@@ -542,12 +696,10 @@ public class RoadTestLog {
                 .append(" pss_last_attempt_mono_ns=").append(resourcePssAttemptNs == 0 ? -1 : resourcePssAttemptNs)
                 .append(" pss_last_duration_ns=").append(resourcePssDurationNs).append(" pss_interval_ns=").append(resourcePssIntervalNs);
         for (int i = 0; i < RESOURCE_PSS.length; i++) out.append(' ').append(RESOURCE_PSS_NAMES[i]).append('=').append(pssValid ? RESOURCE_PSS[i] : -1);
-        out.append(" process_append_bytes=").append(resourceAppendBytes).append(" managed_files=").append(resourceDiskFiles)
-                .append(" managed_bytes=").append(resourceDiskBytes).append(" managed_limit_files=").append(MAX_FILES)
-                .append(" managed_volume_limit_bytes=").append(MAX_BYTES)
-                .append(" managed_observed_mono_ns=").append(resourceDiskObservedNs == 0 ? -1 : resourceDiskObservedNs)
-                .append(" managed_age_ns=").append(resourceDiskObservedNs == 0 ? -1 : observed - resourceDiskObservedNs)
-                .append(" rotations=").append(sDiagnosticRotations).append(" errors_cpu_java_native_proc_gc_pss=");
+        out.append(" process_append_bytes=not_applicable managed_files=not_applicable managed_bytes=not_applicable"
+                + " managed_limit_files=not_applicable managed_volume_limit_bytes=not_applicable"
+                + " managed_observed_mono_ns=not_applicable managed_age_ns=not_applicable rotations=not_applicable"
+                + " errors_cpu_java_native_proc_gc_pss=");
         for (int i = 0; i < RESOURCE_ERRORS.length; i++) { if (i != 0) out.append(','); out.append(RESOURCE_ERRORS[i]); }
         long collectionNs = android.os.SystemClock.elapsedRealtimeNanos() - started;
         long threadCpuEnded = android.os.Debug.threadCpuTimeNanos();
@@ -631,196 +783,27 @@ public class RoadTestLog {
                 + " naming=" + RoadTestReceiver.sNamingMode + " swap=" + RoadTestReceiver.sSwapSide;
     }
 
-    // Called exclusively by RoadLogWriter. Never acquires RoadTestLog.class.
+    // Existing async writer. Counts describe logcat dispatch, never durable storage.
     private static void ssWrite(String tag, String msg, long eventWallMs, long eventMonoNs,
             long ordinal, long kernelTid, long javaThreadId) {
-        long writerStarted = android.os.SystemClock.elapsedRealtimeNanos();
-        long stageStarted = writerStarted;
-        int metric = 13;
+        long started = android.os.SystemClock.elapsedRealtimeNanos();
         writerAttempts++;
-        String stage = "directory_create";
         try {
-            // 仅配置根允许 Android 存储别名；所有操作固定使用解析后的根。
-            // 后续路径检查不等于目录句柄锁定，不能消除检查与打开之间的替换竞态。
-            File dir = new File(DIR).getCanonicalFile();
-            if (!dir.isDirectory() && !dir.mkdirs()) {
-                logFailure(stage, null);
-                return;
-            }
-            stage = "lock_path_check";
-            File lockPath = new File(dir, ".mutwindown.lock");
-            if (!dir.getCanonicalFile().equals(dir)
-                    || !lockPath.getCanonicalFile().equals(lockPath.getAbsoluteFile())
-                    || !dir.equals(lockPath.getCanonicalFile().getParentFile())) {
-                logFailure("lock_path_redirect", null);
-                return;
-            }
-            stage = "lock_open";
-            try (RandomAccessFile lockFile = new RandomAccessFile(lockPath, "rw")) {
-            perfRecord(metric, stageStarted, android.os.SystemClock.elapsedRealtimeNanos(), ordinal);
-            stageStarted = android.os.SystemClock.elapsedRealtimeNanos(); metric = 14;
-            stage = "lock_acquire";
-            try (FileLock lock = lockFile.getChannel().tryLock()) {
-            if (lock == null) {
-                logFailure("lock_contention", null);
-                return;
-            }
-            perfRecord(metric, stageStarted, android.os.SystemClock.elapsedRealtimeNanos(), ordinal);
-            stageStarted = android.os.SystemClock.elapsedRealtimeNanos(); metric = 15;
-            stage = "log_path_check";
-            checkPath(dir, lockPath);
-            stage = "log_prepare";
-            byte[] header = (HEADER + "\n").getBytes(StandardCharsets.UTF_8);
-            String ts = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(new Date(eventWallMs));
-            int budget = (int)Math.min(32768L, MAX_BYTES - header.length);
-            // Existing structured diagnostics have strict parsers. Keep their envelopes unchanged;
-            // transport timing and loss are reported separately in perf_health.
-            byte[] summary = (sLogFailures != sLogReportedFailures
-                    ? " [ssLog_recovered failures=" + sLogFailures
-                            + " lock_contentions=" + sLogLockContentions
-                            + " last=" + sLogLastFailure + "]" : "").getBytes(StandardCharsets.UTF_8);
-            byte[] line = boundedLine(ts, tag, msg, budget - summary.length);
-            if (summary.length != 0) {
-                // 为摘要预留预算，替换行尾换行，确保截断消息不会丢掉诊断。
-                byte[] recovered = new byte[line.length + summary.length];
-                System.arraycopy(line, 0, recovered, 0, line.length - 1);
-                System.arraycopy(summary, 0, recovered, line.length - 1, summary.length);
-                recovered[recovered.length - 1] = '\n';
-                line = recovered;
-            }
-            perfRecord(metric, stageStarted, android.os.SystemClock.elapsedRealtimeNanos(), ordinal);
-            stageStarted = android.os.SystemClock.elapsedRealtimeNanos(); metric = 16;
-            stage = "log_rotate";
-            File[] files = dir.listFiles();
-            if (files == null) throw new java.io.IOException("list_failed");
-            int count = 0;
-            long managedBytes = 0;
-            for (File file : files) {
-                if (!owned(dir, file)) continue;
-                long managedSize = file.length();
-                if (managedSize > MAX_BYTES) {
-                    deleteManaged(dir, file);
-                } else {
-                    files[count++] = file;
-                    managedBytes += managedSize;
-                }
-            }
-            // 原地手工排序，不引入匿名 Comparator 生成类。
-            for (int i = 0; i < count; i++) {
-                int oldest = i;
-                for (int j = i + 1; j < count; j++) {
-                    if (compareVolumes(files[j], files[oldest]) < 0) oldest = j;
-                }
-                File swap = files[i];
-                files[i] = files[oldest];
-                files[oldest] = swap;
-            }
-            int first = 0;
-            while (count - first > MAX_FILES) {
-                managedBytes -= files[first].length();
-                deleteManaged(dir, files[first++]);
-            }
-            File cur = null;
-            boolean createdVolume = false;
-            for (int i = count - 1; i >= first; i--) {
-                long size = files[i].length();
-                if (size + line.length + (size == 0L ? header.length : 0L) <= MAX_BYTES) {
-                    cur = files[i];
-                    break;
-                }
-            }
-            if (cur == null) {
-                // 淘汰必须成功后才能创建，旧固定文件永远不属于 owned 白名单。
-                while (count - first >= MAX_FILES) {
-                    managedBytes -= files[first].length();
-                    deleteManaged(dir, files[first++]);
-                }
-                int conflicts = 0;
-                while (true) {
-                    String createdAt = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date());
-                    String suffix = conflicts == 0 ? "" : "-" + String.format(Locale.US, "%02d", conflicts);
-                    cur = new File(dir, "mutwindown-" + createdAt + suffix + ".log");
-                    checkPath(dir, cur);
-                    if (cur.createNewFile()) { sDiagnosticRotations++; createdVolume = true; break; }
-                    if (++conflicts >= MAX_CREATE_CONFLICTS)
-                        throw new java.io.IOException("create_conflict_limit conflicts=" + conflicts);
-                }
-            }
-            perfRecord(metric, stageStarted, android.os.SystemClock.elapsedRealtimeNanos(), ordinal);
-            stageStarted = android.os.SystemClock.elapsedRealtimeNanos(); metric = 17;
-            stage = "log_write";
-            checkPath(dir, cur);
-            if (!owned(dir, cur)) throw new java.io.IOException("unmanaged_append_rejected");
-            boolean empty = cur.length() == 0L;
-            try (FileOutputStream w = new FileOutputStream(cur, true)) {
-                if (empty) w.write(header);
-                w.write(line);
-            }
-            long appendedBytes = line.length + (empty ? header.length : 0);
-            resourceAppendBytes += appendedBytes;
-            resourceDiskFiles = count - first + (createdVolume ? 1 : 0);
-            resourceDiskBytes = managedBytes + appendedBytes;
-            resourceDiskObservedNs = android.os.SystemClock.elapsedRealtimeNanos();
-            perfRecord(metric, stageStarted, android.os.SystemClock.elapsedRealtimeNanos(), ordinal);
-            stageStarted = android.os.SystemClock.elapsedRealtimeNanos(); metric = 18;
-            stage = "lock_release";
-            }
-            stage = "lock_close";
-            }
-            if (ordinal != 0) writtenRecords++;
-            sLogReportedFailures = sLogFailures;
-        } catch (Throwable t) {
-            logFailure(t instanceof java.nio.channels.OverlappingFileLockException
-                    ? "lock_contention" : stage, t);
-        } finally {
-            long completed = android.os.SystemClock.elapsedRealtimeNanos();
-            perfRecord(metric, stageStarted, completed, ordinal);
-            perfRecord(12, writerStarted, completed, ordinal);
-        }
-    }
-
-    private static void checkPath(File dir, File file) throws java.io.IOException {
-        File canonical = file.getCanonicalFile();
-        if (!dir.getCanonicalFile().equals(dir)
-                || !canonical.equals(file.getAbsoluteFile())
-                || !dir.equals(canonical.getParentFile()))
-            throw new java.io.IOException("log_path_redirect");
-    }
-
-    private static boolean owned(File dir, File file) throws java.io.IOException {
-        if (!file.getName().matches("mutwindown-[0-9]{8}-[0-9]{4}(?:-(?:0[1-9]|[1-9][0-9]+))?\\.log"))
-            return false;
-        checkPath(dir, file);
-        return file.isFile();
-    }
-
-    private static int compareVolumes(File a, File b) {
-        int c = Long.compare(a.lastModified(), b.lastModified());
-        return c == 0 ? a.getName().compareTo(b.getName()) : c;
-    }
-
-    private static void deleteManaged(File dir, File file) throws java.io.IOException {
-        checkPath(dir, file);
-        if (!owned(dir, file)) throw new java.io.IOException("unmanaged_delete_rejected");
-        if (!file.delete()) throw new java.io.IOException("managed_delete_failed");
+            if (systemWrite(android.util.Log.INFO, systemModule(tag), tag, msg, eventWallMs, eventMonoNs,
+                    ordinal, kernelTid, javaThreadId) && ordinal != 0) writtenRecords++;
+        } catch (Throwable failure) { logFailure("system_dispatch", failure); }
+        finally { perfRecord(12, started, android.os.SystemClock.elapsedRealtimeNanos(), ordinal); }
     }
 
     private static void logFailure(String reason, Throwable error) {
-        sLogFailures++;
-        if ("lock_contention".equals(reason)) sLogLockContentions++;
-        sLogLastFailure = reason;
+        sLogFailures++; sLogLastFailure = reason;
         try {
-            long now = System.nanoTime();
+            long now = android.os.SystemClock.elapsedRealtimeNanos();
             if (sLogFallbackAttempted && now - sLogFallbackAtNs < 1000000000L) return;
-            sLogFallbackAttempted = true;
-            sLogFallbackAtNs = now;
-            String ts = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS", Locale.US).format(new Date());
-            // 后备链只调用 Android 日志；即使后备失败，也绝不回调 ssLog。
-            android.util.Log.w("RoadTestLog", ts + " | ssLog | reason=" + reason
-                    + " failures=" + sLogFailures + " lock_contentions=" + sLogLockContentions
-                    + " error=" + (error == null ? "none" : error.getClass().getName()));
-        } catch (Throwable ignored) {
-        }
+            sLogFallbackAttempted = true; sLogFallbackAtNs = now;
+            ssSystemLog(android.util.Log.WARN, "core", "RoadTestLog",
+                    "reason=" + reason + " failures=" + sLogFailures + " sink=logcat", error);
+        } catch (Throwable ignored) { }
     }
 
     static byte[] boundedLine(String ts, String tag, String msg, int budget) {

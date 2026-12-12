@@ -306,6 +306,39 @@ class Report:
         if type(schema) is not int or schema not in (1, 2):
             self.finding('schema_unknown', location)
             return
+        if kind == 'environment':
+            self.counts['environment'] += 1
+            self.counts['environment_bytes'] += len(raw)
+            if len(raw) > 16384 or schema != 1 or obj.get('revision') != 'sr-environment-20261212-r1':
+                self.finding('environment_contract_invalid', location)
+                return
+            if (not bounded_string(obj.get('session')) or not integer(obj.get('seq'))
+                    or not integer(obj.get('generation')) or not integer(obj.get('callback_ms'))
+                    or obj.get('association') != 'callback_copy' or obj.get('input_atomic') is not False
+                    or obj.get('source_time_unit') != 'unknown' or obj.get('output') is not None
+                    or obj.get('unity_ack') is not None or obj.get('rendered') != 'unknown'
+                    or type(obj.get('production_send_allowed')) is not bool):
+                self.finding('environment_identity_invalid', location)
+                return
+            if obj.get('valid') is True and not (integer(obj.get('source_time'))
+                    and obj.get('source_advanced') is True and obj.get('input_valid') is True
+                    and obj.get('input_stable_copy') is True):
+                self.finding('environment_validity_invalid', location)
+                return
+            self.counts['environment_valid_' + tri(obj.get('valid'))] += 1
+            self.counts['environment_production_send_' + tri(obj.get('production_send_allowed'))] += 1
+            input_data = obj.get('input')
+            for group in ('lanes', 'decision', 'dynamic', 'static'):
+                part = input_data.get(group) if isinstance(input_data, dict) else None
+                self.counts['environment_' + group + '_present_' + tri(part.get('present') if isinstance(part, dict) else None)] += 1
+                if isinstance(part, dict) and integer(part.get('truncated')):
+                    self.counts['environment_' + group + '_truncated_rows'] += part['truncated']
+            if self.locations:
+                self.emit({**location, 'kind': 'environment', 'session': obj['session'],
+                           'generation': obj['generation'], 'seq': obj['seq'],
+                           'callback_ms': obj['callback_ms'], 'valid': obj.get('valid'),
+                           'production_send_allowed': obj['production_send_allowed']})
+            return
         if kind == 'health' and schema == 2:
             kind, limit = 'health', 512
         elif kind == 'health':

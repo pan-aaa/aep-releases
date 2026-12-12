@@ -38,6 +38,20 @@ final class HistoricalLyricsClient {
     private static boolean lrclibRequestActive;
     private static long lrclibNextRequestAt;
     private static final long[] SOURCE_UNTIL = new long[7];
+    private static final java.util.LinkedHashMap<String,Document> SUCCESS_CACHE = new java.util.LinkedHashMap<String,Document>(16,0.75f,true);
+
+    private static String cacheKey(LyricProtocol.Track track) {
+        return track.source+"\u0000"+track.id+"\u0000"+track.title+"\u0000"+track.artist+"\u0000"+track.album+"\u0000"+track.durationMs;
+    }
+    private static synchronized Document cached(LyricProtocol.Track track) {
+        Document saved=SUCCESS_CACHE.get(cacheKey(track));
+        if(saved==null) return null;
+        Document result=new Document(saved.lrc,saved.candidateId);result.provider=saved.provider;return result;
+    }
+    private static synchronized void remember(LyricProtocol.Track track,Document document) {
+        SUCCESS_CACHE.put(cacheKey(track),document);
+        while(SUCCESS_CACHE.size()>8) SUCCESS_CACHE.remove(SUCCESS_CACHE.keySet().iterator().next());
+    }
 
     static final class Cancel {
         private volatile boolean cancelled;
@@ -177,6 +191,14 @@ final class HistoricalLyricsClient {
     Document fetch(LyricProtocol.Track captured,Cancel cancellation,OfflineMusicDiagnostics.Trace trace,int attempt) throws IOException {
         if (!eligible(captured)) throw new IOException("metadata_unavailable");
         cancellation.context(captured,trace,attempt);
+        cancellation.check(Long.MAX_VALUE);
+        Document saved=cached(captured);
+        if(saved!=null) {
+            if(trace!=null) trace.lyricProvider=saved.provider;
+            cancellation.provider=saved.provider;
+            cancellation.event(6,OfflineMusicDiagnostics.OK,1,saved.provider,0,0);
+            return saved;
+        }
         cancellation.event(7,OfflineMusicDiagnostics.OBSERVED,
                 captured.title.length()-queryText(captured.title).length(),captured.artist.length()-queryText(captured.artist).length(),
                 captured.album.length()-queryText(captured.album).length(),0);
@@ -213,7 +235,7 @@ final class HistoricalLyricsClient {
                 boolean synchronizedLyrics=timed(answer.lrc);
                 cancellation.event(1,synchronizedLyrics?OfflineMusicDiagnostics.OK:OfflineMusicDiagnostics.LYRIC_PLAIN,
                         SystemClock.elapsedRealtime()-start,synchronizedLyrics?1:0,0,0);
-                if(synchronizedLyrics) return answer;
+                if(synchronizedLyrics) { remember(captured,answer);return answer; }
                 if(plain==null) plain=answer;
             } catch(IOException | RuntimeException error) {
                 IOException unavailable=error instanceof IOException?(IOException)error:
@@ -241,8 +263,8 @@ final class HistoricalLyricsClient {
         }
         if (plain != null) {
             cancellation.check(Long.MAX_VALUE);
-            plain.upgradeAvailable = failure != null && retryable(failure);
-            plain.upgradeNotBefore = plain.upgradeAvailable ? retryNotBefore(failure) : 0L;
+            plain.upgradeAvailable |= failure != null && retryable(failure);
+            plain.upgradeNotBefore = plain.upgradeAvailable ? Math.max(plain.upgradeNotBefore,retryNotBefore(failure)) : 0L;
             return plain;
         }
         cancellation.check(deadline);
@@ -254,8 +276,9 @@ final class HistoricalLyricsClient {
         int[] observation = searchShape(captured);
         try {
             String query = URLEncoder.encode(queryText(captured.title) + " " + queryText(captured.artist), "UTF-8");
-            String search = get("/api/search/get?type=1&offset=0&limit=" + NETEASE_CANDIDATES + "&s=" + query,
-                    SEARCH_BYTES, cancellation, deadline);
+            String search = requestProvider(ORIGIN,"music.163.com","https://music.163.com/",WEB_UA,
+                    "/api/search/get/web",("s="+query+"&type=1&offset=0&limit="+NETEASE_CANDIDATES).getBytes(StandardCharsets.UTF_8),
+                    SEARCH_BYTES,cancellation,deadline,1);
             final long selected;
             try { selected = match(search, captured, observation, trace); }
             catch (JSONException malformed) { throw new FetchFailure(FetchFailure.FORMAT, 200, 0, 0); }
@@ -290,7 +313,12 @@ final class HistoricalLyricsClient {
                 }
             }
             cancellation.check(deadline);
-            if (plain != null) return plainResult(plain, selected, trace);
+            if (plain != null) {
+                Document answer=plainResult(plain,selected,trace);
+                answer.upgradeAvailable=transport!=null || isServiceFailure(failure);
+                answer.upgradeNotBefore=retryNotBefore(failure);
+                return answer;
+            }
             // A transient endpoint failure means absence was not established on every route.
             if (transport != null) throw transport;
             if (failure != null) throw failure;
@@ -377,13 +405,13 @@ final class HistoricalLyricsClient {
         } catch(IllegalArgumentException malformed) { throw new FetchFailure(FetchFailure.FORMAT,200,0,0); }
     }
     private static Candidate choose(Candidate[] rows,int returned,LyricProtocol.Track track,Cancel cancel) throws IOException {
-        Candidate[] ties=new Candidate[rows.length];int count=0;long best=Long.MAX_VALUE;
+        Candidate[] ties=new Candidate[rows.length];int count=0,bestScore=Integer.MIN_VALUE;long best=Long.MAX_VALUE;
         boolean title=false,artist=false,valid=false;
         for(int index=0;index<rows.length;index++) {
             Candidate row=rows[index];int reason=OfflineMusicDiagnostics.OK;
             if(row==null || !safeKey(row.id) || row.title==null || row.title.length()>512 || row.duration<=0
                     || row.duration>Integer.MAX_VALUE || row.artists==null || row.artists.length==0) reason=OfflineMusicDiagnostics.CANDIDATE_INVALID;
-            else if(!normalize(track.title).equals(normalize(row.title))) reason=OfflineMusicDiagnostics.TITLE_MISMATCH;
+            else if(titleScore(track.title,row.title)<0) reason=OfflineMusicDiagnostics.TITLE_MISMATCH;
             else {
                 title=true;valid=true;
                 if(!artistMatches(track.artist,row.artists)) reason=OfflineMusicDiagnostics.ARTIST_MISMATCH;
@@ -391,8 +419,11 @@ final class HistoricalLyricsClient {
             }
             if(reason!=OfflineMusicDiagnostics.OK) { cancel.event(2,reason,index,row==null?0:Math.abs(row.duration-track.durationMs),0,0);continue; }
             long difference=Math.abs(row.duration-track.durationMs);
-            if(difference<best) { best=difference;count=0; }
-            if(difference==best) ties[count++]=row;
+            int score=titleScore(track.title,row.title)+artistScore(track.artist,row.artists)+durationScore(difference);
+            String album=normalizeAlbum(track.album);
+            if(!album.isEmpty() && album.equals(normalizeAlbum(row.album))) score+=20;
+            if(score>bestScore) { bestScore=score;best=difference;count=0; }
+            if(score==bestScore) ties[count++]=row;
         }
         if(count==0) {
             cancel.event(2,OfflineMusicDiagnostics.REFUSED,returned,rows.length,0,0);
@@ -408,7 +439,7 @@ final class HistoricalLyricsClient {
             }
             if(!seen) distinct++;
         }
-        Candidate selected=distinct==1 && consistent?ties[0]:null;
+        Candidate selected=consistent?ties[0]:null;
         if(distinct>1 && consistent) {
             String album=normalizeAlbum(track.album);int matches=0;boolean complete=!album.isEmpty();
             for(int i=0;i<count;i++) {
@@ -416,7 +447,7 @@ final class HistoricalLyricsClient {
                 boolean seen=false;for(int j=0;j<i;j++) seen |= ties[i].id.equals(ties[j].id);
                 if(!seen && album.equals(candidateAlbum)) { selected=ties[i];matches++; }
             }
-            if(!complete || matches!=1) selected=null;
+            if(!complete || matches!=1) selected=ties[0];
         }
         cancel.event(2,selected==null?OfflineMusicDiagnostics.CANDIDATE_AMBIGUOUS:OfflineMusicDiagnostics.OK,returned,rows.length,distinct,best);
         if(selected==null) throw new MatchFailure("ambiguous_candidate",OfflineMusicDiagnostics.CANDIDATE_AMBIGUOUS);
@@ -701,7 +732,7 @@ final class HistoricalLyricsClient {
             JSONObject row = rows.optJSONObject(i);
             if (row == null) continue;
             String name = boundedString(row, "trackName", 512);
-            if (name == null || !title.equals(normalize(name))) { cancellation.event(2,OfflineMusicDiagnostics.TITLE_MISMATCH,i,0,0,0);continue; }
+            if (name == null || titleScore(track.title,name)<0) { cancellation.event(2,OfflineMusicDiagnostics.TITLE_MISMATCH,i,0,0,0);continue; }
             titleMatched = true;
             String singer = boundedString(row, "artistName", 512);
             if (singer == null) { cancellation.event(2,OfflineMusicDiagnostics.CANDIDATE_INVALID,i,0,0,0);continue; }
@@ -721,8 +752,11 @@ final class HistoricalLyricsClient {
             if (lyrics == null) { cancellation.event(2,OfflineMusicDiagnostics.NO_LYRICS,i,0,0,0);continue; }
             lyricCandidate = true;
             long difference = Math.abs(duration - track.durationMs);
-            if (difference < best) { best = difference; tiedCount = 0; }
-            if (difference == best && tiedCount < tiedRows.length) {
+            long rank=1000L-titleScore(track.title,name)-artistScore(track.artist,new String[]{singer})-durationScore(difference)
+                    -(normalizeAlbum(track.album).isEmpty()?0:normalizeAlbum(track.album).equals(normalizeAlbum(row.optString("albumName","")))?20:0)
+                    -(timed!=null && usableLyrics(timed) && !LyricDocument.parseHistorical(timed).plain()?40:0);
+            if (rank < best) { best = rank; tiedCount = 0; }
+            if (rank == best && tiedCount < tiedRows.length) {
                 tiedRows[tiedCount] = row; tiedIds[tiedCount++] = id;
             }
         }
@@ -741,7 +775,7 @@ final class HistoricalLyricsClient {
             for (int j = 0; j < i; j++) seen |= tiedIds[j] == tiedIds[i];
             if (!seen) distinct++;
         }
-        int selected = -1;
+        int selected = tiedCount>0?0:-1;
         if (distinct == 1) {
             for (int i = 0; i < tiedCount; i++) if (tiedIds[i] > 0L) { selected = i; break; }
         } else {
@@ -759,7 +793,7 @@ final class HistoricalLyricsClient {
                     for (int j = 0; j < i; j++) seen |= tiedIds[j] == tiedIds[i];
                     if (!seen) { selected = i; albumMatches++; }
                 }
-                if (albumMatches != 1) selected = -1;
+                if (albumMatches != 1) selected = 0;
             }
         }
         cancellation.event(2,selected<0?OfflineMusicDiagnostics.CANDIDATE_AMBIGUOUS:OfflineMusicDiagnostics.OK,
@@ -877,10 +911,11 @@ final class HistoricalLyricsClient {
         int tiedCount = 0;
         boolean titleMatched = false, validCandidate = false, artistMatched = false;
         String title = normalize(track.title), artist = normalize(track.artist);
+        Candidate[] ranked=new Candidate[Math.min(NETEASE_CANDIDATES,songs.length())];
         for (int i = 0; i < Math.min(NETEASE_CANDIDATES, songs.length()); i++) {
             observation[13]++;
             JSONObject song = songs.optJSONObject(i);
-            if (song == null || !title.equals(normalize(song.optString("name", "")))) continue;
+            if (song == null || titleScore(track.title,song.optString("name", ""))<0) continue;
             titleMatched = true; observation[14]++;
             long id = song.optLong("id", 0), duration = song.optLong("duration", song.optLong("dt", 0));
             JSONArray singers = song.optJSONArray("artists");
@@ -888,24 +923,20 @@ final class HistoricalLyricsClient {
             if (id <= 0 || duration <= 0 || duration > Integer.MAX_VALUE || singers == null
                     || singers.length() == 0 || singers.length() > 16) continue;
             validCandidate = true; observation[15]++;
-            StringBuilder joined = new StringBuilder();
             String[] singerNames=new String[singers.length()];
-            boolean sameArtist = false;
             for (int j = 0; j < singers.length(); j++) {
                 JSONObject singer = singers.optJSONObject(j);
                 String name = singer == null ? "" : singer.optString("name", "");
                 if (name.length() > 512) throw new IOException("artist_bound");
-                String normalized = normalize(name);
                 singerNames[j]=name;
-                sameArtist |= artist.equals(normalized);
-                joined.append(normalized);
             }
-            sameArtist |= artist.contentEquals(joined) || artistMatches(track.artist,singerNames);
+            boolean sameArtist = artistMatches(track.artist,singerNames);
             long difference = Math.abs(duration - track.durationMs);
             if (!sameArtist) continue;
             artistMatched = true; observation[16]++;
             if (difference > 8000L) continue;
             observation[17]++;
+            ranked[i]=new Candidate(Long.toString(id),song.optString("name",""),singerNames,candidateAlbum(song),duration,null);
             if (difference < best) { selected = id; best = difference; tiedCount = 0; }
             if (difference == best) { tiedIds[tiedCount] = id; tiedRows[tiedCount++] = song; }
         }
@@ -916,11 +947,11 @@ final class HistoricalLyricsClient {
             if (!seen) distinct++;
         }
         albumDecision[0] = distinct;
-        boolean ambiguous = distinct > 1;
-        if (ambiguous) {
+        boolean ambiguous = false;
+        if (distinct > 1) {
             albumDecision[4] = 3;
             long narrowed = albumChoice(tiedRows, tiedIds, tiedCount, sourceAlbum, albumDecision);
-            if (narrowed > 0) { selected = narrowed; ambiguous = false; albumDecision[4] = 2; }
+            if (narrowed > 0) { selected = narrowed; albumDecision[4] = 2; }
         } else if (selected > 0) albumDecision[4] = 1;
         observation[18] = selected == 0 ? 1 : ambiguous ? 2 : 3;
         if (selected == 0) throw new MatchFailure("candidate_mismatch",
@@ -928,8 +959,9 @@ final class HistoricalLyricsClient {
                 : !validCandidate ? OfflineMusicDiagnostics.CANDIDATE_INVALID
                 : !artistMatched ? OfflineMusicDiagnostics.ARTIST_MISMATCH
                 : OfflineMusicDiagnostics.DURATION_MISMATCH);
-        if (ambiguous) throw new IOException("ambiguous_candidate");
-        return selected;
+        Cancel selection=new Cancel();selection.context(track,trace,trace==null?1:trace.lyricAttempt);selection.provider=1;
+        Candidate chosen=choose(ranked,songs.length(),track,selection);
+        return Long.parseLong(chosen.id);
         } finally {
             try { SearchCandidateDiagnostics.record(trace, songs, track, observation[18]); }
             catch (Throwable diagnosticUnavailable) { /* Preserve the original return or failure, including first class load. */ }
@@ -1016,15 +1048,45 @@ final class HistoricalLyricsClient {
         java.util.Set<String> result=new java.util.TreeSet<String>();
         String[] parts=queryText(value).split("[、,，;；/&]+");
         if(parts.length>16) return result;
-        for(String part:parts) { String normalized=normalize(part);if(normalized.isEmpty()) {result.clear();return result;}result.add(normalized); }
+        for(String part:parts) { String normalized=normalize(part);if(normalized.isEmpty()) {result.clear();return result;}
+            if("摩登兄弟刘宇宁".equals(normalized)) normalized="刘宇宁";
+            result.add(normalized); }
         return result;
     }
     private static boolean artistMatches(String source,String[] artists) {
         if(artists==null || artists.length==0 || artists.length>16) return false;
-        StringBuilder joined=new StringBuilder();java.util.Set<String> expected=artistSet(source),actual=new java.util.TreeSet<String>();
+        java.util.Set<String> expected=artistSet(source),actual=new java.util.TreeSet<String>();
         for(String value:artists) { if(value==null || value.length()>512 || normalize(value).isEmpty()) return false;
-            if(joined.length()>0) joined.append('/');joined.append(value);actual.addAll(artistSet(value)); }
-        return normalize(source).equals(normalize(joined.toString())) || !expected.isEmpty() && expected.equals(actual);
+            actual.addAll(artistSet(value)); }
+        if(!expected.isEmpty() && expected.equals(actual)) return true;
+        if(expected.size()!=1 || actual.size()!=1) return false;
+        String left=expected.iterator().next(),right=actual.iterator().next();
+        return Math.min(left.length(),right.length())>=3 && Math.min(left.length(),right.length())*2>=Math.max(left.length(),right.length())
+                && (left.contains(right) || right.contains(left));
+    }
+    private static int artistScore(String source,String[] artists) {
+        java.util.Set<String> actual=new java.util.TreeSet<String>();
+        for(String artist:artists) actual.addAll(artistSet(artist));
+        return artistSet(source).equals(actual)?70:45;
+    }
+    private static int durationScore(long difference) {
+        return difference<=1000L?35:difference<=3000L?25:10;
+    }
+    private static java.util.Set<String> versions(String title) {
+        String value=queryText(title).toLowerCase(Locale.ROOT);java.util.Set<String> result=new java.util.TreeSet<String>();
+        if(value.contains("live") || value.contains("现场")) result.add("live");
+        if(value.contains("cover") || value.contains("翻唱")) result.add("cover");
+        for(String tag:new String[]{"伴奏","升调","降调","remix","dj","sped","slowed","ktv","r&b","飞奔版"})
+            if(value.contains(tag)) result.add(tag);
+        return result;
+    }
+    private static int titleScore(String expected,String candidate) {
+        if(!versions(expected).equals(versions(candidate))) return -1;
+        String left=normalize(expected),right=normalize(candidate);
+        if(left.isEmpty() || right.isEmpty()) return -1;
+        if(left.equals(right)) return 100;
+        return Math.min(left.length(),right.length())>=4 && Math.min(left.length(),right.length())*2>=Math.max(left.length(),right.length())
+                && (left.contains(right) || right.contains(left))?55:-1;
     }
 
     /** Positive seconds or full HTTP date; valid long delays saturate instead of expiring early. */

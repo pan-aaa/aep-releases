@@ -223,6 +223,10 @@ public final class SmallLyricView extends View implements Runnable {
         }
         if(transition) for(int i=0;i<oldCount;i++) if(find(rows,count,oldRows[i])<0)
             drawRow(canvas,oldRows[i],baseline+(oldPositions[i]-fraction)*lineHeight,width,edge,false);
+        if(rest) {
+            String placeholder="间奏";
+            canvas.drawText(placeholder,(getWidth()-normal.measureText(placeholder))/2f,baseline,normal);
+        }
         canvas.restoreToCount(save);
         LyricDiagnostics.record(LyricDiagnostics.VIEW_DRAW, diagnosticTrace);
         if(!rest && !currentText.isEmpty() && !(transition && normalTransition)) ExternalLyrics.frameDrawn(epoch,identity);

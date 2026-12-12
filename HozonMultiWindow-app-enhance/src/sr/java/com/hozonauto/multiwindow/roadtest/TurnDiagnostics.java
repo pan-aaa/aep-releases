@@ -214,6 +214,14 @@ public final class TurnDiagnostics {
         }
         try {
             long now = SystemClock.elapsedRealtime();
+            if (stage == 40 && property == 0x2160064d && status == 0 && detail == 0
+                    && area == 0 && ("float".equals(rawType) || "double".equals(rawType))) {
+                double numeric = Double.parseDouble(rawValue);
+                if (!Double.isNaN(numeric) && !Double.isInfinite(numeric)) {
+                    summarizeOem(current, property, area, timestamp, numeric, now);
+                    return;
+                }
+            }
             int areaSlot = area == 0 ? 0 : area == 1 ? 1 : area == 4 ? 2 : 3;
             int propertySlot = Math.floorMod(property, 64);
             int key = (propertySlot * current.stages.length + stage) * 4 + areaSlot;
@@ -231,13 +239,18 @@ public final class TurnDiagnostics {
             long oemRefill = Math.max(0, now - current.oemRefilledAt);
             current.oemCredit = Math.min(8000L, current.oemCredit + Math.min(oemRefill, 4000L) * 8L);
             current.oemRefilledAt = now;
-            if (current.credit < 1000L || current.oemCredit < 1000L) {
+            long mapRefill = Math.max(0, now - current.oemMapRefilledAt);
+            current.oemMapCredit = Math.min(2000L, current.oemMapCredit + Math.min(mapRefill, 1000L) * 2L);
+            current.oemMapRefilledAt = now;
+            boolean mapOnly = stage == 40 && status == 0;
+            if (current.credit < 1000L || current.oemCredit < 1000L || (mapOnly && current.oemMapCredit < 1000L)) {
                 current.rateDropped.incrementAndGet();
                 current.oemRateDropped.incrementAndGet();
                 return;
             }
             current.credit -= 1000L;
             current.oemCredit -= 1000L;
+            if (mapOnly) current.oemMapCredit -= 1000L;
             Entry entry = new Entry(current, stage, property, area, status, timestamp, false, 0,
                     detail, true, now, System.currentTimeMillis(), Thread.currentThread().getId(),
                     rawType, rawValue, true);
@@ -249,6 +262,49 @@ public final class TurnDiagnostics {
                 current.oemQueueDropped.incrementAndGet();
             }
         } finally { current.lock.unlock(); }
+    }
+
+    private static void summarizeOem(final State current, final int property, final int area,
+                                     final long sourceTime, double numeric, final long now) {
+        if (current.summaryCount == 0) {
+            current.summaryStart = now;
+            current.summaryMinimum = numeric;
+            current.summaryMaximum = numeric;
+        }
+        current.summaryCount++;
+        current.summaryMinimum = Math.min(current.summaryMinimum, numeric);
+        current.summaryMaximum = Math.max(current.summaryMaximum, numeric);
+        if (now - current.summaryStart < 1000L) return;
+        long refill = Math.max(0, now - current.refilledAt);
+        current.credit = Math.min(64000L, current.credit + Math.min(refill, 4000L) * 16L);
+        current.refilledAt = now;
+        long oemRefill = Math.max(0, now - current.oemRefilledAt);
+        current.oemCredit = Math.min(8000L, current.oemCredit + Math.min(oemRefill, 4000L) * 8L);
+        current.oemRefilledAt = now;
+        long mapRefill = Math.max(0, now - current.oemMapRefilledAt);
+        current.oemMapCredit = Math.min(2000L, current.oemMapCredit + Math.min(mapRefill, 1000L) * 2L);
+        current.oemMapRefilledAt = now;
+        if (current.credit < 1000L || current.oemCredit < 1000L || current.oemMapCredit < 1000L) return;
+        final long count = current.summaryCount, start = current.summaryStart;
+        final double minimum = current.summaryMinimum, maximum = current.summaryMaximum, last = numeric;
+        current.credit -= 1000L; current.oemCredit -= 1000L; current.oemMapCredit -= 1000L;
+        try {
+            current.writer.execute(new Runnable() {
+                public void run() {
+                    try {
+                        RoadTestLog.ssLog("turn_oem_summary", "v=1 process=" + current.process
+                            + " property=" + property + " area=" + area + " status=0 detail=0 count=" + count
+                            + " start_mono_ms=" + start + " end_mono_ms=" + now
+                            + " minimum=" + minimum + " maximum=" + maximum + " last=" + last
+                            + " last_source_time_raw=" + sourceTime + " source_unit=unknown"
+                            + " scope=admitted_callback_map aggregate=finite_numeric rendered=unknown");
+                    } catch (Throwable ignored) { current.captureFailures.incrementAndGet(); }
+                }
+            });
+            current.summaryCount = 0;
+        } catch (Throwable ignored) {
+            current.queueDropped.incrementAndGet(); current.oemQueueDropped.incrementAndGet();
+        }
     }
 
     private static final class State {
@@ -277,6 +333,9 @@ public final class TurnDiagnostics {
         final ThreadPoolExecutor writer;
         long credit = 64000L, refilledAt = SystemClock.elapsedRealtime();
         long oemCredit = 8000L, oemRefilledAt = SystemClock.elapsedRealtime();
+        long oemMapCredit = 2000L, oemMapRefilledAt = SystemClock.elapsedRealtime();
+        long summaryCount, summaryStart;
+        double summaryMinimum, summaryMaximum;
         State() {
             writer = new ThreadPoolExecutor(1, 1, 30L, TimeUnit.SECONDS,
                     new ArrayBlockingQueue<Runnable>(64), new ThreadFactory() {

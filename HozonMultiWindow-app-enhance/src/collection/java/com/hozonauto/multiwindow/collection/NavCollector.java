@@ -28,6 +28,8 @@ public final class NavCollector {
     private static Runnable probeWake;
     private static long probePendingGeneration = -1;
     private static Long lastSource;
+    private static Long lastEnvironmentSource;
+    private static long environmentSequence, lastEnvironmentCapture, lastEnvironmentSample, lastEnvironmentWrite;
     private static int outstandingCaptures;
     private static int activeCopies;
     private static int activeWorkers;
@@ -48,15 +50,21 @@ public final class NavCollector {
         final long generation, callbackMs;
         final long sequence;
         final long gateEpoch;
-        final boolean valid, healthOnly;
+        final boolean valid, healthOnly, environmentOnly;
         Pending(NavSnapshot snapshot, String text) {
-            record = text; generation = snapshot.generation; callbackMs = snapshot.callbackMs; valid = snapshot.valid();
+            this(snapshot, text, false);
+        }
+        Pending(NavSnapshot snapshot, String text, boolean environment) {
+            record = text; generation = snapshot.generation; callbackMs = snapshot.callbackMs;
+            valid = environment ? snapshot.environmentValid() : snapshot.valid();
             sequence = snapshot.sequence; healthOnly = false;
             gateEpoch = snapshot.gateEpoch;
+            environmentOnly = environment;
         }
         Pending(String text, long gen, long now) {
             record = text; generation = gen; callbackMs = now; valid = false; sequence = 0; healthOnly = true;
             gateEpoch = -1;
+            environmentOnly = false;
         }
     }
 
@@ -69,6 +77,7 @@ public final class NavCollector {
 
     public static void initialize(Context app) {
         try {
+            com.hozonauto.multiwindow.roadtest.RoadTestLog.ssInitializeIdentity(app);
             synchronized (LOCK) {
                 if (context == null) context = app.getApplicationContext();
                 try { SteeringProbe.setWake(new Runnable() { public void run() { synchronized (LOCK) { probePending = true; LOCK.notifyAll(); } } }); } catch (Throwable ignored) {}
@@ -108,6 +117,10 @@ public final class NavCollector {
             QUEUE.clear();
             health = null;
             lastValidSample = 0;
+            lastEnvironmentSample = 0;
+            lastEnvironmentWrite = 0;
+            lastEnvironmentCapture = 0;
+            lastEnvironmentSource = null;
             lastSource = null;
             error = null;
             detail = intent ? "正在保存选择" : "正在停止";
@@ -123,7 +136,11 @@ public final class NavCollector {
             boolean diagnosticChanged = entryReady != available;
             entryReady = available;
             steeringControl(context, accepting && available && !savePending, generation);
-            if (!available) { QUEUE.clear(); health = null; lastValidSample = 0; }
+            if (!available) {
+                java.util.Iterator<Pending> pending = QUEUE.iterator();
+                while (pending.hasNext()) if (!pending.next().environmentOnly) pending.remove();
+                health = null; lastValidSample = 0;
+            }
             if (diagnosticChanged) diagnosticEvent(0, 22, available ? 1 : 0, 0, 0, 0);
         }
     }
@@ -134,15 +151,19 @@ public final class NavCollector {
             if (error != null) state = "异常";
             else if (!loaded || savePending || (!intent && activeCopies != 0)) state = "等待";
             else if (!intent) state = "关闭";
+            else if (lastEnvironmentSample != 0 && SystemClock.elapsedRealtime() - lastEnvironmentSample <= 3000
+                    && SystemClock.elapsedRealtime() - lastEnvironmentWrite <= 3000) state = "进行中";
             else if (entryReady && latestGate && lastValidSample != 0 && SystemClock.elapsedRealtime() - lastValidSample <= 3000
                     && SystemClock.elapsedRealtime() - lastWrite <= 3000) state = "进行中";
             else state = "等待";
             String reason = error != null ? error : detail;
+            if ("进行中".equals(state) && lastEnvironmentSample != 0
+                    && SystemClock.elapsedRealtime() - lastEnvironmentSample <= 3000) reason = "环境采集中";
             if (!intent && activeCopies != 0) reason = "正在停止";
             if ("等待".equals(state) && accepting && lastValidSample != 0) reason = "数据未更新";
-            if ("等待".equals(state) && accepting && !entryReady) reason = "等待采集入口恢复";
+            if ("等待".equals(state) && accepting && !entryReady) reason = "等候环境数据";
             diagnosticEvent(0, 23, lastValidSample, lastWrite, activeCopies, outstandingCaptures);
-            return new String[]{state, reason, "最近系统日志提交时间(ms): " + lastWrite + "\n丢弃: " + dropped
+            return new String[]{state, reason, "最近系统日志提交时间(ms): " + Math.max(lastWrite, lastEnvironmentWrite) + "\n丢弃: " + dropped
                 + "，失败: " + failures + "\n" + NavLogStore.DIR + "\n仅驻车时操作"};
         }
     }
@@ -201,7 +222,7 @@ public final class NavCollector {
             synchronized (LOCK) {
             if (pending == null) { synchronized (LOCK) { probePendingGeneration = -1; } continue; }
                 if (QUEUE.isEmpty()) probePendingGeneration = -1;
-                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                if (pending.generation != generation || !accepting || (!entryReady && !pending.environmentOnly) || savePending) {
                     diagnosticWrite(pending, 0, 0, 1); continue;
                 }
                 if (SystemClock.elapsedRealtime() < retryAt) { dropped++; diagnosticWrite(pending, 0, 0, 2); continue; }
@@ -216,16 +237,22 @@ public final class NavCollector {
             completed = SystemClock.elapsedRealtime();
             synchronized (LOCK) {
                 // Even a successful old-generation write cannot turn a stopped/new session green.
-                if (pending.generation != generation || !accepting || !entryReady || savePending) {
+                if (pending.generation != generation || !accepting || (!entryReady && !pending.environmentOnly) || savePending) {
                     diagnosticWrite(pending, started, completed, 3); continue;
                 }
                 diagnosticWriteBefore();
                 if (failureReason != null) {
-                    failures++; error = failureReason; lastValidSample = 0;
+                    failures++; error = failureReason; lastValidSample = 0; lastEnvironmentSample = 0;
                     retryAt = completed + 30000; QUEUE.clear(); health = null;
                     diagnosticWrite(pending, started, completed, 4);
                 } else {
                     error = null; retryAt = 0;
+                    if (pending.environmentOnly) {
+                        lastEnvironmentWrite = completed;
+                        lastEnvironmentSample = pending.valid && completed - pending.callbackMs <= 3000 ? pending.callbackMs : 0;
+                        detail = lastEnvironmentSample != 0 ? "环境采集中" : "环境输入不完整、未更新或已过期";
+                        continue;
+                    }
                     if (pending.healthOnly) { diagnosticWrite(pending, started, completed, 5); continue; }
                     lastWrite = completed; lastReceiptSequence = pending.sequence; lastReceiptStart = started;
                     if (pending.valid && latestGate && pending.gateEpoch == gateEpoch && completed - pending.callbackMs <= 3000) {
@@ -272,6 +299,42 @@ public final class NavCollector {
         return wrap(original, raw, callbackGateEpoch, 0);
     }
 
+    public static void observeEnvironment(Object raw, boolean productionSendAllowed) {
+        boolean reserved = false;
+        try {
+            final long gen, seq;
+            synchronized (LOCK) {
+                long now = SystemClock.elapsedRealtime();
+                if (!loaded || !accepting || savePending || now < retryAt
+                        || (productionSendAllowed && entryReady)
+                        || (lastCapture != 0 && now - lastCapture < 1000)
+                        || (lastEnvironmentCapture != 0 && now - lastEnvironmentCapture < 1000)) return;
+                if (outstandingCaptures >= 4) { dropped++; return; }
+                outstandingCaptures++; activeCopies++; reserved = true;
+                lastEnvironmentCapture = now; gen = generation; seq = ++environmentSequence;
+            }
+            Long source = NavSnapshot.sourceTime(raw);
+            boolean advanced;
+            synchronized (LOCK) {
+                advanced = source != null && (lastEnvironmentSource == null || source.longValue() > lastEnvironmentSource.longValue());
+                if (generation == gen && accepting) lastEnvironmentSource = source;
+            }
+            NavSnapshot snapshot = new NavSnapshot(raw, gen, seq, advanced);
+            snapshot.verifyWorkerInput(raw);
+            if (source == null || !source.equals(snapshot.sourceTime)) snapshot.inputValid = false;
+            synchronized (LOCK) {
+                if (generation != gen || !accepting || savePending) return;
+                String encoded = snapshot.encodeEnvironment(STORE.sessionId(), productionSendAllowed, dropped, failures);
+                if (QUEUE.size() == 4) { QUEUE.removeFirst(); dropped++; }
+                QUEUE.addLast(new Pending(snapshot, encoded, true));
+                LOCK.notifyAll();
+            }
+        } catch (Throwable failure) { captureFailure(); }
+        finally {
+            if (reserved) synchronized (LOCK) { outstandingCaptures--; activeCopies--; }
+        }
+    }
+
     public static Runnable wrap(final Runnable original, final Object raw, final long callbackGateEpoch,
             final long perfCallbackNs) {
         boolean reserved = false;
@@ -284,6 +347,7 @@ public final class NavCollector {
                 long now = SystemClock.elapsedRealtime();
                 if (!accepting || !entryReady || savePending || !latestGate || callbackGateEpoch < 0
                         || callbackGateEpoch != gateEpoch || now < retryAt
+                        || (lastEnvironmentCapture != 0 && now - lastEnvironmentCapture < 1000)
                         || (lastCapture != 0 && now - lastCapture < 1000)) return monitored(original, null, null, perfCallbackNs);
                 if (outstandingCaptures >= 4) { dropped++; return monitored(original, null, null, perfCallbackNs); }
                 outstandingCaptures++; reserved = true;
@@ -673,6 +737,7 @@ public final class NavCollector {
 
     private static void diagnosticWrite(Pending pending, long start, long end, int outcome) {
         try {
+            if (pending.environmentOnly) return;
             long mask = (pending.valid ? 0 : 1) | (latestGate ? 0 : 2)
                 | (pending.gateEpoch == gateEpoch ? 0 : 4) | (end - pending.callbackMs > 3000 ? 8 : 0);
             diagnosticEvent(0, 30, pending.sequence, outcome, lastValidSample, lastWrite);

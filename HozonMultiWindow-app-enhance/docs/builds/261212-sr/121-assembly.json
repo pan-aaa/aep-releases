@@ -1,0 +1,163 @@
+{
+  "version": "121",
+  "decoded": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded",
+  "buildId": "multiwindow-full-stock30814-20261212-sr-environment-121-r1",
+  "baselineRecipe": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\121-r2\\build-recipe.json",
+    "bytes": 12219,
+    "sha256": "3897c463c9ca5808a8ecd6edbef94777a348cb80346ff553213e2796d1551b22"
+  },
+  "baselineFinal": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\121-r2\\final-verification.json",
+    "bytes": 17652,
+    "sha256": "85426081897f7f06ee9116cde181504d648a7e78b3ca1a92211caa83ac8175d7"
+  },
+  "baselineExpected": {
+    "path": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\121-r2\\expected-inputs.json",
+    "bytes": 2273083,
+    "sha256": "996053d1e42374502a379539473450fb6ec84be3e541d3f8666422acd7bb2569"
+  },
+  "files": 15992,
+  "delta": [
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$1.smali",
+      "beforeSha256": "3bfb606e178ddfba6f69cb25f616e08b6d2724b9f25e8506c243a9d9fcde7f9e",
+      "afterSha256": "943d4f2aef23dc565dc4c969fe229330997d59bf3b5d09c4536994c8384b96f6",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$1.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation.smali",
+      "beforeSha256": "91444ed98a61fe073eb84b2c1cf5f00d81bcda760afdb30b091b5371a568da7f",
+      "afterSha256": "88389a4482a4e51d7c9738953cacef5571f759364185f5f1d0b335d8cb8146f2",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$StateObservation.smali"
+    },
+    {
+      "path": "smali_classes2/com/hozonauto/multiwindow/roadtest/RoadTestLog.smali",
+      "beforeSha256": "90db4ef6c204e2d8fc30e0dc789e1bbc73cce630446a71ba47c5cb8139643300",
+      "afterSha256": "c921aadbb85a089dd2a8d21d8487ab881fe5d2c7aace7f3f94d6e38e842c2d0f",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$1.smali",
+      "beforeSha256": "b5b4ecd14988ee499e4e821813e87250739943be1f6373a8720f239c2e476350",
+      "afterSha256": "d87a2c5a0e4b2e7d9934df27c673b9d2fbf016031a24de33f9729d33fc391e6b",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$2.smali",
+      "beforeSha256": "a9f13c3e1867b846cb5a2f23dce16fbb876a0740a9d9abfc261607fcd9eaf330",
+      "afterSha256": "4ee839136ae4bba493a952e73dec77e18c99f70ceb5f6b1964575c2db4ba09fc",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$2.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$3.smali",
+      "beforeSha256": "cd33268c5f0dacb7cdd483838f978bc142abfe6482330c0cbcc784bff5133708",
+      "afterSha256": "eebe89b815c4db0b7946b9d725df7f2074cc356d86ff3bc5aad1886265a40d1d",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$3.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector$Pending.smali",
+      "beforeSha256": "92486aac61d67368a315f4e3354752f55cd77b0d7e1b2a1209ff21e6dc74f523",
+      "afterSha256": "1d5a12975fbea4288766f51e2ecb2957a19c1db7ed9290d56afa2654d06e6988",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$Pending.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavCollector.smali",
+      "beforeSha256": "d382e145d6137eb82ba6749ebedf131dda86de4d6e7d6b72f5c9b3acbfd907d7",
+      "afterSha256": "d646368882827385dbc76dec7126bcefcb93b8f33d781fe81379690cc9ea6d0b",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/collection/NavSnapshot.smali",
+      "beforeSha256": "12c7b55973006cdf441b51686b1dda5aeb83b6b25067a442e8127adae97f0227",
+      "afterSha256": "2dccaeda2293e373ef7122a103b9e27ae04357f28c99384cbaa216ba123fe557",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$1.smali",
+      "beforeSha256": "09ef5ebdcf4bf62aad0b4199d4a1bfe33c6cb7719c032d1e7f3b0f0e5891d1fa",
+      "afterSha256": "d712b8d07c225b0d76b74fc2cbdc90566cde991bd55934110fb7ef0155d3146e",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry.smali",
+      "beforeSha256": "23fe2a68302a3c0ae125bcdebe2171d09b9dd075b05e77de189d2b89759f0592",
+      "afterSha256": "8626713bbac8b6a20b4843d9b423666247202f9c003e7893650fc1141d19dc42",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry.smali",
+      "beforeSha256": "5bd545b8fce76a0b62824edcd8db21c511d3eac4980d7a6a15d1cf4b45eb0bb0",
+      "afterSha256": "549804f9d0b42edcfd249195d16eb6c8abb1b00213674bc1e42e6d1a5db1f404",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry.smali",
+      "beforeSha256": "4c31c119db6dbbe2624cd662c0571cb4c441e5b72408525e7025eee89aabf539",
+      "afterSha256": "2bab8eda6dc5a49d3dca0a5101d802074070115997cc9c70ece269dfadbb681a",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry.smali",
+      "beforeSha256": "ae1661c5dd6cd96ac6eea33489ee8f2a2ce3b90c8ea24a2b65801b8f78b91a2a",
+      "afterSha256": "10f071da894d7381721d3d8ab7a4dc7fdf86142462e14cb4ba1b015180516c25",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot.smali",
+      "beforeSha256": "0077cd0011d01b51f00e1303671f35720a5efd171abfe8c790358e16e4400f88",
+      "afterSha256": "4ba7d9888edd5f4c6b546afd5a19286fabd77ea3a19dc512cc74a241a75623c8",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrSlot.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore.smali",
+      "beforeSha256": "d355d6e731c57996702e9e48133860fd96d76b4531987ed6e1a59f426a9d0497",
+      "afterSha256": "78a84424d0cc396dfaf10979522e9343f327c5d7710bf460eac1539c38e7cbd1",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrStore.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1.smali",
+      "beforeSha256": "e56e6f987c72eed6573fd7db9e6386e5f0b9a4d91174fc905b561ed607c7c234",
+      "afterSha256": "cbfc36b2a0477d1e3e01529d78b87a509eb49477e4854e7d4c86ab242d2d30c5",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State$1.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics$State.smali",
+      "beforeSha256": "2bf765ff22187276cd0bdbf361e0fe341802dabd761524558ddf3c7c87799faa",
+      "afterSha256": "5c4e57a679bab84f09d3ac9ea3962eb29005dc257669926186b4cfe17ca5cc23",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.smali",
+      "beforeSha256": "cb59a60aaec28e138a556b6b78a6acc8ba6c66edfabb36c02e6e119e3a2372d1",
+      "afterSha256": "83b6f50549d1990c9bf1034dba3663d14799177ee23497980f3628b07d9f0d40",
+      "source": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.smali"
+    },
+    {
+      "path": "smali_classes3/com/hozonauto/sr/util/SrUnityHelper$2.smali",
+      "beforeSha256": "9cde67b5eb2096a383660c8101f3a91654852adbd10a778fb265bbd67de694d6",
+      "afterSha256": "ec0ec8d43502903e40bdbf16231badaebae29fd06f89f0b528c3a110b1f55141",
+      "source": "C:\\muwindown-evidence\\car1-sr-followup-20261212-r1\\validation-r3\\hosts\\121.smali"
+    },
+    {
+      "path": "assets/lyrics-build.json",
+      "beforeSha256": "1bf69f5e450cbe3902e9033ab7102df6157bbb53b12ace4b317811934da6c583",
+      "afterSha256": "7543cf372a537c8f59b2e3dbc3473bcbb9d664fdbab20f9957c238729767c3af",
+      "kind": "build-identity"
+    }
+  ],
+  "generation": {
+    "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\report.json",
+    "bytes": 7683,
+    "sha256": "843e4e340b6df5b1a9fe43d72efbb7b3bfe68d3f854992ab06ab190e338cc988"
+  },
+  "hostReceipt": {
+    "version": "121",
+    "input": "E:\\muwindown\\.work\\l-joint-lyrics-20261212-r1\\121-r2\\decoded\\smali_classes3\\com\\hozonauto\\sr\\util\\SrUnityHelper$2.smali",
+    "beforeSha256": "9cde67b5eb2096a383660c8101f3a91654852adbd10a778fb265bbd67de694d6",
+    "output": "C:\\muwindown-evidence\\car1-sr-followup-20261212-r1\\validation-r3\\hosts\\121.smali",
+    "afterSha256": "ec0ec8d43502903e40bdbf16231badaebae29fd06f89f0b528c3a110b1f55141"
+  },
+  "sharedLoggerInstalledWithConsumers": true,
+  "buildTime": "2026-12-12 22:14:24"
+}

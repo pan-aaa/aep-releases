@@ -12,7 +12,7 @@ public final class SourceCapabilities {
     private SourceCapabilities() { }
     private static final class Facts {
         final SelectionGuard.Stamp stamp;
-        String media = "待选择验证", controls = "待连接", lyrics = "经验匹配：待连接";
+        String media = "待选择验证", controls = "待连接", lyrics = "等待播放器连接";
         boolean nativeField;
         final long healthGeneration;
         long lyricGeneration;
@@ -54,12 +54,12 @@ public final class SourceCapabilities {
     static synchronized void failed(SelectionGuard.Stamp stamp, String reason) {
         Facts value = facts(stamp); if (value == null) return;
         value.healthState=3;
-        value.media = reason; value.controls = "连接不可用"; value.lyrics = "经验匹配：待媒体连接";
+        value.media = reason; value.controls = "连接不可用"; value.lyrics = "等待播放器连接";
         value.nativeField = false;
         SourcePicker.refreshStatus();
     }
     public static synchronized void lyrics(SelectionGuard.Stamp stamp, String reason) {
-        lyricStatus(stamp, "经验匹配：" + reason);
+        lyricStatus(stamp, reason);
     }
     /** Explicit origin: a current selected session document, never an atomic playback event claim. */
     public static synchronized void sessionLyrics(SelectionGuard.Stamp stamp, String reason) {
@@ -79,7 +79,13 @@ public final class SourceCapabilities {
     }
     public static synchronized String lyricStatus(SelectionGuard.Stamp stamp) {
         Facts value = facts(stamp);
-        return value == null ? "等待播放器连接" : value.lyrics;
+        if(value==null) return "等待播放器连接";
+        String reason=value.lyrics;
+        if(reason.contains("文字歌词")) return "仅文字歌词";
+        if(reason.contains("检索中") || reason.contains("补查") || reason.contains("等待卡内")) return "正在加载歌词";
+        if(reason.contains("卡内已显示")) return "";
+        if(reason.contains("等待") || reason.contains("连接")) return "等待播放";
+        return "暂无歌词";
     }
     public static synchronized String describe(Context context, SourceCatalog.Entry entry) {
         if (!entry.external()) return "启动／媒体／控制／歌词：沿用原厂音源能力";
