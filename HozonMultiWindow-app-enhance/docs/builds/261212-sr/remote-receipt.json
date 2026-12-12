@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "repo": "pan-aaa/aep-releases",
+  "sourceCommit": "fbc13a048b1941554c2a52b0361c8d6e76a8df74",
+  "batches": [
+    {
+      "version": "1.2.1",
+      "buildId": "multiwindow-full-stock30814-20261212-sr-environment-121-r1",
+      "tag": "archive/multiwindow-full-stock30814-20261212-sr-environment-121-r1",
+      "releaseId": 479619970,
+      "releaseUrl": "https://github.com/pan-aaa/aep-releases/releases/tag/untagged-964f5338aa58d759dcee",
+      "draft": true,
+      "sourceCommit": "fbc13a048b1941554c2a52b0361c8d6e76a8df74",
+      "assets": [
+        {
+          "localName": "多窗口桌面-哪吒 L（EP32）-V1.2.1-一-2026-1212-2214.aep",
+          "remoteName": "-.L.EP32.-V1.2.1-.-2026-1212-2214.aep",
+          "assetId": 870803383,
+          "bytes": 188932109,
+          "sha256": "d747bb39efb1a3d33c54ccb8e2190b0e33bb2940db7dc28c5a3fb3207c904de6",
+          "remoteDigest": "sha256:d747bb39efb1a3d33c54ccb8e2190b0e33bb2940db7dc28c5a3fb3207c904de6",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870803383",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-964f5338aa58d759dcee/-.L.EP32.-V1.2.1-.-2026-1212-2214.aep"
+        },
+        {
+          "localName": "enhancements.json",
+          "remoteName": "enhancements.json",
+          "assetId": 870807493,
+          "bytes": 3942,
+          "sha256": "2e15b2f624ce90f9db562af74ecddc336322cb03bf9dadbe2a5ba0f52131988c",
+          "remoteDigest": "sha256:2e15b2f624ce90f9db562af74ecddc336322cb03bf9dadbe2a5ba0f52131988c",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870807493",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-964f5338aa58d759dcee/enhancements.json"
+        },
+        {
+          "localName": "RELEASE-NOTES.md",
+          "remoteName": "RELEASE-NOTES.md",
+          "assetId": 870807982,
+          "bytes": 1806,
+          "sha256": "1d42032247c79a0f0cb12cd2ede238aa9196f4103cf8f2d787023e15921a9418",
+          "remoteDigest": "sha256:1d42032247c79a0f0cb12cd2ede238aa9196f4103cf8f2d787023e15921a9418",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870807982",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-964f5338aa58d759dcee/RELEASE-NOTES.md"
+        },
+        {
+          "localName": "SHA256SUMS.txt",
+          "remoteName": "SHA256SUMS.txt",
+          "assetId": 870808198,
+          "bytes": 271,
+          "sha256": "7efbf3da8008a477bb4aff254e48f2c20934a1ae1f4c27ca3a124fcd3dac97ea",
+          "remoteDigest": "sha256:7efbf3da8008a477bb4aff254e48f2c20934a1ae1f4c27ca3a124fcd3dac97ea",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870808198",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-964f5338aa58d759dcee/SHA256SUMS.txt"
+        }
+      ],
+      "uploadedVerified": true,
+      "verification": "GitHub asset state, size and server SHA-256 matched accepted local receipt; no repeated local large hash or full download",
+      "fullDownloadVerified": false,
+      "runtimeVerified": false,
+      "collectionExecuted": false,
+      "completedAt": "2026-12-13T00:14:16.447964+08:00"
+    },
+    {
+      "version": "1.3.1",
+      "buildId": "multiwindow-full-053333-20261212-sr-environment-131-r1",
+      "tag": "archive/multiwindow-full-053333-20261212-sr-environment-131-r1",
+      "releaseId": 479621110,
+      "releaseUrl": "https://github.com/pan-aaa/aep-releases/releases/tag/untagged-05a5bcf9d6363db2edb5",
+      "draft": true,
+      "sourceCommit": "fbc13a048b1941554c2a52b0361c8d6e76a8df74",
+      "assets": [
+        {
+          "localName": "多窗口桌面-哪吒 L（EP32）-V1.3.1-一-2026-1212-2245.aep",
+          "remoteName": "-.L.EP32.-V1.3.1-.-2026-1212-2245.aep",
+          "assetId": 870808747,
+          "bytes": 207649216,
+          "sha256": "929a1d4483503a8e36efd654840b7680fc975cc0552b7a4870f0318781352a52",
+          "remoteDigest": "sha256:929a1d4483503a8e36efd654840b7680fc975cc0552b7a4870f0318781352a52",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870808747",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-05a5bcf9d6363db2edb5/-.L.EP32.-V1.3.1-.-2026-1212-2245.aep"
+        },
+        {
+          "localName": "enhancements.json",
+          "remoteName": "enhancements.json",
+          "assetId": 870812106,
+          "bytes": 30027,
+          "sha256": "e5274084afda780abed2e932efa14f17a0a0194d8df64401c09b75ba819ff590",
+          "remoteDigest": "sha256:e5274084afda780abed2e932efa14f17a0a0194d8df64401c09b75ba819ff590",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870812106",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-05a5bcf9d6363db2edb5/enhancements.json"
+        },
+        {
+          "localName": "RELEASE-NOTES.md",
+          "remoteName": "RELEASE-NOTES.md",
+          "assetId": 870812307,
+          "bytes": 1802,
+          "sha256": "723f4a7146b198bde8ea16dcf565df4fd0d5002dd77e1fbe5be37eabbd8179c9",
+          "remoteDigest": "sha256:723f4a7146b198bde8ea16dcf565df4fd0d5002dd77e1fbe5be37eabbd8179c9",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870812307",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-05a5bcf9d6363db2edb5/RELEASE-NOTES.md"
+        },
+        {
+          "localName": "SHA256SUMS.txt",
+          "remoteName": "SHA256SUMS.txt",
+          "assetId": 870812552,
+          "bytes": 271,
+          "sha256": "0b51295be7f3cf651a08a67936086fb8b5b19a1630afa8ed4696f2203bdc4cb7",
+          "remoteDigest": "sha256:0b51295be7f3cf651a08a67936086fb8b5b19a1630afa8ed4696f2203bdc4cb7",
+          "apiUrl": "https://api.github.com/repos/pan-aaa/aep-releases/releases/assets/870812552",
+          "downloadUrl": "https://github.com/pan-aaa/aep-releases/releases/download/untagged-05a5bcf9d6363db2edb5/SHA256SUMS.txt"
+        }
+      ],
+      "uploadedVerified": true,
+      "verification": "GitHub asset state, size and server SHA-256 matched accepted local receipt; no repeated local large hash or full download",
+      "fullDownloadVerified": false,
+      "runtimeVerified": false,
+      "collectionExecuted": false,
+      "completedAt": "2026-12-13T00:15:37.895775+08:00"
+    }
+  ],
+  "nativeExitCode": 0
+}

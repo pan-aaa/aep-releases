@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "enhancement-incremental-manifest",
+  "buildId": "l-srfix-261212",
+  "profile": "full",
+  "projectRoot": "E:\\muwindown\\HozonMultiWindow-app-enhance",
+  "inputs": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavCollector.java",
+      "bytes": 44695,
+      "sha256": "daa9ea956006873343c5d694b4ce334d49135f348c93289e5d69fd59fbbbd204"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.java",
+      "bytes": 13938,
+      "sha256": "e121147b6a6fe337ba23dbe2bc4f44ef45d0cf80675009995bbfbe573c62d427"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "bytes": 55511,
+      "sha256": "bf30cd5b6a77e8d2c84b83fa89b866e8fc7c4bcd0d85161b899f7626610a901c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "bytes": 42729,
+      "sha256": "2338181966a4953c7ea4a5814a1da61a3a02b15ad1f7d75957c5a25894a51ac4"
+    }
+  ],
+  "tools": [
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\java.exe",
+      "bytes": 50208,
+      "sha256": "6c249239de543fa6bf52f2236b776cc6b978234c743ad179318a7e7bf7fb635f",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.18.8-hotspot\\bin\\javac.exe",
+      "bytes": 24136,
+      "sha256": "7ce946e4d52b12bcbe952e1e16622254b6df19ecbe80dd23cf13282e90dddcdb",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\platforms\\android-36.1\\android.jar",
+      "bytes": 27906008,
+      "sha256": "2981111371989ae7141868d6162070c89f0f1d505f66ac9dc7fdfd4d8c744264",
+      "role": "tool"
+    },
+    {
+      "path": "C:\\Users\\W\\AppData\\Local\\Android\\Sdk\\build-tools\\36.1.0\\lib\\d8.jar",
+      "bytes": 18288458,
+      "sha256": "e0c2803fbf9a1258051c3202daad46a2e00f33a0eb91258ac9fd373df0a832ce",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.tools\\apktool\\apktool-2.12.1.jar",
+      "bytes": 25926183,
+      "sha256": "66cf4524a4a45a7f56567d08b2c9b6ec237bcdd78cee69fd4a59c8a0243aeafa",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\WorkBuddy\\resources\\vendor\\python\\python.exe",
+      "bytes": 91648,
+      "sha256": "ec8139feb5012b12a531196f257fddf53668f0109918d5d44ffa195cf352fdd6",
+      "role": "tool"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\package.py",
+      "bytes": 20728,
+      "sha256": "fabf4c7a62c3a41518d2cd402f283f2f12f7bd1393425119067d1e47cbe35c3d",
+      "role": "tool"
+    }
+  ],
+  "receipts": {},
+  "inputSetSha256": "611bb9e519e419e7a8b1c2849bdf4f55ceb4999d3c1ced322b9d52129f6c6564"
+}

@@ -1,3 +1,11 @@
+## 2026-12-13 SR修复双包远端同步收尾
+
+沿用户此前源码与制品提交推送授权，本批30路径提交fbc13a048b1941554c2a52b0361c8d6e76a8df74，commit/push均实际0，远端main读回一致。其余工作区修改未并入。L121/L131新AEP原字节沿既有Draft Release归档，releaseId分别479619970/479621110；每版AEP、schema2索引、说明、SHA256SUMS共8附件，上传第三轮native/wrapper0，再次API逐件state/size/digest复核全部一致。不重生产、不重复大件hash或全量下载，未公开发布或改latest，未安装/车验/发码/CURRENT/台账。
+
+上传首轮误将32字节前导算入headerSha256，辅助脚本1，远端未写；第二轮错误把Gitee源码SHA作GitHub制品仓target，HTTP422/child1，未上传。仅读原协议确认头摘要仅JSON元数据后，第三轮按制品仓默认master作标签基点，源码提交写说明。原失败与真实gh raw/exit保留.work/build/l-srfix/261212/remote、remote-r2、remote-r3。原顶层失败只有工具转录及注明来源摘录，不冒充直接捕获raw。离线整理另有PS空管道解析1、null方法1和补丁格式拒绝；未触发产品执行。
+
+小记录与远端实际地址位于docs/builds/261212-sr，8个受影响源码pin和提交内容核对一致。JSON冻结记录用局部.gitattributes保留原字节及CRLF定义，后续文档回执提交补齐首次文本规范化的差异；本地受pin硬链接未改。该补充提交仅含本批记录、公告及本节，不并入其他会话工作树变更。构建终态6.3GiB为当时观察，后继余量已变化，本会话未清理或宣称空间回收。全部本批producer/verifier已在原释放回执关闭，上传完成无本路持续任务，不宣称全局空闲。
+
 ## 2026-12-12 双版本源码及制品远端同步授权
 
 完成补记：源码50项实际变更已提交为 `502e9352d3fb69917fc8ebe31419fa39789ea0cc`，Git commit、push均native0，远端main与本地一致。两版AEP及各自schemaVersion=2索引、说明、摘要共8个附件均上传成功，脚本native／工具0；再次GitHub API实读均为uploaded且大小／服务端SHA-256匹配，未重复本地大件hash或整件下载。L121 releaseId `479053355`、L131 `479054826`，均draft=true，不公开发布或改变latest。机器回执 `docs/releases/l-common-baseline-20261212/remote-receipt.json` SHA `65067fff56548e5490e49c5c2389df6f9edf6f25122562ac597d7a7ed0e55cc1`；原始Git与gh stdout/stderr、分码保留主线 `remote-push-r1`。本次同步记录随后以独立文档提交回推，不改变制品来源快照与字节。无关工作区改动、正式产品归集／CURRENT／台账／发码停止边界保持。

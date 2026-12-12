@@ -1,0 +1,12 @@
+{
+    "argv":  [
+                 "E:/WorkBuddy/resources/vendor/python/python.exe",
+                 "-X",
+                 "utf8",
+                 "-B",
+                 "E:/muwindown/.work/build/l-srfix/261212/remote-r3/upload.py"
+             ],
+    "nativeExitCode":  0,
+    "powerShellWrapperExitCode":  0,
+    "completedAt":  "2026-12-13T00:15:37.9152969+08:00"
+}

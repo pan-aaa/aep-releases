@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "status": "this-batch-consumers-released",
+  "delivery": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261212-sr\\delivery.json",
+    "bytes": 9119,
+    "sha256": "78afea443b995c56e67c81b572e0f97f56a21a5457068d82fba4d4f555b34d07"
+  },
+  "cleanupExecuted": false,
+  "cleanupOwner": "original-workspace-cleanup-owner",
+  "released": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-121-261212\\build-work\\aep-build-ujohtiuf",
+      "role": "completed-original-builder-temporary-tree",
+      "remainingConsumers": [],
+      "retirementBoundary": "Final reports/four artifacts/expected maps retained; original full producer snapshot becomes historical, not an active replay contract"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-121-261212\\sign-work",
+      "role": "completed-signing-temporary-tree",
+      "remainingConsumers": []
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-121-261212\\temp",
+      "role": "completed-final-dex-extraction-and-aep-temporary-tree",
+      "remainingConsumers": [],
+      "retirementBoundary": "Final DEX checks completed and bound to artifact hashes; preserve small runtime/final receipts, no later extraction consumer"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-131-261212\\build-work\\aep-build-gbhmhjfv",
+      "role": "completed-original-builder-temporary-tree",
+      "remainingConsumers": [],
+      "retirementBoundary": "Final reports/four artifacts/expected maps retained; original full producer snapshot becomes historical, not an active replay contract"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-131-261212\\sign-work",
+      "role": "completed-signing-temporary-tree",
+      "remainingConsumers": []
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\release-srfix-131-261212\\temp",
+      "role": "completed-final-dex-extraction-and-aep-temporary-tree",
+      "remainingConsumers": [],
+      "retirementBoundary": "Final DEX checks completed and bound to artifact hashes; preserve small runtime/final receipts, no later extraction consumer"
+    }
+  ],
+  "keep": [
+    "E:\\muwindown\\.work\\build\\l-srfix\\261212\\121\\decoded",
+    "E:\\muwindown\\.work\\build\\l-srfix\\261212\\131\\decoded",
+    "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\report.json",
+    "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali",
+    "E:\\muwindown\\HozonMultiWindow-app-enhance\\docs\\builds\\261212-sr",
+    "E:\\muwindown\\.work\\build\\l-srfix\\261212"
+  ],
+  "keepBoundary": "Keep this batch small controls/raw/failure receipts and current decoded inputs; batch root is not a recursive cleanup exclusion for released subtrees",
+  "privateKeysOriginalInputsProvidersTouched": false
+}

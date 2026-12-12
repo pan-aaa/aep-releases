@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavCollector.java",
+      "bytes": 44695,
+      "sha256": "daa9ea956006873343c5d694b4ce334d49135f348c93289e5d69fd59fbbbd204"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.java",
+      "bytes": 13938,
+      "sha256": "e121147b6a6fe337ba23dbe2bc4f44ef45d0cf80675009995bbfbe573c62d427"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "bytes": 55511,
+      "sha256": "bf30cd5b6a77e8d2c84b83fa89b866e8fc7c4bcd0d85161b899f7626610a901c"
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "bytes": 42729,
+      "sha256": "2338181966a4953c7ea4a5814a1da61a3a02b15ad1f7d75957c5a25894a51ac4"
+    }
+  ],
+  "generated": {
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$1;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$1.smali",
+      "bytes": 1436,
+      "sha256": "d87a2c5a0e4b2e7d9934df27c673b9d2fbf016031a24de33f9729d33fc391e6b"
+    },
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$2;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$2.smali",
+      "bytes": 1196,
+      "sha256": "4ee839136ae4bba493a952e73dec77e18c99f70ceb5f6b1964575c2db4ba09fc"
+    },
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$3;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$3.smali",
+      "bytes": 24167,
+      "sha256": "eebe89b815c4db0b7946b9d725df7f2074cc356d86ff3bc5aad1886265a40d1d"
+    },
+    "Lcom/hozonauto/multiwindow/collection/NavCollector$Pending;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector$Pending.smali",
+      "bytes": 4023,
+      "sha256": "1d5a12975fbea4288766f51e2ecb2957a19c1db7ed9290d56afa2654d06e6988"
+    },
+    "Lcom/hozonauto/multiwindow/collection/NavCollector;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavCollector.smali",
+      "bytes": 198073,
+      "sha256": "d646368882827385dbc76dec7126bcefcb93b8f33d781fe81379690cc9ea6d0b"
+    },
+    "Lcom/hozonauto/multiwindow/collection/NavSnapshot;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.smali",
+      "bytes": 70498,
+      "sha256": "2dccaeda2293e373ef7122a103b9e27ae04357f28c99384cbaa216ba123fe557"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$1;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$1.smali",
+      "bytes": 1711,
+      "sha256": "943d4f2aef23dc565dc4c969fe229330997d59bf3b5d09c4536994c8384b96f6"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog$StateObservation;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog$StateObservation.smali",
+      "bytes": 4523,
+      "sha256": "88389a4482a4e51d7c9738953cacef5571f759364185f5f1d0b335d8cb8146f2"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/RoadTestLog;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.smali",
+      "bytes": 221223,
+      "sha256": "c921aadbb85a089dd2a8d21d8487ab881fe5d2c7aace7f3f94d6e38e842c2d0f"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$1;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$1.smali",
+      "bytes": 7906,
+      "sha256": "d712b8d07c225b0d76b74fc2cbdc90566cde991bd55934110fb7ef0155d3146e"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$Entry;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$Entry.smali",
+      "bytes": 20374,
+      "sha256": "8626713bbac8b6a20b4843d9b423666247202f9c003e7893650fc1141d19dc42"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrEntry;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrEntry.smali",
+      "bytes": 16032,
+      "sha256": "549804f9d0b42edcfd249195d16eb6c8abb1b00213674bc1e42e6d1a5db1f404"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrObservationEntry;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrObservationEntry.smali",
+      "bytes": 17782,
+      "sha256": "2bab8eda6dc5a49d3dca0a5101d802074070115997cc9c70ece269dfadbb681a"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrPositionEntry;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrPositionEntry.smali",
+      "bytes": 15453,
+      "sha256": "10f071da894d7381721d3d8ab7a4dc7fdf86142462e14cb4ba1b015180516c25"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrSlot;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrSlot.smali",
+      "bytes": 2761,
+      "sha256": "4ba7d9888edd5f4c6b546afd5a19286fabd77ea3a19dc512cc74a241a75623c8"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$SrStore;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$SrStore.smali",
+      "bytes": 6700,
+      "sha256": "78a84424d0cc396dfaf10979522e9343f327c5d7710bf460eac1539c38e7cbd1"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State$1;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State$1.smali",
+      "bytes": 1416,
+      "sha256": "cbfc36b2a0477d1e3e01529d78b87a509eb49477e4854e7d4c86ab242d2d30c5"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics$State;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics$State.smali",
+      "bytes": 12567,
+      "sha256": "5c4e57a679bab84f09d3ac9ea3962eb29005dc257669926186b4cfe17ca5cc23"
+    },
+    "Lcom/hozonauto/multiwindow/roadtest/TurnDiagnostics;": {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\smali\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.smali",
+      "bytes": 109549,
+      "sha256": "83b6f50549d1990c9bf1034dba3663d14799177ee23497980f3628b07d9f0d40"
+    }
+  },
+  "dex": {
+    "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\dex\\classes.dex",
+    "bytes": 97420,
+    "sha256": "0de0a1e3853d358381eb3b67a03c35354a4e11eec13d1f86b721e8ff2a88e468"
+  },
+  "stubInDex": false,
+  "unitTests": false
+}

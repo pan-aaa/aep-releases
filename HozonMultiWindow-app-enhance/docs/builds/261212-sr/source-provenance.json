@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fbc13a048b1941554c2a52b0361c8d6e76a8df74",
+  "scope": "Four SR collection/logging sources and four inherited joint-lyrics sources; this is not a clean-worktree or all-products claim",
+  "sources": [
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavCollector.java",
+      "bytes": 44695,
+      "sha256": "daa9ea956006873343c5d694b4ce334d49135f348c93289e5d69fd59fbbbd204",
+      "committedPath": "HozonMultiWindow-app-enhance/src/collection/java/com/hozonauto/multiwindow/collection/NavCollector.java",
+      "gitBlobSha256": "daa9ea956006873343c5d694b4ce334d49135f348c93289e5d69fd59fbbbd204",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\collection\\java\\com\\hozonauto\\multiwindow\\collection\\NavSnapshot.java",
+      "bytes": 13938,
+      "sha256": "e121147b6a6fe337ba23dbe2bc4f44ef45d0cf80675009995bbfbe573c62d427",
+      "committedPath": "HozonMultiWindow-app-enhance/src/collection/java/com/hozonauto/multiwindow/collection/NavSnapshot.java",
+      "gitBlobSha256": "e121147b6a6fe337ba23dbe2bc4f44ef45d0cf80675009995bbfbe573c62d427",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\common\\java\\com\\hozonauto\\multiwindow\\roadtest\\RoadTestLog.java",
+      "bytes": 55511,
+      "sha256": "bf30cd5b6a77e8d2c84b83fa89b866e8fc7c4bcd0d85161b899f7626610a901c",
+      "committedPath": "HozonMultiWindow-app-enhance/src/common/java/com/hozonauto/multiwindow/roadtest/RoadTestLog.java",
+      "gitBlobSha256": "bf30cd5b6a77e8d2c84b83fa89b866e8fc7c4bcd0d85161b899f7626610a901c",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\sr\\java\\com\\hozonauto\\multiwindow\\roadtest\\TurnDiagnostics.java",
+      "bytes": 42729,
+      "sha256": "2338181966a4953c7ea4a5814a1da61a3a02b15ad1f7d75957c5a25894a51ac4",
+      "committedPath": "HozonMultiWindow-app-enhance/src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
+      "gitBlobSha256": "2338181966a4953c7ea4a5814a1da61a3a02b15ad1f7d75957c5a25894a51ac4",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\ExternalLyrics.java",
+      "bytes": 41756,
+      "sha256": "e8d7dfcaf735aaf1a33372188be167ed6d8725f4d136878426d30f48ff483032",
+      "committedPath": "HozonMultiWindow-app-enhance/src/music/java/com/hozonauto/netahome/dockcard/media/ExternalLyrics.java",
+      "gitBlobSha256": "e8d7dfcaf735aaf1a33372188be167ed6d8725f4d136878426d30f48ff483032",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\HistoricalLyricsClient.java",
+      "bytes": 74790,
+      "sha256": "a1b389dde197f1e0dee0806d3ffc5fbca1e00884aa5c1e15a493e34f57649717",
+      "committedPath": "HozonMultiWindow-app-enhance/src/music/java/com/hozonauto/netahome/dockcard/media/HistoricalLyricsClient.java",
+      "gitBlobSha256": "a1b389dde197f1e0dee0806d3ffc5fbca1e00884aa5c1e15a493e34f57649717",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\SmallLyricView.java",
+      "bytes": 19264,
+      "sha256": "27156d1b0e9641ae1bf64cb55cdcf576dcb357f8b108233794147557cf81b2af",
+      "committedPath": "HozonMultiWindow-app-enhance/src/music/java/com/hozonauto/netahome/dockcard/media/SmallLyricView.java",
+      "gitBlobSha256": "27156d1b0e9641ae1bf64cb55cdcf576dcb357f8b108233794147557cf81b2af",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    },
+    {
+      "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\src\\music\\java\\com\\hozonauto\\netahome\\dockcard\\media\\sources\\SourceCapabilities.java",
+      "bytes": 6194,
+      "sha256": "0200e75fc87718cd0d549fc44769ddeab56a36f6bc8b2bf3fa75516b46ef61b6",
+      "committedPath": "HozonMultiWindow-app-enhance/src/music/java/com/hozonauto/netahome/dockcard/media/sources/SourceCapabilities.java",
+      "gitBlobSha256": "0200e75fc87718cd0d549fc44769ddeab56a36f6bc8b2bf3fa75516b46ef61b6",
+      "matchesFrozenSource": true,
+      "committedContentMatches": true
+    }
+  ],
+  "generation": {
+    "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\generation\\report.json",
+    "bytes": 7683,
+    "sha256": "843e4e340b6df5b1a9fe43d72efbb7b3bfe68d3f854992ab06ab190e338cc988"
+  },
+  "inheritedLyricsGeneration": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\.work\\l-joint-lyrics-20261212-r1\\generation-r2\\report.json",
+    "bytes": 743391,
+    "sha256": "002af5c053650c2c578022a2bdc1e2806615c29737c2e13c4c1bb1c228dc0580"
+  },
+  "hostInstrumenter": {
+    "path": "E:\\muwindown\\HozonMultiWindow-app-enhance\\scripts\\nav_environment_capture.py",
+    "bytes": 1800,
+    "sha256": "caa45e57099e2be926bd04d8f2ca168373bae4310cdd0b5a3dad79be9603e2ef"
+  },
+  "originalBatchScripts": [
+    {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\package.py",
+      "bytes": 21287,
+      "sha256": "d391a9b7d692b0c5e0525024ea5d3cccd75368acb6ae63097c7f80bc49a14f85"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\verify.py",
+      "bytes": 12174,
+      "sha256": "3a5fbcf844d4d8ff58ab10e92e206cc1e9b5880833afb63c0ba6c1aa55b6c1d9"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\run_verify.py",
+      "bytes": 2752,
+      "sha256": "9cc26a7a63c0b34c8ab9a8bb691f65c837005183ce70558b09e9863f5b0a4ccb"
+    },
+    {
+      "path": "E:\\muwindown\\.work\\build\\l-srfix\\261212\\deliver.py",
+      "bytes": 7265,
+      "sha256": "49c76983d9824c9e2b72e48fa35e5f43178d9ffe77d0576c559effffc605d2f9"
+    }
+  ],
+  "sourceReference": "lyrics-reference.md",
+  "deviceTested": false,
+  "originalFrozenFilesModified": false,
+  "at": "2026-12-13T00:22:19.545855+08:00"
+}
