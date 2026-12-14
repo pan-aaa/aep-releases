@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import java.lang.ref.WeakReference;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 
@@ -29,6 +30,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
     private static final String ACTION = "io.github.netamade.HMI_TRAFFIC_LIGHT";
     private static final int[] COLORS = {0, 0xffff4848, 0xffffbf22, 0xff27db56};
     private static final ArrayDeque<String> RECENT = new ArrayDeque<>();
+    private static WeakReference<TrafficPanel> current = new WeakReference<>(null);
     private static int discarded;
     private final LinearLayout row;
     private final LinearLayout[] cells = new LinearLayout[4];
@@ -41,6 +43,13 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
     private int[] selected = new int[4];
     private boolean registered, active, below, blocked;
     private long request, session, opened, observed;
+
+    public static String mapObservation() {
+        TrafficPanel panel = current.get();
+        if (panel == null || !panel.registered) return "地图增强灯态 · 未监听";
+        if (!panel.visibleCard()) return "地图增强灯态 · 卡片未显示";
+        return panel.signals.mapObservation(SystemClock.elapsedRealtime());
+    }
 
     public static SharedPreferences settings(Context context) {
         return context.getSharedPreferences("sr_lights", Context.MODE_PRIVATE);
@@ -114,6 +123,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
         if (registered) try { row.getContext().unregisterReceiver(this); }
         catch (RuntimeException failure) { record("unregister_failed"); }
         registered = active = false;
+        if (current.get() == this) current.clear();
         signals = new TrafficSignals();
         record("session=" + session + " detach");
     }
@@ -169,6 +179,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
     private void refresh(String source) {
         row.removeCallbacks(this);
         active = visibleCard();
+        if (active && current.get() != this) current = new WeakReference<>(this);
         if (!active) { signals = new TrafficSignals(); opened = System.currentTimeMillis(); }
         long now = SystemClock.elapsedRealtime();
         int mode = prefs.getInt("mode", 0);

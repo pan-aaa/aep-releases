@@ -18,10 +18,10 @@ L 的 `scripts/traffic_light_observation.py` 分别从上批投影前、后宿�
 
 | 在工作区根执行的离线命令 | 结果 | 证据目录 |
 | --- | --- | --- |
-| `python -B .work/srl/check.py diag-replay replay` | 编译和回放均为 0。每套 87 项灯态检查、256 组宽度计算通过 | `.work/srl/diag-replay` |
-| `python -B .work/srl/check.py diag-ui ui` | 编译及面板回放均为 0。四组共 648 项断言通过 | `.work/srl/diag-ui` |
+| `python -B .work/srl/check.py preview-replay replay` | 编译和回放均为 0。每套 87 项灯态检查、256 组宽度计算通过 | `.work/srl/preview-replay` |
+| `python -B .work/srl/check.py preview-ui ui` | 编译及面板回放均为 0。四组共 660 项断言通过 | `.work/srl/preview-ui` |
 | `python -B .work/srl/check.py v6-hosts hosts` | 三个独立宿主装配均为 0。核对原厂与上批投影摘要一致 | `.work/srl/v6-hosts` |
-| `python -B .work/srl/check.py diag-L L` | L 选源检查、javac、D8、RuntimeDex 均为 0，回读 34 类 | `.work/srl/diag-L` |
+| `python -B .work/srl/check.py preview-L L` | L 选源检查、javac、D8、RuntimeDex 均为 0，回读 34 类 | `.work/srl/preview-L` |
 | `python -B .work/srl/check.py diag-S S` | 原 `prepare-java` 和 `run`、javac、D8、adapter、OfflineDex 均为 0，111 类逐名一致 | `.work/srl/diag-S` 和 `s-hunter-fresh-20261207/.work/build/s/lights-diag-S` |
 
 上述命令是执行记录。验证脚本拒绝覆盖旧目录，重放需使用新批次名。最终三版核对了构造器、原车事件、显示接口及 L 绘制回调的签名。猎装 `result.json` 记录 `lockReleased=true`、`childrenRunning=false`。没有在途生产进程。旧尝试的编译输出已无消费者，保留失败日志及最终验证材料用于追溯。
@@ -30,18 +30,19 @@ L 的 `scripts/traffic_light_observation.py` 分别从上批投影前、后宿�
 
 ## 12 月 15 日回归
 
-从 `7c3df5d` 接续。以下原始失败均已编译成功，回放子进程和外层退出 1。修复后分别由 `clear-green` 和 `ui3` 复核并提交为 `75600d0`。随后补充按方向记录拒绝、过期及取消原因的诊断。最终两个编译批次和两组回放的 155 条输入摘要已读回比对。L 增量 DEX 的 SHA-256 为 `AF3364BE4078637C53B936B69C514E54EC26F9AB317B13D0C10F88F0318BA9D8`，猎装验证 DEX 为 `F094DF12A1052B0C9B137D56CBF61ED0511CB92C4C84AD6E562C71144103406F`。
+从 `7c3df5d` 接续。以下原始失败均已编译成功，回放子进程和外层退出 1。首三项修复由 `clear-green` 和 `ui3` 复核并提交为 `75600d0`。`7b8c8a0` 补充按方向记录拒绝、过期及取消原因的诊断。最终两个编译批次和两组回放的 155 条输入摘要已读回比对。L 增量 DEX 的 SHA-256 为 `FE167F78371CA9633144977C82DDD5A0C32122802519B2DDB515C3A242A20ED0`，猎装验证 DEX 为 `F094DF12A1052B0C9B137D56CBF61ED0511CB92C4C84AD6E562C71144103406F`。
 
 - `.work/srl/phase-red/replay.log` 复现两个实现剩 1 秒时仍显示 2。协议第 5.3 节采用向上取整。各方向现在按自己的结束时间调度下一次刷新。没有有效读秒时保留颜色。若报文数字和发送时的相位剩余秒数矛盾，暂时隐藏该数字，按结束时间撤灯。无结束时间且有合规秒数时按发送时间和该数字计算。
 - `.work/srl/clear-red/replay.log` 复现两套实现拒绝同一毫秒内的清屏。现在同时间戳允许亮灯转清屏，清屏后拒绝同时间戳再次亮灯。断流后重新供数时，即使坐标没变也撤销旧 TSR 的双源补灯资格。仅原车档仍按原车事件单独判断。猎装地图结果码 7 与 L 的 `stream_restart` 表示断流后重新供数。
 - `.work/srl/ui2/ui.log` 复现 L 卡片重新出现后，在布局回调之前收到上一会话的延迟帧时点亮三盏灯。两个实现均在输入前同步卡片状态，`ui3` 核实旧帧无效且下一帧可重新点亮。
+- `.work/srl/preview-red/ui.log` 复现 L 的驻车预览未显示新协议接收结果。原入口引用旧高德广播观察，现改为读取灯组所在会话。`preview-ui` 覆盖未监听、等待广播、收到灯态、已清屏、断流五种反馈。相位已结束的提示还需现场核对。
 
-本机离线桩位于 `.work/srl/ui`，入口 `PanelReplay.java` 的 SHA-256 为 `BDE07A5DD7EEBDA98157DC1AE85E8B6869AF2088DFA8EE11ADE9FC5246126FB6`。`diag-ui/compile.json` 列出完整桩及六个产品源文件。使用合成时钟、简化布局和内存偏好，模拟 Android 回调、原厂显隐、采集后端及分享接收端。L 运行 `TrafficPanel` 与 `NavCollectionButton`，猎装运行 `IntersectionStrip` 与 `RibbonOption`。宿主 smali 通过前述装配和签名检查单独验证。桩没有在 Android 上执行 smali，也没有写入设备。
+本机离线桩位于 `.work/srl/ui`，入口 `PanelReplay.java` 的 SHA-256 为 `B09BCD324A727E7A142501F851E7C52FF9BCE89A5597EAB8B70987686CF4BCB3`。`preview-ui/compile.json` 列出完整桩及六个产品源文件。使用合成时钟、简化布局和内存偏好，模拟 Android 回调、原厂显隐、采集后端及分享接收端。L 运行 `TrafficPanel` 与 `NavCollectionButton`，猎装运行 `IntersectionStrip` 与 `RibbonOption`。宿主 smali 通过前述装配和签名检查单独验证。桩没有在 Android 上执行 smali，也没有写入设备。
 
 | 离线配置 | 通过断言 | 单方向 10 和 9 的组宽 | 四灯均有两位秒数的横排宽 |
 | --- | ---: | ---: | ---: |
-| L 公共逻辑，54 px | 162 | 268 px | 388 px |
-| L 公共逻辑，72 px | 166 | 352 px | 508 px |
+| L 公共逻辑，54 px | 168 | 268 px | 388 px |
+| L 公共逻辑，72 px | 172 | 352 px | 508 px |
 | 猎装，54 px | 158 | 268 px | 388 px |
 | 猎装，72 px | 162 | 352 px | 508 px |
 
@@ -73,6 +74,13 @@ L 的 `submit` 后有五项方向掩码。每项的 1、2、4、8 分别表示�
 `diag-ui` 在左灯数字矛盾后相位结束、右灯断流、原车直行超时的场景核实了 L 分享文本的 `mismatch=2 phaseEnd=2 streamEnd=8 carEnd=4 noFusion=0` 及猎装传给诊断入口的 `[2082,4]`。恢复地图后旧直行灯不参与补灯，L 为 `noFusion=4`，猎装为 `[0,64]`。设备端仍需从真实分享文件确认日志未丢失。
 
 ## 实车验证重点
+
+L 1.2.1、L 1.3.1 和 S 猎装 1.0.0 分别执行以下检查。每次记录桌面构建号、包型、地图增强构建号、系统版本、时间、场景、期望结果、实际结果、截图与导出文件的路径。设置、长按预览和导出在驻车时操作。行驶画面由随车验证人员采集。
+
+1. 对照升级前的采集偏好和原菜单截图，安装授权版本后核对首页、第二页前四项和第五项。分别改变三个开关或选项，重启后读回。打开设置不应改变采集，重进时不应显示上一会话灯态。
+2. 对照地图实际供数和原车事件，核对四档矩阵。分别在巡航、导航、分屏小卡、纯 SR 和地图退出时记录是否收到新协议帧及最后一帧时间。收不到数据时保留该场景的接收器注册和地图发送记录。
+3. 日夜分别记录三灯、仅掉头、四灯全读秒及部分缺秒的截图，包含转向提示、限速、车速和智驾图标。取同一方向从 10 到 9 的连续画面，核对宽度、居中、遮挡和撤掉数字后恢复原高。
+4. 对照每次请求的提交与实际绘制，覆盖清屏、断流、路口和导航切换。分别保留 L 的系统日志及分享文本、猎装的分享文件。静态广播注册、地图路线灯数和原生高德消息不能证明新协议送达。
 
 地图和原车分别按单调时钟最多保留 5 秒。原车是逐方向事件，5 秒为开发暂定值。若实车只有变更通知，持续灯色可能提前熄灭。地图发送时间过旧、重复或在本会话之前时拒收。当前相位先结束则该方向先退出。地图坐标变化、导航切换或清屏后再次供数会撤销旧原车样本的补灯资格。缺少原车路口标识时仍可能误关联，需结合现场校准。两个布局均冲突时暂时隐藏灯组并记录冲突。
 

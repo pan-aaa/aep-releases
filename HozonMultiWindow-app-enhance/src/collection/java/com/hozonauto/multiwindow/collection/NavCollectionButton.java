@@ -23,7 +23,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 import com.hozonauto.multiwindow.roadtest.RoadTestLog;
 import com.hozonauto.multiwindow.roadtest.TrafficPanel;
-import com.hozonauto.multiwindow.roadtest.TurnDiagnostics;
 import java.lang.ref.WeakReference;
 
 /** A visible, measured entry in the existing fault-card button row. Hidden when no safe slot fits. */
@@ -273,7 +272,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             TrafficPanel.record("request=" + request + " preview=" + preview.source);
             RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=open source=" + preview.source);
             previewDialog = new AlertDialog.Builder(host).setTitle("采集详情 · 驻车预览")
-                    .setMessage(status + "\n" + TurnDiagnostics.mapObservation())
+                    .setMessage(status + "\n" + TrafficPanel.mapObservation())
                     .setView(preview).setPositiveButton("关闭", null).show();
         } catch (Throwable failure) {
             RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=failed source=unknown");

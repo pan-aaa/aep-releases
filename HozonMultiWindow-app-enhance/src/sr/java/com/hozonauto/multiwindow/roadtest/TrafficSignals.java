@@ -99,6 +99,16 @@ public final class TrafficSignals {
         return true;
     }
 
+    String mapObservation(long now) {
+        if (lastStamp == 0) return "地图增强灯态 · 等待广播";
+        if (cleared) return "地图增强灯态 · 已清屏";
+        if (now >= streamDeadline) return "地图增强灯态 · 已断流";
+        for (long end : expiry) {
+            if (end > now) return "地图增强灯态 · " + ((now - streamDeadline + TTL) / 1000) + " 秒前收到";
+        }
+        return "地图增强灯态 · 当前相位已结束";
+    }
+
     String decision(long now) {
         int phase = 0, stream = 0, expiredCar = 0, excludedCar = 0;
         for (int slot = 0; slot < 4; slot++) {
