@@ -13,7 +13,8 @@ public final class TrafficSignals {
     private final long[] freshUntil = new long[4];
     private int[] map = new int[4];
     private long[] expiry = new long[4];
-    private long received, lastStamp;
+    private long[] countdownEnd = new long[4];
+    private long lastStamp, streamDeadline;
     private boolean navigation, hasPoint, cleared;
     private double longitude, latitude;
     String reason = "start";
@@ -42,9 +43,12 @@ public final class TrafficSignals {
 
     public boolean receive(String json, int count, boolean clear, boolean navigating, double lon, double lat,
                            long stamp, long wall, long now) {
-        if (stamp <= lastStamp || stamp > wall || wall - stamp >= TTL) return reject("stale");
+        boolean empty = clear || count == 0;
+        if (stamp <= 0 || stamp < lastStamp || stamp > wall || wall - stamp >= TTL
+                || stamp == lastStamp && (!empty || cleared)) return reject("stale");
         int[] next = new int[4];
         long[] ends = new long[4];
+        long[] clocks = new long[4];
         long arrival = now - (wall - stamp);
         if (!clear) {
             if (json == null || json.length() > 8192 || count < 0 || count > 4) return reject("size");
@@ -69,33 +73,39 @@ public final class TrafficSignals {
                     if (end < 0) return reject("end");
                     long duration = end > 0 ? end - stamp : seconds == 0 ? TTL : seconds * 1000L;
                     ends[slot] = arrival + Math.min(TTL, duration);
-                    next[slot] = color * 1000 + seconds;
+                    if (seconds > 0 && duration > (seconds - 1) * 1000L && duration <= seconds * 1000L)
+                        clocks[slot] = arrival + duration;
+                    next[slot] = color;
                 }
             } catch (JSONException malformed) { return reject("json"); }
         }
-        boolean empty = clear || count == 0;
+        boolean restarted = !empty && hasPoint && now >= streamDeadline;
         boolean changed = lastStamp != 0 && (navigation != navigating || (!empty && hasPoint
-                && (cleared || lon != longitude || lat != latitude)));
+                && (cleared || restarted || lon != longitude || lat != latitude)));
         if (changed) Arrays.fill(current, false);
         if (!empty) { hasPoint = true; longitude = lon; latitude = lat; }
         cleared = empty;
-        reason = changed ? "junction_reset" : empty ? "clear" : "snapshot";
+        reason = restarted ? "stream_restart" : changed ? "junction_reset" : empty ? "clear" : "snapshot";
+        streamDeadline = arrival + TTL;
         lastStamp = stamp;
         navigation = navigating;
         map = next;
         expiry = ends;
-        received = arrival;
+        countdownEnd = clocks;
         return true;
     }
 
     public int[] display(int mode, boolean digits, long now) {
         int[] result = new int[4];
-        int elapsed = (int) (Math.min(TTL, Math.max(0, now - received)) / 1000);
         for (int slot = 0; slot < 4; slot++) {
             int vehicle = mode != 2 && (mode == 3 || current[slot]) && now < freshUntil[slot] ? car[slot] : 0;
             int light = mode != 3 && now < expiry[slot] ? map[slot] : 0;
             if (light == 0 || mode == 1 && vehicle != 0) result[slot] = vehicle;
-            else result[slot] = light / 1000 * 1000 + (digits ? Math.max(0, light % 1000 - elapsed) : 0);
+            else {
+                long remaining = countdownEnd[slot] - now;
+                int seconds = digits && remaining > 0 ? (int) ((remaining + 999) / 1000) : 0;
+                result[slot] = light * 1000 + seconds;
+            }
         }
         return result;
     }
@@ -106,7 +116,8 @@ public final class TrafficSignals {
             if (car[slot] != 0 && freshUntil[slot] > now) wake = Math.min(wake, freshUntil[slot]);
             if (expiry[slot] <= now) continue;
             wake = Math.min(wake, expiry[slot]);
-            if (map[slot] % 1000 != 0) wake = Math.min(wake, now + 1000 - (now - received) % 1000);
+            long remaining = countdownEnd[slot] - now;
+            if (remaining > 0) wake = Math.min(wake, now + 1 + (remaining - 1) % 1000);
         }
         return wake == Long.MAX_VALUE ? 0 : wake - now;
     }

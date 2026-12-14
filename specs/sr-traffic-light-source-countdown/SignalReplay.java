@@ -86,6 +86,40 @@ public final class SignalReplay {
         map("[{\"dir\":2,\"status\":0}]garbage", 1, false, true, 112, 9017, 9017, false);
         expect(14012, 0, true, 0, 0, -1, -3);
         expect(14014, 0, true, 0, 0, 0, 0);
+        String staggered = "[{\"dir\":1,\"status\":1,\"countdown\":2,\"curEndTime\":1765680016200},"
+                + "{\"dir\":2,\"status\":0,\"countdown\":10,\"curEndTime\":1765680024900},"
+                + "{\"dir\":3,\"status\":3,\"countdown\":-1,\"curEndTime\":1765680015600}]";
+        map(staggered, 3, false, true, 112, 15000, 15075, true);
+        expect(15199, 0, true, 0, 3002, 1010, 2000);
+        expect(15200, 0, true, 0, 3001, 1010, 2000);
+        expect(15600, 0, true, 0, 3001, 1010, 0);
+        expect(15900, 0, true, 0, 3001, 1009, 0);
+        expect(16200, 0, true, 0, 0, 1009, 0);
+        expect(19999, 0, true, 0, 0, 1005, 0);
+        expect(20000, 0, true, 0, 0, 0, 0);
+        map("[{\"dir\":1,\"status\":0,\"countdown\":18,\"curEndTime\":1765680021600}]", 1, false, true, 112, 21000, 21000, true);
+        expect(21000, 0, true, 0, 1000, 0, 0);
+        expect(21600, 0, true, 0, 0, 0, 0);
+        map("[{\"dir\":3,\"status\":1,\"countdown\":3,\"curEndTime\":1765680024500}]", 1, false, true, 112, 22000, 23550, true);
+        expect(23550, 0, true, 0, 0, 0, 3001);
+        expect(23550, 0, false, 0, 0, 0, 3000);
+        expect(24500, 0, true, 0, 0, 0, 0);
+        map(FRAME, 3, false, true, 112, 25000, 25000, true);
+        car(1, 3, 25000);
+        map(null, -1, true, true, 112, 25000, 25001, true);
+        expect(25001, 0, true, 0, 0, -3, 0);
+        map(FRAME, 3, false, true, 112, 25000, 25002, false);
+        map(FRAME, 3, false, true, 112, 25003, 25003, true);
+        map("[]", 0, false, true, 112, 25003, 25004, true);
+        expect(25004, 0, true, 0, 0, 0, 0);
+        map(FRAME, 3, false, true, 112, 25100, 25100, true);
+        car(1, 1, 28000);
+        expect(30100, 0, true, 0, 0, -1, 0);
+        map(FRAME, 3, false, true, 112, 30300, 30300, true);
+        expect(30300, 0, true, 1018, 3012, 0, 1025);
+        expect(30300, 3, true, 0, 0, -1, 0);
+        car(1, 3, 30301);
+        expect(30301, 0, true, 1018, 3012, -3, 1025);
         System.out.println("L shared + S independent: " + checks + " frame/display checks passed per implementation");
         int dimensions = 0;
         for (int side : new int[]{54, 72}) {

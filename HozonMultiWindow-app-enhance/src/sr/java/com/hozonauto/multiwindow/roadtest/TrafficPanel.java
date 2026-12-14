@@ -34,6 +34,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
     private final LinearLayout[] cells = new LinearLayout[4];
     private final TextView[] labels = new TextView[4];
     private final int side, gap;
+    private final float digitWidth;
     private final BackArrow turn;
     private final SharedPreferences prefs;
     private TrafficSignals signals = new TrafficSignals();
@@ -84,6 +85,10 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
             row.addView(cell, -2, -2);
         }
         cells[0].setVisibility(View.GONE);
+        Paint font = labels[0].getPaint();
+        float widest = 0;
+        for (int digit = 0; digit <= 9; digit++) widest = Math.max(widest, font.measureText(Integer.toString(digit)));
+        digitWidth = widest;
         row.addOnAttachStateChangeListener(this);
     }
 
@@ -118,16 +123,23 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
                 && row.getParent() instanceof View && ((View) row.getParent()).isShown();
     }
 
-    @Override public void onGlobalLayout() {
-        if (active != visibleCard()) {
+    private boolean syncCard() {
+        boolean visible = visibleCard();
+        if (active != visible) {
             opened = System.currentTimeMillis();
+            session = SystemClock.elapsedRealtimeNanos();
             signals = new TrafficSignals();
             refresh("card_reset");
-        } else if (active && row.getVisibility() == View.VISIBLE) arrange();
+        }
+        return visible;
+    }
+
+    @Override public void onGlobalLayout() {
+        if (syncCard() && row.getVisibility() == View.VISIBLE) arrange();
     }
 
     @Override public void onReceive(Context context, Intent intent) {
-        if (!registered || !visibleCard() || !ACTION.equals(intent.getAction())) return;
+        if (!registered || !ACTION.equals(intent.getAction()) || !syncCard()) return;
         try {
             if (intent.getIntExtra("KEY_TYPE", -1) != 60073) { record("reject=type"); return; }
             if (Build.VERSION.SDK_INT >= 34 && getSentFromPackage() != null
@@ -144,12 +156,14 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
     }
 
     public void vehicle(int direction, int color) {
-        if (!visibleCard()) return;
+        if (!syncCard()) return;
         signals.vehicle(direction, color, SystemClock.elapsedRealtime());
         refresh("car=" + direction + "/" + color);
     }
 
-    @Override public void onSharedPreferenceChanged(SharedPreferences store, String key) { refresh("setting"); }
+    @Override public void onSharedPreferenceChanged(SharedPreferences store, String key) {
+        if (syncCard()) refresh("setting");
+    }
     @Override public void run() { refresh("timer"); }
 
     private void refresh(String source) {
@@ -177,7 +191,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
             if (number > 0) {
                 label.setTextColor(COLORS[color]);
                 label.setText(Integer.toString(number));
-                int width = (int) Math.ceil(label.getPaint().measureText(number >= 100 ? "888" : "88")) + 2;
+                int width = (int) Math.ceil(digitWidth * (number >= 100 ? 3 : 2)) + 2;
                 label.setWidth(width);
             }
         }

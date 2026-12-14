@@ -12,14 +12,14 @@ public final class Junction {
     private final long[] detected = new long[4];
     private int eligible;
     private Phase[] phases = new Phase[4];
-    private long newest;
+    private long newest, validUntil;
     private boolean guiding, hasPoint, flushed;
     private double east, north;
     int outcome;
 
     private static final class Phase {
-        final int hue, seconds;
-        final long start, until;
+        final int hue;
+        final long finishAt, until;
 
         Phase(JSONObject light, long sent, long origin) throws JSONException {
             Object status = light.opt("status");
@@ -29,20 +29,23 @@ public final class Junction {
             else throw new JSONException("status");
             Object value = light.opt("countdown");
             int valid = value instanceof Integer ? (Integer) value : -1;
-            seconds = valid > 0 && valid <= 999 ? valid : 0;
+            int seconds = valid > 0 && valid <= 999 ? valid : 0;
             Object finish = light.opt("curEndTime");
             if (finish != null && !(finish instanceof Integer) && !(finish instanceof Long)) throw new JSONException("end");
             long end = finish == null ? 0 : ((Number) finish).longValue();
             if (end < 0) throw new JSONException("end");
-            start = origin;
             long span = end != 0 ? end - sent : seconds > 0 ? seconds * 1000L : VALID_MS;
-            until = start + Math.min(span, VALID_MS);
+            until = origin + Math.min(span, VALID_MS);
+            finishAt = seconds != 0 && span > 0 && 1 + (span - 1) / 1000 == seconds ? origin + span : 0;
+        }
+
+        int secondsLeft(long time) {
+            return time < finishAt ? 1 + (int) ((finishAt - time - 1) / 1000) : 0;
         }
 
         int show(long time, boolean clock) {
             if (time >= until) return 0;
-            int left = seconds - (int) ((time - start) / 1000);
-            return hue * 1000 + (clock && left > 0 ? left : 0);
+            return hue * 1000 + (clock ? secondsLeft(time) : 0);
         }
     }
 
@@ -64,7 +67,8 @@ public final class Junction {
     public boolean publish(long sent, long current, long time, boolean route, double lon, double lat,
                            boolean erase, int size, String payload) {
         outcome = 1;
-        if (sent <= newest || current < sent || current - sent >= VALID_MS) return false;
+        if (sent <= 0 || sent < newest || current < sent || current - sent >= VALID_MS) return false;
+        if (sent == newest && (flushed || !erase && size != 0)) return false;
         Phase[] replacement = new Phase[4];
         if (!erase) {
             outcome = 2;
@@ -86,14 +90,16 @@ public final class Junction {
             } catch (JSONException invalid) { return false; }
         }
         boolean active = !erase && size > 0;
-        boolean departed = newest > 0 && (guiding != route || active && hasPoint && (flushed || east != lon || north != lat));
+        boolean resumed = active && hasPoint && time >= validUntil;
+        boolean departed = resumed || newest > 0 && (guiding != route || active && hasPoint && (flushed || east != lon || north != lat));
         flushed = !active;
         if (departed) eligible = 0;
         if (active) { hasPoint = true; east = lon; north = lat; }
         newest = sent;
+        validUntil = time + VALID_MS - (current - sent);
         guiding = route;
         phases = replacement;
-        outcome = departed ? 6 : active ? 0 : 5;
+        outcome = resumed ? 7 : departed ? 6 : active ? 0 : 5;
         return true;
     }
 
@@ -121,7 +127,8 @@ public final class Junction {
             Phase phase = phases[index];
             if (phase == null || phase.until <= time) continue;
             delta = Math.min(delta, phase.until - time);
-            if (phase.seconds > 0) delta = Math.min(delta, 1000 - (time - phase.start) % 1000);
+            int remaining = phase.secondsLeft(time);
+            if (remaining > 0) delta = Math.min(delta, phase.finishAt - time - (remaining - 1) * 1000L);
         }
         return delta > VALID_MS ? 0 : delta;
     }

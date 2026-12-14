@@ -28,6 +28,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path arrow = new Path();
     private final int diameter, separation, line;
+    private final int pairWidth, tripleWidth;
     private final int[] offsets = new int[4];
     private final int[] digits = new int[4];
     private int[] output = new int[4];
@@ -50,6 +51,11 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         ink.setTextSize(diameter * .48f);
         ink.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         ink.setTextAlign(Paint.Align.CENTER);
+        float advance = 0;
+        for (char numeral = '0'; numeral <= '9'; numeral++)
+            advance = Math.max(advance, ink.measureText(String.valueOf(numeral)));
+        pairWidth = (int) Math.ceil(advance * 2) + 2;
+        tripleWidth = (int) Math.ceil(advance * 3) + 2;
         line = (int) Math.ceil(ink.descent() - ink.ascent()) + 2;
         arrow.moveTo(70, 78);
         arrow.lineTo(70, 43);
@@ -68,7 +74,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
 
     private final BroadcastReceiver receiver = new BroadcastReceiver() {
         @Override public void onReceive(Context context, Intent intent) {
-            if (!listening || !available() || !CHANNEL.equals(intent.getAction())) return;
+            if (!listening || !CHANNEL.equals(intent.getAction()) || !checkSession()) return;
             long id = SystemClock.elapsedRealtimeNanos();
             try {
                 if (intent.getIntExtra("KEY_TYPE", 0) != 60073 || Build.VERSION.SDK_INT >= 34
@@ -124,7 +130,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
     }
 
     public void alarm(int type, int state) {
-        if (!available()) return;
+        if (!checkSession()) return;
         long id = SystemClock.elapsedRealtimeNanos();
         junction.detect(type, state, SystemClock.elapsedRealtime());
         Diagnostic.lamp(Event.lamp_input, Result.observed, Reason.none, id, 0, type, state);
@@ -136,7 +142,9 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
                 && ((View) owner.getParent()).isShown();
     }
 
-    @Override public void onSharedPreferenceChanged(SharedPreferences preferences, String key) { run(); }
+    @Override public void onSharedPreferenceChanged(SharedPreferences preferences, String key) {
+        if (checkSession()) run();
+    }
     @Override public void run() { update(SystemClock.elapsedRealtimeNanos()); }
 
     private static int hue(int lamp) { return lamp < 0 ? -lamp : lamp / 1000; }
@@ -164,9 +172,18 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         invalidate();
     }
 
+    private boolean checkSession() {
+        boolean visible = available();
+        if (showing != visible) {
+            sessionStart = System.currentTimeMillis();
+            junction = new Junction();
+            run();
+        }
+        return visible;
+    }
+
     @Override public void onGlobalLayout() {
-        if (showing != available()) { sessionStart = System.currentTimeMillis(); junction = new Junction(); run(); }
-        else if (owner.isShown()) sizeStrip();
+        if (checkSession() && owner.isShown()) sizeStrip();
     }
 
     private boolean clear(int width, int height) {
@@ -190,7 +207,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         int first = output[0] == 0 ? 1 : 0;
         for (int index = first; index < 4; index++) {
             int seconds = output[index] % 1000;
-            digits[index] = seconds <= 0 ? 0 : 2 + (int) Math.ceil(ink.measureText(seconds > 99 ? "888" : "88"));
+            digits[index] = seconds <= 0 ? 0 : seconds > 99 ? tripleWidth : pairWidth;
         }
         int compact = Junction.measure(first, diameter, separation, digits, true);
         int horizontal = Junction.measure(first, diameter, separation, digits, false);
