@@ -5,15 +5,15 @@ from pathlib import Path, PurePosixPath
 
 REGISTRY_PATH = 'metadata/feature-profiles.json'
 INVENTORY_PATH = 'metadata/profile-source-inventory.json'
-COUNTS = {'common': 2, 'music': 47, 'sr': 4, 'collection': 5}
+COUNTS = {'common': 2, 'music': 47, 'sr': 6, 'collection': 5}
 SHARED = (
     'src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java',
     'src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java',
     'src/sr/java/com/hozonauto/sr/util/SrSurfacePositionDiagnostics.java',
 )
 PROFILES = {
-    'full': (['music', 'sr', 'collection'], [], [], 56),
-    'sr-sample': (['sr'], ['music', 'collection'], [], 4),
+    'full': (['music', 'sr', 'collection'], [], [], 58),
+    'sr-sample': (['sr'], ['music', 'collection'], [], 6),
     'music-enhancement': (['music'], ['sr', 'collection'], list(SHARED), 50),
 }
 OVERLAY_PATH = 'src/sr/java/com/hozonauto/sr/util/SrWorkerTiming.java'
@@ -117,7 +117,7 @@ def validate_inventory(value):
                     and all(p not in ('', '.', '..') for p in relative.split('/'))
                     and PurePosixPath(relative).as_posix() == relative, 'Invalid inventory path')
         paths.extend(group)
-    require(len(paths) == len({p.casefold() for p in paths}) == 58, 'Inventory collision')
+    require(len(paths) == len({p.casefold() for p in paths}) == sum(COUNTS.values()), 'Inventory collision')
     require(set(SHARED) <= set(value['modules']['sr']) and OVERLAY_PATH not in paths,
             'Shared diagnostic inventory differs')
     return value

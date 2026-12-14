@@ -14,7 +14,7 @@
         "collection"
       ],
       "excludedFeatureModules": [],
-      "maintenanceFeatureSources": 56,
+      "maintenanceFeatureSources": 58,
       "extraSourcePolicy": "exact-reviewed-inventory-only",
       "hostPolicy": "V234-equivalence",
       "identityPolicy": "preserve-accepted-V234",
@@ -23,7 +23,7 @@
         "new-generation-freeze-and-independent-full-equivalence"
       ],
       "retainedSourceExceptions": [],
-      "selectedMaintainedFeatureSources": 56,
+      "selectedMaintainedFeatureSources": 58,
       "loggingSourceCount": 2,
       "retainedSourceGeneration": "feature"
     },
@@ -39,7 +39,7 @@
         "music",
         "collection"
       ],
-      "maintenanceFeatureSources": 4,
+      "maintenanceFeatureSources": 6,
       "extraSourcePolicy": "exact-reviewed-inventory-only",
       "hostPolicy": "reuse-reviewed-sr-transaction",
       "identityPolicy": "existing-approved-sr-binding",
@@ -49,7 +49,7 @@
         "registry-consumer-not-installed"
       ],
       "retainedSourceExceptions": [],
-      "selectedMaintainedFeatureSources": 4,
+      "selectedMaintainedFeatureSources": 6,
       "loggingSourceCount": 2,
       "retainedSourceGeneration": "feature"
     },
@@ -86,6 +86,6 @@
   },
   "sourceInventory": {
     "path": "metadata/profile-source-inventory.json",
-    "sha256": "47aa7e832ee610afb9c9d8a61003db457cda1a1c3fee36ecd4a38d3b9a1be283"
+    "sha256": "f20508bc8d3ead96489d9352deff9bc27f746556c24ca4b7ac1b4838dbac720f"
   }
 }

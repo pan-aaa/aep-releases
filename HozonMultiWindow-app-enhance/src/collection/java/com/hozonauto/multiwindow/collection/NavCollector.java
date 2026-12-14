@@ -165,6 +165,10 @@ public final class NavCollector {
         }
     }
 
+    static boolean collectionRequested() {
+        synchronized (LOCK) { return intent; }
+    }
+
     static String[] status() {
         synchronized (LOCK) {
             String state;

@@ -2,6 +2,8 @@ package com.hozonauto.multiwindow.collection;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -12,9 +14,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import com.hozonauto.multiwindow.roadtest.RoadTestLog;
+import com.hozonauto.multiwindow.roadtest.TrafficPanel;
 import com.hozonauto.multiwindow.roadtest.TurnDiagnostics;
 import java.lang.ref.WeakReference;
 
@@ -25,6 +33,10 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     private final FrameLayout container;
     private boolean running;
     private AlertDialog previewDialog;
+    private AlertDialog settingsDialog;
+    private Switch collection;
+    private static final java.util.concurrent.ThreadPoolExecutor SAVES = new java.util.concurrent.ThreadPoolExecutor(
+            0, 1, 30, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<Runnable>(16));
 
     private NavCollectionButton(Activity activity, FrameLayout parent) {
         super(activity);
@@ -77,6 +89,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     }
 
     @Override protected void onDetachedFromWindow() {
+        if (settingsDialog != null) settingsDialog.dismiss();
         if (previewDialog != null) {
             try { previewDialog.dismiss(); } catch (RuntimeException ignored) { }
             previewDialog = null;
@@ -89,8 +102,12 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
         if (!running) return;
         try {
             String[] state = NavCollector.status();
-            setText("采集\n" + state[0]);
-            setContentDescription("采集" + state[0] + "，" + state[1] + "，仅驻车操作，长按查看详情");
+            setText("设置");
+            setContentDescription("SR 设置，红绿灯与环境采集，仅驻车操作");
+            if (collection != null) {
+                collection.setChecked(NavCollector.collectionRequested());
+                collection.setText("环境采集 · " + state[0] + "\n" + state[1]);
+            }
             setTextColor("异常".equals(state[0]) ? 0xffffad66 : ("进行中".equals(state[0]) ? 0xff7fe0b0 : 0xff90bde6));
             boolean fits = locate(false);
             NavCollector.entryAvailable(fits);
@@ -158,10 +175,90 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     }
 
     public void onClick(View view) {
-        if (!locate(true)) return;
-        NavCollector.toggle(); removeCallbacks(this); run();
-        String[] state = NavCollector.status();
-        Toast.makeText(getContext(), state[1], Toast.LENGTH_SHORT).show();
+        if (!locate(true) || settingsDialog != null) return;
+        Activity host = (Activity) getContext();
+        if (host.isFinishing() || host.isDestroyed()) return;
+        SharedPreferences store = TrafficPanel.settings(host);
+        ScrollView scroll = new ScrollView(host);
+        LinearLayout panel = new LinearLayout(host);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(32, 8, 32, 8);
+        scroll.addView(panel);
+        RadioGroup choices = new RadioGroup(host);
+        String[] modes = {"地图优先", "原车优先", "仅地图", "仅原车"};
+        for (String name : modes) {
+            RadioButton item = new RadioButton(host);
+            item.setId(View.generateViewId());
+            item.setText(name);
+            choices.addView(item);
+        }
+        int mode = store.getInt("mode", 0);
+        choices.check(choices.getChildAt(mode >= 0 && mode < 4 ? mode : 0).getId());
+        choices.setOnCheckedChangeListener((group, id) -> {
+            int selected = group.indexOfChild(group.findViewById(id));
+            if (selected >= 0) save(store.edit().putInt("mode", selected), "mode=" + selected);
+        });
+        panel.addView(choices);
+        Switch countdown = new Switch(host);
+        countdown.setText("显示读秒");
+        countdown.setChecked(store.getBoolean("seconds", true));
+        countdown.setOnClickListener(button -> save(store.edit().putBoolean("seconds", countdown.isChecked()),
+                "seconds=" + countdown.isChecked()));
+        panel.addView(countdown);
+        collection = new Switch(host);
+        collection.setOnClickListener(button -> {
+            NavCollector.toggle();
+            TrafficPanel.record("collection requested=" + NavCollector.collectionRequested());
+            removeCallbacks(this);
+            run();
+        });
+        panel.addView(collection);
+        TextView preview = new TextView(host);
+        preview.setText("驻车后长按查看轨迹预览");
+        preview.setPadding(0, 20, 0, 20);
+        preview.setOnLongClickListener(this);
+        panel.addView(preview);
+        removeCallbacks(this);
+        run();
+        TrafficPanel.record("open mode=" + mode + " seconds=" + countdown.isChecked() + " collection=" + collection.isChecked());
+        settingsDialog = new AlertDialog.Builder(host).setTitle("SR 设置 · 红绿灯来源")
+                .setView(scroll).setPositiveButton("关闭", null)
+                .setNeutralButton("导出诊断", (dialog, which) -> exportReport()).create();
+        settingsDialog.setOnDismissListener(dialog -> { settingsDialog = null; collection = null; });
+        try { settingsDialog.show(); }
+        catch (RuntimeException failure) { settingsDialog = null; collection = null; TrafficPanel.record("settings_failed"); }
+    }
+
+    private void save(SharedPreferences.Editor editor, String value) {
+        long request = android.os.SystemClock.elapsedRealtimeNanos();
+        TrafficPanel.record("request=" + request + " change=" + value);
+        try {
+            SAVES.execute(() -> {
+                boolean saved;
+                try { saved = editor.commit(); }
+                catch (RuntimeException failure) { saved = false; }
+                TrafficPanel.record("request=" + request + " saved=" + saved);
+                if (!saved) post(() -> Toast.makeText(getContext(), "红绿灯偏好保存失败", Toast.LENGTH_SHORT).show());
+            });
+        } catch (java.util.concurrent.RejectedExecutionException busy) {
+            TrafficPanel.record("request=" + request + " rejected=busy");
+            Toast.makeText(getContext(), "保存繁忙，请重新选择", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void exportReport() {
+        long request = android.os.SystemClock.elapsedRealtimeNanos();
+        TrafficPanel.record("request=" + request + " export_requested");
+        try {
+            String[] state = NavCollector.status();
+            String body = TrafficPanel.report() + "\n采集 " + state[0] + " " + state[1] + "\n" + state[2];
+            Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, body);
+            getContext().startActivity(Intent.createChooser(share, "导出 SR 诊断"));
+            TrafficPanel.record("request=" + request + " chooser_opened delivery=pending");
+        } catch (RuntimeException failure) {
+            TrafficPanel.record("request=" + request + " export_failed");
+            Toast.makeText(getContext(), "诊断导出失败", Toast.LENGTH_SHORT).show();
+        }
     }
 
     public boolean onLongClick(View view) {
@@ -173,6 +270,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
             Activity host = (Activity) getContext();
             if (host.isFinishing() || host.isDestroyed() || !isAttachedToWindow()) return true;
             RibbonPreview preview = new RibbonPreview(host, request, NavCollector.preview());
+            TrafficPanel.record("request=" + request + " preview=" + preview.source);
             RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=open source=" + preview.source);
             previewDialog = new AlertDialog.Builder(host).setTitle("采集详情 · 驻车预览")
                     .setMessage(status + "\n" + TurnDiagnostics.mapObservation())

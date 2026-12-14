@@ -40,7 +40,7 @@ public final class Diagnostic {
         indicator_clean, layout_measure, layout_commit, layout_draw, layout_visibility,
         ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure, ribbon_display,
         grid_refresh, grid_bind, grid_select, follow_gate, follow_session, follow_oem,
-        sr_sample, sr_option, lyric_search, lyric_render, lyric_end
+        sr_sample, sr_option, lyric_search, lyric_render, lyric_end, lamp_input, lamp_submit, lamp_draw, lamp_setting
     }
     public enum Result { requested, queued, observed, saved, failed, skipped, unknown, unsupported }
     public enum Reason {
@@ -146,6 +146,13 @@ public final class Diagnostic {
             emit(Module.sr_naming, Feature.naming, event, result, reason, Source.sr,
                     observed, effective, before, after, 0, branch, -1, operation);
         } catch (Throwable ignored) { /* Diagnostic isolation. */ }
+    }
+
+    static synchronized void lamp(Event event, Result result, Reason reason, long operation, int... values) {
+        try {
+            emit(Module.sr_ribbon, Feature.ribbon, event, result, reason, Source.sr,
+                    -1, -1, -1, -1, 0, -1, -1, operation, values);
+        } catch (RuntimeException ignored) { }
     }
 
     public static synchronized void srGeometry(Event event, Result result, Reason reason,
@@ -365,7 +372,8 @@ public final class Diagnostic {
                 || result == Result.saved || result == Result.failed
                 || event == Event.operation_end || event == Event.startup || event == Event.lyric_end;
         if (!terminal && identity.equals(previous)) { repeated = increment(repeated); return; }
-        boolean interaction = event == Event.layout_draw || event == Event.click || event == Event.manager_open
+        boolean interaction = event == Event.lamp_input || event == Event.lamp_submit || event == Event.lamp_draw
+                || event == Event.lamp_setting || event == Event.layout_draw || event == Event.click || event == Event.manager_open
                 || event == Event.sr_option || event == Event.sr_sample || event == Event.lyric_render || event == Event.lyric_search
                 || event == Event.grid_refresh || event == Event.grid_bind || event == Event.grid_select
                 || event == Event.follow_gate || event == Event.follow_session || event == Event.follow_oem;

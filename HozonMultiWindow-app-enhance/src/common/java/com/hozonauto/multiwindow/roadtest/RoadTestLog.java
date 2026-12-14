@@ -251,6 +251,8 @@ public class RoadTestLog {
         }
     };
 
+    public static String srIdentity() { return systemIdentity; }
+
     public static void ssInitializeIdentity(android.content.Context context) {
         if (context == null) return;
         try {

@@ -1,0 +1,113 @@
+package com.hozonauto.multiwindow.roadtest;
+
+import java.util.Arrays;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.json.JSONTokener;
+
+public final class TrafficSignals {
+    private static final long TTL = 5000;
+    private final int[] car = new int[4];
+    private final boolean[] current = new boolean[4];
+    private final long[] freshUntil = new long[4];
+    private int[] map = new int[4];
+    private long[] expiry = new long[4];
+    private long received, lastStamp;
+    private boolean navigation, hasPoint, cleared;
+    private double longitude, latitude;
+    String reason = "start";
+
+    public void vehicle(int type, int color, long now) {
+        if (type < 1 || type > 3 || color < 0 || color > 3) return;
+        int slot = type == 3 ? 3 : 3 - type;
+        car[slot] = -color;
+        current[slot] = true;
+        freshUntil[slot] = now + TTL;
+    }
+
+    public static int span(int side, int gap, boolean turn, int[] widths, boolean stacked) {
+        int start = turn ? 0 : 1;
+        int width = (3 - start) * gap;
+        for (int slot = start; slot < 4; slot++) {
+            width += stacked ? Math.max(side, widths[slot]) : side + widths[slot];
+        }
+        return width;
+    }
+
+    private boolean reject(String cause) {
+        reason = cause;
+        return false;
+    }
+
+    public boolean receive(String json, int count, boolean clear, boolean navigating, double lon, double lat,
+                           long stamp, long wall, long now) {
+        if (stamp <= lastStamp || stamp > wall || wall - stamp >= TTL) return reject("stale");
+        int[] next = new int[4];
+        long[] ends = new long[4];
+        long arrival = now - (wall - stamp);
+        if (!clear) {
+            if (json == null || json.length() > 8192 || count < 0 || count > 4) return reject("size");
+            try {
+                JSONTokener tokens = new JSONTokener(json);
+                JSONArray items = new JSONArray(tokens);
+                if (tokens.nextClean() != 0 || items.length() != count) return reject("count");
+                for (int index = 0; index < count; index++) {
+                    JSONObject item = items.getJSONObject(index);
+                    if (!(item.opt("dir") instanceof Integer) || !(item.opt("status") instanceof Integer))
+                        return reject("type");
+                    int slot = item.getInt("dir");
+                    int status = item.getInt("status");
+                    if (slot < 0 || slot > 3 || next[slot] != 0) return reject("direction");
+                    int color = status == 0 ? 1 : status == 1 ? 3 : status == 3 ? 2 : 0;
+                    if (color == 0) return reject("color");
+                    int seconds = item.opt("countdown") instanceof Integer ? item.getInt("countdown") : 0;
+                    if (seconds < 1 || seconds > 999) seconds = 0;
+                    Object rawEnd = item.opt("curEndTime");
+                    if (rawEnd != null && !(rawEnd instanceof Long || rawEnd instanceof Integer)) return reject("end");
+                    long end = item.optLong("curEndTime", 0);
+                    if (end < 0) return reject("end");
+                    long duration = end > 0 ? end - stamp : seconds == 0 ? TTL : seconds * 1000L;
+                    ends[slot] = arrival + Math.min(TTL, duration);
+                    next[slot] = color * 1000 + seconds;
+                }
+            } catch (JSONException malformed) { return reject("json"); }
+        }
+        boolean empty = clear || count == 0;
+        boolean changed = lastStamp != 0 && (navigation != navigating || (!empty && hasPoint
+                && (cleared || lon != longitude || lat != latitude)));
+        if (changed) Arrays.fill(current, false);
+        if (!empty) { hasPoint = true; longitude = lon; latitude = lat; }
+        cleared = empty;
+        reason = changed ? "junction_reset" : empty ? "clear" : "snapshot";
+        lastStamp = stamp;
+        navigation = navigating;
+        map = next;
+        expiry = ends;
+        received = arrival;
+        return true;
+    }
+
+    public int[] display(int mode, boolean digits, long now) {
+        int[] result = new int[4];
+        int elapsed = (int) (Math.min(TTL, Math.max(0, now - received)) / 1000);
+        for (int slot = 0; slot < 4; slot++) {
+            int vehicle = mode != 2 && (mode == 3 || current[slot]) && now < freshUntil[slot] ? car[slot] : 0;
+            int light = mode != 3 && now < expiry[slot] ? map[slot] : 0;
+            if (light == 0 || mode == 1 && vehicle != 0) result[slot] = vehicle;
+            else result[slot] = light / 1000 * 1000 + (digits ? Math.max(0, light % 1000 - elapsed) : 0);
+        }
+        return result;
+    }
+
+    long delay(long now) {
+        long wake = Long.MAX_VALUE;
+        for (int slot = 0; slot < 4; slot++) {
+            if (car[slot] != 0 && freshUntil[slot] > now) wake = Math.min(wake, freshUntil[slot]);
+            if (expiry[slot] <= now) continue;
+            wake = Math.min(wake, expiry[slot]);
+            if (map[slot] % 1000 != 0) wake = Math.min(wake, now + 1000 - (now - received) % 1000);
+        }
+        return wake == Long.MAX_VALUE ? 0 : wake - now;
+    }
+}

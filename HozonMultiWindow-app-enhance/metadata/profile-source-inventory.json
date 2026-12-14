@@ -55,6 +55,8 @@
       "src/music/java/com/hozonauto/netahome/dockcard/media/sources/StrictAppSelectionOwner.java"
     ],
     "sr": [
+      "src/sr/java/com/hozonauto/multiwindow/roadtest/TrafficPanel.java",
+      "src/sr/java/com/hozonauto/multiwindow/roadtest/TrafficSignals.java",
       "src/sr/java/com/hozonauto/multiwindow/roadtest/TurnDiagnostics.java",
       "src/sr/java/com/hozonauto/multiwindow/ui/ShortcutButtonIcons.java",
       "src/sr/java/com/hozonauto/sr/util/SrRoutingDiagnostics.java",

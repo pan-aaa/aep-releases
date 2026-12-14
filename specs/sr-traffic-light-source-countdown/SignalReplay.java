@@ -1,0 +1,115 @@
+import com.hozonauto.multiwindow.roadtest.TrafficSignals;
+import com.hozonauto.multiwindow.fresh.Junction;
+import java.util.Arrays;
+
+public final class SignalReplay {
+    private static final long WALL = 1765680000000L;
+    private static final String FRAME = "[{\"dir\":3,\"status\":0,\"countdown\":25},{\"dir\":0,\"status\":0,\"countdown\":18},{\"dir\":1,\"status\":1,\"countdown\":12}]";
+    private final TrafficSignals sedan = new TrafficSignals();
+    private final Junction wagon = new Junction();
+    private int checks;
+
+    private void car(int direction, int color, long now) {
+        sedan.vehicle(direction, color, now);
+        wagon.detect(direction, color, now);
+    }
+
+    private void map(String json, int count, boolean clear, boolean navigation, double longitude, long sent, long now, boolean accepted) {
+        boolean left = sedan.receive(json, count, clear, navigation, longitude, 30, WALL + sent, WALL + now, now);
+        boolean right = wagon.publish(WALL + sent, WALL + now, now, navigation, longitude, 30, clear, count, json);
+        if (left != accepted || right != accepted) throw new AssertionError("frame " + now + " L=" + left + " S=" + right);
+        checks++;
+    }
+
+    private void expect(long now, int mode, boolean seconds, int... expected) {
+        int[] left = sedan.display(mode, seconds, now);
+        int[] right = wagon.read(now, mode, seconds);
+        if (!Arrays.equals(left, expected) || !Arrays.equals(right, expected))
+            throw new AssertionError("time=" + now + " mode=" + mode + " expected=" + Arrays.toString(expected)
+                    + " L=" + Arrays.toString(left) + " S=" + Arrays.toString(right));
+        checks++;
+    }
+
+    private void play() {
+        car(1, 1, 10);
+        car(3, 3, 20);
+        map(FRAME, 3, false, false, 110, 30, 30, true);
+        expect(30, 0, true, 1018, 3012, -1, 1025);
+        expect(30, 1, true, 1018, 3012, -1, -3);
+        expect(30, 2, true, 1018, 3012, 0, 1025);
+        expect(30, 3, true, 0, 0, -1, -3);
+        expect(30, 0, false, 1000, 3000, -1, 1000);
+        car(3, 1, 31);
+        expect(31, 1, true, 1018, 3012, -1, -1);
+        car(1, 0, 32);
+        expect(32, 0, true, 1018, 3012, 0, 1025);
+        map("[]", 0, false, false, 110, 40, 40, true);
+        expect(40, 0, true, 0, 0, 0, -1);
+        map(FRAME, 3, false, false, 110, 35, 41, false);
+        map(FRAME, 3, false, true, 111, 50, 50, true);
+        expect(50, 1, true, 1018, 3012, 0, 1025);
+        expect(50, 3, true, 0, 0, 0, -1);
+        car(2, 2, 55);
+        map("[{\"dir\":0,\"status\":3,\"countdown\":-1,\"curEndTime\":0}]", 1, false, true, 111, 60, 60, true);
+        expect(60, 0, true, 2000, -2, 0, 0);
+        map("broken", 5, true, true, 111, 65, 65, true);
+        expect(65, 0, true, 0, -2, 0, 0);
+        map("[{\"dir\":2,\"status\":0,\"countdown\":2,\"curEndTime\":1765680002070}]", 1, false, true, 112, 70, 70, true);
+        expect(70, 0, true, 0, 0, 1002, 0);
+        expect(1070, 0, true, 0, 0, 1001, 0);
+        expect(2070, 0, true, 0, 0, 0, 0);
+        long tick = 3000;
+        for (int value : new int[]{1, 9, 10, 99, 100, 999, 0, -1, 1000}) {
+            tick++;
+            map("[{\"dir\":0,\"status\":0,\"countdown\":" + value + "}]", 1, false, true, 112, tick, tick, true);
+            expect(tick, 0, true, 1000 + (value > 0 && value < 1000 ? value : 0), 0, 0, 0);
+        }
+        map("[{\"dir\":1,\"status\":1}]", 1, false, true, 112, 4000, 4000, true);
+        map("[", 1, false, true, 112, 4010, 4010, false);
+        map(FRAME, 2, false, true, 112, 4100, 4100, false);
+        map("[{\"dir\":0,\"status\":2}]", 1, false, true, 112, 4200, 4200, false);
+        map("[{\"dir\":9,\"status\":1}]", 1, false, true, 112, 4300, 4300, false);
+        map(FRAME, 3, false, true, 112, 100, 8000, false);
+        expect(8999, 0, true, 0, 3000, 0, 0);
+        expect(9000, 0, true, 0, 0, 0, 0);
+        car(1, 2, 9010);
+        map("[]", 0, true, true, 112, 9011, 9011, true);
+        expect(9011, 0, true, 0, 0, -2, 0);
+        map(FRAME, 3, false, true, 112, 9012, 9012, true);
+        expect(9012, 0, true, 1018, 3012, 0, 1025);
+        car(1, 1, 9013);
+        car(3, 3, 9014);
+        expect(9014, 0, true, 1018, 3012, -1, 1025);
+        expect(9014, 1, true, 1018, 3012, -1, -3);
+        map("[{\"dir\":0,\"status\":1},{\"dir\":0,\"status\":3}]", 2, false, true, 112, 9015, 9015, false);
+        map("[{\"dir\":2,\"status\":\"0\"}]", 1, false, true, 112, 9016, 9016, false);
+        map("[{\"dir\":2,\"status\":0}]garbage", 1, false, true, 112, 9017, 9017, false);
+        expect(14012, 0, true, 0, 0, -1, -3);
+        expect(14014, 0, true, 0, 0, 0, 0);
+        System.out.println("L shared + S independent: " + checks + " frame/display checks passed per implementation");
+        int dimensions = 0;
+        for (int side : new int[]{54, 72}) {
+            int gap = side == 54 ? 4 : 5;
+            int pair = side == 54 ? 43 : 56;
+            for (boolean turn : new boolean[]{false, true}) {
+                for (int mask = 0; mask < 16; mask++) {
+                    for (int digits : new int[]{pair, pair * 3 / 2}) {
+                        int[] text = new int[4];
+                        for (int slot = 0; slot < 4; slot++) if ((mask & (1 << slot)) != 0) text[slot] = digits;
+                        for (boolean below : new boolean[]{false, true}) {
+                            int expected = (turn ? 4 : 3) * side + (turn ? 3 : 2) * gap
+                                    + Integer.bitCount(mask & (turn ? 15 : 14)) * (below ? Math.max(0, digits - side) : digits);
+                            int left = TrafficSignals.span(side, gap, turn, text, below);
+                            int right = Junction.measure(turn ? 0 : 1, side, gap, text, below);
+                            if (left != expected || right != expected) throw new AssertionError("occupied width " + expected);
+                            dimensions++;
+                        }
+                    }
+                }
+            }
+        }
+        System.out.println(dimensions + " measured-width scenarios passed per implementation");
+    }
+
+    public static void main(String[] args) { new SignalReplay().play(); }
+}
