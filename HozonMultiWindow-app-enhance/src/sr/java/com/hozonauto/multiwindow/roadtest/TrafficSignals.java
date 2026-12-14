@@ -14,6 +14,7 @@ public final class TrafficSignals {
     private int[] map = new int[4];
     private long[] expiry = new long[4];
     private long[] countdownEnd = new long[4];
+    private int inconsistent;
     private long lastStamp, streamDeadline;
     private boolean navigation, hasPoint, cleared;
     private double longitude, latitude;
@@ -49,6 +50,7 @@ public final class TrafficSignals {
         int[] next = new int[4];
         long[] ends = new long[4];
         long[] clocks = new long[4];
+        int mismatch = 0;
         long arrival = now - (wall - stamp);
         if (!clear) {
             if (json == null || json.length() > 8192 || count < 0 || count > 4) return reject("size");
@@ -75,6 +77,7 @@ public final class TrafficSignals {
                     ends[slot] = arrival + Math.min(TTL, duration);
                     if (seconds > 0 && duration > (seconds - 1) * 1000L && duration <= seconds * 1000L)
                         clocks[slot] = arrival + duration;
+                    else if (seconds > 0) mismatch |= 1 << slot;
                     next[slot] = color;
                 }
             } catch (JSONException malformed) { return reject("json"); }
@@ -92,7 +95,25 @@ public final class TrafficSignals {
         map = next;
         expiry = ends;
         countdownEnd = clocks;
+        inconsistent = mismatch;
         return true;
+    }
+
+    String decision(long now) {
+        int phase = 0, stream = 0, expiredCar = 0, excludedCar = 0;
+        for (int slot = 0; slot < 4; slot++) {
+            int bit = 1 << slot;
+            if (map[slot] != 0 && now >= expiry[slot]) {
+                if (expiry[slot] < streamDeadline) phase |= bit;
+                else stream |= bit;
+            }
+            if (car[slot] != 0) {
+                if (now >= freshUntil[slot]) expiredCar |= bit;
+                else if (!current[slot]) excludedCar |= bit;
+            }
+        }
+        return " mismatch=" + inconsistent + " phaseEnd=" + phase + " streamEnd=" + stream
+                + " carEnd=" + expiredCar + " noFusion=" + excludedCar;
     }
 
     public int[] display(int mode, boolean digits, long now) {

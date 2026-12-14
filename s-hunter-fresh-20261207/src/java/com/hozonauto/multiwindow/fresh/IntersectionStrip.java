@@ -164,7 +164,8 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         int[] source = junction.read(now, 2, true);
         int[] local = junction.read(now, 3, false);
         Diagnostic.lamp(Event.lamp_input, Result.observed, Reason.none, id, 4, policy, seconds ? 1 : 0,
-                source[0], source[1], source[2], source[3], local[1], local[2], local[3]);
+                source[0], source[1], source[2], source[3], local[1], local[2], local[3],
+                junction.mapReasons(now), junction.carReasons(now));
         Diagnostic.lamp(Event.lamp_submit, Result.requested, Reason.submitted_unobserved, id, output);
         sizeStrip();
         if (!owner.isShown() || conflict) Diagnostic.lamp(Event.lamp_draw, Result.skipped,

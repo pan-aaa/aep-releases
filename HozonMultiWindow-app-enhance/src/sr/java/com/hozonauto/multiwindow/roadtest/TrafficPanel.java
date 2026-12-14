@@ -200,7 +200,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
         final long id = ++request;
         record("session=" + session + " id=" + id + " " + source + " mode=" + mode + " seconds=" + seconds
                 + " map=" + Arrays.toString(signals.display(2, true, now)) + " car=" + Arrays.toString(signals.display(3, false, now))
-                + " submit=" + Arrays.toString(selected));
+                + " submit=" + Arrays.toString(selected) + signals.decision(now));
         if (!row.isShown() || blocked) record("session=" + session + " id=" + id + " hidden="
                 + (blocked ? "layout_conflict" : "host_or_empty"));
         row.invalidate();

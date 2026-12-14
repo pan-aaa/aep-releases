@@ -20,6 +20,7 @@ public final class Junction {
     private static final class Phase {
         final int hue;
         final long finishAt, until;
+        final boolean inconsistent;
 
         Phase(JSONObject light, long sent, long origin) throws JSONException {
             Object status = light.opt("status");
@@ -37,6 +38,7 @@ public final class Junction {
             long span = end != 0 ? end - sent : seconds > 0 ? seconds * 1000L : VALID_MS;
             until = origin + Math.min(span, VALID_MS);
             finishAt = seconds != 0 && span > 0 && 1 + (span - 1) / 1000 == seconds ? origin + span : 0;
+            inconsistent = seconds > 0 && finishAt == 0;
         }
 
         int secondsLeft(long time) {
@@ -117,6 +119,27 @@ public final class Junction {
             }
         }
         return lamps;
+    }
+
+    int mapReasons(long time) {
+        int flags = 0;
+        for (int index = 0; index < phases.length; index++) {
+            Phase lamp = phases[index];
+            if (lamp == null) continue;
+            if (lamp.inconsistent) flags |= 1 << index;
+            if (time >= lamp.until) flags |= (lamp.until < validUntil ? 16 : 256) << index;
+        }
+        return flags;
+    }
+
+    int carReasons(long time) {
+        int flags = 0;
+        for (int index = 1; index < recognized.length; index++) {
+            if (recognized[index] == 0) continue;
+            if (time - detected[index] >= VALID_MS) flags |= 1 << index;
+            else if ((eligible & (1 << index)) == 0) flags |= 16 << index;
+        }
+        return flags;
     }
 
     long nextTick(long time) {
