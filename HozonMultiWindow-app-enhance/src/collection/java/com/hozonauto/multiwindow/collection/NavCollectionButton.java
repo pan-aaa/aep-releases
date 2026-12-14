@@ -1,7 +1,10 @@
 package com.hozonauto.multiwindow.collection;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -11,6 +14,8 @@ import android.view.ViewParent;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.hozonauto.multiwindow.roadtest.RoadTestLog;
+import com.hozonauto.multiwindow.roadtest.TurnDiagnostics;
 import java.lang.ref.WeakReference;
 
 /** A visible, measured entry in the existing fault-card button row. Hidden when no safe slot fits. */
@@ -19,6 +24,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     private static WeakReference<NavCollectionButton> bound = new WeakReference<NavCollectionButton>(null);
     private final FrameLayout container;
     private boolean running;
+    private AlertDialog previewDialog;
 
     private NavCollectionButton(Activity activity, FrameLayout parent) {
         super(activity);
@@ -71,6 +77,10 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     }
 
     @Override protected void onDetachedFromWindow() {
+        if (previewDialog != null) {
+            try { previewDialog.dismiss(); } catch (RuntimeException ignored) { }
+            previewDialog = null;
+        }
         NavCollector.entryAvailable(false);
         running = false; removeCallbacks(this); super.onDetachedFromWindow();
     }
@@ -156,7 +166,106 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
 
     public boolean onLongClick(View view) {
         String[] state = NavCollector.status();
-        Toast.makeText(getContext(), "采集" + state[0] + "：" + state[1] + "\n" + state[2], Toast.LENGTH_LONG).show();
+        String status = "采集" + state[0] + "：" + state[1] + "\n" + state[2];
+        long request = android.os.SystemClock.elapsedRealtimeNanos();
+        try {
+            if (previewDialog != null && previewDialog.isShowing()) return true;
+            Activity host = (Activity) getContext();
+            if (host.isFinishing() || host.isDestroyed() || !isAttachedToWindow()) return true;
+            RibbonPreview preview = new RibbonPreview(host, request, NavCollector.preview());
+            RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=open source=" + preview.source);
+            previewDialog = new AlertDialog.Builder(host).setTitle("采集详情 · 驻车预览")
+                    .setMessage(status + "\n" + TurnDiagnostics.mapObservation())
+                    .setView(preview).setPositiveButton("关闭", null).show();
+        } catch (Throwable failure) {
+            RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=failed source=unknown");
+            Toast.makeText(getContext(), status, Toast.LENGTH_LONG).show();
+        }
         return true;
+    }
+
+    private static final class RibbonPreview extends View {
+        final long request;
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final int[] colors = {0xffff3939, 0xffff8a22, 0xffffdd19, 0xff28db61, 0xff13dbe3, 0xff3472ff, 0xff9e54ff};
+        final float[] forward = new float[64], lateral = new float[64], distance = new float[64];
+        final String source;
+        boolean logged;
+
+        RibbonPreview(Activity activity, long id, String output) {
+            super(activity);
+            request = id;
+            boolean actual = load(output);
+            source = actual ? "sample" : "illustration";
+            if (!actual) {
+                for (int index = 0; index < 64; index++) {
+                    forward[index] = distance[index] = index;
+                    lateral[index] = 2.2f * index * index / (63f * 63f);
+                }
+            }
+            setBackgroundColor(0xff172130);
+            setMinimumHeight(246);
+            setContentDescription("左转、直行、右转读秒位置及彩虹色带预览，非道路指示");
+        }
+
+        boolean load(String output) {
+            if (output == null) return false;
+            try {
+                org.json.JSONArray rows = new org.json.JSONObject(output).getJSONArray("rows");
+                if (rows.length() != 64) return false;
+                for (int index = 0; index < 64; index++) {
+                    org.json.JSONArray point = rows.getJSONArray(index);
+                    forward[index] = (float) point.getDouble(0);
+                    lateral[index] = (float) point.getDouble(1);
+                    if (!(Math.abs(lateral[index]) < 1000 && Math.abs(forward[index]) < 1000)) return false;
+                    if (index == 0) continue;
+                    float step = forward[index] - forward[index - 1];
+                    if (step <= 0) return false;
+                    distance[index] = distance[index - 1] + (float) Math.hypot(step, lateral[index] - lateral[index - 1]);
+                }
+                return distance[63] > 0;
+            } catch (org.json.JSONException ignored) { return false; }
+        }
+
+        @Override protected void onMeasure(int width, int height) {
+            setMeasuredDimension(resolveSize(540, width), resolveSize(246, height));
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float width = getWidth(), height = getHeight();
+            if (width < 1 || height < 1) return;
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(Math.min(18f, width / 23f));
+            paint.setColor(0xffe3ecf6);
+            canvas.drawText("左转  —", width / 6, 28, paint);
+            canvas.drawText("直行  —", width / 2, 28, paint);
+            canvas.drawText("右转  —", width * 5 / 6, 28, paint);
+            canvas.drawText("sample".equals(source) ? "最近 30 秒内的轨迹快照 · 非行车指示" : "彩虹色带示意 · 暂无近期有效轨迹", width / 2, height - 13, paint);
+            float extent = 3;
+            for (float offset : lateral) extent = Math.max(extent, Math.abs(offset - lateral[0]));
+            float priorX = width / 2, priorY = height - 50;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            for (int index = 1; index < 64; index++) {
+                float fraction = distance[index] / distance[63];
+                float position = (distance[index] - distance[1]) / Math.max(0.0001f, distance[63] - distance[1]) * 6;
+                int band = Math.min(5, (int) position);
+                int start = colors[band], end = colors[band + 1];
+                float mix = position - band;
+                paint.setColor(Color.rgb(Math.round(Color.red(start) * (1 - mix) + Color.red(end) * mix),
+                        Math.round(Color.green(start) * (1 - mix) + Color.green(end) * mix),
+                        Math.round(Color.blue(start) * (1 - mix) + Color.blue(end) * mix)));
+                paint.setStrokeWidth(28f - fraction * 19f);
+                float nextX = width / 2 + width * 0.22f * (lateral[index] - lateral[0]) / extent;
+                float nextY = height - 50 - (height - 100) * fraction;
+                canvas.drawLine(priorX, priorY, nextX, nextY, paint);
+                priorX = nextX;
+                priorY = nextY;
+            }
+            if (!logged) {
+                logged = true;
+                RoadTestLog.ssLog("sr_preview", "v=1 request=" + request + " phase=draw source=" + source);
+            }
+        }
     }
 }

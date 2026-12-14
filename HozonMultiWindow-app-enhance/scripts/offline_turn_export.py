@@ -19,6 +19,11 @@ OEM_FIELDS = {'oem_raw_type', 'oem_raw_value', 'oem_rate_dropped', 'oem_lock_dro
 OEM_STAGES = ('oem_callback_map', 'oem_callback_value_change', 'oem_callback_rate_drop',
               'oem_callback_executor_attempt', 'oem_callback_executor_return')
 OEM_PROPERTIES = {0x2140087d, 0x21400590, 0x2160087b, 0x21400844, 0x214008f4, 0x2160064d}
+SR_EVENTS = {'sr_signal', 'sr_surface', 'sr_preview'}
+SR_KEYS = set(('v request source dropped errors applied rendered registered uptime_ms received last_rx_age_ms '
+               'trusted rx result limited fields stage property area status source_ts known value detail '
+               'left straight right visibility shown attached width height slots seconds token phase present '
+               'valid frame_w frame_h visible_w visible_h predraw elapsed_ms skipped pixels').split())
 STAGES = (
     'subscription_list', 'subscription_post', 'registration_start', 'manager_available',
     'register_call', 'register_return', 'registration_exception', 'service_connected',
@@ -49,7 +54,7 @@ def parse(line):
     envelope = None
     if 'MWEnhance: ' in line:
         header, separator, payload = line.split('MWEnhance: ', 1)[1].partition(' | ')
-        if 'event=turn_diag ' not in header and 'event=turn_oem_summary ' not in header:
+        if not any('event=' + event + ' ' in header for event in (*SR_EVENTS, 'turn_diag', 'turn_oem_summary')):
             return None
         envelope = tokens(header)
         if not separator or envelope.get('module') != 'sr' or envelope.get('sink') != 'logcat':
@@ -65,7 +70,23 @@ def parse(line):
         if any(not re.fullmatch(r'\d{1,20}', envelope.get(key, ''))
                for key in ('pid', 'session', 'seq')):
             raise ValueError('invalid_envelope')
-        if envelope.get('event') == 'turn_oem_summary':
+        event = envelope.get('event')
+        if event in SR_EVENTS:
+            values = tokens(payload)
+            if (values.keys() - SR_KEYS or values.get('v') != '1'
+                    or not re.fullmatch(r'\d{1,20}', values.get('request', ''))
+                    or any(not re.fullmatch(r'[a-zA-Z0-9_.:,\-]{1,1400}', value) for value in values.values())):
+                raise ValueError('unknown_schema')
+            if event == 'sr_signal':
+                if (values.get('applied') != 'unknown' or values.get('rendered') != 'unknown'
+                        or values.get('source') not in ('oem', 'bridge', 'monitor', 'view', 'map')
+                        or values['source'] == 'map' and values.get('trusted') != 'false'):
+                    raise ValueError('unexpected_claim')
+            elif event == 'sr_surface' and values.get('pixels') != 'unknown':
+                raise ValueError('unexpected_claim')
+            return {'stage': event, 'observation': values, 'envelope': {key: envelope.get(key, 'unknown')
+                    for key in ('pid', 'session', 'seq', 'buildId', 'versionProfile', 'packageProfile', 'mono_ns')}}
+        if event == 'turn_oem_summary':
             values = tokens(payload)
             expected = {'v', 'process', 'property', 'area', 'status', 'detail', 'count', 'start_mono_ms', 'end_mono_ms',
                         'minimum', 'maximum', 'last', 'last_source_time_raw', 'source_unit', 'scope', 'aggregate', 'rendered'}

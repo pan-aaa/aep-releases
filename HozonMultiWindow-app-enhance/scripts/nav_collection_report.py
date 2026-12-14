@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""Read preserved nav JSONL through an explicit manifest; bounded RAM, disk and output.
+"""Read nav JSONL or MWEnhance logs through an explicit manifest.
+
+Use format=logcat for physical fragments. For a zip_member, bytes/sha256
+describe that member. Use one identity_namespace across overlapping inputs.
 
 No device access. Exit 0=complete reading, 3=incomplete, 2=invalid invocation.
 Quality findings never establish Unity consumption or screen rendering.
 """
 import argparse
 from collections import Counter
+from contextlib import ExitStack
 import hashlib
+from itertools import groupby
 import json
 import math
 from pathlib import Path
 import re
 import sqlite3
 import sys
+import zipfile
 
 MAX_FILES = 6
 MAX_FILE_BYTES = 200_000_000
@@ -24,6 +30,10 @@ OUTPUT_BYTES = 64 * 1024 * 1024
 MAX_SESSIONS = 100_000
 LEGACY = re.compile(r'navcollect-[0-9a-f]{32}-[0-9]{8}\.jsonl')
 V2 = re.compile(r'navcollect-v2-[0-9a-f]{32}-[0-9]{20}\.jsonl')
+ENV_REVISIONS = ('sr-environment-20261212-r1', 'sr-environment-20261213-r2')
+GROUP_WIDTHS = {'lanes':14, 'decision':3, 'dynamic':10, 'static':5}
+LOG_HEADER = re.compile(rb'\bmodule=(nav event=navcollect|sr event=geom_decision_pts) sink=logcat ')
+LOG_ESCAPES = {'n':'\n','r':'\r','t':'\t','0':'\0','\\':'\\'}
 
 def pairs(items):
     result = {}
@@ -54,9 +64,49 @@ def integer(value):
 def bounded_string(value, maximum=128):
     return isinstance(value, str) and 0 < len(value) <= maximum
 
+def utf16_length(text):
+    return len(text.encode('utf-16-le')) // 2
+
+def log_payload(text, expected):
+    def decode(match):
+        return LOG_ESCAPES[match[1]]
+    raw = re.sub(r'\\(.|$)', decode, text)
+    if utf16_length(raw) != expected:
+        raise ValueError('log length mismatch')
+    return raw
+
+def group_quality(group, part):
+    if not isinstance(part, dict) or part.get('present') is False:
+        return {'quality':'missing'}
+    count, recorded, truncated, rows = (part.get(key) for key in ('count','recorded','truncated','rows'))
+    if (part.get('present') is not True or not all(integer(value) for value in (count,recorded,truncated))
+            or not isinstance(rows,list) or recorded != len(rows) or count != recorded + truncated
+            or recorded > {'lanes':8,'decision':64,'dynamic':64,'static':16}[group]):
+        return {'quality':'invalid'}
+    complete = part.get('finite_complete') is True
+    nonzero = 0
+    for row in rows:
+        if not isinstance(row,list) or len(row) != GROUP_WIDTHS[group]:
+            return {'quality':'invalid'}
+        if any(value is not None and type(value) not in (int,float)
+               and not (group == 'dynamic' and index == 9 and type(value) is bool)
+               for index,value in enumerate(row)):
+            return {'quality':'invalid'}
+        if None in row:
+            complete = False
+        elif any(value != 0 for value in row):
+            nonzero += 1
+    quality = ('empty' if not count else 'truncated' if truncated else 'incomplete' if not complete
+               else 'nonzero' if nonzero else 'all_zero')
+    return {'quality':quality, 'recorded':recorded, 'truncated':truncated, 'recorded_complete':complete,
+            'nonzero_rows':nonzero if complete else None}
+
 class Report:
-    def __init__(self, output, locations=False):
+    def __init__(self, output, locations=False, ribbon=None, environment=False):
         self.output = output
+        self.ribbon = ribbon
+        self.ribbon_stream = (output/'RIBBON.jsonl').open('xb') if ribbon else None
+        self.environment_stream = (output/'ENVIRONMENT.jsonl').open('xb') if environment else None
         self.counts = Counter()
         self.examples = {}
         self.lengths = {'sample': Counter(), 'health': Counter()}
@@ -76,6 +126,12 @@ class Report:
         self.db.execute('PRAGMA page_size=4096')
         self.db.execute(f'PRAGMA max_page_count={INDEX_BYTES // 4096}')
         self.db.executescript('''
+            CREATE TABLE fragments(namespace TEXT,pid INTEGER,session INTEGER,seq INTEGER,event TEXT,
+              part INTEGER,header TEXT,start INTEGER,end INTEGER,payload TEXT,location TEXT,conflict INTEGER DEFAULT 0,
+              PRIMARY KEY(namespace,pid,session,seq,event,part)) WITHOUT ROWID;
+            CREATE TABLE environment_times(namespace TEXT,session TEXT,generation INTEGER,seq INTEGER,
+              callback INTEGER,source INTEGER,digest TEXT,ambiguous INTEGER DEFAULT 0,
+              PRIMARY KEY(namespace,session,generation,seq)) WITHOUT ROWID;
             CREATE TABLE identities(namespace TEXT, schema INTEGER, revision TEXT, session TEXT,
               generation INTEGER, seq INTEGER, digest TEXT, observations INTEGER DEFAULT 1,
               PRIMARY KEY(namespace,schema,revision,session,generation,seq,digest)) WITHOUT ROWID;
@@ -118,12 +174,90 @@ class Report:
     def emit(self, value):
         if not self.locations:
             return
+        self.write_record(self.detail, value)
+
+    def write_record(self, stream, value):
         data = (json.dumps(value, ensure_ascii=False, separators=(',', ':'))+'\n').encode('utf-8')
         if self.output_bytes + len(data) > OUTPUT_BYTES - 2*1024*1024:
             self.finding('output_budget', {'bytes': self.output_bytes}, True)
             raise OverflowError('output_budget')
-        self.detail.write(data)
+        stream.write(data)
         self.output_bytes += len(data)
+
+    def fragment(self, raw, namespace, location):
+        match = LOG_HEADER.search(raw)
+        if not match or (match[1].startswith(b'sr ') and not self.ribbon):
+            return
+        try:
+            prefix, separator, data = raw[match.start():].rstrip(b'\r\n').partition(b' | ')
+            if not separator or len(prefix) > 1024 or len(data) > 1800:
+                raise ValueError('fragment size')
+            fields = pairs(token.split('=',1) for token in prefix.decode('ascii').split())
+            if fields['encoding'] != 'backslash':
+                raise ValueError('encoding')
+            for name in ('pid','session','seq','wall_ms','parts','part','chars','escaped_chars','offset','end'):
+                number = int(fields[name])
+                if not integer(number):
+                    raise ValueError('field range')
+                fields[name] = number
+            part, start, end = (fields.pop(key) for key in ('part','offset','end'))
+            payload = data.decode('utf-8')
+            if not (1 <= part <= fields['parts'] <= 32 and 0 <= start < end <= fields['escaped_chars'] <= LINE_BYTES
+                    and 0 < fields['chars'] <= 16384 and end - start == utf16_length(payload)):
+                raise ValueError('fragment bounds')
+            key = (namespace, fields['pid'], fields['session'], fields['seq'], fields['event'], part)
+            values = (json.dumps(fields,sort_keys=True), start, end, payload)
+            inserted = self.db.execute('INSERT OR IGNORE INTO fragments VALUES (?,?,?,?,?,?,?,?,?,?,?,0)',
+                                       (*key, *values, json.dumps(location)))
+            if not inserted.rowcount:
+                changed = self.db.execute('''UPDATE fragments SET conflict=1 WHERE
+                    (namespace,pid,session,seq,event,part)=(?,?,?,?,?,?) AND (header,start,end,payload)<>(?,?,?,?)''',
+                    (*key,*values))
+                self.counts['logcat_conflict' if changed.rowcount else 'logcat_duplicate_part'] += 1
+            self.counts['logcat_parts'] += 1
+        except (ValueError,KeyError):
+            self.finding('logcat_invalid_part',location)
+
+    def assemble(self):
+        cursor = self.db.execute('SELECT * FROM fragments ORDER BY namespace,pid,session,seq,event,part')
+        for key, parts in groupby(cursor, key=lambda row:row[:5]):
+            rows = list(parts)
+            header = parse(rows[0][6])
+            location = {**parse(rows[0][10]), 'log_seq':key[3], 'pid':key[1], 'log_session':key[2],
+                        'log_event':key[4], 'log_wall_ms':header['wall_ms'],
+                        'parts':[parse(row[10]) for row in rows]}
+            for field in ('versionProfile','buildId','packageProfile','sourceRevision','identity_status'):
+                location[field] = header.get(field,'unknown')
+            if len(rows) != header['parts']:
+                self.finding('logcat_missing_parts',{**location,'expected':header['parts'],'received':[row[5] for row in rows]})
+                continue
+            if (rows[-1][8] != header['escaped_chars'] or any(row[11] or row[6] != rows[0][6] or
+                    row[5] != index+1 or row[7] != (rows[index-1][8] if index else 0) for index,row in enumerate(rows))):
+                self.finding('logcat_inconsistent_parts',location)
+                continue
+            try:
+                text = log_payload(''.join(row[9] for row in rows), header['chars'])
+            except (ValueError,KeyError):
+                self.finding('logcat_invalid_escape_or_length', location)
+                continue
+            if key[4] == 'geom_decision_pts':
+                status, data = self.ribbon.replay(text)
+                self.counts['ribbon_' + status] += 1
+                if data is None:
+                    self.finding('ribbon_rejected', {**location, 'reason':status})
+                else:
+                    self.write_record(self.ribbon_stream, {**location,**data})
+                continue
+            if not text.endswith('\n') or '\n' in text[:-1]:
+                self.finding('logcat_record_boundary_invalid',location)
+                continue
+            try:
+                obj = parse(text)
+            except (ValueError,RecursionError):
+                self.finding('logcat_json_invalid',location)
+                continue
+            self.counts['logcat_nav_reassembled'] += 1
+            self.record(obj, text.encode('utf-8'), key[0], location)
 
     def property_record(self, obj, raw, namespace, location):
         # Separate callback observations from SR health/sample clocks and rendered-state claims.
@@ -306,10 +440,21 @@ class Report:
         if type(schema) is not int or schema not in (1, 2):
             self.finding('schema_unknown', location)
             return
+        if kind == 'collection_state':
+            keys = ('ok','requested','loaded','intent','save_pending','accepting','entry_ready')
+            if (schema != 1 or len(raw) > 1024 or obj.get('action') not in ('load','save')
+                    or not bounded_string(obj.get('session')) or any(type(obj.get(key)) is not bool for key in keys)
+                    or not all(integer(obj.get(key)) for key in ('generation','current_generation','elapsed_ms'))):
+                self.finding('collection_state_invalid',location)
+                return
+            self.counts['collection_' + obj['action'] + '_ok_' + tri(obj['ok'])] += 1
+            self.emit({**location, 'kind':kind, **{key:obj[key] for key in keys + ('session','generation',
+                       'current_generation','elapsed_ms','action')}})
+            return
         if kind == 'environment':
             self.counts['environment'] += 1
             self.counts['environment_bytes'] += len(raw)
-            if len(raw) > 16384 or schema != 1 or obj.get('revision') != 'sr-environment-20261212-r1':
+            if len(raw) > 16384 or schema != 1 or obj.get('revision') not in ENV_REVISIONS:
                 self.finding('environment_contract_invalid', location)
                 return
             if (not bounded_string(obj.get('session')) or not integer(obj.get('seq'))
@@ -320,7 +465,7 @@ class Report:
                     or type(obj.get('production_send_allowed')) is not bool):
                 self.finding('environment_identity_invalid', location)
                 return
-            if obj.get('valid') is True and not (integer(obj.get('source_time'))
+            if type(obj.get('valid')) is not bool or obj.get('valid') is True and not (integer(obj.get('source_time'))
                     and obj.get('source_advanced') is True and obj.get('input_valid') is True
                     and obj.get('input_stable_copy') is True):
                 self.finding('environment_validity_invalid', location)
@@ -328,16 +473,62 @@ class Report:
             self.counts['environment_valid_' + tri(obj.get('valid'))] += 1
             self.counts['environment_production_send_' + tri(obj.get('production_send_allowed'))] += 1
             input_data = obj.get('input')
-            for group in ('lanes', 'decision', 'dynamic', 'static'):
+            groups = {}
+            for group in GROUP_WIDTHS:
                 part = input_data.get(group) if isinstance(input_data, dict) else None
                 self.counts['environment_' + group + '_present_' + tri(part.get('present') if isinstance(part, dict) else None)] += 1
                 if isinstance(part, dict) and integer(part.get('truncated')):
                     self.counts['environment_' + group + '_truncated_rows'] += part['truncated']
-            if self.locations:
-                self.emit({**location, 'kind': 'environment', 'session': obj['session'],
-                           'generation': obj['generation'], 'seq': obj['seq'],
+                quality = group_quality(group, part)
+                groups[group] = quality
+                self.counts['environment_' + group + '_quality_' + quality['quality']] += 1
+                if quality['quality'] == 'invalid' or (obj['revision'] == ENV_REVISIONS[1] and
+                        (not isinstance(part,dict) or part.get('quality') != quality['quality'])):
+                    self.finding('environment_group_invalid', {**location, 'group':group})
+            source_status = obj.get('source_status')
+            if source_status not in ('missing','first','repeated','regressed','advanced',None):
+                self.finding('environment_source_status_invalid', location)
+                source_status = None
+            self.counts['environment_source_' + (source_status or 'unspecified')] += 1
+            capture = obj.get('capture') if isinstance(obj.get('capture'),dict) else {}
+            switches = ('loaded','intent','accepting','save_pending','entry_ready')
+            if obj['revision'] == ENV_REVISIONS[1]:
+                if (not all(type(capture.get(name)) is bool for name in switches) or not source_status
+                        or obj.get('source_advanced') is not (source_status == 'advanced')
+                        or (capture.get('interval_ms') is not None and not integer(capture['interval_ms']))):
+                    self.finding('environment_capture_invalid', location)
+            state = obj.get('state') if isinstance(obj.get('state'),dict) else {}
+            for name in switches:
+                self.counts['environment_' + name + '_' + tri(capture.get(name))] += 1
+            for name in ('sLccBandOn','sNnpIconOn','sAdasAlwaysOn'):
+                self.counts['environment_' + name + '_' + tri(state.get(name))] += 1
+            source = obj.get('source_time')
+            digest = hashlib.sha256(raw).hexdigest()
+            self.db.execute('''INSERT INTO environment_times(namespace,session,generation,seq,callback,source,digest)
+                VALUES (?,?,?,?,?,?,?) ON CONFLICT(namespace,session,generation,seq) DO UPDATE SET ambiguous=CASE
+                WHEN callback IS NOT excluded.callback OR source IS NOT excluded.source OR digest IS NOT excluded.digest
+                THEN 1 ELSE ambiguous END''',
+                (namespace,obj['session'],obj['generation'],obj['seq'],obj['callback_ms'],source if integer(source) else None,digest))
+            if self.locations or self.environment_stream:
+                observation = {**location, 'kind': 'environment', 'session': obj['session'],
+                           'generation': obj['generation'], 'seq': obj['seq'], 'namespace':namespace,
+                           'revision':obj['revision'], 'source_time':source if integer(source) else None, 'source_time_unit':'unknown',
+                           'source_status':source_status, 'groups':groups, 'sha256':digest,
+                           'capture':{name:capture.get(name) for name in switches + ('interval_ms','callbacks',
+                               'throttled','backoff_skipped','busy_skipped','previous_write_seq','previous_write_ms','control_log_failures')},
+                           'state':{name:state.get(name) for name in ('atomic','observed_ms','sPilotState','sNnpState',
+                               'sLccBandOn','sNnpIconOn','sAdasAlwaysOn','sNamingMode')},
+                           **{name:obj.get(name) for name in ('source_advanced','input_valid','input_stable_copy','dropped','failures')},
                            'callback_ms': obj['callback_ms'], 'valid': obj.get('valid'),
-                           'production_send_allowed': obj['production_send_allowed']})
+                           'production_send_allowed': obj['production_send_allowed']}
+                self.emit(observation)
+                if self.environment_stream:
+                    rows = {group:input_data[group]['rows'] if summary['quality'] not in ('missing','invalid') else None
+                            for group,summary in groups.items()}
+                    self.write_record(self.environment_stream, {**observation, 'schema':'nav-offline-environment-v1',
+                                      'wall_ms':obj.get('wall_ms'),'coordinate_frame':'unknown','coordinate_unit':'unknown',
+                                      'input_atomic':False,'rows':rows,'output':None,'unity_ack':None,'rendered':'unknown'})
+                    self.counts['environment_exported'] += 1
             return
         if kind == 'health' and schema == 2:
             kind, limit = 'health', 512
@@ -429,17 +620,21 @@ class Report:
                 WHEN revision IS NOT excluded.revision OR generation IS NOT excluded.generation
                   OR queued IS NOT excluded.queued OR callback IS NOT excluded.callback THEN 1 ELSE ambiguous END''',
                 (namespace,session,seq,revision,obj['generation'],queued,time))
-            location = {**location, 'kind':kind, 'namespace':namespace, 'session':session,'generation':obj['generation'],'seq':seq,'sha256':digest}
+            location = {**location, 'kind':kind, 'namespace':namespace, 'session':session,'generation':obj['generation'],'seq':seq,'sha256':digest,
+                        'environment_seq':obj.get('environment_seq')}
             receipt = tuple(obj.get(k) for k in ('previous_write_seq','previous_write_start_ms','previous_write_complete_ms'))
             if all(integer(v) for v in receipt) and receipt[0] > 0 and receipt[2] >= receipt[1]:
                 self.db.execute('INSERT OR IGNORE INTO receipts VALUES (?,?,?,?,?,?)', (namespace,session,*receipt,receipt[2]-receipt[1]))
         else:
-            location = {**location,'kind':kind,'namespace':namespace,'session':session,'elapsed_ms':time}
+            location = {**location,'kind':kind,'namespace':namespace,'session':session,'elapsed_ms':time,
+                        'generation':obj['generation'], **{name:obj.get(name) for name in ('gate','initialized','paused','current_sr')}}
         self.emit(location)
 
     def scan(self, item, totals):
         path = Path(item['path'])
+        logcat = item.get('format') == 'logcat'
         info = {'id':item['id'],'path':str(path),'scope':item['scope'],'bytes':0,'lines':0,'sha256':None,
+                'format':item.get('format','jsonl'),'zip_member':item.get('zip_member'),
                 'volume_format':'v2' if V2.fullmatch(path.name) else 'legacy' if LEGACY.fullmatch(path.name) else 'unknown',
                 'storage_state':item.get('storage_state','unknown'),
                 'storage_state_authority':'manifest assertion only; filename never proves a sealed or active role'}
@@ -450,10 +645,18 @@ class Report:
             before = path.stat()
             if path.is_symlink() or getattr(path, 'is_junction', lambda:False)():
                 raise ValueError('linked input')
-            if before.st_size != item['bytes'] or before.st_size > MAX_FILE_BYTES:
+            if ('zip_member' not in item and before.st_size != item['bytes']) or before.st_size > MAX_FILE_BYTES:
                 self.finding('input_bytes_mismatch_or_budget', {'input':item['id']}, True)
                 return
-            with path.open('rb') as stream:
+            with ExitStack() as stack:
+                if 'zip_member' in item:
+                    archive = stack.enter_context(zipfile.ZipFile(path))
+                    members = [entry for entry in archive.infolist() if entry.filename == item['zip_member']]
+                    if len(members) != 1 or members[0].file_size != item['bytes']:
+                        raise ValueError('missing, ambiguous or wrong size zip member')
+                    stream = stack.enter_context(archive.open(members[0]))
+                else:
+                    stream = stack.enter_context(path.open('rb'))
                 while True:
                     raw = stream.readline(LINE_BYTES+1)
                     if not raw:
@@ -476,6 +679,9 @@ class Report:
                             if totals['bytes'] > MAX_TOTAL_BYTES or info['bytes'] > MAX_FILE_BYTES: raise OverflowError('read_budget')
                         self.finding('overlong_line', location)
                         continue
+                    if logcat:
+                        self.fragment(raw,namespace,location)
+                        continue
                     if not raw.endswith(b'\n'):
                         self.finding('unterminated_tail', location)
                         continue
@@ -493,7 +699,7 @@ class Report:
             info['stable'] = (before.st_size,before.st_mtime_ns,before.st_ino,before.st_dev) == (after.st_size,after.st_mtime_ns,after.st_ino,after.st_dev)
             if not info['sha256_match'] or not info['stable'] or info['bytes'] != item['bytes']:
                 self.finding('input_changed_or_sha_mismatch', {'input':item['id']}, True)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, zipfile.BadZipFile) as e:
             self.finding('input_error', {'input':item['id'],'error':str(e)[:256]}, True)
 
     def metadata(self, item, kind):
@@ -564,6 +770,26 @@ class Report:
     def finish(self):
         self.db.commit()
         self.detail.close()
+        environment_gaps = Counter()
+        previous = None
+        for row in self.db.execute('''SELECT namespace,session,generation,seq,callback,source,ambiguous
+                FROM environment_times ORDER BY namespace,session,generation,seq'''):
+            if row[6]:
+                environment_gaps['ambiguous_identity'] += 1
+                previous = None
+                continue
+            if previous is not None and row[:3] == previous[:3]:
+                delta = row[4] - previous[4]
+                environment_gaps['intervals'] += 1
+                environment_gaps['min_ms'] = min(delta,environment_gaps.get('min_ms',delta))
+                environment_gaps['max_ms'] = max(delta,environment_gaps.get('max_ms',delta))
+                environment_gaps['seq_unobserved'] += row[3] - previous[3] - 1
+                environment_gaps['backward_or_equal' if delta <= 0 else 'lt_1000ms' if delta < 1000
+                                 else 'le_3000ms' if delta <= 3000 else 'gt_3000ms'] += 1
+                source = 'missing' if None in (row[5],previous[5]) else 'advanced' if row[5] > previous[5] else (
+                    'repeated' if row[5] == previous[5] else 'regressed')
+                environment_gaps['source_' + source] += 1
+            previous = row
         sessions_path = self.output/'SESSIONS.jsonl'
         session_count = 0
         with sessions_path.open('xb') as stream:
@@ -614,6 +840,10 @@ class Report:
                 if self.output_bytes+len(data)>OUTPUT_BYTES-2*1024*1024:
                     self.finding('output_budget',{},True); break
                 stream.write(data); self.output_bytes+=len(data)
+        if self.ribbon_stream:
+            self.ribbon_stream.close()
+        if self.environment_stream:
+            self.environment_stream.close()
         self.db.close()
         (self.output/'index.sqlite').unlink() # Temporary exact index is never a required deliverable.
         result = {'schema':'nav-collection-report-v2','complete':not self.incomplete,'counts':dict(self.counts),
@@ -621,6 +851,8 @@ class Report:
                   'sessions':session_count,'unobserved_sequence_numbers':gaps,'gap_cause':'unknown; never equivalent to dropped frames',
                   'storage_metadata':self.storage_metadata,'sqlite_query_plans':self.query_plans,
                   'observed_queue_wait':dict(delays),'observed_sample_callback_gaps':dict(callback_gaps),
+                  'observed_environment_callback_gaps':dict(environment_gaps),
+                  'environment_scope':'per namespace/session/generation; zeros describe complete recorded fields only; source time unit unknown',
                   'callback_gap_cause':'unknown; separate from seq gaps, cumulative producer drops, tool budgets and input row truncation',
                   'previous_sample_write_receipts':{'count':receipt_count,'whole_append_ms':durations,'last_missing_receipt':'not failure evidence'},
                   'budgets':{'files':MAX_FILES,'file_bytes':MAX_FILE_BYTES,'total_bytes':MAX_TOTAL_BYTES,'lines':MAX_LINES,
@@ -636,6 +868,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest',required=True,type=Path)
     parser.add_argument('--output',required=True,type=Path)
+    parser.add_argument('--ribbon',action='store_true',help='Export offline color mapping from complete generated geom_decision_pts records')
+    parser.add_argument('--environment',action='store_true',help='Export original environment rows with provenance and per-group quality')
     parser.add_argument('--locations',action='store_true',help='Stream every accepted record location; output budget may stop a large health-only export')
     args = parser.parse_args()
     if args.manifest.stat().st_size > 32768:
@@ -653,6 +887,8 @@ def main():
                 or not integer(item.get('bytes'))
                 or not isinstance(item.get('sha256'),str) or not re.fullmatch('[0-9a-f]{64}',item['sha256'])
                 or item.get('scope') not in ('full_file','head','tail','unknown')
+                or item.get('format','jsonl') not in ('jsonl','logcat')
+                or ('zip_member' in item and not bounded_string(item['zip_member'],512))
                 or ('identity_namespace' in item and not bounded_string(item['identity_namespace']))):
             raise ValueError('invalid manifest input')
         ids.add(item['id'])
@@ -665,8 +901,11 @@ def main():
                     or not integer(item.get('bytes')) or not isinstance(item.get('sha256'),str)
                     or not re.fullmatch('[0-9a-f]{64}',item['sha256'])):
                 raise ValueError('invalid metadata manifest')
+    ribbon = None
+    if args.ribbon:
+        import nav_ribbon_replay as ribbon
     args.output.mkdir(parents=True,exist_ok=False)
-    report = Report(args.output,args.locations)
+    report = Report(args.output,args.locations,ribbon,args.environment)
     try:
         if len(inputs)>MAX_FILES or sum(item['bytes'] for item in inputs)>MAX_TOTAL_BYTES or any(item['bytes']>MAX_FILE_BYTES for item in inputs):
             report.finding('manifest_payload_budget',{},True)
@@ -677,6 +916,8 @@ def main():
         totals = Counter()
         for item in inputs:
             report.scan(item,totals)
+        if not report.incomplete:
+            report.assemble()
     except (OverflowError,sqlite3.Error) as e:
         report.finding('index_or_output_budget',{'error':str(e)[:256]},True)
     return report.finish()

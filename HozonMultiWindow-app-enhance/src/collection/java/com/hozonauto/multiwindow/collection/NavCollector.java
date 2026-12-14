@@ -10,6 +10,14 @@ import java.util.UUID;
 public final class NavCollector {
     private static final Object LOCK = new Object();
     private static final ThreadLocal<NavSnapshot> CURRENT = new ThreadLocal<NavSnapshot>();
+    private static String previewRows;
+    private static long previewTime;
+
+    static String preview() {
+        synchronized (LOCK) {
+            return accepting && !savePending && SystemClock.elapsedRealtime() - previewTime <= 30000L ? previewRows : null;
+        }
+    }
     private static final ArrayDeque<Pending> QUEUE = new ArrayDeque<Pending>();
     private static final String SESSION = UUID.randomUUID().toString().replace("-", "");
     private static final NavLogStore STORE = new NavLogStore(SESSION);
@@ -24,12 +32,16 @@ public final class NavCollector {
     private static long gateEpoch;
     private static Pending health;
     private static long lastHealth, callbackCount, workerCount, lastReceiptSequence, lastReceiptStart;
-    private static long generation, sequence, lastCapture, lastValidSample, lastWrite, retryAt, dropped, failures;
+    private static long generation, sequence, lastValidSample, lastWrite, retryAt, dropped, failures;
     private static Runnable probeWake;
     private static long probePendingGeneration = -1;
-    private static Long lastSource;
     private static Long lastEnvironmentSource;
     private static long environmentSequence, lastEnvironmentCapture, lastEnvironmentSample, lastEnvironmentWrite;
+    private static long lastReservation, lastEnvironmentReceipt, environmentCallbacks, throttled, backoffSkipped, busySkipped;
+    private static long controlLogFailures;
+    private static NavSnapshot workerCandidate;
+    private static java.lang.ref.WeakReference<Object> candidateSource;
+    private static long candidateThread;
     private static int outstandingCaptures;
     private static int activeCopies;
     private static int activeWorkers;
@@ -78,6 +90,7 @@ public final class NavCollector {
     public static void initialize(Context app) {
         try {
             com.hozonauto.multiwindow.roadtest.RoadTestLog.ssInitializeIdentity(app);
+            com.hozonauto.multiwindow.roadtest.TurnDiagnostics.observeSignals(app);
             synchronized (LOCK) {
                 if (context == null) context = app.getApplicationContext();
                 try { SteeringProbe.setWake(new Runnable() { public void run() { synchronized (LOCK) { probePending = true; LOCK.notifyAll(); } } }); } catch (Throwable ignored) {}
@@ -99,7 +112,7 @@ public final class NavCollector {
     }
 
     private static void fail(String reason) {
-        synchronized (LOCK) { accepting = false; error = reason; failures++; QUEUE.clear(); health = null; steeringControl(context, false, generation); }
+        synchronized (LOCK) { accepting = false; error = reason; failures++; workerCandidate = null; QUEUE.clear(); health = null; steeringControl(context, false, generation); }
     }
 
     /** UI calls this only from its explicit click. Intent changes immediately; commit is serialized with writes. */
@@ -108,20 +121,26 @@ public final class NavCollector {
             if (context == null || !loaded) return;
             // A failed false commit is retried as false; a click must not silently turn collection back on.
             if (intent || !disableSaveFailed) intent = !intent;
+            previewRows = null;
             generation++;
             gateEpoch++;
             latestGate = false;
             accepting = false;
             steeringControl(context, false, generation);
             savePending = true;
+            dropped += QUEUE.size();
             QUEUE.clear();
             health = null;
             lastValidSample = 0;
             lastEnvironmentSample = 0;
             lastEnvironmentWrite = 0;
+            lastEnvironmentReceipt = 0;
             lastEnvironmentCapture = 0;
             lastEnvironmentSource = null;
-            lastSource = null;
+            environmentCallbacks = throttled = backoffSkipped = busySkipped = 0;
+            workerCandidate = null;
+            java.util.Arrays.fill(stateValues, null);
+            java.util.Arrays.fill(stateTimes, 0L);
             error = null;
             detail = intent ? "正在保存选择" : "正在停止";
             diagnosticEvent(0, 21, 0, 0, 0, 0);
@@ -137,8 +156,9 @@ public final class NavCollector {
             entryReady = available;
             steeringControl(context, accepting && available && !savePending, generation);
             if (!available) {
+                workerCandidate = null;
                 java.util.Iterator<Pending> pending = QUEUE.iterator();
-                while (pending.hasNext()) if (!pending.next().environmentOnly) pending.remove();
+                while (pending.hasNext()) if (!pending.next().environmentOnly) { pending.remove(); dropped++; }
                 health = null; lastValidSample = 0;
             }
             if (diagnosticChanged) diagnosticEvent(0, 22, available ? 1 : 0, 0, 0, 0);
@@ -168,6 +188,21 @@ public final class NavCollector {
         }
     }
 
+    private static void reportControl(String action, boolean ok, long gen, boolean requested) {
+        try {
+            String record;
+            synchronized (LOCK) {
+                record = "{\"schema_version\":1,\"kind\":\"collection_state\",\"session\":\"" + STORE.sessionId()
+                    + "\",\"generation\":" + gen + ",\"elapsed_ms\":" + SystemClock.elapsedRealtime()
+                    + ",\"action\":\"" + action + "\",\"ok\":" + ok + ",\"requested\":" + requested
+                    + ",\"current_generation\":" + generation + ",\"loaded\":" + loaded + ",\"intent\":" + intent
+                    + ",\"save_pending\":" + savePending + ",\"accepting\":" + accepting + ",\"entry_ready\":" + entryReady
+                    + ",\"dropped\":" + dropped + ",\"failures\":" + failures + ",\"control_log_failures\":" + controlLogFailures + "}\n";
+            }
+            STORE.append(record);
+        } catch (Throwable ignored) { synchronized (LOCK) { controlLogFailures++; } }
+    }
+
     private static void writerLoop() throws InterruptedException {
         if (!loaded) {
             boolean saved = false;
@@ -181,6 +216,7 @@ public final class NavCollector {
                 error = loadError; detail = saved ? "等候SR数据" : "采集已关闭";
                 steeringControl(context, accepting && entryReady, generation);
             }
+            reportControl("load", loadError == null, 0, saved);
         }
         while (true) {
             Pending pending = null;
@@ -203,19 +239,21 @@ public final class NavCollector {
                     committed = preferences.edit().putBoolean("enabled_intent", requested).commit();
                 } catch (Throwable failure) { /* Shown as failed persistence below; never treated as success. */ }
                 synchronized (LOCK) {
-                    if (generation != controlGeneration) continue;
-                    savePending = false;
-                    accepting = requested && committed;
-                    disableSaveFailed = !requested && !committed;
-                    steeringControl(context, accepting && entryReady, generation);
-                    retryAt = 0;
-                    if (!committed) {
-                        failures++;
-                        error = requested ? "选择未保存，采集已停止" : "已停止，本次关闭未保存";
-                    } else {
-                        error = null; detail = requested ? "等候SR数据" : "采集已关闭";
+                    if (generation == controlGeneration) {
+                        savePending = false;
+                        accepting = requested && committed;
+                        disableSaveFailed = !requested && !committed;
+                        steeringControl(context, accepting && entryReady, generation);
+                        retryAt = 0;
+                        if (!committed) {
+                            failures++;
+                            error = requested ? "选择未保存，采集已停止" : "已停止，本次关闭未保存";
+                        } else {
+                            error = null; detail = requested ? "等候SR数据" : "采集已关闭";
+                        }
                     }
                 }
+                reportControl("save", committed, controlGeneration, requested);
                 continue;
             }
             if (probeGeneration >= 0) appendSteering(probeGeneration);
@@ -243,12 +281,14 @@ public final class NavCollector {
                 diagnosticWriteBefore();
                 if (failureReason != null) {
                     failures++; error = failureReason; lastValidSample = 0; lastEnvironmentSample = 0;
-                    retryAt = completed + 30000; QUEUE.clear(); health = null;
+                    retryAt = completed + 30000; dropped += QUEUE.size(); QUEUE.clear(); health = null;
+                    workerCandidate = null;
                     diagnosticWrite(pending, started, completed, 4);
                 } else {
                     error = null; retryAt = 0;
                     if (pending.environmentOnly) {
                         lastEnvironmentWrite = completed;
+                        lastEnvironmentReceipt = pending.sequence;
                         lastEnvironmentSample = pending.valid && completed - pending.callbackMs <= 3000 ? pending.callbackMs : 0;
                         detail = lastEnvironmentSample != 0 ? "环境采集中" : "环境输入不完整、未更新或已过期";
                         continue;
@@ -302,32 +342,49 @@ public final class NavCollector {
     public static void observeEnvironment(Object raw, boolean productionSendAllowed) {
         boolean reserved = false;
         try {
-            final long gen, seq;
+            final long gen, seq, capturedMs, droppedAtCapture, failuresAtCapture;
+            final String capture;
+            final Long previousSource;
+            long thread = Thread.currentThread().getId();
             synchronized (LOCK) {
-                long now = SystemClock.elapsedRealtime();
-                if (!loaded || !accepting || savePending || now < retryAt
-                        || (productionSendAllowed && entryReady)
-                        || (lastCapture != 0 && now - lastCapture < 1000)
-                        || (lastEnvironmentCapture != 0 && now - lastEnvironmentCapture < 1000)) return;
-                if (outstandingCaptures >= 4) { dropped++; return; }
+                if (candidateThread == thread) workerCandidate = null;
+                if (!loaded || !intent || !accepting || savePending) return;
+                capturedMs = SystemClock.elapsedRealtime();
+                environmentCallbacks++;
+                if (capturedMs < retryAt) { backoffSkipped++; return; }
+                if (lastReservation != 0 && capturedMs - lastReservation < 1000) { throttled++; return; }
+                if (outstandingCaptures >= 4) { busySkipped++; dropped++; return; }
                 outstandingCaptures++; activeCopies++; reserved = true;
-                lastEnvironmentCapture = now; gen = generation; seq = ++environmentSequence;
+                gen = generation; seq = ++environmentSequence;
+                previousSource = lastEnvironmentSource;
+                droppedAtCapture = dropped; failuresAtCapture = failures;
+                capture = "{\"loaded\":" + loaded + ",\"intent\":" + intent + ",\"accepting\":" + accepting
+                    + ",\"save_pending\":" + savePending + ",\"entry_ready\":" + entryReady
+                    + ",\"interval_ms\":" + (lastEnvironmentCapture == 0 ? "null" : Long.toString(capturedMs - lastEnvironmentCapture))
+                    + ",\"callbacks\":" + environmentCallbacks + ",\"throttled\":" + throttled
+                    + ",\"backoff_skipped\":" + backoffSkipped + ",\"busy_skipped\":" + busySkipped + ",\"control_log_failures\":" + controlLogFailures
+                    + ",\"previous_write_seq\":" + lastEnvironmentReceipt + ",\"previous_write_ms\":" + lastEnvironmentWrite + "}";
+                lastReservation = lastEnvironmentCapture = capturedMs;
             }
             Long source = NavSnapshot.sourceTime(raw);
-            boolean advanced;
-            synchronized (LOCK) {
-                advanced = source != null && (lastEnvironmentSource == null || source.longValue() > lastEnvironmentSource.longValue());
-                if (generation == gen && accepting) lastEnvironmentSource = source;
-            }
-            NavSnapshot snapshot = new NavSnapshot(raw, gen, seq, advanced);
+            String status = source == null || source < 0 ? "missing" : previousSource == null ? "first"
+                : source.equals(previousSource) ? "repeated" : source < previousSource ? "regressed" : "advanced";
+            NavSnapshot snapshot = new NavSnapshot(raw, gen, seq, "advanced".equals(status), capturedMs);
             snapshot.verifyWorkerInput(raw);
             if (source == null || !source.equals(snapshot.sourceTime)) snapshot.inputValid = false;
+            String encoded = snapshot.encodeEnvironment(STORE.sessionId(), productionSendAllowed, capture, status,
+                droppedAtCapture, failuresAtCapture);
             synchronized (LOCK) {
                 if (generation != gen || !accepting || savePending) return;
-                String encoded = snapshot.encodeEnvironment(STORE.sessionId(), productionSendAllowed, dropped, failures);
-                if (QUEUE.size() == 4) { QUEUE.removeFirst(); dropped++; }
-                QUEUE.addLast(new Pending(snapshot, encoded, true));
-                LOCK.notifyAll();
+                if (seq != environmentSequence || SystemClock.elapsedRealtime() < retryAt) { dropped++; return; }
+                if (source != null && source >= 0 && source.equals(snapshot.sourceTime) && snapshot.workerInputMatched)
+                    lastEnvironmentSource = source;
+                enqueue(new Pending(snapshot, encoded, true));
+                if (productionSendAllowed && entryReady && raw != null) {
+                    candidateThread = thread;
+                    candidateSource = new java.lang.ref.WeakReference<Object>(raw);
+                    workerCandidate = snapshot;
+                }
             }
         } catch (Throwable failure) { captureFailure(); }
         finally {
@@ -338,41 +395,27 @@ public final class NavCollector {
     public static Runnable wrap(final Runnable original, final Object raw, final long callbackGateEpoch,
             final long perfCallbackNs) {
         boolean reserved = false;
-        boolean copying = false;
-        long diagnosticCaptureSequence = 0;
         try {
-            final long gen, seq, sampleGateEpoch;
-            final boolean advanced;
+            final NavSnapshot snapshot;
             synchronized (LOCK) {
-                long now = SystemClock.elapsedRealtime();
+                if (workerCandidate == null || candidateThread != Thread.currentThread().getId())
+                    return monitored(original, null, null, perfCallbackNs);
+                NavSnapshot captured = workerCandidate;
+                workerCandidate = null;
                 if (!accepting || !entryReady || savePending || !latestGate || callbackGateEpoch < 0
-                        || callbackGateEpoch != gateEpoch || now < retryAt
-                        || (lastEnvironmentCapture != 0 && now - lastEnvironmentCapture < 1000)
-                        || (lastCapture != 0 && now - lastCapture < 1000)) return monitored(original, null, null, perfCallbackNs);
-                if (outstandingCaptures >= 4) { dropped++; return monitored(original, null, null, perfCallbackNs); }
+                        || callbackGateEpoch != gateEpoch || SystemClock.elapsedRealtime() < retryAt
+                        || generation != captured.generation || candidateSource.get() != raw)
+                    return monitored(original, null, null, perfCallbackNs);
+                if (outstandingCaptures >= 3) { dropped++; return monitored(original, null, null, perfCallbackNs); }
                 outstandingCaptures++; reserved = true;
-                activeCopies++; copying = true;
-                lastCapture = now; gen = generation; seq = ++sequence; sampleGateEpoch = callbackGateEpoch;
-                diagnosticCaptureSequence = seq;
-                diagnosticEvent(0, 12, seq, gen, sampleGateEpoch, 0);
+                snapshot = new NavSnapshot(captured, ++sequence, callbackGateEpoch);
+                diagnosticEvent(0, 12, sequence, generation, callbackGateEpoch, captured.sequence);
+                diagnosticEvent(0, 13, sequence, 0, 0, 0);
             }
-            Long source = NavSnapshot.sourceTime(raw);
-            synchronized (LOCK) {
-                advanced = source != null && (lastSource == null || source.longValue() > lastSource.longValue());
-                if (generation == gen && accepting) lastSource = source;
-            }
-            final NavSnapshot snapshot = new NavSnapshot(raw, gen, seq, advanced);
-            snapshot.gateEpoch = sampleGateEpoch;
-            if (source == null || !source.equals(snapshot.sourceTime)) snapshot.inputValid = false;
             return monitored(original, raw, snapshot, perfCallbackNs);
         } catch (Throwable failure) {
             if (reserved) synchronized (LOCK) { outstandingCaptures--; }
             captureFailure(); return monitored(original, null, null, perfCallbackNs);
-        } finally {
-            if (copying) {
-                endCopy();
-                synchronized (LOCK) { diagnosticEvent(0, 13, diagnosticCaptureSequence, 0, 0, 0); }
-            }
         }
     }
 
@@ -556,6 +599,11 @@ public final class NavCollector {
             synchronized (LOCK) {
                 if (sample != null && accepting && !savePending && sample.generation == generation) {
                     sample.sendReturned = true; sample.sendMs = SystemClock.elapsedRealtime();
+                    if (sample.outputValid && sample.decisionOutputMatches && sample.environmentValid()
+                            && sample.outputMs >= previewTime && sample.gateEpoch == gateEpoch && latestGate) {
+                        previewRows = sample.output;
+                        previewTime = sample.outputMs;
+                    }
                 }
             }
         } catch (Throwable failure) { captureFailure(); }
@@ -571,16 +619,29 @@ public final class NavCollector {
         } catch (Throwable failure) { captureFailure(); }
     }
 
+    private static boolean enqueue(Pending pending) {
+        if (QUEUE.size() == 4) {
+            dropped++;
+            java.util.Iterator<Pending> entries = QUEUE.iterator();
+            while (entries.hasNext()) if (!entries.next().environmentOnly) { entries.remove(); break; }
+            if (QUEUE.size() == 4) {
+                if (!pending.environmentOnly) return false;
+                QUEUE.removeFirst();
+            }
+        }
+        QUEUE.addLast(pending);
+        LOCK.notifyAll();
+        return true;
+    }
+
     private static void complete(NavSnapshot sample) {
         try {
             sample.finishMs = SystemClock.elapsedRealtime();
             synchronized (LOCK) {
                 if (!accepting || !entryReady || savePending || sample.generation != generation) return;
                 String encoded = sample.encode(STORE.sessionId(), dropped, failures, lastReceiptSequence, lastReceiptStart, lastWrite, sample.finishMs);
-                if (QUEUE.size() == 4) { QUEUE.removeFirst(); dropped++; }
-                QUEUE.addLast(new Pending(sample, encoded));
+                if (!enqueue(new Pending(sample, encoded))) return;
                 probePendingGeneration = generation;
-                LOCK.notifyAll();
             }
             wakeProbe();
         } catch (Throwable failure) { captureFailure(); }
@@ -600,7 +661,7 @@ public final class NavCollector {
             else if ("DrivingStatusHelper.updateNnpState.normalized".equals(source)) index = 3;
             else return;
             synchronized (LOCK) {
-                if (!accepting || !entryReady || savePending) return;
+                if (!accepting || savePending) return;
                 stateValues[index] = value; stateTimes[index] = SystemClock.elapsedRealtime();
             }
         } catch (Throwable failure) { captureFailure(); }

@@ -11,7 +11,9 @@ final class NavSnapshot {
         "lane_equation_C0", "lane_equation_C1", "lane_equation_C2", "lane_equation_C3",
         "laneWidth", "laneLineWidth", "lane_start_X", "lane_start_Y", "lane_end_X", "lane_end_Y"};
     private static final String[] XYZ = {"posCoordLoca_X", "posCoordLoca_Y", "posCoordLoca_Z"};
+    private static final String[] SIZE = {"obSize_length", "obSize_width", "obSize_height"};
     final long generation, sequence, callbackMs, wallMs;
+    final long environmentSequence;
     final Long sourceTime;
     final boolean sourceAdvanced;
     final String input;
@@ -30,15 +32,23 @@ final class NavSnapshot {
     String decisionCoefficientPath = "not_observed", decisionResult = "not_observed";
     String output = "null", context = "null", override = "null";
 
-    NavSnapshot(Object raw, long gen, long seq, boolean advanced) {
-        generation = gen; sequence = seq; callbackMs = SystemClock.elapsedRealtime();
+    NavSnapshot(Object raw, long gen, long seq, boolean advanced, long capturedMs) {
+        generation = gen; sequence = seq; environmentSequence = seq; callbackMs = capturedMs;
         wallMs = System.currentTimeMillis(); sourceTime = sourceTime(raw); sourceAdvanced = advanced;
         String lanes = group(raw, "laneData", 8, 2800, 0);
         String decision = group(raw, "decisionInfo", 64, 3200, 1);
-        String dynamic = group(raw, "dynamicSRData", 16, 2200, 2);
         String statics = group(raw, "staticSRData", 16, 1200, 3);
+        int spare = 9400 - lanes.length() - decision.length() - statics.length();
+        String dynamic = group(raw, "dynamicSRData", 64, Math.max(2200, Math.min(6000, spare)), 2);
         input = "{\"lanes\":" + lanes + ",\"decision\":" + decision
             + ",\"dynamic\":" + dynamic + ",\"static\":" + statics + "}";
+    }
+
+    NavSnapshot(NavSnapshot captured, long seq, long epoch) {
+        generation = captured.generation; sequence = seq; environmentSequence = captured.sequence;
+        callbackMs = captured.callbackMs; wallMs = captured.wallMs; gateEpoch = epoch;
+        sourceTime = captured.sourceTime; sourceAdvanced = captured.sourceAdvanced;
+        input = captured.input; inputValid = captured.inputValid;
     }
 
     static Long sourceTime(Object raw) {
@@ -47,7 +57,7 @@ final class NavSnapshot {
     }
 
     void verifyWorkerInput(Object raw) {
-        NavSnapshot observed = new NavSnapshot(raw, generation, sequence, sourceAdvanced);
+        NavSnapshot observed = new NavSnapshot(raw, generation, sequence, sourceAdvanced, callbackMs);
         workerInputMatched = sourceTime != null && sourceTime.equals(observed.sourceTime)
             && input.equals(observed.input);
         inputValid &= observed.inputValid && workerInputMatched;
@@ -68,53 +78,62 @@ final class NavSnapshot {
         Object wrapper = field(raw, name), array = field(wrapper, "data");
         if (array == null || !array.getClass().isArray()) {
             if (kind == 0) inputValid = false;
-            return "{\"present\":false,\"count\":null,\"rows\":[]}";
+            return "{\"present\":false,\"count\":null,\"quality\":\"missing\",\"rows\":[]}";
         }
         int total = Array.getLength(array), recorded = 0;
         StringBuilder rows = new StringBuilder(Math.min(budget, 1024));
-        boolean complete = true;
+        boolean complete = true, nonzero = false;
         for (int i = 0; i < Math.min(total, cap); i++) {
             Object item = Array.get(array, i);
             int oldLength = rows.length();
             if (recorded != 0) rows.append(',');
             rows.append('[');
             int rowStart = rows.length();
-            if (kind == 0) appendCells(rows, item, LANE);
-            else if (kind == 1) appendCells(rows, item, XYZ);
+            boolean rowNonzero;
+            if (kind == 0) rowNonzero = appendCells(rows, item, LANE);
+            else if (kind == 1) rowNonzero = appendCells(rows, item, XYZ);
             else {
-                rows.append(number(field(item, "id"))).append(',')
-                    .append(number(field(item, "type"))).append(',');
-                appendCells(rows, field(item, "localPose"), XYZ);
+                rowNonzero = appendCell(rows, field(item, "id"));
+                rowNonzero |= appendCell(rows.append(','), field(item, "type"));
+                rowNonzero |= appendCells(rows.append(','), field(item, "localPose"), XYZ);
                 if (kind == 2) {
-                    rows.append(',');
-                    appendCells(rows, field(item, "obSize"),
-                        new String[]{"obSize_length", "obSize_width", "obSize_height"});
-                    rows.append(',').append(number(field(item, "heading")))
-                        .append(',').append(number(field(item, "isHighlight")));
+                    rowNonzero |= appendCells(rows.append(','), field(item, "obSize"), SIZE);
+                    rowNonzero |= appendCell(rows.append(','), field(item, "heading"));
+                    rowNonzero |= appendCell(rows.append(','), field(item, "isHighlight"));
                 }
             }
-            if (rows.indexOf("null", rowStart) >= 0) complete = false;
             int rowContentLength = rows.length() - rowStart;
             // Use the original content-only budget, before brackets and any leading comma.
             if (oldLength + rowContentLength + 4 > budget) {
                 rows.setLength(oldLength);
                 break;
             }
+            if (rows.indexOf("null", rowStart) >= 0) complete = false;
+            nonzero |= rowNonzero;
             rows.append(']');
             recorded++;
         }
-        if (kind == 0 && (!complete || recorded != total)) inputValid = false;
+        if (kind == 0 && (total == 0 || !complete || recorded != total)) inputValid = false;
+        String quality = total == 0 ? "empty" : recorded < total ? "truncated" : !complete ? "incomplete"
+            : nonzero ? "nonzero" : "all_zero";
         return "{\"present\":true,\"count\":" + total + ",\"recorded\":" + recorded
             + ",\"truncated\":" + (total - recorded) + ",\"finite_complete\":" + complete
-            + ",\"rows\":[" + rows + "]}";
+            + ",\"quality\":\"" + quality + "\",\"rows\":[" + rows + "]}";
     }
 
-    private static void appendCells(StringBuilder row, Object object, String[] fields) {
+    private static boolean appendCell(StringBuilder row, Object value) {
+        row.append(number(value));
+        return Boolean.TRUE.equals(value) || (value instanceof Number && ((Number) value).doubleValue() != 0);
+    }
+
+    private static boolean appendCells(StringBuilder row, Object object, String[] fields) {
         int start = row.length();
+        boolean nonzero = false;
         for (String key : fields) {
             if (row.length() != start) row.append(',');
-            row.append(number(field(object, key)));
+            nonzero |= appendCell(row, field(object, key));
         }
+        return nonzero;
     }
 
     static String number(Object value) {
@@ -166,10 +185,13 @@ final class NavSnapshot {
         return sourceTime != null && sourceAdvanced && inputValid && workerInputMatched;
     }
 
-    String encodeEnvironment(String session, boolean productionSendAllowed, long dropped, long failures) {
-        String record = "{\"schema_version\":1,\"kind\":\"environment\",\"revision\":\"sr-environment-20261212-r1\""
+    String encodeEnvironment(String session, boolean productionSendAllowed, String capture, String sourceStatus,
+            long dropped, long failures) {
+        String record = "{\"schema_version\":1,\"kind\":\"environment\",\"revision\":\"sr-environment-20261213-r2\""
             + ",\"session\":\"" + session + "\",\"seq\":" + sequence + ",\"generation\":" + generation
             + ",\"wall_ms\":" + wallMs + ",\"callback_ms\":" + callbackMs
+            + ",\"capture\":" + capture + ",\"source_status\":\"" + sourceStatus + "\""
+            + ",\"coordinate_frame\":\"unknown\",\"coordinate_unit\":\"unknown\""
             + ",\"source_time\":" + sourceTime + ",\"source_time_unit\":\"unknown\""
             + ",\"source_advanced\":" + sourceAdvanced + ",\"input_atomic\":false,\"association\":\"callback_copy\""
             + ",\"input_valid\":" + inputValid + ",\"input_stable_copy\":" + workerInputMatched
@@ -223,6 +245,7 @@ final class NavSnapshot {
     String encode(String session, long dropped, long failures, long previousSequence, long previousStartMs, long previousWriteMs, long queuedMs) {
         String record = "{\"schema_version\":1,\"revision\":\"" + BUILD_REVISION
             + "\",\"session\":\"" + session + "\",\"seq\":" + sequence + ",\"generation\":" + generation
+            + ",\"environment_seq\":" + environmentSequence
             + ",\"wall_ms\":" + wallMs + ",\"callback_ms\":" + callbackMs + ",\"worker_ms\":" + workerMs
             + ",\"output_ms\":" + outputMs + ",\"send_ms\":" + sendMs + ",\"finish_ms\":" + finishMs
             + ",\"queued_ms\":" + queuedMs + ",\"source_time\":" + sourceTime

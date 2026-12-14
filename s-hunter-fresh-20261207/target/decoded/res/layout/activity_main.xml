@@ -18,8 +18,12 @@
                         </com.hozonauto.commonbase.widget.HzHorizontalScrollView>
                     </com.hozonauto.multiwindow.map.nav.fault.RightFaultView>
                     <com.hozonauto.widget.btn.ContainerButton android:gravity="center" android:layout_gravity="center|bottom" android:id="@id/ignore_btn" android:visibility="visible" android:layout_width="320.0dip" android:layout_height="80.0dip" android:layout_marginBottom="@dimen/px_26" app:hz_btnStyle="secondary" app:hz_btnText="@string/ignore_row_reminder" />
-                    <LinearLayout android:orientation="horizontal" android:gravity="center" android:layout_gravity="center|bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/px_84">
+                    <LinearLayout android:orientation="horizontal" android:gravity="center" android:baselineAligned="false" android:visibility="invisible" android:layout_gravity="bottom|center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/px_6">
+                        <com.hozonauto.multiwindow.fresh.RibbonOption android:tag="nnp" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:layout_marginEnd="@dimen/px_8" android:text="NNP\n轨迹" />
+                        <com.hozonauto.multiwindow.fresh.RibbonOption android:tag="hold" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:layout_marginEnd="@dimen/px_8" android:text="保持" />
                         <view class="com.hozonauto.multiwindow.fresh.SrNaming$NamingButton" android:tag="fault_naming" android:visibility="invisible" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:text="LCC" android:gravity="center" android:clickable="true" android:focusable="true" />
+                        <com.hozonauto.multiwindow.fresh.RibbonOption android:tag="lcc" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:layout_marginStart="@dimen/px_8" android:text="LCC\n色带" />
+                        <com.hozonauto.multiwindow.fresh.RibbonOption android:tag="sample" android:layout_width="@dimen/px_24" android:layout_height="@dimen/px_24" android:layout_marginStart="@dimen/px_8" android:text="采集" />
                     </LinearLayout>
                 </FrameLayout>
             </com.hozonauto.commonbase.rhelper.RFrameLayout>

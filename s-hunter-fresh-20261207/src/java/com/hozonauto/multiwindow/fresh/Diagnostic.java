@@ -19,7 +19,8 @@ import java.util.UUID;
 /** Enum/numeric diagnostics only; bounded logcat and asynchronous local retention. */
 public final class Diagnostic {
     public static final String TAG = "SFeatureDiag";
-    public static final String BUILD = "s-hunter-route-a-r2.3-20261212";
+    public static final String BUILD = "s-hunter-v1.0.0-test-261214-02";
+    static final boolean TEST_BUILD = BUILD.contains("-test-");
     public static final int MAX_BYTES = 768;
     public static final long WINDOW_MS = 1000;
     public static final int GLOBAL_BURST = 32;
@@ -37,7 +38,9 @@ public final class Diagnostic {
         manager_open, manager_close, stale_result, button_create, ui_submit, ui_draw,
         operation_end, export_start, export_end, remote_gate, remote_request, remote_result, remote_observation,
         indicator_clean, layout_measure, layout_commit, layout_draw, layout_visibility,
-        ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure, ribbon_display
+        ribbon_input, ribbon_lane, ribbon_endpoint, ribbon_points, ribbon_environment, ribbon_failure, ribbon_display,
+        grid_refresh, grid_bind, grid_select, follow_gate, follow_session, follow_oem,
+        sr_sample, sr_option, lyric_search, lyric_render, lyric_end
     }
     public enum Result { requested, queued, observed, saved, failed, skipped, unknown, unsupported }
     public enum Reason {
@@ -79,6 +82,11 @@ public final class Diagnostic {
                 app = value == null ? context : value;
             }
             if (!started) {
+                try {
+                    RibbonDisplay.load(app);
+                    option(0, RibbonDisplay.options(), Result.observed);
+                }
+                catch (RuntimeException failed) { option(0, -1, Result.failed); }
                 started = true;
                 record(Module.sr_naming, Feature.diagnostic, Event.startup, Result.observed,
                         Reason.none, Source.none, -1, -1, -1, -1, 0);
@@ -148,10 +156,62 @@ public final class Diagnostic {
         } catch (Throwable ignored) { }
     }
 
+    static synchronized void buttonDraw(android.widget.TextView button, boolean music, int branch, int slot, long operation) {
+        try {
+            int[] position = new int[2];
+            android.view.View hit = music && button.getParent() instanceof android.view.View
+                    ? (android.view.View) button.getParent() : button;
+            hit.getLocationOnScreen(position);
+            int color = button.getCurrentTextColor();
+            boolean option = button instanceof RibbonOption;
+            emit(music ? Module.music_source : option ? Module.sr_ribbon : Module.sr_naming,
+                    music ? Feature.directory : option ? Feature.ribbon : Feature.naming,
+                    Event.layout_draw, Result.observed, Reason.none, music ? Source.music : Source.sr,
+                    -1, branch, -1, slot, 1, branch, music ? operation : -1, music ? -1 : operation,
+                    new int[] { position[0], position[1], hit.getWidth(), hit.getHeight(),
+                            button.getText().length(), (color >> 16) & 255, (color >> 8) & 255, color & 255,
+                            hit.isClickable() ? 1 : 0, Math.round(hit.getAlpha() * 100), option ? branch : 0 });
+        } catch (Throwable ignored) { }
+    }
+
     private static long ribbonFrame;
+    private static long sampledFrame = -1, nextFrameAt, nextErrorAt, nextDisplayAt;
+    private static int lastPilot = -1, lastNnp = -1, lastDisplay = -1;
+
+    static synchronized void lyric(int request, int stage, int result, int detail) {
+        try {
+            Event event = stage == 19 ? Event.lyric_end : stage >= 20 && stage < 30 ? Event.lyric_render : stage >= 10 ? Event.lyric_search : Event.lyric_input;
+            Result outcome = stage >= 10 && stage <= 19 && result == 1 ? Result.requested
+                    : stage == 19 && result == 4 ? Result.failed : stage == 19 && result == 5 ? Result.skipped : Result.observed;
+            emit(Module.lyrics, Feature.lyric_input, event, outcome, stage == 19 && result == 5 ? Reason.superseded : Reason.none,
+                    Source.music, -1, -1, -1, -1, 0, -1, -1, request, new int[] { stage, result, detail });
+        } catch (RuntimeException ignored) { }
+    }
+
+    static synchronized void option(int option, int options, Result result) {
+        try {
+            emit(Module.sr_ribbon, Feature.ribbon, Event.sr_option, result,
+                    result == Result.failed ? Reason.storage_failure : Reason.none, Source.sr,
+                    -1, -1, -1, -1, 0, -1, ribbonFrame, -1, new int[] { option, options });
+        } catch (RuntimeException ignored) { }
+    }
+
+    static synchronized void environment(int[] values) {
+        if (!RibbonDisplay.enabled(RibbonDisplay.SAMPLE)) return;
+        try {
+            emit(Module.sr_ribbon, Feature.ribbon, Event.sr_sample, Result.observed,
+                    values[3] < 0 ? Reason.ribbon_lane_input_unavailable : values[6] != 0 ? Reason.partial_result
+                    : values[4] == 0 ? Reason.ribbon_no_lane_selected : Reason.none, Source.sr,
+                    -1, -1, -1, -1, values[4], -1, ribbonFrame, ribbonFrame, values);
+        } catch (RuntimeException ignored) { }
+    }
 
     public static synchronized void ribbonDisplay(int pilot, int nnp, int projected) {
         try {
+            long now = SystemClock.elapsedRealtime();
+            if (pilot == lastPilot && nnp == lastNnp && projected == lastDisplay && now < nextDisplayAt) return;
+            lastPilot = pilot; lastNnp = nnp; lastDisplay = projected;
+            nextDisplayAt = now + 30000;
             emit(Module.sr_ribbon, Feature.ribbon, Event.ribbon_display, Result.requested,
                     Reason.submitted_unobserved, Source.sr, -1, -1, -1, -1, 0, -1,
                     ribbonFrame, -1, new int[] { pilot, nnp, projected });
@@ -162,13 +222,32 @@ public final class Diagnostic {
         try {
             if (ribbonFrame == Long.MAX_VALUE) ribbonFrame = 0;
             long frame = ++ribbonFrame;
-            ribbon(0, frame, new float[] { initialized ? 1 : 0, present ? 1 : 0 });
+            long now = SystemClock.elapsedRealtime();
+            if (RibbonDisplay.enabled(RibbonDisplay.SAMPLE) && now >= nextFrameAt) {
+                nextFrameAt = now + WINDOW_MS;
+                sampledFrame = frame;
+            }
+            if (frame == sampledFrame || (!initialized || !present) && now >= nextErrorAt) {
+                if (!initialized || !present) nextErrorAt = now + SUMMARY_MS;
+                ribbon(0, frame, new float[] { initialized ? 1 : 0, present ? 1 : 0 });
+            }
             return frame;
         } catch (Throwable ignored) { return -1; }
     }
 
+    public static synchronized boolean details(long frame) {
+        return frame == sampledFrame && RibbonDisplay.enabled(RibbonDisplay.SAMPLE);
+    }
+
     public static synchronized void ribbon(int stage, long frame, float[] samples) {
         try {
+            if (stage > 0 && stage < 5 && (frame != sampledFrame || !RibbonDisplay.enabled(RibbonDisplay.SAMPLE))) return;
+            if (stage == 5) {
+                long now = SystemClock.elapsedRealtime();
+                if (now < nextErrorAt) return;
+                nextErrorAt = now + SUMMARY_MS;
+                if (!RibbonDisplay.enabled(RibbonDisplay.SAMPLE)) samples = null;
+            }
             Event event = stage == 0 ? Event.ribbon_input : stage == 1 ? Event.ribbon_lane
                     : stage == 2 ? Event.ribbon_endpoint : stage == 3 ? Event.ribbon_points
                     : stage == 4 ? Event.ribbon_environment : Event.ribbon_failure;
@@ -284,9 +363,15 @@ public final class Diagnostic {
                 + ",\"count\":" + Math.max(0, Math.min(count, 65535)) + geometry + "}";
         boolean terminal = event == Event.remote_result || event == Event.remote_observation
                 || result == Result.saved || result == Result.failed
-                || event == Event.operation_end || event == Event.startup;
+                || event == Event.operation_end || event == Event.startup || event == Event.lyric_end;
         if (!terminal && identity.equals(previous)) { repeated = increment(repeated); return; }
-        if (!terminal && (global >= GLOBAL_BURST || events[event.ordinal()] >= EVENT_BURST
+        boolean interaction = event == Event.layout_draw || event == Event.click || event == Event.manager_open
+                || event == Event.sr_option || event == Event.sr_sample || event == Event.lyric_render || event == Event.lyric_search
+                || event == Event.grid_refresh || event == Event.grid_bind || event == Event.grid_select
+                || event == Event.follow_gate || event == Event.follow_session || event == Event.follow_oem;
+        int burst = event == Event.lyric_search ? 48 : event == Event.layout_draw ? 8 : EVENT_BURST;
+        if (!terminal && !(interaction && events[event.ordinal()] < burst)
+                && (global >= GLOBAL_BURST || events[event.ordinal()] >= EVENT_BURST
                 || sources[source.ordinal()] >= SOURCE_BURST)) {
             limited = increment(limited); return;
         }

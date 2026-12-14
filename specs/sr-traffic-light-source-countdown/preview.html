@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR 红绿灯设置示意</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101820;color:#e8f2fc;margin:0 auto;padding:24px 16px;max-width:760px;font:16px/1.6 system-ui,sans-serif}
+section{padding:18px;background:#1c2834;border-radius:20px;margin:16px 0}
+small,p{color:#b5c8da}p{margin:8px 0}h1{font-size:22px;margin:0}
+header,.controls,.bar,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:#314356;padding:8px 12px;border:0;border-radius:12px;cursor:pointer}
+button{background:#b4dcff;color:#12324a;font-weight:600}input{accent-color:#9dd5ff;width:18px;height:18px;vertical-align:middle}
+.row{justify-content:center;margin-top:18px;font-size:14px;color:#bfd0e2}.row span{padding:6px 10px;border-radius:20px;background:#283746}
+.controls{margin-top:14px;padding:14px;border:1px solid #56748e;border-radius:15px}.controls[hidden]{display:none}
+#group{display:flex;justify-content:center;gap:10px;align-items:center;margin:20px auto;width:fit-content;background:#0e1823;border-radius:22px;padding:10px 14px;font-size:clamp(20px,5vw,34px);font-weight:600;font-variant-numeric:tabular-nums}
+#group span{text-align:center;white-space:nowrap}.stack span{display:grid}.stack strong{font-size:.75em}#output{text-align:center}
+</style>
+<h1>SR 第二页 · 红绿灯设置示意</h1>
+<small>静态场景演示，非车机截图。可以切换设置查看同一路口的显示变化。</small>
+<section>
+<div class="row"><span>智驾</span><span>保持</span><span>图标</span><span>色带</span><button id="entry" aria-expanded="true" aria-controls="settings">设置</button></div>
+<div class="controls" id="settings">
+<strong style="width:100%">红绿灯</strong>
+<label>灯色来源 <select id="mode"><option>地图优先</option><option>原车优先</option><option>仅地图</option><option>仅原车</option></select></label>
+<label><input type="checkbox" id="seconds" checked> 显示读秒</label>
+<strong style="width:100%">环境采集</strong>
+<label><input type="checkbox"> 开启采集</label><small>驻车轨迹预览 · 导出诊断日志（示意）</small>
+</div>
+</section>
+<p>示例中，地图给出掉头红 18 秒、左转绿 12 秒、直行红 25 秒。原车给出直行绿、右转红。假设各灯都属于同一路口，当前有效。</p>
+<section>
+<div class="bar"><label><input type="checkbox" id="online" checked> 地图有效</label><label><input type="checkbox" id="turn" checked> 有掉头灯</label><label><input type="checkbox" id="compact" checked> 窄卡排版</label></div>
+<div id="group"></div><div id="output" aria-live="polite"></div>
+</section>
+<small>下方复选框只用于模拟输入和宽度。数字来自示例帧，原车灯不借用地图读秒。灰色箭头代表暂无信号。</small>
+<script>
+const element = id => document.getElementById(id);
+const names = ['掉头','左转','直行','右转'];
+const arrows = ['↶','←','↑','→'];
+function choose(mode, online, turn) {
+    const map = online ? [turn ? ['红',18] : null,['绿',12],['红',25],null] : [];
+    const car = [null,null,['绿'],['红']];
+    return names.map((name,index) => [map[index] || car[index],car[index] || map[index],map[index],car[index]][mode]);
+}
+function draw() {
+    const mode = element('mode').selectedIndex;
+    const lamps = choose(mode,element('online').checked,element('turn').checked);
+    const group = element('group');
+    element('seconds').disabled = mode === 3;
+    group.className = element('compact').checked ? 'stack' : '';
+    group.innerHTML = lamps.some(Boolean) ? lamps.map((lamp,index) => {
+        if (!lamp && index === 0) return '';
+        const color = !lamp ? '#718498' : lamp[0] === '绿' ? '#59efaf' : '#ff777b';
+        const number = lamp?.[1] && element('seconds').checked ? `<strong>${lamp[1]}</strong>` : '';
+        return `<span style="color:${color}">${arrows[index]}${number}</span>`;
+    }).join('') : '灯组隐藏';
+    element('output').textContent = lamps.map((lamp,index) => lamp ? names[index]+lamp[0] : '').filter(Boolean).join('　');
+}
+element('entry').onclick = () => {
+    element('settings').hidden = !element('settings').hidden;
+    element('entry').setAttribute('aria-expanded',String(!element('settings').hidden));
+};
+document.onchange = draw;
+draw();
+</script>
+</html>

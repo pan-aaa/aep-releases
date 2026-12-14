@@ -17,7 +17,7 @@ RECOVERY=(r' \[ssLog_recovered failures=(?P<failures>'+NUMBER+r') lock_contentio
           r') last=(?P<last>'+'|'.join(FAILURE_STAGES)+r')\]')
 ENVELOPES={tag:re.compile(PREFIX+STAMP+r' \| '+tag+r' \| (?P<payload>'+TOKEN+r'(?: '+TOKEN+r')*)'
                          r'(?:'+RECOVERY+r')?\r?\n',re.ASCII)
-           for tag in ('music_identity','music_route','music_follow','music_delegate','music_intent')}
+           for tag in ('music_identity','music_route','music_follow','music_delegate','music_intent','music_arbitration')}
 IDENTIFIABLE={tag:re.compile(r'(?<![A-Za-z0-9_])'+tag+r'(?![A-Za-z0-9_])',re.ASCII) for tag in ENVELOPES}
 
 def envelope(line,tag):

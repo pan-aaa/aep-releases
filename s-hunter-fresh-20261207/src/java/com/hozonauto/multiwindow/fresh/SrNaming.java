@@ -1,7 +1,6 @@
 package com.hozonauto.multiwindow.fresh;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -213,14 +212,19 @@ public final class SrNaming {
 
     /** Inflated inside the fault card; parent visibility controls the button, never driving state. */
     public static final class NamingButton extends TextView implements View.OnClickListener, ViewTreeObserver.OnPreDrawListener {
+        private static final int BLUE = 0xff349bff;
         private final Paint circle = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint caption = new Paint(Paint.ANTI_ALIAS_FLAG);
         private boolean visibilityKnown;
         private boolean lastVisible;
         private int drawnBranch = -1, drawnSlot = -1;
-        private int outlineColor;
+        private View reminder;
         public NamingButton(Context context, android.util.AttributeSet attrs) {
             super(context, attrs);
-            applyThemeColors(getResources().getConfiguration());
+            setTextColor(BLUE);
+            caption.setColor(BLUE);
+            caption.setTextAlign(Paint.Align.CENTER);
+            caption.setTypeface(Typeface.DEFAULT_BOLD);
             setGravity(Gravity.CENTER);
             setOnClickListener(this);
             setFocusable(true);
@@ -229,26 +233,10 @@ public final class SrNaming {
             setSingleLine(true);
             if (getId() == View.NO_ID) setId(View.generateViewId());
         }
-        private void applyThemeColors(Configuration configuration) {
-            boolean night = (configuration.uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                    == Configuration.UI_MODE_NIGHT_YES;
-            String colorName = night ? "neutral_color_text_primary_comfort_night"
-                    : "neutral_color_text_primary";
-            int colorId = getResources().getIdentifier(colorName, "color", getContext().getPackageName());
-            outlineColor = colorId == 0 ? getCurrentTextColor()
-                    : getResources().getColor(colorId, getContext().getTheme());
-            setTextColor(outlineColor);
-            circle.setColor(outlineColor);
-            circle.setStyle(Paint.Style.STROKE);
-            circle.setStrokeWidth(Math.max(1f, getResources().getDisplayMetrics().density));
-            invalidate();
-        }
-        @Override protected void onConfigurationChanged(Configuration configuration) {
-            super.onConfigurationChanged(configuration);
-            applyThemeColors(configuration);
-        }
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
+            int reminderId = getResources().getIdentifier("ignore_btn", "id", getContext().getPackageName());
+            reminder = getRootView().findViewById(reminderId);
             getViewTreeObserver().addOnPreDrawListener(this);
             onPreDraw();
             initialize(getContext());
@@ -259,6 +247,7 @@ public final class SrNaming {
         @Override protected void onDetachedFromWindow() {
             if (getViewTreeObserver().isAlive()) getViewTreeObserver().removeOnPreDrawListener(this);
             drawnBranch = drawnSlot = -1;
+            reminder = null;
             visibilityKnown = false;
             setPressed(false);
             unregister(this);
@@ -279,8 +268,26 @@ public final class SrNaming {
             boolean shown = fault != null && frame != null && "show".equals(fault.getTag())
                     && fault.isShown() && frame.isShown() && frame.getAlpha() >= 0.99f
                     && Math.abs(frame.getTranslationX()) < 1f;
+            if (!(getParent() instanceof View)) return true;
+            View row = (View) getParent();
+            if (shown) {
+                float offset = 0f;
+                if (reminder != null && reminder.getParent() == frame && reminder.isShown() && reminder.getAlpha() > 0f) {
+                    float clear = reminder.getY() + reminder.getHeight() - row.getTop();
+                    if (clear > 0 && reminder.getY() < row.getBottom()) {
+                        offset = clear <= frame.getHeight() - row.getBottom() ? clear : reminder.getY() - row.getBottom();
+                        if (row.getTop() + offset < 0) shown = false;
+                    }
+                }
+                if (row.getTranslationY() != offset) {
+                    row.setTranslationY(offset);
+                    drawnSlot = -1;
+                }
+            }
             int visibility = shown ? VISIBLE : INVISIBLE;
+            if (row.getVisibility() != visibility) row.setVisibility(visibility);
             if (getVisibility() != visibility) {
+                drawnSlot = -1;
                 setVisibility(visibility);
                 Diagnostic.srGeometry(Event.layout_visibility, shown ? Result.observed : Result.skipped,
                         shown ? Reason.none : Reason.not_visible, 0,
@@ -292,13 +299,20 @@ public final class SrNaming {
         @Override protected void onDraw(Canvas canvas) {
             float stroke = circle.getStrokeWidth();
             float radius = Math.max(0f, Math.min(getWidth(), getHeight()) / 2f - stroke / 2f);
-            circle.setAlpha(isPressed() ? 192 : 255);
-            canvas.drawCircle(getWidth() / 2f, getHeight() / 2f, radius, circle);
-            circle.setAlpha(255);
-            super.onDraw(canvas);
+            float centerX = getWidth() / 2f, centerY = getHeight() / 2f;
+            circle.setStyle(Paint.Style.FILL);
+            circle.setColor(isPressed() ? 0xff203f60 : 0xff101d30);
+            canvas.drawCircle(centerX, centerY, radius, circle);
+            circle.setStyle(Paint.Style.STROKE);
+            circle.setColor(BLUE);
+            canvas.drawCircle(centerX, centerY, radius, circle);
+            CharSequence label = getText();
+            canvas.drawText(label, 0, label.length(), centerX,
+                    centerY - (caption.ascent() + caption.descent()) / 2f, caption);
             synchronized (SrNaming.class) {
                 if (drawnBranch != index() || drawnSlot != slots[index()]) {
                     drawnBranch = index(); drawnSlot = slots[index()];
+                    Diagnostic.buttonDraw(this, false, drawnBranch, drawnSlot, writeVersions[drawnBranch]);
                     Diagnostic.naming(Event.ui_draw, Result.observed, Reason.none, observed.ordinal() - 1,
                             effective.ordinal() - 1, -1, drawnSlot, drawnBranch, writeVersions[drawnBranch]);
                 }
@@ -306,7 +320,10 @@ public final class SrNaming {
         }
         @Override protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
             super.onSizeChanged(width, height, oldWidth, oldHeight);
-            setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, Math.min(width, height) * 0.24f);
+            int diameter = Math.min(width, height);
+            circle.setStrokeWidth(Math.max(1f, diameter / 32f));
+            caption.setTextSize(diameter * 0.27f);
+            drawnSlot = -1;
             Diagnostic.srGeometry(Event.layout_commit, width > 0 && height > 0 ? Result.observed : Result.skipped,
                     width > 0 && height > 0 ? Reason.none : Reason.zero_size, 0,
                     new int[] { "fault_naming".equals(getTag()) ? 1 : 0, width, height });

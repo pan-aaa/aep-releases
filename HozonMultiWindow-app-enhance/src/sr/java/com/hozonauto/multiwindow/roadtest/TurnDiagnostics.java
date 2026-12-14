@@ -1,6 +1,13 @@
 package com.hozonauto.multiwindow.roadtest;
 
 import android.car.hardware.CarPropertyValue;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import com.hozonauto.bridge.bean.CarMapData;
 import com.hozonauto.sr.unity.data.CarAdasValue;
@@ -99,11 +106,213 @@ public final class TurnDiagnostics {
 
     public static void oemEvent(int stage, CarPropertyValue value, int detail) {
         try {
-            if (stage < 1 || stage > 5 || value == null || !oemProperty(value.getPropertyId())) return;
+            if (stage < 1 || stage > 5 || value == null) return;
+            if (stage == 1 || stage == 5) SignalProbe.observe(value, stage, detail);
+            if (!oemProperty(value.getPropertyId())) return;
             Object raw = value.getValue();
             emitOem(39 + stage, value.getPropertyId(), value.getAreaId(), value.getStatus(),
                     value.getTimestamp(), rawType(raw), rawValue(raw), detail);
         } catch (Throwable ignored) { failed(); }
+    }
+
+    public static void observeSignals(Context app) {
+        try { SignalProbe.install(app); }
+        catch (Throwable ignored) { failed(); }
+    }
+
+    public static void observeLamp(android.widget.LinearLayout group, int left, int straight, int right) {
+        try {
+            boolean shown = group.isShown();
+            int code = (left << 4) | (straight << 2) | right | (shown ? 64 : 0);
+            long now = SystemClock.elapsedRealtime();
+            if (SignalProbe.lastLampCode == code && now - SignalProbe.lastLampTime < 5000L) {
+                SignalProbe.DROPPED.incrementAndGet();
+                return;
+            }
+            SignalProbe.lastLampCode = code;
+            SignalProbe.lastLampTime = now;
+            SignalProbe.log("source=view left=" + left + " straight=" + straight + " right=" + right
+                    + " visibility=" + group.getVisibility() + " shown=" + shown
+                    + " attached=" + group.isAttachedToWindow() + " width=" + group.getWidth()
+                    + " height=" + group.getHeight() + " slots=" + group.getChildCount()
+                    + " seconds=unavailable");
+        } catch (Throwable ignored) { failed(); }
+    }
+
+    public static String mapObservation() {
+        SignalProbe probe = SignalProbe.active;
+        if (probe == null || !probe.registered) return "未监听";
+        if (probe.lastSeen < 0) return "尚未收到地图灯态广播";
+        return "收到候选广播 " + probe.received + " 次，最近 "
+                + ((SystemClock.elapsedRealtime() - probe.lastSeen) / 1000) + " 秒前，待确认字段";
+    }
+
+    private static final class SignalProbe extends BroadcastReceiver implements Runnable {
+        private static final String ACTION = "com.autonavi.amapauto.AUTO_WIDGET_UPDATE_TRAFFIC_LIGHT_INFO";
+        private static final AtomicLong SEQUENCE = new AtomicLong();
+        private static final AtomicLong DROPPED = new AtomicLong();
+        private static final AtomicLong ERRORS = new AtomicLong();
+        private static final java.util.concurrent.atomic.AtomicLongArray LAST =
+                new java.util.concurrent.atomic.AtomicLongArray(128);
+        private static volatile SignalProbe active;
+        private static int lastLampCode = -1;
+        private static long lastLampTime;
+        private final Handler handler = new Handler(Looper.getMainLooper());
+        private final long started = SystemClock.elapsedRealtime();
+        private volatile long lastSeen = -1, received;
+        private long lastSample = -1;
+        private volatile boolean registered;
+
+        static synchronized void install(Context app) {
+            if (app == null || active != null) return;
+            Context context = app.getApplicationContext();
+            if (context == null) return;
+            SignalProbe probe = new SignalProbe();
+            active = probe;
+            try {
+                IntentFilter filter = new IntentFilter(ACTION);
+                if (android.os.Build.VERSION.SDK_INT >= 33) context.registerReceiver(probe, filter, Context.RECEIVER_EXPORTED);
+                else context.registerReceiver(probe, filter);
+                probe.registered = true;
+            } catch (RuntimeException ignored) { ERRORS.incrementAndGet(); }
+            probe.handler.post(probe);
+        }
+
+        private static void log(String fields) {
+            RoadTestLog.ssLog("sr_signal", "v=1 request=" + SEQUENCE.incrementAndGet() + " " + fields
+                    + " dropped=" + DROPPED.get() + " errors=" + ERRORS.get() + " applied=unknown rendered=unknown");
+        }
+
+        public void run() {
+            try {
+                long now = SystemClock.elapsedRealtime();
+                log("source=monitor registered=" + registered + " uptime_ms=" + (now - started)
+                        + " received=" + received + " last_rx_age_ms=" + (lastSeen < 0 ? -1 : now - lastSeen));
+                if (!handler.postDelayed(this, 60000L)) ERRORS.incrementAndGet();
+            } catch (Throwable ignored) { ERRORS.incrementAndGet(); }
+        }
+
+        private static int slot(int property) {
+            switch (property) {
+                case 0x21400816: return 0;
+                case 0x26400817: return 1;
+                case 0x26400826: return 2;
+                case 0x2140087d: return 3;
+                case 0x2640052d: return 4;
+                case 0x214008f4: return 5;
+                case 0x21401800: return 6;
+                case 0x214008f2: return 7;
+                default: return -1;
+            }
+        }
+
+        static void observe(CarPropertyValue value, int stage, int detail) {
+            try {
+                int property = value.getPropertyId();
+                if (slot(property) < 0) return;
+                Object raw = value.getValue();
+                record(property, value.getAreaId(), value.getStatus(), value.getTimestamp(), stage,
+                        detail, raw instanceof Integer, raw instanceof Integer ? (Integer) raw : 0);
+            } catch (Throwable ignored) { ERRORS.incrementAndGet(); }
+        }
+
+        static void record(int property, int area, int status, long timestamp, int stage,
+                           int detail, boolean known, int value) {
+            int index = slot(property);
+            if (index < 0) return;
+            int channel = stage == 1 ? 0 : stage == 5 ? 1 : stage == 29 ? 2 : 3;
+            int key = index * 16 + channel * 4 + (area == 0 ? 0 : area == 1 ? 1 : area == 4 ? 2 : 3);
+            int code = !known || status != 0 || value < 0 || value > 253 ? 255 : value + 1;
+            if (!allow(key, code)) return;
+            log("source=" + (channel < 2 ? "oem" : "bridge") + " stage=" + stage
+                    + " property=" + property + " area=" + area + " status=" + status
+                    + " source_ts=" + timestamp + " known=" + known + " value=" + value + " detail=" + detail);
+        }
+
+        static boolean allow(int key, int code) {
+            long now = SystemClock.elapsedRealtime();
+            long prior = LAST.get(key);
+            long gap = now - (prior >>> 8);
+            if ((prior != 0 && gap < ((prior & 255) == code ? 5000L : 80L))
+                    || !LAST.compareAndSet(key, prior, (now << 8) | code)) {
+                DROPPED.incrementAndGet();
+                return false;
+            }
+            return true;
+        }
+
+        @Override public void onReceive(Context context, Intent intent) {
+            try {
+                if (intent == null || !ACTION.equals(intent.getAction())) return;
+                long now = SystemClock.elapsedRealtime();
+                received++;
+                lastSeen = now;
+                if (lastSample >= 0 && now - lastSample < 250L) { DROPPED.incrementAndGet(); return; }
+                lastSample = now;
+                Bundle data = intent.getExtras();
+                SignalShape shape = new SignalShape();
+                if (data != null) shape.visit(data, 0, "root");
+                log("source=map trusted=false rx=" + received + " result=" + (data == null ? "empty" : "observed")
+                        + " limited=" + shape.limited + " fields=" + (shape.fields.length() == 0 ? "none" : shape.fields));
+            } catch (Throwable ignored) {
+                ERRORS.incrementAndGet();
+                try { log("source=map trusted=false rx=" + received + " result=unreadable"); }
+                catch (Throwable failure) { ERRORS.incrementAndGet(); }
+            }
+        }
+    }
+
+    private static final class SignalShape {
+        final StringBuilder fields = new StringBuilder();
+        boolean limited;
+        int remaining = 32;
+
+        void visit(Object data, int depth, String path) throws org.json.JSONException {
+            if (depth > 4 || remaining-- <= 0 || fields.length() > 900) { limited = true; return; }
+            if (data instanceof Bundle || data instanceof org.json.JSONObject) {
+                java.util.Iterator<String> keys = data instanceof Bundle ? ((Bundle) data).keySet().iterator()
+                        : ((org.json.JSONObject) data).keys();
+                while (keys.hasNext() && !limited) {
+                    String key = keys.next();
+                    if (key == null || key.length() > 64) { limited = true; break; }
+                    String name = key.toLowerCase(java.util.Locale.ROOT).replace("_", "");
+                    boolean number = name.matches("(light|trafficlight|signal|phase)?(direction|dir|color|state|status|countdown|remain|remaining|lefttime|remaintime|remainingtime|seconds|second|remainseconds|countdownseconds|endtime|timestamp|valid|type|time)");
+                    boolean group = name.matches("(extra|key|widget|auto|navi|amap|traffic|light|signal|cross|phase|list|array|info|data|json|result|content|group|straight|left|right){1,6}");
+                    String label = number || group ? name : "k" + Integer.toHexString(key.hashCode());
+                    Object value = data instanceof Bundle ? ((Bundle) data).get(key) : ((org.json.JSONObject) data).opt(key);
+                    String child = path + "." + label;
+                    if (number && (value instanceof Integer || value instanceof Long || value instanceof Boolean
+                            || (value instanceof String && ((String) value).length() <= 13 && ((String) value).matches("-?[0-9]+")))) {
+                        fields.append(child).append(':').append(value).append(',');
+                        remaining--;
+                        if (remaining <= 0 || fields.length() > 900) limited = true;
+                    } else visit(value, depth + 1, child);
+                }
+            } else if (data instanceof org.json.JSONArray || data instanceof java.util.ArrayList) {
+                int size = data instanceof org.json.JSONArray ? ((org.json.JSONArray) data).length() : ((java.util.ArrayList<?>) data).size();
+                fields.append(path).append(":array").append(size).append(',');
+                for (int index = 0; index < Math.min(size, 4) && !limited; index++) {
+                    Object entry = data instanceof org.json.JSONArray ? ((org.json.JSONArray) data).opt(index) : ((java.util.ArrayList<?>) data).get(index);
+                    visit(entry, depth + 1, path + "." + index);
+                }
+                if (size > 4) limited = true;
+            } else if (data instanceof String) {
+                String text = (String) data;
+                fields.append(path).append(":str").append(text.length()).append(',');
+                if (text.length() > 4096) { limited = true; return; }
+                text = text.trim();
+                if (text.startsWith("{") || text.startsWith("[")) {
+                    int nesting = 0;
+                    for (int index = 0; index < text.length(); index++) {
+                        char symbol = text.charAt(index);
+                        if (symbol == '{' || symbol == '[') nesting++;
+                        if (nesting > 48) { limited = true; return; }
+                    }
+                    if (text.startsWith("{")) visit(new org.json.JSONObject(text), depth, path);
+                    else visit(new org.json.JSONArray(text), depth, path);
+                }
+            } else fields.append(path).append(data instanceof Number ? ":numeric," : ":other,");
+        }
     }
 
     private static boolean oemProperty(int property) {
@@ -151,7 +360,7 @@ public final class TurnDiagnostics {
             CarMapData data = (CarMapData) object;
             if (!"ADAS_SIGNAL".equals(data.action) || data.canData == null) return;
             CarAdasValue value = data.canData;
-            if (propertySlot(value.mPropertyId) < 0) return;
+            if (propertySlot(value.mPropertyId) < 0 && SignalProbe.slot(value.mPropertyId) < 0) return;
             // A copied, fixed-width numeric payload only. Never serialize arbitrary objects/text.
             String raw = value.mValue;
             boolean known = raw != null && raw.length() > 0 && raw.length() <= 11;
@@ -160,6 +369,9 @@ public final class TurnDiagnostics {
                 try { number = Integer.parseInt(raw); }
                 catch (NumberFormatException ignored) { known = false; }
             }
+            if (stage == 29 || stage == 30 || stage == 31 || stage == 32) SignalProbe.record(value.mPropertyId, value.mAreaId,
+                    value.mStatus, value.mTimestamp, stage, -1, known, number);
+            if (propertySlot(value.mPropertyId) < 0) return;
             emit(stage, value.mPropertyId, value.mAreaId, value.mStatus, value.mTimestamp,
                     known, number, -1, true);
         } catch (Throwable ignored) { failed(); }

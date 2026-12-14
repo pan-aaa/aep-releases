@@ -11,6 +11,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import com.hozonauto.multiwindow.roadtest.RoadTestLog;
 import com.hozonauto.multiwindow.roadtest.TurnDiagnostics;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
@@ -104,6 +105,7 @@ public final class SrSurfacePositionDiagnostics {
         }
         if (!trigger || owner == null) return;
         long token = TurnDiagnostics.srPositionBegin(owner);
+        observeSurface(d, surface, stage, token);
         if (token == 0) return;
         d.rows = 0;
         w = new Window(owner, surface, scope, token);
@@ -117,6 +119,76 @@ public final class SrSurfacePositionDiagnostics {
         surface.addOnAttachStateChangeListener(w);
         if (d.active != w) { surface.removeOnAttachStateChangeListener(w); return; }
         if (!d.handler.postDelayed(w, 1000L)) finish(d, w, 6);
+    }
+
+    private static void observeSurface(Data data, SurfaceView surface, int stage, long token) {
+        try {
+            long now = SystemClock.elapsedRealtime();
+            if (data.surfacePending || now - data.lastSurfaceMs < 1500L) { data.skipped++; return; }
+            data.lastSurfaceMs = now;
+            SurfaceCheck check = new SurfaceCheck(data, surface, stage, token, ++data.requests);
+            check.log("begin");
+            if (surface == null || !surface.isAttachedToWindow()) { check.log("unavailable"); return; }
+            data.surfacePending = true;
+            if (!data.handler.postDelayed(check, 1200L)) {
+                data.surfacePending = false;
+                check.log("schedule_failed");
+                return;
+            }
+            ViewTreeObserver observer = surface.getViewTreeObserver();
+            check.observer = new WeakReference<ViewTreeObserver>(observer);
+            observer.addOnPreDrawListener(check);
+        } catch (Throwable ignored) { data.failures = plus(data.failures); }
+    }
+
+    private static final class SurfaceCheck implements Runnable, ViewTreeObserver.OnPreDrawListener {
+        final Data data;
+        final WeakReference<SurfaceView> target;
+        final int stage;
+        final long token, request;
+        WeakReference<ViewTreeObserver> observer;
+        int draws;
+        boolean finished;
+
+        SurfaceCheck(Data data, SurfaceView surface, int stage, long token, long request) {
+            this.data = data;
+            target = new WeakReference<SurfaceView>(surface);
+            this.stage = stage;
+            this.token = token;
+            this.request = request;
+        }
+
+        public boolean onPreDraw() {
+            if (!finished) draws = plus(draws);
+            return true;
+        }
+
+        void log(String phase) {
+            SurfaceView view = target.get();
+            Surface surface = view == null ? null : view.getHolder().getSurface();
+            Rect frame = view == null ? null : view.getHolder().getSurfaceFrame();
+            Rect visible = new Rect();
+            boolean shown = view != null && view.isShown() && view.getGlobalVisibleRect(visible);
+            RoadTestLog.ssLog("sr_surface", "v=1 request=" + request + " token=" + token + " stage=" + stage
+                    + " phase=" + phase + " present=" + (view != null) + " attached=" + (view != null && view.isAttachedToWindow())
+                    + " shown=" + shown + " valid=" + (surface != null && surface.isValid())
+                    + " frame_w=" + (frame == null ? -1 : frame.width()) + " frame_h=" + (frame == null ? -1 : frame.height())
+                    + " visible_w=" + visible.width() + " visible_h=" + visible.height() + " predraw=" + draws
+                    + " elapsed_ms=" + (SystemClock.elapsedRealtime() - data.lastSurfaceMs)
+                    + " skipped=" + data.skipped + " errors=" + data.failures + " pixels=unknown");
+        }
+
+        public void run() {
+            finished = true;
+            data.surfacePending = false;
+            try {
+                ViewTreeObserver owner = observer == null ? null : observer.get();
+                if (owner != null && owner.isAlive()) owner.removeOnPreDrawListener(this);
+                else if (target.get() != null) target.get().getViewTreeObserver().removeOnPreDrawListener(this);
+                log("end");
+            } catch (Throwable ignored) { data.failures = plus(data.failures); }
+            finally { target.clear(); }
+        }
     }
 
     private static void sample(Data d, Window w, View scope, int stage, int page,
@@ -255,6 +327,8 @@ public final class SrSurfacePositionDiagnostics {
         final Field[] fields = new Field[9];
         final byte[] cap = new byte[9];
         volatile boolean pending;
+        long lastSurfaceMs = -1500L, requests, skipped;
+        boolean surfacePending;
         Window active;
         int rows, failures, walk, pendingDropped;
         boolean searchTruncated;
