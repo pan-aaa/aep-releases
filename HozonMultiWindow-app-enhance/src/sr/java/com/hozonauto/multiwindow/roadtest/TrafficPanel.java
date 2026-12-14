@@ -235,9 +235,9 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
 
     private boolean fits(int width, int height) {
         ViewGroup parent = (ViewGroup) row.getParent();
-        int center = (parent.getWidth() + parent.getPaddingLeft() - parent.getPaddingRight()) / 2;
+        int left = (parent.getWidth() - width) / 2;
         int top = parent.getPaddingTop() + ((ViewGroup.MarginLayoutParams) row.getLayoutParams()).topMargin;
-        Rect area = new Rect(center - width / 2, top, center + (width + 1) / 2, top + height);
+        Rect area = new Rect(left, top, left + width, top + height);
         if (area.left < parent.getPaddingLeft() || area.right > parent.getWidth() - parent.getPaddingRight()
                 || area.bottom > parent.getHeight() - parent.getPaddingBottom()) return false;
         for (int index = 0; index < parent.getChildCount(); index++) {
@@ -279,8 +279,12 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
             LinearLayout cell = cells[slot];
             cell.setOrientation(below ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) cell.getLayoutParams();
-            int margin = slot == start ? 0 : gap;
-            if (params.leftMargin != margin) { params.leftMargin = margin; cell.setLayoutParams(params); }
+            int trailing = slot == 3 ? gap : 0;
+            if (params.leftMargin != gap || params.rightMargin != trailing) {
+                params.leftMargin = gap;
+                params.rightMargin = trailing;
+                cell.setLayoutParams(params);
+            }
         }
         ViewGroup.LayoutParams params = row.getLayoutParams();
         if (params.height != height) { params.height = height; row.setLayoutParams(params); }

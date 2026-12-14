@@ -18,11 +18,12 @@ L 的 `scripts/traffic_light_observation.py` 分别从上批投影前、后宿�
 
 | 在工作区根执行的离线命令 | 结果 | 证据目录 |
 | --- | --- | --- |
-| `python -B .work/srl/check.py preview-replay replay` | 编译和回放均为 0。每套 87 项灯态检查、256 组宽度计算通过 | `.work/srl/preview-replay` |
-| `python -B .work/srl/check.py preview-ui ui` | 编译及面板回放均为 0。四组共 660 项断言通过 | `.work/srl/preview-ui` |
+| `python -B .work/srl/check.py layout-replay replay` | 编译和回放均为 0。每套 87 项灯态检查、256 组宽度计算通过 | `.work/srl/layout-replay` |
+| `python -B .work/srl/check.py edge-ui ui` | 编译及面板回放均为 0。四组共 660 项断言通过 | `.work/srl/edge-ui` |
+| `python -B .work/srl/check.py edge-geometry geometry` | 编译及尺寸回放均为 0。17 组配置共 204 项检查通过 | `.work/srl/edge-geometry` |
 | `python -B .work/srl/check.py v6-hosts hosts` | 三个独立宿主装配均为 0。核对原厂与上批投影摘要一致 | `.work/srl/v6-hosts` |
-| `python -B .work/srl/check.py preview-L L` | L 选源检查、javac、D8、RuntimeDex 均为 0，回读 34 类 | `.work/srl/preview-L` |
-| `python -B .work/srl/check.py diag-S S` | 原 `prepare-java` 和 `run`、javac、D8、adapter、OfflineDex 均为 0，111 类逐名一致 | `.work/srl/diag-S` 和 `s-hunter-fresh-20261207/.work/build/s/lights-diag-S` |
+| `python -B .work/srl/check.py layout-L L` | L 选源检查、javac、D8、RuntimeDex 均为 0，回读 34 类 | `.work/srl/layout-L` |
+| `python -B .work/srl/check.py layout-S S` | 原 `prepare-java` 和 `run`、javac、D8、adapter、OfflineDex 均为 0，111 类逐名一致 | `.work/srl/layout-S` 和 `s-hunter-fresh-20261207/.work/build/s/lights-layout-S` |
 
 上述命令是执行记录。验证脚本拒绝覆盖旧目录，重放需使用新批次名。最终三版核对了构造器、原车事件、显示接口及 L 绘制回调的签名。猎装 `result.json` 记录 `lockReleased=true`、`childrenRunning=false`。没有在途生产进程。旧尝试的编译输出已无消费者，保留失败日志及最终验证材料用于追溯。
 
@@ -30,23 +31,38 @@ L 的 `scripts/traffic_light_observation.py` 分别从上批投影前、后宿�
 
 ## 12 月 15 日回归
 
-从 `7c3df5d` 接续。以下原始失败均已编译成功，回放子进程和外层退出 1。首三项修复由 `clear-green` 和 `ui3` 复核并提交为 `75600d0`。`7b8c8a0` 补充按方向记录拒绝、过期及取消原因的诊断。最终两个编译批次和两组回放的 155 条输入摘要已读回比对。L 增量 DEX 的 SHA-256 为 `FE167F78371CA9633144977C82DDD5A0C32122802519B2DDB515C3A242A20ED0`，猎装验证 DEX 为 `F094DF12A1052B0C9B137D56CBF61ED0511CB92C4C84AD6E562C71144103406F`。
+从 `7c3df5d` 接续。以下原始失败均已编译成功，回放子进程和外层退出 1。首三项修复由 `clear-green` 和 `ui3` 复核并提交为 `75600d0`。`7b8c8a0` 补充按方向记录拒绝、过期及取消原因的诊断。本次核对三组回放编译、尺寸回放、两套产品编译及三个宿主装配共 340 条输入摘要，包含重复引用。L 增量 DEX 的 SHA-256 为 `718041B53398AB356263AC748DE3916482381F29BC766F52DDCD85AF1005E469`，猎装验证 DEX 为 `7EED401C67F44D810516CD287A334AEFA90B414618FA225937F1073F93073D73`。
 
 - `.work/srl/phase-red/replay.log` 复现两个实现剩 1 秒时仍显示 2。协议第 5.3 节采用向上取整。各方向现在按自己的结束时间调度下一次刷新。没有有效读秒时保留颜色。若报文数字和发送时的相位剩余秒数矛盾，暂时隐藏该数字，按结束时间撤灯。无结束时间且有合规秒数时按发送时间和该数字计算。
 - `.work/srl/clear-red/replay.log` 复现两套实现拒绝同一毫秒内的清屏。现在同时间戳允许亮灯转清屏，清屏后拒绝同时间戳再次亮灯。断流后重新供数时，即使坐标没变也撤销旧 TSR 的双源补灯资格。仅原车档仍按原车事件单独判断。猎装地图结果码 7 与 L 的 `stream_restart` 表示断流后重新供数。
 - `.work/srl/ui2/ui.log` 复现 L 卡片重新出现后，在布局回调之前收到上一会话的延迟帧时点亮三盏灯。两个实现均在输入前同步卡片状态，`ui3` 核实旧帧无效且下一帧可重新点亮。
 - `.work/srl/preview-red/ui.log` 复现 L 的驻车预览未显示新协议接收结果。原入口引用旧高德广播观察，现改为读取灯组所在会话。`preview-ui` 覆盖未监听、等待广播、收到灯态、已清屏、断流五种反馈。相位已结束的提示还需现场核对。
 
-本机离线桩位于 `.work/srl/ui`，入口 `PanelReplay.java` 的 SHA-256 为 `B09BCD324A727E7A142501F851E7C52FF9BCE89A5597EAB8B70987686CF4BCB3`。`preview-ui/compile.json` 列出完整桩及六个产品源文件。使用合成时钟、简化布局和内存偏好，模拟 Android 回调、原厂显隐、采集后端及分享接收端。L 运行 `TrafficPanel` 与 `NavCollectionButton`，猎装运行 `IntersectionStrip` 与 `RibbonOption`。宿主 smali 通过前述装配和签名检查单独验证。桩没有在 Android 上执行 smali，也没有写入设备。
+本机离线桩位于 `.work/srl/ui`，入口 `PanelReplay.java` 的 SHA-256 为 `CB001174B78A796A76A3297EC3126F02B73B21A895A01B33B47BB7A090940503`。`edge-ui/compile.json` 列出完整桩及六个产品源文件。使用合成时钟、简化布局和内存偏好，模拟 Android 回调、原厂显隐、采集后端及分享接收端。L 运行 `TrafficPanel` 与 `NavCollectionButton`，猎装运行 `IntersectionStrip` 与 `RibbonOption`。宿主 smali 通过前述装配和签名检查单独验证。桩没有在 Android 上执行 smali，也没有写入设备。以下四组统一使用 4 px 间距和与图标等高的模拟宿主。
 
 | 离线配置 | 通过断言 | 单方向 10 和 9 的组宽 | 四灯均有两位秒数的横排宽 |
 | --- | ---: | ---: | ---: |
-| L 公共逻辑，54 px | 168 | 268 px | 388 px |
-| L 公共逻辑，72 px | 172 | 352 px | 508 px |
-| 猎装，54 px | 158 | 268 px | 388 px |
-| 猎装，72 px | 162 | 352 px | 508 px |
+| L 公共逻辑，54 px | 168 | 276 px | 396 px |
+| L 公共逻辑，72 px | 172 | 360 px | 516 px |
+| 猎装，54 px | 158 | 276 px | 396 px |
+| 猎装，72 px | 162 | 360 px | 516 px |
 
 表中宽度来自模拟字体和布局，0 的字宽设为 0.72 em，其余数字为 0.55 em。四组均检查实际调度到 200 ms 时从 10 变成 9、横排转下置、遮挡后隐藏与恢复、无数字恢复原高、第五项开面板、四档切换、采集独立、长按预览入口、分享请求、重新打开面板、两种清屏键、空数组、失效回退及接收器释放。持久化仅核实内存偏好跨面板读回。生成文件、系统字体、真实日夜主题、内部采集与导出存储、跨进程重启和真实车端输入仍需分别核验。
+
+## 三版资源尺寸与遮挡边界
+
+`.work/srl/geometry-red/geometry.log` 记录修正前 102 项中有 40 项失败。三灯只计入内部间隔，漏了原厂左右各一处留白。猎装使用 54 dp 灯图时还把固定 72 dp 的宿主降到了 54 dp。恢复留白并让猎装图标在原高内居中后，`layout-geometry` 原 102 项通过。`edge-geometry` 加入边缘位置、掉头灯偏移、邻居挤入和恢复，共 204 项通过。入口 `ResourceReplay.java` 的 SHA-256 为 `3FFC5030C1242844ABC5A9C9200FBAF0D02873A4B93AFE0A0E30C40CF1FA8B30`。
+
+从各版 `nav_lane.xml`、`map_layout_tsr_light.xml` 和 `values*/dimens.xml` 读取尺寸。L 1.2.1、1.3.1、猎装分别覆盖 6、5、6 组。按 1 dp 对应 1 px 和模拟字体回放，卡宽分别为 582 和 968。左侧模拟邻居宽度为边距加 111 或 144，右侧按边距和 `px_24` 占位。下表为模拟像素宽 × 高。
+
+| 车型 | 灯图与间距 | 原厂三灯无秒 | 四灯全两位 | 四灯全三位 | 数字位置 |
+| --- | --- | --- | --- | --- | --- |
+| L 两版 | 54、3 | 174 × 54 | 231 × 80 | 247 × 80 | 下方 |
+| L 两版 | 72、4 | 232 × 72 | 308 × 107 | 328 × 107 | 下方 |
+| 猎装 | 54、3 | 174 × 72 | 391 × 72 | 463 × 72 | 右侧 |
+| 猎装 | 72、4 | 232 × 72 | 516 × 72 | 616 × 72 | 右侧 |
+
+猎装 72 dp 四灯全三位时，横排左边界为 176 px，与模拟邻居相接。邻居再向内伸 1 px，四个数字一起下置。L 已下置时再挤入灯组 1 px，整组暂时隐藏。邻居退回后均恢复。清空地图回退原车后，三灯恢复原宽高。实际字体、密度取整、导航动画及日夜画面仍需在设备上核对。
 
 ## 用户故事核对
 

@@ -123,7 +123,7 @@ public final class SignalReplay {
         System.out.println("L shared + S independent: " + checks + " frame/display checks passed per implementation");
         int dimensions = 0;
         for (int side : new int[]{54, 72}) {
-            int gap = side == 54 ? 4 : 5;
+            int gap = side == 54 ? 3 : 4;
             int pair = side == 54 ? 43 : 56;
             for (boolean turn : new boolean[]{false, true}) {
                 for (int mask = 0; mask < 16; mask++) {
@@ -131,7 +131,8 @@ public final class SignalReplay {
                         int[] text = new int[4];
                         for (int slot = 0; slot < 4; slot++) if ((mask & (1 << slot)) != 0) text[slot] = digits;
                         for (boolean below : new boolean[]{false, true}) {
-                            int expected = (turn ? 4 : 3) * side + (turn ? 3 : 2) * gap
+                            int original = side == 54 ? 174 : 232;
+                            int expected = original + (turn ? side + gap : 0)
                                     + Integer.bitCount(mask & (turn ? 15 : 14)) * (below ? Math.max(0, digits - side) : digits);
                             int left = TrafficSignals.span(side, gap, turn, text, below);
                             int right = Junction.measure(turn ? 0 : 1, side, gap, text, below);

@@ -32,7 +32,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
     private final int[] offsets = new int[4];
     private final int[] digits = new int[4];
     private int[] output = new int[4];
-    private int span, extent;
+    private int span, extent, baseHeight, iconTop;
     private boolean listening, wrapping, conflict, showing;
     private long operation, drawn, sessionStart;
     private Junction junction = new Junction();
@@ -101,6 +101,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        if (baseHeight == 0) baseHeight = Math.max(diameter, owner.getLayoutParams().height);
         sessionStart = System.currentTimeMillis();
         Diagnostic.initialize(getContext());
         options.registerOnSharedPreferenceChangeListener(this);
@@ -189,7 +190,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
 
     private boolean clear(int width, int height) {
         ViewGroup lane = (ViewGroup) owner.getParent();
-        int left = (lane.getWidth() + lane.getPaddingLeft() - lane.getPaddingRight() - width) / 2;
+        int left = (lane.getWidth() - width) / 2;
         int top = lane.getPaddingTop() + ((MarginLayoutParams) owner.getLayoutParams()).topMargin;
         if (left < lane.getPaddingLeft() || left + width > lane.getWidth() - lane.getPaddingRight()
                 || top + height > lane.getHeight() - lane.getPaddingBottom()) return false;
@@ -212,12 +213,13 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         }
         int compact = Junction.measure(first, diameter, separation, digits, true);
         int horizontal = Junction.measure(first, diameter, separation, digits, false);
-        wrapping = horizontal > compact && !clear(horizontal, diameter);
+        wrapping = horizontal > compact && !clear(horizontal, baseHeight);
         int width = wrapping ? compact : horizontal;
-        int height = wrapping ? diameter + line : diameter;
+        int height = wrapping ? Math.max(baseHeight, diameter + line) : baseHeight;
+        iconTop = (height - diameter - (wrapping ? line : 0)) / 2;
         conflict = !clear(width, height);
         owner.setAlpha(conflict ? 0 : 1);
-        int cursor = 0;
+        int cursor = separation;
         boolean changed = span != width || extent != height;
         for (int index = first; index < 4; index++) {
             int cell = wrapping ? Math.max(diameter, digits[index]) : diameter + digits[index];
@@ -242,7 +244,8 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
     }
 
     @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
-        for (int slot = 1; slot <= 3; slot++) getChildAt(slot - 1).layout(offsets[slot], 0, offsets[slot] + diameter, diameter);
+        for (int slot = 1; slot <= 3; slot++)
+            getChildAt(slot - 1).layout(offsets[slot], iconTop, offsets[slot] + diameter, iconTop + diameter);
     }
 
     @Override protected void dispatchDraw(Canvas canvas) {
@@ -253,6 +256,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
             int tint = color == 1 ? 0xffff4141 : color == 2 ? 0xffffbe12 : 0xff2cde59;
             if (index == 0) {
                 int save = canvas.save();
+                canvas.translate(offsets[0], iconTop);
                 canvas.scale(diameter / 100f, diameter / 100f);
                 ink.setStyle(Paint.Style.FILL);
                 ink.setColor(tint);
@@ -267,7 +271,7 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
             ink.setStyle(Paint.Style.FILL);
             ink.setColor(tint);
             float center = offsets[index] + (wrapping ? diameter * .5f : diameter + digits[index] * .5f);
-            float baseline = (wrapping ? diameter + line * .5f : diameter * .5f) - (ink.descent() + ink.ascent()) / 2;
+            float baseline = iconTop + (wrapping ? diameter + line * .5f : diameter * .5f) - (ink.descent() + ink.ascent()) / 2;
             canvas.drawText(Integer.toString(output[index] % 1000), center, baseline, ink);
         }
         if (drawn != operation) {

@@ -60,7 +60,8 @@ public final class Junction {
     }
 
     public static int measure(int first, int diameter, int interval, int[] text, boolean vertical) {
-        int total = (4 - first) * diameter + (3 - first) * interval;
+        int count = 4 - first;
+        int total = count * diameter + (count + 1) * interval;
         for (int index = first; index < text.length; index++)
             total += vertical ? Math.max(0, text[index] - diameter) : text[index];
         return total;

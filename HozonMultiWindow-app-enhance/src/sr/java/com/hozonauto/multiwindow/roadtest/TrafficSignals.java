@@ -30,7 +30,7 @@ public final class TrafficSignals {
 
     public static int span(int side, int gap, boolean turn, int[] widths, boolean stacked) {
         int start = turn ? 0 : 1;
-        int width = (3 - start) * gap;
+        int width = (5 - start) * gap;
         for (int slot = start; slot < 4; slot++) {
             width += stacked ? Math.max(side, widths[slot]) : side + widths[slot];
         }
