@@ -94,7 +94,8 @@ public final class Junction {
         }
         boolean active = !erase && size > 0;
         boolean resumed = active && hasPoint && time >= validUntil;
-        boolean departed = resumed || newest > 0 && (guiding != route || active && hasPoint && (flushed || east != lon || north != lat));
+        boolean departed = resumed || newest > 0 && guiding != route
+                || active && (flushed || hasPoint && (east != lon || north != lat));
         flushed = !active;
         if (departed) eligible = 0;
         if (active) { hasPoint = true; east = lon; north = lat; }

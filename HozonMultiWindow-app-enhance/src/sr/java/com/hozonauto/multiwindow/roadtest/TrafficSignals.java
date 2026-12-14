@@ -83,8 +83,8 @@ public final class TrafficSignals {
             } catch (JSONException malformed) { return reject("json"); }
         }
         boolean restarted = !empty && hasPoint && now >= streamDeadline;
-        boolean changed = lastStamp != 0 && (navigation != navigating || (!empty && hasPoint
-                && (cleared || restarted || lon != longitude || lat != latitude)));
+        boolean moved = hasPoint && (lon != longitude || lat != latitude);
+        boolean changed = lastStamp != 0 && (navigation != navigating || !empty && (cleared || restarted || moved));
         if (changed) Arrays.fill(current, false);
         if (!empty) { hasPoint = true; longitude = lon; latitude = lat; }
         cleared = empty;

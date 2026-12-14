@@ -30,7 +30,24 @@ public final class SignalReplay {
         checks++;
     }
 
+    private int initialClear(boolean explicit) {
+        car(1, 1, 1);
+        map(explicit ? null : "[]", explicit ? -1 : 0, explicit, false, 0, 2, 2, true);
+        expect(2, 0, true, 0, 0, -1, 0);
+        map("[", 1, false, false, 110, 3, 3, false);
+        expect(3, 1, true, 0, 0, -1, 0);
+        map(FRAME, 3, false, false, 110, 4, 4, true);
+        expect(4, 0, true, 1018, 3012, 0, 1025);
+        expect(4, 1, true, 1018, 3012, 0, 1025);
+        expect(4, 3, true, 0, 0, -1, 0);
+        car(1, 3, 5);
+        expect(5, 0, true, 1018, 3012, -3, 1025);
+        return checks;
+    }
+
     private void play() {
+        checks += new SignalReplay().initialClear(true);
+        checks += new SignalReplay().initialClear(false);
         car(1, 1, 10);
         car(3, 3, 20);
         map(FRAME, 3, false, false, 110, 30, 30, true);

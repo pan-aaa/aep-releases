@@ -12,7 +12,23 @@
 
 L 的 `scripts/traffic_light_observation.py` 分别从上批投影前、后宿主生成了相同结果。121 的 SHA-256 为 `81974bac7177d9090a397fb6007e6afaf1b8b26c714284536260e38fd59b3cf1`，131 为 `e1d4532d8bc80875643cbb439a83a582816ddf7a2d87131496c544602e10df41`。仅在带红绿灯增强类的版本使用该投影。L 完整选源为 58 个功能文件及原有单独固定的 `LaneRibbonShadow`，公共日志需同步生成。历史 `sr-sample` 配置不包含采集模块，未将其当成带第五项的完整包。音乐选源没有新增灯组。猎装维护宿主需要配套生成 `IntersectionStrip`、`Junction`、`RibbonOption`、`Diagnostic` 等类，不能单独部署宿主。两套 DEX 结果均在验证目录，未覆盖上批装配树、冻结记录或签名产物。
 
-## 离线结果
+## 首帧清屏回归（当前结果）
+
+基于 `ec601e6` 复现了故事 5、7、9、15 的交叉场景。原车先报直行红灯，地图首帧清屏，随后地图只给掉头、左转和右转。`.work/srl/firstclear-red/replay.log` 显示 L 和猎装的直行位都残留 `-1`，预期为 `0`。编译退出 0，回放和外层退出 1。原因是首帧清屏前没有地图坐标，后续首个路口漏掉了清屏状态。
+
+清屏期间仍允许有效原车回退。地图重新供数时，两种优先档撤销旧原车样本的补灯资格，仅原车档仍显示有效原车数据。新的原车事件可重新补灯。两种清屏键和空数组均在面板回放中验证，包含清屏后损坏帧、关闭读秒及重新挂载后保留原车优先的情形。L 另核实相位结束提示。此次命令均使用 `python -B .work/srl/check.py <批次> <模式>`，批次目录位于 `.work/srl`，外层及各子命令均退出 0。
+
+| 批次 | 模式 | 通过结果 |
+| --- | --- | --- |
+| `firstclear-green` | `replay` | 两套各 105 项灯态检查、256 组宽度计算 |
+| `firstclear-ui` | `ui` | L 54/72 分别 234、238 项，猎装 54/72 分别 221、225 项，共 918 项 |
+| `firstclear-geometry` | `geometry` | 17 组配置，204 项检查 |
+| `firstclear-L` | `L` | 增量 DEX 回读 34 类，SHA-256 为 `07C636CEA9FC5ABA2D0465063739C7DCD75ACB075206B8207AD1F0FC4B38124A` |
+| `firstclear-S` | `S` | DEX 回读 111 类，SHA-256 为 `05D220A7B750C46BDFC6B4861098DB7492FBA37D2F5AFAE48EEF13F340193FC4` |
+
+`PanelReplay.java` 当前 SHA-256 为 `5C0558EEDADCB76A1BABA56B4E25D20860D898659CC273E1E58B75D259127331`。三版宿主未变，沿用 `v6-hosts`。本次共核对 340 条输入摘要。`s-hunter-fresh-20261207/.work/build/s/lights-firstclear-S/result.json` 中驱动、参数探针和编译子进程均退出 0，锁已释放，无子进程在运行。设备和实车验收仍待执行。
+
+## 布局修正批次离线结果（ec601e6）
 
 开发方协议文件为 `资料/待接收/traffic-light-broadcast-protocol.md`，SHA-256 为 `A17B18E0C5240980EC13A854311B470AE8481CCA15BCCADB9F2E137E770A1F4B`。`SignalReplay.java` 直接调用两套产品选择、过期和宽度计算，使用固定的合成时间，JSON 解析库为 `org.json:json:20240303`。可用 Java 8 语言级别将该文件与 `TrafficSignals.java`、`Junction.java` 同编，运行 `SignalReplay`。实际输入、命令行、日志和退出码保存在下表目录的同名 `.json`、`.log`、`.exit` 文件。
 
