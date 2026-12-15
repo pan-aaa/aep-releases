@@ -3,6 +3,16 @@ package com.hozonauto.multiwindow.collection;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.ContentValues;
+import android.os.Environment;
+import android.os.storage.StorageVolume;
+import android.provider.MediaStore;
+import android.net.Uri;
+import android.widget.Button;
+import android.widget.Spinner;
+import java.io.*;
+import java.security.MessageDigest;
+import com.hozonauto.multiwindow.roadtest.RoadTestLog.Archive;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -246,17 +256,185 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
     }
 
     private void exportReport() {
-        long request = android.os.SystemClock.elapsedRealtimeNanos();
-        TrafficPanel.record("request=" + request + " export_requested");
-        try {
-            String[] state = NavCollector.status();
-            String body = TrafficPanel.report() + "\n采集 " + state[0] + " " + state[1] + "\n" + state[2];
-            Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, body);
-            getContext().startActivity(Intent.createChooser(share, "导出 SR 诊断"));
-            TrafficPanel.record("request=" + request + " chooser_opened delivery=pending");
-        } catch (RuntimeException failure) {
-            TrafficPanel.record("request=" + request + " export_failed");
-            Toast.makeText(getContext(), "诊断导出失败", Toast.LENGTH_SHORT).show();
+        try { new ExportSheet((Activity) getContext()).show(); }
+        catch (RuntimeException failure) { TrafficPanel.record("export_panel_failed"); }
+    }
+
+    private static final class ExportSheet {
+        private static final String DIRECTORY = "Download/哪吒桌面诊断/";
+        private static final java.util.concurrent.atomic.AtomicBoolean writing = new java.util.concurrent.atomic.AtomicBoolean();
+        private final Activity host;
+        private final LinearLayout body;
+        private final Spinner scope, period;
+        private final RadioButton local, usb;
+        private final Button action, depth, open;
+        private final TextView status;
+        private AlertDialog dialog;
+        private volatile Thread worker;
+        private String volume, savedVolume;
+
+        ExportSheet(Activity activity) {
+            host = activity;
+            RoadTestLog.ssInitializeIdentity(activity);
+            body = new LinearLayout(host);
+            body.setOrientation(LinearLayout.VERTICAL);
+            body.setPadding(32, 12, 32, 12);
+            scope = options("诊断范围", "全部功能", "SR 辅助驾驶", "红绿灯与读秒", "音乐与歌词");
+            period = options("保留时间", "最近 30 分钟", "最近 2 小时", "全部保留记录");
+            RadioGroup storage = new RadioGroup(host);
+            storage.setOrientation(LinearLayout.HORIZONTAL);
+            local = new RadioButton(host); local.setText("本机下载目录");
+            usb = new RadioButton(host); usb.setText("U 盘");
+            storage.addView(local); storage.addView(usb); local.setChecked(true);
+            body.addView(storage);
+            depth = button("深度诊断", view -> { Archive.deep(Archive.remaining() == 0); refresh(); });
+            status = new TextView(host);
+            status.setText("基础诊断持续记录，深度诊断不改变环境采集。导出为一个 ZIP 文件。");
+            body.addView(status);
+            action = button("开始导出", view -> { if (worker == null) start(); else worker.interrupt(); });
+            open = button("打开目录", view -> {
+                try {
+                    Uri uri = android.provider.DocumentsContract.buildDocumentUri("com.android.externalstorage.documents",
+                            savedVolume + ":" + DIRECTORY.substring(0, DIRECTORY.length() - 1));
+                    host.startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "vnd.android.document/directory"));
+                } catch (RuntimeException unavailable) { Toast.makeText(host, "请用文件管理器查看保存目录", Toast.LENGTH_LONG).show(); }
+            });
+            open.setVisibility(View.GONE);
+        }
+
+        private Button button(String title, View.OnClickListener click) {
+            Button item = new Button(host); item.setText(title); item.setOnClickListener(click); body.addView(item); return item;
+        }
+
+        private Spinner options(String title, String... items) {
+            TextView label = new TextView(host); label.setText(title); body.addView(label);
+            Spinner menu = new Spinner(host);
+            menu.setAdapter(new android.widget.ArrayAdapter<String>(host, android.R.layout.simple_spinner_dropdown_item, items));
+            body.addView(menu); return menu;
+        }
+
+        void show() {
+            ScrollView scroll = new ScrollView(host); scroll.addView(body);
+            dialog = new AlertDialog.Builder(host).setTitle("导出诊断").setView(scroll).setNegativeButton("关闭", null).show();
+            dialog.setOnDismissListener(ignored -> { if (worker != null) worker.interrupt(); });
+            refresh();
+        }
+
+        private final Runnable tick = this::refresh;
+        private void refresh() {
+            body.removeCallbacks(tick);
+            if (!dialog.isShowing()) return;
+            long seconds = (Archive.remaining() + 999) / 1000;
+            depth.setText(seconds == 0 ? "开启深度诊断 · 30 分钟" : String.format(java.util.Locale.ROOT, "停止深度诊断 · %02d:%02d", seconds / 60, seconds % 60));
+            if (worker == null) {
+                volume = null;
+                try {
+                    for (StorageVolume disk : host.getSystemService(android.os.storage.StorageManager.class).getStorageVolumes()) {
+                        if (disk.isRemovable() && Environment.MEDIA_MOUNTED.equals(disk.getState()) && disk.getUuid() != null) {
+                            volume = disk.getUuid(); break;
+                        }
+                    }
+                } catch (RuntimeException unavailable) { volume = null; }
+                usb.setEnabled(volume != null);
+                usb.setText(volume == null ? "U 盘未就绪" : "U 盘");
+                action.setEnabled(local.isChecked() || volume != null);
+            }
+            body.postDelayed(tick, 1000);
+        }
+
+        private void start() {
+            boolean removable = usb.isChecked();
+            String selected = removable ? volume : "primary";
+            if (selected == null) return;
+            if (!writing.compareAndSet(false, true)) { status.setText("已有导出正在进行"); return; }
+            long request = android.os.SystemClock.elapsedRealtimeNanos();
+            int kind = scope.getSelectedItemPosition(), time = period.getSelectedItemPosition();
+            String state = NavCollector.status()[0];
+            String collection = "进行中".equals(state) ? "active" : "异常".equals(state) ? "failed" : "关闭".equals(state) ? "off" : "waiting";
+            RoadTestLog.ssLog("nav_collection", "request=" + request + " collection=" + collection);
+            TrafficPanel.record("request=" + request + " export_requested scope=" + kind + " period=" + time + " usb=" + removable);
+            status.setText("正在写入，请保持存储设备连接");
+            action.setText("取消导出"); open.setVisibility(View.GONE);
+            scope.setEnabled(false); period.setEnabled(false); local.setEnabled(false); usb.setEnabled(false);
+            worker = new Thread(() -> {
+                try {
+                    String version = RoadTestLog.srIdentity();
+                    String prefix = version.contains("versionProfile=1.2.1 ") ? "L-121" : version.contains("versionProfile=1.3.1 ") ? "L-131" : "L-unknown";
+                    String file = prefix + new java.text.SimpleDateFormat("'-'yyyyMMdd-HHmmss-SSS'.zip'", java.util.Locale.ROOT).format(new java.util.Date());
+                    long size = save(selected, file, kind, time, request);
+                    finish(request, selected, "已回读校验 · " + size + " 字节\n" + (removable ? "U 盘 / " : "本机 / ") + DIRECTORY + file);
+                } catch (Exception problem) {
+                    finish(request, null, Thread.currentThread().isInterrupted() || problem instanceof InterruptedIOException ? "已取消导出" :
+                            (removable ? "U 盘导出或校验失败，请重新插入后重试，或改选本机。" : "导出或校验失败，请检查存储权限和空间后重试。"));
+                } finally { writing.set(false); }
+            }, "desktop-export");
+            worker.start();
+        }
+
+        private void finish(long request, String disk, String text) {
+            TrafficPanel.record("request=" + request + (disk != null ? " export_verified" : text.startsWith("已取消") ? " export_cancelled" : " export_failed"));
+            host.runOnUiThread(() -> {
+                worker = null;
+                if (!dialog.isShowing()) return;
+                savedVolume = disk;
+                status.setText(text); open.setVisibility(disk == null ? View.GONE : View.VISIBLE);
+                scope.setEnabled(true); period.setEnabled(true); local.setEnabled(true);
+                action.setText(disk == null ? "重新导出" : "再次导出"); refresh();
+            });
+        }
+
+        private long save(String disk, String name, int kind, int time, long request) throws Exception {
+            boolean primary = disk.equals("primary");
+            android.content.ContentResolver resolver = host.getContentResolver();
+            Uri pending = null;
+            File temp = null, target = null;
+            boolean done = false;
+            try {
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    String id = primary ? MediaStore.VOLUME_EXTERNAL_PRIMARY : disk.toLowerCase(java.util.Locale.ROOT);
+                    if (!MediaStore.getExternalVolumeNames(host).contains(id)) throw new IOException();
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                    values.put(MediaStore.MediaColumns.MIME_TYPE, "application/zip");
+                    values.put(MediaStore.MediaColumns.RELATIVE_PATH, DIRECTORY);
+                    values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+                    pending = resolver.insert(MediaStore.Downloads.getContentUri(id), values);
+                    if (pending == null) throw new IOException();
+                } else {
+                    File root = primary ? Environment.getExternalStorageDirectory() : new File("/storage", disk);
+                    File dir = new File(root, DIRECTORY);
+                    if (!root.isDirectory() || !dir.isDirectory() && !dir.mkdirs()) throw new IOException();
+                    target = new File(dir, name);
+                    temp = File.createTempFile(".export-", ".part", dir);
+                }
+                MessageDigest expected = MessageDigest.getInstance("SHA-256");
+                try (OutputStream output = pending == null ? new FileOutputStream(temp) : resolver.openOutputStream(pending)) {
+                    if (output == null) throw new IOException();
+                    Archive.pack(new java.security.DigestOutputStream(output, expected), kind, time, request);
+                }
+                host.runOnUiThread(() -> status.setText("正在回读校验 ZIP"));
+                MessageDigest actual = MessageDigest.getInstance("SHA-256");
+                long size = 0;
+                try (InputStream input = pending == null ? new FileInputStream(temp) : resolver.openInputStream(pending)) {
+                    byte[] buffer = new byte[32768];
+                    int count;
+                    while ((count = input.read(buffer)) != -1) {
+                        if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+                        actual.update(buffer, 0, count); size += count;
+                    }
+                }
+                if (size == 0 || !MessageDigest.isEqual(expected.digest(), actual.digest())) throw new IOException();
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+                if (pending != null) {
+                    ContentValues publish = new ContentValues(); publish.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                    if (resolver.update(pending, publish, null, null) != 1) throw new IOException();
+                } else if (target.exists() || !temp.renameTo(target)) throw new IOException();
+                done = true;
+                return size;
+            } finally {
+                if (!done && pending != null) resolver.delete(pending, null, null);
+                if (!done && temp != null && temp.exists() && !temp.delete()) TrafficPanel.record("request=" + request + " cleanup_failed");
+            }
         }
     }
 

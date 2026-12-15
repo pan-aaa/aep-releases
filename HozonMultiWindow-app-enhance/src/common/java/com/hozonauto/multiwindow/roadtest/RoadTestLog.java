@@ -3,12 +3,12 @@ package com.hozonauto.multiwindow.roadtest;
 import java.util.HashMap;
 import java.util.Map;
 import java.nio.charset.StandardCharsets;
+import java.io.*;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import org.json.JSONObject;
 
-/** Enhancement diagnostics use Android main logcat only (MWEnhance).
- * Existing bounded producer queue, sampling and process-resource collector stay asynchronous.
- * No managed diagnostic files, path scans, rotation or interprocess file lock.
- * Fragments are bounded and reconstructible; logcat is a volatile ring, not durable storage.
- */
 public class RoadTestLog {
     private static final String SYSTEM_TAG = "MWEnhance";
     private static volatile String systemIdentity = "versionProfile=unknown buildId=unknown sourceRevision=l-systemlog-20261203 identity_status=pending";
@@ -91,6 +91,8 @@ public class RoadTestLog {
             String raw = message == null ? "unknown" : message;
             // All valid 16 KiB collector records fit intact. Oversize records are rejected, never silently cut.
             if (raw.length() > MAX_RECORD_CHARS) { SYSTEM_DROPPED.incrementAndGet(); return false; }
+            try { Archive.offer(module, event, raw, wall, mono, priority); }
+            catch (RuntimeException ignored) { sLogFailures++; }
             String escaped = systemEscape(raw);
             int parts = 0, offset = 0;
             do { offset = systemChunkEnd(escaped, offset, SYSTEM_FRAGMENT_BYTES); parts++; }
@@ -259,6 +261,7 @@ public class RoadTestLog {
             android.content.Context application = context.getApplicationContext();
             if (application == null || !SYSTEM_IDENTITY_QUEUED.compareAndSet(false, true)) return;
             systemIdentityContext = application;
+            Archive.context = application;
             java.util.concurrent.locks.LockSupport.unpark(LOG_WRITER);
         } catch (Throwable ignored) { SYSTEM_FAILURES.incrementAndGet(); }
     }
@@ -295,6 +298,151 @@ public class RoadTestLog {
 
     /** Optional fine-grained metrics only; async log transport remains active. No new device command. */
     public static void ssPerfEnabled(boolean enabled) { perfEnabled = enabled; }
+
+    public static final class Archive {
+        private static volatile android.content.Context context;
+        private static volatile long until;
+        private static final int LIMIT = 2 * 1024 * 1024;
+        private static final AtomicLong missed = new AtomicLong();
+        private static final AtomicLong failed = new AtomicLong();
+        private static final AtomicLong sampled = new AtomicLong();
+        private static final java.util.concurrent.ThreadPoolExecutor writer = new java.util.concurrent.ThreadPoolExecutor(
+                1, 1, 30, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.ArrayBlockingQueue<Runnable>(128));
+        private static final Map<String,Long> ticks = new HashMap<>();
+        private static final java.util.regex.Pattern SAFE = java.util.regex.Pattern.compile(
+                "(?:^|\\s)(event|phase|stage|result|reason|state|status|action|source|mode|success|enabled|saved|observed|outcome|count|request|operation|seq|generation|visible|drop_full|drop_rate|drop_busy|failures|latency_ms|duration_ms|width|height|points|lanes|pilot|lcc|nnp|nnpIcon|override|requested_adas|requested|collection)=([a-z_]{1,48}|-?[0-9]{1,16})(?=\\s|$)");
+        private static final String[] GROUPS = {"完整性", "SR与采集", "红绿灯与读秒", "音乐与歌词", "设置", "异常"};
+        private static File active;
+        private static long nextTrim;
+
+        public static long remaining() { return Math.max(0, until - android.os.SystemClock.elapsedRealtime()); }
+        public static void deep(boolean enabled) {
+            until = enabled ? android.os.SystemClock.elapsedRealtime() + 1800000 : 0;
+            ssLog("diagnostic", "enabled=" + enabled);
+        }
+
+        private static void offer(String module, String tag, String raw, long wall, long mono, int priority) {
+            if (context == null || tag == null || tag.length() > 64) return;
+            boolean detail = remaining() > 0;
+            String data = raw.substring(0, Math.min(raw.length(), 2048));
+            try {
+                writer.execute(() -> {
+                    try {
+                        if (!tag.matches("[a-zA-Z_][a-zA-Z_0-9]{0,63}")) return;
+                        boolean lights = tag.equals("sr_lights");
+                        boolean sr = "sr".equals(module) || "nav".equals(module) || tag.startsWith("lane")
+                                || tag.equals("icons") || tag.equals("switch") || tag.equals("naming") || tag.equals("swap");
+                        int group = lights ? 2 : "music".equals(module) || tag.equals("neta_control") ? 3 : sr ? 1 : 0;
+                        boolean fault = priority >= 5 || data.contains("failed") || data.contains("reject=") || data.contains("saved=false");
+                        if (!lights && !fault && !data.contains("request=") && !tag.equals("diagnostic")) {
+                            Long last = ticks.get(tag);
+                            if (last != null && mono >= last && mono - last < (detail ? 100000000L : 2000000000L)) {
+                                sampled.incrementAndGet(); return;
+                            }
+                            if (ticks.size() >= 256) ticks.clear();
+                            ticks.put(tag, mono);
+                        }
+                        JSONObject entry = new JSONObject().put("wall_ms", wall).put("mono_ns", mono).put("process_session", SESSION_NS)
+                                .put("version", systemIdentity).put("group", group).put("event", tag).put("deep", detail)
+                                .put("fault", fault).put("setting", tag.equals("diagnostic") || tag.equals("switch") || lights &&
+                                        (data.contains("change=") || data.contains("saved=") || data.contains("collection") || data.contains("open mode=")));
+                        if (lights) entry.put("trace", data);
+                        else {
+                            java.util.regex.Matcher match = SAFE.matcher(data);
+                            JSONObject fields = new JSONObject();
+                            while (match.find()) fields.put(match.group(1), match.group(2));
+                            entry.put("fields", fields);
+                        }
+                        long dropped = missed.get(), errors = failed.get(), skipped = sampled.get();
+                        if (dropped + errors + skipped > 0) entry.put("lost", dropped).put("recovered_errors", errors).put("sampled", skipped);
+                        append(folder(), entry.toString(), wall);
+                        missed.addAndGet(-dropped); failed.addAndGet(-errors); sampled.addAndGet(-skipped);
+                    } catch (Exception failure) { failed.incrementAndGet(); }
+                });
+            } catch (java.util.concurrent.RejectedExecutionException busy) { missed.incrementAndGet(); }
+        }
+
+        private static File folder() throws IOException {
+            File dir = new File(context.createDeviceProtectedStorageContext().getFilesDir(), "desktop-diagnostic");
+            if (!dir.isDirectory() && !dir.mkdirs() && !dir.isDirectory()) throw new IOException();
+            return dir;
+        }
+
+        private static File[] records(File dir) throws IOException {
+            File[] files = dir.listFiles((parent, name) -> name.startsWith("events-") && name.endsWith(".jsonl"));
+            if (files == null) throw new IOException();
+            java.util.Arrays.sort(files, java.util.Comparator.comparingLong(File::lastModified).reversed());
+            return files;
+        }
+
+        private static void append(File dir, String row, long now) throws IOException {
+            byte[] bytes = (row + "\n").getBytes(StandardCharsets.UTF_8);
+            boolean rotate = active == null || !active.exists() || active.length() + bytes.length > LIMIT || now - active.lastModified() > 86400000L;
+            if (rotate || now >= nextTrim) {
+                if (rotate) {
+                    active = File.createTempFile("events-", ".jsonl", dir);
+                }
+                int keep = 9;
+                for (File item : records(dir)) {
+                    if (item.equals(active)) continue;
+                    if ((now - item.lastModified() > 86400000L || keep-- <= 0) && !item.delete() && item.exists()) throw new IOException();
+                }
+                nextTrim = now + 60000;
+            }
+            try (FileOutputStream stream = new FileOutputStream(active, true)) { stream.write(bytes); }
+        }
+
+        public static void pack(OutputStream destination, int scope, int period, long request) throws Exception {
+            pack(folder(), destination, scope, period, request, System.currentTimeMillis(), systemIdentity);
+        }
+
+        static void pack(File dir, OutputStream destination, int scope, int period, long request, long now, String version) throws Exception {
+            long since = now - new long[]{1800000, 7200000, 86400000}[period];
+            StringBuilder inventory = new StringBuilder("条目\t记录数\n");
+            File[] files = records(dir);
+            int rejected = 0, total = 0;
+            try (ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(destination))) {
+                for (int group = 0; group < GROUPS.length; group++) {
+                    if (scope != 0 && group > 0 && group < 4 && scope != group) continue;
+                    String name = GROUPS[group] + ".jsonl";
+                    zip.putNextEntry(new ZipEntry(name));
+                    int count = 0;
+                    for (int index = files.length - 1; index >= 0; index--) {
+                        File file = files[index];
+                        if (file.lastModified() < since - 2000) continue;
+                        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                if (Thread.currentThread().isInterrupted()) throw new InterruptedIOException();
+                                JSONObject entry;
+                                try { entry = new JSONObject(line); }
+                                catch (org.json.JSONException invalid) { if (group == 0) rejected++; continue; }
+                                long stamp = entry.optLong("wall_ms", -1);
+                                if (stamp < since || stamp > now) continue;
+                                int kind = entry.optInt("group", -1);
+                                if (scope != 0 && kind != scope && kind != 0) continue;
+                                if (group == 4 ? !entry.optBoolean("setting") : group == 5 ? !entry.optBoolean("fault") : kind != group) continue;
+                                zip.write((line + "\n").getBytes(StandardCharsets.UTF_8));
+                                count++;
+                            }
+                        }
+                    }
+                    inventory.append(name).append('\t').append(count).append('\n');
+                    if (group < 4) total += count;
+                }
+                zip.putNextEntry(new ZipEntry("版本.txt"));
+                zip.write(version.getBytes(StandardCharsets.UTF_8));
+                zip.putNextEntry(new ZipEntry("清单.txt"));
+                zip.write((inventory + "版本.txt\n诊断摘要.txt\n清单.txt\n").getBytes(StandardCharsets.UTF_8));
+                zip.putNextEntry(new ZipEntry("诊断摘要.txt"));
+                zip.write(("L EP32  导出请求 " + request + "\n" + version + "\n范围 " + (scope == 0 ? "全部功能" : GROUPS[scope])
+                        + "  时间(ms) " + since + " 至 " + now + "\n记录 " + total + " 条，损坏行 " + rejected
+                        + "，待报告丢弃 " + missed + "，写入失败 " + failed + "\n" + inventory
+                        + "零条表示当前范围无保留记录。设置与异常是分类记录的子集。draw 表示控件绘制，实际屏幕效果需现场确认。")
+                        .getBytes(StandardCharsets.UTF_8));
+            }
+        }
+    }
 
     public static long ssPerfCallback() {
         if (!perfEnabled) return 0;

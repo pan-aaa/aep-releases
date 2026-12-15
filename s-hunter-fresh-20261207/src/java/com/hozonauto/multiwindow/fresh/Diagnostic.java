@@ -2,13 +2,9 @@ package com.hozonauto.multiwindow.fresh;
 
 import android.os.SystemClock;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Log;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.RandomAccessFile;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -66,11 +62,21 @@ public final class Diagnostic {
     private static final int[] sources = new int[Source.values().length];
     private static int repeated, limited, oversized, outputFailed;
     private static String previous;
-    private static final int FILE_BYTES = 131072, FILE_COUNT = 8;
+    private static final int FILE_BYTES = 2097152, FILE_COUNT = 10;
+    private static volatile long deepEnd;
+
+    static long remaining() { return Math.max(0, deepEnd - SystemClock.elapsedRealtime()); }
+
+    static synchronized void detail(boolean enable) {
+        deepEnd = enable ? SystemClock.elapsedRealtime() + 1800000L : 0;
+        record(Module.sr_naming, Feature.diagnostic, Event.preference_write, Result.observed,
+                Reason.none, Source.none, -1, -1, -1, enable ? 1 : 0, 0);
+    }
     private static final ThreadPoolExecutor FILES = new ThreadPoolExecutor(1, 1, 30,
             TimeUnit.SECONDS, new ArrayBlockingQueue<Runnable>(128));
     private static volatile Context app;
     private static int fileDropped, fileFailed;
+    private static long nextSweep;
     private static boolean started;
     static { FILES.allowCoreThreadTimeOut(true); }
 
@@ -371,16 +377,17 @@ public final class Diagnostic {
         boolean terminal = event == Event.remote_result || event == Event.remote_observation
                 || result == Result.saved || result == Result.failed
                 || event == Event.operation_end || event == Event.startup || event == Event.lyric_end;
-        if (!terminal && identity.equals(previous)) { repeated = increment(repeated); return; }
+        int factor = now < deepEnd ? 2 : 1;
+        if (!terminal && factor == 1 && identity.equals(previous)) { repeated = increment(repeated); return; }
         boolean interaction = event == Event.lamp_input || event == Event.lamp_submit || event == Event.lamp_draw
                 || event == Event.lamp_setting || event == Event.layout_draw || event == Event.click || event == Event.manager_open
                 || event == Event.sr_option || event == Event.sr_sample || event == Event.lyric_render || event == Event.lyric_search
                 || event == Event.grid_refresh || event == Event.grid_bind || event == Event.grid_select
                 || event == Event.follow_gate || event == Event.follow_session || event == Event.follow_oem;
         int burst = event == Event.lyric_search ? 48 : event == Event.layout_draw ? 8 : EVENT_BURST;
-        if (!terminal && !(interaction && events[event.ordinal()] < burst)
-                && (global >= GLOBAL_BURST || events[event.ordinal()] >= EVENT_BURST
-                || sources[source.ordinal()] >= SOURCE_BURST)) {
+        if (!terminal && !(interaction && events[event.ordinal()] < burst * factor)
+                && (global >= GLOBAL_BURST * factor || events[event.ordinal()] >= EVENT_BURST * factor
+                || sources[source.ordinal()] >= SOURCE_BURST * factor)) {
             limited = increment(limited); return;
         }
         global++;
@@ -401,6 +408,7 @@ public final class Diagnostic {
                 + "\",\"event\":\"" + event + "\",\"result\":\"" + result + "\",\"reason\":\"" + reason
                 + "\",\"build\":\"" + BUILD + "\",\"pid\":" + android.os.Process.myPid()
                 + ",\"elapsed_ms\":" + SystemClock.elapsedRealtime()
+                + ",\"wall_ms\":" + System.currentTimeMillis() + ",\"deep\":" + (remaining() > 0)
                 + ",\"session\":\"" + session + "\",\"seq\":" + (++seq);
     }
 
@@ -422,13 +430,13 @@ public final class Diagnostic {
         return accepted;
     }
 
-    private static File folder() {
+    static File folder() {
         // Device-protected private storage is available before unlock; no external permission.
         File folder = new File(app.createDeviceProtectedStorageContext().getFilesDir(), "s-feature-diag");
         if (!folder.isDirectory() && !folder.mkdirs()) throw new IllegalStateException();
         return folder;
     }
-    private static File[] logs(File folder) {
+    static File[] logs(File folder) {
         File[] files = folder.listFiles(new java.io.FilenameFilter() {
             public boolean accept(File dir, String name) { return name.startsWith("diag-") && name.endsWith(".jsonl"); }
         });
@@ -451,58 +459,40 @@ public final class Diagnostic {
                         + ",\"file_dropped\":" + dropped + ",\"file_failed\":" + failed + "}\n";
             }
             byte[] bytes = ((recovery == null ? "" : recovery) + body + "\n").getBytes("UTF-8");
-            if (current.length() + bytes.length > FILE_BYTES) {
-                File old = new File(dir, "diag-" + android.os.Process.myPid() + "-" + session + "-previous.jsonl");
-                if (old.exists() && !old.delete()) throw new IllegalStateException();
+            boolean rotate = current.length() + bytes.length > FILE_BYTES || current.exists() && current.lastModified() < System.currentTimeMillis() - 86400000L;
+            if (rotate) {
+                File old = new File(dir, "diag-" + session + "-" + System.nanoTime() + ".jsonl");
                 if (!current.renameTo(old)) throw new IllegalStateException();
             }
             try (FileOutputStream output = new FileOutputStream(current, true)) { output.write(bytes); }
             synchronized (Diagnostic.class) { fileDropped -= dropped; fileFailed -= failed; }
+            if (!rotate && SystemClock.elapsedRealtime() < nextSweep) return;
             File[] files = logs(dir);
-            for (int i = FILE_COUNT; i < files.length; i++)
-                if (!files[i].delete()) throw new IllegalStateException();
+            long cutoff = System.currentTimeMillis() - 86400000L;
+            int retained = 1;
+            for (File file : files) {
+                if (file.equals(current)) continue;
+                if ((file.lastModified() < cutoff || ++retained > FILE_COUNT) && !file.delete() && file.exists()) throw new IllegalStateException();
+            }
+            nextSweep = SystemClock.elapsedRealtime() + 60000;
         } catch (Throwable ignored) {
             synchronized (Diagnostic.class) { fileFailed = increment(fileFailed); }
         }
     }
 
-    /** Explicit user export: newest bounded text, chooser only; no automatic upload. */
+    static synchronized String health() {
+        return "未汇总的队列丢弃 " + fileDropped + "，写入失败 " + fileFailed + "，限流 " + limited + "，重复 " + repeated + "，超长 " + oversized;
+    }
+
+    static String buildIdentity() { return BUILD; }
+
+    static synchronized void transfer(Event event, Result result, Reason reason, long request) {
+        emit(Module.sr_naming, Feature.diagnostic, event, result, reason, Source.none, -1, -1, -1, -1, 0, -1, -1, request);
+    }
+
     public static void export(final Context context) {
         initialize(context);
-        directory(Event.export_start, Result.requested, Reason.none, 0, -1, -1);
-        try {
-            FILES.execute(new Runnable() { public void run() {
-                try {
-                    StringBuilder text = new StringBuilder();
-                    for (File file : logs(folder())) {
-                        if (text.length() >= 65536) break;
-                        try (RandomAccessFile input = new RandomAccessFile(file, "r")) {
-                            int count = (int) Math.min(input.length(), 65536 - text.length());
-                            input.seek(input.length() - count);
-                            if (input.getFilePointer() != 0) input.readLine(); // Skip partial first JSON record.
-                            // Another process may append after the first length snapshot.
-                            int remaining = 65536 - text.length();
-                            byte[] data = new byte[(int) Math.max(0, Math.min(remaining, input.length() - input.getFilePointer()))];
-                            input.readFully(data); text.append(new String(data, "UTF-8"));
-                        }
-                    }
-                    final String payload = text.toString();
-                    boolean posted = new Handler(Looper.getMainLooper()).post(new Runnable() { public void run() {
-                        try {
-                            Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
-                                    .putExtra(Intent.EXTRA_SUBJECT, "SFeatureDiag " + BUILD)
-                                    .putExtra(Intent.EXTRA_TEXT, payload);
-                            context.startActivity(Intent.createChooser(send, "导出诊断").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                            directory(Event.export_end, Result.requested, Reason.contract_pending, payload.length(), -1, -1);
-                        } catch (Throwable ignored) {
-                            directory(Event.export_end, Result.failed, Reason.component_unavailable, 0, -1, -1);
-                        }
-                    }});
-                    if (!posted) directory(Event.export_end, Result.failed, Reason.output_failure, 0, -1, -1);
-                } catch (Throwable ignored) {
-                    directory(Event.export_end, Result.failed, Reason.storage_failure, 0, -1, -1);
-                }
-            }});
-        } catch (Throwable ignored) { directory(Event.export_end, Result.failed, Reason.queue_full, 0, -1, -1); }
+        try { new DiagnosticExport(context).show(); }
+        catch (RuntimeException failure) { transfer(Event.export_end, Result.failed, Reason.no_activity, SystemClock.elapsedRealtimeNanos()); }
     }
 }
