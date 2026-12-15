@@ -60,6 +60,8 @@ public final class Diagnostic {
     private static int global;
     private static final int[] events = new int[Event.values().length];
     private static final int[] sources = new int[Source.values().length];
+    private static final long[] lampRequests = new long[24];
+    private static int lampCount;
     private static int repeated, limited, oversized, outputFailed;
     private static String previous;
     private static final int FILE_BYTES = 2097152, FILE_COUNT = 10;
@@ -348,6 +350,7 @@ public final class Diagnostic {
         if (now - window >= WINDOW_MS) {
             window = now;
             global = 0;
+            lampCount = 0;
             java.util.Arrays.fill(events, 0);
             java.util.Arrays.fill(sources, 0);
             previous = null;
@@ -378,9 +381,18 @@ public final class Diagnostic {
                 || result == Result.saved || result == Result.failed
                 || event == Event.operation_end || event == Event.startup || event == Event.lyric_end;
         int factor = now < deepEnd ? 2 : 1;
+        if (event == Event.lamp_input || event == Event.lamp_submit || event == Event.lamp_draw) {
+            int index = 0;
+            while (index < lampCount && lampRequests[index] != operation) index++;
+            if (index == lampCount) {
+                if (lampCount >= 12 * factor) { limited = increment(limited); return; }
+                lampRequests[lampCount++] = operation;
+            }
+            write(body);
+            return;
+        }
         if (!terminal && factor == 1 && identity.equals(previous)) { repeated = increment(repeated); return; }
-        boolean interaction = event == Event.lamp_input || event == Event.lamp_submit || event == Event.lamp_draw
-                || event == Event.lamp_setting || event == Event.layout_draw || event == Event.click || event == Event.manager_open
+        boolean interaction = event == Event.lamp_setting || event == Event.layout_draw || event == Event.click || event == Event.manager_open
                 || event == Event.sr_option || event == Event.sr_sample || event == Event.lyric_render || event == Event.lyric_search
                 || event == Event.grid_refresh || event == Event.grid_bind || event == Event.grid_select
                 || event == Event.follow_gate || event == Event.follow_session || event == Event.follow_oem;
@@ -485,6 +497,10 @@ public final class Diagnostic {
     }
 
     static String buildIdentity() { return BUILD; }
+
+    static void flushPending() throws Exception {
+        FILES.submit(new Runnable() { public void run() {} }).get(3, TimeUnit.SECONDS);
+    }
 
     static synchronized void transfer(Event event, Result result, Reason reason, long request) {
         emit(Module.sr_naming, Feature.diagnostic, event, result, reason, Source.none, -1, -1, -1, -1, 0, -1, -1, request);

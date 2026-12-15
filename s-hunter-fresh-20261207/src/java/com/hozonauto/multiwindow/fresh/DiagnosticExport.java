@@ -145,7 +145,7 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
                     Diagnostic.transfer(Diagnostic.Event.export_end, Diagnostic.Result.saved, Diagnostic.Reason.none, request);
                     complete(destination, result);
                 } catch (Exception failure) {
-                    boolean cancelled = failure instanceof InterruptedIOException || Thread.currentThread().isInterrupted();
+                    boolean cancelled = failure instanceof InterruptedIOException || failure instanceof InterruptedException || Thread.currentThread().isInterrupted();
                     Diagnostic.transfer(Diagnostic.Event.export_end, cancelled ? Diagnostic.Result.skipped : Diagnostic.Result.failed,
                             cancelled ? Diagnostic.Reason.superseded : Diagnostic.Reason.storage_failure, request);
                     complete(null, cancelled ? "已取消，原记录保留" : "导出或回读校验失败。请检查空间、权限和 U 盘连接后重试，也可改选本机。");
@@ -175,6 +175,7 @@ final class DiagnosticExport implements View.OnClickListener, Runnable, DialogIn
     }
 
     private String deliver(String disk, int selection, int interval, long request) throws Exception {
+        Diagnostic.flushPending();
         boolean local = "primary".equals(disk);
         String filename = "S-100-" + new java.text.SimpleDateFormat("yyyyMMdd-HHmmss-SSS", Locale.US).format(new java.util.Date()) + ".zip";
         ContentResolver provider = context.getContentResolver();

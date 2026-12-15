@@ -179,6 +179,7 @@ public class RoadTestLog {
     private static long rateWindow;
     private static final java.util.concurrent.atomic.AtomicLong OFFERS = new java.util.concurrent.atomic.AtomicLong();
     private static final java.util.concurrent.atomic.AtomicLong ACCEPTED = new java.util.concurrent.atomic.AtomicLong();
+    private static final AtomicLong dispatched = new AtomicLong();
     private static final java.util.concurrent.atomic.AtomicLong DROP_BUSY = new java.util.concurrent.atomic.AtomicLong();
     private static final java.util.concurrent.atomic.AtomicLong DROP_FULL = new java.util.concurrent.atomic.AtomicLong();
     private static final java.util.concurrent.atomic.AtomicLong DROP_RATE = new java.util.concurrent.atomic.AtomicLong();
@@ -393,6 +394,13 @@ public class RoadTestLog {
         }
 
         public static void pack(OutputStream destination, int scope, int period, long request) throws Exception {
+            long target = ACCEPTED.get();
+            long deadline = System.nanoTime() + 3000000000L;
+            while (dispatched.get() < target) {
+                if (System.nanoTime() >= deadline) throw new IOException("diagnostic queue busy");
+                Thread.sleep(10);
+            }
+            writer.submit(() -> {}).get(3, java.util.concurrent.TimeUnit.SECONDS);
             pack(folder(), destination, scope, period, request, System.currentTimeMillis(), systemIdentity);
         }
 
@@ -628,7 +636,8 @@ public class RoadTestLog {
             long now = android.os.SystemClock.elapsedRealtimeNanos();
             if (tag != null) {
                 perfRecord(11, mono, now, ordinal);
-                ssWrite(tag, message, wall, mono, ordinal, tid, javaId);
+                try { ssWrite(tag, message, wall, mono, ordinal, tid, javaId); }
+                finally { dispatched.incrementAndGet(); }
             }
             if (now >= nextHealth) {
                 nextHealth = now + 5000000000L;

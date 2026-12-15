@@ -364,7 +364,7 @@ public final class NavCollectionButton extends TextView implements Runnable, Vie
                     long size = save(selected, file, kind, time, request);
                     finish(request, selected, "已回读校验 · " + size + " 字节\n" + (removable ? "U 盘 / " : "本机 / ") + DIRECTORY + file);
                 } catch (Exception problem) {
-                    finish(request, null, Thread.currentThread().isInterrupted() || problem instanceof InterruptedIOException ? "已取消导出" :
+                    finish(request, null, Thread.currentThread().isInterrupted() || problem instanceof InterruptedIOException || problem instanceof InterruptedException ? "已取消导出" :
                             (removable ? "U 盘导出或校验失败，请重新插入后重试，或改选本机。" : "导出或校验失败，请检查存储权限和空间后重试。"));
                 } finally { writing.set(false); }
             }, "desktop-export");
