@@ -185,7 +185,13 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
     }
 
     @Override public void onGlobalLayout() {
-        if (checkSession() && owner.isShown()) sizeStrip();
+        if (!checkSession() || !owner.isShown()) return;
+        boolean wasBlocked = conflict;
+        sizeStrip();
+        if (!wasBlocked && conflict) {
+            Diagnostic.lamp(Event.lamp_draw, Result.skipped, Reason.layout_capacity, operation,
+                    output[0], output[1], output[2], output[3], wrapping ? 1 : 0, span, extent);
+        }
     }
 
     private boolean clear(int width, int height) {
@@ -217,10 +223,11 @@ public final class IntersectionStrip extends ViewGroup implements Runnable, View
         int width = wrapping ? compact : horizontal;
         int height = wrapping ? Math.max(baseHeight, diameter + line) : baseHeight;
         iconTop = (height - diameter - (wrapping ? line : 0)) / 2;
+        boolean wasBlocked = conflict;
         conflict = !clear(width, height);
         owner.setAlpha(conflict ? 0 : 1);
         int cursor = separation;
-        boolean changed = span != width || extent != height;
+        boolean changed = span != width || extent != height || wasBlocked != conflict;
         for (int index = first; index < 4; index++) {
             int cell = wrapping ? Math.max(diameter, digits[index]) : diameter + digits[index];
             int start = wrapping ? cursor + (cell - diameter) / 2 : cursor;

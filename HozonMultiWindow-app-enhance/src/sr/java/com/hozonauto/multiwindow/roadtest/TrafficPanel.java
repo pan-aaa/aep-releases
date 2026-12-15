@@ -207,8 +207,8 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
             }
         }
         host.finishLights(selected[0] != 0);
-        arrange();
         final long id = ++request;
+        arrange();
         record("session=" + session + " id=" + id + " " + source + " mode=" + mode + " seconds=" + seconds
                 + " map=" + Arrays.toString(signals.display(2, true, now)) + " car=" + Arrays.toString(signals.display(3, false, now))
                 + " submit=" + Arrays.toString(selected) + signals.decision(now));
@@ -271,7 +271,7 @@ public final class TrafficPanel extends BroadcastReceiver implements View.OnAtta
         blocked = !fits(below ? stacked : single, height);
         if (priorLayout != below || priorConflict != blocked) {
             observed = 0;
-            record("session=" + session + " layout below=" + below + " conflict=" + blocked + " size="
+            record("session=" + session + " id=" + request + " layout below=" + below + " conflict=" + blocked + " size="
                     + (below ? stacked : single) + "x" + height);
         }
         row.setAlpha(blocked ? 0 : 1);

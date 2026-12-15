@@ -29,6 +29,14 @@ SR 第二页第五项进入设置，选择导出诊断。默认导出全部功�
 - `chain.py chain03` 去掉导出前等待，三组各四次通过，编译、三个子进程和外层均为 0。检索 `红绿灯与读秒.jsonl`，L 按 `process_session` 和 `trace` 中的 `session`、`id` 对照 `map`、`car`、`submit` 与 `draw`，猎装按 `session`、`operation` 对照 `lamp_input`、`lamp_submit` 和 `lamp_draw`。设备导出采用 ZIP，旧版分享说明仅适用于旧包。
 - `check.py chain-build L S`、`storagecheck.py chain-storage`、`exportcheck.py chain-zip zip chain-build chain-build` 的子进程及外层均为 0，验证 D8 和回读、失败恢复与 36 个 ZIP 组合。原始命令和日志在 `.work/srl/` 下的同名批次目录。
 
+## 选源、断流与布局遮挡
+
+`matrix.py matrix01` 的三组 Android 桩回放均完成四档切换和 45 项显示检查，导出关联断言退出 1。L 的布局变化缺请求编号。猎装在已经绘制后因相邻控件挤入而隐藏时，未记录该变化。L 的原车过期断言也有误，直行与右转同时过期为 `carEnd=12`，需检查直行位 `4`。原始 ZIP、私有日志及失败输出保留在 `.work/srl/matrix01/`。
+
+修正后 `matrix.py matrix02` 三组各 45 项显示检查通过。ZIP 读回确认四档提交与绘制关联、清屏、地图左转断流、原车直行过期，以及同一请求的遮挡和重新绘制。L 检索 `session`、`id` 及 `layout` 的 `conflict=true`，恢复后对应 `draw`。猎装检索 `session`、`operation` 的 `lamp_draw`，从 `skipped/layout_capacity` 追到 `observed`。两套回放均在无新灯态输入时改变相邻控件的占位。
+
+`.work/srl/` 下的 `matrix02`、`matrix-chain`、`matrix-ui` 和 `matrix-build` 保留本次命令、输入摘要和结果。四组外层和子进程均为 0。连续收帧 12 次请求、设置与灯态 918 项、布局 17 组共 204 项及两套编译和 DEX 回读通过。L 两个离线样本分别采用 54、72 的灯位尺寸，设备对应关系及像素显示仍需实测。
+
 ## 设备验收待办
 
 未签名、出包、安装或发给用户。此前 261215 红绿灯包不含本次诊断改动。后续按新批次冻结构建身份，分别核对文件名和包内版本。每版驻车实测真实存储卷发现、读写权限、拔插重试、文件管理器、重启后留存、长时间轮转及深度模式负载。按原规格补三版实际地图版本、广播到达、四方向避让截图与巡航导航记录。离线回放未覆盖真实 Android 存储提供程序、车辆供数和屏幕像素。
